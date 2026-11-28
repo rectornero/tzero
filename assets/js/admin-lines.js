@@ -23,7 +23,7 @@
     'src-who': [G.pages, '/redache source: who he is'], 'src-home': [G.pages, '/redache source: home'], 'src-body': [G.pages, '/redache source: body'],
     'src-power': [G.pages, '/redache source: powers'], 'src-fight': [G.pages, '/redache source: fight'], 'src-visit': [G.pages, '/redache source: visits'],
     'src-lines': [G.pages, '/redache source: lines'], 'src-term': [G.pages, '/redache: the terminal'],
-    sass: [G.moves, 'When he dodges your cursor'], trip: [G.moves, 'When he trips on his thread and falls'],
+    sass: [G.moves, 'When he dodges your cursor'], trip: [G.moves, 'When he trips on his thread and falls'], arrow: [G.moves, 'When he comes over to talk to your resting arrow'],
     recharge: [G.moves, 'When your arrow runs low and he sends a spark (computer only)'],
     stake: [G.moves, 'While staked to the page'], sleep: [G.moves, 'Waking up in his bed'], memories: [G.moves, 'Click on the background: floating memories'],
     'chat-caught': [G.chat, 'When you catch him (he adds "What\'s up?")'], 'chat-treat': [G.chat, '"Want a treat?"'], 'chat-secrets': [G.chat, '"Tell me a secret", in order'],
