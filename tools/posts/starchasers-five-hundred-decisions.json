@@ -1,0 +1,768 @@
+{
+  "id": "own-starchasers-five-hundred-decisions",
+  "slug": "starchasers-five-hundred-decisions",
+  "world": "starchasers",
+  "title": "Five hundred decisions: how Starchasers gets decided",
+  "excerpt": "Starchasers reached its 500th decision: five hundred cards, each one a question the studio offices wrote and Nero answered. How the deck works, what number 500 was about (without spoilers), and a card for you to answer.",
+  "firstPublishedDate": "2026-11-29T12:00:00Z",
+  "lastPublishedDate": "2026-11-29T12:00:00Z",
+  "categoryIds": [
+    "de8055a9-ce06-426e-a47f-d860d026981f"
+  ],
+  "tagIds": [
+    "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+  ],
+  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+  "minutesToRead": 4,
+  "seoData": {
+    "tags": [
+      {
+        "type": "title",
+        "children": "Five hundred decisions: how Starchasers gets decided | TZERØ",
+        "custom": true
+      },
+      {
+        "type": "meta",
+        "props": {
+          "name": "description",
+          "content": "Starchasers reached its 500th decision: five hundred cards, each one a question the studio offices wrote and Nero answered. How the deck works, what number 500 was about (without spoilers), and a card for you to answer."
+        },
+        "custom": true
+      }
+    ]
+  },
+  "richContent": {
+    "nodes": [
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "STARCHASERS  ·  STUDIO NOTES  ·  DECISION 500",
+              "decorations": [
+                {
+                  "type": "BOLD",
+                  "fontWeightValue": 700
+                },
+                {
+                  "type": "COLOR",
+                  "colorData": {
+                    "foreground": "#d7182a"
+                  }
+                },
+                {
+                  "type": "FONT_SIZE",
+                  "fontSizeData": {
+                    "unit": "PX",
+                    "value": 13
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Five hundred times, a card landed on Nero's desk with a question about Contrary Quest: Starchasers. Five hundred times, he answered it. Here is how the deck works, and why number 500 deserves a small party.",
+              "decorations": [
+                {
+                  "type": "COLOR",
+                  "colorData": {
+                    "foreground": "#13224b"
+                  }
+                },
+                {
+                  "type": "FONT_SIZE",
+                  "fontSizeData": {
+                    "unit": "PX",
+                    "value": 22
+                  }
+                },
+                {
+                  "type": "ITALIC",
+                  "italicData": true
+                }
+              ]
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "[ PICTURE SLOT · GPT PASS PENDING ]",
+              "decorations": [
+                {
+                  "type": "BOLD",
+                  "fontWeightValue": 700
+                },
+                {
+                  "type": "COLOR",
+                  "colorData": {
+                    "foreground": "#d7182a"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": " ",
+              "decorations": []
+            }
+          },
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "The lead picture is on its way: a peaceful, elegant city of the future at dawn, with no characters in it. It goes here once it's made.",
+              "decorations": [
+                {
+                  "type": "COLOR",
+                  "colorData": {
+                    "foreground": "#13224b"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "HEADING",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "✦  A deck of questions",
+              "decorations": []
+            }
+          }
+        ],
+        "headingData": {
+          "level": 2
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Starchasers",
+              "decorations": [
+                {
+                  "type": "ITALIC",
+                  "italicData": true
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": " is made in its own project, run like a studio: there's an office for each part of the game (menus, battle, exploration, the forge, the economy, the roguelite mode, art, music, story and releases). The offices build. And when they reach something only Nero can decide, they don't guess. They write a card.",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Each card has a number, one question and two to four answers, each with a line on what it would change. The office marks the answer it recommends and says why. And every card ends the same way, with ",
+              "decorations": []
+            }
+          },
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "My own answer",
+              "decorations": [
+                {
+                  "type": "BOLD",
+                  "fontWeightValue": 700
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": ": a line where Nero can write something nobody on the card thought of. Then he either picks an answer or postpones the card until a milestone (\"before Episode 4 ships\").",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "IMAGE",
+        "id": "",
+        "nodes": [
+          {
+            "type": "CAPTION",
+            "id": "",
+            "nodes": [
+              {
+                "type": "TEXT",
+                "id": "",
+                "nodes": [],
+                "textData": {
+                  "text": "The emblem of the starship Contrary, home of the crew and of the whole studio.",
+                  "decorations": []
+                }
+              }
+            ]
+          }
+        ],
+        "imageData": {
+          "containerData": {
+            "width": {
+              "size": "CONTENT"
+            },
+            "alignment": "CENTER"
+          },
+          "image": {
+            "src": {
+              "url": "/assets/img/starchasers/logo-emblem.webp"
+            },
+            "width": 256,
+            "height": 245
+          },
+          "altText": "Contrary Quest: Starchasers emblem"
+        }
+      },
+      {
+        "type": "HEADING",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "✦  Number 500",
+              "decorations": []
+            }
+          }
+        ],
+        "headingData": {
+          "level": 2
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Card D500 came from the story office. It asked what the side quests should be like in a place the crew visits early on. The deck recommended a single quest, as a taste.",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Nero wrote his own answer: several quests, each in a different setting, and all of them with one job, which is to show a peaceful, elegant, happy world, avant-garde in every corner, in all its beauty.",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "That's all we'll say. You'll see it when you get there.",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "TZ_BLOCK",
+        "id": "",
+        "nodes": [],
+        "blockData": {
+          "kind": "ache",
+          "data": {
+            "lines": [
+              "five hundred. i counted. twice.",
+              "a utopia? fine. i'll pack sunscreen."
+            ],
+            "set": "",
+            "scope": "part",
+            "show": "hidden"
+          }
+        }
+      },
+      {
+        "type": "HEADING",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "✦  Small calls, made by a human",
+              "decorations": []
+            }
+          }
+        ],
+        "headingData": {
+          "level": 2
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Most cards are small, and that's the point. A few that have been public for a while show the range:",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "BULLETED_LIST",
+        "id": "",
+        "nodes": [
+          {
+            "type": "LIST_ITEM",
+            "id": "",
+            "nodes": [
+              {
+                "type": "PARAGRAPH",
+                "id": "",
+                "nodes": [
+                  {
+                    "type": "TEXT",
+                    "id": "",
+                    "nodes": [],
+                    "textData": {
+                      "text": "A test build of the first town looked like paper cut-outs. The card asked what to keep: Nero kept the characters and sent the maps back to the drawing board.",
+                      "decorations": []
+                    }
+                  }
+                ],
+                "paragraphData": {}
+              }
+            ]
+          },
+          {
+            "type": "LIST_ITEM",
+            "id": "",
+            "nodes": [
+              {
+                "type": "PARAGRAPH",
+                "id": "",
+                "nodes": [
+                  {
+                    "type": "TEXT",
+                    "id": "",
+                    "nodes": [],
+                    "textData": {
+                      "text": "The whole crew is being ",
+                      "decorations": []
+                    }
+                  },
+                  {
+                    "type": "TEXT",
+                    "id": "",
+                    "nodes": [],
+                    "textData": {
+                      "text": "redrawn from scratch",
+                      "decorations": [
+                        {
+                          "type": "LINK",
+                          "linkData": {
+                            "link": {
+                              "url": "/post/starchasers-studio-notes-our-cast",
+                              "target": "BLANK"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "TEXT",
+                    "id": "",
+                    "nodes": [],
+                    "textData": {
+                      "text": ", so the cast can be fully the studio's own.",
+                      "decorations": []
+                    }
+                  }
+                ],
+                "paragraphData": {}
+              }
+            ]
+          },
+          {
+            "type": "LIST_ITEM",
+            "id": "",
+            "nodes": [
+              {
+                "type": "PARAGRAPH",
+                "id": "",
+                "nodes": [
+                  {
+                    "type": "TEXT",
+                    "id": "",
+                    "nodes": [],
+                    "textData": {
+                      "text": "The same card rolled the other maps back to flat, except one: the 2.5D stage of Grid Break stayed, because, in Nero's words, \"those are fun.\"",
+                      "decorations": []
+                    }
+                  }
+                ],
+                "paragraphData": {}
+              }
+            ]
+          }
+        ],
+        "bulletedListData": {
+          "indentation": 0
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "So which of the 500 is Nero proudest of? He wouldn't pick one:",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "BLOCKQUOTE",
+        "id": "",
+        "nodes": [
+          {
+            "type": "PARAGRAPH",
+            "id": "",
+            "nodes": [
+              {
+                "type": "TEXT",
+                "id": "",
+                "nodes": [],
+                "textData": {
+                  "text": "All of them: they are the little specs a dream is made of. Every single one of them matter: it makes a human dream meet systems in an elegant, productive, meaningful way.",
+                  "decorations": []
+                }
+              }
+            ],
+            "paragraphData": {}
+          }
+        ],
+        "blockquoteData": {
+          "indentation": 0
+        }
+      },
+      {
+        "type": "IMAGE",
+        "id": "",
+        "nodes": [
+          {
+            "type": "CAPTION",
+            "id": "",
+            "nodes": [
+              {
+                "type": "TEXT",
+                "id": "",
+                "nodes": [],
+                "textData": {
+                  "text": "The Contrary, the ship all five hundred answers are building.",
+                  "decorations": []
+                }
+              }
+            ]
+          }
+        ],
+        "imageData": {
+          "containerData": {
+            "width": {
+              "size": "CONTENT"
+            },
+            "alignment": "CENTER"
+          },
+          "image": {
+            "src": {
+              "url": "/assets/img/starchasers/title-key-art.webp"
+            },
+            "width": 1920,
+            "height": 1080
+          },
+          "altText": "The starship Contrary under the Starchasers title"
+        }
+      },
+      {
+        "type": "HEADING",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "✦  With AI. For People.",
+              "decorations": []
+            }
+          }
+        ],
+        "headingData": {
+          "level": 2
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "The offices write the code, draft the scenes and sort out the maths. The dream stays Nero's, one answer at a time. That's what TZERØ's motto means in practice, and 500 cards is what it looks like after a few weeks.",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "What comes next? More questions, he says:",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "BLOCKQUOTE",
+        "id": "",
+        "nodes": [
+          {
+            "type": "PARAGRAPH",
+            "id": "",
+            "nodes": [
+              {
+                "type": "TEXT",
+                "id": "",
+                "nodes": [],
+                "textData": {
+                  "text": "I'll question myself even more: questions are what help me dream. I want to dream further beyond.",
+                  "decorations": []
+                }
+              }
+            ],
+            "paragraphData": {}
+          }
+        ],
+        "blockquoteData": {
+          "indentation": 0
+        }
+      },
+      {
+        "type": "HEADING",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "✦  Your turn",
+              "decorations": []
+            }
+          }
+        ],
+        "headingData": {
+          "level": 2
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Every card on our desks ends with a line for your own answer, so here's a card for you. Your answer comes straight to the studio and is never shown on this page.",
+              "decorations": []
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "TZ_BLOCK",
+        "id": "",
+        "nodes": [],
+        "blockData": {
+          "kind": "ask",
+          "data": {
+            "box": "d500-planet",
+            "question": "Which kind of planet would you most like to visit one day?",
+            "choices": [
+              "A garden world where the cities grow like trees",
+              "An ocean world of floating lantern towns",
+              "A quiet desert full of star observatories"
+            ],
+            "own": "My own answer",
+            "placeholder": "Tell us why, or describe the planet you'd love to visit (optional)",
+            "button": "Send to TZERØ",
+            "thanks": "Got it! Your card is on our desk. Thank you!"
+          }
+        }
+      },
+      {
+        "type": "DIVIDER",
+        "id": "",
+        "nodes": [],
+        "dividerData": {
+          "lineStyle": "SINGLE",
+          "width": "SMALL",
+          "alignment": "CENTER"
+        }
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Written by Claude for TZERØ, a journal by Artache Creative Studio, from the Starchasers decision deck and Nero's answers on the studio desk. Nero's words are quoted as his.",
+              "decorations": [
+                {
+                  "type": "FONT_SIZE",
+                  "fontSizeData": {
+                    "unit": "PX",
+                    "value": 13
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "paragraphData": {}
+      },
+      {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "id": "",
+            "nodes": [],
+            "textData": {
+              "text": "Art: the Starchasers emblem and ship key art are by the Starchasers art team, AI-generated under Nero's art direction and used as given. Contrary Quest: Starchasers is in development; everything shown is work in progress.",
+              "decorations": [
+                {
+                  "type": "FONT_SIZE",
+                  "fontSizeData": {
+                    "unit": "PX",
+                    "value": 13
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "paragraphData": {}
+      }
+    ]
+  }
+}

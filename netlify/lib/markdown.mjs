@@ -200,7 +200,7 @@ ache: hey. you found the story bit.        a line: id: text   (": text" = narrat
 :::gallery
 /a.webp | what it shows
 :::
-:::ask box=d500 hint="…" button="Send to TZERØ" thanks="…"   reader's choice: readers pick one, add a line, Send
+:::ask box=d500 own="My own answer" hint="…" button="Send to TZERØ" thanks="…"   reader's choice: readers pick one, add a line, Send
 Where should the next quest take you?      the question, then three choices
 - A sky garden
 - A quiet library city
@@ -227,7 +227,7 @@ const READ = {
     const choices = body.filter(l => /^[-*](\s|$)/.test(l)).map(l => l.replace(/^[-*]\s*/, '').slice(0, 120)).slice(0, 3);
     while (choices.length < 3) choices.push('');
     return tzb('ask', { box: /^[a-z0-9][a-z0-9-]{0,39}$/.test(a.box || '') ? a.box : 'ask', question: body.filter(l => !/^[-*](\s|$)/.test(l)).join(' ').slice(0, 200),
-      choices, placeholder: a.hint || '', button: a.button || 'Send to TZERØ', thanks: a.thanks || 'Got it! Thank you for writing to us.' });
+      choices, own: a.own || '', placeholder: a.hint || '', button: a.button || 'Send to TZERØ', thanks: a.thanks || 'Got it! Thank you for writing to us.' });
   },
   vn: (a, body) => {
     const d = { title: a.title || '', bg: a.bg || '', cast: [], scenes: [], start: '' };
@@ -266,7 +266,7 @@ export function noteMarkdown(n) {
   try { const back = toRicos(s).ache; return same(back, n) ? s : '' } catch (e) { return '' }
 }
 const WRITE = {
-  ask: d => ':::ask box=' + d.box + (d.placeholder ? ' hint=' + q(d.placeholder) : '') + ' button=' + q(d.button || '') + ' thanks=' + q(d.thanks || '') + '\n' + (d.question || '') + '\n' + (d.choices || []).map(c => '- ' + c).join('\n') + '\n:::',
+  ask: d => ':::ask box=' + d.box + (d.own ? ' own=' + q(d.own) : '') + (d.placeholder ? ' hint=' + q(d.placeholder) : '') + ' button=' + q(d.button || '') + ' thanks=' + q(d.thanks || '') + '\n' + (d.question || '') + '\n' + (d.choices || []).map(c => '- ' + c).join('\n') + '\n:::',
   cards: d => ':::cards\n' + d.cards.map(c => [c.title, c.rarity, c.img, c.back].join(' | ')).join('\n') + '\n:::',
   compare: d => ':::compare' + (d.caption ? ' caption=' + q(d.caption) : '') + (d.start !== 50 ? ' start=' + d.start : '') + '\nbefore: ' + d.before + ' | ' + d.labelBefore + '\nafter: ' + d.after + ' | ' + d.labelAfter + '\n:::',
   slides: d => ':::slides\n' + d.slides.map(x => [x.img, x.label, (x.red ? '!' : '') + x.who, (x.quote ? '~' : '') + x.text].join(' | ')).join('\n') + '\n:::',

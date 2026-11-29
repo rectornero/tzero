@@ -1,6 +1,6 @@
 /* Reader letters: what readers send from a "reader's choice" box in an article (TZ_BLOCK kind "ask", drawn by
    assets/js/blocks.js). Nero's idea, 2026-11-25: three choices, a line of their own, and Send (to us).
-   POST   /api/letters  { post, box, choice: 0..2 | -1, label?, text?, question? }  -> { ok }   (anyone, rate-limited)
+   POST   /api/letters  { post, box, choice: 0..3 | -1 (3 = the fourth, "My own answer"), label?, text?, question? }  -> { ok }   (anyone, rate-limited)
    GET    /api/letters?limit=200                                -> { letters } newest first  (Nero, admins, Claude's key)
    DELETE /api/letters/<id>                                     -> { ok }                   (Nero and admins)
    One Blobs entry per letter (store "reader-letters", key l/<time>-<random>), so two letters never overwrite each
@@ -26,7 +26,7 @@ export async function handle(req, { letters, auth }) {
     if (!b || typeof b !== 'object') return json({ error: 'body' }, 400);
     if (b.website) return json({ ok: true }); // the hidden field only a bot fills in
     const post = clip(b.post, 80), box = clip(b.box, 40);
-    const choice = Number.isInteger(b.choice) && b.choice >= -1 && b.choice <= 2 ? b.choice : -1;
+    const choice = Number.isInteger(b.choice) && b.choice >= -1 && b.choice <= 3 ? b.choice : -1;
     const text = clip(b.text, 600);
     if (!SLUG.test(post) || !BOX.test(box)) return json({ error: 'where' }, 400);
     if (choice < 0 && !text) return json({ error: 'Pick one or write a line first' }, 400);
