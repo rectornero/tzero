@@ -52,6 +52,11 @@ burned almost a whole month.
   month at 1,000 letters. Never poll it.
 - Ache's lines for parts of an article: the "✦ Ache's lines" button in `/admin`, or `:::ache` in TZ Markdown / the
   `ache` command. Stored as a `TZ_BLOCK` of kind `ache` under the part it belongs to (drawn by `blocks.js`).
+- Everything is editable without a deploy (Nero, 2026-11-13, built 2026-11-29): old articles open from "On the site" in
+  `/admin` (first save imports the deployed `/post-data/<slug>.json` into Blobs, keeping byline, dates, tags and Ache's
+  note; `/api/site` lists them in `posts` so their frozen pages load the edit), and hand-written pages are edited at
+  `/admin/pages` (edits keyed by the deployed text, `netlify/lib/pages.mjs`, served in `/api/site/<page>`, still one
+  request per view). Text a page's script draws is not editable there; keep important page text as static HTML.
 - An article's game world is its top-level `world` key (a key of `assets/worlds.json`, owned by the redesign);
   the editor's "World" picker and the AI desk's `world` field set it.
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its
