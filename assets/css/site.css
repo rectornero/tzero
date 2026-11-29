@@ -220,3 +220,4 @@ body.lowbat,body.lowbat *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 .tz-rest p{margin:0 0 18px}
 .tz-rest .tz-rest-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red,#d7182a)}
 @media (max-width:640px){.tz-rest{margin:8vh 16px}}
+body.grab-ache,body.grab-ache *{cursor:pointer!important}

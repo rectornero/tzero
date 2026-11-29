@@ -356,7 +356,7 @@ function bindTilt(scope){scope.querySelectorAll('.tilt:not([data-tilt])').forEac
 bindTilt(document);
 
 /* floating red thread: no gravity, desk friction */
-const tc=document.getElementById('thread'),tx_=tc.getContext('2d');let N=38;const seg=13;let scene=null,newsStage=0;let therapy=false,tears=[],lastMove=0;let home=false,sleeping=false;let stake=null;let spin=0,squash=0,blinkT=3,sass=0,dodgeCool=0;let pts=[],hx=null,hy=null,thA=1,lastActive=0,bat={st:'ok',next:45+Math.random()*30};
+const tc=document.getElementById('thread'),tx_=tc.getContext('2d');let N=38;const seg=13;let scene=null,newsStage=0;let therapy=false,tears=[],lastMove=0;let home=false,sleeping=false;let stake=null;let spin=0,squash=0,blinkT=3,sass=0,dodgeCool=0;let pts=[],hx=null,hy=null,thA=0,lastActive=0,bat={st:'ok',next:45+Math.random()*30};
 /* phones have no cursor for the thread to power: there Ache is a little free star that rests in the bottom corner and visits things on screen */
 let TOUCH=matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(pointer:fine)').matches);
 /* some phones report a fine pointer: trust the real input instead (a finger switches to phone mode, a moving mouse back) */
@@ -385,13 +385,23 @@ function seek(){if(scene){const tl=pts[N-1];let tx,ty;
   else{tx=(hx??innerWidth/2)-46;ty=(hy??innerHeight/2)-34;if(Math.hypot(tl.x-tx,tl.y-ty)<26){scene.talkPos={x:tx,y:ty};talkScene()}}
   if(scene.mode==='mouse'){dim.style.setProperty('--sx',(hx??innerWidth/2)+'px');dim.style.setProperty('--sy',(hy??innerHeight/2)+'px')}
   const k=scene.mode==='rampage'?.22:.12;tl.x+=(tx-tl.x)*k;tl.y+=(ty-tl.y)*k;return}
-  if(therapy&&!caught&&hx!==null){const tl=pts[N-1],tx=hx-46,ty=hy-34;tl.x+=(tx-tl.x)*.08;tl.y+=(ty-tl.y)*.08;if(Math.hypot(tl.x-tx,tl.y-ty)<24)openTherapy(tl.x,tl.y);return}if(home){const sp=slotPos(),tl=pts[N-1];tl.x+=(sp.x-tl.x)*.2;tl.y+=(sp.y-tl.y)*.2;pts[0].x+=(sp.x-pts[0].x)*.2;pts[0].y+=(sp.y-pts[0].y)*.2;if(!sleeping&&Math.hypot(tl.x-sp.x,tl.y-sp.y)<8&&Math.hypot(pts[0].x-sp.x,pts[0].y-sp.y)<8){sleeping=true;slot.classList.add('full');say.classList.remove('on')}return}if(caught){flee=null;daze=0;const tl=pts[N-1];tl.x+=(caught.x-tl.x)*.25;tl.y+=(caught.y-tl.y)*.25;return}if(flee){fleeStep();return}if(!target||tt>until||!document.contains(target))pick();if(!target)return;
+  if(therapy&&!caught&&hx!==null){const tl=pts[N-1],tx=hx-46,ty=hy-34;tl.x+=(tx-tl.x)*.08;tl.y+=(ty-tl.y)*.08;if(Math.hypot(tl.x-tx,tl.y-ty)<24)openTherapy(tl.x,tl.y);return}if(home){const sp=slotPos(),tl=pts[N-1];tl.x+=(sp.x-tl.x)*.2;tl.y+=(sp.y-tl.y)*.2;pts[0].x+=(sp.x-pts[0].x)*.2;pts[0].y+=(sp.y-pts[0].y)*.2;if(!sleeping&&Math.hypot(tl.x-sp.x,tl.y-sp.y)<8&&Math.hypot(pts[0].x-sp.x,pts[0].y-sp.y)<8){sleeping=true;slot.classList.add('full');say.classList.remove('on')}return}if(caught){flee=null;daze=0;const tl=pts[N-1];tl.x+=(caught.x-tl.x)*.25;tl.y+=(caught.y-tl.y)*.25;return}if(flee){fleeStep();return}if(visitArrow())return;if(!target||tt>until||!document.contains(target))pick();if(!target)return;
   if(TOUCH&&said===target&&performance.now()>sayEnd){const tl=pts[N-1],dx=innerWidth-40,dy=innerHeight-56+Math.sin(tt*2)*4;tl.x+=(dx-tl.x)*.05;tl.y+=(dy-tl.y)*.05;return}
   const b=target.getBoundingClientRect(),tx=b.left+b.width*.5,ty=b.top+Math.min(b.height*.3,60),tl=pts[N-1],dx=tx-tl.x,dy=ty-tl.y,d=Math.hypot(dx,dy);
   tl.x+=dx*.035;tl.y+=dy*.035;
   if(d<70&&NEWS&&target.dataset.say===NEWS.key&&!caught&&!scene&&newsStage<2){if(newsStage===0){startScene(target);return}newsStage=2;said=target;until=tt+1.6;setMood('sad',10);fsay("I'm okay now. mostly. go read it, it's a good article. a GREAT article. a good one.",2600);return}
   if(d<70&&said!==target&&tt>cool&&!caught){said=target;const ms=speak(nextLine(['artache','studio','motto','cover','devlog'].includes(target.dataset.say)&&Math.random()<.5?'proud':target.dataset.say),1);if(ms){cool=tt+ms/1000+4;until=Math.max(until,tt+ms/1000+1.5)}}}
 addEventListener('scroll',()=>{if(target&&target.getBoundingClientRect().bottom<0)pick()},{passive:true});
+/* curious about the arrow (Nero, 2026-11-28): with no thread showing, when the arrow rests for a few seconds Ache drifts over,
+   hovers next to where it rests and says something to it. He stays put a few seconds and doesn't dodge: the easy moment to catch him. */
+let visit=null,visitCool=6;
+function visitArrow(){if(TOUCH||hx===null||thA>.5||therapy){visit=null;return false}
+  if(!visit){if(tt<visitCool||performance.now()-lastMove<3500||performance.now()<sayEnd)return false;visit={t:tt,said:false,x:Math.max(30,hx-34),y:Math.max(90,hy-26)}}
+  const tl=pts[N-1],tx=visit.x,ty=visit.y;tl.x+=(tx-tl.x)*.06;tl.y+=(ty-tl.y)*.06+Math.sin(tt*3)*.3;
+  if(!visit.said&&Math.hypot(tl.x-tx,tl.y-ty)<20){visit.said=true;visit.t=tt;const ms=speak(nextLine('arrow'),1);visit.end=tt+Math.max(6,(ms||0)/1000+2)}
+  if(visit.said&&tt>visit.end){visit=null;visitCool=tt+25+Math.random()*20;pick();return false}
+  if(tt-visit.t>14){visit=null;visitCool=tt+25;return false}
+  return true}
 
 /* 100+ lines per item, shuffled; no repeats until the whole bag is used */
 /* Ache's lines: lines.json, with the sets Nero changed in the script editor (/admin/lines) laid on top. Sets that live
@@ -399,7 +409,7 @@ addEventListener('scroll',()=>{if(target&&target.getBoundingClientRect().bottom<
    L(key, default) is a set to pick from; LF(key, default) is a fixed set where each place keeps its own line. */
 let LINES={};Promise.all([fetch('/assets/lines.json').then(r=>r.json()),window.TZSITE]).then(([d,o])=>{LINES=Object.assign(d,o&&o.lines||{});for(const k in bags)delete bags[k]}).catch(()=>{});const bags={};
 const L=(k,d)=>{const a=LINES[k];return Array.isArray(a)&&a.length?a:d},LF=(k,d)=>{const a=LINES[k];return d.map((x,i)=>Array.isArray(a)&&typeof a[i]==='string'&&a[i].trim()?a[i]:x)},anyOf=a=>a[Math.floor(Math.random()*a.length)];
-const XLINES={'season-thread':['AI opens paths. You pick one. I approve. Usually.','see the red line? that\'s you. choosing. very human of you','blue is the machine guessing. red is a person deciding. I\'m red. obviously','With AI. For People. I\'m the "people" part. the best part','click anywhere. paths open. one of them is yours']};function nextLine(k){const L=LINES[k]||XLINES[k];if(!L||!L.length)return '';if(!bags[k]||!bags[k].length){bags[k]=L.slice();for(let i=bags[k].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bags[k][i],bags[k][j]]=[bags[k][j],bags[k][i]]}}return bags[k].pop()}
+const XLINES={'arrow':['hey, arrow. you okay? you stopped moving','psst. arrow. blink twice if the reader is still there','so THIS is what pushes me around all day. you\'re smaller up close','I\'m not lost. I came to check on you. as the manager','arrow, buddy, take a break. but not a long one','you look tired. want me to read this page for you? no? fine','is it nice, being pointy? I\'m pointy too. five times','you can click me, you know. I\'m right here. I won\'t run. probably'],'season-thread':['AI opens paths. You pick one. I approve. Usually.','see the red line? that\'s you. choosing. very human of you','blue is the machine guessing. red is a person deciding. I\'m red. obviously','With AI. For People. I\'m the "people" part. the best part','click anywhere. paths open. one of them is yours']};function nextLine(k){const L=LINES[k]||XLINES[k];if(!L||!L.length)return '';if(!bags[k]||!bags[k].length){bags[k]=L.slice();for(let i=bags[k].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bags[k][i],bags[k][j]]=[bags[k][j],bags[k][i]]}}return bags[k].pop()}
 /* catch the critter and talk to it */
 let caught=null;const chat=document.createElement('div');chat.className='chat';chat.hidden=true;document.body.appendChild(chat);
 const secrets=['the 9th floor has a 10th floor. probably','I was drawn with AI help, then fixed by people','every season I change clothes. try the Skin button','click the sky. it does things','I\'ve read all 158 old letters','the Ø is my cousin','my full name is Redache. Ache for short','Nero named me. I pretend I picked it','TZERØ means the moment things start','the Ø on the front page is a portal. poke it','Nero plays with me like a cat. I pretend not to notice','I don\'t sleep. I coil','I steal one pixel from every page. nobody noticed','I\'m why the cursor glows. you\'re welcome','I could dodge every click. I\'m just nice'];let si=0;
@@ -419,15 +429,19 @@ function menu(text){talk(text,[['Who are you?',()=>talk("A four-point star on a 
 const back=[['Back',()=>menu('What else?')],['Bye!',()=>{talk('See you around!',[]);setTimeout(release,1000)}]];
 function resize(dn){const n=Math.max(20,Math.min(62,N+dn));while(N<n){const l=pts[N-1];pts.push({x:l.x,y:l.y,px:l.x,py:l.y});N++}while(N>n){pts.pop();N--}}
 function release(){caught=null;therapy=false;chat.hidden=true;pick()}
-addEventListener('click',e=>{if(fight||home||scene)return;const tl=pts[N-1],dc=Math.hypot(e.clientX-tl.x,e.clientY-tl.y);if(!caught&&dc>=26&&dc<80)setMood('smug',3);if(!caught&&dc<26){e.stopImmediatePropagation();e.preventDefault();sfx('catch');
+/* catching: with no thread showing (the usual state since 2026-11-28) Ache is easier to catch: a wider grab area around him */
+const grabR=()=>thA<.5?46:26;
+addEventListener('click',e=>{if(fight||home||scene)return;const tl=pts[N-1],dc=Math.hypot(e.clientX-tl.x,e.clientY-tl.y),gr=grabR();if(!caught&&dc>=gr&&dc<gr+54)setMood('smug',3);if(!caught&&dc<gr){e.stopImmediatePropagation();e.preventDefault();sfx('catch');
   caught={x:Math.min(Math.max(e.clientX,40),innerWidth-40),y:Math.min(Math.max(e.clientY,120),innerHeight-40)};say.classList.remove('on');
   chat.hidden=false;chat.style.left=Math.min(caught.x+18,innerWidth-300)+'px';chat.style.top=Math.max(caught.y-20,70)+'px';
   menu(anyOf(L('chat-caught',CAUGHT))+' What\'s up?')}
   else if(caught&&!e.target.closest('.chat')){e.stopImmediatePropagation();release()}},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&caught)release()});
+/* a hand cursor over Ache says he can be caught */
+addEventListener('pointermove',e=>{const tl=pts[N-1],on=!TOUCH&&!fight&&!home&&!scene&&!caught&&Math.hypot(e.clientX-tl.x,e.clientY-tl.y)<grabR();document.body.classList.toggle('grab-ache',on)},{passive:true});
 
-addEventListener('pointermove',e=>{if(TOUCH||fight||home||scene||caught||tt<dodgeCool)return;const tl=pts[N-1],d=Math.hypot(e.clientX-tl.x,e.clientY-tl.y);
-  if(d<60&&!flee&&Math.random()<.35){dodgeCool=tt+5;const ax=tl.x-e.clientX,ay=tl.y-e.clientY,n=Math.hypot(ax,ay)||1;flee={ph:'run',t:0,dx:ax/n,dy:ay/n};sass=1.2}});
+addEventListener('pointermove',e=>{if(TOUCH||fight||home||scene||caught||visit||tt<dodgeCool)return;const tl=pts[N-1],d=Math.hypot(e.clientX-tl.x,e.clientY-tl.y);
+  if(d<60&&!flee&&Math.random()<(thA<.5?.12:.35)){dodgeCool=tt+(thA<.5?9:5);const ax=tl.x-e.clientX,ay=tl.y-e.clientY,n=Math.hypot(ax,ay)||1;flee={ph:'run',t:0,dx:ax/n,dy:ay/n};sass=1.2}});
 /* moods change Ache's body. Default is the pointy, annoying star; 'satisfied' (treats, pats, winning a fight) puffs him up into a chubby soft star for a while.
    Add a mood here and call setMood(name, seconds) wherever it should start */
 /* body: inner = how fat the star is, round = soft points, eye/pupil sizes, shade = 3D shading, lid = how far the eyelid drops, dark = duller red, droop = sags down */
@@ -447,12 +461,12 @@ function starPath(g,R){const pts=[];for(let k=0;k<8;k++){const r=k%2?R*body.inne
   g.beginPath();if(body.round<.02){pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();return}
   const m=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
   for(let i=0;i<8;i++){const p=pts[i],t=i%2?body.round*.5:body.round*.32,a=m(p,pts[(i+7)%8],t),b=m(p,pts[(i+1)%8],t);i?g.lineTo(...a):g.moveTo(...a);g.quadraticCurveTo(...p,...b)}g.closePath()}
-/* the dodge: he runs off, trips on his own thread, lies there a moment, gets up */
+/* the dodge: he runs off; if his thread is showing he trips on it, lies there a moment, gets up (no thread, no trip: Nero 2026-11-28) */
 let flee=null,daze=0;
 function fleeStep(){const tl=pts[N-1],f=flee;f.t+=.016;
   if(f.ph==='run'){const sp=9*Math.max(.35,1-f.t/1.1);f.dx+=(Math.random()-.5)*.08;f.dy+=(Math.random()-.5)*.08;const n=Math.hypot(f.dx,f.dy)||1;f.dx/=n;f.dy/=n;
     if(tl.x<30||tl.x>innerWidth-30)f.dx=-f.dx;if(tl.y<80||tl.y>innerHeight-30)f.dy=-f.dy;tl.x+=f.dx*sp;tl.y+=f.dy*sp+Math.sin(f.t*22)*1.5;
-    if(f.t>1.1){f.ph='trip';f.t=0;sfx('hurt');speak(nextLine('trip')||nextLine('sass'),2)}}
+    if(f.t>1.1){if(thA>.5){f.ph='trip';f.t=0;sfx('hurt');speak(nextLine('trip')||nextLine('sass'),2)}else{flee=null;speak(nextLine('sass'),2)}}}
   else if(f.ph==='trip'){const k=Math.min(1,f.t/.35);daze=k;tl.x+=f.dx*3*(1-k);tl.y+=(1-k)*2+(k<1?1.5:0);if(f.t>.35){f.ph='down';f.t=0}}
   else if(f.ph==='down'){daze=1;if(f.t<.02)setMood('dazed',1.6);if(f.t>1.4){f.ph='up';f.t=0}}
   else{daze=Math.max(0,1-f.t/.5);tl.y-=1.2*(1-f.t/.5);if(f.t>.5){flee=null;daze=0}}}
@@ -580,14 +594,18 @@ let floopOn=false;function floop(){if(!fight){floopOn=false;return}fightStep();r
 const slot=document.getElementById('slot');
 function slotPos(){const b=slot.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2}}
 const sleepLines=['five more minutes…','zzz… four points… zzz','I was NOT asleep','ugh, daylight','*yawns in red*','I dreamt I won the fight','who woke the star?'];let sli2=0;
-function goSleep(){if(fight)return;sfx('sleep');caught=null;chat.hidden=true;stake=null;home=true;slot.setAttribute('aria-label','Wake Ache up');fsay('Bedtime? Fine. Don\'t touch my thread.',1600,3);try{localStorage.setItem('ache-asleep','1')}catch(e){}}
-function wakeAche(){sfx('wake');const sp=slotPos();home=false;sleeping=false;slot.classList.remove('full');slot.setAttribute('aria-label','Put Ache to sleep');pts.forEach(q=>{q.x=q.px=sp.x;q.y=q.py=sp.y});pick();setMood('sleepy',7);
-  setTimeout(()=>fsay(L('sleep',sleepLines)[sli2++%L('sleep',sleepLines).length],1800,3),400);try{localStorage.removeItem('ache-asleep')}catch(e){}}
+function goSleep(){if(fight)return;sfx('sleep');caught=null;chat.hidden=true;stake=null;home=true;bedLabel();fsay('Bedtime? Fine. Don\'t touch my thread.',1600,3);try{localStorage.removeItem('ache-awake')}catch(e){}}
+function wakeAche(){sfx('wake');const sp=slotPos();home=false;sleeping=false;slot.classList.remove('full');bedLabel();pts.forEach(q=>{q.x=q.px=sp.x;q.y=q.py=sp.y});pick();setMood('sleepy',7);
+  setTimeout(()=>fsay(L('sleep',sleepLines)[sli2++%L('sleep',sleepLines).length],1800,3),400);try{localStorage.setItem('ache-awake','1');localStorage.removeItem('ache-asleep')}catch(e){}}
 slot.addEventListener('click',e=>{e.stopPropagation();home?wakeAche():goSleep()});
-try{if(localStorage.getItem('ache-asleep')){home=true;sleeping=true;slot.classList.add('full');slot.setAttribute('aria-label','Wake Ache up')}}catch(e){}
-/* calm reading (2026-11-11 redesign): on articles Ache naps in his bed so the words get the page; a tap on the bed wakes him for the rest of the visit */
-try{if(/^\/(post|p)\//.test(location.pathname)&&!sessionStorage.getItem('ache-reading-awake')&&!home){home=true;sleeping=true;slot.classList.add('full');slot.setAttribute('aria-label','Wake Ache up');slot.title='Ache naps while you read. Tap to wake him'}}catch(e){}
-slot.addEventListener('click',()=>{try{home?sessionStorage.removeItem('ache-reading-awake'):sessionStorage.setItem('ache-reading-awake','1')}catch(e){}});
+/* opt-in (Nero, 2026-11-17): Ache and his red thread start docked (asleep in the bed) on every page. The reader switches him on
+   with "Ache's thread" in page settings or a click on the bed; the choice is remembered on this browser until they switch him off. */
+/* the specific option: "Ache's thread: Off / On" in page settings (the bed in the header does the same) */
+const ACHEBTN=(()=>{const pop=document.querySelector('.tweaks-pop');if(!pop)return null;const b=document.createElement('button');b.className='skin';b.id='ache-toggle';b.type='button';
+  b.addEventListener('click',e=>{e.stopPropagation();home?wakeAche():goSleep()});const sm=pop.querySelector(':scope>small');sm?pop.insertBefore(b,sm):pop.appendChild(b);return b})();
+function bedLabel(){const t=home?'Ache is docked. Click to switch on Ache and his red thread':'Dock Ache and switch his thread off';slot.setAttribute('aria-label',t);slot.title=t;
+  if(ACHEBTN){ACHEBTN.textContent=home?'Ache: Off':'Ache: On';ACHEBTN.setAttribute('aria-pressed',home?'false':'true');ACHEBTN.title=home?'Switch on Ache, the red star that follows your arrow':'Dock Ache in the header'}}
+{let awake=false;try{awake=localStorage.getItem('ache-awake')==='1'}catch(e){}if(!awake){home=true;sleeping=true;slot.classList.add('full')}bedLabel()}
 
 /* Ache can't help bragging about its home studio, then correcting itself */
 let lastScroll=0;addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
@@ -670,12 +688,13 @@ function acheLoop(){if(fight||sleeping){tx_.clearRect(0,0,tc.width,tc.height);tt
   for(let k=0;k<5;k++)for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d<=seg)continue;const df=(d-seg)/d;
     if(i===1&&!(scene&&scene.detached)){b.x-=dx*df;b.y-=dy*df}else{a.x+=dx*df*.5;a.y+=dy*df*.5;b.x-=dx*df*.5;b.y-=dy*df*.5}}
   const g=tx_;g.clearRect(0,0,tc.width,tc.height);g.lineCap=g.lineJoin='round';
-  /* the thread is a lot to look at: after 20 quiet seconds it fades into 'arrow wifi' (signal arcs from Ache toward the arrow) and comes back for catching, staking, sleep and scenes */
-  if(caught||stake||scene||therapy||home)lastActive=tt;thA+=((tt-lastActive<20?1:0)-thA)*.03;const tl0=pts[N-1];
-  if(!TOUCH&&thA<.98&&hx!==null){const a=Math.atan2(hy-tl0.y,hx-tl0.x);g.lineWidth=1.8*dpr;
-    for(let k=0;k<3;k++){const ph=((tt*1.2+k/3)%1);g.strokeStyle=`rgba(215,24,42,${(1-thA)*.75*(1-ph)})`;g.beginPath();g.arc(tl0.x*dpr,tl0.y*dpr,(16+ph*22)*dpr,a-.55,a+.55);g.stroke()}}
+  /* the thread is a lot to look at (Nero, 2026-11-28): even with Ache on it stays hidden and only shows while you've caught him
+     (his options menu) or staked him to the page. Before that it showed by default and faded after 20 quiet seconds.
+     The 'arrow wifi' arcs and the low-battery spark that rode on them are off since 2026-11-17 (Nero: too distracting); WIFI=true brings them back. */
+  const WIFI=false;
+  thA+=((caught||stake?1:0)-thA)*.08;const tl0=pts[N-1];
   /* low battery: now and then the arrow goes dark and Ache sends a spark over the wifi to recharge it (desktop only) */
-  if(!TOUCH&&thA<.1&&hx!==null&&!fight&&!scene&&!caught&&!stake&&!home&&!still){
+  if(WIFI&&!TOUCH&&thA<.1&&hx!==null&&!fight&&!scene&&!caught&&!stake&&!home&&!still){
     if(bat.st==='ok'&&tt>bat.next){bat.st='low';bat.t=tt;document.body.classList.add('lowbat');speak(nextLine('recharge'),1)}
     else if(bat.st==='low'&&tt-bat.t>1.6){bat.st='spark';bat.x=tl0.x;bat.y=tl0.y;sfx('drop')}
     else if(bat.st==='spark'){bat.x+=(hx-bat.x)*.16;bat.y+=(hy-bat.y)*.16;g.fillStyle='#fff6cf';g.shadowColor='#ffcf7a';g.shadowBlur=14*dpr;g.beginPath();g.arc(bat.x*dpr,bat.y*dpr,4*dpr,0,7);g.fill();g.shadowBlur=0;
