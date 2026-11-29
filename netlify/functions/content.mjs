@@ -291,7 +291,9 @@ export async function handle(req, { store, media, auth, purge = async (tags = ['
     if (imported) {
       clean.imported = true;
       for (const k of ['id', 'url', 'ache']) if (clean[k] == null && prev[k] != null) clean[k] = prev[k];
-    } else delete clean.imported;
+      // the next-gen notes (Then and now, stamps, margin notes) come from the deployed copy, never from the editor
+      if (prev.ng) clean.ng = prev.ng; else delete clean.ng;
+    } else { delete clean.imported; delete clean.ng }
     // The byline. Claude signs as Claude; collaborators as themselves; Nero and admins pick "self" or Claude, and
     // anything else keeps the byline an article already has (an admin fixing someone else's piece).
     const sign = post.memberId;

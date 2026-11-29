@@ -1,5 +1,5 @@
 /* Games (/games, /games/<key>): one room per game, by genre. Light pages; each room takes its game's colour (--acc). */
-.games{max-width:1180px;margin:0 auto;padding-bottom:40px}.gm-top{padding-bottom:0}.gm-top+.games .gm-head{display:none}
+.games{max-width:1180px;margin:0 auto;padding-bottom:40px}.gm-intro{padding-bottom:0}
 .gm-head{margin:8px 0 26px}
 .gm-head .kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0}
 .gm-head h1{font:800 clamp(44px,7vw,84px)/.95 var(--display);letter-spacing:-.04em;margin:.1em 0 .15em;color:var(--ink)}
@@ -89,3 +89,18 @@
   .gm-list{grid-template-columns:1fr}
 }
 .games section{padding:0}.games .gm-sec,.games .gm-start{margin-top:26px}
+/* The full Freedom meter reading in a room */
+.gm-meter.big .gm-ver{margin:6px 0 0;font:12px var(--mono);color:var(--soft)}
+.gm-meter.big .gm-good,.gm-meter.big .gm-gap{margin:10px 0 0;font-size:14px;line-height:1.5}
+.gm-crit{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gm-crit li{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.gm-crit-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gm-crit-n{font-weight:600;font-size:14px;flex:1 1 140px}
+.gm-crit small{font:12px var(--mono);color:var(--soft)}
+.gm-dots{display:inline-flex;gap:3px}.gm-dots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 15%,transparent)}.gm-dots i.on{background:var(--red)}
+.gm-crit details summary{cursor:pointer;font:12px var(--mono);color:var(--b3,#1a5aa6);margin-top:4px}
+.gm-crit details p{margin:6px 0 2px;font-size:13px;line-height:1.5}
+.gm-mfoot{margin:12px 0 0;font-size:13px;color:var(--soft)}.gm-mfoot a{color:var(--red);font-weight:600}
+.gm-draft{margin:10px 0 0;font:12px var(--mono);color:#8a5a00}
+.gm-sources ol{padding-left:22px;font-size:13px;line-height:1.5}
+.gm-meter.big .gm-good,.gm-meter.big .gm-gap,.gm-meter.big .gm-method,.gm-crit,.gm-mfoot,.gm-sources{font-family:var(--body);color:var(--ink)}

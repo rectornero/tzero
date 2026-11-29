@@ -18,11 +18,12 @@
   const PAGE = 24;
   let filter = {}, offset = 0, total = 0;
 
-  function fail(msg, journalPath) {
+  function fail(msg) {
     grid.removeAttribute('aria-busy');
     status.hidden = false;
     status.textContent = msg;
-    const a = document.createElement('a'); a.textContent = ' Open it on the journal →'; a.href = WIX.JOURNAL + journalPath;
+    // (no links out to the old Wix journal any more: Nero, Nov 2026) the game rooms list every article from static data
+    const a = document.createElement('a'); a.textContent = ' Find it in the game rooms →'; a.href = '/games';
     status.appendChild(a);
   }
 
@@ -84,5 +85,5 @@
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }
     else show('All posts', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
     return page();
-  }).catch(() => fail(kind ? "This shelf didn't load from the nightly build." : "The nightly build didn't answer.", location.pathname));
+  }).catch(() => fail(kind ? "This shelf didn't load from the nightly build." : "The nightly build didn't answer."));
 })();

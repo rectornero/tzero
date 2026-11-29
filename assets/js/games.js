@@ -41,15 +41,40 @@
   }
   function meter(r, ng, big) {
     const m = ng.meter, box = el('div', 'gm-meter' + (big ? ' big' : ''));
-    box.append(el('span', 'gm-label', 'Freedom meter'));
+    if (big) box.id = 'meter'; // "Then and now" notes on old articles link to /games/<key>#meter
+    box.append(el('span', 'gm-label', 'Freedom meter' + (big && m && m.asOf ? ' · ' + month(m.asOf) : '')));
     if (m && m.score != null) {
       const bar = el('span', 'gm-bar'); bar.style.setProperty('--v', Math.max(0, Math.min(100, +m.score)));
       box.append(bar, el('b', '', m.score + '/100'));
-      if (big && m.method) { const p = el('p', 'gm-method', m.method); box.append(p) }
-      if (big && m.sources && m.sources.length) {
-        const d = el('details', 'gm-sources'); d.append(el('summary', '', 'Sources (' + m.sources.length + ')'));
-        const ul = el('ul'); m.sources.forEach(s => { const li = el('li'); if (s.url) li.append(a(s.url, '', s.title || s.url)); else li.textContent = s.title || String(s); ul.append(li) });
-        d.append(ul); box.append(d);
+      if (big) {
+        if (m.version) box.append(el('p', 'gm-ver', 'Read on version ' + m.version));
+        if (m.good) { const p = el('p', 'gm-good'); p.append(el('b', '', 'What it does right. '), m.good); box.append(p) }
+        if (m.gap) { const p = el('p', 'gm-gap'); p.append(el('b', '', 'What keeps it from next-gen. '), m.gap); box.append(p) }
+        // the nine criteria, each with its score out of 5 and the numbers behind it
+        if (m.criteria && m.criteria.length) {
+          const ol = el('ol', 'gm-crit');
+          m.criteria.forEach(c => {
+            const li = el('li'), head = el('div', 'gm-crit-h');
+            const dots = el('span', 'gm-dots'); dots.setAttribute('aria-label', c.score + ' out of 5');
+            for (let i = 1; i <= 5; i++) dots.append(el('i', i <= c.score ? 'on' : ''));
+            head.append(el('span', 'gm-crit-n', c.name), dots, el('small', '', c.score + '/5' + (c.weight ? ' · weight ' + c.weight : '')));
+            li.append(head);
+            if (c.data) { const d = el('details'); d.append(el('summary', '', 'The numbers'), el('p', '', c.data + (c.src && c.src.length ? ' [' + c.src.join(', ') + ']' : ''))); li.append(d) }
+            ol.append(li);
+          });
+          box.append(ol);
+        }
+        if (m.method) box.append(el('p', 'gm-method', m.method));
+        const foot = el('p', 'gm-mfoot');
+        if (m.confidenceText) foot.append(el('span', '', m.confidenceText + ' '));
+        if (m.methodHref) foot.append(a(m.methodHref, '', 'How we read games →'));
+        if (foot.childNodes.length) box.append(foot);
+        if (m.sources && m.sources.length) {
+          const d = el('details', 'gm-sources'); d.append(el('summary', '', 'Sources (' + m.sources.length + ')'));
+          const ul = el('ol'); m.sources.forEach(s => { const li = el('li'); if (s.id) li.value = s.id; const t = (s.title || s.url || String(s)) + (s.publisher ? ' · ' + s.publisher : '') + (s.date ? ', ' + s.date : ''); if (s.url && /^https:\/\//.test(s.url)) li.append(a(s.url, '', t)); else li.textContent = t; ul.append(li) });
+          d.append(ul); box.append(d);
+        }
+        if (m.draft) box.append(el('p', 'gm-draft', 'Draft reading: Nero confirms it before it counts.'));
       }
     } else box.append(el('span', 'gm-pending', r.ours ? 'We measure our own games by the same rules' : '2026 reading in progress'));
     return box;
@@ -118,7 +143,7 @@
 
   function drawRoom(G, r, ng, post, N) {
     document.title = r.name + ' | Games | TZERØ';
-    const gmTop = document.querySelector('.gm-top'); if (gmTop) gmTop.hidden = true;
+    const gmTop = document.querySelector('.gm-intro'); if (gmTop) gmTop.hidden = true;
     const posts = r.posts.map(post);
     const g = G.genres.find(x => x.key === r.genre);
     const wrap = el('div', 'gm-room' + (r.ours ? ' ours' : '')); wrap.style.setProperty('--acc', r.accent || 'var(--red)');
@@ -148,7 +173,10 @@
     if (!posts.length) {
       wrap.append(el('p', 'post-status', r.ours ? 'No articles about this one yet. The first is on its way.' : 'No articles yet.'));
     } else {
-      const start = posts.find(p => p.s === r.start) || posts.find(p => p.k === 'review' || p.k === 'essay') || posts[0];
+      // Start here: the room's chosen piece; when everything else is older than 2025, the 2026 state-of-the-game piece
+      const state = posts.find(p => /^state-of-/.test(p.s) || /^The state of the game in 2026/i.test(p.t));
+      const older = posts.filter(p => p !== state).every(p => (p.d || '') < '2025');
+      const start = (state && older ? state : null) || posts.find(p => p.s === r.start) || posts.find(p => p.k === 'review' || p.k === 'essay') || posts[0];
       const st = el('section', 'gm-start'); st.append(el('span', 'gm-label', 'Start here'));
       const sa = a('/post/' + start.s, 'gm-start-card'); sa.append(el('h2', '', start.t), el('p', '', start.e || ''), el('small', '', month(start.d) + (start.m ? ' · ' + start.m + ' min read' : '')));
       st.append(sa); wrap.append(st);

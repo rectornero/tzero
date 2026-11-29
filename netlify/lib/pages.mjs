@@ -9,6 +9,7 @@
 export const PAGES = {
   home: '/', studio: '/studio', starchasers: '/starchasers', characters: '/characters', games: '/games', lab: '/lab',
   story: '/story', redache: '/redache', conduct: '/conduct', scrapbook: '/scrapbook', people: '/people', posts: '/posts',
+  'next-gen': '/next-gen', partners: '/partners', timeline: '/timeline', 'road-to-next-gen': '/road-to-next-gen', 'design-studies': '/design-studies',
 };
 
 const KEY = /^(?:[a-z][a-z0-9]{0,9}:[a-z0-9]{1,13}:\d{1,4}|slot:[a-z0-9][a-z0-9-]{0,59})$/;

@@ -4,7 +4,7 @@
 /* The site desk: one CDN-cached request for everything Nero sets at /admin/site (and Ache's published lines), shared
    with site.js, newsletter.js and home.js through window.TZSITE. It replaced the /api/lines request. */
 /* A hand-written page asks for its own edits in the same request (/api/site/<page>, made in /admin/pages). */
-window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers':'starchasers','/characters':'characters','/games':'games','/lab':'lab','/story':'story','/redache':'redache','/conduct':'conduct','/scrapbook':'scrapbook','/people':'people','/posts':'posts'}[location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1')]||'';
+window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers':'starchasers','/characters':'characters','/games':'games','/lab':'lab','/story':'story','/redache':'redache','/conduct':'conduct','/scrapbook':'scrapbook','/people':'people','/posts':'posts','/next-gen':'next-gen','/partners':'partners','/timeline':'timeline','/road-to-next-gen':'road-to-next-gen','/design-studies':'design-studies'}[location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1')]||'';
 window.TZSITE=window.TZSITE||fetch('/api/site'+(window.TZPAGEKEY?'/'+window.TZPAGEKEY:'')).then(r=>r.ok?r.json():{}).catch(()=>({}));
 (()=>{const s=document.createElement('script');s.src='/assets/js/site.js';document.head.appendChild(s)})();
 const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
