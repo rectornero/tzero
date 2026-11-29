@@ -3,6 +3,9 @@
 # Everything else that used to live on the Wix site goes to the journal.
 /post/*                  /post.html     200
 /p/*                     /post.html     200
+/games                   /games.html    200
+/games/*                 /games.html    200
+/archive                 /posts/categories/archive 301
 /people                  /people.html   200
 /people/*                /people.html   200
 /posts                   /posts.html    200
