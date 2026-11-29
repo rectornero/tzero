@@ -27,11 +27,12 @@ tpl = open(os.path.join(ROOT, 'games.html')).read()
 head_start = tpl[:tpl.index('<link rel="stylesheet" href="/assets/css/games.css">')]
 header = tpl[tpl.index('<canvas id="bg"'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', '')
 footer = tpl[tpl.index('<footer id="publisher">'):tpl.index('</footer>') + len('</footer>')]
-footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
+if 'href="/next-gen"' not in footer:  # the site-wide footer may already carry these links
+    footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
 scripts = '\n'.join(s for s in re.findall(r'<script src="[^"]+" defer></script>', tpl) if 'games.js' not in s)
 
 def page(path, title, desc, body, cls):
-    out = (head_start + '<link rel="stylesheet" href="/assets/css/nextgen.css">\n'
+    out = (head_start + '<link rel="stylesheet" href="/assets/css/worlds.css">\n<link rel="stylesheet" href="/assets/css/nextgen.css">\n'
            '<title>' + E(title) + ' | TZERØ</title>\n'
            '<meta name="description" content="' + E(desc) + '">\n'
            '<link rel="canonical" href="https://tzero.live/' + path + '">\n'
