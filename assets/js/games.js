@@ -1,0 +1,169 @@
+/* Games (/games and /games/<key>): one room per game, sorted by genre (Nero's desk answers, 29 Nov 2026).
+   Data: /assets/games.json (tools/build-games.mjs) and, when it exists, /assets/nextgen.json from the next-gen
+   reorg (notes, Freedom meter readings, calmer titles, kinds and version stamps; its values win).
+   Static files only: no function, no database. Built with createElement/textContent. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
+  const a = (href, cls, text) => { const e = el('a', cls, text); e.href = href; return e };
+  const root = $('games');
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const month = d => d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '';
+  const STATUS = { playing: 'Playing', paused: 'Paused', left: 'Left', ended: 'Service ended', making: 'In the works' };
+  const KINDS = [['review', 'Reviews'], ['essay', 'Essays'], ['news', 'News'], ['guide', 'Guides']];
+  const years = y => !y ? 'No articles yet' : y[0] === y[1] ? String(y[0]) : y[0] + '–' + y[1];
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json')]).then(([G, N]) => {
+    if (!G) { root.replaceChildren(el('p', 'post-status', "The Games shelf didn't load. Try again in a moment.")); return }
+    N = N || {};
+    const NG = N.games || {}, NP = N.posts || {};
+    const post = p => { const x = NP[p.s] || {}; return { ...p, t: x.title || p.t, o: x.origTitle || '', k: x.kind || p.k, v: x.version || p.v } };
+    const key = decodeURIComponent((location.pathname.match(/^\/games\/([^/]+)/) || [])[1] || '');
+    const room = key && G.rooms[key];
+    root.removeAttribute('aria-busy');
+    if (room) drawRoom(G, room, NG[key] || {}, post, N); else drawIndex(G, NG, key);
+  });
+
+  // a picture: our own art, or a marked slot for the credited press-kit key art (Licensing checks it first)
+  function art(r, big) {
+    const f = el('figure', 'gm-art' + (big ? ' big' : ''));
+    if (r.art && r.art.src) {
+      const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
+      if (big && r.art.credit) f.append(el('figcaption', '', 'Art: ' + r.art.credit));
+    } else {
+      f.classList.add('gpt-slot'); f.dataset.slot = 'keyart-' + r.key;
+      const b = el('div', 'slot-box'); b.append(el('span', 'slot-tag', 'Key art slot'), el('span', 'slot-what', big ? 'One official press-kit image of ' + r.name + ', credited, after the Licensing check' : 'Press-kit art, Licensing check pending'));
+      f.append(b);
+    }
+    return f;
+  }
+  function meter(r, ng, big) {
+    const m = ng.meter, box = el('div', 'gm-meter' + (big ? ' big' : ''));
+    box.append(el('span', 'gm-label', 'Freedom meter'));
+    if (m && m.score != null) {
+      const bar = el('span', 'gm-bar'); bar.style.setProperty('--v', Math.max(0, Math.min(100, +m.score)));
+      box.append(bar, el('b', '', m.score + '/100'));
+      if (big && m.method) { const p = el('p', 'gm-method', m.method); box.append(p) }
+      if (big && m.sources && m.sources.length) {
+        const d = el('details', 'gm-sources'); d.append(el('summary', '', 'Sources (' + m.sources.length + ')'));
+        const ul = el('ul'); m.sources.forEach(s => { const li = el('li'); if (s.url) li.append(a(s.url, '', s.title || s.url)); else li.textContent = s.title || String(s); ul.append(li) });
+        d.append(ul); box.append(d);
+      }
+    } else box.append(el('span', 'gm-pending', r.ours ? 'We measure our own games by the same rules' : '2026 reading in progress'));
+    return box;
+  }
+
+  function card(r, ng) {
+    const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
+    c.append(art(r));
+    const body = el('div', 'gm-body');
+    const top = el('div', 'gm-top');
+    if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
+    top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    body.append(top, el('h3', '', r.name), el('p', 'gm-maker', r.maker || ''));
+    const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); body.append(st);
+    body.append(meter(r, ng));
+    if (r.take) body.append(el('p', 'gm-take', r.take));
+    c.append(body);
+    return c;
+  }
+
+  function drawIndex(G, NG, missing) {
+    document.title = 'Games | TZERØ';
+    const head = el('div', 'gm-head');
+    head.append(el('p', 'kicker', 'TZERØ · Games'), el('h1', '', 'Games'),
+      el('p', 'sub', 'Every game the journal has written about, one room each, sorted by genre. Our own games sit among them, marked with a star.'));
+    const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
+    G.genres.forEach(g => jump.append(a('#' + g.key, '', g.name)));
+    jump.append(a('#shelves', 'more', 'Beyond one game'));
+    head.append(jump);
+    const parts = [head];
+    if (missing) parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
+    G.genres.forEach(g => {
+      const rooms = Object.values(G.rooms).filter(r => r.genre === g.key).sort((x, y) => (y.count - x.count) || x.name.localeCompare(y.name));
+      if (!rooms.length) return;
+      const s = el('section', 'gm-genre'); s.id = g.key;
+      const h = el('div', 'gm-gh'); h.append(el('h2', '', g.name), el('p', '', g.blurb), el('span', 'gm-n', plural(rooms.length, 'game')));
+      const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3); rooms.forEach(r => grid.append(card(r, NG[r.key] || {})));
+      s.append(h, grid); parts.push(s);
+    });
+    const sh = el('section', 'gm-shelves'); sh.id = 'shelves';
+    sh.append(el('h2', '', 'Beyond one game'));
+    const row = el('div', 'gm-shelf-row');
+    G.shelves.forEach(k => {
+      const r = G.rooms[k]; const b = el('div', 'gm-shelf');
+      b.append(el('h3', '', r.name), el('p', '', r.blurb));
+      const ul = el('ul'); r.posts.slice(0, 5).forEach(p => { const li = el('li'); li.append(a('/post/' + p.s, '', p.t), el('small', '', month(p.d))); ul.append(li) });
+      b.append(ul, a('/games/' + k, 'gm-all', 'All ' + plural(r.count, 'article') + ' →'));
+      row.append(b);
+    });
+    sh.append(row, el('p', 'gm-foot')); sh.lastChild.append('Looking for the plain list, oldest to newest? ', a('/posts/categories/archive', '', 'The full archive'), '.');
+    parts.push(sh);
+    root.replaceChildren(...parts);
+  }
+
+  function list(posts, stamp) {
+    const ul = el('ul', 'gm-list');
+    posts.forEach(p => {
+      const li = el('li'); const l = a('/post/' + p.s, '', p.t); li.append(l);
+      if (p.o && p.o !== p.t) li.append(el('span', 'gm-orig', 'Originally: ' + p.o));
+      const m = el('small', 'gm-when', stamp ? (p.v ? 'Written for version ' + p.v + ', ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min' : ''));
+      li.append(m); ul.append(li);
+    });
+    return ul;
+  }
+
+  function drawRoom(G, r, ng, post, N) {
+    document.title = r.name + ' | Games | TZERØ';
+    const posts = r.posts.map(post);
+    const g = G.genres.find(x => x.key === r.genre);
+    const wrap = el('div', 'gm-room' + (r.ours ? ' ours' : '')); wrap.style.setProperty('--acc', r.accent || 'var(--red)');
+    const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
+    crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', r.name));
+    const head = el('div', 'gm-roomhead');
+    const info = el('div', 'gm-info');
+    const top = el('div', 'gm-top');
+    if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
+    if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    if (g) top.append(a('/games#' + g.key, 'gm-genre-link', g.name));
+    info.append(top, el('h1', '', r.name));
+    if (r.maker) info.append(el('p', 'gm-maker', r.maker));
+    const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); info.append(st);
+    if (r.take) info.append(el('p', 'gm-take big', r.take));
+    if (r.home) info.append(a(r.home, 'btn gm-enter', 'Enter the world →'));
+    head.append(info);
+    if (!G.shelves.includes(r.key)) head.append(art(r, true));
+    wrap.append(crumbs, head);
+    if (!G.shelves.includes(r.key)) {
+      const side = el('div', 'gm-panels');
+      side.append(meter(r, ng, true));
+      if (ng.note) { const n = el('aside', 'gm-note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
+      if (N.pages && N.pages.road) { const p = el('p', 'gm-road'); p.append(a(N.pages.road, '', 'Nero\'s road to next-gen gacha →')); side.append(p) }
+      wrap.append(side);
+    }
+    if (!posts.length) {
+      wrap.append(el('p', 'post-status', r.ours ? 'No articles about this one yet. The first is on its way.' : 'No articles yet.'));
+    } else {
+      const start = posts.find(p => p.s === r.start) || posts.find(p => p.k === 'review' || p.k === 'essay') || posts[0];
+      const st = el('section', 'gm-start'); st.append(el('span', 'gm-label', 'Start here'));
+      const sa = a('/post/' + start.s, 'gm-start-card'); sa.append(el('h2', '', start.t), el('p', '', start.e || ''), el('small', '', month(start.d) + (start.m ? ' · ' + start.m + ' min read' : '')));
+      st.append(sa); wrap.append(st);
+      const rest = posts.filter(p => p !== start);
+      KINDS.forEach(([k, name]) => {
+        const these = rest.filter(p => p.k === k); if (!these.length) return;
+        const s = el('section', 'gm-sec'); s.append(el('h2', '', name + ' '), list(these)); s.firstChild.append(el('small', '', String(these.length))); wrap.append(s);
+      });
+      const patch = rest.filter(p => p.k === 'patch');
+      if (patch.length) {
+        const d = el('details', 'gm-sec gm-patch'); const sm = el('summary'); sm.append(el('h2', '', 'Patch history '), el('span', 'gm-hint', plural(patch.length, 'dated piece') + ': tier lists, banners and patches, each stamped with the version it was written for'));
+        sm.firstChild.append(el('small', '', String(patch.length)));
+        d.append(sm, list(patch, true)); wrap.append(d);
+      }
+    }
+    const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games'), ' · ', a('/posts/categories/archive', '', 'The full archive'));
+    wrap.append(back);
+    root.replaceChildren(wrap);
+  }
+})();

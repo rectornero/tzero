@@ -8,7 +8,10 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   const TAG_TZERO = 'ee35b6d4-c6dc-490a-83cd-4cd17980a6bc';
   const RED = '#d7182a', NAVY = '#13224b';
-  const ATOMS = new Set(['IMAGE', 'GALLERY', 'VIDEO', 'HTML', 'TZ_BLOCK', 'TABLE', 'BUTTON', 'CODE_BLOCK']);
+  const ATOMS = new Set(['IMAGE', 'GALLERY', 'VIDEO', 'HTML', 'TZ_BLOCK', 'TABLE', 'BUTTON', 'CODE_BLOCK',
+    // Parts of old Wix articles: kept exactly as they were (sealed boxes), so editing an old post never loses them
+    'POLL', 'AUDIO', 'EMBED', 'GIF', 'LINK_PREVIEW', 'APP_EMBED', 'FILE']);
+  const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,78}[\p{Ll}\p{Lo}\p{N}])?$/u;
   const body = $('body'), title = $('f-title'), dek = $('f-dek');
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 
@@ -83,6 +86,17 @@
   const para = (runs, extra) => ({ type: 'PARAGRAPH', id: '', nodes: trimRuns(runs), paragraphData: extra || {} });
   const KICKER = [{ type: 'BOLD', fontWeightValue: 700 }, { type: 'COLOR', colorData: { foreground: RED } }, { type: 'FONT_SIZE', fontSizeData: { unit: 'PX', value: 13 } }];
 
+  // A list, with lists inside its items (old articles nest them)
+  function listOf(n) {
+    const items = [...n.children].filter(li => li.tagName === 'LI').map(li => {
+      const own = li.cloneNode(true);
+      own.querySelectorAll(':scope > ul, :scope > ol').forEach(x => x.remove());
+      const kids = [para(inline(own, [], []))].filter(p => p.nodes.length)
+        .concat([...li.children].filter(c => c.tagName === 'UL' || c.tagName === 'OL').map(listOf).filter(Boolean));
+      return kids.length ? { type: 'LIST_ITEM', id: '', nodes: kids } : null;
+    }).filter(Boolean);
+    return items.length ? { type: n.tagName === 'UL' ? 'BULLETED_LIST' : 'ORDERED_LIST', id: '', nodes: items } : null;
+  }
   function toRicos(root) {
     const nodes = [];
     let loose = [];
@@ -105,11 +119,7 @@
         if (kids.length) nodes.push({ type: 'BLOCKQUOTE', id: '', nodes: kids });
         continue;
       }
-      if (t === 'UL' || t === 'OL') {
-        const items = [...n.children].filter(li => li.tagName === 'LI').map(li => ({ type: 'LIST_ITEM', id: '', nodes: [para(inline(li, [], []))] })).filter(li => li.nodes[0].nodes.length);
-        if (items.length) nodes.push({ type: t === 'UL' ? 'BULLETED_LIST' : 'ORDERED_LIST', id: '', nodes: items });
-        continue;
-      }
+      if (t === 'UL' || t === 'OL') { const l = listOf(n); if (l) nodes.push(l); continue }
       if (t === 'HR') { nodes.push({ type: 'DIVIDER', id: '', nodes: [], dividerData: { lineStyle: n.classList.contains('double') ? 'DOUBLE' : 'SINGLE' } }); continue }
       if (t === 'PRE') { nodes.push({ type: 'CODE_BLOCK', id: '', nodes: [{ type: 'TEXT', id: '', nodes: [], textData: { text: n.textContent, decorations: [] } }] }); continue }
       if (t === 'P' || t === 'DIV' || t === 'SECTION' || t === 'ARTICLE' || t === 'H1' || t === 'H5' || t === 'H6' || t === 'LI' || t === 'FIGURE' || t === 'FIGCAPTION' || t === 'TD' || t === 'TH') {
@@ -149,6 +159,15 @@
     const ds = (r.textData && r.textData.decorations) || [];
     return ds.some(d => d.type === 'BOLD') && ds.some(d => d.type === 'COLOR' && /^#(d7182a|d0021b)$/i.test(d.colorData.foreground)) && ds.some(d => d.type === 'FONT_SIZE' && d.fontSizeData.value <= 14);
   });
+  function listEl(n) {
+    const l = el(n.type === 'BULLETED_LIST' ? 'ul' : 'ol');
+    (n.nodes || []).forEach(li => {
+      const x = el('li');
+      (li.nodes || []).forEach(p => { if (p.type === 'BULLETED_LIST' || p.type === 'ORDERED_LIST') x.append(listEl(p)); else runsTo(x, p.nodes) });
+      l.append(x);
+    });
+    return l;
+  }
   function fromRicos(nodes) {
     const frag = document.createDocumentFragment();
     for (const n of nodes || []) {
@@ -158,18 +177,14 @@
         frag.append(runsTo(el('p'), n.nodes));
       } else if (n.type === 'HEADING') frag.append(runsTo(el('h' + Math.min(4, Math.max(2, (n.headingData && n.headingData.level) || 2))), n.nodes));
       else if (n.type === 'BLOCKQUOTE') { const q = el('blockquote'); (n.nodes || []).forEach(p => q.append(runsTo(el('p'), p.nodes))); frag.append(q) }
-      else if (n.type === 'BULLETED_LIST' || n.type === 'ORDERED_LIST') {
-        const l = el(n.type === 'BULLETED_LIST' ? 'ul' : 'ol');
-        (n.nodes || []).forEach(li => { const x = el('li'); (li.nodes || []).forEach(p => runsTo(x, p.nodes)); l.append(x) });
-        frag.append(l);
-      } else if (n.type === 'DIVIDER') frag.append(el('hr', (n.dividerData && n.dividerData.lineStyle) === 'DOUBLE' ? 'double' : ''));
+      else if (n.type === 'BULLETED_LIST' || n.type === 'ORDERED_LIST') frag.append(listEl(n)); else if (n.type === 'DIVIDER') frag.append(el('hr', (n.dividerData && n.dividerData.lineStyle) === 'DOUBLE' ? 'double' : ''));
       else if (ATOMS.has(n.type)) frag.append(atom(n));
     }
     return frag;
   }
 
   // ---- Sealed boxes for pictures, videos, scenes, crafted blocks ----
-  const LABEL = { IMAGE: 'Picture', GALLERY: 'Gallery', VIDEO: 'YouTube', HTML: 'Scene code', BUTTON: 'Button', TABLE: 'Table', CODE_BLOCK: 'Code', vn: 'Visual novel', hotspots: 'Hotspots', compare: 'Before / after', cards: 'Flip cards', slides: 'Story slides', ache: "Ache's lines", ask: "Reader's choice" };
+  const LABEL = { IMAGE: 'Picture', GALLERY: 'Gallery', VIDEO: 'YouTube', HTML: 'Scene code', BUTTON: 'Button', TABLE: 'Table', CODE_BLOCK: 'Code', vn: 'Visual novel', hotspots: 'Hotspots', compare: 'Before / after', cards: 'Flip cards', slides: 'Story slides', ache: "Ache's lines", ask: "Reader's choice", POLL: 'Poll (kept from the original)', AUDIO: 'Audio (kept from the original)', EMBED: 'Embed (kept from the original)', GIF: 'GIF (kept from the original)', LINK_PREVIEW: 'Link card (kept from the original)', APP_EMBED: 'App box (kept from the original)', FILE: 'File (kept from the original)' };
   const kindOf = n => n.type === 'TZ_BLOCK' ? n.blockData && n.blockData.kind : n.type;
   function atom(node) {
     const box = el('figure', 'ad-atom');
@@ -295,7 +310,7 @@
   const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'untitled';
   let slugTouched = false, coverImg = null;
   $('f-slug').addEventListener('input', () => { slugTouched = true; changed() });
-  title.addEventListener('input', () => { if (!slugTouched && !(doc && doc.published)) $('f-slug').value = slugify(title.textContent) });
+  title.addEventListener('input', () => { if (!slugTouched && !(doc && (doc.published || doc.old))) $('f-slug').value = slugify(title.textContent) });
 
   function collect() {
     const nodes = toRicos(body);
@@ -303,12 +318,16 @@
     const cat = $('f-cat').value, kind = (doc && doc.kind) || 'article';
     const post = {
       kind, title: title.textContent.trim(), excerpt: dek.textContent.trim(),
-      categoryIds: kind === 'article' ? [cat] : [], tagIds: kind === 'article' ? [TAG_TZERO] : [],
+      categoryIds: kind === 'article' ? (doc && doc.old && doc.old.categoryIds[0] === cat ? doc.old.categoryIds : [cat]) : [],
+      // an old article keeps its own tags (an archive post doesn't join the TZERØ feeds by being edited)
+      tagIds: kind === 'article' ? (doc && doc.old ? doc.old.tagIds : [TAG_TZERO]) : [],
       memberId: $('f-author').value === 'keep' ? undefined : $('f-author').value, minutesToRead: Math.max(1, Math.round(words / 220)),
       richContent: { nodes },
       editor: { v: 1 },
     };
-    if (coverImg) post.media = { wixMedia: { image: { url: coverImg.url, width: coverImg.width || 1600, height: coverImg.height || 900 } }, displayed: true, custom: true };
+    // An old article keeps its card picture (a Wix picture or a video thumbnail) until a new cover is picked
+    if (doc && doc.old && doc.old.media && !doc.old.coverPicked) post.media = doc.old.media;
+    else if (coverImg) post.media = { wixMedia: { image: { url: coverImg.url, width: coverImg.width || 1600, height: coverImg.height || 900 } }, displayed: true, custom: true };
     const seo = $('f-seo').value.trim();
     post.seoData = { tags: [{ type: 'title', children: (seo || post.title) + ' | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: post.excerpt }, custom: true }] };
     const when = $('f-when').value;
@@ -319,6 +338,11 @@
 
   function load(post, meta) {
     doc = { slug: post.slug || '', kind: post.kind || 'article', published: Boolean(meta && meta.published), savedAt: meta && meta.savedAt };
+    // An old article (only on the deployed site so far, or imported before): its address, sections and tags stay
+    if ((meta && meta.frozen) || post.imported) doc.old = { categoryIds: post.categoryIds || [], tagIds: post.tagIds || [], media: post.media || null, deployed: Boolean(meta && meta.frozen) };
+    $('m-date').textContent = post.firstPublishedDate && window.WIX ? WIX.date(post.firstPublishedDate) : 'Today';
+    const catSel = $('f-cat'), c0 = post.categoryIds && post.categoryIds[0];
+    if (c0 && ![...catSel.options].some(o => o.value === c0)) { const o = el('option', '', (window.WIX && WIX.CATEGORIES[c0] && WIX.CATEGORIES[c0].label) || 'Its own section'); o.value = c0; catSel.append(o) }
     title.textContent = post.title || '';
     dek.textContent = post.excerpt || '';
     $('f-slug').value = post.slug || '';
@@ -326,8 +350,8 @@
     $('slug-pre').textContent = doc.kind === 'page' ? '/p/' : '/post/';
     if (post.categoryIds && post.categoryIds[0]) $('f-cat').value = post.categoryIds[0];
     const CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
-    $('f-author').value = post.memberId === CLAUDE ? CLAUDE : post.authorSlug && post.authorSlug !== me.slug ? 'keep' : 'self';
-    doc.author = post.authorName || '';
+    $('f-author').value = post.memberId === CLAUDE ? CLAUDE : doc.old || (post.authorSlug && post.authorSlug !== me.slug) ? 'keep' : 'self';
+    doc.author = post.authorName || (window.WIX ? WIX.author(post) : '');
     setWorld(post.world || '');
     const seoT = ((post.seoData && post.seoData.tags) || []).find(t => t.type === 'title');
     $('f-seo').value = seoT && seoT.children.replace(/ \| TZERØ$/, '') !== post.title ? seoT.children.replace(/ \| TZERØ$/, '') : '';
@@ -375,6 +399,7 @@
   $('cover-btn').onclick = () => CRAFTS.make('image', null, { cover: true }).then(n => {
     if (!n) return;
     const img = n.imageData.image;
+    if (doc && doc.old) doc.old.coverPicked = true;
     setCover({ url: img.src.url, width: img.width, height: img.height }); changed();
   });
 
@@ -406,12 +431,13 @@
     $('m-cat').textContent = cat.options[cat.selectedIndex].text;
     const a = $('f-author').value;
     $('m-by').textContent = 'by ' + (a === 'self' ? me.name : a === 'keep' ? (doc && doc.author) || me.name : 'Claude');
-    const pub = doc && doc.published;
+    const pub = doc && doc.published, old = doc && doc.old;
     $('unpublish').hidden = !pub || local;
-    $('publish').textContent = pub ? 'Update live' : 'Publish';
+    $('unpublish').textContent = old ? 'Back to the deployed copy' : 'Unpublish';
+    $('publish').textContent = pub || old ? 'Update live' : 'Publish';
     const live = $('open-live');
-    live.hidden = !pub; live.href = (doc && doc.kind === 'page' ? '/p/' : '/post/') + (doc && doc.slug);
-    $('f-slug').disabled = Boolean(pub);
+    live.hidden = !pub && !old; live.href = (doc && doc.kind === 'page' ? '/p/' : '/post/') + encodeURIComponent((doc && doc.slug) || '');
+    $('f-slug').disabled = Boolean(pub || old);
   }
 
   let timer = null;
@@ -438,7 +464,7 @@
   async function save(publish) {
     const post = collect(), slug = $('f-slug').value.trim();
     if (!post.title) return status('Give it a title first', true);
-    if (!/^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/.test(slug)) return status('The address may only use a-z, 0-9 and dashes', true);
+    if (!(doc && doc.old ? SLUG : /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/).test(slug)) return status('The address may only use a-z, 0-9 and dashes', true);
     if (local) {
       const all = store.get('tz-admin-local') || {};
       all[slug] = { post: { ...post, slug }, savedAt: new Date().toISOString(), published: false };
@@ -448,8 +474,9 @@
     }
     status(publish ? 'Publishing…' : 'Saving…');
     try {
-      const r = await api('/api/admin/item/' + slug, { method: 'PUT', body: JSON.stringify({ post, publish }) });
+      const r = await api('/api/admin/item/' + encodeURIComponent(slug), { method: 'PUT', body: JSON.stringify({ post, publish }) });
       doc = { ...doc, slug, published: r.published, savedAt: r.savedAt };
+      if (doc.old) doc.old.deployed = false;
       dirty = false;
       status(publish ? (post.publishAt && Date.parse(post.publishAt) > Date.now() ? 'Scheduled for ' + new Date(post.publishAt).toLocaleString() : 'Live! Readers see it within seconds.') : 'Draft saved');
       refresh(); list();
@@ -459,15 +486,15 @@
   $('publish').onclick = () => save(true);
   $('unpublish').onclick = async () => {
     if (!doc || !doc.slug) return;
-    if (!(await CRAFTS.confirm('Take "' + title.textContent + '" off the site? The draft stays here.'))) return;
-    await api('/api/admin/unpublish/' + doc.slug, { method: 'POST' }); doc.published = false; status('Taken off the site'); refresh(); list();
+    if (!(await CRAFTS.confirm(doc.old ? 'Show readers the deployed copy of "' + title.textContent + '" again? Your edits stay here as a draft.' : 'Take "' + title.textContent + '" off the site? The draft stays here.'))) return;
+    await api('/api/admin/unpublish/' + encodeURIComponent(doc.slug), { method: 'POST' }); doc.published = false; status(doc.old ? 'Readers see the deployed copy again' : 'Taken off the site'); refresh(); list();
   };
   $('history').onclick = async () => {
     if (!doc || !doc.slug || local) return status('History starts after the first save', true);
-    const { versions } = await api('/api/admin/versions/' + doc.slug);
+    const { versions } = await api('/api/admin/versions/' + encodeURIComponent(doc.slug));
     const pick = await CRAFTS.choose('History', versions.map(v => ({ value: v, label: new Date(v).toLocaleString() })));
     if (!pick) return;
-    const v = await api('/api/admin/version/' + doc.slug + '/' + encodeURIComponent(pick));
+    const v = await api('/api/admin/version/' + encodeURIComponent(doc.slug) + '/' + encodeURIComponent(pick));
     load(v.post, { published: doc.published, savedAt: v.savedAt }); changed(); status('Restored the version from ' + new Date(pick).toLocaleString() + '. Save to keep it.');
   };
   $('preview').onclick = () => {
@@ -487,6 +514,7 @@
     let items = [];
     if (local) items = Object.entries(store.get('tz-admin-local') || {}).map(([slug, x]) => ({ slug, title: x.post.title, kind: x.post.kind, savedAt: x.savedAt }));
     else try { items = (await api('/api/admin/items')).items } catch (e) { return }
+    mineSlugs = new Set(items.map(it => it.slug)); drawOnsite();
     const nav = $('items');
     nav.replaceChildren(...items.map(it => {
       const a = el('button', 'ad-item' + (doc && doc.slug === it.slug ? ' on' : '')); a.type = 'button';
@@ -500,10 +528,35 @@
   async function open(slug) {
     if (dirty && !(await CRAFTS.confirm('Leave this draft? Unsaved changes are kept only in this browser\'s crash copy.'))) return;
     if (local) { const x = (store.get('tz-admin-local') || {})[slug]; if (x) load(x.post, x); return list() }
-    const r = await api('/api/admin/item/' + slug);
-    const src = r.draft ? r.draft.post : r.published;
-    load({ ...src, slug }, { published: Boolean(r.published), savedAt: r.draft && r.draft.savedAt });
+    const r = await api('/api/admin/item/' + encodeURIComponent(slug));
+    const src = r.draft ? r.draft.post : r.published || r.frozen;
+    if (!src) throw new Error('not found');
+    load({ ...src, slug }, { published: Boolean(r.published), savedAt: r.draft && r.draft.savedAt, frozen: !r.draft && !r.published && Boolean(r.frozen) });
+    if (r.frozen && !r.draft && !r.published) status('An old article, as the site has it now. Your first save starts its history here.');
     list();
+  }
+
+  // ---- On the site: every article already published, old ones included (assets/search.json, a static file) ----
+  let onsite = null, mineSlugs = new Set();
+  function drawOnsite() {
+    const nav = $('onsite'), q = $('onsite-q').value.trim().toLowerCase();
+    if (!onsite || !nav) return;
+    const words = q.split(/\s+/).filter(Boolean);
+    const hits = onsite.filter(p => !mineSlugs.has(p.s) && words.every(w => (p.t + ' ' + p.s + ' ' + (p.c || '')).toLowerCase().includes(w)));
+    nav.replaceChildren(...hits.slice(0, q ? 40 : 12).map(p => {
+      const a = el('button', 'ad-item' + (doc && doc.slug === p.s ? ' on' : '')); a.type = 'button';
+      a.append(el('b', '', p.t), el('span', 'ad-chip', (p.c || 'Article') + (p.d ? ' · ' + p.d.slice(0, 4) : '')));
+      a.onclick = () => open(p.s).catch(e => status('Could not open it: ' + e.message, true));
+      return a;
+    }));
+    const more = hits.length - nav.childElementCount;
+    if (more > 0) nav.append(el('p', 'ad-empty', more + ' more: type to narrow it down'));
+    if (!hits.length) nav.append(el('p', 'ad-empty', 'Nothing matches.'));
+  }
+  function loadOnsite() {
+    if (local || onsite || !$('onsite')) return;
+    fetch('/assets/search.json').then(r => r.ok ? r.json() : []).then(a => { onsite = (a || []).filter(p => p && p.s && p.t && !p.p); drawOnsite() }).catch(() => {});
+    $('onsite-q').addEventListener('input', drawOnsite);
   }
   function fresh(kind) {
     load({ kind, title: '', excerpt: '', richContent: { nodes: kind === 'article' ? [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'STUDIO NOTES  ·  ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(), decorations: KICKER } }] }] : [] } });
@@ -529,7 +582,9 @@
     // Claude's requests wait on the site desk: say so here, and open the draft a desk link points to (/admin#slug)
     if (!local && (me.role === 'owner' || me.role === 'admin')) api('/api/settings/proposals').then(r => { const n = (r.proposals || []).length; if (n) { const c = $('desk-chip'); c.textContent = 'Claude is waiting: ' + n; c.classList.add('live') } }).catch(() => {});
     const want = location.hash.slice(1);
-    if (!local && /^[a-z0-9][a-z0-9-]*$/.test(want)) { open(want).catch(() => {}); return list() }
+    let wanted = ''; try { wanted = decodeURIComponent(want) } catch (e) {}
+    if (!local && (me.role === 'owner' || me.role === 'admin')) loadOnsite();
+    if (!local && SLUG.test(wanted)) { open(wanted).catch(() => {}); return list() }
     if (wip && wip.post && (wip.post.title || (wip.post.richContent.nodes || []).length > 1) && Date.now() - wip.at < 7 * 864e5) {
       load(wip.post, {}); status('Brought back your last unsaved draft');
     }
@@ -549,5 +604,7 @@
     gate(why === 'denied' ? 'That GitHub account is not on the team. Ask Nero for an invite.' : why ? 'Sign-in did not finish. Try again.' : j.ready === false ? 'GitHub sign-in is not set up yet. You can still try the editor here; drafts stay in this browser.' : '');
   }).catch(() => gate('The editor\'s server is not reachable. You can still try it here; drafts stay in this browser.'));
 
-  window.ADMIN = { atom, fingerprint, api, isLocal: () => local, changed, status, me: () => me, list };
+  window.ADMIN = { atom, fingerprint, api, isLocal: () => local, changed, status, me: () => me, list,
+    // for the editor check in tools/tests: what the editor would save for an old article opened as it is
+    roundTrip: post => { load(post, { frozen: true }); const out = collect(); dirty = false; return out } };
 })();

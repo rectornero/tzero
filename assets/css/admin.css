@@ -237,3 +237,9 @@ details.sd-card[open]>summary{margin-bottom:10px}
 details.sd-card>.sd-blurb{margin-bottom:12px}
 details.sd-card>.sd-foot{margin-top:12px}
 .sd-prop .sd-lines li{display:block;padding:2px 0;border:0}
+
+/* On the site: every published article, old ones included */
+.ad-onsite{display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid rgba(26,90,166,.15)}
+.ad-h{margin:6px 0 0;font:700 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--b3)}
+#onsite-q{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid rgba(26,90,166,.25);font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+#onsite{display:flex;flex-direction:column;gap:6px}

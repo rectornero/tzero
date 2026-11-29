@@ -1,7 +1,8 @@
 /* The site desk's server (/admin/site): settings that change the live site without a deploy.
    Public, cached on Netlify's CDN and purged on every change (no polling, no schedule, no database):
    GET  /api/site                       -> what every page applies: notice bar, Ache's news moment, newsletter form,
-                                           homepage pick, takedowns, switches, and Ache's published lines.
+                                           homepage pick, takedowns, switches, Ache's published lines, and posts: the
+                                           old articles edited in /admin since the last deploy (their pages load the edit).
                                            It replaces the old /api/lines request, so a page view costs no extra call.
    GET  /go/<name>                      -> a short link (302 to where Nero pointed it)
    Signed in (Nero and admins; Claude with its key, inside the permissions Nero sets):
@@ -51,8 +52,9 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
 
   // What every page reads
   if (parts[1] === 'site' && req.method === 'GET') {
-    const [s, lines] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' })]);
-    return json(publicView(s, lines && lines.lines), 200, CDN);
+    const [s, lines, idx] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' })]);
+    // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
+    return json({ ...publicView(s, lines && lines.lines), posts: (idx || []).filter(p => p.imported && !(p.publishAt && Date.parse(p.publishAt) > Date.now())).map(p => p.slug) }, 200, CDN);
   }
 
   if (parts[1] !== 'settings') return json({ error: 'not found' }, 404);
