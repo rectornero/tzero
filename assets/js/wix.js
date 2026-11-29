@@ -144,15 +144,15 @@ window.WIX = (() => {
       const j = await get('/blog/v3/tags/slugs/' + encodeURIComponent(slug));
       return j.tag ? { id: j.tag.id, label: j.tag.label } : null;
     },
-    // Links to tzero.live pages this site renders itself become local paths (same tab); other
-    // tzero.live pages go to the journal on Wix. Anything else is not ours: null.
+    // Links to tzero.live pages become local paths (same tab). The old Wix journal is being unpublished
+    // (Nero, 29 Nov 2026), so nothing points there any more. Anything else is not ours: null.
     localHref(url) {
       let u; try { u = new URL(url, location.href) } catch (e) { return null }
       if (!OWN_HOSTS.test(u.hostname) && u.host !== location.host) return null;
       if (/^\/(post\/[^/]+|posts(\/(categories|tags)\/[^/]+)?)\/?$/.test(u.pathname)) return u.pathname.replace(/\/$/, '') + u.hash;
       if (/^\/(studio|artache)\/?$/.test(u.pathname)) return '/studio';
       if (u.pathname === '/' || u.pathname === '') return '/' + u.hash;
-      return u.host === location.host ? null : JOURNAL + u.pathname + u.search + u.hash;
+      return u.host === location.host ? null : u.pathname + u.search + u.hash;
     },
     // Resolves null when the tag exists but no post carries it (news over); rejects when the tag is missing
     async news() {

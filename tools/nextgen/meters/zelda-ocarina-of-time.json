@@ -1,0 +1,132 @@
+{
+ "key": "zelda-ocarina-of-time",
+ "name": "The Legend of Zelda: Ocarina of Time",
+ "maker": "Nintendo",
+ "version": "Original (1998) on Nintendo Switch Online + Expansion Pack; full remake for Nintendo Switch 2 released 5 Nov 2026",
+ "status": "live (remake released 2026)",
+ "criteria": {
+  "F1": {
+   "score": 5,
+   "data": "Nothing random is sold. No microtransactions found for the 2026 remake (DLC unconfirmed).",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "F2": {
+   "score": 5,
+   "data": "No paid odds.",
+   "src": [
+    1
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "Remake $59.99 digital (one report); original playable inside the Nintendo Switch Online + Expansion Pack subscription.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "F4": {
+   "score": 5,
+   "data": "All content included.",
+   "src": [
+    1
+   ]
+  },
+  "F5": {
+   "score": 5,
+   "data": "Nothing time-limited in the game; the NSO version depends on an active subscription.",
+   "src": [
+    3
+   ]
+  },
+  "F6": {
+   "score": 5,
+   "data": "Single-player.",
+   "src": [
+    1
+   ]
+  },
+  "F7": {
+   "score": 5,
+   "data": "No dailies.",
+   "src": [
+    1
+   ]
+  },
+  "F8": {
+   "score": 4,
+   "data": "Play at your own pace; Master Quest variant in older releases; remake difficulty options unconfirmed.",
+   "src": [
+    1
+   ]
+  },
+  "F9": {
+   "score": 5,
+   "data": "No microtransactions found.",
+   "src": [
+    1
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "A one-purchase classic, now remade for Switch 2, with the original still in the Switch Online library.",
+ "gap": "The remake is Switch 2 only and the original needs a subscription; a standalone purchase of the original would give a permanent way to own it.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "The Legend of Zelda: Ocarina of Time remake launches November 5",
+   "publisher": "Gematsu",
+   "url": "https://www.gematsu.com/2026/09/the-legend-of-zelda-ocarina-of-time-remake-launches-november-5",
+   "date": "2026-09",
+   "kind": "press"
+  },
+  {
+   "id": 2,
+   "title": "The Legend of Zelda: Ocarina of Time Remake Is Out Now on Switch 2",
+   "publisher": "Technobezz",
+   "url": "https://www.technobezz.com/news/zelda-ocarina-of-time-remake-out-now-switch-2",
+   "date": "2026-11-05",
+   "kind": "press"
+  },
+  {
+   "id": 3,
+   "title": "Legend of Zelda: Ocarina of Time remake announced for Switch 2",
+   "publisher": "TechSpot",
+   "url": "https://www.techspot.com/news/112705-legend-zelda-ocarina-time-remake-announced-switch-2.html",
+   "date": "2026-06",
+   "kind": "press"
+  },
+  {
+   "id": 4,
+   "title": "The Switch 2 remake of The Legend of Zelda: Ocarina of Time (Nintendo Direct)",
+   "publisher": "Game Informer",
+   "url": "https://gameinformer.com/nintendo-direct/2026/06/09/the-nintendo-switch-2-remake-of-the-legend-of-zelda-ocarina-of-time",
+   "date": "2026-06-09",
+   "kind": "press"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "Nintendo Direct, 9 June 2026: full remake announced for Nintendo Switch 2.",
+    "src": [
+     4
+    ]
+   },
+   {
+    "text": "The remake launched 5 Nov 2026, Switch 2 only, about $59.99 digital; the original remains on Nintendo Switch Online.",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "reading": "light (premium game)",
+ "asOf": "2026-11-29",
+ "total": 99
+}

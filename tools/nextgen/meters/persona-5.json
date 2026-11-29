@@ -1,0 +1,129 @@
+{
+ "key": "persona-5",
+ "name": "Persona 5 Royal (and Persona 5)",
+ "maker": "Atlus / Sega",
+ "version": "Persona 5 Royal on PS4, PS5, Switch, Xbox, PC; no new patches in 2026",
+ "status": "live (complete)",
+ "criteria": {
+  "F1": {
+   "score": 5,
+   "data": "Nothing random is sold. Original Persona 5 sold costume and Persona DLC; Royal on newer platforms bundles the DLC (Steam bundle listed free since 21 Oct 2022).",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "F2": {
+   "score": 5,
+   "data": "No paid odds.",
+   "src": [
+    1
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "Every Persona is fused in play; one-off price.",
+   "src": [
+    1
+   ]
+  },
+  "F4": {
+   "score": 5,
+   "data": "All content included in Royal.",
+   "src": [
+    1
+   ]
+  },
+  "F5": {
+   "score": 5,
+   "data": "The in-game calendar is fiction, not a real-world clock; New Game+ keeps progress.",
+   "src": [
+    1
+   ]
+  },
+  "F6": {
+   "score": 5,
+   "data": "Single-player.",
+   "src": [
+    1
+   ]
+  },
+  "F7": {
+   "score": 5,
+   "data": "No dailies.",
+   "src": [
+    1
+   ]
+  },
+  "F8": {
+   "score": 5,
+   "data": "Difficulty choice from Safety to Merciless, changeable during play.",
+   "src": [
+    1
+   ]
+  },
+  "F9": {
+   "score": 5,
+   "data": "No microtransactions in Royal; age-rated M/16.",
+   "src": [
+    1
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "A complete edition that folded earlier DLC in, with difficulty you can change at any time.",
+ "gap": "No real gaps; the gacha spin-off Persona 5: The Phantom X (2025) is a separate product and would need its own reading.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Persona 5 Royal",
+   "publisher": "Megami Tensei Wiki",
+   "url": "https://megatenwiki.com/wiki/Persona_5_Royal",
+   "date": "",
+   "kind": "community"
+  },
+  {
+   "id": 2,
+   "title": "Persona 5 Royal DLC bundle (Steam)",
+   "publisher": "Steam",
+   "url": "https://store.steampowered.com/sub/838488",
+   "date": "",
+   "kind": "official"
+  },
+  {
+   "id": 3,
+   "title": "Sega confirms Persona 5 Royal pushes series past 13 million copies",
+   "publisher": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Sega-confirms-Persona-5-Royal-pushes-series-past-13-million-copies-sold-as-franchise-sales-surpass-23M.1157144.0.html",
+   "date": "2025",
+   "kind": "press"
+  },
+  {
+   "id": 4,
+   "title": "Persona5: The Phantom X - Kasumi Yoshizawa from Persona 5 Royal makes her debut",
+   "publisher": "Anime News Network (press release)",
+   "url": "https://www.animenewsnetwork.com/press-release/2026-03-19/persona5-the-phantom-x-kasumi-yoshizawa-from-persona-5-royal-makes-her-debut/.235481",
+   "date": "2026-03-19",
+   "kind": "press"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "Sega: the Persona 5 series passed 13 million copies, Royal alone about 7.25 million as of 2025; franchise 23.5 million.",
+    "src": [
+     3
+    ]
+   },
+   {
+    "text": "March 2026: Royal's Kasumi joined the gacha spin-off Persona 5: The Phantom X (launched June 2025 globally) in its version 3.4.",
+    "src": [
+     4
+    ]
+   }
+  ]
+ },
+ "reading": "light (premium game)",
+ "asOf": "2026-11-29",
+ "total": 100
+}

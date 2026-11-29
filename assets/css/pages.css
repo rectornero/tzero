@@ -306,3 +306,27 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .ideas .wip.idea:not(.snapped) .wip-tape.t2{transform:rotate(1deg)}
 .ideas .wip.idea .wip-body{max-width:640px}
 .ideas .wip.idea h3{margin:0}
+
+/* Next-gen reorg (Nov 2026): Nero's "Then and now" note on old gacha posts, version stamps, margin notes, afterwords */
+.then-now{position:relative;margin:0 0 30px;padding:22px clamp(16px,3vw,28px) 18px;border-radius:14px;background:linear-gradient(160deg,#f4f7ff,#fff 65%);border:1px solid color-mix(in srgb,var(--b3,#13224b) 18%,transparent);box-shadow:0 18px 36px -28px rgba(19,34,75,.55)}
+.then-now::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;border-radius:14px 0 0 14px;background:linear-gradient(180deg,var(--b3,#13224b),var(--red,#d7182a))}
+.tn-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.tn-kicker{font:700 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red,#d7182a)}
+.tn-when{font:400 12px/1.2 var(--mono);color:var(--soft)}
+.then-now h3,.ng-after h3{margin:4px 0 8px;font-family:var(--display);font-size:clamp(20px,2.6vw,25px);line-height:1.2;color:var(--ink)}
+.then-now p,.ng-after p{margin:0 0 10px;font-size:17px;line-height:1.6;color:var(--ink)}
+.tn-sign{font-family:"Caveat",cursive;font-size:22px!important;color:var(--b3,#13224b)!important}
+.tn-meter{display:inline-flex;gap:6px;align-items:baseline;margin:2px 0 10px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--b3,#13224b) 20%,transparent);font:400 13px/1.3 var(--mono);color:var(--b3,#13224b);text-decoration:none}
+.tn-meter b{color:var(--red,#d7182a)}.tn-meter:hover{border-color:var(--red,#d7182a)}
+.tn-risk{font-size:14px!important;color:var(--soft)!important;border-top:1px dashed color-mix(in srgb,var(--b3,#13224b) 20%,transparent);padding-top:10px;margin-top:6px!important}
+.tn-risk a,.ng-term{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--red,#d7182a) 60%,transparent);text-underline-offset:3px}
+.ng-term:hover,.tn-risk a:hover{color:var(--red,#d7182a)}
+.ng-orig{margin:0;font:400 13px/1.4 var(--mono);color:var(--soft)}
+.ng-stamp{margin:0;display:inline-flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:6px 12px;border-radius:8px;background:#fff8e8;border:1px solid #f0d9a8;font:400 13px/1.4 var(--mono);color:#7a4b00;width:fit-content}
+.ng-stamp b{font-weight:600}
+.ng-series{display:flex;flex-wrap:wrap;gap:4px 8px;font:400 13px/1.4 var(--mono);color:var(--soft)}
+.ng-series a{color:var(--b3,#13224b);font-weight:600}
+.ng-margin{margin:6px 0 22px;padding:10px 14px;border-left:3px solid var(--red,#d7182a);background:#fff6f5;border-radius:0 10px 10px 0}
+.ng-margin p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+.ng-margin-tag{font:700 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
+.ng-after{margin:34px 0 10px;padding:22px clamp(16px,3vw,28px);border-radius:14px;background:#f7f7fb;border:1px solid color-mix(in srgb,var(--b3,#13224b) 14%,transparent)}
