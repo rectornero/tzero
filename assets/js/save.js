@@ -448,7 +448,9 @@
     const x = el('button', 'stk-toast-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); t.append(x);
     const close = () => { t.classList.add('away'); setTimeout(() => t.remove(), 400) };
     x.onclick = close;
-    setTimeout(() => { document.body.appendChild(t); setTimeout(close, 10000) }, 1200);
+    // never on top of a sticker that is popping up at the same moment (both sit low on a phone screen): wait for it
+    const show = () => { if (document.querySelector('.stk-pop')) { setTimeout(show, 1500); return } document.body.appendChild(t); setTimeout(close, 10000) };
+    setTimeout(show, 1200);
   }
   function welcome() {
     // the very first visit: no toast, just Ache noticing you, once

@@ -113,3 +113,5 @@ section h2 small{font-weight:400}
 /* The page lives in a dark world (light page text): the white cards keep dark ink, or their words vanish (UI polish, 29 Nov) */
 :root[data-dark] :is(.sc-promises li,.sc-reach figure,.sc-summer,.sc-status){color:var(--ink)}
 :root[data-dark] .sc-status .tag{color:#6a3fb5}
+:root[data-dark] .sc-lead{color:var(--page-soft)}
+@media (max-width:640px){.sc-promises li{padding:12px 16px}}
