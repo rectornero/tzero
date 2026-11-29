@@ -72,14 +72,15 @@
 
   function drawIndex(G, NG, missing) {
     document.title = 'Games | TZERØ';
-    const head = el('div', 'gm-head');
-    head.append(el('p', 'kicker', 'TZERØ · Games'), el('h1', '', 'Games'),
-      el('p', 'sub', 'Every game the journal has written about, one room each, sorted by genre. Our own games sit among them, marked with a star.'));
+    // The heading is in games.html (so it can be edited in /admin/pages); the genre chips join it here
+    const head = document.getElementById('gm-head');
+    head.parentNode.hidden = false;
+    head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
     G.genres.forEach(g => jump.append(a('#' + g.key, '', g.name)));
-    jump.append(a('#shelves', 'more', 'Beyond one game'));
+    jump.append(a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
-    const parts = [head];
+    const parts = [];
     if (missing) parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
     G.genres.forEach(g => {
       const rooms = Object.values(G.rooms).filter(r => r.genre === g.key).sort((x, y) => (y.count - x.count) || x.name.localeCompare(y.name));
@@ -117,6 +118,7 @@
 
   function drawRoom(G, r, ng, post, N) {
     document.title = r.name + ' | Games | TZERØ';
+    const gmTop = document.querySelector('.gm-top'); if (gmTop) gmTop.hidden = true;
     const posts = r.posts.map(post);
     const g = G.genres.find(x => x.key === r.genre);
     const wrap = el('div', 'gm-room' + (r.ours ? ' ours' : '')); wrap.style.setProperty('--acc', r.accent || 'var(--red)');

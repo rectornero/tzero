@@ -293,4 +293,23 @@ const pp = JSON.parse(d.store.m.get('draft/psycho-pass-review').data).post;
 ok('Claude edits an old article without signing it', r.status === 200 && pp.memberId === OLD.memberId && pp.authorName !== 'Claude' && pp.tagIds.length === 0 && pp.firstPublishedDate === OLD.firstPublishedDate && JSON.stringify(pp).includes('"POLL"'));
 r = await call(content, 'POST', '/api/admin/unpublish/' + encodeURIComponent(OLD.slug), undefined, NERO);
 ok('back to the deployed copy', r.status === 200 && !(await call(site, 'GET', '/api/site')).body.posts.includes(OLD.slug));
+// --- hand-written pages edited in /admin/pages ---
+ok('unknown page refused', (await call(site, 'GET', '/api/site/nope')).status === 404);
+r = await call(site, 'GET', '/api/site/studio');
+ok('a page view is still one request, with the page edits', r.status === 200 && r.body.flags && Array.isArray(r.body.page.edits) && r.body.page.edits.length === 0);
+const goodEdits = [{ k: 'h1:abc123:0', t: 'A <b>bold</b> new <a href="/games">title</a>' }, { k: 'img:x9:1', src: '/api/media/abcdefghij12.webp', alt: 'Ship' }, { k: 'slot:sc-hook-machine', src: '/assets/img/x.webp', alt: 'Machine' }, { k: 'p:zz:2', hide: true }];
+for (const bad of [[{ k: 'h1:a:0', t: '<img src=x onerror=alert(1)>' }], [{ k: 'h1:a:0', t: '<a href="javascript:alert(1)">x</a>' }], [{ k: 'h1:a:0', t: '<b onclick="x()">x</b>' }], [{ k: 'p:a:0', src: 'javascript:alert(1)' }], [{ k: 'bad key', t: 'x' }], [{ k: 'p:a:0', t: 'x', style: 'x' }]])
+  ok('page edit refused: ' + JSON.stringify(bad).slice(0, 50), (await call(site, 'PUT', '/api/settings/page/studio', { edits: bad }, NERO)).status === 400);
+r = await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits }, NERO);
+ok('Nero saves page edits', r.status === 200 && !r.body.published);
+ok('a draft is not public', (await call(site, 'GET', '/api/site/studio')).body.page.edits.length === 0);
+ok('Claude may not publish page edits', (await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits, publish: true }, KEY)).status === 403);
+r = await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits, publish: true }, NERO);
+r = await call(site, 'GET', '/api/site/studio');
+ok('published page edits reach readers', r.body.page.edits.length === 4 && r.body.page.edits[0].t.includes('<b>bold</b>'));
+r = await call(site, 'GET', '/api/settings/pages', undefined, NERO);
+ok('pages list', r.body.pages.find(x => x.key === 'studio').pubEdits === 4 && r.body.pages.find(x => x.key === 'home').path === '/');
+ok('page versions', (await call(site, 'GET', '/api/settings/page/studio/versions', undefined, NERO)).body.versions.length === 2);
+await call(site, 'POST', '/api/settings/page/studio/unpublish', undefined, NERO);
+ok('back to the deployed page', (await call(site, 'GET', '/api/site/studio')).body.page.edits.length === 0 && (await call(site, 'GET', '/api/settings/page/studio', undefined, NERO)).body.draft.edits.length === 4);
 console.log('all', n, 'checks passed');

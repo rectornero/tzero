@@ -1,5 +1,5 @@
 /* Games (/games, /games/<key>): one room per game, by genre. Light pages; each room takes its game's colour (--acc). */
-.games{max-width:1180px;margin:0 auto;padding-bottom:40px}
+.games{max-width:1180px;margin:0 auto;padding-bottom:40px}.gm-top{padding-bottom:0}.gm-top+.games .gm-head{display:none}
 .gm-head{margin:8px 0 26px}
 .gm-head .kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0}
 .gm-head h1{font:800 clamp(44px,7vw,84px)/.95 var(--display);letter-spacing:-.04em;margin:.1em 0 .15em;color:var(--ink)}
@@ -7,7 +7,7 @@
 .gm-jump{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start;height:auto}
 .gm-jump a{font:500 13px var(--mono);padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink);text-decoration:none;background:color-mix(in srgb,#fff 70%,transparent)}
 .gm-jump a:hover{border-color:var(--red);color:var(--red)}
-.gm-jump a.more{border-style:dashed}
+.gm-jump a.gm-more{border-style:dashed}
 .gm-genre{margin:34px 0 0;scroll-margin-top:90px}
 .gm-gh{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:6px 16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-bottom:10px;margin-bottom:16px}
 .gm-gh h2{font:700 clamp(22px,2.6vw,30px)/1.1 var(--display);letter-spacing:-.02em;margin:0;color:var(--ink)}

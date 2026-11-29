@@ -2,7 +2,9 @@
    scene.js starts the one request (window.TZSITE = GET /api/site, cached on Netlify's CDN) and loads this file.
    It draws the notice bar, hides what was taken down (pages, posts, pictures), turns switches off, swaps the
    homepage's first polaroid and tags the article of Ache's news moment. The last answer is remembered in this
-   browser, so takedowns apply at once on the next visit instead of after the request. */
+   browser, so takedowns apply at once on the next visit instead of after the request.
+   Hand-written pages also get their edits from /admin/pages here (TZPAGES: text of a block, a picture, a filled
+   picture slot, a hidden block), keyed by what each piece says in the deployed page. */
 (() => {
   const KEY = 'tz-site', root = document.documentElement;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
@@ -14,7 +16,7 @@
   let S = null, rested = false;
 
   function css(s) {
-    const rules = ['.tz-hid{display:none!important}'];
+    const rules = ['.tz-hid{display:none!important}', 'figure.slot-filled{margin-inline:0}figure.slot-filled img{display:block;width:100%;height:auto;border-radius:inherit}'];
     for (const m of (s.hide && s.hide.images) || []) if (!/["\\<>{}]/.test(m)) rules.push('img[src*="' + m + '"],source[srcset*="' + m + '"],image[href*="' + m + '"]{display:none!important}');
     for (const [k, sel] of Object.entries(OFF)) if (s.flags && s.flags[k] === false) rules.push(sel + '{display:none!important}');
     style.textContent = rules.join('\n');
@@ -79,20 +81,99 @@
     if (href) { a.href = href; a.textContent = (p.linkText || 'Open') + ' →' }
   }
 
+  // ---- Hand-written pages: the pieces that can be edited, and the edits put on them ----
+  const INLINE = /^(B|STRONG|I|EM|U|S|BR|A|SPAN|SMALL|MARK|CODE|SUP|SUB|ABBR|TIME|Q|KBD|WBR)$/;
+  const SKIP = 'script,style,noscript,template,svg,canvas,iframe,video,object,body>header,body>footer,#publisher,nav,button,select,textarea,input,label,form,summary,dialog,[data-no-edit],[aria-busy],.tz-notice,.tz-rest,.ache,#ache';
+  const fnv = t => { let h = 2166136261; for (const c of String(t)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return (h >>> 0).toString(36) };
+  const norm = t => String(t || '').replace(/\s+/g, ' ').trim();
+  // Every editable piece of a document, in page order: { k, el, kind: text | img | slot }
+  function scan(doc) {
+    const out = [], count = {};
+    const key = base => { const n = count[base] = (count[base] || 0) + 1; return base + ':' + (n - 1) };
+    const visit = n => {
+      for (const c of n.children) {
+        if (c.matches(SKIP)) continue;
+        if (c.tagName === 'IMG') { if (c.getAttribute('src')) out.push({ k: key('img:' + fnv(c.getAttribute('src'))), el: c, kind: 'img' }); continue }
+        if (c.tagName === 'FIGURE' && c.dataset.slot && /^[a-z0-9][a-z0-9-]{0,59}$/.test(c.dataset.slot)) { out.push({ k: 'slot:' + c.dataset.slot, el: c, kind: 'slot' }); continue }
+        if (norm(c.textContent).length > 1 && [...c.children].every(x => INLINE.test(x.tagName))) { out.push({ k: key(c.tagName.toLowerCase().slice(0, 10) + ':' + fnv(norm(c.textContent))), el: c, kind: 'text' }); continue }
+        visit(c);
+      }
+    };
+    if (doc.body) visit(doc.body);
+    return out;
+  }
+  // Edited text is a little inline HTML: rebuilt here from allowed tags only (the server checked it too)
+  const OK_TAGS = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'BR', 'A', 'SPAN', 'SMALL', 'MARK', 'CODE', 'SUP', 'SUB', 'ABBR', 'TIME', 'Q', 'KBD']);
+  function clean(html) {
+    const t = document.createElement('template'); t.innerHTML = String(html || '');
+    const copy = (from, to) => {
+      for (const n of from.childNodes) {
+        if (n.nodeType === 3) { to.append(n.textContent); continue }
+        if (n.nodeType !== 1) continue;
+        if (!OK_TAGS.has(n.tagName)) { copy(n, to); continue }
+        const e = document.createElement(n.tagName.toLowerCase());
+        const cls = n.getAttribute('class'); if (cls && /^[\w -]{0,80}$/.test(cls)) e.className = cls;
+        const say = n.getAttribute('data-say'); if (say && say.length <= 120) e.dataset.say = say;
+        if (n.tagName === 'A') { const h = safeHref(n.getAttribute('href') || '') || (/^#[\w-]*$/.test(n.getAttribute('href') || '') ? n.getAttribute('href') : null); if (h) e.setAttribute('href', h); if (n.getAttribute('target') === '_blank') { e.target = '_blank'; e.rel = 'noopener' } }
+        copy(n, e); to.append(e);
+      }
+      return to;
+    };
+    return copy(t.content, document.createDocumentFragment());
+  }
+  const picOk = u => typeof u === 'string' && (/^\/(api\/media|assets)\/[\w./-]+$/.test(u) || /^https:\/\//.test(u));
+  const orig = new WeakMap();
+  let pieces = null;
+  // Put a list of edits on this page (again: what an earlier call changed is restored first). In the editor the
+  // hidden pieces stay visible, marked, so they can be shown again.
+  function putEdits(edits, opts = {}) {
+    pieces = pieces || scan(document);
+    const byKey = new Map(pieces.map(p => [p.k, p]));
+    for (const p of pieces) {
+      const o = orig.get(p.el); if (!o) continue;
+      p.el.classList.remove('tz-hid', 'tz-ed-hid');
+      if (p.kind === 'text') p.el.innerHTML = o.html;
+      else if (p.kind === 'img') { p.el.setAttribute('src', o.src); p.el.alt = o.alt; if (o.srcset) p.el.setAttribute('srcset', o.srcset) }
+      else { p.el.innerHTML = o.html; p.el.className = o.cls }
+      orig.delete(p.el);
+    }
+    for (const e of edits || []) {
+      const p = byKey.get(e && e.k); if (!p) continue;
+      const el = p.el;
+      orig.set(el, { html: el.innerHTML, src: el.getAttribute('src'), alt: el.getAttribute('alt') || '', srcset: el.getAttribute('srcset'), cls: el.className });
+      if (e.t != null && p.kind === 'text') el.replaceChildren(clean(e.t));
+      if (p.kind === 'img') { if (e.src && picOk(e.src)) { el.setAttribute('src', e.src); el.removeAttribute('srcset'); const pic = el.closest('picture'); if (pic) pic.querySelectorAll('source').forEach(x => x.remove()) } if (e.alt != null) el.alt = e.alt }
+      if (p.kind === 'slot' && e.src && picOk(e.src)) {
+        const img = document.createElement('img'); img.src = e.src; img.alt = e.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
+        const cap = el.querySelector('figcaption');
+        el.replaceChildren(img); if (cap) el.append(cap);
+        el.classList.remove('gpt-slot'); el.classList.add('slot-filled');
+      }
+      if (e.hide) el.classList.add(opts.editing ? 'tz-ed-hid' : 'tz-hid');
+    }
+  }
+  const EDITING = (() => { try { return new URLSearchParams(location.search).has('tz-edit') && window.parent !== window && window.parent.location.pathname.startsWith('/admin') } catch (e) { return false } })();
+  window.TZPAGES = { scan, clean, put: putEdits, key: () => window.TZPAGEKEY || '', editing: EDITING, pieces: () => (pieces = pieces || scan(document)) };
+  const PAGE_KEY = 'tz-page-' + (window.TZPAGEKEY || '');
+  function pageEdits(s) {
+    if (!window.TZPAGEKEY || EDITING || !s.page || s.page.key !== window.TZPAGEKEY) return;
+    putEdits(s.page.edits);
+  }
+
   function apply(s) {
     if (!s || typeof s !== 'object') return;
     S = s;
-    css(s); takedowns(s); notice(s); pick(s); sweep(s);
+    css(s); takedowns(s); notice(s); pick(s); sweep(s); pageEdits(s);
     if (s.mood && s.mood.mode === 'on' && s.mood.lines && s.mood.lines.length && window.TZ && TZ.addLines) TZ.addLines('news', s.mood.lines);
     root.dataset.site = s.at || 'default';
   }
 
-  let cached = null; try { cached = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
+  let cached = null; try { cached = JSON.parse(localStorage.getItem(KEY)); if (cached && window.TZPAGEKEY) cached.page = JSON.parse(localStorage.getItem(PAGE_KEY)) } catch (e) {}
   const start = () => {
     if (cached) apply(cached);
-    (window.TZSITE || (window.TZSITE = fetch('/api/site').then(r => r.ok ? r.json() : {}).catch(() => ({})))).then(s => {
+    (window.TZSITE || (window.TZSITE = fetch('/api/site' + (window.TZPAGEKEY ? '/' + window.TZPAGEKEY : '')).then(r => r.ok ? r.json() : {}).catch(() => ({})))).then(s => {
       if (!s || !s.flags) return; // the function isn't there (local preview): keep what we had
-      try { localStorage.setItem(KEY, JSON.stringify({ ...s, lines: undefined })) } catch (e) {}
+      try { localStorage.setItem(KEY, JSON.stringify({ ...s, lines: undefined, page: undefined })); if (window.TZPAGEKEY) localStorage.setItem(PAGE_KEY, JSON.stringify(s.page || null)) } catch (e) {}
       apply(s);
     });
     // Listings arrive later: sweep again when cards are added (cheap: only looks when nodes were added)
