@@ -1,7 +1,9 @@
 /* Worlds: the journal travels from game to game. Each article can belong to one of Artache's game worlds
    ("world": "<key>" in its post data; the list is assets/worlds.json). Entering a world swaps the page's
-   colours and type (assets/css/worlds.css), the living scene behind it (scene.js draws the scene for
-   <html data-world>), and plays a short arrival when the reader crosses from one world to another.
+   colours and type (assets/css/worlds.css) and the living scene behind it (scene.js draws the scene for
+   <html data-world>). Crossing from one world to another plays the travel pass BEFORE the page changes
+   (Nero, 29 Nov 2026: it used to play after the new page loaded, the wrong order); the new page then just opens
+   in its world. Hovering things never changes the page's look any more (Nero, 29 Nov: it flickered).
    The header chip opens the Atlas: every destination, with a passport stamp for each one visited.
    Pages that know their world up front say so with <html data-world="...">; articles and listings call
    TZW.enter() once their post is known. Everything is colour, type and scenery: no character art. */
@@ -9,7 +11,7 @@ window.TZW = (() => {
   const root = document.documentElement;
   const ARCHIVE_CAT = '6fecd53b-e26c-46ca-a508-d8b36cda3c3b';
   const OWN = /^(\/post\/|\/p\/|\/posts\/worlds\/)/.test(location.pathname); // the page script decides the world there
-  let REG = {}, current = root.dataset.world || '', previewing = null;
+  let REG = {}, current = root.dataset.world || '';
   // The screen's form: phones and portrait screens get each world's tall composition, wide screens the wide one
   function form() {
     const f = innerWidth < 640 ? 'phone' : innerWidth < 1024 ? 'tablet' : 'desk';
@@ -71,8 +73,8 @@ window.TZW = (() => {
     return true;
   }
 
-  // The arrival: a boarding pass drops in, gets stamped, and the gate opens on the new world
-  function arrive(from, to, fresh) {
+  // The departure: the gates close, a boarding pass drops in and gets stamped; then the browser goes to the new page
+  function depart(from, to, fresh) {
     const box = el('div', 'arrival'); box.setAttribute('aria-hidden', 'true');
     box.dataset.to = to || 'tzero';
     const A = info(to), F = info(from);
@@ -88,29 +90,70 @@ window.TZW = (() => {
     pass.append(top, route, foot, st);
     box.append(el('div', 'gate gate-l'), el('div', 'gate gate-r'), pass);
     document.body.appendChild(box);
-    const done = () => box.remove();
-    box.addEventListener('click', done);
-    setTimeout(() => box.classList.add('open'), 820);
-    setTimeout(done, 1700);
-    return new Promise(r => setTimeout(r, 380));
+    // the pass lands, the stamp hits (0.5 s + 0.22 s in worlds.css), a beat, then we go; a click skips the wait
+    return new Promise(r => { const go = () => { clearTimeout(t); r(box) }, t = setTimeout(go, 860); box.addEventListener('click', go) });
   }
 
-  // Enter a world for real (articles, listings, game pages). Crossing between worlds plays the arrival once.
-  function enter(k, opts) {
+  // Follow a link into another world: play the departure here, then navigate. The next page reads tz-travel so it
+  // opens straight in its world (no second animation, no flash of the hub's colours while the article loads).
+  function travel(href, to) {
+    to = to && to !== 'tzero' ? to : '';
+    const from = current;
+    const fresh = !stamps()[to || 'tzero'];
+    store.sset('tz-travel', JSON.stringify({ to: to || 'tzero', href, at: Date.now() }));
+    store.sset('tz-world-last', to || 'tzero');
+    if (calm()) { location.href = href; return }
+    depart(from, to, fresh).then(() => { location.href = href });
+  }
+  // Back/forward can restore this page from the cache with the pass still on screen: clear it
+  addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.arrival').forEach(b => b.remove()) });
+
+  // Enter a world for real (articles, listings, game pages): stamp the passport and paint. No animation here:
+  // the travel pass already played on the page the reader left (travel() above).
+  function enter(k) {
     k = k && k !== 'tzero' ? k : '';
-    const last = store.sget('tz-world-last');
-    const fresh = stamp(k);
+    stamp(k);
     store.sset('tz-world-last', k || 'tzero');
     current = k;
-    const crossing = last !== null && last !== (k || 'tzero') && !(opts && opts.quiet);
-    if (crossing && !calm()) return arrive(last === 'tzero' ? '' : last, k, fresh).then(() => paint(k));
     paint(k);
     return Promise.resolve();
   }
 
-  // Try a world on (the departures board): no stamp, no arrival, undone by unpreview()
-  function preview(k) { previewing = k; paint(k === 'tzero' ? '' : k) }
-  function unpreview() { if (previewing === null) return; previewing = null; paint(current) }
+  // Arriving from a travel link: open in the destination's colours at once, before the article has loaded
+  try {
+    const t = JSON.parse(store.sget('tz-travel') || 'null');
+    store.sset('tz-travel', '');
+    if (t && Date.now() - t.at < 15000 && t.href && new URL(t.href, location.href).pathname === location.pathname) {
+      const k = t.to === 'tzero' ? '' : t.to;
+      if (k && /^[a-z0-9-]{1,40}$/.test(k)) { root.dataset.world = k; current = k }
+    }
+  } catch (e) {}
+
+  // Which world a link leads to, when the page knows: data-w / data-world on the link or its card, or a world's home
+  function destination(a) {
+    const box = a.closest('[data-w],[data-world]');
+    if (box && box !== root) return box.dataset.w || box.dataset.world || '';
+    const path = a.pathname.replace(/\/$/, '') || '/';
+    for (const k in REG) if ((REG[k].home || '/posts/worlds/' + k) === path) return k;
+    const m = path.match(/^\/posts\/worlds\/([a-z0-9-]+)$/); if (m) return m[1];
+    return null;
+  }
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target && a.target !== '_self' || a.hasAttribute('download') || a.origin !== location.origin) return;
+    if (a.pathname === location.pathname && a.hash) return; // a jump inside this page
+    if (!Object.keys(REG).length) return;
+    let to = destination(a); if (to === null) return;
+    to = to === 'tzero' ? '' : to;
+    if (to === (root.dataset.world || '')) return;
+    e.preventDefault(); travel(a.href, to);
+  });
+
+  // Hover previews are off since 29 Nov 2026 (Nero: the interface switching on hover flickers and isn't needed).
+  // Kept as no-ops so older callers don't break.
+  function preview() {}
+  function unpreview() {}
 
   // Header chip: where the reader is now; opens the Atlas
   let atlas = null;
@@ -184,7 +227,7 @@ window.TZW = (() => {
     return s;
   }
 
-  // Departures board (homepage): every world as a destination; hovering one tries its look on the page
+  // Departures board: every world as a destination (no hover preview since 29 Nov 2026)
   const FLAP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-';
   function flap(node, text, delay) {
     if (calm()) { node.textContent = text; return }
@@ -210,11 +253,6 @@ window.TZW = (() => {
         const c = n[k] || 0;
         const status = el('span', 'dep-status', W.hidden ? 'Delayed' : k === 'archive' ? 'Open · 2017 to 2026' : c ? 'Boarding · ' + c + (c > 1 ? ' articles' : ' article') : 'Gate open');
         row.append(code, name, genre, status);
-        if (!W.hidden) {
-          const on = () => preview(k), off = () => unpreview();
-          row.addEventListener('pointerenter', on); row.addEventListener('focus', on);
-          row.addEventListener('pointerleave', off); row.addEventListener('blur', off);
-        }
         li.append(row); list.append(li);
         flap(code, W.code, 120 + i * 90); flap(name, W.name.toUpperCase(), 160 + i * 90);
       });
@@ -230,16 +268,14 @@ window.TZW = (() => {
     if (!OWN) enter(root.dataset.world || '');
     else if (root.dataset.world) paint(root.dataset.world);
     const dep = document.getElementById('departures-board'); if (dep) departures(dep);
-    // Hero: one pill per world; hovering tries the world on the whole homepage, tapping travels
+    // Hero: one pill per world; tapping travels
     const hw = document.getElementById('hero-worlds');
     if (hw) Object.keys(REG).filter(k => k !== 'tzero' && !REG[k].hidden).forEach(k => {
       const a = el('a', 'hw-pill'); a.href = REG[k].home || '/posts/worlds/' + k; a.dataset.w = k;
       a.append(el('i', '', REG[k].code), document.createTextNode(REG[k].name));
-      a.addEventListener('pointerenter', () => preview(k)); a.addEventListener('focus', () => preview(k));
-      a.addEventListener('pointerleave', unpreview); a.addEventListener('blur', unpreview);
       hw.append(a);
     });
   });
 
-  return { ready, of, info, enter, preview, unpreview, decorate, strip, departures, stamps, get list() { return REG } };
+  return { ready, of, info, enter, travel, preview, unpreview, decorate, strip, departures, stamps, get list() { return REG } };
 })();
