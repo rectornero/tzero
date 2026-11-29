@@ -69,6 +69,8 @@ burned almost a whole month.
   `post/<slug>.html`, `post-data/<slug>.json` and `post-data/index.json`. Each go-live is a production deploy,
   so review articles on Deploy Previews and send them live in batches. Older posts on Wix still load from Wix
   in the visitor's browser (no Netlify credits) until the migration is finished.
+- HARD RULE (Nero, 2026-11-29): nothing is released on Netlify (no merge to `main`, no production deploy) unless Nero
+  himself writes "Ok, release to Netlify". Branch Deploy Previews for review are fine.
 - Pushes to `main` deploy to production. Work on a branch and merge once per finished batch.
   Commits that only change Markdown skip the deploy (`ignore` in `netlify.toml`).
 - Calls to the Artache API (artache.netlify.app) can wake its database. Make them only in sessions that produce
