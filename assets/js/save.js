@@ -12,7 +12,7 @@
   const STICKERS = [
     // Found on the pages
     { id: 'o-cousin', g: 'pages', name: 'The Ø', hint: 'The Ø on the front page is my cousin. Say hi.', find: 'You poked my cousin! He\'s shy. He liked it.', note: 'My cousin, the Ø. Red, round, slashed. Family resemblance: zero. Get it.' },
-    { id: 'polaroid', g: 'pages', name: 'Behind the tickets', hint: 'Something is stuck behind the boarding tickets on the front page. Look at the edges.', find: 'You checked behind the tickets. Nosy. Here, a sticker. Less nosy now.', note: 'I hid this behind the boarding tickets. Stowaway rules: finders keepers.' },
+    { id: 'polaroid', g: 'pages', name: 'Behind the tickets', hint: 'Something is stuck behind the list of the latest articles on the front page. Look at the edges.', find: 'You checked behind the tickets. Nosy. Here, a sticker. Less nosy now.', note: 'I hid this behind the boarding tickets. Stowaway rules: finders keepers.' },
     { id: 'vhs', g: 'pages', name: 'The last tape', hint: 'The story page has a shelf of tapes. Check the end of it.', find: 'The last tape on the shelf! Be kind, rewind.', note: 'Every tape on that shelf is a save point. This one is just a tape. I like tapes.' },
     { id: 'receipt', g: 'pages', name: 'The receipt', hint: 'The gacha years left a receipt. Read it to the bottom.', find: 'The bottom of the receipt. Nobody reads to the bottom. You do. Good.', note: 'The receipt of the gacha years. I keep half. The half that says "never again".' },
     { id: 'free-pull', g: 'pages', name: 'The honest pull', hint: 'There\'s an honest banner on the story page. It\'s free. Try it.', find: 'Pulled! The rate for this sticker is 100%. That\'s the only rate I allow.', note: 'From the honest banner. No currency, no pity, no timer. Just a book in an egg.' },
@@ -225,7 +225,7 @@
           o.classList.remove('boop'); void o.offsetWidth; o.classList.add('boop'); award('o-cousin', o);
         }, true);
       }
-      // behind the boarding tickets: a sticker peeking out from the stack
+      // behind the latest articles list (class .boarding, kept from the old boarding tickets): a sticker peeking out
       const board = document.querySelector('.boarding');
       if (board) {
         const b = spot('polaroid', board, { left: '-16px', bottom: '-10px' }, 'A sticker stuck behind the tickets');

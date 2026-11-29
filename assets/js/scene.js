@@ -12,7 +12,7 @@ let LEVEL=MODE==='still'?2:MODE==='light'?1:autoLevel(),stillDrawn=false;
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(devicePixelRatio||1,LEVEL?1:1.5),root=document.documentElement;
 const sea=document.querySelector('.sea'),c=document.getElementById('waves')||document.createElement('canvas'),x=c.getContext('2d');
 const f=document.getElementById('fx'),fx=f.getContext('2d'),b=document.getElementById('bg'),bx=b.getContext('2d');let cx=-1,cy=-1;
-let TH=null,w,h,W,H,t=0,mx=-1,my=-1,px=-1,py=-1,energy=0,gust=0,lastX=null;
+let TH=null,w,h,W,H,t=0,mx=-1,my=-1,px=-1,py=-1,energy=0,gust=0,lastX=null,lastPtr=0;
 /* skins. Default since 11 Nov 2026 (Nero: a homepage that feels "With AI. For People."): Thread, where a fine blue
    lattice keeps opening paths (AI) and one red thread picks the best through them, following your hand (people).
    The four season skins of the first site (Summer sea, Autumn, Winter, Spring) stay as options in the settings menu.
@@ -42,7 +42,7 @@ const wake=[];let trailD=0;
 addEventListener('pointermove',e=>{
   const r=c.getBoundingClientRect(),nx=(e.clientX-r.left)*dpr,ny=(e.clientY-r.top)*dpr;
   if(px>=0){const d=Math.hypot(nx-px,ny-py);energy=Math.min(2,energy+d/(120*dpr));trailD+=d}
-  px=mx=nx;py=my=ny;
+  px=mx=nx;py=my=ny;lastPtr=performance.now();
   if(lastX!==null)gust+=(e.clientX-lastX)*.0008;lastX=e.clientX;
   cx=e.clientX*dpr;cy=e.clientY*dpr;
   if(false){trailD=0;wake.push({x:e.clientX*dpr,y:e.clientY*dpr,r:4*dpr,a:.5})}
@@ -197,9 +197,15 @@ function thread(){if(!TH||TH.w!==w||TH.h!==h)threadBuild();x.drawImage(TH.cv,0,0
   // AI: pulses running along the paths
   x.fillStyle='rgba(61,143,214,.85)';TH.pulses.forEach(P=>{P.p+=P.v*(1+energy);if(P.p>=1){const nx=TH.edges.filter(e=>e[0]===P.e[1]);P.e=nx.length?nx[Math.floor(Math.random()*nx.length)]:TH.edges[Math.floor(Math.random()*TH.edges.length)];P.p=0}
     const q=bz(P.e[0],P.e[1],P.p);x.globalAlpha=.25;x.beginPath();x.arc(q.x,q.y,5*dpr,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(q.x,q.y,1.8*dpr,0,7);x.fill()});
-  // people: the red thread follows the node nearest your hand, near where your hand is
-  const on=mx>=0&&my>=0&&my<=h,pts=TH.nodes.map((col,i)=>{let tj=TH.best[i];if(on){const inf=Math.exp(-Math.pow((col[0].x-mx)/(w*.28),2)),ty=TH.ys[i]*(1-inf)+my*inf;let bd=1e9;col.forEach((n,j)=>{const d=Math.abs(n.y-ty);if(d<bd){bd=d;tj=j}})}
-    const n=col[tj];TH.ys[i]+=(n.y-TH.ys[i])*.08;return{x:n.x,y:TH.ys[i]+Math.sin(t*1.3+i)*1.5*dpr,n}});
+  // people: the red thread leans toward where your hand rests. Lazy follow (Nero, 29 Nov 2026, it distracted him when
+  // it chased the cursor): while the cursor moves nothing changes; once it has rested for 0.8 s the thread drifts there
+  // very slowly, and when the cursor leaves it drifts back to its calm line across the middle.
+  const rest=mx>=0&&my>=0&&my<=h&&performance.now()-lastPtr>800;
+  if(TH.k===undefined){TH.k=0;TH.lx=0;TH.ly=0}
+  if(rest){if(TH.k<.02){TH.lx=mx;TH.ly=my}else{TH.lx+=(mx-TH.lx)*.012;TH.ly+=(my-TH.ly)*.012}TH.k+=(1-TH.k)*.006}
+  else if(mx<0)TH.k+=(0-TH.k)*.01;
+  const on=TH.k>.01,pts=TH.nodes.map((col,i)=>{let tj=TH.best[i];if(on){const inf=TH.k*Math.exp(-Math.pow((col[0].x-TH.lx)/(w*.28),2)),ty=TH.ys[i]*(1-inf)+TH.ly*inf;let bd=1e9;col.forEach((n,j)=>{const d=Math.abs(n.y-ty);if(d<bd){bd=d;tj=j}})}
+    const n=col[tj];TH.ys[i]+=(n.y-TH.ys[i])*.03;return{x:n.x,y:TH.ys[i]+Math.sin(t*1.3+i)*1.5*dpr,n}});
   x.lineCap='round';x.strokeStyle='rgba(215,24,42,.18)';x.lineWidth=7*dpr;x.beginPath();pts.forEach((p,i)=>{if(!i)return x.moveTo(p.x,p.y);const a=pts[i-1],m=(a.x+p.x)/2;x.bezierCurveTo(m,a.y,m,p.y,p.x,p.y)});x.stroke();
   x.strokeStyle='#d7182a';x.lineWidth=2.2*dpr;x.stroke();
   pts.forEach(p=>{if(Math.abs(p.y-p.n.y)>3*dpr)return;x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,4.6*dpr,0,7);x.fill();x.fillStyle='#d7182a';x.beginPath();x.arc(p.x,p.y,2.8*dpr,0,7);x.fill()})}
