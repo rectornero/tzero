@@ -45,6 +45,7 @@
 .ng-table thead th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:500}
 .ng-table tbody th{font-weight:600}
 .ng-table td:last-child{color:var(--b3)}
+@media (max-width:480px){.ng-table{min-width:0;font-size:14px}.ng-table th,.ng-table td{padding:9px 8px}} /* the side-by-side table fits a phone instead of hiding its last column (UI polish) */
 .ng-readings td:last-child{color:var(--soft);font-family:var(--mono);font-size:13px}
 .ng-readings a{color:var(--ink)}
 .ng-readings a:hover{color:var(--red)}

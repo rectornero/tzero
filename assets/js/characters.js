@@ -671,6 +671,8 @@ function closedRoom(it) {
   $('#room-talk').innerHTML = '<p class="rt-sys">This door is still closed. Find it on the site first: the room is on the other side.</p>' + (d ? '<p class="rt-sys">' + esc(d.hint) + ' <a href="' + esc(d.path) + '">Go</a></p>' : '');
   $('#room-thread').innerHTML = ''; $('#room-acts').innerHTML = ''; roomOpts([]);
 }
+// the rooms that have a picture in assets/img/caw/room/ (none drawn yet; the same list is in save.js). Add a name when it lands.
+const DRAWN_ROOMS = [];
 // the picture: their room, or the moment (act, gift); the banner until the room is drawn
 function stagePic(kind) {
   const it = RM.it, st = $('#room-stage'), want = it.id + (kind ? '-' + kind : '');
@@ -678,7 +680,7 @@ function stagePic(kind) {
   const im = new Image(); im.alt = ''; im.className = 'rs-pic';
   im.onload = () => { st.querySelectorAll('.rs-pic,.art').forEach(x => x.classList.add('out')); st.append(im); requestAnimationFrame(() => im.classList.add('in')); setTimeout(() => st.querySelectorAll('.out').forEach(x => x.remove()), 900) };
   im.onerror = () => { if (kind) return; if (!st.querySelector('.art,.rs-pic')) { const a = art(it, unlocked(it.id) && level(it.id) >= 4 ? 'outfit' : 'banner'); a.classList.add('in'); st.append(a) } };
-  im.src = '/assets/img/caw/room/' + want + '.webp';
+  if (DRAWN_ROOMS.includes(it.id)) im.src = '/assets/img/caw/room/' + want + '.webp'; else im.onerror();
   paintGiftOn();
 }
 function paintGiftOn() {

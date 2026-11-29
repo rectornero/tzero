@@ -64,7 +64,10 @@
   const firstEver = !S.visits;
   // a "visit" is a browser session; the greeting compares with when this browser was last here
   let newVisit = false, gap = 0;
-  try { if (!sessionStorage.getItem('tz-visit')) { sessionStorage.setItem('tz-visit', '1'); newVisit = true } } catch (e) { newVisit = !S.last || Date.now() - S.last > 30 * 60e3 }
+  // a new tab opened from a page the reader was on a moment ago (an article in a new tab) is the same visit: it needs a
+  // fresh tab AND 30 minutes away, so the "Save file loaded" card doesn't pop up again in every tab
+  const away = !S.last || Date.now() - S.last > 30 * 60e3;
+  try { if (!sessionStorage.getItem('tz-visit')) { sessionStorage.setItem('tz-visit', '1'); newVisit = away } } catch (e) { newVisit = away }
   if (newVisit) { gap = S.last ? Date.now() - S.last : 0; S.visits++ }
   const firstHere = !S.pages[path];
   S.pages[path] = (S.pages[path] || 0) + 1;
@@ -291,6 +294,9 @@
     }).catch(() => {});
   }
   const DOOR = (item, k) => '/assets/img/caw/door/' + item + '-' + k + '.webp';
+  // the rooms that have a picture in assets/img/caw/room/ (none drawn yet). Only these are fetched, so pages don't ask for
+  // missing files. Add a name here when its room picture lands (the same list is in characters.js).
+  const ROOMS = [];
   // a door you already opened (or a character you met with the old tokens, before the doors)
   const knownDoor = item => { const c = S.caw || {}; return !!((c.rooms || {})[item] || {}).door || Object.keys(c.found || {}).some(k => k.indexOf(item + '-') === 0) };
   // the drawn door: a panel that swings on its hinge, used until the picture exists
@@ -305,7 +311,7 @@
     Object.assign(leaf.style, { backgroundImage: 'url("' + src + '")', backgroundSize: (10000 / w) + '% ' + (10000 / h) + '%',
       backgroundPosition: (x / (100 - w) * 100) + '% ' + (y / (100 - h) * 100) + '%' });
     // the room shows through the doorway if its picture exists, else the room's light
-    const room = new Image(); room.onload = () => hole.style.setProperty('--room', 'url("/assets/img/caw/room/' + c.item + '.webp")'); room.src = '/assets/img/caw/room/' + c.item + '.webp';
+    if (ROOMS.includes(c.item)) { const room = new Image(); room.onload = () => hole.style.setProperty('--room', 'url("/assets/img/caw/room/' + c.item + '.webp")'); room.src = '/assets/img/caw/room/' + c.item + '.webp' }
     leaf.append(el('i', 'ld-glow'));
     d.append(pic, hole, leaf); return d;
   }
@@ -442,7 +448,9 @@
     const x = el('button', 'stk-toast-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); t.append(x);
     const close = () => { t.classList.add('away'); setTimeout(() => t.remove(), 400) };
     x.onclick = close;
-    setTimeout(() => { document.body.appendChild(t); setTimeout(close, 10000) }, 1200);
+    // never on top of a sticker that is popping up at the same moment (both sit low on a phone screen): wait for it
+    const show = () => { if (document.querySelector('.stk-pop')) { setTimeout(show, 1500); return } document.body.appendChild(t); setTimeout(close, 10000) };
+    setTimeout(show, 1200);
   }
   function welcome() {
     // the very first visit: no toast, just Ache noticing you, once

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://tzero.live/sitemap.xml

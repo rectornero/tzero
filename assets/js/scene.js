@@ -195,7 +195,7 @@ function threadBuild(){const cv=document.createElement('canvas');cv.width=w;cv.h
   // the "best" path when nobody points: a calm line across the middle
   const best=nodes.map((col,i)=>{let bj=0,bd=1e9;const ty=h*(.55+.12*Math.sin(i*.9));col.forEach((n,j)=>{const d=Math.abs(n.y-ty);if(d<bd){bd=d;bj=j}});return bj});
   TH={cv,nodes,edges,best,ys:nodes.map((c,i)=>c[best[i]].y),pulses:Array.from({length:LITE?7:14},()=>({e:edges[Math.floor(R()*edges.length)],p:R(),v:.004+R()*.007})),w,h}}
-function thread(){if(!TH||TH.w!==w||TH.h!==h)threadBuild();x.drawImage(TH.cv,0,0);
+function thread(){if(!w||!h)return;if(!TH||TH.w!==w||TH.h!==h)threadBuild();x.drawImage(TH.cv,0,0);
   // AI: pulses running along the paths
   x.fillStyle='rgba(61,143,214,.85)';TH.pulses.forEach(P=>{P.p+=P.v*(1+energy);if(P.p>=1){const nx=TH.edges.filter(e=>e[0]===P.e[1]);P.e=nx.length?nx[Math.floor(Math.random()*nx.length)]:TH.edges[Math.floor(Math.random()*TH.edges.length)];P.p=0}
     const q=bz(P.e[0],P.e[1],P.p);x.globalAlpha=.25;x.beginPath();x.arc(q.x,q.y,5*dpr,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(q.x,q.y,1.8*dpr,0,7);x.fill()});
@@ -670,7 +670,7 @@ function finish(){scene?endScene():release()}
 
 let tt=0,threadParked=false;const threadGo=()=>{if(!still&&LEVEL!==2)requestAnimationFrame(acheLoop);else threadParked=true};
 wakeThread=()=>{if(threadParked&&!still&&LEVEL!==2){threadParked=false;requestAnimationFrame(acheLoop)}};
-function acheLoop(){if(fight||sleeping){tx_.clearRect(0,0,tc.width,tc.height);tt+=.016;threadGo();return}tt+=.016;const h0=pts[0],gx=home?slotPos().x:stake?stake.x-scrollX:TOUCH?pts[N-1].x:hx===null?innerWidth*.6+Math.sin(tt*.4)*innerWidth*.25:hx,gy=home?slotPos().y:stake?stake.y-scrollY:TOUCH?pts[N-1].y:hy===null?160+Math.sin(tt*.7)*50:hy;if(stake&&!scene){h0.x=gx;h0.y=gy}
+function acheLoop(){if(fight||sleeping){tx_.clearRect(0,0,tc.width,tc.height);tt+=.016;if(sleeping&&!fight&&say.classList.contains('on')){const sp=slotPos();placeSay(sp.x,sp.y,20)}threadGo();return}tt+=.016;const h0=pts[0],gx=home?slotPos().x:stake?stake.x-scrollX:TOUCH?pts[N-1].x:hx===null?innerWidth*.6+Math.sin(tt*.4)*innerWidth*.25:hx,gy=home?slotPos().y:stake?stake.y-scrollY:TOUCH?pts[N-1].y:hy===null?160+Math.sin(tt*.7)*50:hy;if(stake&&!scene){h0.x=gx;h0.y=gy}
   if(scene&&scene.detached){const vx=(h0.x-(h0.px??h0.x))*.9,vy=(h0.y-(h0.py??h0.y))*.9;h0.px=h0.x;h0.py=h0.y;h0.x+=vx;h0.y+=vy}else{h0.px=h0.x;h0.py=h0.y;h0.x+=(gx-h0.x)*.3;h0.y+=(gy-h0.y)*.3}
   for(let i=1;i<N;i++){const p=pts[i],vx=(p.x-p.px)*.86,vy=(p.y-p.py)*.86;p.px=p.x;p.py=p.y;p.x+=vx+Math.sin(tt*1.3+i*.4)*.05;p.y+=vy+Math.cos(tt*1.1+i*.3)*.05}
   seek();

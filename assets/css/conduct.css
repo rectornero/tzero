@@ -9,7 +9,7 @@
 .draft-sheet{position:relative;justify-self:center;width:min(360px,100%);background:#fff;border-radius:6px;padding:30px 26px 22px;transform:rotate(2.5deg);box-shadow:0 30px 50px -28px rgba(19,34,75,.7);background-image:repeating-linear-gradient(180deg,transparent 0 31px,color-mix(in srgb,var(--b1) 35%,transparent) 31px 32px);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .draft-sheet:hover{transform:rotate(0deg) scale(1.02)}
 .ds-stamp{position:absolute;right:16px;top:14px;font:700 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);border-radius:6px;padding:4px 10px;transform:rotate(-12deg);opacity:.85}
-.ds-head{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.ds-head{margin:0 0 12px;padding-right:84px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .draft-sheet ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-family:"Caveat",cursive;font-size:24px;line-height:1.1;color:var(--ink)}
 .draft-sheet li::marker{font:500 13px var(--mono);color:var(--red)}
 .draft-sheet a:hover{color:var(--red)}
@@ -46,7 +46,7 @@
 .toy[data-mode=evil]{background-color:color-mix(in srgb,var(--red) 5%,#fff)}
 
 /* 01 chores HUD */
-.hud{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ul.hud{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .chip{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#fff;border:1.5px solid color-mix(in srgb,var(--red) 40%,transparent);transition:opacity .45s,transform .55s cubic-bezier(.5,-.4,.7,1),filter .45s}
 .chip b{font-family:var(--display);font-size:16px}
 .chip span{font:500 12px var(--mono);color:var(--red)}
