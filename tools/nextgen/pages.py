@@ -24,10 +24,11 @@ def month(iso):
     return MONTHS[int(iso[5:7]) - 1] + ' ' + iso[:4] if iso else ''
 
 tpl = open(os.path.join(ROOT, 'games.html')).read()
-head_start = tpl[:tpl.index('<link rel="stylesheet" href="/assets/css/games.css">')]
+head_start = tpl[:tpl.index('<title>')].replace('<link rel="stylesheet" href="/assets/css/games.css">\n', '')  # keeps worlds.css (header icons)
 header = tpl[tpl.index('<canvas id="bg"'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', '')
 footer = tpl[tpl.index('<footer id="publisher">'):tpl.index('</footer>') + len('</footer>')]
-footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
+if '/next-gen' not in footer:  # the footer sweep already lists them since #48
+    footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
 scripts = '\n'.join(s for s in re.findall(r'<script src="[^"]+" defer></script>', tpl) if 'games.js' not in s)
 
 def page(path, title, desc, body, cls):
@@ -232,7 +233,7 @@ def series(key, path, title, kicker, h1, sub, intro, desc, slot_html):
         aw = N.AFTERWORDS.get(slug) if key == 'studies' else None
         b += card(p, '<span class="ng-aw">2026 afterword: ' + E(aw[0]) + '</span>' if aw else '')
     b += '</ol>' + slot_html + '<p class="ng-more"><a href="/next-gen">What next-gen gacha means →</a> · <a href="/timeline">Timeline →</a></p></section></div></div>'
-    page(path, title, desc, b, 'ng-series')
+    page(path, title, desc, b, 'ng-serieslist')
 
 def build():
     nextgen(); partners(); timeline()
