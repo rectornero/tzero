@@ -166,8 +166,11 @@
   // (data-live) still asks for the live one, so edits made after the last deploy show.
   const root = document.documentElement, frozen = root.hasAttribute('data-frozen');
   const fromLive = () => WIX.live(slug).catch(() => null);
+  // An old article edited in /admin since the last deploy is listed in /api/site (posts): it loads the edit
+  const site = window.TZSITE || (window.TZSITE = fetch('/api/site').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const edited = () => Promise.resolve(site).then(s => Boolean(s && Array.isArray(s.posts) && s.posts.includes(slug))).catch(() => false);
   const source = root.hasAttribute('data-live') ? fromLive().then(p => p || WIX.frozen(slug))
-    : frozen ? WIX.frozen(slug).catch(() => WIX.bySlug(slug))
+    : frozen ? edited().then(e => e ? fromLive() : null).then(p => p || WIX.frozen(slug)).catch(() => WIX.bySlug(slug))
     : isPage ? fromLive()
     : fromLive().then(p => p || WIX.bySlug(slug));
   // The game world the article lives in (assets/worlds.json): the page travels there before it renders

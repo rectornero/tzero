@@ -84,7 +84,9 @@ window.WIX = (() => {
   function own() {
     const get = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
     ownCards = ownCards || Promise.all([get('/post-data/index.json'), get('/api/content')]).then(([frozen, live]) => {
-      const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article').map(p => ({ ...p, own: true, live: true }));
+      // An old article edited in /admin replaces its own card only: archive posts edited here aren't listed as new
+      const ours = new Set((frozen || []).map(p => p.slug));
+      const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
       const seen = new Set(fresh.map(p => p.slug));
       return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).sort(byDate);
     });

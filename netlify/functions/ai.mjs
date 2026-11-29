@@ -133,6 +133,8 @@ const S = (d, ...a) => inner(d, siteHandle, ...a);
 async function draftOf(d, slug) {
   const r = await C(d, 'GET', '/api/admin/item/' + encodeURIComponent(slug));
   if (r.status !== 200) return { status: r.status, body: r.body };
+  // An old article never edited here: start from its deployed copy (the first save imports it, byline kept)
+  if (!r.body.draft && !r.body.published && r.body.frozen) return { status: 200, draft: { post: r.body.frozen, savedAt: null }, published: null, frozen: true };
   return { status: 200, draft: r.body.draft, published: r.body.published };
 }
 
@@ -194,7 +196,8 @@ function buildPost(base, a) {
   else if (a.richContent) post.richContent = a.richContent;
   if (a.category) { if (!CATS[a.category]) throw new Error('category: studio or devlog'); post.categoryIds = [CATS[a.category]] }
   if (post.kind === 'page') { post.categoryIds = []; post.tagIds = [] }
-  else if (!(post.tagIds || []).includes(TAG_TZERO)) post.tagIds = [...(post.tagIds || []), TAG_TZERO];
+  // (old articles keep their own tags: an archive post doesn't join the TZERØ feeds by being edited)
+  else if (!(base && (base.imported || base.url)) && !(post.tagIds || []).includes(TAG_TZERO)) post.tagIds = [...(post.tagIds || []), TAG_TZERO];
   if (a.publishAt !== undefined) { if (a.publishAt) post.publishAt = new Date(a.publishAt).toISOString(); else delete post.publishAt }
   // Same shape the editor saves: search title and description
   const oldSeo = ((post.seoData && post.seoData.tags) || []).find(t => t.type === 'title');
@@ -354,12 +357,12 @@ async function route(method, p, body, q, d, req) {
 
     if (area === 'posts') {
       if (!slug && method === 'GET') return C(d, 'GET', '/api/admin/items');
-      if (!SLUG.test(slug || '')) return { status: 400, body: { error: 'slug: a-z, 0-9 and dashes' } };
+      if (!SLUG.test(slug || '')) return { status: 400, body: { error: 'slug: lower-case letters, digits and dashes' } };
       const at = '/api/admin/item/' + encodeURIComponent(slug);
       if (!sub && method === 'GET') {
         const r = await draftOf(d, slug); if (r.status !== 200) return r;
         if (!r.draft && !r.published) return { status: 404, body: { error: 'no such post' } };
-        if (q.get('as') === 'text') return plain(asText(slug, q.get('published') === '1' && r.published ? r.published : (r.draft && r.draft.post) || r.published, r.published ? 'live' : 'draft'));
+        if (q.get('as') === 'text') return plain(asText(slug, q.get('published') === '1' && r.published ? r.published : (r.draft && r.draft.post) || r.published, r.published ? 'live' : r.frozen ? 'deployed, never edited here' : 'draft'));
         if (q.get('as') === 'outline') return plain(parts(((r.draft && r.draft.post) || r.published).richContent).filter(x => x.kind === 'heading' || x.kind.startsWith('block:') || x.kind === 'image' || x.kind === 'html').map(x => x.index + ' ' + x.kind + ' ' + (x.ache ? (x.ache.set || x.ache.lines[0]) : x.text)).join('\n'));
         return { body: { slug, live: Boolean(r.published), draft: describe(r.draft && r.draft.post, { savedAt: r.draft && r.draft.savedAt }), published: q.get('published') === '1' ? describe(r.published) : undefined } };
       }

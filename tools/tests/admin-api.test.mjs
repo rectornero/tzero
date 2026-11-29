@@ -269,4 +269,28 @@ const askMd = ':::ask box=d500 own="My own answer" hint="Why?" button="Send to T
 const askNodes = toRicos(askMd).nodes;
 ok('ask block from markdown', askNodes[0].blockData.kind === 'ask' && askNodes[0].blockData.data.choices[2] === 'A festival harbour' && askNodes[0].blockData.data.own === 'My own answer');
 ok('ask block round trip', toMarkdown({ nodes: askNodes }).trim() === askMd);
+// --- old articles (only on the deployed site) are editable ---
+const OLD = { id: 'wix-1', url: 'https://journal.tzero.live/post/dark-dark-darkrai-pokémon-unite', slug: 'dark-dark-darkrai-pokémon-unite', title: 'Dark dark Darkrai', excerpt: 'Old', firstPublishedDate: '2024-10-01T10:00:00.000Z', categoryIds: ['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'], tagIds: [], memberId: '38ba494c-02f6-400e-9e2d-5cb850448e7a', ache: { lines: ['old-gen'] },
+  richContent: { nodes: [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'Darkrai is back', decorations: [{ type: 'CUT' }] } }] }, { type: 'POLL', nodes: [] }] } };
+d.frozen = async s => s === OLD.slug ? JSON.parse(JSON.stringify(OLD)) : null;
+const oldAt = '/api/admin/item/' + encodeURIComponent(OLD.slug);
+r = await call(content, 'GET', oldAt, undefined, NERO);
+ok('an old article opens from its deployed copy', r.status === 200 && !r.body.draft && !r.body.published && r.body.frozen.title === 'Dark dark Darkrai');
+const edit = { ...OLD, title: 'Dark dark Darkrai (fixed)', memberId: undefined, id: undefined, ache: undefined };
+r = await call(content, 'PUT', oldAt, { post: edit, publish: true }, NERO);
+ok('Nero edits and publishes an old article', r.status === 200 && r.body.published);
+const oldPub = JSON.parse(d.store.m.get('pub/' + OLD.slug).data);
+ok('it keeps its first date, byline, id, tags and Ache note', oldPub.firstPublishedDate === OLD.firstPublishedDate && oldPub.memberId === OLD.memberId && oldPub.id === 'wix-1' && oldPub.ache.lines[0] === 'old-gen' && oldPub.imported === true && oldPub.own === false && oldPub.tagIds.length === 0);
+r = await call(site, 'GET', '/api/site');
+ok('its deployed page is told to load the edit', r.body.posts.includes(OLD.slug));
+r = await call(ai, 'GET', '/api/ai/posts/' + encodeURIComponent('psycho-pass-review') + '?as=text', undefined, KEY);
+ok('the AI desk says when there is no such post', r.status === 404);
+d.frozen = async s => s === 'psycho-pass-review' ? { ...JSON.parse(JSON.stringify(OLD)), slug: s, id: 'wix-2', title: 'Psycho-Pass review' } : s === OLD.slug ? OLD : null;
+r = await call(ai, 'GET', '/api/ai/posts/psycho-pass-review?as=text', undefined, KEY);
+ok('the AI desk reads an old article', r.status === 200 && String(r.body).includes('Psycho-Pass review') && String(r.body).includes('deployed'));
+r = await call(ai, 'POST', '/api/ai/posts/psycho-pass-review/edit', { edits: [{ find: 'Darkrai is back', replace: 'Darkrai is back again' }] }, KEY);
+const pp = JSON.parse(d.store.m.get('draft/psycho-pass-review').data).post;
+ok('Claude edits an old article without signing it', r.status === 200 && pp.memberId === OLD.memberId && pp.authorName !== 'Claude' && pp.tagIds.length === 0 && pp.firstPublishedDate === OLD.firstPublishedDate && JSON.stringify(pp).includes('"POLL"'));
+r = await call(content, 'POST', '/api/admin/unpublish/' + encodeURIComponent(OLD.slug), undefined, NERO);
+ok('back to the deployed copy', r.status === 200 && !(await call(site, 'GET', '/api/site')).body.posts.includes(OLD.slug));
 console.log('all', n, 'checks passed');
