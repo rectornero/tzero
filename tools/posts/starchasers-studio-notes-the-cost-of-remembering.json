@@ -374,7 +374,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Where the tokens went. Drawing: TZERØ.",
+         "text": "Where the tokens went.",
          "decorations": []
         }
        }
@@ -390,7 +390,7 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/starchasers/tokens-share.webp"
+       "url": "slot:sc-tokens-share"
       },
       "width": 2560,
       "height": 1440
@@ -488,7 +488,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "The same step, a fresh thread against a long one. Drawing: TZERØ.",
+         "text": "The same step, a fresh thread against a long one.",
          "decorations": []
         }
        }
@@ -504,7 +504,7 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/starchasers/tokens-step.webp"
+       "url": "slot:sc-tokens-step"
       },
       "width": 2560,
       "height": 1440

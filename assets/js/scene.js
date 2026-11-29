@@ -19,7 +19,10 @@ let TH=null,w,h,W,H,t=0,mx=-1,my=-1,px=-1,py=-1,energy=0,gust=0,lastX=null;
    A viewer's pick is remembered; picking Thread again goes back to the default. */
 const SKINS={thread:'Thread',sea:'Summer',autumn:'Autumn',winter:'Winter',spring:'Spring'},ORDER=['thread','sea','autumn','winter','spring'];
 const SEASON='thread';
-let skin=SEASON;try{const s=localStorage.getItem('tz-skin');if(SKINS[s])skin=s}catch(e){}
+/* 29 Nov 2026 (Nero: no code-drawn pictures): the four old season skins draw their scenery in code, so they are off
+   until GPT art arrives (slots skin-summer, skin-autumn, skin-winter, skin-spring). Set OLD_SKINS=true to bring them back. */
+const OLD_SKINS=false;
+let skin=SEASON;try{const s=localStorage.getItem('tz-skin');if(SKINS[s]&&(OLD_SKINS||s===SEASON))skin=s}catch(e){}
 const btn=document.getElementById('skin')||document.createElement('button');let skinSet=null;
 function setSkin(s){skin=s;root.dataset.skin=s;btn.textContent='Look: '+SKINS[s];stillDrawn=false;TH=null;
   if(skinSet)skinSet.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===s))}
@@ -29,7 +32,7 @@ if(btn.isConnected){skinSet=document.createElement('div');skinSet.className='ski
     b.onclick=e=>{e.stopPropagation();if(k===skin)return;setSkin(k);try{k===SEASON?localStorage.removeItem('tz-skin'):localStorage.setItem('tz-skin',k)}catch(_){}seasonSay(1);deckShow();btn.dispatchEvent(new Event('click'))};return b};
   const h1=document.createElement('small');h1.textContent='Look';const h2=document.createElement('small');h2.textContent='Old skins, from the first site';
   const row=document.createElement('div');row.className='skin-row';['sea','autumn','winter','spring'].forEach(k=>row.append(mk(k)));
-  skinSet.append(h1,mk('thread','main'),h2,row);btn.after(skinSet);btn.hidden=true}
+  skinSet.append(h1,mk('thread','main'));if(OLD_SKINS)skinSet.append(h2,row);btn.after(skinSet);btn.hidden=true}
 setSkin(skin);
 function size(){w=c.width=c.clientWidth*dpr;h=c.height=c.clientHeight*dpr;W=f.width=innerWidth*dpr;H=f.height=innerHeight*dpr;b.width=W;b.height=H}
 addEventListener('resize',()=>{size();stillDrawn=false});size();
@@ -218,16 +221,9 @@ function band(yy,amp,len,sp,top,bot){const g=x.createLinearGradient(0,yy*h-amp*d
 
 /* Starchasers: a dusk sky over a sea of clouds, and the route of small planets the ship sails.
    Wide: the route arcs left to right. Tall: it winds down the screen, one planet per thumb-scroll. */
-const PLANETS=[{r:9,c:['#ffd27a','#c9772f'],ring:0},{r:14,c:['#b59cf0','#5b3f9e'],ring:1},{r:7,c:['#8fe3d0','#2a8ea0'],ring:0},{r:18,c:['#f4a3b9','#9a4a78'],ring:1},{r:10,c:['#fff1c4','#c9a24a'],ring:0}];
-function routePt(u,tall){if(tall){const y=h*(.08+u*.7);return[w*(.5+Math.sin(u*Math.PI*2.2+.6)*.32),y]}return[w*(.06+u*.88),h*(.62-Math.sin(u*Math.PI)*.42)]}
 function wStarchasers(){const tall=tallForm();
   sky([[0,'#120f2e'],[.45,'#2b2160'],[.72,'#6a4c9c'],[.9,'#d996b0'],[1,'#f2b9a8']]);stars(tall?.8:.7);
-  x.save();x.setLineDash([2*dpr,9*dpr]);x.lineDashOffset=-t*30*dpr;x.strokeStyle='rgba(255,236,190,.55)';x.lineWidth=1.6*dpr;x.beginPath();for(let u=0;u<=1.001;u+=.01){const[p,q]=routePt(u,tall);u?x.lineTo(p,q):x.moveTo(p,q)}x.stroke();x.restore();
-  PLANETS.forEach((P,i)=>{const u=(i+.5)/PLANETS.length;let[p,q]=routePt(u,tall);q+=Math.sin(t*.9+i)*4*dpr;const r=P.r*dpr*(tall?1.15:1)*(1+(mx>=0?Math.max(0,1-Math.hypot(p-mx,q-my)/(140*dpr))*.35:0));
-    glowAt(p,q,r*3.2,'rgba(255,220,170,.18)');const g=x.createRadialGradient(p-r*.4,q-r*.4,r*.1,p,q,r);g.addColorStop(0,P.c[0]);g.addColorStop(1,P.c[1]);x.fillStyle=g;x.beginPath();x.arc(p,q,r,0,7);x.fill();
-    if(P.ring){x.strokeStyle='rgba(255,240,210,.7)';x.lineWidth=1.3*dpr;x.beginPath();x.ellipse(p,q,r*1.9,r*.5,-.35,0,7);x.stroke()}});
-  {const u=Math.min(.999,prog()*.94+.03);const[p,q]=routePt(u,tall);for(let k=1;k<14;k++){const[a,b]=routePt(Math.max(0,u-k*.006),tall);x.fillStyle='rgba(255,236,190,'+(.5-k*.035)+')';x.beginPath();x.arc(a,b,(2.4-k*.14)*dpr,0,7);x.fill()}
-    glowAt(p,q,26*dpr,'rgba(255,210,122,.6)');x.save();x.translate(p,q);x.rotate(t*.8);x.fillStyle='#fff6cf';x.beginPath();for(let k=0;k<8;k++){const r=(k%2?2.6:8)*dpr,a=k*Math.PI/4;k?x.lineTo(Math.cos(a)*r,Math.sin(a)*r):x.moveTo(r,0)}x.closePath();x.fill();x.restore()}
+  /* 29 Nov 2026 (Nero: no code-drawn pictures): the planets, route and ship are gone until a GPT backdrop arrives (slot world-starchasers) */
   const sh=(t*.18)%1;if(sh<.25){const k=sh/.25,sx=w*(.15+k*.6),sy=h*(.08+k*.18);const g=x.createLinearGradient(sx,sy,sx-90*dpr,sy-30*dpr);g.addColorStop(0,'rgba(255,255,255,'+(1-k)+')');g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=2*dpr;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-90*dpr,sy-30*dpr);x.stroke()}
   band(tall?.86:.8,10,.004,.5,'rgba(242,185,200,.45)','rgba(140,100,170,.55)');band(tall?.92:.88,12,.003,-.4,'rgba(170,130,200,.6)','rgba(60,45,110,.85)');band(.96,8,.0025,.3,'rgba(45,34,96,.9)','#17123a');
   if(mx>=0)glowAt(mx,my,150*dpr,'rgba(255,210,122,'+(.12+.1*energy)+')')}
@@ -237,12 +233,7 @@ function wStarchasers(){const tall=tallForm();
 function wLiminal(){const tall=tallForm();sky([[0,'#f3f6f4'],[.55,'#dfe9e8'],[1,'#b9d3d6']]);
   const hz=h*(tall?.78:.6);x.fillStyle='#c4dadb';x.fillRect(0,hz,w,h-hz);
   for(let k=0;k<14;k++){const y=hz+(k*k)*1.6*dpr+4*dpr;const a=.25+.2*Math.sin(t*.8+k);x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=1*dpr;x.beginPath();const off=(t*12*(k%2?1:-1)+k*40)%(80*dpr);for(let i=-80*dpr+off;i<w;i+=80*dpr){x.moveTo(i,y);x.lineTo(i+30*dpr,y)}x.stroke()}
-  const bw=tall?w*.42:w*.16,bh=tall?h*.7:h*.5,bx0=tall?w*.5-bw/2:w*.72,by0=hz-bh,floors=tall?10:9;
-  x.fillStyle='#fbfcfb';x.fillRect(bx0,by0,bw,bh);x.fillStyle='rgba(31,43,46,.06)';x.fillRect(bx0+bw*.82,by0,bw*.18,bh);
-  const fh=bh/floors;for(let f=0;f<floors;f++)for(let c=0;c<4;c++){const lit=(f===Math.round((1-prog())*(floors-1))&&c===2);const wx=bx0+bw*(.1+c*.21),wy=by0+f*fh+fh*.28;x.fillStyle=lit?'rgba(255,214,120,'+(.6+.4*Math.abs(Math.sin(t*2.3)))+')':'rgba(79,138,143,.28)';x.fillRect(wx,wy,bw*.13,fh*.42)}
-  if(tall){x.fillStyle='rgba(31,43,46,.55)';x.font=(11*dpr)+'px "IBM Plex Mono",monospace';x.fillText('10',bx0-22*dpr,by0+fh*.6)}
-  else{x.strokeStyle='rgba(31,43,46,.55)';x.lineWidth=1.2*dpr;for(let k=0;k<22;k++){const u=k/21,px_=w*.02+u*w*.62,py_=h*.97-u*(h*.97-hz)*.95,s=(1-u*.85);x.beginPath();x.moveTo(px_,py_);x.lineTo(px_,py_-60*s*dpr);x.stroke()}
-    x.beginPath();[0,.35,.7].forEach(o=>{x.moveTo(w*.02,h*.97-60*dpr*(1-o));x.lineTo(w*.64,hz-60*.15*dpr*(1-o)+(h*.97-hz)*.05)});x.stroke()}
+  /* 29 Nov 2026: the block of flats and the fence are gone until a GPT backdrop arrives (slot world-liminal-outliers) */
   for(let k=0;k<3;k++){const y=hz-20*dpr+k*30*dpr,o=(t*14*(k+1))%(w*1.5)-w*.25;const g=x.createLinearGradient(o,0,o+w*.6,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(o,y-18*dpr,w*.6,36*dpr)}
   if(mx>=0)glowAt(mx,my,180*dpr,'rgba(255,255,255,'+(.35+.15*energy)+')')}
 
@@ -254,24 +245,14 @@ function wDeadend(){const tall=tallForm();sky([[0,'#0f0c18'],[.6,'#1d1630'],[1,'
   BOKEH.forEach(B=>{const X=B.x*w,Y=(tall?.2+B.y*.75:.35+B.y*.55)*h,R=B.r*(tall?26:34)*dpr*(1+.15*Math.sin(t+B.p));glowAt(X,Y,R,'rgba('+B.c+','+(.18+.1*Math.sin(t*.7+B.p))+')')});
   const ang=tall?.06:.18;x.strokeStyle='rgba(200,210,235,'+(.32*(1-prog()*.85))+')';x.lineWidth=1*dpr;x.beginPath();RAIN.forEach(D=>{const y=((D.y+t*D.s*(tall?.5:.4))%1)*h*1.1-h*.05,X=(D.x*w+y*ang)%w,L=D.l*(tall?42:24)*dpr;x.moveTo(X,y);x.lineTo(X+L*ang,y+L)});x.stroke();
   {const P=prog();if(P>.05){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,154,107,0)');g.addColorStop(1,'rgba(255,154,107,'+P*.35+')');x.fillStyle=g;x.fillRect(0,0,w,h)}}
-  x.fillStyle='rgba(10,8,14,.75)';if(tall){x.fillRect(w*.5-3*dpr,0,6*dpr,h)}else{x.fillRect(0,h*.3,w,5*dpr);x.fillRect(w*.33,0,5*dpr,h);x.fillRect(w*.66,0,5*dpr,h)}
+  /* 29 Nov 2026: the drawn window frame is gone until a GPT backdrop arrives (slot world-deadend) */
   if(mx>=0){glowAt(mx,my,120*dpr,'rgba(255,190,110,'+(.18+.12*energy)+')')}}
 
 /* Overgame: Soul Street at night. Wide: a skyline; windows wake where the cursor passes, the Red Zone glows below.
    Tall: you stand in the street, signs stacked up both sides into the dark. */
-const BLD=(()=>{const r=rnd(33);return[0,1,2].map(L=>{const a=[];let X=0;while(X<1.05){const bw=.04+r()*.07;a.push({x:X,w:bw,h:.18+r()*(.35-L*.06)+L*.05,win:Array.from({length:40},()=>r())});X+=bw+.004}return a})})();
-let skyCache=null;
-function skyline(key,P){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');
-  BLD.forEach((row,L)=>row.forEach(B=>{const X=B.x*w,bw=B.w*w,bh=B.h*h,Y=h*(.86+L*.05)-bh;g.fillStyle=['#1a1420','#140f18','#0d0a10'][L];g.fillRect(X,Y,bw,bh+h);
-    const cols=Math.max(2,Math.floor(bw/(10*dpr))),rows=Math.floor(bh/(14*dpr));g.fillStyle='rgba(255,'+(200-L*40)+',140,.4)';for(let c=0;c<cols;c++)for(let r_=0;r_<rows;r_++){if(B.win[(c*7+r_)%40]>.72-P*.35)g.fillRect(X+5*dpr+c*(bw-8*dpr)/cols,Y+6*dpr+r_*14*dpr,3*dpr,5*dpr)}}));return{key,cv}}
 function wOvergame(){const tall=tallForm();sky([[0,'#08070c'],[.6,'#160d16'],[1,'#2a0d14']]);stars(.35,'#ffd9de');
   const pulse=.5+.5*Math.sin(t*1.6);
-  if(tall){const vx=w*.5,vy=h*.32;x.fillStyle='#120c12';x.beginPath();x.moveTo(0,h);x.lineTo(vx-8*dpr,vy);x.lineTo(vx+8*dpr,vy);x.lineTo(w,h);x.fill();
-    for(let k=0;k<9;k++){const u=k/9,side=k%2?1:-1,s=1-u*.85,X=vx+side*(w*.48)*s,Y=vy+(h-vy)*s*.92,sw=70*s*dpr,sh=26*s*dpr;const on=(Math.sin(t*3+k*2)>-.6)||k%3;x.fillStyle=on?['#ff3b4e','#ffb347','#7fe0e0'][k%3]:'#2a1c22';x.globalAlpha=.85;x.fillRect(side>0?X-sw:X,Y-sh*3,sw,sh);x.globalAlpha=1;if(on)glowAt(side>0?X-sw/2:X+sw/2,Y-sh*2.5,sw*1.3,'rgba(255,59,78,.12)')}}
-  else{const P=Math.round(prog()*20)/20,key=w+'x'+h+'@'+P;if(!skyCache||skyCache.key!==key){skyCache=skyline(key,P)}x.drawImage(skyCache.cv,0,0);
-    /* windows wake where the cursor passes: only the buildings near it are visited */
-    if(mx>=0)BLD.forEach((row,L)=>row.forEach(B=>{const X=B.x*w,bw=B.w*w;if(X>mx+130*dpr||X+bw<mx-130*dpr)return;const bh=B.h*h,Y=h*(.86+L*.05)-bh,cols=Math.max(2,Math.floor(bw/(10*dpr))),rows=Math.floor(bh/(14*dpr));
-      for(let c=0;c<cols;c++)for(let r_=0;r_<rows;r_++){const cxw=X+5*dpr+c*(bw-8*dpr)/cols,cyw=Y+6*dpr+r_*14*dpr;const near=Math.max(0,1-Math.hypot(cxw-mx,cyw-my)/(130*dpr));if(near>.05&&B.win[(c*7+r_)%40]>.72-near*.6-P*.35){x.fillStyle='rgba(255,'+(200-L*40)+',140,'+near*.8+')';x.fillRect(cxw,cyw,3*dpr,5*dpr)}}}))}
+  /* 29 Nov 2026: the skyline and the street signs are gone until a GPT backdrop arrives (slot world-overgame) */
   const g=x.createLinearGradient(0,h*.82,0,h);g.addColorStop(0,'rgba(255,59,78,0)');g.addColorStop(1,'rgba(255,59,78,'+(.25+.2*pulse)+')');x.fillStyle=g;x.fillRect(0,h*.82,w,h*.18);
   if(mx>=0)glowAt(mx,my,140*dpr,'rgba(255,90,110,'+(.1+.1*energy)+')')}
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# 29 Nov 2026 (Nero): NO code-drawn pictures. The drawn images this script once used are now "slot:<id>" picture slots in
+# tools/posts/*.json (list: /mnt/project-files/worldbuild/gpt-slots-2026-11-29.md). Do not re-run it to bring them back.
 # Builds the Starchasers devlog posts (Ricos JSON, same shape as devlog-1-free-and-miriam) into tools/posts/.
 # Run: python3 tools/starchasers-devlog.py tools/posts, then node tools/freeze-archive.mjs
 import json, os, sys

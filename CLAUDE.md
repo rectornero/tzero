@@ -56,6 +56,10 @@ burned almost a whole month.
   the editor's "World" picker and the AI desk's `world` field set it.
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its
   functions locally, Blobs faked). Run the first before pushing changes to `netlify/`.
+- No code-drawn pictures (Nero, 2026-11-29): no SVG, canvas or CSS illustrations as art (icons, the logo, Ache and
+  abstract motion effects are fine). Pictures come from GPT Images. When none is available, leave a picture slot: in an
+  article an IMAGE whose url is `slot:<id>` with the brief as its alt text (`ricos.js` draws a marked box), on a page a
+  `figure.gpt-slot`. Open slots are listed in `/mnt/project-files/worldbuild/gpt-slots-2026-11-29.md`.
 - Scene code (interactive HTML in articles) only ever runs in the scene box: `/embed` in an iframe with
   `sandbox="allow-scripts"` and nothing else (never add `allow-same-origin`), under the no-network policy in
   `netlify.toml`. When handing Nero scene code, also give its fingerprint (`node tools/editor-api.mjs fingerprint f.html`).

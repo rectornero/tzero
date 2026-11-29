@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# 29 Nov 2026 (Nero): NO code-drawn pictures. The drawn images this script once used are now "slot:<id>" picture slots in
+# tools/posts/*.json (list: /mnt/project-files/worldbuild/gpt-slots-2026-11-29.md). Do not re-run it to bring them back.
 # Builds the Press office's three news pieces of 11 Nov 2026 (Ricos JSON), each with Nero's take from Desk Zerø
 # (writs press-n0..n3, answered 10 Nov 2026; quotes OK freely). Light news tone, no essays (Nero, 10 Nov).
 # Scenes live in tools/press-news/*.html (drawn in code, no third-party art); their screenshots are the images.

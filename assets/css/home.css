@@ -121,12 +121,12 @@ a.tile:hover{transform:translateY(-4px);box-shadow:0 26px 50px -28px rgba(10,14,
 .portal-tile[data-w=starchasers]::before{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 20%,#fff6cf,transparent),radial-gradient(1px 1px at 80% 45%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 60%,#fff,transparent),radial-gradient(1px 1px at 50% 40%,#fff,transparent);background-size:120px 90px;animation:drift 18s linear infinite}
 .portal-tile[data-w=liminal-outliers]{--pbg:linear-gradient(180deg,#eef3f1,#c4dadb 62%,#b9d3d6);color:#1f2b2e}
 .portal-tile[data-w=liminal-outliers] b{text-shadow:none}
-.portal-tile[data-w=liminal-outliers]::before{inset:0;background:linear-gradient(#fbfcfb,#fbfcfb) 70% 30%/22% 52% no-repeat,radial-gradient(circle at 76% 38%,#ffd678 0 3px,transparent 4px);animation:flick 3s steps(2) infinite}
+/* 29 Nov 2026 (Nero: no code-drawn pictures): the CSS block of flats / skyline on this tile is gone until a GPT picture arrives (slot tile-liminal-outliers) */
 .portal-tile[data-w=liminal-outliers]::after{inset:40% -50% 20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:fog 9s linear infinite}
 .portal-tile[data-w=deadend]{--pbg:radial-gradient(circle at 25% 40%,rgba(255,179,71,.5),transparent 30%),radial-gradient(circle at 70% 60%,rgba(215,24,42,.4),transparent 30%),linear-gradient(180deg,#0f0c18,#2a1b2e)}
 .portal-tile[data-w=deadend]::before{background:repeating-linear-gradient(100deg,transparent 0 14px,rgba(200,210,235,.25) 14px 15px);animation:rain .6s linear infinite}
 .portal-tile[data-w=overgame]{--pbg:linear-gradient(180deg,#08070c,#2a0d14)}
-.portal-tile[data-w=overgame]::before{inset:45% 0 0;background:linear-gradient(#0d0a10,#0d0a10) 0 100%/18% 70% no-repeat,linear-gradient(#140f18,#140f18) 22% 100%/14% 90% no-repeat,linear-gradient(#0d0a10,#0d0a10) 45% 100%/20% 60% no-repeat,linear-gradient(#140f18,#140f18) 72% 100%/16% 95% no-repeat,linear-gradient(#0d0a10,#0d0a10) 100% 100%/14% 75% no-repeat}
+/* 29 Nov 2026 (Nero: no code-drawn pictures): the CSS block of flats / skyline on this tile is gone until a GPT picture arrives (slot tile-overgame) */
 .portal-tile[data-w=overgame]::after{inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(255,59,78,.55));animation:pulse 2.4s ease-in-out infinite}
 .portal-tile[data-w=ai-ice]{--pbg:linear-gradient(160deg,#0b1433,#123a52)}
 .portal-tile[data-w=ai-ice]::before{background:linear-gradient(100deg,transparent 30%,rgba(127,214,224,.35) 45%,rgba(255,207,154,.3) 55%,transparent 70%);animation:aur 7s ease-in-out infinite alternate}

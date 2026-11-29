@@ -1202,7 +1202,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Four of the seventy notes, as he typed them. Drawing: TZERØ.",
+         "text": "Four of the seventy notes, as he typed them.",
          "decorations": []
         }
        }
@@ -1218,7 +1218,7 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/news-2026-11/cycle-notepad.webp"
+       "url": "slot:news-cycle-notepad"
       },
       "width": 2560,
       "height": 1440

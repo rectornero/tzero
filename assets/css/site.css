@@ -221,3 +221,12 @@ body.lowbat,body.lowbat *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 .tz-rest .tz-rest-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red,#d7182a)}
 @media (max-width:640px){.tz-rest{margin:8vh 16px}}
 body.grab-ache,body.grab-ache *{cursor:pointer!important}
+
+/* Picture slots (Nero, 29 Nov 2026: no code-drawn pictures). A slot marks where a GPT Images picture goes; the list of
+   open slots is /mnt/project-files/worldbuild/gpt-slots-2026-11-29.md. In articles: an IMAGE whose url is "slot:<id>". */
+.gpt-slot .slot-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:var(--slot-ratio,16/9);
+  width:100%;box-sizing:border-box;padding:18px;border:2px dashed color-mix(in srgb,var(--red,#d7182a) 70%,transparent);border-radius:14px;
+  background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--ink,#13224b) 5%,transparent) 14px 28px);color:var(--ink,#13224b);text-align:center}
+.gpt-slot .slot-tag{font:600 11px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
+.gpt-slot .slot-what{max-width:46ch;font-size:14px;line-height:1.45;opacity:.85}
+.gpt-slot .slot-id{font:11px "Geist Mono",ui-monospace,monospace;opacity:.6}

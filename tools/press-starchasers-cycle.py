@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# 29 Nov 2026 (Nero): NO code-drawn pictures. The drawn images this script once used are now "slot:<id>" picture slots in
+# tools/posts/*.json (list: /mnt/project-files/worldbuild/gpt-slots-2026-11-29.md). Do not re-run it to bring them back.
 # Builds the TZERØ interview "Ideator, Claude, tester: how Starchasers gets made" (Ricos JSON).
 # Press office. Sources: Nero's v0.9.0 test notes and his Desk Zerø interview answers (6 Nov 2026), quoted with his OK.
 # Spoiler-free on purpose: no boss names or story beats, no gacha-breaking details (NEWSROOM.md rule 7).

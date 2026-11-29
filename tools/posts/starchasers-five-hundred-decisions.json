@@ -102,56 +102,25 @@
         "paragraphData": {}
       },
       {
-        "type": "PARAGRAPH",
+        "type": "IMAGE",
         "id": "",
-        "nodes": [
-          {
-            "type": "TEXT",
-            "id": "",
-            "nodes": [],
-            "textData": {
-              "text": "[ PICTURE SLOT · GPT PASS PENDING ]",
-              "decorations": [
-                {
-                  "type": "BOLD",
-                  "fontWeightValue": 700
-                },
-                {
-                  "type": "COLOR",
-                  "colorData": {
-                    "foreground": "#d7182a"
-                  }
-                }
-              ]
-            }
+        "nodes": [],
+        "imageData": {
+          "containerData": {
+            "width": {
+              "size": "CONTENT"
+            },
+            "alignment": "CENTER"
           },
-          {
-            "type": "TEXT",
-            "id": "",
-            "nodes": [],
-            "textData": {
-              "text": " ",
-              "decorations": []
-            }
+          "image": {
+            "src": {
+              "url": "slot:d500-lead"
+            },
+            "width": 1920,
+            "height": 1080
           },
-          {
-            "type": "TEXT",
-            "id": "",
-            "nodes": [],
-            "textData": {
-              "text": "The lead picture is on its way: a peaceful, elegant city of the future at dawn, with no characters in it. It goes here once it's made.",
-              "decorations": [
-                {
-                  "type": "COLOR",
-                  "colorData": {
-                    "foreground": "#13224b"
-                  }
-                }
-              ]
-            }
-          }
-        ],
-        "paragraphData": {}
+          "altText": "A peaceful, elegant city of the future at dawn, with no characters in it."
+        }
       },
       {
         "type": "HEADING",
