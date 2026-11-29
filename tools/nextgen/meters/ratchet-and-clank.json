@@ -1,0 +1,98 @@
+{
+ "key": "ratchet-and-clank",
+ "name": "Ratchet & Clank (2016)",
+ "maker": "Insomniac Games / Sony Interactive Entertainment",
+ "version": "PS4 release (2016), playable on PS5 by backward compatibility",
+ "status": "live (complete)",
+ "criteria": {
+  "F1": {
+   "score": 5,
+   "data": "Nothing random is sold.",
+   "src": [
+    1
+   ]
+  },
+  "F2": {
+   "score": 5,
+   "data": "No paid odds.",
+   "src": [
+    1
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "One-off price; no microtransactions found.",
+   "src": [
+    1
+   ]
+  },
+  "F4": {
+   "score": 5,
+   "data": "All content included. It left the PS Plus Collection on 9 May 2023.",
+   "src": [
+    1
+   ]
+  },
+  "F5": {
+   "score": 5,
+   "data": "Nothing time-limited.",
+   "src": [
+    1
+   ]
+  },
+  "F6": {
+   "score": 5,
+   "data": "Single-player.",
+   "src": [
+    1
+   ]
+  },
+  "F7": {
+   "score": 5,
+   "data": "No dailies.",
+   "src": [
+    1
+   ]
+  },
+  "F8": {
+   "score": 5,
+   "data": "Difficulty settings and Challenge Mode (New Game+).",
+   "src": [
+    1
+   ]
+  },
+  "F9": {
+   "score": 5,
+   "data": "No microtransactions.",
+   "src": [
+    1
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "A one-purchase platformer with no clocks or shops, replayable through Challenge Mode.",
+ "gap": "No real gaps; PS4-only, playable on PS5 by backward compatibility.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Ratchet & Clank",
+   "publisher": "PlayStation",
+   "url": "https://www.playstation.com/en-us/games/ratchet-and-clank/",
+   "date": "",
+   "kind": "official"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "No 2025-2026 changes found; still sold on the PlayStation Store for PS4 and playable on PS5.",
+    "src": [
+     1
+    ]
+   }
+  ]
+ },
+ "reading": "light (premium game)",
+ "asOf": "2026-11-29",
+ "total": 100
+}

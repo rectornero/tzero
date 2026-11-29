@@ -1,0 +1,131 @@
+{
+ "key": "temtem",
+ "name": "Temtem",
+ "maker": "Crema Games / Humble Games",
+ "version": "Patch 1.8 (2024), final feature update; maintenance mode since",
+ "status": "live (maintenance, no new content)",
+ "criteria": {
+  "F1": {
+   "score": 5,
+   "data": "Monetisation removed with patch 1.7 (June 2024): no Tamer Pass or premium shop purchases; previously bought Novas stayed usable. The former shop sold cosmetics directly, never random.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "F2": {
+   "score": 5,
+   "data": "No paid odds. Luma (shiny) and breeding odds are in play only.",
+   "src": [
+    1
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "Every Temtem is caught or bred by playing; one-off price.",
+   "src": [
+    1
+   ]
+  },
+  "F4": {
+   "score": 5,
+   "data": "All content included.",
+   "src": [
+    1
+   ]
+  },
+  "F5": {
+   "score": 4,
+   "data": "No new seasons, so no new time-limited items; past season cosmetics are gone. Servers stay on with no announced shutdown, but an online-only game depends on them.",
+   "src": [
+    1,
+    3
+   ]
+  },
+  "F6": {
+   "score": 5,
+   "data": "No new content after 1.8, so no creep.",
+   "src": [
+    3
+   ]
+  },
+  "F7": {
+   "score": 4,
+   "data": "MMO-lite with optional dailies-like activities; no paid pressure.",
+   "src": [
+    1
+   ]
+  },
+  "F8": {
+   "score": 4,
+   "data": "Play at your own pace; Nuzlocke-style modes.",
+   "src": [
+    1
+   ]
+  },
+  "F9": {
+   "score": 4,
+   "data": "No purchases; online play with other people.",
+   "src": [
+    1
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "It removed all monetisation when development ended and kept servers on, a rare way to end live service.",
+ "gap": "Being online-only remains the risk; an offline mode, which the developers said they would provide if servers close, would make it future-proof.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Temtem drops monetization as developer confirms no new content after the next update",
+   "publisher": "PC Gamer",
+   "url": "https://www.pcgamer.com/games/mmo/temtem-drops-monetization-as-developer-confirms-that-no-new-content-is-coming-after-the-next-update/",
+   "date": "2024-03",
+   "kind": "press"
+  },
+  {
+   "id": 2,
+   "title": "Temtem is ending seasonal support and removing all microtransactions in June",
+   "publisher": "GamingBolt",
+   "url": "https://gamingbolt.com/temtem-is-ending-seasonal-support-and-removing-all-microtransactions-in-june",
+   "date": "2024-03",
+   "kind": "press"
+  },
+  {
+   "id": 3,
+   "title": "Temtem officially enters maintenance mode as its final major update goes live",
+   "publisher": "MMOs.com",
+   "url": "https://mmos.com/news/temtem-update-1-8-maintenance-mode",
+   "date": "2024",
+   "kind": "press"
+  },
+  {
+   "id": 4,
+   "title": "Crema Games shuts down Temtem Showdown and TemCS esports tournament",
+   "publisher": "MMOs.com",
+   "url": "https://mmos.com/news/temtem-showdown-temcs-shutdown",
+   "date": "",
+   "kind": "press"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "No 2025-2026 updates found: the game stays in maintenance mode after patch 1.8, with no shop.",
+    "src": [
+     1,
+     3
+    ]
+   },
+   {
+    "text": "The free-to-play spin-off Temtem Showdown (Steam, June 2023) and the TemCS esports circuit were shut down by Crema (date not confirmed).",
+    "src": [
+     4
+    ]
+   }
+  ]
+ },
+ "reading": "light (premium game)",
+ "asOf": "2026-11-29",
+ "total": 93
+}

@@ -1,0 +1,225 @@
+{
+ "key": "overwatch",
+ "name": "Overwatch (formerly Overwatch 2)",
+ "maker": "Blizzard Entertainment",
+ "version": "Reign of Talon, 2026 Season 5 \"A Grim Doctrine\" (launched 6 Oct 2026; midseason 3 Nov 2026)",
+ "status": "live",
+ "criteria": {
+  "F1": {
+   "score": 4,
+   "data": "Heroes are free. The shop sells cosmetics directly for Overwatch Coins. Loot boxes returned in Season 15 (Feb 2025) as earned rewards: weekly and event challenges, plus 3 Legendary Loot Boxes per Battle Pass (1 free track, 2 premium). Press reported they are not sold directly; the premium pass (1,000 coins, about $10) is the only paid route to a box. Not confirmed for late 2026.",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "F2": {
+   "score": 4,
+   "data": "Blizzard published loot box guarantees in 2025: a Rare in every box, an Epic at least every 5th, a Legendary at least every 20th. Exact percentages for 2026 boxes not found.",
+   "src": [
+    1,
+    2
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "A wanted hero costs $0: every new hero since Season 10 is unlocked for everyone at launch (Doctrine, Oct 2026). Cosmetics are direct buys; Mythic skins via Mythic Prisms (launch prices 10 for $9.99, 50 for $39.99, 100 for $79.99; 80 Prisms in the full premium pass). Current coin bundle prices not confirmed.",
+   "src": [
+    5,
+    6,
+    7
+   ]
+  },
+  "F4": {
+   "score": 4,
+   "data": "Free track of every Battle Pass with 1 Legendary Loot Box; coins from weekly challenges (FAQ: coins \"earned by completing in-game weekly challenges\"); event loot boxes (10-year anniversary box with 4 guaranteed Legendary skins, May 2026). Heroes, maps and modes (Stadium, perks) are free.",
+   "src": [
+    2,
+    7,
+    8
+   ]
+  },
+  "F5": {
+   "score": 3,
+   "data": "Since 6 Oct 2026 the Legacy Battle Passes of Seasons 1 to 15 can be bought in an \"Unvaulted\" tab, keeping old progress, but Mythic skins, Mythic Prisms, coins, XP boosts and titles are excluded. Collab and event cosmetics still come and go.",
+   "src": [
+    9,
+    10
+   ]
+  },
+  "F6": {
+   "score": 4,
+   "data": "New heroes are free, and perks (Season 15) unlock in match for every hero. Balance and reworks (Sombra moved to Support in Season 5) shift the meta, but nothing paid gives power.",
+   "src": [
+    3,
+    5
+   ]
+  },
+  "F7": {
+   "score": 3,
+   "data": "Weekly challenges for coins and XP; pass progress by play. The Season 4 2026 revamp split the 80-tier pass into 8 to 10-tier tracks the player chooses and switches between, which eases pressure. No daily login wall found.",
+   "src": [
+    9,
+    11
+   ]
+  },
+  "F8": {
+   "score": 4,
+   "data": "Free to return: all heroes, modes and perks free; old battle passes can now be activated later. Ranked has normal decay rules.",
+   "src": [
+    5,
+    9
+   ]
+  },
+  "F9": {
+   "score": 3,
+   "data": "Platform and Battle.net parental controls; no paid sealed boxes sold directly, so it stays available in loot-box-strict countries. No 2026 regulator action found.",
+   "src": [
+    1,
+    4
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "Heroes are free at launch, loot boxes came back only as earned rewards with published guarantees, and old battle passes can now be bought and finished later instead of being lost.",
+ "gap": "Prices for skins and Mythics stay high, Mythic skins stay locked out of unvaulted passes, and the 2026 box odds are not restated. Bringing every past cosmetic back for direct sale, with current odds published, would close most gaps.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Overwatch 2 Spotlight: A New Era of Innovation and Excitement",
+   "publisher": "Blizzard",
+   "url": "https://overwatch.blizzard.com/en-us/news/24177197/",
+   "date": "2025-02-12",
+   "kind": "official"
+  },
+  {
+   "id": 2,
+   "title": "Overwatch 2 is bringing loot boxes back from the dead",
+   "publisher": "PC Gamer",
+   "url": "https://www.pcgamer.com/games/fps/overwatch-2-is-bringing-loot-boxes-back-from-the-dead",
+   "date": "2025-02",
+   "kind": "press"
+  },
+  {
+   "id": 3,
+   "title": "Overwatch 2's next update overhauls the game with perks and loot boxes",
+   "publisher": "Engadget",
+   "url": "https://www.engadget.com/gaming/overwatch-2s-next-update-overhauls-the-game-with-perks-and-loot-boxes-212409206.html",
+   "date": "2025-02",
+   "kind": "press"
+  },
+  {
+   "id": 4,
+   "title": "Overwatch 2 is bringing back loot boxes, but not as microtransactions",
+   "publisher": "Gameranx",
+   "url": "https://gameranx.com/updates/id/528723/article/overwatch-2-is-bringing-back-loot-boxes-but-not-as-microtransactions/",
+   "date": "2025-02",
+   "kind": "press"
+  },
+  {
+   "id": 5,
+   "title": "Overwatch Season 5 brings new hero Doctrine, Unvaulted Passes, Solo Leveling collab",
+   "publisher": "Windows Central",
+   "url": "https://www.windowscentral.com/gaming/blizzard/overwatch-season-5-new-hero-doctrine-more",
+   "date": "2026-10",
+   "kind": "press"
+  },
+  {
+   "id": 6,
+   "title": "You can now buy mythic skins in Overwatch 2",
+   "publisher": "PC Gamer",
+   "url": "https://pcgamer.com/games/fps/you-can-now-buy-mythic-skins-in-overwatch-2-and-to-nobodys-surprise-theyre-ridiculously-expensive-to-buy-outright",
+   "date": "2024",
+   "kind": "press"
+  },
+  {
+   "id": 7,
+   "title": "Overwatch season page and FAQ",
+   "publisher": "Blizzard",
+   "url": "https://overwatch.blizzard.com/en-us/season/",
+   "date": "2026",
+   "kind": "official"
+  },
+  {
+   "id": 8,
+   "title": "Reign of Talon - S2 Midcycle",
+   "publisher": "Blizzard News",
+   "url": "https://news.blizzard.com/en-us/article/24266875/",
+   "date": "2026-05-15",
+   "kind": "official"
+  },
+  {
+   "id": 9,
+   "title": "Overwatch Retail Patch Notes, October 2026",
+   "publisher": "Blizzard",
+   "url": "https://overwatch.blizzard.com/en-us/news/patch-body/live/2026/10/",
+   "date": "2026-10-06",
+   "kind": "official"
+  },
+  {
+   "id": 10,
+   "title": "Overwatch Season 4 Ships D.Mon and Battle Pass Overhaul: Mythic Skins Stay Permanently Locked",
+   "publisher": "Tech Times",
+   "url": "https://www.techtimes.com/articles/324001/20260811/overwatch-season-4-ships-dmon-battle-pass-overhaul-mythic-skins-stay-permanently-locked.htm",
+   "date": "2026-08-11",
+   "kind": "press"
+  },
+  {
+   "id": 11,
+   "title": "How much does the new Overwatch Premium Battle Pass cost?",
+   "publisher": "The Game Haus",
+   "url": "https://thegamehaus.com/overwatch/how-much-does-the-new-overwatch-premium-battle-pass-cost/2026/02/10/",
+   "date": "2026-02-10",
+   "kind": "press"
+  },
+  {
+   "id": 12,
+   "title": "Overwatch 2 drops the 2 and goes back to being Overwatch",
+   "publisher": "PC Gamer",
+   "url": "https://www.pcgamer.com/games/fps/overwatch-2-drops-the-2-and-goes-back-to-being-overwatch-as-blizzard-launches-its-biggest-update-ever-next-week-we-want-to-gain-players-confidence-we-want-them-to-have-trust-in-the-game",
+   "date": "2026-02-05",
+   "kind": "press"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "Feb 2025 (Season 15): loot boxes return as earned rewards with published guarantees, plus hero perks; Stadium mode followed later in 2025.",
+    "src": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "text": "5 Feb 2026 Spotlight: the game drops the \"2\" and becomes Overwatch again; Reign of Talon year starts 10 Feb 2026 with five new heroes (Domina, Emre, Mizuki, Anran, Jetpack Cat) and sub-roles.",
+    "src": [
+     12
+    ]
+   },
+   {
+    "text": "2026 Season 1 Premium Battle Pass costs 1,000 coins (about $10); +20 tiers 2,200 coins.",
+    "src": [
+     11
+    ]
+   },
+   {
+    "text": "Season 4 (Aug 2026): battle pass split into selectable tracks with a \"Tier Hack\" skin swap for premium owners.",
+    "src": [
+     10
+    ]
+   },
+   {
+    "text": "Season 5 (6 Oct 2026): new Support hero Doctrine, Sombra moved to Support, Legacy Battle Passes of Seasons 1-15 sold in an Unvaulted tab (Mythics excluded).",
+    "src": [
+     5,
+     9
+    ]
+   }
+  ]
+ },
+ "asOf": "2026-11-29",
+ "total": 77
+}

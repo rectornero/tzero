@@ -11,8 +11,8 @@
   function fail(msg) {
     if (!status) return; // a frozen page already shows the article
     status.textContent = msg;
-    const a = el('a', '', ' Read it on the journal →');
-    a.href = WIX.JOURNAL + (slug ? '/post/' + slug : '/posts');
+    const a = el('a', '', ' Browse all posts →');
+    a.href = '/posts';
     status.appendChild(a);
   }
 
@@ -118,15 +118,11 @@
       }), { rootMargin: '0px 0px -70% 0px' });
       heads.forEach(h => spy.observe(h));
     }
-    if (!post.own) {
-      const orig = el('a', 'side-link', 'Comments and likes on the original →'); orig.href = WIX.wixUrl(post);
-      box.append(orig);
-    }
     aside.hidden = false;
   }
 
-  // Ache's note on an old gacha post: he's the critic now, and keeps players safe (written per article, frozen with it)
-  const LEVELS = { warning: 'Player safety · warning', caution: 'Player safety · heads up', cheer: 'Player safety · proud of you' };
+  // Ache's note on an old gacha post: fun and irreverent, never judging (Nero, Nov 2026) (written per article, frozen with it)
+  const LEVELS = { warning: 'Ache’s note · eyes open', caution: 'Ache’s note · heads up', cheer: 'Ache’s note · proud of you' };
   function acheNote(post) {
     const a = post.ache;
     const box = el('aside', 'ache-note lv-' + (LEVELS[a.level] ? a.level : 'caution'));
@@ -146,6 +142,63 @@
     main.append(el('span', 'ache-sign', '— Ache, critic and player bodyguard (self-appointed)'));
     box.append(face, main);
     return box;
+  }
+
+  // Next-gen reorg (Nero, Nov 2026): an old gacha post carries post.ng, frozen with it from assets/nextgen.json
+  // by tools/freeze-archive.mjs: a "Then and now" note per game (Nero's words), a version stamp, the original title
+  // of a retitled post, margin notes next to old spending advice, a 2026 afterword and the series it belongs to.
+  const NG = '/next-gen';
+  // Every "next-gen" in the text links to the page that defines it (Nero: "link it each time we use the term")
+  function linkNextGen(root) {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /next-gen/i.test(n.data) && !n.parentNode.closest('a, h1, h2, h3, button, figure') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const hits = []; while (walk.nextNode()) hits.push(walk.currentNode);
+    for (const n of hits) {
+      const frag = document.createDocumentFragment();
+      n.data.split(/(next-gen(?: gacha)?)/i).forEach((part, i) => {
+        if (i % 2) { const a = el('a', 'ng-term', part); a.href = NG; frag.append(a) } else if (part) frag.append(document.createTextNode(part));
+      });
+      n.replaceWith(frag);
+    }
+  }
+  const para = text => text.split(/\n\n+/).map(t => el('p', '', t));
+  function thenNow(ng) {
+    const t = ng.then, box = el('aside', 'then-now');
+    box.setAttribute('aria-label', 'Then and now: a note from Nero, 2026'); box.dataset.say = 'then-now';
+    const head = el('div', 'tn-head');
+    head.append(el('span', 'tn-kicker', 'Then and now'), el('span', 'tn-when', t.game ? t.game + ' · a note from 2026' : 'A note from 2026'));
+    box.append(head, el('h3', '', t.title), ...para(t.body));
+    if (t.meter) {
+      const m = el('a', 'tn-meter'); m.href = t.meter.href;
+      m.append(el('b', '', t.meter.score + '/100'), document.createTextNode(' Freedom meter, 2026 reading · how we measure it →'));
+      box.append(m);
+    }
+    const sign = el('p', 'tn-sign', '— Nero');
+    box.append(sign);
+    if (t.risk) { const r = el('p', 'tn-risk', t.risk + ' '); const a = el('a', '', 'Where to find help'); a.href = NG + '#help'; r.append(a); box.append(r) }
+    return box;
+  }
+  function stampLine(ng) {
+    const s = el('p', 'ng-stamp');
+    s.append(el('b', '', ng.stamp.label), document.createTextNode(' ' + ng.stamp.text));
+    return s;
+  }
+  function margins(ng, body) {
+    for (const m of ng.margins || []) {
+      const at = [...body.querySelectorAll('p, li, h2, h3, blockquote')].find(n => n.textContent.includes(m.at));
+      const note = el('aside', 'ng-margin');
+      note.append(el('span', 'ng-margin-tag', '2026 note'), el('p', '', m.note));
+      if (at) at.after(note);
+    }
+  }
+  function afterword(ng) {
+    const box = el('section', 'ng-after'); box.setAttribute('aria-label', 'Afterword, 2026');
+    box.append(el('span', 'tn-kicker', 'Afterword, 2026'), el('h3', '', ng.afterword.title), ...para(ng.afterword.body), el('p', 'tn-sign', '— Nero'));
+    return box;
+  }
+  function seriesLine(ng) {
+    const nav = el('nav', 'ng-series'); nav.setAttribute('aria-label', 'Part of a series');
+    ng.series.forEach(x => { const a = el('a', '', x.label); a.href = x.href; nav.append(el('span', '', 'Part of'), a) });
+    return nav;
   }
 
   // A page: its title and blocks on the white sheet, nothing else
@@ -206,6 +259,10 @@
     meta.append(tag, el('span', '', WIX.date(post.firstPublishedDate)), by);
     if (post.minutesToRead) meta.append(el('span', '', post.minutesToRead + ' min read'));
     head.append(meta, el('h1', '', post.title));
+    const ng = post.ng || null;
+    if (ng && ng.origTitle) head.append(el('p', 'ng-orig', 'First published as “' + ng.origTitle + '”'));
+    if (ng && ng.stamp) head.append(stampLine(ng));
+    if (ng && ng.series && ng.series.length) head.append(seriesLine(ng));
     const body = el('div', 'post-body');
     body.appendChild(RICOS.render(post.richContent));
     // Standfirst from the excerpt, unless the article already opens with the same words
@@ -216,16 +273,17 @@
 
     const foot = el('div', 'post-foot');
     foot.append(el('span', '', 'Written by ' + WIX.author(post) + ' · ' + cat.label + ' · ' + WIX.date(post.firstPublishedDate)));
-    if (!post.own) {
-      const orig = el('a', 'btn', 'Comments and likes on the original →'); orig.href = WIX.wixUrl(post);
-      foot.append(orig);
-    }
 
     const wk = window.TZW ? TZW.of(post) : '';
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
+    if (ng && ng.then) sheet.append(thenNow(ng));
     if (post.ache) sheet.append(acheNote(post));
-    sheet.append(body, share(post), foot);
+    if (ng) margins(ng, body);
+    sheet.append(body);
+    if (ng && ng.afterword) sheet.append(afterword(ng));
+    sheet.append(share(post), foot);
+    linkNextGen(sheet);
     parts.push(sheet);
     art.replaceChildren(...parts);
     art.removeAttribute('aria-busy');
