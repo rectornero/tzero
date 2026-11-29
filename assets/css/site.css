@@ -84,6 +84,7 @@ h2 small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--soft
 footer{background:var(--abyss);color:var(--sky);padding-block:44px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer strong{color:var(--sun);font-family:var(--display)}
+@media (max-width:640px){footer .wrap>div:last-child{line-height:2.15}footer .wrap>div:last-child a{padding-block:6px}} /* finger-sized footer links on phones (UI polish, 29 Nov) */
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{50%{transform:translateY(-.06em)}}
 @keyframes pulse{50%{opacity:.35}}

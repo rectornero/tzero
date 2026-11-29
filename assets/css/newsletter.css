@@ -26,3 +26,5 @@
 @keyframes land{from{transform:translate(-20px,10px);opacity:0}}
 @media (max-width:860px){.letter{grid-template-columns:auto minmax(0,1fr)}.sign{grid-column:1/-1}}
 @media (max-width:520px){.letter{grid-template-columns:minmax(0,1fr);padding:26px 20px}.stamp{width:64px;height:76px;position:absolute;right:18px;top:22px}.stamp span{display:none}.letters .kicker,.letters h2{padding-right:76px}.letters .copy p:not(.kicker){padding-right:0}.field{flex-wrap:wrap;border-radius:14px}.field button{width:100%;justify-content:center}}
+/* In a dark world the page headings turn light; the letter is a white card, so its heading keeps dark ink */
+:root[data-dark] .letter h2{color:var(--ink)}

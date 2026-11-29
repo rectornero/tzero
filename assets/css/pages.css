@@ -330,3 +330,6 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .ng-margin p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
 .ng-margin-tag{font:700 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
 .ng-after{margin:34px 0 10px;padding:22px clamp(16px,3vw,28px);border-radius:14px;background:#f7f7fb;border:1px solid color-mix(in srgb,var(--b3,#13224b) 14%,transparent)}
+/* Cards that ARE the content (studio, Starchasers, Statement of Conduct, Idea Lab pitches) show their whole text:
+   the two-line clamp is for listings, where the article is one click away (UI polish, 29 Nov) */
+:is(.studio-page,.sc-page,.conduct-page,.lab-page) .card:not(.has-pic) p,.lab-page .idea .pitch{display:block;-webkit-line-clamp:unset;overflow:visible}
