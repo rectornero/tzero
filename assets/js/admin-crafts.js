@@ -385,17 +385,18 @@ window.CRAFTS = (() => {
 
   // Reader's choice: a question, three choices, a line of their own and Send. Letters land on /admin/site.
   function ask(data) {
-    data = data || { box: uid('ask-'), question: '', choices: ['', '', ''], placeholder: '', button: 'Send to TZERØ', thanks: 'Got it! Thank you for writing to us.' };
+    data = data || { box: uid('ask-'), question: '', choices: ['', '', ''], own: 'My own answer', placeholder: '', button: 'Send to TZERØ', thanks: 'Got it! Thank you for writing to us.' };
     data.box = /^[a-z0-9][a-z0-9-]{0,39}$/.test(data.box || '') ? data.box : uid('ask-');
     data.choices = [0, 1, 2].map(i => (Array.isArray(data.choices) && data.choices[i]) || '');
     return crafted('ask', "Reader's choice", data, (f, d, preview) => {
-      f.append(el('p', 'ad-note', 'Readers pick one of three answers, can add a line of their own, and press Send. What they send reaches the studio: read it on the site desk, under Reader letters. Nothing else about them is kept.'));
+      f.append(el('p', 'ad-note', 'Readers pick one of three answers (or their own), can add a line of their own, and press Send. What they send reaches the studio: read it on the site desk, under Reader letters. Nothing else about them is kept.'));
       f.append(field('Question', bind(input(d.question, { maxLength: 200, placeholder: 'Where should the next quest take you?' }), d, 'question', preview)));
       d.choices.forEach((c, i) => {
         const inp = input(c, { maxLength: 120, placeholder: 'Choice ' + 'ABC'[i] });
         inp.addEventListener('input', () => { d.choices[i] = inp.value; preview() });
         f.append(field('Choice ' + 'ABC'[i], inp));
       });
+      f.append(field('Fourth choice', bind(input(d.own || '', { maxLength: 60, placeholder: 'My own answer' }), d, 'own', preview), 'Opens the text box for an answer of their own. Leave empty for three choices only.'));
       f.append(field('Hint in the text box', bind(input(d.placeholder, { maxLength: 140, placeholder: 'Tell us why, or add your own idea (optional)' }), d, 'placeholder', preview)),
         field('Button', bind(input(d.button, { maxLength: 40 }), d, 'button', preview)),
         field('Thank-you line', bind(input(d.thanks, { maxLength: 200 }), d, 'thanks', preview), 'Shown after Send, next to Ache\'s star'));

@@ -98,6 +98,7 @@
 .tzb-ask .ask-opt:hover{transform:translateY(-1px);border-color:#c9cfdb}
 .tzb-ask .ask-opt.on{border-color:var(--red,#d7182a);background:#fff1f1}
 .tzb-ask .ask-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink,#13224b);color:#fff;font-size:12px;font-weight:700}
+.tzb-ask .ask-opt.own{border-style:dashed;border-color:#c9cfdb;background:#fff}
 .tzb-ask .ask-opt.on .ask-n{background:var(--red,#d7182a)}
 .tzb-ask .ask-text{font:inherit;font-size:15px;width:100%;box-sizing:border-box;resize:vertical;min-height:70px;padding:10px 12px;border:2px solid #c9cfdb;border-radius:12px;color:inherit;background:#fff}
 .tzb-ask .ask-text:focus{outline:none;border-color:var(--ink,#13224b)}

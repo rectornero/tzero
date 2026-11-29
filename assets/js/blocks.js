@@ -246,10 +246,14 @@ window.TZBLOCKS = (() => {
   }
 
   /* Reader's choice (Nero, 2026-11-25): a question, three choices, a line of their own and Send, which reaches the
-     studio (/api/letters, read on /admin/site). { box, question, choices: [a, b, c], placeholder, button, thanks }.
+     studio (/api/letters, read on /admin/site). { box, question, choices: [a, b, c], own, placeholder, button, thanks }.
+     own: the label of a fourth "My own answer" choice that opens the text box (empty = no fourth choice).
      box names this box inside the article. Nothing about the reader is sent besides what they pick and write. */
   function ask(d) {
     const choices = (Array.isArray(d.choices) ? d.choices : []).map(c => str(c, 120).trim()).filter(Boolean).slice(0, 3);
+    const own = str(d.own, 60).trim();
+    if (own) choices.push(own);
+    const ownAt = own ? choices.length - 1 : -1;
     const question = str(d.question, 200).trim();
     if (!question && !choices.length) return null;
     const boxId = /^[a-z0-9][a-z0-9-]{0,39}$/.test(d.box || '') ? d.box : 'ask';
@@ -265,7 +269,12 @@ window.TZBLOCKS = (() => {
     const btns = choices.map((c, i) => {
       const b = el('button', 'ask-opt'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
       b.append(el('span', 'ask-n', String.fromCharCode(65 + i)), el('span', '', c));
-      b.onclick = () => { if (post) msg.textContent = ''; pick = pick === i ? -1 : i; btns.forEach((x, j) => { x.classList.toggle('on', j === pick); x.setAttribute('aria-checked', String(j === pick)) }) };
+      if (i === ownAt) b.classList.add('own');
+      b.onclick = () => {
+        if (post) msg.textContent = ''; pick = pick === i ? -1 : i;
+        btns.forEach((x, j) => { x.classList.toggle('on', j === pick); x.setAttribute('aria-checked', String(j === pick)) });
+        if (pick === ownAt && ownAt >= 0) note.focus();
+      };
       opts.append(b); return b;
     });
     const note = el('textarea', 'ask-text'); note.rows = 3; note.maxLength = 600;
@@ -289,6 +298,7 @@ window.TZBLOCKS = (() => {
       if (!post) { msg.textContent = 'Preview: nothing was sent.'; return }
       const text = note.value.trim();
       if (pick < 0 && !text) { msg.textContent = 'Pick one, or write a line first.'; return }
+      if (pick === ownAt && ownAt >= 0 && !text) { msg.textContent = 'Write your own answer in the box first.'; note.focus(); return }
       send.disabled = true; msg.textContent = 'Sending…';
       try {
         const r = await fetch('/api/letters', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'x-tz': '1' },
