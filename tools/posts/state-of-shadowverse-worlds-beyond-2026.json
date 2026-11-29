@@ -1,0 +1,1666 @@
+{
+ "id": "ng-state-shadowverse-worlds-beyond",
+ "slug": "state-of-shadowverse-worlds-beyond-2026",
+ "title": "The state of the game in 2026 | Shadowverse: Worlds Beyond",
+ "excerpt": "Shadowverse: Worlds Beyond is Cygames' sequel to its long-running digital card game. It launched worldwide on 17 June 2025 on phones and Steam , and it has now passed its first anniversary and its tenth card pack. If you tried it at launch and left during…",
+ "firstPublishedDate": "2026-11-29T12:00:00Z",
+ "lastPublishedDate": "2026-11-29T12:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 6,
+ "media": {},
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "The state of Shadowverse: Worlds Beyond in 2026 | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Shadowverse: Worlds Beyond is Cygames' sequel to its long-running digital card game. It launched worldwide on 17 June 2025 on phones and Steam , and it has now passed its first anniversary and its tenth card pack. If you tried it at launch and left during…"
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STATE OF THE GAME · 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Shadowverse: Worlds Beyond in November 2026. Freedom meter: 57/100, confidence C, a draft reading Nero reviews. ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "How we read games",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/next-gen#meter",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " · ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Shadowverse: Worlds Beyond on TZERØ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/games/shadowverse-worlds-beyond",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "slot:state-shadowverse-worlds-beyond"
+      }
+     },
+     "altText": "Picture slot: key scene for \"The state of Shadowverse: Worlds Beyond in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Shadowverse: Worlds Beyond is Cygames' sequel to its long-running digital card game. It launched worldwide on 17 June 2025 on phones and Steam [10], and it has now passed its first anniversary and its tenth card pack. If you tried it at launch and left during the storm of negative reviews, here is where it stands at the end of 2026.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What changed since launch",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The launch was loud. The game topped sales charts and passed 100,000 concurrent players on Steam, yet its Steam reviews dropped to Mostly Negative within days [11]. The complaints were about the economy: a card pack cost 500 Rupies (the free currency), against 100 in the first Shadowverse, and liquefying unwanted cards gave fewer vials than before [1][2]. Commercially it did well, with 2 million downloads by early July 2025 [21] and an estimated $66.7 million in its first six weeks, about 90% of it from Japan [12].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Since then Cygames has kept a steady rhythm of a new pack about every two months. In 2026 that meant Apocalypse Pact in February, the first fully original theme with 76 new cards [16]; Chronicle of Destiny in June, built around popular characters from the first game and paired with a rotation of older sets [17]; Revenants of Azvaldt in August [24]; and Deicide in Nacreheim on 28 October [15].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The first anniversary on 17 June 2026, also the series' tenth, brought the biggest gift so far: a login campaign worth up to 120 free packs, and a new Beginner (Simplified) format meant to make the game easier to pick up [13][14].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What it does well",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On our Freedom meter, Worlds Beyond scores 57 out of 100, with C confidence, because several of the economy figures are estimates.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Odds and pity, in the open.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Draw rates are shown in the game [9]. Community tables put each of the first seven cards in a pack at 1.5% Legendary, and every tenth pack's last card is a guaranteed Legendary [3][4]. Most important, any card can be crafted directly: a Legendary costs 3,500 vials [1]. That gives every wanted card a bounded cost instead of an open-ended hunt.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Cost of a wanted card",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", in a card game sense. Pulls for characters do not exist here, so we read this criterion as \"a full playset of one new key card\". Decks allow three copies, so a playset of one Legendary is 10,500 vials. At the best regular crystal price we found, about $1.45 a pack on the Cygames WebStore (about $1.60 through the App Store) [7][8], we estimate around 30 to 40 packs on average, mixing pulls and crafting, or about $45 to $60. Even with only the guaranteed minimum pulls, the vials would arrive after about 75 packs, roughly $110. These are our estimates, not published figures.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Player control and return.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " The Beginner format and the large anniversary campaign show a clear wish to bring players back [13][14].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Where it still limits players",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Paid randomness.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Crystals, the paid currency, mainly buy random packs: 1,000 crystals for 10 [1]. There are direct purchases, such as a Premium Battle Pass and cosmetic styles [23][15], and a one-time Deckboost Bundle with 3,500 vials [6], but the main paid path is still random.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Free path.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " You get one free pack a day for logging in, and it does not stack if you miss a day [18]. Daily missions pay about 70 to 100 Rupies each [19], and new sets come with up to 10 packs from missions [18]. At 500 Rupies a pack, we estimate 55 to 70 free packs a month outside special campaigns. That is a real free path, but slower than the first game's, and it is the main reason the cost of a full deck adds up.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Power creep and meta pressure.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " A new set every two months, and a Rotation format that moves older sets out, keep asking for new Legendaries to stay competitive in Rotation [17]. A competitive deck usually runs several different Legendaries, so a complete new deck can cost several hundred dollars, even though a single card is bounded.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "No clock on what you love.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Cards can be crafted at any time, which is good. But some cosmetics and bundles are time-limited, sold only until the next pack or a fixed number of times [15][22].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Daily obligation.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " The non-stacking free pack and daily missions ask for a short visit every day, and the free pack is simply lost if you skip [18].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Safeguards.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Purchases are not refunded except where the law requires [5]. We found no in-game spending limit beyond platform parental controls.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What a returning player should know",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Your old cards still count, and anything missing can be crafted with vials. The Beginner format is a gentle way back in, and the October 2026 set, Deicide in Nacreheim, is the current one [15]. Expect a daily free pack and daily missions to be the backbone of a free collection, and expect new sets every two months. The core design already has what a next-gen card game keeps: crafting and a visible guarantee. The limits that remain, slow Rupies and random paid packs, are economic choices that a cheaper pack price or a direct-buy playset for each set could ease without changing the game itself.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond becomes one of the lowest rated games ever due to pay-to-win",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.dexerto.com/gaming/shadowverse-worlds-beyond-becomes-one-of-the-lowest-rated-games-ever-due-to-pay-to-win-3217675/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Dexerto, 2025-06",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond Review",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://game8.co/articles/reviews/shadowverse-worlds-beyond-review",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Game8, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond beginners guide: 9 tips",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://store.epicgames.com/en-US/news/shadowverse-worlds-beyond-beginners-guide-9-tips-to-get-the-most-out-of-this-anime-ccg",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Epic Games Store, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Card pack draw rates",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamewith.net/shadowverse-wb/68482",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameWith",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "What in-game purchase options are available in Shadowverse: Worlds Beyond?",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://store.epicgames.com/p/shadowverse-worlds-beyond-faq-d95d1d",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Epic Games Store (Cygames listing)",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Deckboost Bundle",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://store.epicgames.com/p/shadowverse-worlds-beyond-deckboost-bundle-8510de",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Epic Games Store (Cygames listing)",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Cygames WebStore: Cheaper Crystals, Exclusive Offers, and Redeem Codes",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://shadowverse.gg/cygames-webstore/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", shadowverse.gg",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond on the App Store (in-app purchase list)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://apps.apple.com/ph/app/shadowverse-worlds-beyond/id6472019540",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Apple App Store",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Card Collection (system guide)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://shadowverse-wb.com/en/system/cardbattle/card/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Cygames",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Official Service Begins Worldwide for Shadowverse: Worlds Beyond Today",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.animenewsnetwork.com/press-release/2025-06-17/official-service-begins-worldwide-for-shadowverse-worlds-beyond-today/.225707",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Cygames press release via Anime News Network, 2025-06-17",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "New Shadowverse game is Mostly Negative on Steam after topping sales charts and peaking at over 100k concurrent players",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://automaton-media.com/en/news/new-shadowverse-game-is-mostly-negative-on-steam-after-topping-sales-charts-and-peaking-at-over-100k-concurrent-players/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Automaton, 2025-06",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond daily revenue spikes 786% with first new card set",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.pocketgamer.biz/shadowverse-worlds-beyond-daily-revenue-spikes-786-with-first-new-card-set-infinity-evolved",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", PocketGamer.biz, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse 10th anniversary announcements",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://saiganak.com/news/shadowverse-10th-anniversary-announcement/309048/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Saiganak, 2026-06",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond first anniversary broadcast report",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.4gamer.net/games/760/G076035/20260617008/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", 4Gamer.net, 2026-06-17",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse WB 'Deicide in Nacreheim' announcement",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://saiganak.com/en/news/shadowverse-wb-deicide-in-nacreheim-announcement/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Saiganak, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond 6th pack Apocalypse Pact announced for 26 February",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://automaton-media.com/articles/newsjp/20260224-423885/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Automaton, 2026-02-24",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond 8th pack Chronicle of Destiny: rotation and new cards",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.4gamers.com.tw/news/detail/80600/shadowverse-worlds-beyond-8th-pack-chronicle-of-destiny-rotating-and-new-cards-review",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", 4Gamers (Taiwan), 2026-06",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond beginner guide: your first hour",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://shadowverseworldsbeyond.wiki/en/guides/beginner-guide/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", shadowverseworldsbeyond.wiki, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "[Shadowverse WB Savings] How to Reduce Time and Money",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://note.com/lush_ibis7084/n/n93cd77c6a82a?hl=en",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", note.com (player guide citing Game8)",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond passes 1 million downloads",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.famitsu.com/article/202506/45291",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Famitsu, 2025-06",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse: Worlds Beyond passes 2 million downloads",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://saiganak.com/en/news/shadowverse-wb-2million-downloads/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Saiganak, 2025-07",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "5 Times Only! Deicide in Nacreheim Bundles Now Available",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://shadowverse.gg/5-times-only-deicide-in-nacreheim-bundles-now-available",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", shadowverse.gg, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Best purchases (Premium Battle Pass)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamewith.net/shadowverse-wb/68411",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameWith",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shadowverse WB 'Revenants of Azvaldt' announcement",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://saiganak.com/en/news/shadowverse-wb-revenants-of-azvaldt-announcement/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Saiganak, 2026-08",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Spotted a fact that has changed? Studios and readers can write to us on ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Work with us",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/partners",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "; we correct readings in the open.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ }
+}

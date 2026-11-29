@@ -21,6 +21,14 @@
 /idealab                 /lab           301
 /idea-lab                /lab           301
 /conduct                 /conduct.html  200
+/next-gen                /next-gen.html 200
+/nextgen                 /next-gen      301
+/next-gen-gacha          /next-gen      301
+/partners                /partners.html 200
+/work-with-us            /partners      301
+/timeline                /timeline.html 200
+/road-to-next-gen        /road-to-next-gen.html 200
+/design-studies          /design-studies.html 200
 /statement-of-conduct    /conduct       301
 /code-of-conduct         /conduct       301
 /characters              /characters.html 200

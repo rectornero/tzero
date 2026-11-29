@@ -1,0 +1,1378 @@
+{
+ "id": "ng-state-aether-gazer",
+ "slug": "state-of-aether-gazer-2026",
+ "title": "The state of the game in 2026 | Aether Gazer",
+ "excerpt": "## The short version",
+ "firstPublishedDate": "2026-11-29T12:00:00Z",
+ "lastPublishedDate": "2026-11-29T12:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 5,
+ "media": {},
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "The state of Aether Gazer in 2026 | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "## The short version"
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STATE OF THE GAME · 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Aether Gazer in November 2026. Freedom meter: 59/100, confidence C, a draft reading Nero reviews. ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "How we read games",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/next-gen#meter",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " · ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Aether Gazer on TZERØ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/games/aether-gazer",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Content updates end in December 2026: this is a farewell look.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "slot:state-aether-gazer"
+      }
+     },
+     "altText": "Picture slot: key scene for \"The state of Aether Gazer in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The short version",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Aether Gazer is not shutting down, but it has stopped growing. The global team announced that Version 5.2, on 1 December 2026, is the final content update [1][2]. Top-ups and new account registration were switched off on all platforms on 24 November 2026 [1][4]. After that, the servers stay online in what the developer calls a long-term service mode, a \"Companion Server\", currently planned to run until September 2031 [2][3].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "If you played in 2023 or 2024 and drifted away, this is the most important thing to know: your account is still there, you can still log in, and nothing you own disappears on 1 December.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What changed since 2024",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The business behind the game changed first. The Gacha Build reports that Yostar's Hong Kong arm stopped publishing the global version on 21 April 2025, with accounts moved to YOUNGS accounts, and the operator is now listed as Hong Kong Yongshi Network Technology [3]. We could not confirm the transfer date from a second source, and some outlets still credit Yostar.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The Chinese version reached the end first. It released its final content update, also Version 5.2, on 23 July 2026, and moved to a companion server called \"With You\" on 17 September 2026 [6][7]. The global version follows the same path about four months later.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "For the global end, the developer has set out a clear plan. Players who log in after the 1 December update receive a farewell gift of 90 Precise Scan Vouchers, the character Shinou-The Unawakened, a Ring of Oath and 168 Outfit Vouchers [1][4]. A \"Choice Moment\" event runs with 5.2, and a later \"By Your Side\" update will adjust event gameplay, Scan rotations and resource income so the game works without new releases [1]. One report dates that update to 29 December 2026 [4]; the official post we saw gives no date. Unused paid currency, Shifting Flowers bought since open beta, can be refunded: the refund portal is reported to open from 14 December 2026 to 14 January 2027, for balances recorded on 8 December [1][4].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What it does well",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On the TZERØ Freedom meter Aether Gazer scores 59 out of 100, with confidence C, because most of the gacha numbers come from community guides and could not be checked against the live store.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The way it is ending is the strongest part. Stopping top-ups a week before the final update, refunding unspent paid currency and keeping the game playable for years is rare in this genre. That is why it scores 4 on ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Player control and return",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " and 3 on ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Safeguards",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". AUTOMATON reports the team's stated aim is to preserve the game experience over the long term [8].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Free income was generous while the game was live. A community estimate from 2024 put casual free income at about 10,000 Shifted Stars a month, roughly one full Precise Scan pity [12]. Combined with the Anchored Precise Scan, which guarantees the rate-up character at 90 scans, a free player could expect a featured character in about a month and a half. That earns a 4 on ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Free path",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ".",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Because no new characters will be added, ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Power creep and meta pressure",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " (3 of 5) stops where it is. A 2026 guide notes that most older S-rank Modifiers still have a place in early clears or element teams [9].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Where it still limited players",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "While the shop was open, characters came only from Scans, its gacha, which puts ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Paid randomness",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " at the classic norm of 2. On the standard rate-up path, the Precise Scan, an S-rank was guaranteed by 70 scans with a 50% chance of being the featured one, so the worst case reached 140 [10][11]. Sources disagree on newer banners: one 2026 guide mentions 90-scan pity with 55/45 odds [9]. That inconsistency, and the lack of a confirmed in-game pity counter, keeps ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Odds and pity, in the open",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " at 3.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "We could not confirm the exact price of a scan. Using a retailer's price list (6,000 Shifting Flowers for 89.99 dollars) and an estimated 150 Shifted Stars per scan, a featured character cost about 108 dollars on average through the Anchored banner and about 202 at worst [9][12]. That is a 3 on ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Cost of a wanted character",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", better than many peers, but the figure is an estimate.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The Companion Server's 2031 date is a plan, not a promise. The developer says it will reassess around March 2031 [3]. On ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "No clock on what you love",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " the game scores 3: the content stays, but there is no offline version or guaranteed date, so the right to come back still depends on a server.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What a returning player should know",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Log in after 1 December to claim the farewell gift, and if you still hold unspent Shifting Flowers, check the in-game notice for the refund window in December and January [1][4]. You cannot buy anything any more, so everything from here on is earned in play. New content will not arrive, but the \"By Your Side\" changes are meant to keep events and resources flowing for people who stay [1].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Aether Gazer shows that a gacha game can end without taking players' time with it. The limits that remain are the ones it had while live, paid randomness and a long worst case, plus the open question of what happens after 2031. A downloadable offline build would be the one step that turns a planned goodbye into a permanent one.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer Global Version: End of Content Updates Announcement",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://x.com/AetherGazerEN/status/2125125060142997553",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Aether Gazer (official X account), 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer Global updates end in December, Companion Server planned through 2031",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://noisypixel.net/aether-gazer-global-end-of-content-companion-server/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Noisy Pixel, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer Global stops updating December 1: the Companion Server is planned until September 2031, not guaranteed",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.thegachabuild.com/news/aether-gazer-end-of-content-companion-server",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", The Gacha Build, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer Global ends content updates on December 1, transitions to long-term service",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.enduins.com/news/aether-gazer-global-ends-content-updates-on-december-1-transitions-to-long-term-service",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Enduins, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer announces end of content updates in December 2026, but the game isn't shutting down",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamingonphone.com/news/aether-gazer-announces-end-of-content-updates-in-december-2026-but-the-game-isnt-shutting-down/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GamingonPhone, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer CN version to stop receiving updates after Version 5.2; companion server planned for September 2026",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamingonphone.com/news/aether-gazer-cn-version-to-stop-receiving-updates-after-version-5-2-companion-server-planned-for-september-2026/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GamingonPhone, 2026-07",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer CN version to stop receiving updates after Version 5.2",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamefaqs.gamespot.com/news?id=235165",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameFAQs, 2026-07",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Developers of live service anime RPG Aether Gazer announce plans to preserve the game in playable state following end of services",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://automaton-media.com/en/news/developers-of-live-service-anime-rpg-aether-gazer-announce-plans-to-preserve-the-game-in-playable-state-following-end-of-services/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", AUTOMATON, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer Beginners Guide (2026): Modifiers, Gacha Math and Team Systems Explained",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://driffle.com/blog/aether-gazer-beginners-guide/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Driffle (key retailer), 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Beginners guide 2025, part 1",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.reddit.com/r/AetherGazer/comments/1k9g59m/beginners_guide_2025_part_1",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", r/AetherGazer (Reddit), 2025-04-27",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer beginner's guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.androidpolice.com/aether-gazer-beginners-guide/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Android Police",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Monthly resources guide thread",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.reddit.com/r/AetherGazer/s/DFPdvUdNJP",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", r/AetherGazer (Reddit), 2024-03-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Weekly questions megathread (Shifting Flowers conversion advice)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.reddit.com/r/AetherGazer/comments/1f7504t/weekly_questions_megathread/lmyteve/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", r/AetherGazer (Reddit), 2024-09-02",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer FAQ",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://coda.io/@flux-kairos/aether-gazer-faq",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Coda (community FAQ)",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Aether Gazer tier list July 2025",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gurugamer.com/mobile-games/aether-gazer-tier-list-july-2025-25157/amp",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GuruGamer, 2025-07",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Spotted a fact that has changed? Studios and readers can write to us on ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Work with us",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/partners",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "; we correct readings in the open.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ }
+}

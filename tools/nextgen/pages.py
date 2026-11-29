@@ -1,0 +1,252 @@
+# Builds the next-gen pages (Nero's writs 12, 13, 25, 27, 29; Nov 2026):
+#   next-gen.html (the standard, heart board, Freedom meter method and readings, help), partners.html,
+#   timeline.html, road-to-next-gen.html, design-studies.html.
+# Head, header and footer come from games.html, so a later nav or footer sweep is picked up by re-running:
+#   python3 tools/nextgen/build.py && python3 tools/nextgen/pages.py
+# No code-drawn pictures: picture places are figure.gpt-slot (listed in the GPT slots file).
+import json, os, re, sys, html
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import notes as N
+
+E = html.escape
+NG = json.load(open(os.path.join(ROOT, 'assets/nextgen.json')))
+GAMES = json.load(open(os.path.join(ROOT, 'assets/games.json')))
+
+def post(slug):
+    d = json.load(open(os.path.join(ROOT, 'post-data', slug + '.json')))
+    x = NG['posts'].get(slug, {})
+    return {'slug': slug, 'title': x.get('title') or d['title'], 'orig': x.get('origTitle', ''), 'date': (d.get('firstPublishedDate') or '')[:10],
+            'excerpt': (d.get('excerpt') or '').strip(), 'min': d.get('minutesToRead')}
+
+MONTHS = 'January February March April May June July August September October November December'.split()
+def month(iso):
+    return MONTHS[int(iso[5:7]) - 1] + ' ' + iso[:4] if iso else ''
+
+tpl = open(os.path.join(ROOT, 'games.html')).read()
+head_start = tpl[:tpl.index('<link rel="stylesheet" href="/assets/css/games.css">')]
+header = tpl[tpl.index('<canvas id="bg"'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', '')
+footer = tpl[tpl.index('<footer id="publisher">'):tpl.index('</footer>') + len('</footer>')]
+footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
+scripts = '\n'.join(s for s in re.findall(r'<script src="[^"]+" defer></script>', tpl) if 'games.js' not in s)
+
+def page(path, title, desc, body, cls):
+    out = (head_start + '<link rel="stylesheet" href="/assets/css/nextgen.css">\n'
+           '<title>' + E(title) + ' | TZERØ</title>\n'
+           '<meta name="description" content="' + E(desc) + '">\n'
+           '<link rel="canonical" href="https://tzero.live/' + path + '">\n'
+           '<meta property="og:title" content="' + E(title) + '">\n<meta property="og:description" content="' + E(desc) + '">\n'
+           '</head><body class="ng-page ' + cls + '">\n' + header + '\n' + body + '\n' + footer + '\n' + scripts +
+           '\n<script src="/assets/js/nextgen-page.js" defer></script>\n</body></html>\n')
+    open(os.path.join(ROOT, path + '.html'), 'w').write(out)
+
+def hero(kicker, h1, sub, links=()):
+    l = ''.join('<a href="' + h + '">' + E(t) + '</a>' for t, h in links)
+    return ('<div class="sea"><div class="sunball" aria-hidden="true"></div><canvas id="waves" aria-hidden="true"></canvas>\n'
+            '<div class="wrap hero ng-hero"><div class="kicker">' + kicker + '</div><h1 class="ng-title">' + h1 + '</h1>'
+            '<p class="sub">' + sub + '</p>' + ('<p class="hero-links"><span>On this page</span>' + l + '</p>' if l else '') + '</div></div>\n')
+
+def slot(sid, what, ratio='16/9'):
+    return ('<figure class="gpt-slot ng-slot" data-slot="' + sid + '" style="--slot-ratio:' + ratio + '"><div class="slot-box">'
+            '<span class="slot-tag">GPT picture slot</span><span class="slot-what">' + E(what) + '</span><span class="slot-id">' + sid + '</span></div></figure>')
+
+def card(p, extra=''):
+    o = '<small class="ng-was">First published as “' + E(p['orig']) + '”</small>' if p['orig'] else ''
+    return ('<li class="ng-item"><a href="/post/' + E(p['slug']) + '"><span class="ng-date">' + month(p['date']) + '</span>'
+            '<b>' + E(p['title']) + '</b>' + o + ('<span class="ng-ex">' + E(p['excerpt'][:220]) + ('…' if len(p['excerpt']) > 220 else '') + '</span>' if p['excerpt'] else '') + extra + '</a></li>')
+
+ROAD_PATH = ('<a href="/next-gen">What next-gen means</a>', )
+
+# ---------- /next-gen ----------
+PRINCIPLES = [
+    ('ng-1', 'The mechanics stay, the price tag goes.', 'Pulls, banners, collections and upgrades are all there. You earn them by playing, never by paying for a chance.'),
+    ('ng-2', 'You set how hard it hits.', 'Difficulty, pace and pressure are settings the player picks.'),
+    ('ng-3', 'Nothing paid is random.', 'Anything sold is direct and visible. Odds are printed on the pack, not behind a link.'),
+    ('ng-4', 'No clock on what you love.', 'No time-bound chances you can never recover. A missed event comes back, or is made up for.'),
+    ('ng-5', 'Freedom, customization, exploration.', 'The game rewards curiosity and personal style over the best way to spend.'),
+    ('ng-6', 'Open by default.', 'We publish how the model works, with numbers, so anyone can borrow it.'),
+]
+TABLE = [('Pulls', 'Bought with money, random', 'Earned by playing'), ('What you pay for', 'A chance', 'A thing you see first'),
+         ('Odds', 'Behind a link', 'Printed on the pack'), ('Events', 'Time-bound, often lost for good', 'Come back, or are made up for'),
+         ('Pressure', 'Set by the business model', 'Set by the player'), ('Money comes from', 'A few heavy spenders', 'Many players buying what they choose')]
+
+def nextgen():
+    b = hero('TZERØ · Artache Creative Studio · a standard in the making', 'Next-gen <span>gacha</span>',
+             '“A gacha that supports challenges, but doesn’t rely on unchangeable regret. Freedom over constraints.” — Nero',
+             [('The principles', '#principles'), ('Freedom meter', '#meter'), ('Help', '#help'), ('Work with us', '/partners')])
+    b += '<div class="shore"><div class="wrap ng-wrap">\n'
+    b += ('<section class="ng-sec ng-stance" id="stance"><h2>Beyond, not against</h2>'
+          '<p class="ng-lead">TZERØ and Artache make next-gen gacha, from inside the genre. We keep what gacha does well: the art, the animation, '
+          'the feeling of a reward, character stories, resource management. We leave behind what makes it costly: paying for luck, and scarcity on a timer.</p>'
+          '<p>We go beyond classic gacha, never against it. Opposition creates friction and wastes the energy that should go into making games. '
+          'We change the genre the way genres change: by making a better one, and by showing everyone how we did it.</p>'
+          '<p>I understand the appeal of gacha as a challenge, so removing every constraint doesn’t work. But games can move toward being '
+          '<em>fit for the player</em>. — Nero</p>'
+          '<p class="ng-more"><a href="/post/beyond-not-against">Read the open letter →</a> · <a href="/road-to-next-gen">The road that led here →</a></p>'
+          + slot('ng-hero-shore', 'Wide picture for /next-gen: a lone traveller on a sunlit shore opening a glowing capsule that releases a paper star instead of a prize; warm, hopeful, TZERØ sea palette, no text, no characters from existing games.', '21/9') +
+          '</section>\n')
+    b += ('<section class="ng-sec" id="principles"><h2>The principles <small>draft · still in the making</small></h2>'
+          '<p>These six are a first draft, not a finished law. Some will change: I think flexibility could become the driving idea behind all of them, '
+          'and that takes more work. Heart the ones that matter to you, and tell us what is missing. I read every suggestion and decide. — Nero</p>'
+          '<ol class="ng-principles">')
+    for i, (pid, t, d) in enumerate(PRINCIPLES, 1):
+        b += ('<li class="ng-pr" data-idea="' + pid + '"><span class="ng-n">' + str(i).zfill(2) + '</span><div><b>' + E(t) + '</b><p>' + E(d) + '</p></div>'
+              '<button class="ng-heart" type="button" aria-pressed="false" aria-label="Heart this principle"><span class="h" aria-hidden="true">♡</span><span class="c">0</span></button></li>')
+    b += ('</ol><form class="ng-suggest" data-post="next-gen" data-box="principles" data-question="Suggest a principle for next-gen gacha">'
+          '<label for="ng-sg">Suggest a principle, or a change to one</label><textarea id="ng-sg" name="text" maxlength="600" rows="3" placeholder="One line is enough."></textarea>'
+          '<input class="ng-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+          '<div class="ng-row"><button class="btn" type="submit">Send to Nero</button><small>No name, email or cookie is kept. Hearts are remembered only in your browser.</small></div>'
+          '<p class="ng-msg" role="status"></p></form></section>\n')
+    b += '<section class="ng-sec" id="side-by-side"><h2>Old-gen and next-gen, side by side</h2><div class="ng-table-wrap"><table class="ng-table"><thead><tr><th></th><th>Old-gen gacha</th><th>Next-gen gacha</th></tr></thead><tbody>'
+    for r in TABLE:
+        b += '<tr><th>' + E(r[0]) + '</th><td>' + E(r[1]) + '</td><td>' + E(r[2]) + '</td></tr>'
+    b += '</tbody></table></div><p class="ng-note">“Old-gen” is the word for the model, not for the people who make or play these games. Everywhere else on the journal we say “classic gacha”.</p></section>\n'
+    # Freedom meter
+    games = [(k, g) for k, g in NG['games'].items() if g.get('meter') and not k.startswith('_')]
+    games.sort(key=lambda kg: -kg[1]['meter']['score'])
+    b += ('<section class="ng-sec" id="meter"><h2>The Freedom meter <small>2026 readings · draft</small></h2>'
+          '<p class="ng-lead">Every game on the journal gets a 2026 reading: how free it leaves you, measured on public facts, not on taste. '
+          'A high reading doesn’t mean a game is better, and a low one doesn’t mean it’s bad. It reads the business model, not the art.</p>'
+          '<div class="ng-cols"><div><h3>How we read a game</h3><ol class="ng-crit">')
+    for c in NG['criteria']:
+        b += '<li><b>' + E(c['name']) + '</b> <span>' + str(c['weight']) + ' points</span></li>'
+    b += ('</ol></div><div><h3>The rules we keep</h3><ul class="ng-rules">'
+          '<li>Each criterion is scored 0 to 5 from facts: shop prices, published odds and pity, event rules, patch notes, official notices, and reliable press.</li>'
+          '<li>Score × weight, summed: 100 is a game that leaves you completely free.</li>'
+          '<li>Every reading lists its sources on the game’s page, and says how sure we are: <b>A</b> checked on official pages and in play, <b>B</b> official notices and reliable press, <b>C</b> press and community reports still to confirm.</li>'
+          '<li>A reading is dated and tied to a version. Games change; so will the reading.</li>'
+          '<li>We never score our own games. Someone else should.</li>'
+          '<li>No studio can pay to change a reading. Studios can send us facts, and we correct mistakes in the open.</li>'
+          '</ul></div></div>'
+          '<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Reading</th><th>Sure</th><th>Status</th></tr></thead><tbody>')
+    for k, g in games:
+        m = g['meter']
+        st = m.get('status', '')
+        st = 'ended' if st.startswith('ended') else ('ending' if st.startswith('announced-end') else 'live')
+        b += ('<tr><th><a href="/games/' + E(k) + '">' + E(g['name']) + '</a></th><td><span class="ng-bar" style="--v:' + str(m['score']) + '"></span><b>' + str(m['score']) + '</b></td>'
+              '<td>' + E(m['confidence']) + '</td><td>' + st + '</td></tr>')
+    b += ('</tbody></table></div><p class="ng-note">Readings of November 2026, drafts waiting for Nero’s review. '
+          'No game we cover keeps all six principles yet; several come close on single points, and those are named on each game’s page.</p></section>\n')
+    b += ('<section class="ng-sec ng-help" id="help"><h2>If a game is weighing on you</h2>'
+          '<p>Gacha games can still be hard territory for some of us, and I’ve been there. If spending or time in a game worries you, you’re not alone, and it’s not a small thing.</p>'
+          '<ul class="ng-rules"><li>Set a spending limit where you pay: your phone’s app store and your console account both have budget and purchase controls.</li>'
+          '<li>Talk to someone you trust. Saying the number out loud helps more than it seems.</li>'
+          '<li>Free, confidential help: <a href="https://findahelpline.com" target="_blank" rel="noopener">Find a Helpline</a> lists services in most countries; '
+          'in the UK, <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare</a>; in the US, the <a href="https://www.ncpgambling.org" target="_blank" rel="noopener">National Council on Problem Gambling</a>.</li>'
+          '<li>Reading how others found their way helps too: <a href="/road-to-next-gen">my own road, essay by essay</a>.</li></ul></section>\n')
+    b += ('<section class="ng-sec ng-next"><h2>Where to go next</h2><div class="ng-doors">'
+          '<a href="/partners"><b>Work with us</b><span>For studios moving in this direction</span></a>'
+          '<a href="/games"><b>Games</b><span>Every game, with its reading</span></a>'
+          '<a href="/design-studies"><b>Design studies</b><span>Analyses, with 2026 afterwords</span></a>'
+          '<a href="/timeline"><b>Timeline</b><span>How the journal got here</span></a></div></section>\n')
+    b += '</div></div>'
+    page('next-gen', 'Next-gen gacha', 'What next-gen gacha means for TZERØ and Artache: six draft principles readers can heart, the Freedom meter method and its 2026 readings, and where to find help.', b, 'ng-standard')
+
+# ---------- /partners ----------
+def partners():
+    b = hero('Artache Creative Studio · for studios and publishers', 'Work <span>with us</span>',
+             'We are open for business with studios moving toward <a class="ng-term" href="/next-gen">next-gen gacha</a>. Honest, public, and on good terms.',
+             [('Why we’re open', '#why'), ('What we offer', '#offer'), ('How it works', '#how'), ('Write to us', '#write')])
+    b += '<div class="shore"><div class="wrap ng-wrap">\n'
+    b += ('<section class="ng-sec" id="why"><h2>Why a journal about fair games wants partners</h2>'
+          '<p class="ng-lead">I loved your games. I owe you, even when I struggled. You achieved great things, and I thank you for what you taught me, even indirectly. '
+          'Let’s explore the new frontier together: we can do even better, for our own goals, and to make our players’ journey worth it. — Nero</p>'
+          '<p>Working with studios isn’t a side door for us. It is how <a class="ng-term" href="/next-gen">next-gen gacha</a> spreads: '
+          'not by shouting at a genre, but by showing, with numbers, that a fairer model can work, and by building it with the people who already make the games we love.</p>'
+          + slot('ng-partners-bridge', 'Picture for /partners: two small boats from different harbours meeting on calm water at dawn, crews passing a lantern across; warm, collaborative, TZERØ sea palette, no text, no logos.', '21/9') +
+          '</section>\n')
+    b += ('<section class="ng-sec" id="offer"><h2>What we can do together</h2><div class="ng-doors ng-offers">'
+          '<div><b>Honest coverage</b><span>Reviews, first looks and long reads, written the way we write everything: what works, what doesn’t, and why.</span></div>'
+          '<div><b>A Freedom meter reading</b><span>A dated reading of your game on public facts. Send us facts and we correct mistakes in the open. You can’t buy a score.</span></div>'
+          '<div><b>Design conversations</b><span>We share how our own model works, with numbers. If you’re testing a fairer shop, selectors, reruns or open odds, we’d like to compare notes.</span></div>'
+          '<div><b>Made-together pieces</b><span>Interviews, developer notes and behind-the-scenes articles about the changes you make for players.</span></div>'
+          '<div><b>Crossovers</b><span>Small, careful collaborations with our own games, when both sides keep their values.</span></div>'
+          '<div><b>Open research</b><span>The data behind our readings, the sources and the method, free to use.</span></div>'
+          '</div></section>\n')
+    b += ('<section class="ng-sec" id="how"><h2>How it works</h2><ol class="ng-steps">'
+          '<li><b>You write, or we do.</b> We also reach out ourselves to studios whose games move in this direction.</li>'
+          '<li><b>A conversation first.</b> We talk about what you’re building and what our readers would gain.</li>'
+          '<li><b>A small first piece.</b> One article, one interview or one reading, before anything bigger.</li>'
+          '<li><b>Out in the open.</b> Every collaboration is labelled on the page it touches, with what was given and by whom.</li></ol></section>\n')
+    b += ('<section class="ng-sec" id="terms"><h2>What never changes <small>full terms in the making</small></h2><ul class="ng-rules">'
+          '<li>Every collaboration is disclosed where readers see it.</li>'
+          '<li>Coverage stays honest: nothing paid changes a review or a Freedom meter reading.</li>'
+          '<li>No referral or creator codes, and nothing that nudges readers to spend.</li>'
+          '<li>We say no when a collaboration would ask readers to give up money, time or freedom they wouldn’t choose to.</li>'
+          '</ul><p class="ng-note">The detailed terms (sponsored pieces, keys, crossovers, how either side can step back) are being written with Nero and will be published here.</p></section>\n')
+    b += ('<section class="ng-sec" id="write"><h2>Write to us</h2>'
+          '<form class="ng-suggest" data-post="partners" data-box="contact" data-question="Partner enquiry from /partners">'
+          '<label for="ng-pt">Who you are, how we can reach you, and what you have in mind</label>'
+          '<textarea id="ng-pt" name="text" maxlength="600" rows="5" placeholder="Studio, your name and an email address, and a few lines about the idea."></textarea>'
+          '<input class="ng-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+          '<div class="ng-row"><button class="btn" type="submit">Send</button><small>Your note goes only to Nero. We keep what you write and nothing else: no cookie, no address of your device.</small></div>'
+          '<p class="ng-msg" role="status"></p></form></section>\n')
+    b += '</div></div>'
+    page('partners', 'Work with us', 'Artache and TZERØ are open for business with studios moving toward next-gen gacha: honest coverage, Freedom meter readings, design conversations and collaborations, always disclosed.', b, 'ng-partners')
+
+# ---------- /timeline ----------
+TIMELINE = [
+    ('2017', 'The Videogame Journal begins', 'Essays on game design and identity, hero UX studies of Overwatch, anime reviews, and a weekly press review.',
+     ['consulting-firms-identity-persona-5', 'overwatch-heroes-ux', 'nier-automata-review']),
+    ('2018', 'Anime, and a quiet pause', 'Reviews of the series that shaped my taste, then a long break from writing.', ['spice-and-wolf-review', 'psycho-pass-review']),
+    ('Dec 2022', 'Back, with the games of the moment', 'Genshin Impact, Pokémon Unite and a blind run of Pokémon Violet.', ['genshin-impact-main-events', 'pokémon-violet-blind-run']),
+    ('2023', 'Spending, studied', 'The “Spend Rationally” series: the first look at how gacha shops are built, now part of the Design studies.',
+     ['spend-rationally-the-hidden-costs-of-gacha-game-subscriptions', 'just-don-t-play-gacha-games-and-social-relevance']),
+    ('Summer 2024', 'The gacha years', 'Daily coverage of Wuthering Waves, Zenless Zone Zero, Honkai: Star Rail and more: guides, tier lists, first impressions.',
+     ['first-impressions-early-review-zenless-zone-zero', 'my-journey-honkai-star-rail']),
+    ('Autumn 2024', 'Doubts, out loud', 'The first essays about quitting, and the story of the journal so far.',
+     ['why-i-thought-i-d-quit-gacha-games', 'the-videogame-journal-backstory', 'the-videogame-journal-what-to-expect-in-2025']),
+    ('Jan 2025', 'A radical decision', 'I stepped away from gacha, and the journal changed with me.', ['quitting-gacha', 'our-voyage-s-future']),
+    ('2025', 'Writing about the economy, from outside', 'Card game cost models, the Shadowverse launch, collection pressure.',
+     ['vanguard-dear-days-cost-model', 'the-real-problem-with-shadowverse-worlds-beyond', 'saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail']),
+    ('Dec 2025', 'Looking for TZERØ', 'The new name appears: a journal about beauty in games.', ['looking-for-tzerø-experiencing-beauty-in-games', 'gacha-changes-2026']),
+    ('Early 2026', 'Brand new days', 'Horizons for 2026, breaking the habit, and what striving for beauty taught me.',
+     ['brand-new-days-tzerø-s-horizons-for-2026', 'breaking-the-habit', 'the-endless-endgame-paradox']),
+    ('Jun 2026', 'From ZERØ', 'Starting again from zero, and new games to discover.', ['from-zerø', 'game-overview-neverness-to-everness']),
+    ('Oct 2026', 'Our own home, our own studio', 'TZERØ moves to its own site, published by Artache Creative Studio. The first Starchasers devlog.',
+     ['what-a-small-studio-keeps-from-bioware', 'devlog-1-free-and-miriam']),
+    ('Nov 2026', 'Next-gen', 'The journal lands on tzero.live, the motto becomes “With AI. For People.”, and the gacha years come back home with a note on top.',
+     ['starchasers-five-hundred-decisions', 'beyond-not-against']),
+]
+
+def timeline():
+    b = hero('TZERØ · how we got here', 'The <span>timeline</span>',
+             'From The Videogame Journal in 2017 to TZERØ and <a class="ng-term" href="/next-gen">next-gen gacha</a>: every turn, with the piece that marks it.')
+    b += '<div class="shore"><div class="wrap ng-wrap"><ol class="ng-time">\n'
+    for when, t, d, slugs in TIMELINE:
+        items = ''.join('<li><a href="/post/' + E(p['slug']) + '">' + E(p['title']) + '</a> <small>' + month(p['date']) + '</small></li>'
+                        for p in (post(s) for s in slugs if os.path.exists(os.path.join(ROOT, 'post-data', s + '.json'))))
+        b += ('<li class="ng-step"><span class="ng-when">' + E(when) + '</span><div><h2>' + E(t) + '</h2><p>' + E(d) + '</p>'
+              + ('<ul class="ng-reads">' + items + '</ul>' if items else '') + '</div></li>\n')
+    b += '</ol>' + slot('ng-timeline-road', 'Picture for /timeline: a long coastal road at golden hour with small signposts marked only by stars, a journal resting on a milestone; nostalgic, warm, TZERØ palette, no text.', '21/9')
+    b += '<p class="ng-more"><a href="/story">Our story →</a> · <a href="/road-to-next-gen">The road to next-gen →</a> · <a href="/posts">All posts →</a></p></div></div>'
+    page('timeline', 'Timeline', 'The history of the journal, from The Videogame Journal in 2017 to TZERØ and next-gen gacha in 2026, with the piece that marks each turn.', b, 'ng-timeline')
+
+# ---------- series pages ----------
+def series(key, path, title, kicker, h1, sub, intro, desc, slot_html):
+    s = next(x for x in N.SERIES if x['key'] == key)
+    b = hero(kicker, h1, sub)
+    b += '<div class="shore"><div class="wrap ng-wrap"><section class="ng-sec">' + intro + '<ol class="ng-list">'
+    for slug in s['posts']:
+        p = post(slug)
+        aw = N.AFTERWORDS.get(slug) if key == 'studies' else None
+        b += card(p, '<span class="ng-aw">2026 afterword: ' + E(aw[0]) + '</span>' if aw else '')
+    b += '</ol>' + slot_html + '<p class="ng-more"><a href="/next-gen">What next-gen gacha means →</a> · <a href="/timeline">Timeline →</a></p></section></div></div>'
+    page(path, title, desc, b, 'ng-series')
+
+def build():
+    nextgen(); partners(); timeline()
+    series('road', 'road-to-next-gen', 'The road to next-gen', 'TZERØ · a reading path, in order', 'The road to <span>next-gen</span>',
+           'My essays from the gacha years, in the order I wrote them: from careful spending, to quitting, to making peace.',
+           '<p class="ng-lead">Making peace with the past means healing: getting back energy, understanding and connections, and the strength to push forward. '
+           'I don’t like leaving anyone behind, and that includes my past self. These are the pieces where you can watch that happen. — Nero</p>',
+           'Nero’s essays from the gacha years, in order: the path from careful spending to quitting to next-gen gacha.',
+           slot('ng-road-path', 'Picture for /road-to-next-gen: stepping stones across a shallow sea leading from a dim pier to a bright island; hopeful, TZERØ palette, no text, no characters.', '21/9'))
+    series('studies', 'design-studies', 'Design studies', 'TZERØ · analyses from the gacha years', 'Design <span>studies</span>',
+           'Analyses of how gacha games are built, each with a short afterword written in 2026.',
+           '<p class="ng-lead">I wrote these to understand the systems I was playing. They still hold up as studies of a design, and each now ends with what I see differently today. — Nero</p>',
+           'Analyses of how gacha games are built, from subscriptions to battle passes to cost models, each with a 2026 afterword by Nero.',
+           slot('ng-studies-desk', 'Picture for /design-studies: a tidy desk by a sunny window with a notebook of hand-drawn charts and a single capsule toy used as a paperweight; calm, TZERØ palette, no text.', '21/9'))
+
+if __name__ == '__main__':
+    build(); print('pages: next-gen, partners, timeline, road-to-next-gen, design-studies')

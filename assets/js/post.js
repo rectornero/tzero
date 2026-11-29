@@ -150,7 +150,7 @@
   const NG = '/next-gen';
   // Every "next-gen" in the text links to the page that defines it (Nero: "link it each time we use the term")
   function linkNextGen(root) {
-    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /next-gen/i.test(n.data) && !n.parentNode.closest('a, h1, h2, h3, button') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /next-gen/i.test(n.data) && !n.parentNode.closest('a, h1, h2, h3, button, figure') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     const hits = []; while (walk.nextNode()) hits.push(walk.currentNode);
     for (const n of hits) {
       const frag = document.createDocumentFragment();

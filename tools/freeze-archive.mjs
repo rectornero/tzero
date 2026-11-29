@@ -67,7 +67,7 @@ if (fs.existsSync(ngFile)) {
     const ng = {};
     if (e.title && e.title !== p.title) { ng.origTitle = e.origTitle || p.title; p.title = e.title }
     else if (e.origTitle) ng.origTitle = e.origTitle;
-    if (g && g.note && !e.noNote && !p.own) ng.then = { game: g.name || '', title: g.note.title, body: g.note.body, risk: g.note.risk || NGD.risk || '', meter: g.meter && g.meter.score != null ? { score: g.meter.score, href: '/games/' + key + '#meter' } : null };
+    if (g && g.note && !e.noNote && !p.own) ng.then = { game: g.name || '', title: g.noteTitle || '', body: String(g.note), risk: NGD.risk || '', meter: g.meter && g.meter.score != null ? { score: g.meter.score, href: '/games/' + key + '#meter' } : null };
     if ((k === 'guide' || k === 'patch') && !p.own) ng.stamp = { label: v ? 'Written for version ' + v : 'Written in ' + monthYear(p.firstPublishedDate), text: (v ? '(' + monthYear(p.firstPublishedDate) + '). ' : '') + 'The game has changed since; read it as a snapshot of its time.' };
     if (e.margins && e.margins.length) ng.margins = e.margins;
     if (e.afterword) ng.afterword = e.afterword;
@@ -118,6 +118,7 @@ async function render(post) {
   w.WIX.bySlug = async () => post;
   w.WIX.live = async () => null;
   w.WIX.latest = async () => { throw new Error('offline') };
+  w.TZSITE = {}; // no /api/site while freezing
   w.eval(js('post.js'));
   for (let i = 0; i < 20 && w.document.getElementById('article').hasAttribute('aria-busy'); i++) await new Promise(r => setTimeout(r, 5));
   const art = w.document.getElementById('article');

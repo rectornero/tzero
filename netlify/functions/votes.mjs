@@ -7,7 +7,9 @@
 import { getStore } from '@netlify/blobs';
 
 // Keep in step with data-idea in lab.html. Unknown ids are refused, so nobody can fill the store with junk.
-export const IDEAS = ['lmo-light', 'cnq-no', 'ice-handshake', 'ovg-night', 'ded-rewind'];
+export const IDEAS = ['lmo-light', 'cnq-no', 'ice-handshake', 'ovg-night', 'ded-rewind',
+  // /next-gen heart board (Nero, writ 29, Nov 2026): the six draft principles
+  'ng-1', 'ng-2', 'ng-3', 'ng-4', 'ng-5', 'ng-6'];
 const KEY = 'counts';
 
 const json = (body, status = 200, headers = {}) =>
