@@ -104,3 +104,4 @@
 .gm-draft{margin:10px 0 0;font:12px var(--mono);color:#8a5a00}
 .gm-sources ol{padding-left:22px;font-size:13px;line-height:1.5}
 .gm-meter.big .gm-good,.gm-meter.big .gm-gap,.gm-meter.big .gm-method,.gm-crit,.gm-mfoot,.gm-sources{font-family:var(--body);color:var(--ink)}
+.gm-art{position:relative}.gm-art.big figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);border-radius:8px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(19,34,75,.15)}.gm-art figcaption a{color:var(--ink)}

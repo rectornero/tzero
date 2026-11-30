@@ -32,9 +32,10 @@
     if (r.art && r.art.src) {
       const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
       if (big && r.art.credit) f.append(el('figcaption', '', 'Art: ' + r.art.credit));
+      else if (big && r.art.from) { const c = el('figcaption', '', r.art.video ? 'From Nero\'s video in ' : 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
       f.classList.add('gpt-slot'); f.dataset.slot = 'keyart-' + r.key;
-      const b = el('div', 'slot-box'); b.append(el('span', 'slot-tag', 'Key art slot'), el('span', 'slot-what', big ? 'One official press-kit image of ' + r.name + ', credited, after the Licensing check' : 'Press-kit art, Licensing check pending'));
+      const b = el('div', 'slot-box'); b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', 'Picture coming with the next GPT Images pass'));
       f.append(b);
     }
     return f;

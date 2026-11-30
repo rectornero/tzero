@@ -94,11 +94,44 @@ for (const r of rows) {
   if (!key) { loose.push(r.s); key = 'across' }
   rooms[key].posts.push(r);
 }
+// A room without its own key art shows a picture from our own articles about the game (Nero, 30 Nov: no empty
+// slots): the newest article's cover, else its first large picture. Only pictures we published (Wix uploads or files in
+// this site), or the thumbnail of one of Nero's own YouTube videos (the old Wix video posts of his channel, @neroatlas),
+// never another creator's video thumbnail (our own new articles embed those). Wix pictures are asked for at card size.
+const WIX = 'https://static.wixstatic.com/media/';
+const sized = (u, w, h) => u.startsWith(WIX) ? u.split('/v1/')[0] + '/v1/fill/w_' + w + ',h_' + h + ',al_c,q_80/' + u.slice(WIX.length).split('/')[0].replace(/~mv2(\.\w+)$/, '$1') : u;
+function picture(posts) {
+  const ok = (img, min = 640) => {
+    if (!img) return null;
+    const src = img.src || img, url = typeof src === 'string' ? src : src.url || (src.id ? WIX + src.id : '');
+    const w = img.width || 0;
+    if (!url || /^slot:/.test(url) || !(url.startsWith(WIX) || url.startsWith('/assets/'))) return null;
+    return w && w < min ? null : url;
+  };
+  const files = posts.map(p => { try { return [p, JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8'))] } catch (e) { return null } }).filter(Boolean);
+  for (const [p, d] of files) {
+    const cover = d.media && d.media.wixMedia && d.media.wixMedia.image;
+    let url = cover && ok({ src: cover.url || (cover.id ? WIX + cover.id : ''), width: cover.width });
+    if (!url) {
+      const walk = ns => { for (const n of ns || []) { if (n.type === 'IMAGE' && n.imageData && n.imageData.image) { const u = ok(n.imageData.image); if (u) return u } const r = walk(n.nodes); if (r) return r } return null };
+      url = walk(d.richContent && d.richContent.nodes);
+    }
+    if (url) return { src: sized(url, 960, 540), from: p.s, fromTitle: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t };
+  }
+  for (const [p, d] of files) {
+    if (d.own) continue; // own articles embed other creators' videos
+    const th = d.media && d.media.embedMedia && d.media.embedMedia.thumbnail;
+    if (th && /^https:\/\/i\.ytimg\.com\/vi\/[\w-]+\//.test(th.url || '')) return { src: th.url, from: p.s, fromTitle: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, video: true };
+  }
+  return null;
+}
+
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, shelves: SHELVES.map(s => s.key), rooms: {} };
 for (const room of Object.values(rooms)) {
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: p.e }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
   const { match, slugs, posts: _, ...meta } = room;
+  if (!meta.art) { const pic = picture(posts); if (pic) meta.art = pic }
   out.rooms[room.key] = { ...meta, draft: !room.ours && !SHELVES.includes(room), count: posts.length,
     years: years.length ? [Math.min(...years), Math.max(...years)] : null, posts };
 }
