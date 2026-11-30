@@ -26,13 +26,13 @@
     if (room) drawRoom(G, room, NG[key] || {}, post, N); else drawIndex(G, NG, key);
   });
 
-  // a picture: our own art, or a marked slot for the credited press-kit key art (Licensing checks it first)
+  // a picture: our own art, the publisher's official key art (credited, linked to its source), or a cover from our own articles
   function art(r, big) {
     const f = el('figure', 'gm-art' + (big ? ' big' : ''));
     if (r.art && r.art.src) {
       const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
-      if (big && r.art.credit) f.append(el('figcaption', '', 'Art: ' + r.art.credit));
-      else if (big && r.art.from) { const c = el('figcaption', '', r.art.video ? 'From Nero\'s video in ' : 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
+      if (big && r.art.credit) { const c = el('figcaption', '', 'Art: '); if (r.art.href) { const l = a(r.art.href, '', r.art.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l) } else c.append(r.art.credit); f.append(c) }
+      else if (big && r.art.from) { const c = el('figcaption', '', 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
       f.classList.add('gpt-slot'); f.dataset.slot = 'keyart-' + r.key;
       const b = el('div', 'slot-box'); b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', 'Picture coming with the next GPT Images pass'));
