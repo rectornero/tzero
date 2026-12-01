@@ -13,7 +13,17 @@
  ],
  "memberId": "38ba494c-02f6-400e-9e2d-5cb850448e7a",
  "minutesToRead": 4,
- "media": {},
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/next-gen/beyond-not-against.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
  "seoData": {
   "tags": [
    {
@@ -88,10 +98,12 @@
      },
      "image": {
       "src": {
-       "url": "slot:letter-beyond-not-against"
-      }
+       "url": "/assets/img/posts/next-gen/beyond-not-against.webp"
+      },
+      "width": 1672,
+      "height": 941
      },
-     "altText": "Picture slot: the open letter's lead picture. A handwritten letter on a windowsill above a calm sea at dawn, a small capsule toy beside it, open and empty, with light spilling out. Warm, hopeful, TZERØ palette, no text, no characters from existing games."
+     "altText": "the open letter's lead picture. A handwritten letter on a windowsill above a calm sea at dawn, a small capsule toy beside it, open and empty, with light spilling out. Warm, hopeful, TZERØ palette, no text, no characters from existing games."
     }
    },
    {

@@ -231,3 +231,5 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
 .gpt-slot .slot-tag{font:600 11px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
 .gpt-slot .slot-what{max-width:46ch;font-size:14px;line-height:1.45;opacity:.85}
 .gpt-slot .slot-id{font:11px "Geist Mono",ui-monospace,monospace;opacity:.6}
+/* a filled slot: the GPT picture takes the slot's place and shape (1 Dec 2026) */
+.gpt-filled{margin:0}.gpt-filled img{display:block;width:100%;height:auto;aspect-ratio:var(--slot-ratio,auto);object-fit:cover;border-radius:14px}

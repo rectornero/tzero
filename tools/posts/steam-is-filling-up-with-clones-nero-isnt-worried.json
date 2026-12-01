@@ -141,10 +141,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-noise-full"
+       "url": "/assets/img/posts/news-2026-11/noise-full.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A glowing card that says Our game, made with friends, below two rows of grey copies with names like Our Gaem and Our Game DX"
     }
@@ -513,10 +513,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-steam-timer"
+       "url": "/assets/img/posts/news-2026-11/steam-timer.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A play button on a screen next to a clock reading 5:00, with the words Run it. Keep it running. Then submit."
     }
@@ -1042,10 +1042,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-steam-hammock"
+       "url": "/assets/img/posts/news-2026-11/steam-hammock.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A small figure asleep in a red hammock under the stars, with two tags: laziness: genius, quality: obsessed"
     }
@@ -1118,7 +1118,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Illustrations and scenes: drawn in code for TZERØ, no third-party art. Video embedded from SiriusGaming's YouTube channel. Steam is a trademark of Valve.",
+       "text": "Illustrations: made with AI (ChatGPT) for TZERØ from text prompts, no third-party art. Video embedded from SiriusGaming's YouTube channel. Steam is a trademark of Valve.",
        "decorations": [
         {
          "type": "COLOR",
@@ -1144,5 +1144,16 @@
     }
    }
   ]
+ },
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/news-2026-11/noise-full.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
  }
 }

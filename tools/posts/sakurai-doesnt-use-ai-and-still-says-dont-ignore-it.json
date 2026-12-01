@@ -141,10 +141,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-tools-ai"
+       "url": "/assets/img/posts/news-2026-11/tools-ai.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A red star picked out from a cloud of faint sketched stars, with the words: you pick this one, and make it better"
     }
@@ -631,10 +631,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-tools-tablet"
+       "url": "/assets/img/posts/news-2026-11/tools-tablet.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A clean star on a drawing tablet, with notes like Ctrl+Z times 14 and Layer 3: colour"
     }
@@ -902,10 +902,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-tools-paper"
+       "url": "/assets/img/posts/news-2026-11/tools-paper.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A hand-drawn pencil star on lined paper"
     }
@@ -1053,10 +1053,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:news-sakurai-toolset"
+       "url": "/assets/img/posts/news-2026-11/sakurai-toolset.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "Three panels: a pencil on paper, a star on a tablet and a red circle picked from many on a dark screen, under the words Three tools. One hand."
     }
@@ -1234,7 +1234,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Illustrations and scenes: drawn in code for TZERØ, no third-party art. Video embedded from Masahiro Sakurai on Creating Games on YouTube.",
+       "text": "Illustrations: made with AI (ChatGPT) for TZERØ from text prompts, no third-party art. Video embedded from Masahiro Sakurai on Creating Games on YouTube.",
        "decorations": [
         {
          "type": "COLOR",
@@ -1260,5 +1260,16 @@
     }
    }
   ]
+ },
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/news-2026-11/tools-ai.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
  }
 }

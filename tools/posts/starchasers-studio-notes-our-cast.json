@@ -1033,10 +1033,10 @@
      },
      "image": {
       "src": {
-       "url": "slot:sc-new-designs"
+       "url": "/assets/img/posts/starchasers/new-designs.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "Four plain silhouettes with question marks around a red pencil badge, under the words New designs, drawn from scratch"
     }

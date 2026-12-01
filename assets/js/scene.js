@@ -220,6 +220,11 @@ const tallForm=()=>h>w*1.1;
 /* reading moves the world: how far down the page the reader is (0 to 1) */
 const prog=()=>{const d=document.documentElement;return Math.min(1,Math.max(0,scrollY/Math.max(1,d.scrollHeight-innerHeight)))};
 const WSTARS=(()=>{const r=rnd(7);return Array.from({length:120},()=>({x:r(),y:r(),z:.25+r()*.75,p:r()*6.28}))})();
+/* GPT backdrop pictures (Nero, 29 Nov 2026: pictures come from GPT Images, not code). One wide and one tall
+   picture per world in assets/img/worlds/, loaded only when that world is shown; the moving sky, rain, fog and
+   glows stay on top. */
+const BD={};function backdrop(key,al){const k=key+(tallForm()?'-tall':'-wide');let im=BD[k];if(!im){im=BD[k]=new Image();im.decoding='async';im.onload=()=>{stillDrawn=false};im.src='/assets/img/worlds/'+k+'.webp'}
+  if(!im.complete||!im.naturalWidth)return;const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;x.globalAlpha=al;x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);x.globalAlpha=1}
 function sky(stops){const g=x.createLinearGradient(0,0,0,h);stops.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,w,h)}
 function stars(maxY,col){const ox=mx>=0?(mx-w/2)*.02:0,oy=my>=0?(my-h/2)*.015:0;WSTARS.forEach(S=>{const y=S.y*h*maxY;const a=.25+.75*Math.abs(Math.sin(t*1.3*S.z+S.p));x.globalAlpha=a*S.z;x.fillStyle=col||'#fff';x.beginPath();x.arc(S.x*w+ox*S.z,y+oy*S.z,S.z*1.5*dpr,0,7);x.fill()});x.globalAlpha=1}
 const GLOWS={};function glowSprite(rgb){if(GLOWS[rgb])return GLOWS[rgb];const S=64,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d'),gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);gr.addColorStop(0,'rgba('+rgb+',1)');gr.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=gr;g.fillRect(0,0,S,S);return GLOWS[rgb]=cv}
@@ -231,7 +236,7 @@ function band(yy,amp,len,sp,top,bot){const g=x.createLinearGradient(0,yy*h-amp*d
    Wide: the route arcs left to right. Tall: it winds down the screen, one planet per thumb-scroll. */
 function wStarchasers(){const tall=tallForm();
   sky([[0,'#120f2e'],[.45,'#2b2160'],[.72,'#6a4c9c'],[.9,'#d996b0'],[1,'#f2b9a8']]);stars(tall?.8:.7);
-  /* 29 Nov 2026 (Nero: no code-drawn pictures): the planets, route and ship are gone until a GPT backdrop arrives (slot world-starchasers) */
+  backdrop('starchasers',.92);stars(tall?.5:.4); /* GPT backdrop (slot world-starchasers), 1 Dec 2026 */
   const sh=(t*.18)%1;if(sh<.25){const k=sh/.25,sx=w*(.15+k*.6),sy=h*(.08+k*.18);const g=x.createLinearGradient(sx,sy,sx-90*dpr,sy-30*dpr);g.addColorStop(0,'rgba(255,255,255,'+(1-k)+')');g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=2*dpr;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-90*dpr,sy-30*dpr);x.stroke()}
   band(tall?.86:.8,10,.004,.5,'rgba(242,185,200,.45)','rgba(140,100,170,.55)');band(tall?.92:.88,12,.003,-.4,'rgba(170,130,200,.6)','rgba(60,45,110,.85)');band(.96,8,.0025,.3,'rgba(45,34,96,.9)','#17123a');
   if(mx>=0)glowAt(mx,my,150*dpr,'rgba(255,210,122,'+(.12+.1*energy)+')')}
@@ -241,7 +246,7 @@ function wStarchasers(){const tall=tallForm();
 function wLiminal(){const tall=tallForm();sky([[0,'#f3f6f4'],[.55,'#dfe9e8'],[1,'#b9d3d6']]);
   const hz=h*(tall?.78:.6);x.fillStyle='#c4dadb';x.fillRect(0,hz,w,h-hz);
   for(let k=0;k<14;k++){const y=hz+(k*k)*1.6*dpr+4*dpr;const a=.25+.2*Math.sin(t*.8+k);x.strokeStyle='rgba(255,255,255,'+a+')';x.lineWidth=1*dpr;x.beginPath();const off=(t*12*(k%2?1:-1)+k*40)%(80*dpr);for(let i=-80*dpr+off;i<w;i+=80*dpr){x.moveTo(i,y);x.lineTo(i+30*dpr,y)}x.stroke()}
-  /* 29 Nov 2026: the block of flats and the fence are gone until a GPT backdrop arrives (slot world-liminal-outliers) */
+  backdrop('liminal-outliers',.9); /* GPT backdrop (slot world-liminal-outliers), 1 Dec 2026 */
   for(let k=0;k<3;k++){const y=hz-20*dpr+k*30*dpr,o=(t*14*(k+1))%(w*1.5)-w*.25;const g=x.createLinearGradient(o,0,o+w*.6,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(o,y-18*dpr,w*.6,36*dpr)}
   if(mx>=0)glowAt(mx,my,180*dpr,'rgba(255,255,255,'+(.35+.15*energy)+')')}
 
@@ -249,18 +254,18 @@ function wLiminal(){const tall=tallForm();sky([[0,'#f3f6f4'],[.55,'#dfe9e8'],[1,
    Wide: a café window over a street. Tall: a narrow pane where the rain runs long. */
 const BOKEH=(()=>{const r=rnd(21);return Array.from({length:34},()=>({x:r(),y:r(),r:.4+r(),c:['255,179,71','215,24,42','120,200,210','255,230,180'][Math.floor(r()*4)],p:r()*6.28}))})();
 const RAIN=(()=>{const r=rnd(5);return Array.from({length:150},()=>({x:r(),y:r(),l:.5+r(),s:.6+r()*.8}))})();
-function wDeadend(){const tall=tallForm();sky([[0,'#0f0c18'],[.6,'#1d1630'],[1,'#2a1b2e']]);
+function wDeadend(){const tall=tallForm();sky([[0,'#0f0c18'],[.6,'#1d1630'],[1,'#2a1b2e']]);backdrop('deadend',.85);
   BOKEH.forEach(B=>{const X=B.x*w,Y=(tall?.2+B.y*.75:.35+B.y*.55)*h,R=B.r*(tall?26:34)*dpr*(1+.15*Math.sin(t+B.p));glowAt(X,Y,R,'rgba('+B.c+','+(.18+.1*Math.sin(t*.7+B.p))+')')});
   const ang=tall?.06:.18;x.strokeStyle='rgba(200,210,235,'+(.32*(1-prog()*.85))+')';x.lineWidth=1*dpr;x.beginPath();RAIN.forEach(D=>{const y=((D.y+t*D.s*(tall?.5:.4))%1)*h*1.1-h*.05,X=(D.x*w+y*ang)%w,L=D.l*(tall?42:24)*dpr;x.moveTo(X,y);x.lineTo(X+L*ang,y+L)});x.stroke();
   {const P=prog();if(P>.05){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,154,107,0)');g.addColorStop(1,'rgba(255,154,107,'+P*.35+')');x.fillStyle=g;x.fillRect(0,0,w,h)}}
-  /* 29 Nov 2026: the drawn window frame is gone until a GPT backdrop arrives (slot world-deadend) */
+  /* the window and city come from the GPT backdrop (slot world-deadend, 1 Dec 2026), drawn under the rain */
   if(mx>=0){glowAt(mx,my,120*dpr,'rgba(255,190,110,'+(.18+.12*energy)+')')}}
 
 /* Overgame: Soul Street at night. Wide: a skyline; windows wake where the cursor passes, the Red Zone glows below.
    Tall: you stand in the street, signs stacked up both sides into the dark. */
 function wOvergame(){const tall=tallForm();sky([[0,'#08070c'],[.6,'#160d16'],[1,'#2a0d14']]);stars(.35,'#ffd9de');
   const pulse=.5+.5*Math.sin(t*1.6);
-  /* 29 Nov 2026: the skyline and the street signs are gone until a GPT backdrop arrives (slot world-overgame) */
+  backdrop('overgame',.9); /* GPT backdrop (slot world-overgame), 1 Dec 2026 */
   const g=x.createLinearGradient(0,h*.82,0,h);g.addColorStop(0,'rgba(255,59,78,0)');g.addColorStop(1,'rgba(255,59,78,'+(.25+.2*pulse)+')');x.fillStyle=g;x.fillRect(0,h*.82,w,h*.18);
   if(mx>=0)glowAt(mx,my,140*dpr,'rgba(255,90,110,'+(.1+.1*energy)+')')}
 

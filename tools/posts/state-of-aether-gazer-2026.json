@@ -13,7 +13,17 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 5,
- "media": {},
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/state-2026/aether-gazer.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
  "seoData": {
   "tags": [
    {
@@ -169,10 +179,12 @@
      },
      "image": {
       "src": {
-       "url": "slot:state-aether-gazer"
-      }
+       "url": "/assets/img/posts/state-2026/aether-gazer.webp"
+      },
+      "width": 1672,
+      "height": 941
      },
-     "altText": "Picture slot: key scene for \"The state of Aether Gazer in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
+     "altText": "key scene for \"The state of Aether Gazer in 2026\""
     }
    },
    {
