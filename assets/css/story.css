@@ -137,6 +137,19 @@
 .st-empty h4{color:var(--soft)}
 .st-empty .slot-state{background:transparent;border:1px dashed var(--b2)}
 a.slot-card h4::after{content:" →";color:var(--b2)}
+/* every slot has a picture (Nero, 30 Nov 2026): Artache art for our games, Ache on the empty one, a marked slot where none exists */
+.slot-card{overflow:hidden}
+.sc-pic{display:block;margin:-20px -20px 6px;aspect-ratio:16/10;overflow:hidden;background:#13224b}
+.sc-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-pic.contain img{object-fit:contain;padding:8%;box-sizing:border-box}
+.sc-pic.dark{background:#1d1630}.sc-pic.navy{background:#0f2a48}
+.st-empty .sc-pic{background:transparent;margin:-18px -18px 6px}
+.st-empty .sc-pic img{opacity:.85}
+figure.sc-pic{background:none}
+figure.sc-pic .slot-box{--slot-ratio:16/10;height:100%;border-radius:12px 12px 0 0;border-width:0 0 2px;padding:10px}
+figure.sc-pic .slot-what{font-size:12.5px}
+.wip.wip-slot .wip-front .slot-box{min-height:96px;padding:10px}
+.wip.wip-slot .wip-front .slot-what{font-size:12.5px}
 
 /* The receipt: what the loop cost, in Nero's own numbers */
 .receipt{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:center}

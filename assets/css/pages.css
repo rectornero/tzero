@@ -333,3 +333,22 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 /* Cards that ARE the content (studio, Starchasers, Statement of Conduct, Idea Lab pitches) show their whole text:
    the two-line clamp is for listings, where the article is one click away (UI polish, 29 Nov) */
 :is(.studio-page,.sc-page,.conduct-page,.lab-page) .card:not(.has-pic) p,.lab-page .idea .pitch{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+/* WIP cards, picture side first (Nero, 30 Nov 2026; UI homepage thread): the picture shows under the tape, a click turns
+   the card over to its text (assets/js/wip.js adds .wip-front and .flip) */
+.wip.flip{cursor:pointer}
+.wip.flip:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wip.flip .wip-body{display:none}
+.wip.flip.turned .wip-body{display:flex}
+.wip.flip.turned .wip-front{display:none}
+.wip-front{display:flex;flex-direction:column;gap:8px}
+.wip-front .gpt-slot{margin:0}
+.wip.flip .wip-front{flex:1;min-height:0}
+.wip-front .gpt-slot{flex:1;min-height:0;display:flex}
+.wip-front .slot-box{aspect-ratio:auto;flex:1;min-height:120px;background-color:#fffdf3}
+.wip-turn{align-self:flex-start;padding:3px 9px;border-radius:99px;background:#16130f;color:#ffd21f;font:600 11px var(--mono);letter-spacing:.04em}
+.wip.flip.turning{animation:wip-turn .38s ease-in-out}
+@keyframes wip-turn{50%{transform:perspective(900px) rotateY(88deg)}}
+:root[data-motion="2"] .wip.flip.turning{animation:none}
+.ideas .wip.idea .wip-front{max-width:420px}
+.wip.card{padding:54px 20px}
