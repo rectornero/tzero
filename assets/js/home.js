@@ -48,7 +48,7 @@
   const portal = $('portal');
   if (portal) portal.addEventListener('click', e => { e.stopPropagation(); const c = $('world-chip'); c && c.click() });
   const index = fetch('/assets/search.json').then(r => r.ok ? r.json() : []).catch(() => []).then(rows => {
-    const b = document.querySelector('.os-ph b'); if (b && rows && rows.length) b.textContent = rows.length;
+    if (rows && rows.length) document.querySelectorAll('.os-ph b, #n-articles').forEach(b => { b.textContent = rows.length });
     return rows || [];
   });
 
@@ -64,25 +64,30 @@
     i.onerror = () => i.replaceWith(slotBox(cls, 'missing'));
     return i;
   };
+  // Picture cards (Nero, 2 Dec 2026): what's playing now as posters, the rest as small tiles, a "new" mark on a game
+  // whose newest article is under three weeks old. Games we play now show even before their first article.
+  const fresh = r => { const d = r.posts && r.posts[0] && r.posts[0].d; return d && (Date.now() - new Date(d)) < 21 * 864e5 };
+  const card = (r, big) => {
+    const a = el('a', 'pc' + (r.art && noVideo(r.art.src) ? '' : ' no-art')); a.href = '/games/' + r.key; a.dataset.say = 'world';
+    if (r.accent) a.style.setProperty('--acc', r.accent);
+    const src = r.art && noVideo(r.art.src), credit = r.name + ' key art' + (r.art && r.art.credit ? ' · ' + r.art.credit : '');
+    if (src) { const i = img('pc-bg', src, credit, credit); if (r.art.pos) i.style.objectPosition = r.art.pos; i.onerror = () => { i.remove(); a.classList.add('no-art') }; a.append(i) }
+    const inn = el('span', 'pc-in');
+    if (big) inn.append(el('span', 'playing', 'playing'));
+    const b = el('b', '', r.name); if (fresh(r)) b.append(el('span', 'new', 'NEW'));
+    inn.append(b, el('span', 'n', r.count ? r.count + (r.count === 1 ? ' article' : ' articles') : 'first article soon'));
+    a.append(inn); return a;
+  };
   if (wp) games.then(G => {
     wp.removeAttribute('aria-busy');
-    if (!G || !G.rooms) { const a = el('a', 'spine'); a.href = '/games'; a.append(el('b', '', 'Open the Games shelf →')); wp.replaceChildren(a); return }
+    if (!G || !G.rooms) { const a = el('a', 'go'); a.href = '/games'; a.textContent = 'Open the Games shelf →'; wp.replaceChildren(a); return }
     const all = Object.values(G.rooms).filter(r => r.genre && !r.ours);
     const byCount = (a, b) => b.count - a.count;
-    const now = all.filter(r => NOW[r.status] && r.count).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b));
-    const before = all.filter(r => !NOW[r.status] && r.count).sort(byCount).slice(0, Math.max(4, 10 - now.length));
-    const spine = r => {
-      const a = el('a', 'spine' + (r.status === 'playing' ? ' now' : '')); a.href = '/games/' + r.key; a.dataset.say = 'world';
-      if (r.accent) a.style.setProperty('--acc', r.accent);
-      const src = r.art && noVideo(r.art.src);
-      a.append(src ? img('sp-pic', src, '', r.name + ' key art' + (r.art.credit ? ' · ' + r.art.credit : '')) : slotBox('sp-pic', 'keyart-' + r.key));
-      a.append(el('b', '', r.name), el('span', 'sp-n', r.count + (r.count === 1 ? ' article' : ' articles')));
-      if (r.take) a.append(el('small', '', r.take));
-      return a;
-    };
+    const now = all.filter(r => NOW[r.status]).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b));
+    const before = all.filter(r => !NOW[r.status] && r.count).sort(byCount).slice(0, 10);
     const out = [];
-    if (now.length) out.push(el('p', 'shelf-h', 'Playing now'), ...now.map(spine));
-    if (before.length) out.push(el('p', 'shelf-h', 'Played and written about'), ...before.map(spine));
+    if (now.length) { const p = el('div', 'posters'); p.append(...now.map(r => card(r, true))); out.push(el('p', 'shelf-h', 'Playing now'), p) }
+    if (before.length) { const t = el('div', 'tiles'); t.append(...before.map(r => card(r, false))); out.push(el('p', 'shelf-h', 'Played and written about'), t) }
     out.push(el('p', 'shelf-credit', "Key art belongs to each game's publisher; every game's room credits it and links the source."));
     wp.replaceChildren(...out);
     const link = document.querySelector('#we-play .band-h > a'); if (link && all.length) link.textContent = 'All ' + all.length + ' games →';
@@ -95,33 +100,14 @@
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = d => { const t = d && new Date(d); return t && !isNaN(t) ? t.getDate() + ' ' + MON[t.getMonth()] : '' };
   const say = (a, p) => { try { if (window.WIX && p.categoryIds) a.dataset.say = WIX.lineKey(p) } catch (e) {} };
-  // Which picture an article gets: its own cover, else its game's key art (games.json rooms; the mixed shelves "across",
-  // "anime" and "journal" don't count, their picture belongs to another article), else its world's game art, else a slot
-  const SLOTS = { 'beyond-not-against': 'letter-beyond-not-against', 'sakurai-doesnt-use-ai-and-still-says-dont-ignore-it': 'news-tools-ai', 'steam-is-filling-up-with-clones-nero-isnt-worried': 'news-noise-full', 'starchasers-five-hundred-decisions': 'd500-lead' };
-  let G = null;
-  function picOf(p) {
-    if (p.pinned) return p.img ? { src: p.img } : null;
-    const c = window.WIX && p.media ? WIX.cover(p) : null; if (c && noVideo(c.url)) return { src: c.url };
-    if (G && G.rooms) {
-      const rooms = Object.values(G.rooms).filter(r => r.genre && r.art && noVideo(r.art.src));
-      const room = rooms.find(r => (r.posts || []).some(x => x.s === p.slug)) || rooms.find(r => r.ours && r.world === worldOf(p));
-      if (room) return { src: room.art.src, title: room.name + (room.art.credit ? ' · ' + room.art.credit : ''), contain: room.art.fit === 'contain' };
-    }
-    return null;
-  }
-  const fit = (url, w, h) => url.startsWith('https://static.wixstatic.com/media/') ? url.split('/v1/')[0] + '/v1/fill/w_' + w + ',h_' + h + ',al_c,q_80/pic.jpg' : url;
-  function entry(p) {
-    const li = el('li', p.pinned ? 'pick' : ''), a = el('a'), k = worldOf(p);
-    a.href = p.href || '/post/' + p.slug; if (!p.pinned) { a.dataset.w = k; say(a, p) }
-    const d = p.firstPublishedDate || p.d || '', t = el('time', '', p.pinned ? 'pick' : day(d)); if (d) t.dateTime = String(d).slice(0, 10);
-    const cat = p.c || (window.WIX && p.categoryIds ? WIX.category(p).label : '');
-    const pc = picOf(p), pic = pc ? img('lg-pic', fit(pc.src, 112, 80), '', pc.title) : slotBox('lg-pic', SLOTS[p.slug] || 'cover-' + (p.slug || 'pick'));
-    if (pc && pc.contain) pic.style.objectFit = 'contain';
-    a.append(t, pic, el('b', '', p.title), el('small', '', p.pinned ? (p.kick || "Nero's pick") : [code(k), cat].filter(Boolean).join(' · ')));
-    li.append(a); return li;
+  function entry(p, i) {
+    const f = document.createDocumentFragment(); if (i) f.append(el('span', 'sep', '·'));
+    const a = el('a', p.pinned ? 'pick' : '', p.title); a.href = p.href || '/post/' + p.slug;
+    if (!p.pinned) { a.dataset.w = worldOf(p); say(a, p) }
+    f.append(a); return f;
   }
   let list = [];
-  const draw = () => { if (!rows) return; rows.replaceChildren(...list.slice(0, 6).map(entry)); rows.removeAttribute('aria-busy') };
+  const draw = () => { if (!rows) return; rows.replaceChildren(...list.slice(0, 4).map(entry)); rows.removeAttribute('aria-busy') };
   // "Nero's pick": set on the site desk (/admin/site, window.TZSITE from scene.js); it goes first in the log
   function pinPick() {
     if (!window.TZSITE) return;
@@ -131,12 +117,12 @@
       draw();
     }).catch(() => {});
   }
-  const fill = posts => games.then(g => { G = g; list = posts.slice(); draw(); pinPick() });
+  const fill = posts => { list = posts.slice(); draw(); pinPick() };
   const fallback = () => index.then(idx => {
     // the nightly build didn't answer: the newest articles from the site's own index
     const l = idx.filter(r => r.w !== 'archive').sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 6)
       .map(r => ({ slug: r.s, title: r.t, c: r.c, d: r.d, world: r.w || undefined }));
-    if (!l.length) { if (rows) { const li = el('li'), a = el('a'); a.href = '/posts'; a.append(el('b', '', 'The newest articles are on the journal →')); li.append(a); rows.replaceChildren(li); rows.removeAttribute('aria-busy') } return }
+    if (!l.length) { if (rows) { const a = el('a', '', 'The newest articles are on the journal'); a.href = '/posts'; rows.replaceChildren(a); rows.removeAttribute('aria-busy') } return }
     fill(l);
   });
   if (window.WIX) WIX.latest(6).then(posts => { if (!posts.length) throw new Error('empty'); fill(posts) }).catch(fallback);
@@ -157,7 +143,8 @@
   const stickers = () => {
     const s = $('stickers-n'); if (!s || !window.TZSAVE) return;
     const n = TZSAVE.count(), all = TZSAVE.STICKERS.length;
-    s.textContent = n ? n + ' of ' + all + ' stickers found' : all + ' stickers hidden';
+    s.textContent = n ? n + ' of ' + all + ' found across the site.' : all + ' stickers hidden across the site.';
+    const bar = $('stickers-bar'); if (bar) bar.style.setProperty('--got', Math.round(n / all * 100) + '%');
   };
   if (window.TZSAVE) stickers(); else addEventListener('tz:save-ready', stickers, { once: true });
 })();

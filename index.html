@@ -35,62 +35,52 @@
         <button class="open-search" id="open-search" type="button" aria-label="Search the journal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="os-ph">Search <b>167</b> articles</span><kbd>/</kbd></button>
       </div>
     </div>
-    <nav class="doors" aria-label="The three ways in">
-      <a class="door" href="/studio" data-say="studio"><img class="door-pic contain" src="/assets/img/stickers/heartache.webp" alt="" width="56" height="56" decoding="async"><span class="dn">01</span><b>The studio</b><span>Who Artache is and how we work</span></a>
-      <a class="door" href="#our-games" data-say="world"><img class="door-pic" src="/assets/img/starchasers/title-key-art.webp" alt="" width="56" height="56" decoding="async"><span class="dn">02</span><b>Our games</b><span>Five stories you can play, in the works</span></a>
-      <a class="door" href="#we-play" data-say="archive"><img class="door-pic" src="/assets/img/games/press/zenless-zone-zero.webp" alt="" width="56" height="56" decoding="async" title="Zenless Zone Zero key art © HoYoverse"><span class="dn">03</span><b>Games we play</b><span>Every game we write about, one room each</span></a>
+    <nav class="doors fan" aria-label="The three ways in">
+      <a class="door d-studio" href="#studio" data-say="studio"><img class="door-bg" src="/assets/img/pages/home-studio.webp" alt="" decoding="async"><span class="door-in"><span class="dn">01 · The studio</span><b>Artache</b><span class="dd">Who we are and how we work</span><span class="go">Meet the studio →</span></span></a>
+      <a class="door d-ours" href="#our-games" data-say="world"><img class="door-bg" src="/assets/img/starchasers/cast-key-visual.webp" alt="" decoding="async" style="object-position:40% 40%"><span class="door-in"><span class="dn">02 · Our games</span><b>Five stories in the works</b><span class="dd">Contrary Quest: Starchasers and four more</span><span class="go red">See what we're making →</span></span></a>
+      <a class="door d-play" href="#we-play" data-say="archive"><span class="door-slices" aria-hidden="true"><img src="/assets/img/games/press/zenless-zone-zero.webp" alt="" decoding="async" title="Zenless Zone Zero · © HoYoverse"><img src="/assets/img/games/press/bang-dream-our-notes.webp" alt="" decoding="async" title="BanG Dream! Our Notes · © BanG Dream! Project © FROMTOKYO © Bushiroad"><img src="/assets/img/games/press/neverness-to-everness.webp" alt="" decoding="async" title="Neverness to Everness · © Hotta Studio / Perfect World Games"><img src="/assets/img/games/press/007-first-light.webp" alt="" decoding="async" title="007 First Light · © IO Interactive"></span><span class="door-in"><span class="dn">03 · Games we play</span><b>What we're playing</b><span class="dd">One room per game, every article in order</span><span class="go">Open the shelf →</span></span></a>
     </nav>
   </div>
 </section>
 
 <main class="home-main" id="now">
-  <section class="band studio-band wrap" id="studio" aria-labelledby="studio-h">
-    <div class="sb-text">
-      <p class="eyebrow">01 · The studio</p>
-      <h2 id="studio-h">Artache Creative Studio</h2>
-      <p class="sb-lede">Stories you can play, simple to build and built to last. One person, many drafts, open tools, from a seaside town in Italy.</p>
-      <ul class="sb-facts">
-        <li><b>AI opens paths.</b> Images, music, code and text pass through AI tools, openly.</li>
-        <li><b>We thread the best.</b> The idea, the characters and the choices stay human.</li>
-        <li><b>Games that respect your time.</b> No timers, no paid luck, odds always shown.</li>
-      </ul>
-      <p class="sb-links"><a class="btn" href="/studio">Meet the studio <span aria-hidden="true">→</span></a><a class="sb-link" href="/story" data-say="story">The story so far</a><a class="sb-link" href="/conduct">Our rules</a></p>
+  <section class="band wrap" id="studio" aria-labelledby="studio-h">
+    <div class="badge">
+      <img class="badge-bg" src="/assets/img/pages/home-studio.webp" alt="" loading="lazy" decoding="async">
+      <h2 id="studio-h" class="badge-logo"><img src="/assets/img/pages/artache-logo-light.webp" alt="Artache Creative Studio" width="1000" height="282" loading="lazy" decoding="async"></h2>
+      <div class="badge-txt">
+        <p class="badge-lede">Stories you can play, simple to build and built to last. One person, many drafts, from a seaside town in Italy.</p>
+        <p class="badge-facts"><span>5 games in the works</span><span><b id="n-articles">179</b> articles since 2017</span><span>With AI. For People.</span></p>
+        <p class="badge-cta"><a class="cta" href="/studio">Meet the studio <span aria-hidden="true">→</span></a><a class="cta2" href="/story" data-say="story">Read our story</a></p>
+      </div>
     </div>
-    <figure class="gpt-filled sb-pic" data-slot="home-studio"><img src="/assets/img/pages/home-studio.webp" alt="The studio at night: a small desk by a window over a seaside town, a laptop and sketches, warm amber light against blue" width="1448" height="1086" loading="lazy" decoding="async"></figure>
   </section>
 
   <section class="band wrap" id="our-games" aria-labelledby="og-h">
     <div class="band-h"><div><p class="eyebrow">02 · Our games</p><h2 id="og-h">What we're making</h2></div><a href="/studio#workbench">On the workbench →</a></div>
     <ul class="og-grid">
-      <li class="og og-lead" style="--acc:#8a6ad6"><a href="/starchasers" data-w="starchasers" data-say="loop"><span class="og-pic"><img src="/assets/img/starchasers/title-key-art.webp" alt="Contrary Quest: Starchasers title key art" decoding="async"></span><span class="og-txt"><small>Space-fantasy RPG · in the works</small><b>Contrary Quest: Starchasers</b><span>Our space-fantasy RPG, where every boss you befriend breaks one gacha mechanic for good.</span></span></a></li>
-      <li class="og" style="--acc:#4f8a8f"><a href="/posts/worlds/liminal-outliers" data-w="liminal-outliers" data-say="world"><span class="og-pic"><img src="/assets/img/games/lmo-sea-fence.webp" alt="Liminal Outliers screenshot: a fence by a pale sea" loading="lazy" decoding="async"></span><span class="og-txt"><small>Mystery visual novel · in the works</small><b>Liminal Outliers</b><span>A white block of flats by the sea. Nine storeys. Probably.</span></span></a></li>
-      <li class="og" style="--acc:#ff3b4e"><a href="/posts/worlds/overgame" data-w="overgame" data-say="world"><span class="og-pic"><img src="/assets/img/games/ovg-ranking.webp" alt="Overgame ranking screen" loading="lazy" decoding="async"></span><span class="og-txt"><small>Social strategy · in the works</small><b>Overgame</b><span>Everyone sees your Zone, no one sees your deals.</span></span></a></li>
-      <li class="og" style="--acc:#7fd6e0"><a href="/posts/worlds/ai-ice" data-w="ai-ice" data-say="world"><span class="og-pic contain" style="background:#0f2a48"><img src="/assets/img/games/ice-stars-reach.webp" alt="AI◆ICE card art, work in progress" loading="lazy" decoding="async"></span><span class="og-txt"><small>Card game for two · in the works</small><b>AI◆ICE</b><span>A two-player card game of deep-space nostalgia.</span></span></a></li>
-      <li class="og" style="--acc:#ffb347"><a href="/posts/worlds/deadend" data-w="deadend" data-say="world"><span class="og-pic contain" style="background:#1d1630"><img src="/assets/img/games/ded-wordmark.webp" alt="DeadenD wordmark" loading="lazy" decoding="async"></span><span class="og-txt"><small>Noir visual novel · since 2018</small><b>DeadenD</b><span>Nero's first visual novel, where the thrillers started.</span></span></a></li>
+      <li class="og og-lead"><a class="pc" href="/starchasers" data-w="starchasers" data-say="loop"><img class="pc-bg" src="/assets/img/starchasers/cg-weary-reach.webp" alt="The Starchasers crew walking through Weary Reach at dusk" decoding="async" style="object-position:45% 50%"><span class="pc-in"><small>Space-fantasy RPG · in the works</small><b>Contrary Quest: Starchasers</b><span>Our space-fantasy RPG, where every boss you befriend breaks one gacha mechanic for good.</span><span class="go red">Board the Contrary →</span></span></a></li>
+      <li class="og"><a class="pc" href="/posts/worlds/liminal-outliers" data-w="liminal-outliers" data-say="world"><img class="pc-bg" src="/assets/img/games/og-liminal-outliers.webp" alt="Miriam on the terrace of a white block of flats by the sea" loading="lazy" decoding="async"><span class="pc-in"><small>Mystery visual novel</small><b>Liminal Outliers</b><span>A white block of flats by the sea. Nine storeys. Probably.</span></span></a></li>
+      <li class="og"><a class="pc" href="/posts/worlds/overgame" data-w="overgame" data-say="world"><img class="pc-bg" src="/assets/img/games/og-overgame.webp" alt="Vesper Kade with a lantern in a night market" loading="lazy" decoding="async"><span class="pc-in"><small>Social strategy</small><b>Overgame</b><span>Everyone sees your Zone, no one sees your deals.</span></span></a></li>
+      <li class="og"><a class="pc" href="/posts/worlds/ai-ice" data-w="ai-ice" data-say="world"><img class="pc-bg" src="/assets/img/games/og-ai-ice.webp" alt="Aqua Beat drumming under the sea" loading="lazy" decoding="async"><span class="pc-in"><small>Card game for two</small><b>AI◆ICE</b><span>A two-player card game of deep-space nostalgia.</span></span></a></li>
+      <li class="og"><a class="pc" href="/posts/worlds/deadend" data-w="deadend" data-say="world"><img class="pc-bg" src="/assets/img/games/og-deadend.webp" alt="Elise outside a café at night" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="pc-in"><small>Noir visual novel · since 2018</small><b>DeadenD</b><span>Nero's first visual novel, where the thrillers started.</span></span></a></li>
     </ul>
   </section>
 
-  <div class="band wrap duo">
-    <section class="shelf" id="we-play" aria-labelledby="wp-h">
-      <div class="band-h"><div><p class="eyebrow">03 · Games we play</p><h2 id="wp-h">On our shelf</h2></div><a href="/games">Every game →</a></div>
-      <p class="band-lede">One room per game, with every article about it in order. What we're playing now comes first.</p>
-      <div class="shelf-cols" id="wp-grid" aria-busy="true"></div>
-    </section>
-    <aside class="changelog" id="latest" aria-labelledby="l-h">
-      <h2 id="l-h"><span class="live-dot" aria-hidden="true"></span>What's new</h2>
-      <ol class="log boarding" id="latest-rows" aria-busy="true"></ol>
-      <p class="log-more"><a href="/posts">All posts</a> · <a href="/posts/categories/devlog" data-say="devlog">Devlog</a> · <a href="/posts/categories/studio" data-say="studio">Studio</a></p>
-    </aside>
-  </div>
+  <section class="band wrap" id="we-play" aria-labelledby="wp-h">
+    <div class="band-h"><div><p class="eyebrow">03 · Games we play</p><h2 id="wp-h">On our shelf</h2></div><a href="/games">Every game →</a></div>
+    <div class="shelf-grid" id="wp-grid" aria-busy="true"></div>
+    <p class="latest" id="latest"><b>Latest</b><span id="latest-rows" aria-busy="true"></span><a href="/posts">All posts →</a></p>
+  </section>
 
   <div class="wrap">
     <a class="story-strip" id="continue" href="/story" data-say="story"><img class="ss-pic" src="https://static.wixstatic.com/media/38ba49_333300fe4c2441acb91f44627375e653~mv2.jpg/v1/fill/w_240,h_160,al_c,q_80/pic.jpg" alt="The 2017 RectorNews schedule" width="120" height="80" loading="lazy" decoding="async"><span class="tk">Start here</span><b>The story so far</b><span class="ss-txt">RectorNews in 2017, a tiering team called TZERO, the gacha years, the way out, and a studio. Eleven save points.</span><span class="go">Load the first save →</span></a>
   </div>
 
   <nav class="wrap extras" aria-label="More to explore">
-    <a href="/lab"><img src="/assets/img/lab/lmo-light.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>Idea Lab</b> one toy per game</span></a>
-    <a href="/scrapbook"><img class="contain" src="/assets/img/stickers/polaroid.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b id="stickers-n">24 stickers hidden</b> Ache left them across the site</span></a>
-    <a href="/characters"><img class="contain" src="/assets/img/caw/shop/ache-seller.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>Characters across worlds</b> being redrawn</span></a>
+    <a class="pc" href="/lab"><img class="pc-bg" src="/assets/img/lab/lmo-light.jpg" alt="" loading="lazy" decoding="async"><span class="pc-in"><small>Play</small><b>Idea Lab</b><span>One small toy for each of our games.</span></span></a>
+    <a class="pc pc-stickers" href="/scrapbook"><span class="stk-pile" aria-hidden="true"><img src="/assets/img/stickers/polaroid.webp" alt="" loading="lazy"><img src="/assets/img/stickers/heartache.webp" alt="" loading="lazy"><img src="/assets/img/stickers/crown.webp" alt="" loading="lazy"><img src="/assets/img/stickers/vhs.webp" alt="" loading="lazy"></span><span class="pc-in"><small>Find</small><b>Ache's stickers</b><span id="stickers-n">24 stickers hidden across the site.</span><span class="bar" aria-hidden="true"><i id="stickers-bar"></i></span></span></a>
+    <a class="pc" href="/next-gen"><img class="pc-bg" src="/assets/img/pages/ng-hero-shore.webp" alt="" loading="lazy" decoding="async"><span class="pc-in"><small>Read</small><b>Next-gen games</b><span>Fair games from inside the genre: our pledge.</span></span></a>
   </nav>
 </main>
 

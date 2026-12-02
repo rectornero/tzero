@@ -35,14 +35,6 @@
 .os-ph{flex:1;color:#47648c}.os-ph b{color:#13224b}
 .open-search kbd{font:12px "Geist Mono",monospace;padding:2px 8px;border-radius:6px;border:1px solid #c9d3e3;color:#47648c}
 
-/* the three doors: what matters, in order */
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.door{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:baseline;padding:16px 18px;border-radius:14px;background:#fff;color:var(--ink);border:1px solid rgba(19,34,75,.1);box-shadow:0 14px 30px -26px rgba(10,14,40,.5);transition:border-color .2s,transform .25s}
-.door:hover,.door:focus-visible{border-color:var(--red);transform:translateY(-2px)}
-.door .dn{grid-row:span 2;font:600 13px var(--mono);color:var(--red)}
-.door b{font:700 clamp(19px,1.8vw,23px)/1.15 var(--display)}
-.door span:last-child{font-size:14px;color:var(--soft);line-height:1.35}
-
 /* the intro: T-3, T-2, T-1, then the mark lands (first visit of a session only) */
 .countdown{position:absolute;inset:0;z-index:5;display:none;place-items:center;pointer-events:none}
 .countdown b{font:800 clamp(80px,18vw,260px) var(--display);color:var(--red);letter-spacing:-.05em;animation:cd .45s cubic-bezier(.2,.7,.2,1) both}
@@ -57,105 +49,141 @@
 .landing .doors{animation-delay:.5s}
 @keyframes rise{from{transform:translateY(18px);opacity:0}}
 
-/* ---------- the bands: one heading style, one card style ---------- */
+/* ---------- round 2 (Nero's review, 2 Dec 2026): pictures are the cards. One card style for the whole page: the picture
+   fills the card, the words sit on a dark fade at the bottom, one button. The thread background runs behind the whole
+   page, not only the masthead. The games lead; the studio is one badge; news is one quiet line. ---------- */
+
+/* the thread background behind the whole page (the canvas is fixed to the screen; bands sit on top of it) */
+.home2 .open #waves{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+[data-skin=thread] .home2 .open-veil,.home2[data-x] .open-veil{display:none}
+[data-skin=thread] .home2 .sea{background:transparent}
+.home2{background:#f9f5ee}
+.home2 footer{position:relative;z-index:1}
+
+/* the shared picture card */
+.pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;background:#13224b;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pc-bg,.door-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pc::after,.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,52,0) 28%,rgba(13,22,52,.62) 58%,rgba(13,22,52,.94))}
+.pc:hover,.pc:focus-visible{transform:translateY(-3px);box-shadow:0 26px 46px -26px rgba(10,14,40,.85)}
+.pc:hover .pc-bg,.pc:focus-visible .pc-bg{transform:scale(1.04)}
+.pc:focus-visible,.door:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pc-in,.door-in{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.pc-in small,.door .dn{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffd27a}
+.pc-in b{font:800 clamp(19px,1.9vw,24px)/1.08 var(--display);letter-spacing:-.02em}
+.pc-in>span,.door .dd{font-family:var(--body)}
+.pc-in>span{font-size:14px;line-height:1.4;color:rgba(255,255,255,.88);max-width:44ch}
+.go{align-self:flex-start;margin-top:8px;padding:7px 14px;border-radius:99px;background:#fff;color:#13224b;font:600 13px var(--display)}
+.go.red{background:var(--red);color:#fff}
+
+/* 1. the three doors, fanned like a hand of cards: our games in the middle, raised */
+.doors.fan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:end;gap:14px;padding-top:6px}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;background:#13224b;box-shadow:0 26px 50px -30px rgba(10,14,40,.85);transition:transform .45s cubic-bezier(.2,.8,.2,1.1),box-shadow .45s}
+.door.d-studio{transform:rotate(-2.5deg) translateY(10px);transform-origin:100% 100%}
+.door.d-play{transform:rotate(2.5deg) translateY(10px);transform-origin:0 100%}
+.door.d-ours{min-height:370px;z-index:2;box-shadow:0 34px 60px -30px rgba(10,14,40,.9)}
+.door:hover,.door:focus-visible{transform:translateY(-8px) rotate(0);z-index:3}
+.door:hover .door-bg,.door:hover .door-slices img{transform:scale(1.05)}
+.door b{font:800 clamp(22px,2.3vw,32px)/1.04 var(--display);letter-spacing:-.03em}
+.door.d-ours b{font-size:clamp(26px,2.8vw,40px)}
+.door .dd{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.88)}
+.door-slices{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#0d1634}
+.door-slices img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+
+/* 2. the studio: one badge with the Artache logo and one button. The navy lets the studio picture through. */
+.badge{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:20px 40px;padding:clamp(24px,3.4vw,40px);border-radius:32px;overflow:hidden;isolation:isolate;color:#fbf8f1}
+.badge-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.badge::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(19,34,75,.84) 0%,rgba(19,34,75,.66) 55%,rgba(19,34,75,.5) 100%)}
+.badge-logo{margin:0}.badge-logo img{display:block;width:100%;max-width:480px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.badge-lede{margin:0 0 14px;font-size:clamp(17px,1.5vw,19px);line-height:1.45;max-width:38ch}
+.badge-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.badge-facts span{font:13px var(--mono);border:1px solid rgba(251,248,241,.35);border-radius:99px;padding:4px 11px;background:rgba(19,34,75,.35)}
+.badge-facts b{font-weight:600}
+.badge-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;background:var(--red);color:#fff;font:700 17px var(--display);box-shadow:0 12px 26px -12px rgba(215,24,42,.9);transition:gap .2s,transform .2s}
+.cta:hover{gap:16px;transform:translateY(-1px)}
+.cta2{font:600 14px var(--mono);color:#fbf8f1;text-decoration:underline;text-underline-offset:4px}
+
+/* the bands */
 .home-main{position:relative;z-index:1;padding-bottom:40px}
-.band{padding-block:clamp(28px,4vw,48px) 0}
+.band{padding-block:clamp(30px,4.4vw,56px) 0}
 .eyebrow{margin:0 0 4px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .band h2{margin:0;font:800 clamp(26px,3vw,38px)/1.08 var(--display);letter-spacing:-.02em;color:var(--page-ink)}
 .band-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .band-h>a{flex:none;font:13px var(--mono);color:var(--page-soft,var(--soft));text-decoration:underline;text-underline-offset:3px}
 .band-h>a:hover{color:var(--red)}
-.band-lede{margin:-6px 0 16px;max-width:62ch;color:var(--page-soft,var(--soft));font-size:15.5px;line-height:1.5}
 
-/* 01 the studio */
-.studio-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,40px);align-items:center}
-.sb-lede{margin:12px 0 0;max-width:52ch;font-size:clamp(17px,1.5vw,19px);line-height:1.5;color:var(--page-ink)}
-.sb-facts{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.sb-facts li{padding-left:16px;border-left:3px solid var(--red);font-size:15px;line-height:1.45;color:var(--soft)}
-.sb-facts b{color:var(--ink)}
-.sb-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:20px 0 0}
-.sb-links .btn{margin:0}
-.sb-link{font:600 14px var(--mono);color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--red) 60%,transparent)}
-.sb-link:hover{color:var(--red)}
-.sb-pic{margin:0}.sb-pic .slot-box{--slot-ratio:4/3}.sb-pic.gpt-filled img{aspect-ratio:4/3}
+/* 4. our games: characters on every card, the Starchasers cast leads */
+.og-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(250px,auto));gap:14px}
+.og-lead{grid-row:span 2}
+.og .pc{height:100%}
+.og-lead .pc-in b{font-size:clamp(26px,3vw,40px)}
+.og-lead .pc-in>span{font-size:15.5px}
+.og .pc-bg{object-position:50% 22%}
 
-/* 02 our games: one lead card, four beside it */
-.og-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.og-lead{grid-column:span 2;grid-row:span 2}
-.og a{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);border:1px solid rgba(19,34,75,.1);box-shadow:0 14px 30px -26px rgba(10,14,40,.5);transition:border-color .2s,transform .25s}
-.og a:hover,.og a:focus-visible{border-color:var(--acc,var(--red));transform:translateY(-2px)}
-.og-pic{display:block;aspect-ratio:16/10;background:#13224b;overflow:hidden}
-.og-lead .og-pic{aspect-ratio:auto;flex:1;min-height:220px}
-.og-pic img{width:100%;height:100%;object-fit:cover;display:block}
-.og-pic.contain img{object-fit:contain;padding:8%;box-sizing:border-box}
-.og-txt{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;border-top:4px solid var(--acc,var(--red))}
-.og-txt small{font:11.5px var(--mono);color:var(--soft);letter-spacing:.03em}
-.og-txt b{font:700 17px/1.2 var(--display)}
-.og-lead .og-txt b{font-size:clamp(22px,2.2vw,28px)}
-.og-txt span{font-size:14px;line-height:1.4;color:var(--soft)}
-.og-lead .og-txt span{font-size:15.5px}
+/* 5. games we play: posters for what's playing now, tiles for the rest, a "new" mark where an article just landed */
+.shelf-grid{display:grid;gap:12px}
+.shelf-grid[aria-busy=true]::before{content:"Opening the game rooms…";font:12px var(--mono);color:var(--soft)}
+.shelf-h{margin:6px 0 -2px;font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.posters,.tiles{display:grid;gap:12px}
+.posters{grid-template-columns:repeat(6,minmax(0,1fr))}
+.posters .pc{min-height:280px;border-radius:14px}
+.posters .pc-in{padding:12px 14px 14px}.posters .pc-in b{font-size:18px}
+.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tiles .pc{min-height:120px;border-radius:12px}
+.tiles .pc-in{padding:10px 12px 12px}.tiles .pc-in b{font-size:15.5px}
+.pc .n{font:12px var(--mono);color:rgba(255,255,255,.82)}
+.pc .playing{align-self:flex-start;padding:1px 8px;border-radius:99px;background:#2fbf71;color:#05220f;font:600 10.5px var(--mono)}
+.pc .new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:var(--red);color:#fff;font:700 10px var(--mono);letter-spacing:.06em;vertical-align:3px}
+.pc.no-art{background:linear-gradient(135deg,var(--acc,#13224b),#13224b)}
+.shelf-credit{margin:2px 0 0;font-size:11.5px;color:var(--soft)}
+.latest{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(19,34,75,.12);font-size:14.5px;color:var(--soft)}
+.latest>b{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+#latest-rows{display:contents}
+.latest a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.latest a:hover{color:var(--red)}
+.latest .sep{color:rgba(19,34,75,.3)}
+.latest .pick::before{content:"★ ";color:var(--red)}
 
-/* 03 games we play + what's new, side by side: a shelf of spines (text only, key art waits for Licensing) and a
-   narrow changelog. Different shapes on purpose (Nero, 29 Nov): pictures for our games, spines for the games we
-   play, a dated log for the news. */
-.duo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.shelf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-.shelf-cols[aria-busy=true]::before{content:"Opening the game rooms…";font:12px var(--mono);color:var(--soft)}
-.shelf-h{grid-column:1/-1;margin:6px 0 4px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.shelf-h~.shelf-h{margin-top:18px}
-.spine{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 4px 10px 0;border-bottom:1px solid rgba(19,34,75,.1);color:var(--ink)}
-.spine::before{content:"";grid-row:span 2;align-self:stretch;border-radius:3px;background:var(--acc,var(--b2))}
-.spine b{font:700 16.5px/1.2 var(--display);transition:color .2s}
-.spine:hover b,.spine:focus-visible b{color:var(--red)}
-.spine .sp-n{font:12px var(--mono);color:var(--soft);text-align:right;white-space:nowrap}
-.spine small{grid-column:2/4;font-size:13px;line-height:1.35;color:var(--soft);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.spine.now b::after{content:"playing";margin-left:8px;padding:1px 7px;border-radius:99px;background:#e3f4e8;color:#1d6b38;font:500 10.5px var(--mono);vertical-align:3px}
-
-/* what's new: a changelog column, small and dated, not the centre of the page */
-.changelog{position:relative;padding:16px 18px;border-radius:4px;background:#101524;color:#e6ecf8;font-family:var(--mono)}
-.changelog h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffe9a8}
-.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(215,24,42,.6);animation:live 2s infinite}
-@keyframes live{70%{box-shadow:0 0 0 10px rgba(215,24,42,0)}100%{box-shadow:0 0 0 0 rgba(215,24,42,0)}}
-.log{list-style:none;margin:0;padding:0;position:relative}
-.log[aria-busy=true]::before{content:"Fetching the newest pieces…";font-size:12px;color:#9aa6c2}
-.log li a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-top:1px dashed rgba(255,255,255,.14);color:#e6ecf8}
-.log li:first-child a{border-top:0}
-.log time{font-size:11.5px;color:#7fe0a2;padding-top:2px}
-.log b{font:600 14.5px/1.3 var(--display);color:#fff;transition:color .2s}
-.log li a:hover b{color:#ffd27a}
-.log small{grid-column:2;font-size:11px;color:#9aa6c2;letter-spacing:.03em}
-.log li.pick time{color:#ffd27a}
-.log li.pick b::before{content:"★ ";color:#ffd27a}
-.log-more{margin:10px 0 0;font-size:12px;color:#9aa6c2}
-.log-more a{color:#e6ecf8;text-decoration:underline;text-underline-offset:3px}
-.log-more a:hover{color:#ffd27a}
-
-/* start here: one long strip */
-.story-strip{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;margin-top:clamp(28px,4vw,44px);padding:18px 24px;border-radius:99px;background:#13224b;color:#fff6cf;overflow:hidden;transition:transform .25s}
+/* 6. continue reading (unchanged colours) and three equal extras */
+.story-strip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;margin-top:clamp(30px,4vw,48px);padding:16px 26px 16px 16px;border-radius:99px;background:#13224b;color:#fff;overflow:hidden;transition:transform .25s}
 .story-strip:hover{transform:translateY(-2px)}
-.story-strip .tk{grid-row:span 2;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd27a}
-.story-strip b{font:700 20px/1.2 var(--display)}
-.story-strip .ss-txt{grid-column:2;font-size:14px;color:#cfe0f5;line-height:1.4}
-.story-strip .go{grid-column:3;grid-row:1/3;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap}
+.ss-pic{grid-row:1/3;width:104px;height:68px;border-radius:99px 14px 14px 99px;object-fit:cover;display:block;background:#0b1430;color:transparent;font-size:0;overflow:hidden}
+.story-strip .tk{grid-row:span 2;grid-column:2;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd27a}
+.story-strip b{grid-column:3;font:700 20px/1.2 var(--display)}
+.story-strip .ss-txt{grid-column:3;font-size:14px;color:#cfe0f5;line-height:1.4}
+.story-strip .go{grid-column:4;grid-row:1/3;margin:0;padding:0;background:none;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap}
 .story-strip.resume::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--done,0%);background:#ffd27a}
-
-/* extras: plain links, the lowest priority */
-.extras{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:22px 8px;font-size:14px;color:var(--soft)}
-.extras a{color:var(--soft)}
-.extras b{color:var(--ink);font-weight:600;margin-right:4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--red) 50%,transparent)}
-.extras a:hover b{color:var(--red)}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:16px 8px}
+.extras .pc{min-height:180px}
+.pc-stickers{background:radial-gradient(circle at 70% 30%,#ffe1e4,#fbe9c9 60%,#f6d2a8)}
+.pc-stickers::after{background:linear-gradient(180deg,rgba(13,22,52,0) 30%,rgba(13,22,52,.55) 52%,rgba(13,22,52,.92))}
+.stk-pile{position:absolute;inset:0;z-index:-2}
+.stk-pile img{position:absolute;width:22%;max-width:78px;filter:drop-shadow(0 6px 10px rgba(19,34,75,.25))}
+.stk-pile img:nth-child(1){left:8%;top:8%;transform:rotate(-10deg)}.stk-pile img:nth-child(2){left:36%;top:4%;transform:rotate(6deg)}
+.stk-pile img:nth-child(3){right:24%;top:20%;transform:rotate(-4deg)}.stk-pile img:nth-child(4){right:4%;top:2%;transform:rotate(12deg)}
+.bar{display:block;max-width:180px;height:6px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--got,0%);background:#ffd27a}
+.pic-slot{display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--red) 70%,transparent);color:var(--red);font:600 9px/1 var(--mono)}
 
 /* ---------- tablets and phones ---------- */
 @media (max-width:1060px){
-  .og-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .og-lead{grid-row:auto}.og-lead .og-pic{aspect-ratio:16/9;flex:none;min-height:0}
-  .duo{grid-template-columns:minmax(0,1fr)}
+  .posters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .og-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .og-lead{grid-column:1/-1;grid-row:auto}.og-lead .pc{min-height:360px}
+  .og .pc{min-height:240px}
 }
 @media (max-width:760px){
-  .studio-band{grid-template-columns:minmax(0,1fr)}
-  .sb-pic .slot-box{--slot-ratio:16/9}.sb-pic.gpt-filled img{aspect-ratio:16/9}
-  .story-strip{grid-template-columns:minmax(0,1fr);border-radius:12px;padding:16px 18px}
-  .story-strip .tk,.story-strip .ss-txt,.story-strip .go{grid-column:1;grid-row:auto}
+  .doors.fan{grid-template-columns:minmax(0,1fr);gap:10px}
+  .door,.door.d-ours,.door.d-studio,.door.d-play{min-height:210px;transform:none}
+  .door.d-ours{order:-1;min-height:260px}
+  .badge{grid-template-columns:minmax(0,1fr);border-radius:24px}
+  .badge-logo img{max-width:320px}
+  .extras{grid-template-columns:minmax(0,1fr)}
+  .extras .pc{min-height:150px}
+  .story-strip{grid-template-columns:72px minmax(0,1fr);border-radius:16px;padding:14px 16px 14px 14px}
+  .ss-pic{grid-row:1/5;width:72px;height:72px;border-radius:12px}
+  .story-strip .tk,.story-strip b,.story-strip .ss-txt,.story-strip .go{grid-column:2;grid-row:auto}
 }
 @media (max-width:640px){
   .mast{align-items:flex-start;flex-direction:column;gap:8px}
@@ -163,55 +191,12 @@
   .mast-side{padding-bottom:0}
   .mast-line{font-size:14.5px}
   .mast .open-search{display:none}
-  .doors{grid-template-columns:minmax(0,1fr);gap:8px}
-  .door{padding:12px 14px;border-radius:10px}
-  .og-grid{gap:10px}
-  .og-lead{grid-column:1/-1}
-  .og a{border-radius:10px}
-  .og-txt{padding:10px 12px 12px}.og-txt b{font-size:15.5px}.og-txt span{font-size:13px}
-  .og:not(.og-lead) .og-txt span{display:none}
-  .shelf-cols{grid-template-columns:minmax(0,1fr)}
-  .extras{flex-direction:column;gap:10px}
+  .og-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .og .pc{min-height:200px}.og .pc-in>span{display:none}.og-lead .pc-in>span{display:block}
+  .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .posters .pc{min-height:220px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .latest{flex-direction:column;align-items:flex-start;gap:8px}.latest .sep{display:none}
 }
+@media (prefers-reduced-motion:reduce){.pc,.pc-bg,.door,.door-bg,.door-slices img{transition:none}.door.d-studio,.door.d-play{transform:none}}
 :root[data-motion="2"] .pt-window i{animation:none}
-
-/* ---------- a picture on every entry (Nero, 30 Nov 2026). Our games use Artache art, games we play the publisher's
-   key art (credited in each game's room, assets/games.json), articles their own cover or their game's key art; anything
-   without a picture yet shows a marked slot (.pic-slot), listed in /mnt/project-files/worldbuild/gpt-image-pass-2026-11-30.md */
-.door{grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:14px;row-gap:1px;align-items:center}
-.door-pic{grid-row:1/4;width:56px;height:56px;border-radius:10px;object-fit:cover;background:#13224b}
-.door-pic.contain{object-fit:contain;background:#fff1ee;padding:4px;box-sizing:border-box}
-.door .dn{grid-row:auto;font-size:11.5px}
-.pic-slot{display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--red) 70%,transparent);background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(19,34,75,.06) 7px 14px);color:var(--red);font:600 9px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:center;box-sizing:border-box}
-/* the shelf: a small key-art thumbnail on each spine */
-.spine{grid-template-columns:6px 64px minmax(0,1fr) auto}
-.spine::before{grid-row:span 2}
-.sp-pic{grid-row:span 2;width:64px;height:40px;border-radius:5px;object-fit:cover;display:block;background:#13224b}
-.spine small{grid-column:3/5}
-.shelf-credit{grid-column:1/-1;margin:10px 0 0;font-size:11.5px;color:var(--soft)}
-/* what's new: a thumbnail per entry */
-.log li a{grid-template-columns:52px 56px minmax(0,1fr)}
-.log .lg-pic{grid-row:span 2;width:56px;height:40px;border-radius:4px;object-fit:cover;display:block;background:#1d2540}
-.log .lg-pic.pic-slot{color:#ff8f9a;border-color:rgba(255,143,154,.6);background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(255,255,255,.06) 7px 14px)}
-.log time{grid-row:span 2}
-.log small{grid-column:3}
-/* the story strip and the extras */
-.story-strip{grid-template-columns:auto auto minmax(0,1fr) auto}
-.ss-pic{grid-row:1/3;width:96px;height:64px;border-radius:12px;object-fit:cover;display:block;background:#0b1430}
-.story-strip .tk{grid-column:2}
-.story-strip b{grid-column:3}
-.story-strip .ss-txt{grid-column:3}
-.story-strip .go{grid-column:4}
-.extras a{display:flex;align-items:center;gap:10px}
-.extras img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#13224b}
-.extras img.contain{object-fit:contain;background:#fff1ee;padding:3px;box-sizing:border-box}
-@media (max-width:760px){
-  .story-strip{grid-template-columns:72px minmax(0,1fr)}
-  .ss-pic{grid-row:1/5;width:72px;height:72px}
-  .story-strip .tk,.story-strip b,.story-strip .ss-txt,.story-strip .go{grid-column:2;grid-row:auto}
-}
-@media (max-width:640px){
-  .door{grid-template-columns:48px minmax(0,1fr)}.door-pic{width:48px;height:48px}
-  .spine{grid-template-columns:6px 56px minmax(0,1fr) auto}.sp-pic{width:56px;height:36px}
-}
-.ss-pic{color:transparent;font-size:0;overflow:hidden}
