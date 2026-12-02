@@ -136,7 +136,7 @@
   /* ---------- the search palette ---------- */
   let index = null, pal = null;
   const PAGES = [
-    ['The story so far', '/story', 'Eleven save points, 2017 to now'], ['Characters', '/characters', 'The cast across Artache worlds'],
+    ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
     ['Statement of Conduct', '/conduct', 'How Artache makes games'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
     ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['All posts', '/posts', 'Everything, newest first'],
@@ -175,7 +175,6 @@
       { kind: 'Tool', title: 'Surprise me: a random article', sub: 'from anywhere in the journal', go: () => load().then(rows => { const p = rows[Math.floor(Math.random() * rows.length)]; location.href = '/post/' + p.s }) },
       { kind: 'Tool', title: 'Open the atlas', sub: 'every game world, with your passport', go: () => { close(); const ch = document.getElementById('world-chip'); ch && ch.click() } },
       { kind: 'Tool', title: 'Change the motion', sub: 'auto, light or still background', go: () => { close(); const m = document.getElementById('motion'); m && m.click() } },
-      { kind: 'Tool', title: 'Sound on or off', sub: 'the soundtrack made live in your browser', go: () => { close(); const m = document.getElementById('snd'); m && m.click() } },
     ];
     if (isPost) c.unshift(
       { kind: 'Tool', title: reading ? 'Stop reading aloud' : 'Read this article aloud', sub: 'the browser’s own voice · L', go: () => { close(); listen() } },

@@ -4,7 +4,7 @@
 /* The site desk: one CDN-cached request for everything Nero sets at /admin/site (and Ache's published lines), shared
    with site.js, newsletter.js and home.js through window.TZSITE. It replaced the /api/lines request. */
 /* A hand-written page asks for its own edits in the same request (/api/site/<page>, made in /admin/pages). */
-window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers':'starchasers','/characters':'characters','/games':'games','/lab':'lab','/story':'story','/redache':'redache','/conduct':'conduct','/scrapbook':'scrapbook','/people':'people','/posts':'posts','/next-gen':'next-gen','/partners':'partners','/timeline':'timeline','/road-to-next-gen':'road-to-next-gen','/design-studies':'design-studies'}[location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1')]||'';
+window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers':'starchasers','/games':'games','/lab':'lab','/story':'story','/redache':'redache','/conduct':'conduct','/scrapbook':'scrapbook','/people':'people','/posts':'posts','/next-gen':'next-gen','/partners':'partners','/timeline':'timeline','/road-to-next-gen':'road-to-next-gen','/design-studies':'design-studies'}[location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1')]||'';
 window.TZSITE=window.TZSITE||fetch('/api/site'+(window.TZPAGEKEY?'/'+window.TZPAGEKEY:'')).then(r=>r.ok?r.json():{}).catch(()=>({}));
 (()=>{const s=document.createElement('script');s.src='/assets/js/site.js';document.head.appendChild(s)})();
 const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
@@ -735,127 +735,10 @@ const mem=['the first save file','summer 2004, a borrowed console','blowing on a
 function memory(e){const d=document.createElement('div');d.className='memory';d.textContent=L('memories',mem)[mi++%L('memories',mem).length];d.style.left=e.clientX+'px';d.style.top=e.clientY-24+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),3700)}
 
 /* sound: everything is synthesized live with Web Audio (no files, no licences). Off by default, toggle in the header */
-const SND=(()=>{let ac=null,master,music,sfx,voiceBus,on=false,nextT=0,step=0,timer=null,lastVoice=0,pick=null,st=null,phase=null;
-  try{on=localStorage.getItem('tz-sound')==='1'}catch(e){}
-  const sb=document.getElementById('snd');
-  function init(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);
-    const comp=ac.createDynamicsCompressor();comp.connect(master);
-    music=ac.createGain();music.gain.value=.32;music.connect(comp);sfx=ac.createGain();sfx.gain.value=.55;sfx.connect(comp);voiceBus=ac.createGain();voiceBus.gain.value=.38;voiceBus.connect(comp);
-    const dl=ac.createDelay(1);dl.delayTime.value=.33;const fb=ac.createGain();fb.gain.value=.32;const lp=ac.createBiquadFilter();lp.frequency.value=1800;music.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(comp);
-    noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  let noiseBuf;
-  function tone(f,t,dur,{type='sine',vol=.2,bus=sfx,to=null,att=.005,q=null}={}){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=o;if(q){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=q;o.connect(fl);n=fl}n.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.05)}
-  function noise(t,dur,{vol=.2,f=1200,type='bandpass',to=null,bus=sfx,Q=1}={}){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;fl.type=type;fl.Q.value=Q;fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+dur);
-    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(bus);s.start(t,Math.random());s.stop(t+dur+.05)}
-  /* BGM: soft generative loop. summer = warm pads + plucked pentatonic + surf; autumn = slower, minor-ish, music box. fight = driving bass. scene = silence and a low drone */
-  /* winter = slow, sparse high bells over cold wind; spring = brighter and quicker, with birds */
-  const PROG={sea:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],autumn:[[45,48,52,55],[41,45,48,52],[43,47,50,53],[40,43,47,52]],
-    winter:[[50,53,57,62],[46,50,53,58],[48,52,55,60],[45,49,52,57]],spring:[[60,64,67,71],[57,60,64,67],[62,65,69,72],[55,59,62,65]]};
-  const PENTA={sea:[72,74,76,79,81,84],autumn:[69,72,74,76,79,81],winter:[76,79,81,84,86,88],spring:[74,76,79,81,83,86]};
-  const BPM={sea:88,autumn:76,winter:68,spring:96},VO={sea:[.42,.5,'triangle',.04],autumn:[.32,1.1,'sine',.05],winter:[.26,1.6,'sine',.045],spring:[.45,.35,'triangle',.04]};
-  const mf=m=>440*Math.pow(2,(m-69)/12);
-  function sched(){if(!ac||!on)return;const mk=pick||(skin==='thread'?'sea':skin),bpm=fight?132:phase==='rush'?116:phase==='creep'?80:phase==='shop'?96:phase==='room'?64:BPM[mk]||88,s16=60/bpm/4;
-    while(nextT<ac.currentTime+.25){const t=nextT,bar=Math.floor(step/16)%4,i=step%16,k=PROG[mk]?mk:'sea',ch=PROG[k][bar];
-      if(scene||phase==='broken'){if(i===0&&step%32===0)tone(mf(33),t,s16*32,{type:'sawtooth',vol:.06,bus:music,att:1,q:180})}
-      else if(fight){if(i%2===0)tone(mf(ch[0]-12+(i%8===6?7:0)),t,s16*1.6,{type:'square',vol:.07,bus:music,q:700});if(i%4===0)noise(t,.06,{vol:.12,f:90,type:'lowpass',bus:music});if(i%8===4)noise(t,.08,{vol:.1,f:2500,bus:music});
-        if(i%3===0)tone(mf(ch[i%4]+12),t,s16*.9,{type:'triangle',vol:.05,bus:music})}
-      else{if(i===0)ch.forEach((n,j)=>tone(mf(n),t+j*.02,s16*16,{type:'triangle',vol:.035,bus:music,att:.8,q:900}));
-        if(home){if(i===0)tone(mf(ch[0]+24),t,1.2,{vol:.03,bus:music})}
-        else{const P=PENTA[k],V=VO[k];if(Math.random()<V[0]&&i%2===0)tone(mf(P[Math.floor(Math.random()*P.length)]),t,V[1],{type:V[2],vol:V[3],bus:music});
-          if(i===8&&bar%2===1)tone(mf(ch[0]-12),t,s16*8,{vol:.06,bus:music,att:.05})}
-        if(k==='sea'&&i===0&&bar%2===0)noise(t,3.2,{vol:.025,f:500,to:1400,type:'lowpass',bus:music});
-        if(k==='autumn'&&i===0&&bar===2)noise(t,2.4,{vol:.02,f:300,to:900,Q:4,bus:music});
-        if(k==='winter'&&i===0&&bar%2===1)noise(t,3.4,{vol:.016,f:1600,to:3200,Q:5,bus:music});
-        if(k==='spring'&&i===4&&Math.random()<.35){tone(2600,t,.07,{vol:.018,to:3600,bus:music});tone(3000,t+.1,.06,{vol:.015,to:4200,bus:music})}
-        /* page phases (TZ.bgm): the same loop, bent a little. shop = a glittering arpeggio that never resolves; rush = a ticking clock
-           and a pushing bass; creep = a sour detuned layer and a bass that slides down; journey = campfire crackles; room = slower, with a far-off bell */
-        if(phase==='shop'&&i%2===0)tone(mf(ch[(i/2)%4]+24),t,.18,{vol:.022,bus:music});
-        if(phase==='rush'){noise(t,.03,{vol:i%4===0?.06:.03,f:7000,Q:.8,bus:music});if(i%4===0)tone(mf(ch[0]-24),t,s16*2,{type:'square',vol:.045,bus:music,q:400})}
-        if(phase==='creep'){if(i===0)ch.forEach((n,j)=>tone(mf(n)*.97,t+j*.02,s16*16,{type:'sawtooth',vol:.016,bus:music,att:.8,q:600}));if(i%8===0)tone(mf(ch[0]-24),t,s16*6,{type:'sawtooth',vol:.045,bus:music,to:mf(ch[0]-26),q:300})}
-        if(phase==='journey'&&i%4===2&&Math.random()<.5)noise(t,.05,{vol:.03,f:1800+Math.random()*2000,Q:6,bus:music})
-        if(phase==='room'&&i===12&&bar%2===0)tone(mf(ch[2]+24),t,2.2,{vol:.014,bus:music,att:.4})}
-      nextT+=s16;step++}}
-  function setOn(v){on=v;if(st)setTimeout(st);try{localStorage.setItem('tz-sound',v?'1':'0')}catch(e){}sb.textContent=v?'♪ Sound on':'♪ Sound off';sb.setAttribute('aria-pressed',v);
-    if(v){init();ac.resume();nextT=ac.currentTime+.05;clearInterval(timer);timer=setInterval(sched,80);fx('wake')}else{clearInterval(timer);ac&&ac.suspend()}}
-  // browsers keep audio locked after a reload until a real gesture (click, tap or key; a touch pointerdown doesn't count):
-  // a remembered "on" waits for one, keeps waiting until the audio actually runs, and the Sound button itself just unlocks it
-  const live=()=>ac&&ac.state==='running',GEST=['click','pointerup','keydown','touchend'];
-  sb.textContent=on?'♪ Sound on':'♪ Sound off';sb.onclick=e=>{e.stopPropagation();if(on&&!live()){setOn(true);return}setOn(!on)};
-  if(on){const unlock=e=>{if(!on||live()||sb.contains(e.target))return;setOn(true);ac.resume().then(()=>{if(live())GEST.forEach(t=>removeEventListener(t,unlock,true))})};GEST.forEach(t=>addEventListener(t,unlock,true))}
-  /* Ache's voice: a few tiny metal clinks per line (it is a star), not one blip per letter. Under half a second.
-     More words = a couple more clinks; a question goes up at the end, sad lines go down, shouting is brighter */
-  function clink(f,t,vol){[[1,1,.16],[2.76,.45,.09],[5.4,.22,.05]].forEach(([r,v,d])=>tone(f*r,t,d,{type:'sine',vol:vol*v,bus:voiceBus,att:.002}))}
-  function voice(text){if(!on||!ac)return;const now=ac.currentTime;if(now-lastVoice<.25)return;const grief=(scene&&scene.cry)||/sob|sniff|cry|UNITE|tears/i.test(text);
-    const words=text.split(/\s+/).filter(Boolean).length,n=Math.min(4,1+Math.floor(words/4)),ask=/\?\s*$/.test(text),loud=/!|[A-Z]{4,}/.test(text);
-    const base=grief?740:fight?1180:960,vol=loud?.05:.035;let t=now+.02;
-    for(let i=0;i<n;i++){const last=i===n-1,step=grief?-i*.06:ask&&last?.25:(i%2?.08:-.04);clink(base*Math.pow(2,step)*(1+(Math.random()-.5)*.04),t,vol);t+=grief?.13:.075}
-    lastVoice=t}
-  function fx(k){if(!on||!ac)return;const t=ac.currentTime;switch(k){
-    case 'splash':if(skin==='winter'){[2093,2637,3136].forEach((f,j)=>tone(f,t+j*.05,.5,{vol:.045}));noise(t,.25,{vol:.07,f:7000,Q:.6})}
-      else if(skin==='spring'){tone(600,t,.08,{type:'triangle',vol:.08,to:1200});noise(t,.3,{vol:.07,f:2500,Q:.5});tone(2800,t+.08,.08,{vol:.03,to:3800})}
-      else if(skin==='autumn'){noise(t,.35,{vol:.18,f:3500,Q:.7});noise(t+.05,.25,{vol:.1,f:6000,Q:.5})}else{noise(t,.4,{vol:.22,f:800,to:3000,Q:.8});tone(900,t+.02,.12,{vol:.06,to:1700});tone(1300,t+.09,.1,{vol:.04,to:2200})}break;
-    case 'catch':tone(500,t,.12,{type:'triangle',vol:.18,to:1100});tone(1100,t+.1,.12,{type:'triangle',vol:.12,to:1600});break;
-    case 'menu':tone(1400,t,.05,{type:'triangle',vol:.08});break;
-    case 'sleep':[784,659,523,392].forEach((f,i)=>tone(f,t+i*.12,.4,{vol:.12}));break;
-    case 'wake':[392,523,659,784].forEach((f,i)=>tone(f,t+i*.08,.3,{type:'triangle',vol:.1}));break;
-    case 'stake':noise(t,.12,{vol:.3,f:180,type:'lowpass'});tone(120,t,.15,{vol:.2,to:60});break;
-    case 'hit':tone(880,t,.08,{type:'square',vol:.08,to:440,q:3000});break;
-    case 'hurt':noise(t,.25,{vol:.3,f:400,to:120,type:'lowpass'});tone(200,t,.25,{type:'sawtooth',vol:.12,to:70,q:900});break;
-    case 'drop':[660,880,1320].forEach((f,i)=>tone(f,t+i*.06,.15,{type:'triangle',vol:.1}));break;
-    case 'win':[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.13,.5,{type:'triangle',vol:.14}));break;
-    case 'ko':[392,330,262,196].forEach((f,i)=>tone(f,t+i*.18,.5,{type:'square',vol:.08,q:1200}));break;
-    case 'sob':tone(420,t,.6,{type:'triangle',vol:.1,to:300});tone(380,t+.5,.7,{type:'triangle',vol:.08,to:250});break;
-    case 'dim':tone(220,t,.8,{type:'sawtooth',vol:.08,to:55,q:600});break;
-    case 'glitch':for(let i=0;i<6;i++){const s=t+i*.05+Math.random()*.03;Math.random()<.5?noise(s,.04,{vol:.25,f:200+Math.random()*4000,Q:8}):tone(100+Math.random()*1500,s,.04,{type:'square',vol:.1})}break;
-    case 'err':tone(880,t,.18,{type:'triangle',vol:.12});tone(660,t+.12,.25,{type:'triangle',vol:.1});break;
-    case 'crash':noise(t,.9,{vol:.35,f:900,to:60,type:'lowpass'});tone(160,t,.8,{type:'sawtooth',vol:.12,to:40,q:800});break;
-    case 'crt':tone(15000,t,.05,{vol:.04});tone(400,t,.6,{type:'sawtooth',vol:.12,to:30,q:1200});noise(t,.5,{vol:.15,f:3000,to:100});break;
-    case 'buzz':tone(110,t,.22,{type:'square',vol:.1,q:600});tone(116,t,.22,{type:'square',vol:.1,q:600});break;
-    case 'plug':noise(t,.05,{vol:.25,f:2000,Q:3});tone(200,t+.05,.5,{type:'triangle',vol:.12,to:900});tone(1200,t+.5,.15,{vol:.08});break
-    /* Ache's star shop (characters page): every sound a paid gacha uses to make a result feel like a prize */
-    case 'wish':noise(t,1.5,{vol:.16,f:300,to:5000,Q:1.2});tone(220,t,1.5,{type:'sawtooth',vol:.05,to:880,q:1600});break;
-    case 'wish4':[659,784,988,1319].forEach((f,i)=>tone(f,t+.9+i*.07,.5,{type:'triangle',vol:.09}));break;
-    case 'wish5':[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,t+1.1+i*.08,.9,{type:'triangle',vol:.11}));noise(t+1.5,.8,{vol:.12,f:6000,Q:.6});break;
-    case 'flip':noise(t,.05,{vol:.18,f:2600,Q:2});tone(700,t,.05,{type:'triangle',vol:.05,to:1000});break;
-    case 'flip4':noise(t,.05,{vol:.18,f:2600,Q:2});[880,1175,1480].forEach((f,i)=>tone(f,t+.03+i*.05,.35,{vol:.08}));break;
-    case 'charge':tone(330,t,.65,{type:'sawtooth',vol:.06,to:1320,q:2400});noise(t,.65,{vol:.08,f:800,to:7000,Q:2});break;
-    case 'flip5':noise(t,.3,{vol:.22,f:5000,Q:.7});[1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.05,.7,{type:'triangle',vol:.1}));break;
-    case 'stage4':[587,740,880,1175].forEach((f,i)=>tone(f,t+i*.1,.8,{type:'triangle',vol:.1}));noise(t,.6,{vol:.08,f:5000,Q:.8});break;
-    case 'stage5':[[523,659,784],[587,740,880],[659,831,988],[784,988,1175,1568]].forEach((c,i)=>c.forEach(f=>tone(f,t+i*.2,i===3?1.6:.35,{type:'triangle',vol:.07})));noise(t+.6,1.2,{vol:.1,f:7000,Q:.5});break;
-    case 'coin':tone(1568,t,.08,{type:'square',vol:.05,q:5000});tone(2093,t+.07,.35,{type:'square',vol:.05,q:5000});break;
-    case 'stamp':noise(t,.14,{vol:.32,f:220,type:'lowpass'});tone(140,t,.16,{type:'square',vol:.08,to:70,q:700});break;
-    case 'pop':tone(600,t,.09,{type:'triangle',vol:.08,to:1200});break;
-    case 'lock':noise(t,.08,{vol:.3,f:1500,Q:4});tone(300,t+.06,.2,{type:'square',vol:.08,to:150,q:900});break;
-    /* Characters Across Worlds rooms: all quiet on purpose. creak = a door on its hinge; gap = the room's light through it;
-       knot = a bond knot tied on the thread (pitch rises with the bond); unlock = a slow, soft chord that swells and settles */
-    case 'creak':noise(t,.9,{vol:.06,f:420,to:900,Q:9});tone(110,t,.9,{type:'triangle',vol:.05,to:150});break;
-    case 'gap':noise(t,1.4,{vol:.05,f:2000,to:6000,Q:.6});[784,1175].forEach((f,i)=>tone(f,t+.2+i*.25,1.4,{vol:.035,att:.3}));break;
-    case 'knot':case 'knot2':case 'knot3':{const r=k==='knot3'?1.5:k==='knot2'?1.26:1;[523,784].forEach((f,i)=>tone(f*r,t+i*.14,.9,{vol:.06,att:.02}));break}
-    case 'unlock':[[262,392,523],[294,440,587],[330,494,659,988]].forEach((c,i)=>c.forEach(f=>tone(f,t+i*.9,i===2?3.4:1.3,{vol:.035,att:.45})));noise(t+1.8,2.4,{vol:.03,f:5000,Q:.5});break}}
-  /* soundtrack corner: pick a season theme (null = the music follows the skin) */
-  function play(k){pick=k;if(!on)setOn(true);else if(!live()){ac.resume()}if(st)st()}
-  function stop(){if(on)setOn(false);if(st)st()}
-  return{voice,fx,play,stop,state:()=>({on,pick}),watch:f=>{st=f},phase:p=>{phase=p||null}}})();
-new MutationObserver(()=>{if(say.classList.contains('on'))SND.voice(say.textContent)}).observe(say,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
-new MutationObserver(()=>{const p=chat.querySelector('p');if(p&&!chat.hidden)SND.voice(p.textContent)}).observe(chat,{childList:true});
+/* No sound on the site (Nero, 2 Dec 2026: "really just annoying"). Callers keep working against this silent stub. */
+const SND={voice(){},fx(){},play(){},stop(){},state:()=>({on:false,pick:null}),watch(){},phase(){}};
 
-/* soundtrack corner: a small deck bottom-left. The season themes are generated live in the browser (no files);
-   Nero's Liminal Outliers tracks join the list once they are cleared for the web */
-const TRACKS=[[null,'Follow the skin','plays the season the page wears'],['sea','Summer · Tide','warm pads, plucks, surf'],['autumn','Autumn · Wind','slow music box'],['winter','Winter · Bells','high bells, cold wind'],['spring','Spring · Meadow','bright plucks, birds']];
-const deck=document.createElement('div');deck.className='deck';
-deck.innerHTML='<button class="deck-tab" type="button" aria-expanded="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="deck-now">Soundtrack</span></button><div class="deck-list" hidden><p class="deck-h">TZERØ soundtrack<small>made live in your browser</small></p></div>';
-document.body.appendChild(deck);
-const deckTab=deck.querySelector('.deck-tab'),deckList=deck.querySelector('.deck-list');
-TRACKS.forEach(([k,n,d])=>{const r=document.createElement('button');r.type='button';r.className='deck-row';r.dataset.k=k||'';r.innerHTML='<b>'+n+'</b><small>'+d+'</small>';
-  r.onclick=()=>{const st=SND.state();if(st.on&&st.pick===k)SND.stop();else SND.play(k)};deckList.appendChild(r)});
-deckList.insertAdjacentHTML('beforeend','<div class="deck-row soon"><b>Liminal Outliers OST</b><small>Nero\'s tracks from the game. coming soon</small></div>');
-deck.addEventListener('click',e=>e.stopPropagation());
-deckTab.onclick=()=>{deckList.hidden=!deckList.hidden;deckTab.setAttribute('aria-expanded',!deckList.hidden)};
-document.addEventListener('click',()=>{deckList.hidden=true;deckTab.setAttribute('aria-expanded','false')});
-function deckShow(){const s=SND.state();deck.classList.toggle('on',s.on);deck.querySelector('.deck-now').textContent=s.on?'♪ '+(s.pick?SKINS[s.pick]:SKINS[skin]+' (auto)'):'Soundtrack';
-  deckList.querySelectorAll('[data-k]').forEach(r=>r.classList.toggle('cur',s.on&&(r.dataset.k||null)===s.pick))}
-SND.watch(deckShow);deckShow();
+
 
 chat.addEventListener('click',e=>{if(e.target.closest('button'))sfx('menu')});
 function sfx(k){try{SND.fx(k)}catch(e){}}

@@ -117,7 +117,7 @@
     const hide = JSON.parse(JSON.stringify(S.hide));
     const lists = el('div');
     const KINDS = [
-      ['paths', 'path', 'Pages', '/characters', 'The page shows a "resting" card instead of its content.'],
+      ['paths', 'path', 'Pages', '/lab', 'The page shows a "resting" card instead of its content.'],
       ['posts', 'slug', 'Posts', 'the-part-after-/post/', 'The article shows the "resting" card and its cards leave every listing.'],
       ['images', 'match', 'Pictures', 'starchasers/crew- or a full address', 'Every picture whose address contains this text disappears, on every page.'],
     ];
