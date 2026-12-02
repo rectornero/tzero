@@ -352,3 +352,46 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 :root[data-motion="2"] .wip.flip.turning{animation:none}
 .ideas .wip.idea .wip-front{max-width:420px}
 .wip.card{padding:54px 20px}
+
+/* ---------- Page title panel (2 Dec 2026, thread "Upgrade the neglected site pages") ----------
+   The inner pages open the way the homepage does: a deep navy panel with a full picture behind it, the page title on
+   the dark side, and "On this page" rows that jump to the sections (same look as the homepage's "Choose where to start").
+   Pictures are GPT Images already cleared for the site; no code-drawn art. */
+.ptitle-hero{position:relative;z-index:1;padding-block:34px 150px}
+.ptitle{position:relative;display:grid;grid-template-columns:minmax(0,600px);gap:22px;min-height:520px;padding:clamp(22px,3.4vw,40px);border-radius:26px;overflow:hidden;isolation:isolate;background:#13224b;color:#fff;box-shadow:0 30px 60px -36px rgba(10,14,40,.9)}
+.pt-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--pt-pos,70% 40%)}
+.ptitle::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,22,52,.95) 0%,rgba(13,22,52,.86) 36%,rgba(13,22,52,.3) 62%,rgba(13,22,52,0) 78%)}
+.pt-kick{margin:0;font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a}
+.ptitle h1{margin:6px 0 0;font:800 clamp(48px,7.4vw,96px)/.95 var(--display);letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.ptitle h1 em{font-style:normal;color:#ff5a5f}
+.pt-lede{margin:14px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:rgba(255,255,255,.88);max-width:46ch}
+.pt-lede a{color:#fff;text-decoration-color:#ff5a5f;text-underline-offset:3px}
+.pt-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.pt-cta .btn{margin:0;background:var(--red);color:#fff}
+.pt-cta .pt-link{color:#fff;font:600 13px var(--mono);text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:4px}
+.pt-doors{display:grid;gap:8px;align-self:end}
+.pt-h{margin:0 0 2px 4px;font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a}
+.pt-door{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:14px;color:#fff;text-decoration:none;background:rgba(13,22,52,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(251,248,241,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.pt-door:hover,.pt-door:focus-visible{transform:translateX(8px);background:rgba(251,248,241,.16);border-color:rgba(251,248,241,.4)}
+.pt-door:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.pt-th{width:92px;height:58px;border-radius:9px;overflow:hidden;background:#0d1634;display:grid;place-items:center;font:800 20px var(--display);color:#ffd27a}
+.pt-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-door b{display:block;font:800 19px/1.15 var(--display);letter-spacing:-.02em}
+.pt-door small{display:block;font-family:var(--body);font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.8)}
+.pt-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#13224b;font:700 15px var(--display)}
+@media (min-width:980px){
+  .ptitle.pt-split{grid-template-columns:minmax(0,1fr) minmax(0,420px);column-gap:36px;align-items:end}
+  .ptitle.pt-split::after{background:linear-gradient(90deg,rgba(13,22,52,.86) 0%,rgba(13,22,52,.5) 38%,rgba(13,22,52,.1) 58%,rgba(13,22,52,.42) 100%)}
+}
+@media (max-width:760px){
+  .ptitle-hero{padding-block:16px 110px}
+  .ptitle{grid-template-columns:minmax(0,1fr);min-height:0;padding:min(46vw,220px) 14px 14px;border-radius:20px;gap:16px}
+  .pt-bg{height:min(56vw,270px)}
+  .ptitle::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,.1) min(24vw,110px),#13224b min(56vw,270px))}
+  .ptitle h1{font-size:clamp(40px,12vw,58px)}
+  .pt-door{grid-template-columns:60px minmax(0,1fr) auto;gap:10px}
+  .pt-door:hover,.pt-door:focus-visible{transform:none}
+  .pt-th{width:60px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){.pt-door{transition:none}.pt-door:hover{transform:none}}
+:root[data-dark] .ptitle,:root[data-dark] .ptitle h1{color:#fff}
