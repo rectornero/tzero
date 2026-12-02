@@ -401,3 +401,14 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 .ptitle.pt-solo{min-height:420px;align-content:end}
 .ptitle.pt-solo::after{background:linear-gradient(90deg,rgba(13,22,52,.9) 0%,rgba(13,22,52,.62) 40%,rgba(13,22,52,.08) 70%,rgba(13,22,52,0) 100%)}
 @media (max-width:760px){.ptitle.pt-solo{min-height:0}.ptitle.pt-solo::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,.1) min(24vw,110px),#13224b min(56vw,270px))}}
+.pt-kick a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,210,122,.5);text-underline-offset:3px}
+.pt-draft{display:inline-block;margin-left:8px;padding:2px 8px;border:1.5px solid #ff5a5f;border-radius:6px;color:#ff8a8d;font-size:10.5px;letter-spacing:.14em;transform:rotate(-4deg)}
+.pt-door.pt-mini{grid-template-columns:64px minmax(0,1fr) auto;padding:6px 12px 6px 6px;gap:12px;background:rgba(16,28,84,.42);-webkit-backdrop-filter:blur(6px) saturate(1.9);backdrop-filter:blur(6px) saturate(1.9)}
+.pt-mini .pt-th{width:64px;height:40px}
+.pt-mini b{font-size:16px}
+.pt-mini .pt-arrow{width:26px;height:26px;font-size:13px}
+/* the scrapbook's panel sits inside its page column */
+.scrap-title{margin:0 0 34px}
+.scrap-title .scrap-count{justify-content:flex-start;margin-top:18px;max-width:100%;box-sizing:border-box}
+.scrap-title .scrap-stars{flex-wrap:wrap;max-width:100%}
+@media (max-width:760px){.pt-mini .pt-th{width:52px;height:36px}.pt-door.pt-mini{grid-template-columns:52px minmax(0,1fr) auto}}
