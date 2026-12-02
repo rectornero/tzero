@@ -49,9 +49,17 @@
   // eight most written about as tiles, a "new" mark on a game
   // whose newest article is under three weeks old. Games we play now show even before their first article.
   const fresh = r => { const d = r.posts && r.posts[0] && r.posts[0].d; return d && (Date.now() - new Date(d)) < 21 * 864e5 };
+  // the genre frame and tab (Nero, round 4): colour, emblem and short name from games.json genres
+  let GEN = {};
+  const tab = (r) => {
+    const g = GEN[r.genre]; if (!g || !g.color) return null;
+    const t = el('span', 'gtab'); const i = el('img'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.width = i.height = 22; i.decoding = 'async';
+    i.onerror = () => i.remove(); t.append(i, r.tag || g.tag || g.name); return t;
+  };
   const card = (r, big) => {
     const a = el('a', 'pc' + (r.art && noVideo(r.art.src) ? '' : ' no-art')); a.href = '/games/' + r.key; a.dataset.say = 'world';
     if (r.accent) a.style.setProperty('--acc', r.accent);
+    const t = tab(r); if (t) { a.classList.add('gframe'); a.style.setProperty('--gc', GEN[r.genre].color); a.append(t) }
     const src = r.art && noVideo(r.art.src), credit = r.name + ' key art' + (r.art && r.art.credit ? ' · ' + r.art.credit : '');
     if (src) { const i = img('pc-bg', src, credit, credit); if (r.art.pos) i.style.objectPosition = r.art.pos; i.onerror = () => { i.remove(); a.classList.add('no-art') }; a.append(i) }
     const inn = el('span', 'pc-in');
@@ -63,6 +71,7 @@
   if (wp) games.then(G => {
     wp.removeAttribute('aria-busy');
     if (!G || !G.rooms) { const a = el('a', 'go'); a.href = '/games'; a.textContent = 'Open the Games shelf →'; wp.replaceChildren(a); return }
+    (G.genres || []).forEach(g => { GEN[g.key] = g });
     const all = Object.values(G.rooms).filter(r => r.genre && !r.ours);
     const byCount = (a, b) => b.count - a.count;
     const now = all.filter(r => NOW[r.status]).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b));

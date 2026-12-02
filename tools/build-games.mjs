@@ -10,14 +10,17 @@ const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/search.json'), '
 
 // status: playing | paused | left | ended (a service that closed) | making (our own games, in the works).
 // take and status are drafts from the posts themselves until Nero confirms them (draft: true).
+// tag + color (Nero, 2 Dec 2026): each genre's short label and colour, on tags and stripes across the site.
+// The colours pass a colour-blind check as one set (dataviz validator), and white text on each is at least 4.5:1.
+// The emblem is /assets/img/genres/<key>.webp.
 const GENRES = [
-  { key: 'action', name: 'Open-world and action RPGs', blurb: 'Big worlds, real-time fights, characters you collect.' },
-  { key: 'tactics', name: 'Turn-based and tactics RPGs', blurb: 'Teams, turns and grids: games you plan more than you dodge.' },
-  { key: 'cards', name: 'Card games', blurb: 'Decks, packs and the maths of a good hand.' },
-  { key: 'creatures', name: 'Creature battlers', blurb: 'Catch, train, battle.' },
-  { key: 'competitive', name: 'Competitive and strategy', blurb: 'Ranked queues, team fights and mind games.' },
-  { key: 'story', name: 'Story games and visual novels', blurb: 'Games you remember for what happened in them.' },
-  { key: 'rhythm', name: 'Rhythm games', blurb: 'Notes, bands and timing.' },
+  { key: 'action', tag: 'Action RPG', color: '#c8361f', name: 'Open-world and action RPGs', blurb: 'Big worlds, real-time fights, characters you collect.' },
+  { key: 'tactics', tag: 'Tactics RPG', color: '#3a55c4', name: 'Turn-based and tactics RPGs', blurb: 'Teams, turns and grids: games you plan more than you dodge.' },
+  { key: 'cards', tag: 'Card game', color: '#257d36', name: 'Card games', blurb: 'Decks, packs and the maths of a good hand.' },
+  { key: 'creatures', tag: 'Creature battler', color: '#b8327d', name: 'Creature battlers', blurb: 'Catch, train, battle.' },
+  { key: 'competitive', tag: 'Competitive', color: '#b35a0e', name: 'Competitive and strategy', blurb: 'Ranked queues, team fights and mind games.' },
+  { key: 'story', tag: 'Story', color: '#6544bd', name: 'Story games and visual novels', blurb: 'Games you remember for what happened in them.' },
+  { key: 'rhythm', tag: 'Rhythm', color: '#0e7fa6', name: 'Rhythm games', blurb: 'Notes, bands and timing.' },
 ];
 const G = (key, name, genre, o = {}) => ({ key, name, genre, ...o });
 const GAMES = [
@@ -42,13 +45,13 @@ const GAMES = [
   G('pokemon-unite', 'Pokémon UNITE', 'competitive', { art: { src: '/assets/img/games/press/pokemon-unite.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK / TiMi · official site key art", href: 'https://unite.pokemon.com/en-us/' }, maker: 'TiMi / The Pokémon Company', status: 'ended', accent: '#f08a2c', match: /pokémon unite|pokemon unite|unite\b/i, start: 'pokemon-unite-is-ending', take: 'Nero\'s ranked home for years, now closing. What it got right, and what it didn\'t have to do.' }),
   G('overwatch', 'Overwatch', 'competitive', { art: { src: '/assets/img/games/press/overwatch.webp', credit: "© Blizzard Entertainment · Steam store key art", href: 'https://store.steampowered.com/app/2357570/' }, maker: 'Blizzard', status: 'left', accent: '#f49b2a', match: /overwatch/i, start: 'overwatch-heroes-ux', take: 'Hero design read as UX, from the journal\'s first year.' }),
   G('beyblade-x', 'Beyblade X', 'competitive', { art: { src: '/assets/img/games/press/beyblade-x.webp', credit: "© Takara Tomy / Bandai Namco · BEYBLADE X XONE Steam store key art", href: 'https://store.steampowered.com/app/3023070/' }, maker: 'Takara Tomy', status: 'left', accent: '#3fa0e0', match: /beyblade/i, take: 'Spinning tops, taken seriously.' }),
-  G('overgame', 'Overgame', 'competitive', { maker: 'Artache', ours: true, status: 'making', accent: '#ff3b4e', world: 'overgame', home: '/posts/worlds/overgame', art: { src: '/assets/img/games/ovg-ranking.webp', credit: 'Artache' }, take: 'Our social strategy game: everyone sees your Zone, no one sees your deals.' }),
+  G('overgame', 'Overgame', 'competitive', { tag: 'Strategy', maker: 'Artache', ours: true, status: 'making', accent: '#ff3b4e', world: 'overgame', home: '/posts/worlds/overgame', art: { src: '/assets/img/games/ovg-ranking.webp', credit: 'Artache' }, take: 'Our social strategy game: everyone sees your Zone, no one sees your deals.' }),
   G('persona-5', 'Persona 5', 'story', { art: { src: '/assets/img/games/press/persona-5.webp', credit: "© ATLUS / SEGA · Persona 5 Royal Steam store key art", href: 'https://store.steampowered.com/app/1687950/' }, maker: 'Atlus', status: 'left', accent: '#d7182a', match: /persona 5/i, take: 'Tokyo, identity and consulting firms: where the journal began in 2017.' }),
   G('nier-automata', 'NieR:Automata', 'story', { art: { src: '/assets/img/games/press/nier-automata.webp', credit: "© Square Enix · Steam store key art", href: 'https://store.steampowered.com/app/524220/' }, maker: 'PlatinumGames / Square Enix', status: 'left', accent: '#bdb49a', match: /nier/i, take: 'A review from 2017.' }),
   G('ratchet-and-clank', 'Ratchet & Clank (2016)', 'story', { art: { src: '/assets/img/games/press/ratchet-and-clank.webp', credit: "© Sony Interactive Entertainment / Insomniac Games · PlayStation.com key art", href: 'https://www.playstation.com/en-us/games/ratchet-and-clank/' }, maker: 'Insomniac Games', status: 'left', accent: '#e07a2c', match: /ratchet/i, take: 'A remake that respects your time.' }),
   G('zelda-ocarina-of-time', 'The Legend of Zelda: Ocarina of Time', 'story', { art: { src: '/assets/img/games/press/zelda-ocarina-of-time.webp', credit: "© Nintendo · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/' }, maker: 'Nintendo', status: 'playing', accent: '#5fae6a', slugs: ['ocarina-of-time-is-back-and-safe-is-fine'], take: 'Back on Switch 2, and "safe" is fine.' }),
-  G('liminal-outliers', 'Liminal Outliers', 'story', { maker: 'Artache', ours: true, status: 'making', accent: '#4f8a8f', world: 'liminal-outliers', home: '/posts/worlds/liminal-outliers', art: { src: '/assets/img/games/lmo-sea-fence.webp', credit: 'Artache' }, take: 'Our mystery visual novel: a white block of flats by the sea.' }),
-  G('deadend', 'DeadenD', 'story', { maker: 'Artache', ours: true, status: 'making', accent: '#ffb347', world: 'deadend', home: '/posts/worlds/deadend', art: { src: '/assets/img/games/ded-wordmark.webp', credit: 'Artache', fit: 'contain', bg: '#1d1630' }, take: 'Our noir visual novel, in the works since 2018.' }),
+  G('liminal-outliers', 'Liminal Outliers', 'story', { tag: 'Visual novel', maker: 'Artache', ours: true, status: 'making', accent: '#4f8a8f', world: 'liminal-outliers', home: '/posts/worlds/liminal-outliers', art: { src: '/assets/img/games/lmo-sea-fence.webp', credit: 'Artache' }, take: 'Our mystery visual novel: a white block of flats by the sea.' }),
+  G('deadend', 'DeadenD', 'story', { tag: 'Visual novel', maker: 'Artache', ours: true, status: 'making', accent: '#ffb347', world: 'deadend', home: '/posts/worlds/deadend', art: { src: '/assets/img/games/ded-wordmark.webp', credit: 'Artache', fit: 'contain', bg: '#1d1630' }, take: 'Our noir visual novel, in the works since 2018.' }),
   // Nero's playing list, 2 Dec 2026 (key art LIC-041, official sources only)
   G('007-first-light', '007 First Light', 'action', { art: { src: '/assets/img/games/press/007-first-light.webp', credit: "© IO Interactive · 007 and related James Bond trademarks © Danjaq / MGM · Steam store key art", href: 'https://store.steampowered.com/app/3768760/', pos: '74% 40%' }, maker: 'IO Interactive', status: 'playing', accent: '#c9a24a', match: /007 first light/i, take: 'A young Bond, before the number.' }),
   G('omori', 'OMORI', 'story', { art: { src: '/assets/img/games/press/omori.webp', credit: "© OMOCAT · Steam store key art", href: 'https://store.steampowered.com/app/1150690/' }, maker: 'OMOCAT', status: 'playing', accent: '#8f8f8f', match: /\bomori\b/i, take: 'A quiet, strange RPG about a boy and his friends.' }),

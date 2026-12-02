@@ -118,11 +118,16 @@
 .og-lead .pc-in b{font-size:clamp(26px,3vw,40px)}
 .og-lead .pc-in>span{font-size:15.5px}
 .og .pc-bg{object-position:50% 22%}
-/* the genre, readable at a glance (round 3): one colour and one icon per kind of game, top left of every card */
-.genre{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:99px;font:700 13.5px var(--display);color:#fff;background:var(--gc);box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
-.genre svg{width:20px;height:20px;flex:none}
-.og-lead .genre{font-size:15px;padding:7px 14px 7px 9px}
-.g-rpg{--gc:#d7182a}.g-vn{--gc:#6a4bc4}.g-strat{--gc:#c86a12}.g-card{--gc:#1a7fa6}
+/* the genre frame (Nero, round 4): the card is framed in its genre's colour and the genre tab is set into the
+   top-right corner, joined to the frame by two small curves. Colours and emblems come from games.json genres. */
+.gframe::before{content:"";position:absolute;inset:0;z-index:3;border:4px solid var(--gc);border-radius:inherit;pointer-events:none}
+.gtab{position:absolute;top:0;right:0;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:5px 13px 7px 8px;border-radius:0 0 0 14px;background:var(--gc);color:#fff;font:700 13px/1 var(--display);letter-spacing:.01em;white-space:nowrap}
+.gtab img{width:24px;height:24px;flex:none;display:block;border-radius:50%;background:#fff8ec}
+.gtab::before,.gtab::after{content:"";position:absolute;width:12px;height:12px;background:radial-gradient(circle at 0 100%,transparent 11.5px,var(--gc) 12px)}
+.gtab::before{left:-12px;top:4px}
+.gtab::after{right:4px;bottom:-12px}
+.og-lead .gtab{font-size:15px;padding:7px 16px 9px 10px}.og-lead .gtab img{width:26px;height:26px}
+.tiles .gtab{font-size:12px;padding:4px 11px 6px 7px}.tiles .gtab img{width:18px;height:18px}
 .og .pc-in small{font:600 12.5px var(--mono);letter-spacing:.02em;color:#ffd27a;text-transform:none}
 
 /* 5. games we play: posters for what's playing now, tiles for the rest, a "new" mark where an article just landed */
@@ -145,11 +150,11 @@
 .shelf-credit{margin:2px 0 0;font-size:11.5px;color:var(--soft)}
 /* the Latest stripe: one full-width moving band (round 3). Label and "All posts" stay put, the articles roll between. */
 .ticker{position:relative;z-index:1;display:grid;padding:0;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;margin-top:clamp(30px,4vw,48px);background:#13224b;color:#fbf8f1;box-shadow:0 18px 40px -30px rgba(10,14,40,.9)}
-.tk-h{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:0 22px 0 max(16px,calc((100vw - 1068px)/2));background:var(--red);font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.tk-h::after{content:"";position:absolute;right:-14px;top:0;bottom:0;width:14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);z-index:2}
-.tk-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:tkblink 1.6s ease-in-out infinite}
+/* round 4: no red block (it pulled the eye); a quiet label at the very left, the articles run across the full width */
+.tk-h{position:relative;z-index:2;display:flex;align-items:center;gap:9px;margin:0;padding:0 18px 0 max(16px,env(safe-area-inset-left,0px));font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a;border-right:1px solid rgba(251,248,241,.14)}
+.tk-dot{width:7px;height:7px;border-radius:50%;background:#ff6b6b;animation:tkblink 1.6s ease-in-out infinite}
 @keyframes tkblink{50%{opacity:.25}}
-.tk-view{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tk-view{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .tk-track{display:flex;width:max-content;animation:tkroll var(--tk-dur,60s) linear infinite}
 .ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
 @keyframes tkroll{to{transform:translateX(-50%)}}
@@ -157,24 +162,24 @@
 .tk-item:hover .tk-t,.tk-item:focus-visible .tk-t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
 .tk-item:focus-visible{outline:2px solid #ffd27a;outline-offset:-4px}
 .tk-code{font:700 11.5px var(--mono);font-style:normal;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:rgba(251,248,241,.14);color:#ffd27a}
-.tk-item.pick .tk-code{background:var(--red);color:#fff}
+.tk-item.pick .tk-code{background:#ffd27a;color:#13224b}
 .tk-t{font-weight:600}
 .tk-d{font:13px var(--mono);color:#9fb3d6}
-.tk-all{display:flex;align-items:center;gap:8px;padding:0 max(16px,calc((100vw - 1068px)/2)) 0 22px;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap;border-left:1px solid rgba(251,248,241,.14)}
+.tk-all{display:flex;align-items:center;gap:8px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 18px;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap;border-left:1px solid rgba(251,248,241,.14)}
 .tk-all:hover{color:#fff}
 /* still: a row you can scroll, no copy */
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-copy{display:none}.tk-view{overflow-x:auto}.tk-dot{animation:none}}
 :root[data-motion="2"] .tk-track{animation:none}:root[data-motion="2"] .tk-copy{display:none}:root[data-motion="2"] .tk-view{overflow-x:auto}:root[data-motion="2"] .tk-dot{animation:none}
 
 /* 6. continue reading (unchanged colours) and three equal extras */
-.story-strip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;margin-top:clamp(30px,4vw,48px);padding:16px 26px 16px 16px;border-radius:99px;background:#13224b;color:#fff;overflow:hidden;transition:transform .25s}
+.story-strip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;align-content:center;margin-top:clamp(30px,4vw,48px);padding:16px 26px 16px 16px;border-radius:99px;background:#13224b;color:#fff;overflow:hidden;transition:transform .25s}
 .story-strip:hover{transform:translateY(-2px)}
-.ss-pic{grid-row:1/3;width:104px;height:68px;border-radius:99px 14px 14px 99px;object-fit:cover;display:block;background:#0b1430;color:transparent;font-size:0;overflow:hidden}
-.story-strip .tk{grid-row:span 2;grid-column:2;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd27a}
-.story-strip b{grid-column:3;font:700 20px/1.2 var(--display)}
-.story-strip .ss-txt{grid-column:3;font-size:14px;color:#cfe0f5;line-height:1.4}
-.story-strip .go{grid-column:4;grid-row:1/3;margin:0;padding:0;background:none;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap}
-.story-strip.resume::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--done,0%);background:#ffd27a}
+.ss-pic{grid-row:1/3;align-self:center;width:104px;height:68px;border-radius:14px;object-fit:cover;display:block;background:#0b1430;color:transparent;font-size:0;overflow:hidden}
+.story-strip .tk{grid-row:1/3;align-self:center;grid-column:2;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd27a}
+.story-strip b{grid-column:3;align-self:end;font:700 20px/1.2 var(--display)}
+.story-strip .ss-txt{grid-column:3;align-self:start;font-size:14px;color:#cfe0f5;line-height:1.4}
+.story-strip .go{grid-column:4;grid-row:1/3;align-self:center;margin:0;padding:0;background:none;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap}
+.story-strip.resume::before{content:"";position:absolute;left:28px;right:28px;bottom:7px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ffd27a var(--done,0%),rgba(251,248,241,.16) var(--done,0%))}
 .extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:16px 8px}
 .extras .pc{min-height:180px}
 .pc-stickers{background:radial-gradient(circle at 70% 30%,#ffe1e4,#fbe9c9 60%,#f6d2a8)}
@@ -228,9 +233,9 @@
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .tiles .pc{aspect-ratio:4/3}.tiles .pc-in b{font-size:16.5px}
   .ticker{grid-template-columns:auto minmax(0,1fr)}.tk-all{display:none}
-  .tk-h{padding:0 16px;font-size:12px;letter-spacing:.1em}
+  .tk-h{padding:0 12px;font-size:11px;letter-spacing:.1em}
   .tk-item{padding:14px 20px;font-size:15px}
-  .genre{top:10px;left:10px;font-size:12px;padding:5px 10px 5px 7px}.genre svg{width:16px;height:16px}
+  .gtab{font-size:11.5px;padding:4px 10px 6px 6px}.gtab img{width:17px;height:17px}
 }
 @media (prefers-reduced-motion:reduce){.pc,.pc-bg,.menu .door{transition:none}.menu .door:hover,.menu .door:focus-visible{transform:none}}
 :root[data-motion="2"] .pt-window i{animation:none}

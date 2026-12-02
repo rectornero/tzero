@@ -40,13 +40,37 @@
     }
     return f;
   }
+  // Genre look (Nero, 2 Dec 2026): each genre has a colour and a GPT-drawn emblem (games.json genres, /assets/img/genres/)
+  const emblem = (g, cls) => { const i = el('img', cls || 'gm-emblem'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.decoding = 'async'; i.onerror = () => i.remove(); return i };
+  // The Freedom meter's nine criteria as a radar next to the score (Nero, 2 Dec 2026: "a little round chart"; stars are for fun,
+  // not freedom, and the method itself is being reworked in its own thread)
+  const SHORT = { F1: 'Paid randomness', F2: 'Open odds', F3: 'Cost', F4: 'Free path', F5: 'No clock', F6: 'Power creep', F7: 'Dailies', F8: 'Your control', F9: 'Safeguards' };
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e };
+  function radar(crit, big) {
+    const n = crit.length, R = big ? 92 : 30, pad = big ? 74 : 3, W = (R + pad) * 2, c = W / 2;
+    const pt = (i, v) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / n, rr = R * v / 5; return [c + rr * Math.cos(ang), c + rr * Math.sin(ang)] };
+    const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + W, class: 'gm-radar' + (big ? ' big' : ''), role: 'img' });
+    svg.setAttribute('aria-label', 'Freedom meter by criterion: ' + crit.map(k => (SHORT[k.id] || k.name) + ' ' + k.score + ' of 5').join(', '));
+    [5, 2.5].forEach(v => svg.append(sv('polygon', { class: 'ring', points: crit.map((_, i) => pt(i, v).join(',')).join(' ') })));
+    crit.forEach((_, i) => { const [x, y] = pt(i, 5); svg.append(sv('line', { class: 'spoke', x1: c, y1: c, x2: x, y2: y })) });
+    svg.append(sv('polygon', { class: 'shape', points: crit.map((k, i) => pt(i, Math.max(.25, k.score)).join(',')).join(' ') }));
+    if (big) crit.forEach((k, i) => {
+      const [x, y] = pt(i, Math.max(.25, k.score)), d = sv('circle', { class: 'dot', cx: x, cy: y, r: 4.5 });
+      const t = sv('title', {}); t.textContent = (SHORT[k.id] || k.name) + ': ' + k.score + ' of 5'; d.append(t); svg.append(d);
+      const [lx, ly] = pt(i, 6.15), lab = sv('text', { class: 'lab', x: lx, y: ly + 4, 'text-anchor': Math.abs(lx - c) < 8 ? 'middle' : lx < c ? 'end' : 'start' });
+      lab.textContent = SHORT[k.id] || k.name; svg.append(lab);
+    });
+    return svg;
+  }
   function meter(r, ng, big) {
     const m = ng.meter, box = el('div', 'gm-meter' + (big ? ' big' : ''));
     if (big) box.id = 'meter'; // "Then and now" notes on old articles link to /games/<key>#meter
     box.append(el('span', 'gm-label', 'Freedom meter' + (big && m && m.asOf ? ' · ' + month(m.asOf) : '')));
     if (m && m.score != null) {
-      const bar = el('span', 'gm-bar'); bar.style.setProperty('--v', Math.max(0, Math.min(100, +m.score)));
-      box.append(bar, el('b', '', m.score + '/100'));
+      const sc = el('span', 'gm-score'); sc.append(el('b', '', String(m.score)), el('small', '', '/100'));
+      if (m.criteria && m.criteria.length > 2) box.append(radar(m.criteria, big));
+      box.append(sc);
       if (big) {
         if (m.version) box.append(el('p', 'gm-ver', 'Read on version ' + m.version));
         if (m.good) { const p = el('p', 'gm-good'); p.append(el('b', '', 'What it does right. '), m.good); box.append(p) }
@@ -81,8 +105,10 @@
     return box;
   }
 
-  function card(r, ng) {
-    const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
+  function card(r, ng, g) {
+    // our own games are the highlighted ones: inverted, on a quiet blue (Nero, 2 Dec 2026, as on the old Wix shelf)
+    const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
+    if (g && g.color) c.style.setProperty('--gc', g.color);
     c.append(art(r));
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
@@ -103,7 +129,7 @@
     head.parentNode.hidden = false;
     head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
-    G.genres.forEach(g => jump.append(a('#' + g.key, '', g.name)));
+    G.genres.forEach(g => { const j = a('#' + g.key, '', ''); if (g.color) j.style.setProperty('--gc', g.color); j.append(emblem(g, 'gm-jemb'), g.name); jump.append(j) });
     jump.append(a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
     const parts = [];
@@ -111,9 +137,11 @@
     G.genres.forEach(g => {
       const rooms = Object.values(G.rooms).filter(r => r.genre === g.key).sort((x, y) => (y.count - x.count) || x.name.localeCompare(y.name));
       if (!rooms.length) return;
-      const s = el('section', 'gm-genre'); s.id = g.key;
-      const h = el('div', 'gm-gh'); h.append(el('h2', '', g.name), el('p', '', g.blurb), el('span', 'gm-n', plural(rooms.length, 'game')));
-      const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3); rooms.forEach(r => grid.append(card(r, NG[r.key] || {})));
+      const s = el('section', 'gm-genre'); s.id = g.key; if (g.color) s.style.setProperty('--gc', g.color);
+      // the genre stripe: its colour and emblem, then the name, the line and the count
+      const h = el('div', 'gm-gh'), tx = el('div', 'gm-ght'); tx.append(el('h2', '', g.name), el('p', '', g.blurb));
+      h.append(emblem(g), tx, el('span', 'gm-n', plural(rooms.length, 'game')));
+      const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3); rooms.forEach(r => grid.append(card(r, NG[r.key] || {}, g)));
       s.append(h, grid); parts.push(s);
     });
     const sh = el('section', 'gm-shelves'); sh.id = 'shelves';
@@ -148,6 +176,7 @@
     const posts = r.posts.map(post);
     const g = G.genres.find(x => x.key === r.genre);
     const wrap = el('div', 'gm-room' + (r.ours ? ' ours' : '')); wrap.style.setProperty('--acc', r.accent || 'var(--red)');
+    if (g && g.color) wrap.style.setProperty('--gc', g.color);
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
     crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', r.name));
     const head = el('div', 'gm-roomhead');
@@ -155,7 +184,7 @@
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
-    if (g) top.append(a('/games#' + g.key, 'gm-genre-link', g.name));
+    if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));
     const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); info.append(st);
