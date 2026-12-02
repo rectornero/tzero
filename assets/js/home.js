@@ -1,34 +1,15 @@
 /* The front page, polished 29 Nov 2026 (Nero: the studio page, studio games and games we play matter most; news
    shouldn't be central; nothing should switch the interface on hover). The headings, texts and our five games are
-   static HTML in index.html. This file only adds: the opening (T-3 countdown once per visit), the masthead lean,
-   the search button, the Ø (opens the atlas), the "Games we play" shelf from /assets/games.json, "What's new" as a
-   small dated changelog (WIX.latest, Nero's pick from /admin/site first), continue reading and the sticker count.
-   Nothing here previews a world or loops on its own. */
+   static HTML in index.html. This file only adds: the masthead lean,
+   the search button, the Ø (opens the atlas), the "Games we play" shelf from /assets/games.json, the moving
+   "Latest" stripe (WIX.latest, Nero's pick from /admin/site first), continue reading and the sticker count.
+   Nothing here previews a world; the only loop is the stripe's CSS animation. */
 (() => {
   const $ = id => document.getElementById(id);
   const root = document.documentElement, body = document.body;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === '2';
   const W = window.TZW, open = $('open');
-
-  /* ---------- the opening: T-3, T-2, T-1, zero (once per visit, skippable) ---------- */
-  let seen = false; try { seen = sessionStorage.getItem('tz-intro') === '1'; sessionStorage.setItem('tz-intro', '1') } catch (e) {}
-  if (!seen && !calm() && !location.hash) {
-    const cd = $('countdown'), b = cd && cd.querySelector('b');
-    let i = 3, timer;
-    const land = () => {
-      clearTimeout(timer); removeEventListener('keydown', land); open.removeEventListener('pointerdown', land);
-      body.classList.remove('intro'); body.classList.add('landing');
-      setTimeout(() => body.classList.remove('landing'), 1700);
-    };
-    const tick = () => {
-      if (!b || i === 0) return land();
-      b.textContent = 'T-' + i; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
-      i--; timer = setTimeout(tick, 380);
-    };
-    body.classList.add('intro'); tick();
-    addEventListener('keydown', land); open.addEventListener('pointerdown', land);
-  }
 
   /* ---------- the masthead leans a little toward the cursor (one rAF per move, off when calm) ---------- */
   const mark = document.querySelector('.mark');
@@ -64,7 +45,8 @@
     i.onerror = () => i.replaceWith(slotBox(cls, 'missing'));
     return i;
   };
-  // Picture cards (Nero, 2 Dec 2026): what's playing now as posters, the rest as small tiles, a "new" mark on a game
+  // Picture cards (Nero, 2 Dec 2026; bigger for readability, round 3): what's playing now as wide posters, the
+  // eight most written about as tiles, a "new" mark on a game
   // whose newest article is under three weeks old. Games we play now show even before their first article.
   const fresh = r => { const d = r.posts && r.posts[0] && r.posts[0].d; return d && (Date.now() - new Date(d)) < 21 * 864e5 };
   const card = (r, big) => {
@@ -84,7 +66,7 @@
     const all = Object.values(G.rooms).filter(r => r.genre && !r.ours);
     const byCount = (a, b) => b.count - a.count;
     const now = all.filter(r => NOW[r.status]).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b));
-    const before = all.filter(r => !NOW[r.status] && r.count).sort(byCount).slice(0, 10);
+    const before = all.filter(r => !NOW[r.status] && r.count).sort(byCount).slice(0, 8);
     const out = [];
     if (now.length) { const p = el('div', 'posters'); p.append(...now.map(r => card(r, true))); out.push(el('p', 'shelf-h', 'Playing now'), p) }
     if (before.length) { const t = el('div', 'tiles'); t.append(...before.map(r => card(r, false))); out.push(el('p', 'shelf-h', 'Played and written about'), t) }
@@ -93,21 +75,32 @@
     const link = document.querySelector('#we-play .band-h > a'); if (link && all.length) link.textContent = 'All ' + all.length + ' games →';
   });
 
-  /* ---------- what's new: the newest articles as a small dated changelog ---------- */
+  /* ---------- latest: the newest articles on a moving stripe (Nero, 2 Dec 2026: "bring back the stripe that moves") ----------
+     A CSS transform loop on one track, written once; it pauses on hover and keyboard focus, and stands still (a row you
+     can scroll) for reduced motion or Motion: Still. The copy that makes the loop seamless is hidden from readers. */
   const rows = $('latest-rows');
   const worldOf = p => (W ? W.of(p) : '') || 'tzero';
   const code = k => (W ? W.info(k).code : '') || 'TZ0';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = d => { const t = d && new Date(d); return t && !isNaN(t) ? t.getDate() + ' ' + MON[t.getMonth()] : '' };
   const say = (a, p) => { try { if (window.WIX && p.categoryIds) a.dataset.say = WIX.lineKey(p) } catch (e) {} };
-  function entry(p, i) {
-    const f = document.createDocumentFragment(); if (i) f.append(el('span', 'sep', '·'));
-    const a = el('a', p.pinned ? 'pick' : '', p.title); a.href = p.href || '/post/' + p.slug;
-    if (!p.pinned) { a.dataset.w = worldOf(p); say(a, p) }
-    f.append(a); return f;
+  function entry(p) {
+    const a = el('a', 'tk-item' + (p.pinned ? ' pick' : '')); a.href = p.href || '/post/' + p.slug;
+    if (p.pinned) a.append(el('i', 'tk-code', '★ Pick'));
+    else { const w = worldOf(p); a.dataset.w = w; say(a, p); a.append(el('i', 'tk-code', code(w))) }
+    a.append(el('span', 'tk-t', p.title));
+    const d = day(p.firstPublishedDate || p.d); if (d) a.append(el('time', 'tk-d', d));
+    return a;
   }
   let list = [];
-  const draw = () => { if (!rows) return; rows.replaceChildren(...list.slice(0, 4).map(entry)); rows.removeAttribute('aria-busy') };
+  const draw = () => {
+    if (!rows) return;
+    const items = list.slice(0, 8).map(entry);
+    const copy = items.map(a => { const c = a.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); c.classList.add('tk-copy'); return c });
+    rows.replaceChildren(...items, ...copy); rows.removeAttribute('aria-busy');
+    // about 55 px a second, whatever the number of articles
+    requestAnimationFrame(() => rows.style.setProperty('--tk-dur', Math.max(24, Math.round(rows.scrollWidth / 2 / 55)) + 's'));
+  };
   // "Nero's pick": set on the site desk (/admin/site, window.TZSITE from scene.js); it goes first in the log
   function pinPick() {
     if (!window.TZSITE) return;
@@ -120,12 +113,12 @@
   const fill = posts => { list = posts.slice(); draw(); pinPick() };
   const fallback = () => index.then(idx => {
     // the nightly build didn't answer: the newest articles from the site's own index
-    const l = idx.filter(r => r.w !== 'archive').sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 6)
+    const l = idx.filter(r => r.w !== 'archive').sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 8)
       .map(r => ({ slug: r.s, title: r.t, c: r.c, d: r.d, world: r.w || undefined }));
-    if (!l.length) { if (rows) { const a = el('a', '', 'The newest articles are on the journal'); a.href = '/posts'; rows.replaceChildren(a); rows.removeAttribute('aria-busy') } return }
+    if (!l.length) { if (rows) { const a = el('a', 'tk-item', 'The newest articles are on the journal'); a.href = '/posts'; rows.replaceChildren(a); rows.removeAttribute('aria-busy') } return }
     fill(l);
   });
-  if (window.WIX) WIX.latest(6).then(posts => { if (!posts.length) throw new Error('empty'); fill(posts) }).catch(fallback);
+  if (window.WIX) WIX.latest(8).then(posts => { if (!posts.length) throw new Error('empty'); fill(posts) }).catch(fallback);
   else fallback();
 
   /* ---------- continue reading, and the sticker count ---------- */

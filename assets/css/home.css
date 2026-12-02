@@ -1,8 +1,8 @@
-/* Homepage, polished 29 Nov 2026 (Nero: "unorderly, hard to tell what really matters"). One order, top to bottom:
-   the masthead with three doors, 01 the studio, 02 our games, 03 games we play, then the journal as a compact list
-   and three small extras. One card style, one heading style, no ticker, no carousel, and nothing on the page
-   changes the page's look when you hover it. The 11 Nov version is archived in
-   /mnt/project-files/main-site-design/drafts/homepage-before-polish-2026-11-29/.
+/* Homepage, round 3 of Nero's review (2 Dec 2026): the games are the core, the studio comes after them. Top to bottom:
+   the masthead with the title-menu doors (01 our games, 02 games we play, 03 the studio), our games with a genre on
+   every card, the shelf, the moving Latest stripe, the studio badge, continue reading and three extras. No countdown,
+   no sound, and nothing on the page changes the page's look when you hover it. Older versions are archived in
+   /mnt/project-files/main-site-design/drafts/.
    Everything animated here is transform/opacity only, and stops for reduced motion and Motion: Still. */
 
 /* ---------- the opening: masthead + three doors ---------- */
@@ -11,7 +11,7 @@
 .open-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 80% at 22% 50%,color-mix(in srgb,var(--sun) 70%,transparent),transparent 70%)}
 [data-skin=thread] .open-veil{background:linear-gradient(180deg,rgba(251,248,241,.92),rgba(251,248,241,.78) 70%,rgba(251,248,241,.55))}
 :root[data-dark] .open-veil{background:radial-gradient(70% 80% at 22% 50%,color-mix(in srgb,var(--sun) 75%,transparent),transparent 72%)}
-.open-in{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(18px,3vw,30px);padding-block:clamp(22px,4vh,44px) clamp(22px,4vh,40px)}
+.open-in{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;gap:clamp(18px,3vw,30px);padding-block:clamp(22px,4vh,44px) clamp(22px,4vh,40px)}
 
 .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
 .mark{display:flex;align-items:center;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(58px,8vw,124px);line-height:.84;letter-spacing:-.06em;color:var(--page-ink);user-select:none}
@@ -35,19 +35,6 @@
 .os-ph{flex:1;color:#47648c}.os-ph b{color:#13224b}
 .open-search kbd{font:12px "Geist Mono",monospace;padding:2px 8px;border-radius:6px;border:1px solid #c9d3e3;color:#47648c}
 
-/* the intro: T-3, T-2, T-1, then the mark lands (first visit of a session only) */
-.countdown{position:absolute;inset:0;z-index:5;display:none;place-items:center;pointer-events:none}
-.countdown b{font:800 clamp(80px,18vw,260px) var(--display);color:var(--red);letter-spacing:-.05em;animation:cd .45s cubic-bezier(.2,.7,.2,1) both}
-@keyframes cd{0%{transform:scale(1.6);opacity:0;filter:blur(8px)}40%{opacity:1;filter:none}100%{transform:scale(.9);opacity:.95}}
-.intro .countdown{display:grid}
-.intro .open-in{opacity:0}
-.landing .open-in{animation:fadein .5s both}
-.landing .mark .l,.landing .portal{animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
-.landing .mark .l:nth-child(2){animation-delay:.06s}.landing .mark .l:nth-child(3){animation-delay:.12s}.landing .mark .l:nth-child(4){animation-delay:.18s}.landing .portal{animation-delay:.28s}
-@keyframes drop{from{transform:translate3d(0,-.5em,0) rotate(-8deg);opacity:0}}
-.landing .mast-side,.landing .doors{animation:rise .6s .35s cubic-bezier(.2,.7,.2,1) both}
-.landing .doors{animation-delay:.5s}
-@keyframes rise{from{transform:translateY(18px);opacity:0}}
 
 /* ---------- round 2 (Nero's review, 2 Dec 2026): pictures are the cards. One card style for the whole page: the picture
    fills the card, the words sit on a dark fade at the bottom, one button. The thread background runs behind the whole
@@ -62,12 +49,12 @@
 
 /* the shared picture card */
 .pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;background:#13224b;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.pc-bg,.door-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.pc::after,.door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,52,0) 28%,rgba(13,22,52,.62) 58%,rgba(13,22,52,.94))}
+.pc-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,52,0) 28%,rgba(13,22,52,.62) 58%,rgba(13,22,52,.94))}
 .pc:hover,.pc:focus-visible{transform:translateY(-3px);box-shadow:0 26px 46px -26px rgba(10,14,40,.85)}
 .pc:hover .pc-bg,.pc:focus-visible .pc-bg{transform:scale(1.04)}
-.pc:focus-visible,.door:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.pc-in,.door-in{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
+.pc:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pc-in{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px}
 .pc-in small,.door .dn{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffd27a}
 .pc-in b{font:800 clamp(19px,1.9vw,24px)/1.08 var(--display);letter-spacing:-.02em}
 .pc-in>span,.door .dd{font-family:var(--body)}
@@ -75,19 +62,29 @@
 .go{align-self:flex-start;margin-top:8px;padding:7px 14px;border-radius:99px;background:#fff;color:#13224b;font:600 13px var(--display)}
 .go.red{background:var(--red);color:#fff}
 
-/* 1. the three doors, fanned like a hand of cards: our games in the middle, raised */
-.doors.fan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr);align-items:end;gap:14px;padding-top:6px}
-.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;background:#13224b;box-shadow:0 26px 50px -30px rgba(10,14,40,.85);transition:transform .45s cubic-bezier(.2,.8,.2,1.1),box-shadow .45s}
-.door.d-studio{transform:rotate(-2.5deg) translateY(10px);transform-origin:100% 100%}
-.door.d-play{transform:rotate(2.5deg) translateY(10px);transform-origin:0 100%}
-.door.d-ours{min-height:370px;z-index:2;box-shadow:0 34px 60px -30px rgba(10,14,40,.9)}
-.door:hover,.door:focus-visible{transform:translateY(-8px) rotate(0);z-index:3}
-.door:hover .door-bg,.door:hover .door-slices img{transform:scale(1.05)}
-.door b{font:800 clamp(22px,2.3vw,32px)/1.04 var(--display);letter-spacing:-.03em}
-.door.d-ours b{font-size:clamp(26px,2.8vw,40px)}
-.door .dd{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.88)}
-.door-slices{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#0d1634}
-.door-slices img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+/* 1. the three doors as a game's title menu (round 3: the fanned hand read as unorderly). The Starchasers cast is the
+   screen, three menu rows sit on the left, games first. The red cursor marks the row under the pointer or keyboard;
+   nothing else on the page changes. */
+.doors.menu{position:relative;display:grid;grid-template-columns:minmax(0,560px);align-content:center;gap:10px;min-height:440px;padding:30px;border-radius:26px;overflow:hidden;isolation:isolate;background:#13224b;box-shadow:0 30px 60px -36px rgba(10,14,40,.9)}
+.menu-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+.doors.menu::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,22,52,.94) 0%,rgba(13,22,52,.8) 34%,rgba(13,22,52,.25) 58%,rgba(13,22,52,0) 72%)}
+.menu-h{margin:0 0 4px 4px;font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a}
+.menu .door{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 16px 10px 10px;border-radius:16px;color:#fff;background:rgba(251,248,241,.07);border:1px solid rgba(251,248,241,.14);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.menu .door::before{content:"";position:absolute;left:-22px;top:50%;width:0;height:0;border:9px solid transparent;border-left:12px solid var(--red);transform:translateY(-50%);opacity:0;transition:opacity .2s,left .3s}
+.menu .door:hover,.menu .door:focus-visible{transform:translateX(10px);background:rgba(251,248,241,.16);border-color:rgba(251,248,241,.4)}
+.menu .door:hover::before,.menu .door:focus-visible::before{opacity:1;left:-24px}
+.menu .door:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.door-th{position:relative;width:120px;height:76px;border-radius:11px;overflow:hidden;background:#0d1634;display:block}
+.door-th img{width:100%;height:100%;object-fit:cover;display:block}
+.door-th.logo img{object-fit:contain;padding:10px}
+.door-th.quad{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.menu .door-in{display:flex;flex-direction:column;gap:2px;padding:0}
+.menu .door b{font:800 22px/1.1 var(--display);letter-spacing:-.02em}
+.menu .door .dd{font-size:14px;line-height:1.35;color:rgba(255,255,255,.85)}
+.menu .door.d-ours b{font-size:27px}
+.menu .door.d-ours .door-th{height:88px}
+.door-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#13224b;font:700 17px var(--display)}
+.d-ours .door-arrow{background:var(--red);color:#fff}
 
 /* 2. the studio: one badge with the Artache logo and one button. The navy lets the studio picture through. */
 .badge{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:20px 40px;padding:clamp(24px,3.4vw,40px);border-radius:32px;overflow:hidden;isolation:isolate;color:#fbf8f1}
@@ -95,9 +92,11 @@
 .badge::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(19,34,75,.84) 0%,rgba(19,34,75,.66) 55%,rgba(19,34,75,.5) 100%)}
 .badge-logo{margin:0}.badge-logo img{display:block;width:100%;max-width:480px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
 .badge-lede{margin:0 0 14px;font-size:clamp(17px,1.5vw,19px);line-height:1.45;max-width:38ch}
-.badge-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.badge-facts span{font:13px var(--mono);border:1px solid rgba(251,248,241,.35);border-radius:99px;padding:4px 11px;background:rgba(19,34,75,.35)}
-.badge-facts b{font-weight:600}
+/* two plain facts, each with its own small icon (round 3: the chips were too many and too busy) */
+.badge-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px;padding:0}
+.badge-facts li{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.3}
+.badge-facts svg{width:34px;height:34px;flex:none;padding:7px;border-radius:10px;background:rgba(251,248,241,.14);color:#ffd27a}
+.badge-facts b{font:800 20px var(--display);margin-right:2px}
 .badge-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0}
 .cta{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;background:var(--red);color:#fff;font:700 17px var(--display);box-shadow:0 12px 26px -12px rgba(215,24,42,.9);transition:gap .2s,transform .2s}
 .cta:hover{gap:16px;transform:translateY(-1px)}
@@ -119,30 +118,53 @@
 .og-lead .pc-in b{font-size:clamp(26px,3vw,40px)}
 .og-lead .pc-in>span{font-size:15.5px}
 .og .pc-bg{object-position:50% 22%}
+/* the genre, readable at a glance (round 3): one colour and one icon per kind of game, top left of every card */
+.genre{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:99px;font:700 13.5px var(--display);color:#fff;background:var(--gc);box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.genre svg{width:20px;height:20px;flex:none}
+.og-lead .genre{font-size:15px;padding:7px 14px 7px 9px}
+.g-rpg{--gc:#d7182a}.g-vn{--gc:#6a4bc4}.g-strat{--gc:#c86a12}.g-card{--gc:#1a7fa6}
+.og .pc-in small{font:600 12.5px var(--mono);letter-spacing:.02em;color:#ffd27a;text-transform:none}
 
 /* 5. games we play: posters for what's playing now, tiles for the rest, a "new" mark where an article just landed */
 .shelf-grid{display:grid;gap:12px}
 .shelf-grid[aria-busy=true]::before{content:"Opening the game rooms…";font:12px var(--mono);color:var(--soft)}
 .shelf-h{margin:6px 0 -2px;font:600 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .posters,.tiles{display:grid;gap:12px}
-.posters{grid-template-columns:repeat(6,minmax(0,1fr))}
-.posters .pc{min-height:280px;border-radius:14px}
-.posters .pc-in{padding:12px 14px 14px}.posters .pc-in b{font-size:18px}
-.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
-.tiles .pc{min-height:120px;border-radius:12px}
-.tiles .pc-in{padding:10px 12px 12px}.tiles .pc-in b{font-size:15.5px}
-.pc .n{font:12px var(--mono);color:rgba(255,255,255,.82)}
-.pc .playing{align-self:flex-start;padding:1px 8px;border-radius:99px;background:#2fbf71;color:#05220f;font:600 10.5px var(--mono)}
-.pc .new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:var(--red);color:#fff;font:700 10px var(--mono);letter-spacing:.06em;vertical-align:3px}
+/* round 3: bigger, landscape like the key art itself, larger type (the small cards were hard to read) */
+.posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.posters .pc{aspect-ratio:16/10;min-height:0;border-radius:16px}
+.posters .pc-in{padding:16px 18px 18px}.posters .pc-in b{font-size:24px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tiles .pc{aspect-ratio:16/9;min-height:0;border-radius:14px}
+.tiles .pc-in{padding:12px 14px 14px}.tiles .pc-in b{font-size:19px}
+.pc .n{font:13.5px var(--mono);color:rgba(255,255,255,.88)}
+.pc .playing{align-self:flex-start;padding:2px 10px;border-radius:99px;background:#2fbf71;color:#05220f;font:600 12px var(--mono)}
+.pc .new{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:5px;background:var(--red);color:#fff;font:700 11.5px var(--mono);letter-spacing:.06em;vertical-align:3px}
+.shelf-h{font-size:12.5px}
 .pc.no-art{background:linear-gradient(135deg,var(--acc,#13224b),#13224b)}
 .shelf-credit{margin:2px 0 0;font-size:11.5px;color:var(--soft)}
-.latest{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(19,34,75,.12);font-size:14.5px;color:var(--soft)}
-.latest>b{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-#latest-rows{display:contents}
-.latest a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--red) 55%,transparent)}
-.latest a:hover{color:var(--red)}
-.latest .sep{color:rgba(19,34,75,.3)}
-.latest .pick::before{content:"★ ";color:var(--red)}
+/* the Latest stripe: one full-width moving band (round 3). Label and "All posts" stay put, the articles roll between. */
+.ticker{position:relative;z-index:1;display:grid;padding:0;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;margin-top:clamp(30px,4vw,48px);background:#13224b;color:#fbf8f1;box-shadow:0 18px 40px -30px rgba(10,14,40,.9)}
+.tk-h{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:0 22px 0 max(16px,calc((100vw - 1068px)/2));background:var(--red);font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.tk-h::after{content:"";position:absolute;right:-14px;top:0;bottom:0;width:14px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);z-index:2}
+.tk-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:tkblink 1.6s ease-in-out infinite}
+@keyframes tkblink{50%{opacity:.25}}
+.tk-view{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tk-track{display:flex;width:max-content;animation:tkroll var(--tk-dur,60s) linear infinite}
+.ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+@keyframes tkroll{to{transform:translateX(-50%)}}
+.tk-item{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;white-space:nowrap;font-size:16px;color:#fbf8f1;border-right:1px solid rgba(251,248,241,.14)}
+.tk-item:hover .tk-t,.tk-item:focus-visible .tk-t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
+.tk-item:focus-visible{outline:2px solid #ffd27a;outline-offset:-4px}
+.tk-code{font:700 11.5px var(--mono);font-style:normal;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:rgba(251,248,241,.14);color:#ffd27a}
+.tk-item.pick .tk-code{background:var(--red);color:#fff}
+.tk-t{font-weight:600}
+.tk-d{font:13px var(--mono);color:#9fb3d6}
+.tk-all{display:flex;align-items:center;gap:8px;padding:0 max(16px,calc((100vw - 1068px)/2)) 0 22px;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap;border-left:1px solid rgba(251,248,241,.14)}
+.tk-all:hover{color:#fff}
+/* still: a row you can scroll, no copy */
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-copy{display:none}.tk-view{overflow-x:auto}.tk-dot{animation:none}}
+:root[data-motion="2"] .tk-track{animation:none}:root[data-motion="2"] .tk-copy{display:none}:root[data-motion="2"] .tk-view{overflow-x:auto}:root[data-motion="2"] .tk-dot{animation:none}
 
 /* 6. continue reading (unchanged colours) and three equal extras */
 .story-strip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;margin-top:clamp(30px,4vw,48px);padding:16px 26px 16px 16px;border-radius:99px;background:#13224b;color:#fff;overflow:hidden;transition:transform .25s}
@@ -167,16 +189,23 @@
 
 /* ---------- tablets and phones ---------- */
 @media (max-width:1060px){
-  .posters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .og-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
   .og-lead{grid-column:1/-1;grid-row:auto}.og-lead .pc{min-height:360px}
   .og .pc{min-height:240px}
 }
 @media (max-width:760px){
-  .doors.fan{grid-template-columns:minmax(0,1fr);gap:10px}
-  .door,.door.d-ours,.door.d-studio,.door.d-play{min-height:210px;transform:none}
-  .door.d-ours{order:-1;min-height:260px}
+  .doors.menu{grid-template-columns:minmax(0,1fr);min-height:0;padding:min(52vw,250px) 12px 12px;border-radius:20px;gap:8px}
+  .menu-bg{height:min(60vw,290px);object-position:50% 30%}
+  .doors.menu::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,0) min(30vw,150px),#13224b min(60vw,290px))}
+  .menu .door{grid-template-columns:84px minmax(0,1fr) auto;gap:12px;padding:8px 12px 8px 8px}
+  .menu .door:hover,.menu .door:focus-visible{transform:none}
+  .menu .door::before{display:none}
+  .door-th,.menu .door.d-ours .door-th{width:84px;height:60px}
+  .menu .door b,.menu .door.d-ours b{font-size:19px}
+  .menu .door .dd{font-size:13px}
+  .door-arrow{width:30px;height:30px}
   .badge{grid-template-columns:minmax(0,1fr);border-radius:24px}
   .badge-logo img{max-width:320px}
   .extras{grid-template-columns:minmax(0,1fr)}
@@ -193,10 +222,15 @@
   .mast .open-search{display:none}
   .og-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .og .pc{min-height:200px}.og .pc-in>span{display:none}.og-lead .pc-in>span{display:block}
-  .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .posters .pc{min-height:220px}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .latest{flex-direction:column;align-items:flex-start;gap:8px}.latest .sep{display:none}
+  .og-lead .pc{min-height:380px}.og:not(.og-lead) .pc-in small{display:none}
+  .posters{grid-template-columns:minmax(0,1fr)}.posters .pc{aspect-ratio:2/1}
+  .posters .pc-in b{font-size:22px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tiles .pc{aspect-ratio:4/3}.tiles .pc-in b{font-size:16.5px}
+  .ticker{grid-template-columns:auto minmax(0,1fr)}.tk-all{display:none}
+  .tk-h{padding:0 16px;font-size:12px;letter-spacing:.1em}
+  .tk-item{padding:14px 20px;font-size:15px}
+  .genre{top:10px;left:10px;font-size:12px;padding:5px 10px 5px 7px}.genre svg{width:16px;height:16px}
 }
-@media (prefers-reduced-motion:reduce){.pc,.pc-bg,.door,.door-bg,.door-slices img{transition:none}.door.d-studio,.door.d-play{transform:none}}
+@media (prefers-reduced-motion:reduce){.pc,.pc-bg,.menu .door{transition:none}.menu .door:hover,.menu .door:focus-visible{transform:none}}
 :root[data-motion="2"] .pt-window i{animation:none}
