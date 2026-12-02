@@ -1,6 +1,7 @@
 /* The reader save file and Ache's sticker scrapbook. scene.js loads this on every page.
    Everything lives in this browser only (localStorage "tz-save"): no accounts, nothing sent anywhere.
-   House rules, from the studio's Statement of Conduct: stickers are found by exploring. No timers, no dailies,
+   House rules, from the studio's Statement of Conduct: stickers are EARNED by reading, exploring the rooms and playing
+   with Ache, never picked up from the page (Nero, 2 Dec 2026: no collectibles scattered on pages). No timers, no dailies,
    no streaks, no random drops, no duplicates, nothing expires. Other features keep their own block in the same save
    through TZSAVE.get(ns) / TZSAVE.set(ns, obj), and can follow TZSAVE.on('read'|'sticker'|'visit', fn). */
 (() => {
@@ -10,17 +11,22 @@
   /* The 24 stickers. hint = what the empty slot says (Ache's handwriting), find = what Ache says when you find it,
      note = what Ache says about it in the scrapbook. 'crown' is the 25th, given when the other 24 are found. */
   const STICKERS = [
-    // Found on the pages
-    { id: 'o-cousin', g: 'pages', name: 'The Ø', hint: 'The Ø on the front page is my cousin. Say hi.', find: 'You poked my cousin! He\'s shy. He liked it.', note: 'My cousin, the Ø. Red, round, slashed. Family resemblance: zero. Get it.' },
-    { id: 'polaroid', g: 'pages', name: 'Behind the tickets', hint: 'Something is stuck behind the list of the latest articles on the front page. Look at the edges.', find: 'You checked behind the tickets. Nosy. Here, a sticker. Less nosy now.', note: 'I hid this behind the boarding tickets. Stowaway rules: finders keepers.' },
-    { id: 'vhs', g: 'pages', name: 'The last tape', hint: 'The story page has a shelf of tapes. Check the end of it.', find: 'The last tape on the shelf! Be kind, rewind.', note: 'Every tape on that shelf is a save point. This one is just a tape. I like tapes.' },
-    { id: 'receipt', g: 'pages', name: 'The receipt', hint: 'The gacha years left a receipt. Read it to the bottom.', find: 'The bottom of the receipt. Nobody reads to the bottom. You do. Good.', note: 'The receipt of the gacha years. I keep half. The half that says "never again".' },
-    { id: 'free-pull', g: 'pages', name: 'The honest pull', hint: 'There\'s an honest banner on the story page. It\'s free. Try it.', find: 'Pulled! The rate for this sticker is 100%. That\'s the only rate I allow.', note: 'From the honest banner. No currency, no pity, no timer. Just a book in an egg.' },
-    { id: 'heartache', g: 'pages', name: 'Heart + ache', hint: 'Art plus heartache. On the studio page. Touch where it hurts.', find: 'Ow. I mean: you found it. Art plus heartache. That\'s my studio.', note: 'Art + heartache = Artache. The heart got a plaster. I applied it. Badly.' },
-    { id: 'secrets', g: 'pages', name: 'secrets.txt', hint: 'Where I live there\'s a terminal. Ask it for a secret.', find: 'You read my secrets file. Fine. Keep this. And the secret.', note: 'cat secrets.txt. My secrets, in a file anyone can read. Security by trust.' },
-    { id: 'sudo', g: 'pages', name: 'Permission denied', hint: 'Where I live, try to delete me. Go on. Try.', find: 'You tried to rm -rf me?! Take the sticker and THINK about what you did.', note: 'Proof that you can\'t delete the site manager. Laminate it.' },
-    // Ache's mischief
-    { id: 'caught', g: 'ache', name: 'Caught', hint: 'Catch me. If you can. Click my star.', find: 'Fine, you caught me. Here. A sticker. Now let go of my point.', note: 'The day you caught me. I let you. Write that down.' },
+    // Reading: articles read to the end
+    { id: 'first-read', g: 'read', name: 'First read', hint: 'Read an article to the end. Any one.', find: 'You read a whole article! To the END! I\'m not crying, it\'s lens fluid.', note: 'Your first article read to the end. I marked the page.' },
+    { id: 'bookworm', g: 'read', name: 'Bookworm', hint: 'Read five articles to the end. No rush. They don\'t expire.', find: 'Five articles! You\'re basically staff now. Unpaid. Like me.', note: 'Five articles finished. Glasses included, because you earned them.' },
+    { id: 'polaroid', g: 'read', name: 'Ten for the album', hint: 'Read ten articles to the end. I\'ll take a photo.', find: 'Ten articles! Smile. Click. That one\'s going in the album.', note: 'Ten articles finished. I took the photo myself. You blinked. It\'s still good.' },
+    { id: 'devlog', g: 'read', name: 'Devlog reader', hint: 'Read a Devlog to the end. That\'s where games get made.', find: 'A devlog! You watched the sausage get made. The sausage is a game. Good sausage.', note: 'You read how a game gets made. Now you know too much. Welcome.' },
+    { id: 'loop', g: 'read', name: 'Out of the loop', hint: 'Read one of the old gacha-years articles to the end. They have a note on top.', find: 'You read one from inside the loop. Now you know what it looks like. Stay out here with me.', note: 'A broken chain. The old guides were written inside the loop. You read one from outside it.' },
+    // Exploring the journal: rooms visited, pages read to the end
+    { id: 'o-cousin', g: 'explore', name: 'Every room', hint: 'Walk through every room in the menu: Games, Story, the studio and all posts.', find: 'Every room! My cousin the Ø says hi. He\'s shy. He waved.', note: 'My cousin, the Ø. He guards the front door. You walked past him into every room.' },
+    { id: 'vhs', g: 'explore', name: 'Three rooms of games', hint: 'Open the rooms of three different games on the Games page.', find: 'Three game rooms! Be kind, rewind. Then open a fourth.', note: 'Every game on the shelf has a room. You opened three. This tape remembers which.' },
+    { id: 'tapes', g: 'explore', name: 'All three tapes', hint: 'Open the Devlog, Studio and Archive lists. All three.', find: 'Side A, side B and the archive. You played every tape!', note: 'Three tapes: Devlog, Studio, Archive. You listened to all of them. Good ears.' },
+    { id: 'last-save', g: 'explore', name: 'The last save', hint: 'Follow the story to its last save point.', find: 'The last save point! Well, the newest one. The story keeps going. So do we.', note: 'The newest save in our story. It glows. I polish it.' },
+    { id: 'heartache', g: 'explore', name: 'Heart + ache', hint: 'Read the studio page to the end. That\'s where the name comes from.', find: 'Art plus heartache. You read the whole thing. That\'s my studio.', note: 'Art + heartache = Artache. The heart got a plaster. I applied it. Badly.' },
+    { id: 'receipt', g: 'explore', name: 'The fine print', hint: 'Read the Statement of Conduct to the bottom. Nobody reads to the bottom.', find: 'The bottom of the rules. Nobody reads to the bottom. You do. Good.', note: 'The fine print of our rules. There is no fine print. That\'s the point.' },
+    { id: 'free-pull', g: 'explore', name: 'The honest pull', hint: 'Read our next-gen pledge to the end.', find: 'You read the pledge. Rate for this sticker: 100%. The only rate I allow.', note: 'A book in an egg. No currency, no pity, no timer. Just the pledge, read to the end.' },
+    // Ache's mischief: only when you let Ache out
+    { id: 'caught', g: 'ache', name: 'Caught', hint: 'Let me out, then catch me. If you can. Click my star.', find: 'Fine, you caught me. Here. A sticker. Now let go of my point.', note: 'The day you caught me. I let you. Write that down.' },
     { id: 'bedtime', g: 'ache', name: 'Bedtime', hint: 'My bed is the star in the header. Tuck me in.', find: 'A bed AND a sticker? Spoiled. Me. As I should be. zz', note: 'Me, asleep, plugged in. The site works best when I nap.' },
     { id: 'staked', g: 'ache', name: 'The stake', hint: 'Catch me and ask me to stay somewhere. I\'ll hate it.', find: 'A stake. For me. You get a sticker, I get splinters. Fair.', note: 'Where you staked me. I guarded it. Nothing happened. Great job, me.' },
     { id: 'treat', g: 'ache', name: 'Premium yarn', hint: 'Catch me and offer me something nice. I like nice things.', find: 'A treat! Imported yarn! You may have a sticker. One.', note: 'Premium red yarn on a silk pillow. The only acceptable treat.' },
@@ -28,20 +34,15 @@
     { id: 'win', g: 'ache', name: 'Mouse wins', hint: 'Catch me and pick a fight. Then win it.', find: 'You beat me. Take the trophy and go. I need to be alone. With the trophy. Give it back.', note: 'The trophy of a mouse that beat Redache. I let you. No, I didn\'t. Ugh.' },
     { id: 'nier', g: 'ache', name: 'The grimoire', hint: 'Beat me on the hardest setting. The one with the book.', find: 'On NieR?! Who ARE you? Take the grimoire. I\'ll be crying in the tomes.', note: 'You beat me on NieR. The pages have recorded it. I asked them not to.' },
     { id: 'ko', g: 'ache', name: 'Mouse K.O.', hint: 'Lose a fight against me. Proudly.', find: 'Mouse K.O.! Here\'s a bandage sticker. I\'m not a monster. I\'m a star.', note: 'For the brave mice who lost to me. Bandages are free here. Everything is.' },
-    // Reading
-    { id: 'first-read', g: 'read', name: 'First read', hint: 'Read an article to the end. Any one.', find: 'You read a whole article! To the END! I\'m not crying, it\'s lens fluid.', note: 'Your first article read to the end. I marked the page.' },
-    { id: 'bookworm', g: 'read', name: 'Bookworm', hint: 'Read five articles to the end. No rush. They don\'t expire.', find: 'Five articles! You\'re basically staff now. Unpaid. Like me.', note: 'Five articles finished. Glasses included, because you earned them.' },
-    { id: 'loop', g: 'read', name: 'Out of the loop', hint: 'Read one of the old gacha-years articles in the Archive, to the end.', find: 'You read one from inside the loop. Now you know what it looks like. Stay out here with me.', note: 'A broken chain. The old guides were written inside the loop. You read one from outside it.' },
-    { id: 'devlog', g: 'read', name: 'Devlog reader', hint: 'Read a Devlog to the end. That\'s where games get made.', find: 'A devlog! You watched the sausage get made. The sausage is a game. Good sausage.', note: 'You read how a game gets made. Now you know too much. Welcome.' },
-    { id: 'tapes', g: 'read', name: 'All three tapes', hint: 'Open the Devlog, Studio and Archive tapes. All three.', find: 'Side A, side B and the archive. You played every tape!', note: 'Three tapes: Devlog, Studio, Archive. You listened to all of them. Good ears.' },
     // Odd corners
-    { id: 'last-save', g: 'odd', name: 'The last save', hint: 'Follow the story to its last save point.', find: 'The last save point! Well, the newest one. The story keeps going. So do we.', note: 'The newest save in our story. It glows. I polish it.' },
+    { id: 'secrets', g: 'odd', name: 'secrets.txt', hint: 'Where I live there\'s a terminal. Ask it for a secret.', find: 'You read my secrets file. Fine. Keep this. And the secret.', note: 'cat secrets.txt. My secrets, in a file anyone can read. Security by trust.' },
+    { id: 'sudo', g: 'odd', name: 'Permission denied', hint: 'Where I live, try to delete me. Go on. Try.', find: 'You tried to rm -rf me?! Take the sticker and THINK about what you did.', note: 'Proof that you can\'t delete the site manager. Laminate it.' },
     { id: 'seasons', g: 'odd', name: 'Four seasons', hint: 'I change clothes with the seasons. Make me change them. The Skin button.', find: 'You changed my outfit! I look good in everything. Sticker for the stylist.', note: 'Summer, autumn, winter, spring. My wardrobe. I look great in all four.' },
     { id: 'konami', g: 'odd', name: 'The old code', hint: 'An old arcade code still works here. Up, up…', find: 'The old code! Up up down down… you\'re a gamer of culture. Have this.', note: 'The arcade code. Thirty lives? No. One sticker. We respect your time.' },
   ];
   const CROWN = { id: 'crown', g: 'crown', name: 'Redache, crowned', find: 'ALL OF THEM?! You found every sticker. Fine. FINE. Here\'s me. Gold edition. You earned it, honestly.', note: 'Me, crowned. Only for readers who found every sticker. That\'s you. I\'m proud of you. Don\'t tell anyone.' };
   const BY = Object.fromEntries([...STICKERS, CROWN].map(s => [s.id, s]));
-  const GROUPS = { pages: 'Found on the pages', ache: 'Ache\'s mischief', read: 'Reading', odd: 'Odd corners' };
+  const GROUPS = { read: 'Reading', explore: 'Exploring the journal', ache: 'Ache\'s mischief', odd: 'Odd corners' };
 
   /* ---------- the save file ---------- */
   const fresh = () => ({ v: 1, first: Date.now(), last: 0, visits: 0, pages: {}, read: {}, open: null, stickers: {}, spots: {}, tapes: {} });
@@ -82,9 +83,6 @@
   const say = (t, prio, ms) => tz().speak && tz().speak(t, prio == null ? 3 : prio, ms);
   const still = () => document.documentElement.dataset.motion === '2' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // pokeable things (the Ø, the studio heart) go back to their own animation after the boop
-  document.addEventListener('animationend', e => { if (e.animationName === 'stk-boop') e.target.classList.remove('boop') });
-
   const css = el('link'); css.rel = 'stylesheet'; css.href = '/assets/css/save.css'; document.head.appendChild(css);
 
   /* ---------- finding a sticker ---------- */
@@ -108,7 +106,7 @@
     const img = el('img'); img.src = IMG(s.id); img.alt = ''; img.width = 160; img.height = 160;
     const n = count();
     const txt = el('div', 'stk-pop-txt');
-    txt.append(el('span', 'stk-pop-kick', s.id === 'crown' ? 'Scrapbook complete' : 'New sticker · ' + n + ' of ' + STICKERS.length), el('b', '', s.name));
+    txt.append(el('span', 'stk-pop-kick', s.id === 'crown' ? 'Scrapbook complete' : 'Sticker earned · ' + n + ' of ' + STICKERS.length), el('b', '', s.name));
     const open = el('a', 'stk-pop-open', 'Open the scrapbook →'); open.href = '/scrapbook';
     txt.append(open);
     const x = el('button', 'stk-pop-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
@@ -129,25 +127,6 @@
     };
     x.onclick = done;
     setTimeout(done, s.id === 'crown' ? 9000 : 6200);
-  }
-
-  /* a sticker peeking out of the page: click it to peel it off */
-  function spot(id, host, style, label) {
-    if (S.stickers[id]) return null;
-    return peek(host, { img: IMG(id), style, label: label || 'A sticker is peeking out', onFind: b => award(id, b) });
-  }
-  // the peel-off look, also for other finds on the site (TZSAVE.peek): {img, style, label, cls, onFind(button)}
-  function peek(host, o) {
-    if (!host) return null;
-    const b = el('button', 'stk-spot' + (o.cls ? ' ' + o.cls : '')); b.type = 'button'; b.setAttribute('aria-label', o.label || 'Something is peeking out');
-    const img = el('img'); img.src = o.img; img.alt = ''; img.loading = 'lazy'; b.append(img);
-    Object.assign(b.style, o.style || {});
-    b.addEventListener('click', e => {
-      e.preventDefault(); e.stopPropagation();
-      b.classList.add('peel'); o.onFind && o.onFind(b); setTimeout(() => b.remove(), 600);
-    });
-    host.classList.add('stk-host'); host.appendChild(b);
-    return b;
   }
 
   /* ---------- the footer link: how many found ---------- */
@@ -202,6 +181,7 @@
           const n = Object.keys(S.read).length;
           award('first-read', sheet);
           if (n >= 5) award('bookworm', sheet);
+          if (n >= 10) award('polaroid', sheet);
           if (/archive/i.test(section) || document.querySelector('.ache-note')) award('loop', sheet);
           if (/devlog/i.test(section)) award('devlog', sheet);
         } else if (v > .08 && performance.now() - tick > 1500) {
@@ -215,43 +195,37 @@
     if (!ready()) { const mo = new MutationObserver(() => { if (ready()) mo.disconnect() }); mo.observe(art || document.body, { childList: true, subtree: true }) }
   }
 
-  /* ---------- hidden stickers, page by page ---------- */
+  /* ---------- earned stickers: rooms visited, pages read to the end ----------
+     Nothing is hidden on the pages any more (Nero, 2 Dec 2026). Stickers come from reading, walking through the rooms of
+     the journal and playing with Ache. Each one has an honest hint in the scrapbook. */
+  const seen = p => !!S.pages[p] || !!S.pages[p + '.html'];
+  // read a page to its end: the reader scrolled down to where the footer (or the newsletter band) shows
+  function readToEnd(id) {
+    if (S.stickers[id]) return;
+    let scrolled = false;
+    const check = () => {
+      if (scrollY > 300) scrolled = true;
+      const end = document.querySelector('.nl-band, footer');
+      if (!scrolled || !end) return;
+      if (end.getBoundingClientRect().top < innerHeight * .95) { removeEventListener('scroll', check); award(id, document.querySelector('h1')) }
+    };
+    addEventListener('scroll', check, { passive: true });
+  }
   function pages() {
-    if (path === '/' || path === '/index') {
-      // the Ø of the masthead is a portal: the first poke says hi to Ache's cousin instead of travelling
-      const portal = document.getElementById('portal'), o = portal && portal.querySelector('.pt-glyph');
-      if (o && !S.stickers['o-cousin']) {
-        o.classList.add('stk-poke');
-        portal.addEventListener('click', e => {
-          if (S.stickers['o-cousin']) return;
-          e.preventDefault(); e.stopImmediatePropagation();
-          o.classList.remove('boop'); void o.offsetWidth; o.classList.add('boop'); award('o-cousin', o);
-        }, true);
-      }
-      // behind the latest articles list (class .boarding, kept from the old boarding tickets): a sticker peeking out
-      const board = document.querySelector('.boarding');
-      if (board) {
-        const b = spot('polaroid', board, { left: '-16px', bottom: '-10px' }, 'A sticker stuck behind the tickets');
-        if (b) b.classList.add('under');
-      }
-    }
+    // every room in the menu: Games, Story, the studio and the list of all posts
+    const rooms = ['/games', '/story', '/studio'];
+    if (rooms.every(seen) && Object.keys(S.pages).some(p => p.startsWith('/posts'))) setTimeout(() => award('o-cousin', document.querySelector('h1')), 1500);
+    // a game room is /games/<slug>
+    const gameRooms = Object.keys(S.pages).filter(p => /^\/games\/[^/]+$/.test(p));
+    if (gameRooms.length >= 3) setTimeout(() => award('vhs', document.querySelector('h1')), 1500);
     if (path === '/story') {
-      const tapes = document.querySelectorAll('.tape-item');
-      spot('vhs', tapes[tapes.length - 1], { right: '-6px', bottom: '-6px' }, 'A sticker on the last tape');
-      spot('receipt', document.querySelector('.receipt .rc-paper'), { right: '14px', bottom: '-14px' }, 'A sticker at the bottom of the receipt');
-      const pull = document.getElementById('pull-btn');
-      if (pull) pull.addEventListener('click', () => setTimeout(() => award('free-pull', pull), 1400));
       const saves = document.querySelectorAll('.saves > .save');
       const last = saves[saves.length - 1];
       if (last && !S.stickers['last-save']) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => award('last-save', last), 900) } }, { threshold: .5 }).observe(last);
     }
-    if (path === '/studio') {
-      const heart = document.querySelector('.eq-heart');
-      if (heart && !S.stickers.heartache) {
-        heart.classList.add('stk-poke');
-        heart.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); heart.classList.add('boop'); award('heartache', heart) });
-      }
-    }
+    if (path === '/studio') readToEnd('heartache');
+    if (path === '/conduct') readToEnd('receipt');
+    if (path === '/next-gen') readToEnd('free-pull');
     if (path === '/redache') {
       document.addEventListener('click', e => {
         const b = e.target.closest('[data-cmd]'); if (!b) return;
@@ -282,9 +256,9 @@
         b.onclick = e => {
           e.stopPropagation();
           const n = count(), p = chat.querySelector('p'), row = chat.querySelector('.opts');
-          p.textContent = n === 0 ? 'Your scrapbook is empty. Stickers are hidden all over the site. No timers. Explore. I\'ll be watching. Supportively.'
+          p.textContent = n === 0 ? 'Your scrapbook is empty. Read, look around, play with me: stickers come on their own. No timers. I\'ll be watching. Supportively.'
             : n === STICKERS.length ? 'You found all ' + n + '. Every single one. I keep looking at your scrapbook when you\'re not here. It\'s a good scrapbook.'
-            : 'You have ' + n + ' of ' + STICKERS.length + '. ' + ['Not bad. For a mouse.', 'The rest are out there. They don\'t expire. Take your time.', 'I hid the others myself. Some of them are very well hidden. Some are under a photo. Oops.'][n % 3];
+            : 'You have ' + n + ' of ' + STICKERS.length + '. ' + ['Not bad. For a mouse.', 'The rest are out there. They don\'t expire. Take your time.', 'The scrapbook has a hint under every empty slot. Honest hints. Mostly.'][n % 3];
           const go = el('button', '', 'Open it'); go.type = 'button'; go.onclick = ev => { ev.stopPropagation(); location.href = '/scrapbook' };
           const back = el('button', '', 'Back'); back.type = 'button'; back.onclick = ev => { ev.stopPropagation(); tz().menu ? tz().menu('What else?') : chat.hidden = true };
           row.replaceChildren(go, back);
@@ -349,17 +323,15 @@
   function welcome() {
     // the very first visit: no toast, just Ache noticing you, once
     if (!firstEver || path === '/scrapbook') return;
-    setTimeout(() => say('A new reader! I started a save file for you. In your browser. Only yours. Stickers are hidden everywhere. Go look.', 3), 4000);
+    setTimeout(() => say('A new reader! I started a save file for you. In your browser. Only yours. Read and explore, and I\'ll hand you stickers.', 3), 4000);
   }
 
   window.TZSAVE = {
     STICKERS, CROWN, GROUPS, IMG,
     data: () => (S = load(), S),
-    count, award, date, peek,
+    count, award, date,
     get: ns => { if (OWN.includes(ns)) return null; S = load(); return JSON.parse(JSON.stringify(S[ns] || {})) },
     set: (ns, obj) => { if (OWN.includes(ns)) return false; S = load(); S[ns] = obj; write(); return true },
-    // where a sticker was dragged to in the scrapbook ({x, y, r} in % of its page), or null to put it back
-    place: (id, pos) => { S = load(); if (pos) S.spots[id] = pos; else delete S.spots[id]; write() },
     on: (type, fn) => { (subs[type] = subs[type] || []).push(fn) },
     // save codes: the whole save as text, to carry it to another browser
     exportCode: () => 'TZ1-' + btoa(unescape(encodeURIComponent(JSON.stringify(load())))),
