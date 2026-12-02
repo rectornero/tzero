@@ -149,7 +149,7 @@
   const stickers = () => {
     const s = $('stickers-n'); if (!s || !window.TZSAVE) return;
     const n = TZSAVE.count(), all = TZSAVE.STICKERS.length;
-    s.textContent = n ? n + ' of ' + all + ' found across the site.' : all + ' stickers hidden across the site.';
+    s.textContent = n ? n + ' of ' + all + ' earned so far, by reading and exploring.' : 'Earned by reading and exploring.';
     const bar = $('stickers-bar'); if (bar) bar.style.setProperty('--got', Math.round(n / all * 100) + '%');
   };
   if (window.TZSAVE) stickers(); else addEventListener('tz:save-ready', stickers, { once: true });

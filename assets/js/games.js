@@ -30,7 +30,7 @@
   function art(r, big) {
     const f = el('figure', 'gm-art' + (big ? ' big' : ''));
     if (r.art && r.art.src) {
-      const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
+      const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.pos) i.style.objectPosition = r.art.pos; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
       if (big && r.art.credit) { const c = el('figcaption', '', 'Art: '); if (r.art.href) { const l = a(r.art.href, '', r.art.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l) } else c.append(r.art.credit); f.append(c) }
       else if (big && r.art.from) { const c = el('figcaption', '', 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
@@ -89,15 +89,23 @@
     // our own games are the highlighted ones: inverted, on a deep blue (Nero, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
     const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
     if (g && g.color) c.style.setProperty('--gc', g.color);
-    // the title sits on a stripe in the card's opposite colour (Nero, round 5): genre colour on light cards, cream on our blue ones
+    // the title sits over the bottom of the card's art on a dark band (rounds 5-6); our highlighted cards also carry their
+    // own art, blurred and dark, under the body (style check: a flat navy read as "bad")
+    if (r.ours && r.art && r.art.src) c.style.setProperty('--art', 'url("' + r.art.src + '")');
     c.append(art(r), el('h3', 'gm-title', r.name));
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
     top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
     body.append(top, el('p', 'gm-maker', r.maker || ''));
-    const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); body.append(st);
-    body.append(meter(r, ng));
+    // three stats on the card (Nero, 2 Dec 2026: "a list of three stats"); the full readings go to the game's Analysis section
+    // once the new rating model lands. Fun stars join only when Nero has rated a game: no empty stars.
+    const st = el('dl', 'gm-stat3'), stat = (k, v, small) => { const d = el('div'); const dd = el('dd'); dd.append(v); if (small) dd.append(el('small', '', small)); d.append(el('dt', '', k), dd); st.append(d) };
+    const m = ng.meter;
+    if (m && m.score != null) stat('Freedom', String(m.score), '/100'); else stat('Freedom', r.ours ? 'ours' : 'soon');
+    stat('Articles', String(r.count || 0));
+    stat('Years', !r.years ? 'new' : r.years[0] === r.years[1] ? String(r.years[0]) : r.years[0] + '–' + String(r.years[1]).slice(2));
+    body.append(st);
     if (r.take) body.append(el('p', 'gm-take', r.take));
     c.append(body);
     return c;
@@ -121,7 +129,12 @@
       const s = el('section', 'gm-genre'); s.id = g.key; if (g.color) s.style.setProperty('--gc', g.color);
       // the genre stripe: its colour and emblem, then the name, the line and the count
       const h = el('div', 'gm-gh'), tx = el('div', 'gm-ght'); tx.append(el('h2', '', g.name), el('p', '', g.blurb));
-      h.append(emblem(g), tx, el('span', 'gm-n', plural(rooms.length, 'game')));
+      // round 6: the stripe carries the genre's own key art behind a tinted veil (flat bands read bland or loud in the style check)
+      const pics = rooms.filter(r => r.art && r.art.src && r.art.fit !== 'contain').slice(0, 3);
+      if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
+      const kick = el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game'));
+      tx.prepend(kick);
+      h.append(emblem(g), tx);
       const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3); rooms.forEach(r => grid.append(card(r, NG[r.key] || {}, g)));
       s.append(h, grid); parts.push(s);
     });

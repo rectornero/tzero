@@ -145,3 +145,38 @@
 .gm-meter:not(.big){display:flex;align-items:baseline;gap:10px}
 .gm-meter.big .gm-score{flex-basis:100%}
 .gm-meter:not(.big){flex-wrap:wrap;row-gap:2px}.gm-label{white-space:nowrap}
+/* Round 6 (Nero, 2 Dec 2026: titles "bland", "maybe the font", blue "should be darker"), steered by the style check in
+   /mnt/project-files/ui/style-check: every part Nero liked carries a picture, so the stripes carry the genre's key art and
+   the card title sits over the bottom of its own art; the highlight is a darker, calmer navy; titles in Bricolage Grotesque. */
+.gm-genre{--tf:"Bricolage Grotesque",var(--display);--veil:color-mix(in srgb,var(--gc) 42%,#0c1226)}
+.gm-gh{position:relative;overflow:hidden;isolation:isolate;min-height:112px;padding:16px 22px 16px 16px;border:0;border-radius:18px;color:#fff;
+  background:var(--veil);box-shadow:0 18px 34px -26px rgba(12,18,38,.8)}
+.gm-gh-art{position:absolute;inset:0 0 0 52%;z-index:-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.gm-gh-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.7)}
+.gm-gh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--veil) 52%,color-mix(in srgb,var(--veil) 82%,transparent) 64%,color-mix(in srgb,var(--veil) 55%,transparent) 100%)}
+.gm-gh h2{font:800 clamp(26px,3vw,36px)/1.02 var(--tf);letter-spacing:-.015em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.gm-gh p{color:rgba(255,255,255,.86);font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.gm-kick{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--gc) 35%,#fff)}
+.gm-gh .gm-emblem{width:76px;height:76px;background:#fff8ec;box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 70%,#fff),0 8px 18px rgba(0,0,0,.35)}
+.gm-gh{grid-template-columns:auto minmax(0,1fr)}
+.gm-card .gm-title{position:relative;z-index:1;margin:-64px 0 0;padding:26px 14px 10px;font:800 21px/1.08 var(--tf,var(--display));letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--gc,var(--acc)) 46%,#0c1226) 46%);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.gm-card{border:1px solid color-mix(in srgb,var(--gc,var(--acc)) 30%,#ece6da);border-bottom:4px solid color-mix(in srgb,var(--gc,var(--acc)) 70%,#0c1226)}
+.gm-card.hl{position:relative;isolation:isolate;overflow:hidden;background:#131a2e;border-color:#131a2e;box-shadow:0 18px 36px -24px rgba(12,18,38,.8)}
+.gm-card.hl .gm-title{background:linear-gradient(180deg,transparent 0,rgba(19,26,46,.86) 58%);color:#ffe2a6}
+.gm-card.hl::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(16,24,52,.55),rgba(16,24,52,.55)),var(--art) center/cover no-repeat;filter:blur(16px) saturate(1.25) brightness(.6);transform:scale(1.1)}
+.gm-card.hl .gm-body{position:relative}
+.gm-stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:4px 0 0;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;overflow:hidden}
+.gm-stat3>div{padding:7px 10px;min-width:0}.gm-stat3>div+div{border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.gm-stat3 dt{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.gm-stat3 dd{margin:2px 0 0;font:800 18px/1.1 var(--tf,var(--display));color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-stat3 dd small{font:500 11px var(--mono);color:var(--soft);margin-left:2px}
+.gm-stat3>div:first-child dd{color:color-mix(in srgb,var(--gc,var(--acc)) 75%,#13224b)}
+.gm-card.hl .gm-stat3{border-color:rgba(255,255,255,.16)}.gm-card.hl .gm-stat3>div+div{border-color:rgba(255,255,255,.16)}
+.gm-card.hl .gm-stat3 dt,.gm-card.hl .gm-stat3 dd small{color:#aab6d3}.gm-card.hl .gm-stat3 dd,.gm-card.hl .gm-stat3>div:first-child dd{color:#fff}
+@media (max-width:760px){.gm-gh{min-height:96px}.gm-gh-art{inset:0 0 0 45%}.gm-gh .gm-emblem{width:56px;height:56px}.gm-gh h2{font-size:24px}}
+
+.gm-ght{max-width:min(100%,640px)}
+@media (min-width:761px){.gm-ght{max-width:calc(52% - 90px)}}
+@media (max-width:760px){.gm-gh-art{inset:0;opacity:.5}.gm-gh::before{background:color-mix(in srgb,var(--veil) 78%,transparent)}.gm-ght{max-width:none}}
