@@ -180,3 +180,5 @@
 .gm-ght{max-width:min(100%,640px)}
 @media (min-width:761px){.gm-ght{max-width:calc(52% - 90px)}}
 @media (max-width:760px){.gm-gh-art{inset:0;opacity:.5}.gm-gh::before{background:color-mix(in srgb,var(--veil) 78%,transparent)}.gm-ght{max-width:none}}
+.gm-gh-credit{margin:-10px 4px 14px;text-align:right;font:11px var(--mono);color:var(--soft)}
+.gm-credits{margin:28px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.gm-credits b{color:var(--ink)}

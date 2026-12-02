@@ -83,7 +83,9 @@
     const out = [];
     if (now.length) { const p = el('div', 'posters'); p.append(...now.map(r => card(r, true))); out.push(el('p', 'shelf-h', 'Playing now'), p) }
     if (before.length) { const t = el('div', 'tiles'); t.append(...before.map(r => card(r, false))); out.push(el('p', 'shelf-h', 'Played and written about'), t) }
-    out.push(el('p', 'shelf-credit', "Key art belongs to each game's publisher; every game's room credits it and links the source."));
+    // name every publisher whose key art is on the shelf (Licensing, LIC-039/041)
+    const owners = [...new Set([...now, ...before].filter(r => r.art && /^©/.test(r.art.credit || '') && noVideo(r.art.src)).map(r => r.art.credit.split(' · ')[0]))];
+    out.push(el('p', 'shelf-credit', 'Key art: ' + (owners.length ? owners.join(' · ') + '. ' : '') + "It belongs to each game's publisher; every game's room credits it and links the source."));
     wp.replaceChildren(...out);
     const link = document.querySelector('#we-play .band-h > a'); if (link && all.length) link.textContent = 'All ' + all.length + ' games →';
   });

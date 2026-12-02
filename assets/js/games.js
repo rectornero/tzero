@@ -123,6 +123,9 @@
     head.append(jump);
     const parts = [];
     if (missing) parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
+    // the owner part of a key-art credit ("© HoYoverse · Steam store key art" -> "© HoYoverse"); our own art needs none
+    const owner = r => r.art && r.art.credit && !r.ours && /^©/.test(r.art.credit) ? r.art.credit.split(' · ')[0] : '';
+    const allOwners = new Set();
     G.genres.forEach(g => {
       const rooms = Object.values(G.rooms).filter(r => r.genre === g.key).sort((x, y) => (y.count - x.count) || x.name.localeCompare(y.name));
       if (!rooms.length) return;
@@ -136,8 +139,14 @@
       tx.prepend(kick);
       h.append(emblem(g), tx);
       const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3); rooms.forEach(r => grid.append(card(r, NG[r.key] || {}, g)));
-      s.append(h, grid); parts.push(s);
+      // the stripe's pictures are publishers' key art: credit them right under it (Licensing, LIC-039/041)
+      const owners = [...new Set(pics.map(r => owner(r)).filter(Boolean))];
+      const cr = owners.length ? el('p', 'gm-gh-credit', 'Stripe art: ' + owners.join(' · ')) : null;
+      s.append(...[h, cr, grid].filter(Boolean)); parts.push(s);
+      rooms.forEach(r => { const o = owner(r); if (o) allOwners.add(o) });
     });
+    // every publisher whose key art appears on this page, at its foot (Licensing): each room credits and links its source
+    if (allOwners.size) { const f = el('p', 'gm-credits'); f.append(el('b', '', 'Art credits. '), [...allOwners].join(' · ') + '. Key art belongs to each game\'s publisher; every game\'s room names its source.'); parts.push(f) }
     const sh = el('section', 'gm-shelves'); sh.id = 'shelves';
     sh.append(el('h2', '', 'Beyond one game'));
     const row = el('div', 'gm-shelf-row');
