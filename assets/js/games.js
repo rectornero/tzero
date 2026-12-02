@@ -42,34 +42,14 @@
   }
   // Genre look (Nero, 2 Dec 2026): each genre has a colour and a GPT-drawn emblem (games.json genres, /assets/img/genres/)
   const emblem = (g, cls) => { const i = el('img', cls || 'gm-emblem'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.decoding = 'async'; i.onerror = () => i.remove(); return i };
-  // The Freedom meter's nine criteria as a radar next to the score (Nero, 2 Dec 2026: "a little round chart"; stars are for fun,
-  // not freedom, and the method itself is being reworked in its own thread)
-  const SHORT = { F1: 'Paid randomness', F2: 'Open odds', F3: 'Cost', F4: 'Free path', F5: 'No clock', F6: 'Power creep', F7: 'Dailies', F8: 'Your control', F9: 'Safeguards' };
-  const NS = 'http://www.w3.org/2000/svg';
-  const sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e };
-  function radar(crit, big) {
-    const n = crit.length, R = big ? 92 : 30, pad = big ? 74 : 3, W = (R + pad) * 2, c = W / 2;
-    const pt = (i, v) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / n, rr = R * v / 5; return [c + rr * Math.cos(ang), c + rr * Math.sin(ang)] };
-    const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + W, class: 'gm-radar' + (big ? ' big' : ''), role: 'img' });
-    svg.setAttribute('aria-label', 'Freedom meter by criterion: ' + crit.map(k => (SHORT[k.id] || k.name) + ' ' + k.score + ' of 5').join(', '));
-    [5, 2.5].forEach(v => svg.append(sv('polygon', { class: 'ring', points: crit.map((_, i) => pt(i, v).join(',')).join(' ') })));
-    crit.forEach((_, i) => { const [x, y] = pt(i, 5); svg.append(sv('line', { class: 'spoke', x1: c, y1: c, x2: x, y2: y })) });
-    svg.append(sv('polygon', { class: 'shape', points: crit.map((k, i) => pt(i, Math.max(.25, k.score)).join(',')).join(' ') }));
-    if (big) crit.forEach((k, i) => {
-      const [x, y] = pt(i, Math.max(.25, k.score)), d = sv('circle', { class: 'dot', cx: x, cy: y, r: 4.5 });
-      const t = sv('title', {}); t.textContent = (SHORT[k.id] || k.name) + ': ' + k.score + ' of 5'; d.append(t); svg.append(d);
-      const [lx, ly] = pt(i, 6.15), lab = sv('text', { class: 'lab', x: lx, y: ly + 4, 'text-anchor': Math.abs(lx - c) < 8 ? 'middle' : lx < c ? 'end' : 'start' });
-      lab.textContent = SHORT[k.id] || k.name; svg.append(lab);
-    });
-    return svg;
-  }
+  // The Freedom meter shows its score alone: the radar was pretty but hard to read (Nero, round 5), and stars are for fun,
+  // not freedom; the method itself is being reworked in its own thread. The game's page lists the nine criteria.
   function meter(r, ng, big) {
     const m = ng.meter, box = el('div', 'gm-meter' + (big ? ' big' : ''));
     if (big) box.id = 'meter'; // "Then and now" notes on old articles link to /games/<key>#meter
     box.append(el('span', 'gm-label', 'Freedom meter' + (big && m && m.asOf ? ' · ' + month(m.asOf) : '')));
     if (m && m.score != null) {
       const sc = el('span', 'gm-score'); sc.append(el('b', '', String(m.score)), el('small', '', '/100'));
-      if (m.criteria && m.criteria.length > 2) box.append(radar(m.criteria, big));
       box.append(sc);
       if (big) {
         if (m.version) box.append(el('p', 'gm-ver', 'Read on version ' + m.version));
@@ -106,15 +86,16 @@
   }
 
   function card(r, ng, g) {
-    // our own games are the highlighted ones: inverted, on a quiet blue (Nero, 2 Dec 2026, as on the old Wix shelf)
+    // our own games are the highlighted ones: inverted, on a deep blue (Nero, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
     const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
     if (g && g.color) c.style.setProperty('--gc', g.color);
-    c.append(art(r));
+    // the title sits on a stripe in the card's opposite colour (Nero, round 5): genre colour on light cards, cream on our blue ones
+    c.append(art(r), el('h3', 'gm-title', r.name));
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
     top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
-    body.append(top, el('h3', '', r.name), el('p', 'gm-maker', r.maker || ''));
+    body.append(top, el('p', 'gm-maker', r.maker || ''));
     const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); body.append(st);
     body.append(meter(r, ng));
     if (r.take) body.append(el('p', 'gm-take', r.take));

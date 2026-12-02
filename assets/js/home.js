@@ -50,11 +50,15 @@
   // whose newest article is under three weeks old. Games we play now show even before their first article.
   const fresh = r => { const d = r.posts && r.posts[0] && r.posts[0].d; return d && (Date.now() - new Date(d)) < 21 * 864e5 };
   // the genre frame and tab (Nero, round 4): colour, emblem and short name from games.json genres
-  let GEN = {};
+  // Short codes on the tabs (Nero, round 5: TRPG, VN, SIM, LCG, ARPG, ADV, RHY...), the full words in title and for screen readers
+  let GEN = {}, CODES = {};
   const tab = (r) => {
     const g = GEN[r.genre]; if (!g || !g.color) return null;
-    const t = el('span', 'gtab'); const i = el('img'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.width = i.height = 22; i.decoding = 'async';
-    i.onerror = () => i.remove(); t.append(i, r.tag || g.tag || g.name); return t;
+    const code = r.tag || g.tag || g.name, full = CODES[code] || g.name;
+    const t = el('span', 'gtab'); t.title = full; const i = el('img'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.width = i.height = 22; i.decoding = 'async';
+    i.onerror = () => i.remove();
+    const c = el('span', '', code); c.setAttribute('aria-hidden', 'true'); const sr = el('span', 'sr', full);
+    t.append(i, c, sr); return t;
   };
   const card = (r, big) => {
     const a = el('a', 'pc' + (r.art && noVideo(r.art.src) ? '' : ' no-art')); a.href = '/games/' + r.key; a.dataset.say = 'world';
@@ -71,7 +75,7 @@
   if (wp) games.then(G => {
     wp.removeAttribute('aria-busy');
     if (!G || !G.rooms) { const a = el('a', 'go'); a.href = '/games'; a.textContent = 'Open the Games shelf →'; wp.replaceChildren(a); return }
-    (G.genres || []).forEach(g => { GEN[g.key] = g });
+    (G.genres || []).forEach(g => { GEN[g.key] = g }); CODES = G.codes || {};
     const all = Object.values(G.rooms).filter(r => r.genre && !r.ours);
     const byCount = (a, b) => b.count - a.count;
     const now = all.filter(r => NOW[r.status]).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b));
