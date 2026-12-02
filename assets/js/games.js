@@ -92,12 +92,15 @@
     // the title sits over the bottom of the card's art on a dark band (rounds 5-6); our highlighted cards also carry their
     // own art, blurred and dark, under the body (style check: a flat navy read as "bad")
     if (r.ours && r.art && r.art.src) c.style.setProperty('--art', 'url("' + r.art.src + '")');
-    c.append(art(r), el('h3', 'gm-title', r.name));
+    // round 7: the title and the developer sit inside the picture's own bottom edge, so the band meets the white body exactly
+    const fig = art(r), cap = el('div', 'gm-cap');
+    cap.append(el('h3', 'gm-title', r.name)); if (r.maker) cap.append(el('p', 'gm-dev', r.maker));
+    fig.append(cap); c.append(fig);
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
     top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
-    body.append(top, el('p', 'gm-maker', r.maker || ''));
+    body.append(top);
     // three stats on the card (Nero, 2 Dec 2026: "a list of three stats"); the full readings go to the game's Analysis section
     // once the new rating model lands. Fun stars join only when Nero has rated a game: no empty stars.
     const st = el('dl', 'gm-stat3'), stat = (k, v, small) => { const d = el('div'); const dd = el('dd'); dd.append(v); if (small) dd.append(el('small', '', small)); d.append(el('dt', '', k), dd); st.append(d) };
@@ -133,7 +136,7 @@
       // the genre stripe: its colour and emblem, then the name, the line and the count
       const h = el('div', 'gm-gh'), tx = el('div', 'gm-ght'); tx.append(el('h2', '', g.name), el('p', '', g.blurb));
       // round 6: the stripe carries the genre's own key art behind a tinted veil (flat bands read bland or loud in the style check)
-      const pics = rooms.filter(r => r.art && r.art.src && r.art.fit !== 'contain').slice(0, 3);
+      const pics = rooms.filter(r => r.art && r.art.src && r.art.fit !== 'contain' && r.art.strip !== false).slice(0, 3); // strip:false = art with a big logo block
       if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
       const kick = el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game'));
       tx.prepend(kick);
