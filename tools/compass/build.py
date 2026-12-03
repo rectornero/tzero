@@ -1,6 +1,6 @@
 # Builds assets/compass.json: the TZERØ Compass readings for every game room (method draft 0.1, Nero 2026-12-02/03).
-# Inputs: tools/compass/inputs.json (raw measures, ranges = estimates) + tools/nextgen/meters/<game>.json (facts, sources,
-# version, "what it does well / what would raise it"). Maths: tools/compass/model.py (fixed goalposts, geometric mean across
+# Inputs: tools/compass/inputs.json (raw measures, ranges = estimates; games without a meter file carry their own version,
+# facts and sources there) + tools/nextgen/meters/<game>.json (facts, sources, version, "what it does well / what would raise it"). Maths: tools/compass/model.py (fixed goalposts, geometric mean across
 # five dimensions, 5,000-run Monte Carlo band). Then: python3 tools/nextgen/build.py (frozen notes reuse the index).
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -85,8 +85,8 @@ for key, g in IN['games'].items():
     r = {'kind': g['kind'], 'index': None if idx is None else round(idx), 'band': None if band is None else [band['p5'], band['p95']],
          'dims': {d: None if v is None else round(v) for d, v in ds.items()}, 'ind': ind, 'clarity': g['clarity'],
          'price': price(g, x), 'fun': g.get('fun'), 'axes': g.get('axes'),
-         'version': m.get('version', ''), 'asOf': m.get('asOf', IN['asOf']), 'good': m.get('good', ''), 'gap': m.get('gap', ''),
-         'facts': facts, 'sources': m.get('sources', []), 'draft': True}
+         'version': m.get('version', g.get('version', '')), 'asOf': m.get('asOf', g.get('asOf', IN['asOf'])), 'good': m.get('good', g.get('good', '')), 'gap': m.get('gap', g.get('gap', '')),
+         'facts': facts or g.get('facts', {}), 'sources': m.get('sources', g.get('sources', [])), 'draft': True}
     if g.get('ended'): r['ended'] = g['ended']
     out['games'][key] = r
 # the cards need little: one small file for /games; each room loads its own full reading (bandwidth: Netlify credits)
