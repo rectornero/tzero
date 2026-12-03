@@ -13,7 +13,7 @@
     if (!r.ok) { const e = new Error((j.details || [j.error || r.status]).join(', ')); e.status = r.status; throw e }
     return j;
   }
-  const NAMES = { home: 'Front page', studio: 'Artache studio', starchasers: 'Starchasers', characters: 'Characters', games: 'Games', lab: 'Idea Lab', story: 'The story so far', redache: 'Redache', conduct: 'Code of conduct', scrapbook: 'Scrapbook', people: 'People', posts: 'All posts', 'next-gen': 'Next-gen', partners: 'Work with us', timeline: 'Timeline', 'road-to-next-gen': 'Road to next-gen', 'design-studies': 'Design studies' };
+  const NAMES = { home: 'Front page', studio: 'Artache studio', starchasers: 'Starchasers', characters: 'Characters', games: 'Games', lab: 'Idea Lab', story: 'The story so far', redache: 'Redache', conduct: 'Code of conduct', scrapbook: 'Scrapbook', people: 'People', posts: 'All posts', 'next-gen': 'Next-gen', partners: 'Work with us', timeline: 'Timeline', 'road-to-next-gen': 'Road to next-gen', 'design-studies': 'Design studies', compass: 'The Compass' };
   const KIND = { text: 'Text', img: 'Picture', slot: 'Picture slot' };
 
   let pages = [], key = '', path = '', F = null, pieces = new Map(), originals = new Map(), edits = new Map(), sel = null, dirty = false, live = false;
@@ -21,6 +21,13 @@
   // ---- The page list ----
   async function loadPages(want) {
     pages = (await api('/api/settings/pages')).pages;
+    // the game rooms and the single-player shelf (drawn by games.js from /assets/games.json): one page each
+    const G = await fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    const rooms = Object.entries((G && G.rooms) || {}).map(([k, r]) => [k, r.name || k]).sort((x, y) => x[1].localeCompare(y[1]));
+    for (const [k, name] of [['single-player', 'Single-player games'], ...rooms]) {
+      if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(k)) continue;
+      NAMES['game-' + k] = 'Games · ' + name; pages.push({ key: 'game-' + k, path: '/games/' + k });
+    }
     const s = $('page');
     s.replaceChildren(...pages.map(p => {
       const o = el('option', '', (NAMES[p.key] || p.key) + ' · ' + p.path + (p.pubEdits ? ' · ' + p.pubEdits + ' live' : '') + (p.draftAt && (!p.pubAt || p.draftAt > p.pubAt) ? ' · draft' : ''));
@@ -55,9 +62,12 @@
     for (let i = 0; i < 100 && !(w.TZPAGES && w.document.body); i++) await new Promise(r => setTimeout(r, 50));
     if (!w.TZPAGES) throw new Error('its scripts did not load');
     F = w;
+    // a page drawn from data (/games and its rooms) is edited once it is drawn, every piece of it
+    const drawnPage = w.document.documentElement.dataset.drawn != null;
+    for (let i = 0; i < 200 && w.document.documentElement.dataset.drawn === 'wait'; i++) await new Promise(r => setTimeout(r, 50));
     const doc = w.document, inFile = new Set(F.TZPAGES.scan(staticDoc).map(p => p.k));
     for (const p of F.TZPAGES.pieces()) {
-      if (!inFile.has(p.k)) continue; // drawn by a script, not in the page file: not editable here
+      if (!drawnPage && !inFile.has(p.k)) continue; // drawn by a script, not in the page file: not editable here
       pieces.set(p.k, p);
       originals.set(p.k, { raw: p.el.innerHTML, html: cleanHtml(p.el.innerHTML), src: p.el.getAttribute && p.el.getAttribute('src'), alt: p.el.getAttribute && (p.el.getAttribute('alt') || '') });
     }

@@ -10,7 +10,11 @@ export const PAGES = {
   home: '/', studio: '/studio', starchasers: '/starchasers', games: '/games', lab: '/lab',
   story: '/story', redache: '/redache', conduct: '/conduct', scrapbook: '/scrapbook', people: '/people', posts: '/posts',
   'next-gen': '/next-gen', partners: '/partners', timeline: '/timeline', 'road-to-next-gen': '/road-to-next-gen', 'design-studies': '/design-studies',
+  compass: '/compass',
 };
+// Pages drawn by a script from data (the game rooms, /games/<room>, and /games/single-player, Nero 3 Dec 2026: "all the
+// new pages editable"): key game-<room>, path /games/<room>. Their pieces are keyed like any page's, by what they say.
+export const pagePath = key => typeof key === 'string' ? (Object.hasOwn(PAGES, key) ? PAGES[key] : /^game-[a-z0-9][a-z0-9-]{0,59}$/.test(key) ? '/games/' + key.slice(5) : '') : '';
 
 const KEY = /^(?:[a-z][a-z0-9]{0,9}:[a-z0-9]{1,13}:\d{1,4}|slot:[a-z0-9][a-z0-9-]{0,59})$/;
 const TAGS = new Set(['b', 'strong', 'i', 'em', 'u', 's', 'br', 'a', 'span', 'small', 'mark', 'code', 'sup', 'sub', 'abbr', 'time', 'q', 'kbd']);

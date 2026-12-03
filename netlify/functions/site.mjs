@@ -28,7 +28,7 @@ import { purgeCache } from '@netlify/functions';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
 import { readSettings, writeSettings, publicView, merge, areas, log, readLog, propose, proposals, CLAUDE_AREAS, KNOWN_FLAGS, LINE_KEY } from '../lib/site.mjs';
 import { handle as content } from './content.mjs';
-import { PAGES, checkEdits } from '../lib/pages.mjs';
+import { PAGES, pagePath, checkEdits } from '../lib/pages.mjs';
 
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'site' };
 const defaultPurge = async (tags = ['site']) => { try { await purgeCache({ tags }) } catch (e) { console.log('purge', e.message) } };
@@ -61,7 +61,7 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
   // What every page reads
   if (parts[1] === 'site' && req.method === 'GET') {
     const page = parts[2];
-    if (page !== undefined && (parts.length > 3 || !Object.hasOwn(PAGES, page))) return json({ error: 'not found' }, 404, CDN);
+    if (page !== undefined && (parts.length > 3 || !pagePath(page))) return json({ error: 'not found' }, 404, CDN);
     const [s, lines, idx, pub] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null]);
     // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
     const out = { ...publicView(s, lines && lines.lines), posts: (idx || []).filter(p => p.imported && !(p.publishAt && Date.parse(p.publishAt) > Date.now())).map(p => p.slug) };
@@ -126,11 +126,11 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
     return json({ pages: rows });
   }
   if (a === 'page') {
-    if (!Object.hasOwn(PAGES, b || '')) return json({ error: 'not a page' }, 404);
+    if (!pagePath(b)) return json({ error: 'not a page' }, 404);
     const sub = parts[4];
     if (req.method === 'GET' && !sub) {
       const [draft, published] = await Promise.all([store.get('pages/draft/' + b, { type: 'json', consistency: 'strong' }), store.get('pages/pub/' + b, { type: 'json', consistency: 'strong' })]);
-      return json({ page: b, path: PAGES[b], draft, published });
+      return json({ page: b, path: pagePath(b), draft, published });
     }
     if (req.method === 'GET' && sub === 'versions') {
       const { blobs } = await store.list({ prefix: 'pages-ver/' + b + '/' });
@@ -151,14 +151,14 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
       await store.setJSON('pages/draft/' + b, { edits, savedAt: now, by: me.login || me.name });
       await store.setJSON('pages-ver/' + b + '/' + now, { edits, savedAt: now, by: me.login || me.name, published: Boolean(body.publish) });
       if (body.publish) { await store.setJSON('pages/pub/' + b, { edits, at: now }); await purge(['site']) }
-      await log(store, me, body.publish ? 'published' : 'saved draft', 'page ' + PAGES[b] + ' · ' + edits.length + ' edits');
+      await log(store, me, body.publish ? 'published' : 'saved draft', 'page ' + pagePath(b) + ' · ' + edits.length + ' edits');
       return json({ ok: true, savedAt: now, published: Boolean(body.publish) });
     }
     if (req.method === 'POST' && sub === 'unpublish') {
       if (me.role === 'claude') { const c = (await readSettings(store)).claude; if (!c.publish && !c.takedowns) return json({ error: 'Claude may not do that here' }, 403) }
       await store.delete('pages/pub/' + b);
       await purge(['site']);
-      await log(store, me, 'unpublished', 'edits of page ' + PAGES[b]);
+      await log(store, me, 'unpublished', 'edits of page ' + pagePath(b));
       return json({ ok: true });
     }
     return json({ error: 'not found' }, 404);

@@ -294,7 +294,13 @@ ok('Claude edits an old article without signing it', r.status === 200 && pp.memb
 r = await call(content, 'POST', '/api/admin/unpublish/' + encodeURIComponent(OLD.slug), undefined, NERO);
 ok('back to the deployed copy', r.status === 200 && !(await call(site, 'GET', '/api/site')).body.posts.includes(OLD.slug));
 // --- hand-written pages edited in /admin/pages ---
+ok('an old article with a long address (88 characters) is a valid address', (await call(content, 'PUT', '/api/admin/item/' + 'a'.repeat(88), { post: { title: 'Long' } }, NERO)).body.error !== 'slug' && (await call(content, 'PUT', '/api/admin/item/' + 'a'.repeat(121), { post: { title: 'Long' } }, NERO)).body.error === 'slug');
 ok('unknown page refused', (await call(site, 'GET', '/api/site/nope')).status === 404);
+ok('game rooms and the Compass are pages', (await call(site, 'GET', '/api/site/game-omori')).body.page.key === 'game-omori' && (await call(site, 'GET', '/api/site/compass')).body.page.key === 'compass');
+ok('a game room key must be a room name', (await call(site, 'GET', '/api/site/game-' + 'x'.repeat(61))).status === 404 && (await call(site, 'GET', '/api/site/game-Bad_Key')).status === 404);
+r = await call(site, 'PUT', '/api/settings/page/game-omori', { edits: [{ k: 'h1:abc123:0', t: 'OMORI, <b>again</b>' }], publish: true }, NERO);
+ok('Nero edits a game room', r.status === 200 && (await call(site, 'GET', '/api/settings/page/game-omori', undefined, NERO)).body.path === '/games/omori');
+ok('the room edit reaches readers', (await call(site, 'GET', '/api/site/game-omori')).body.page.edits.length === 1);
 r = await call(site, 'GET', '/api/site/studio');
 ok('a page view is still one request, with the page edits', r.status === 200 && r.body.flags && Array.isArray(r.body.page.edits) && r.body.page.edits.length === 0);
 const goodEdits = [{ k: 'h1:abc123:0', t: 'A <b>bold</b> new <a href="/games">title</a>' }, { k: 'img:x9:1', src: '/api/media/abcdefghij12.webp', alt: 'Ship' }, { k: 'slot:sc-hook-machine', src: '/assets/img/x.webp', alt: 'Machine' }, { k: 'p:zz:2', hide: true }];

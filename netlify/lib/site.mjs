@@ -9,7 +9,7 @@ import { randomBytes } from 'node:crypto';
 export const SETTINGS = 'site/settings';
 export const LINE_KEY = /^[a-z0-9][a-z0-9-]{0,59}$/;
 // Lower-case letters of any script (old Wix addresses carry é, ø, ö), digits and dashes
-export const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,78}[\p{Ll}\p{Lo}\p{N}])?$/u;
+export const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,118}[\p{Ll}\p{Lo}\p{N}])?$/u;
 
 // What Claude may change by itself. Nero flips these in /admin/site → Claude. Off = Claude proposes, Nero approves.
 // Takedowns start on: hiding something is always safe to undo, and licensing problems can't wait for a reply.

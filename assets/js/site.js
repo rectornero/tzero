@@ -155,9 +155,11 @@
   const EDITING = (() => { try { return new URLSearchParams(location.search).has('tz-edit') && window.parent !== window && window.parent.location.pathname.startsWith('/admin') } catch (e) { return false } })();
   window.TZPAGES = { scan, clean, put: putEdits, key: () => window.TZPAGEKEY || '', editing: EDITING, pieces: () => (pieces = pieces || scan(document)) };
   const PAGE_KEY = 'tz-page-' + (window.TZPAGEKEY || '');
+  // A page drawn by its own script from data (/games) marks <html data-drawn="wait"> until it is drawn
+  const drawnPage = () => root.dataset.drawn !== 'wait' ? Promise.resolve() : new Promise(r => addEventListener('tz:drawn', r, { once: true }));
   function pageEdits(s) {
     if (!window.TZPAGEKEY || EDITING || !s.page || s.page.key !== window.TZPAGEKEY) return;
-    putEdits(s.page.edits);
+    drawnPage().then(() => { if (S === s) putEdits(s.page.edits) });
   }
 
   function apply(s) {

@@ -26,7 +26,9 @@
     root.removeAttribute('aria-busy');
     G0 = G;
     if (room) drawRoom(G, room, NG[key] || {}, post, N); else if (key === 'single-player') drawSolo(G, NG); else drawIndex(G, NG, key);
-  });
+  }).finally(drawn);
+  // The page is drawn: its pieces can now be edited in /admin/pages and get their published edits (site.js waits for this)
+  function drawn() { document.documentElement.dataset.drawn = 'done'; dispatchEvent(new Event('tz:drawn')) }
 
   // a picture: our own art, the publisher's official key art (credited, linked to its source), or a cover from our own articles
   function art(r, big) {

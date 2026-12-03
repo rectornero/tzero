@@ -56,7 +56,9 @@ burned almost a whole month.
   `/admin` (first save imports the deployed `/post-data/<slug>.json` into Blobs, keeping byline, dates, tags and Ache's
   note; `/api/site` lists them in `posts` so their frozen pages load the edit), and hand-written pages are edited at
   `/admin/pages` (edits keyed by the deployed text, `netlify/lib/pages.mjs`, served in `/api/site/<page>`, still one
-  request per view). Text a page's script draws is not editable there; keep important page text as static HTML.
+  request per view). Text a page's script draws is not editable there; keep important page text as static HTML. Exception
+  (2026-12-04): pages marked `<html data-drawn="wait">` (/games, every room as page `game-<room>`, /games/single-player)
+  are edited once their script fires `tz:drawn`; those edits follow the drawn text, so they lapse if games.json changes it.
 - An article's game world is its top-level `world` key (a key of `assets/worlds.json`, owned by the redesign);
   the editor's "World" picker and the AI desk's `world` field set it.
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its

@@ -11,7 +11,7 @@
   const ATOMS = new Set(['IMAGE', 'GALLERY', 'VIDEO', 'HTML', 'TZ_BLOCK', 'TABLE', 'BUTTON', 'CODE_BLOCK',
     // Parts of old Wix articles: kept exactly as they were (sealed boxes), so editing an old post never loses them
     'POLL', 'AUDIO', 'EMBED', 'GIF', 'LINK_PREVIEW', 'APP_EMBED', 'FILE']);
-  const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,78}[\p{Ll}\p{Lo}\p{N}])?$/u;
+  const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,118}[\p{Ll}\p{Lo}\p{N}])?$/u;
   const body = $('body'), title = $('f-title'), dek = $('f-dek');
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 
