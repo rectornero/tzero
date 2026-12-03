@@ -52,12 +52,28 @@ def level(i, g):
     if i in ('M2', 'M3') and g['kind'] == 'gacha': return 'computed'
     return 'reported'
 
+def reception(g):
+    # Fun until Nero rates a game (Nero, 3 Dec 2026): our reception estimate from critics and players, numbers read by hand
+    # and dated, each linked to its source page (Licensing LIC-046). Stars = mean of the critics' and the players' averages / 20,
+    # to the nearest half star.
+    r = g.get('reception')
+    if not r or not r.get('items'): return None
+    crit = [i['score'] for i in r['items'] if i['kind'] == 'critic']; play = [i['score'] for i in r['items'] if i['kind'] == 'players']
+    parts = [sum(v) / len(v) for v in (crit, play) if v]
+    v = sum(parts) / len(parts)
+    stars = max(1.0, min(5.0, int(v / 20 * 2 + 0.5) / 2))
+    return {'stars': stars, 'of': 'critics and players' if crit and play else 'critics' if crit else 'players', 'asOf': r.get('asOf', ''),
+            'items': [{k: i[k] for k in ('src', 'what', 'text', 'url', 'note') if i.get(k)} for i in r['items']]}
+
 def price(g, x):
-    if g.get('price'): return g['price']
+    if g.get('price'):
+        return {**g['price'], **({'fig': g['tag']['fig'], 'unit': g['tag']['unit']} if g.get('tag') else {})}
     if g['kind'] == 'gacha' and x.get('M2') is not None:
         weeks = max(1, round(6 / x['M4'])) if x.get('M4') else None
         unit = g.get('unitShort') or g['unit'].replace('a wanted ', 'wanted ')
-        return {'big': 'Free to start', 'small': f'{unit}: €{x["M2"]:,.0f}' + (f' or about {weeks} weeks of free play' if weeks else '')}
+        out = {'big': 'Free to start', 'small': f'{unit}: €{x["M2"]:,.0f}' + (f' or about {weeks} weeks of free play' if weeks else '')}
+        if g.get('tag'): out.update(fig=g['tag']['fig'], unit=g['tag']['unit'])
+        return out
     return {'big': '?', 'small': 'not enough data yet'}
 
 IN = json.load(open(os.path.join(HERE, 'inputs.json')))
@@ -71,6 +87,9 @@ out = {'_about': 'TZERØ Compass readings. Built by tools/compass/build.py from 
 for key, g in IN['games'].items():
     x = dict(g['inputs']); x['C1'] = clarity_score(g['clarity'])
     ds = dim_scores(x); idx = aggregate(ds, DIMS)
+    # single-player games bought once go to their own showcase without a Freedom scale (Nero, 3 Dec 2026): price tag, Fun and audience
+    solo = bool(g.get('audience'))
+    if solo: idx = None
     band = monte_carlo(x, {k: tuple(v) for k, v in g.get('ranges', {}).items()}) if idx is not None else None
     m = json.load(open(os.path.join(mdir, key + '.json'))) if os.path.exists(os.path.join(mdir, key + '.json')) else {}
     facts = {}
@@ -84,19 +103,34 @@ for key, g in IN['games'].items():
         ind[i] = e
     r = {'kind': g['kind'], 'index': None if idx is None else round(idx), 'band': None if band is None else [band['p5'], band['p95']],
          'dims': {d: None if v is None else round(v) for d, v in ds.items()}, 'ind': ind, 'clarity': g['clarity'],
-         'price': price(g, x), 'fun': g.get('fun'), 'axes': g.get('axes'),
+         'price': price(g, x), 'fun': g.get('fun'), 'reception': reception(g), 'axes': g.get('axes'),
          'version': m.get('version', g.get('version', '')), 'asOf': m.get('asOf', g.get('asOf', IN['asOf'])), 'good': m.get('good', g.get('good', '')), 'gap': m.get('gap', g.get('gap', '')),
          'facts': facts or g.get('facts', {}), 'sources': m.get('sources', g.get('sources', [])), 'draft': True}
     if g.get('ended'): r['ended'] = g['ended']
+    if solo:
+        # audience: main-story hours (1 under 10 h, 2 under 25, 3 under 50, 4 under 80, 5 beyond) and how much skill and patience it asks (1-5), averaged
+        au = g['audience']; h = au['hours']; hs = 1 if h < 10 else 2 if h < 25 else 3 if h < 50 else 4 if h < 80 else 5
+        lv = int((hs + au['demand']) / 2 + 0.5)
+        r['solo'] = True; r['audience'] = {'level': lv, 'label': ['Casual', 'Relaxed', 'Balanced', 'Committed', 'Hardcore'][lv - 1], 'hours': h, 'demand': au['demand'], 'why': au['why']}
+    if g.get('provisional'): r['provisional'] = g['provisional']  # read before launch, from what the studio has said (Nero, 3 Dec 2026)
+    # rechecks (Nero's calibration notes, 3 Dec 2026): extra facts that explain a changed input, shown with the dimension
+    for f in g.get('recheck', []): r['facts'].setdefault(f['dim'], []).append({'text': f['text'], 'src': f.get('src', [])})
     out['games'][key] = r
 # the cards need little: one small file for /games; each room loads its own full reading (bandwidth: Netlify credits)
-SUMMARY = ('kind', 'index', 'band', 'dims', 'price', 'fun', 'ended')
+SUMMARY = ('kind', 'index', 'band', 'dims', 'price', 'fun', 'ended', 'solo', 'provisional')
+# the cards need only the stars of the reception estimate
+def slim(r):
+    o = {f: r[f] for f in SUMMARY if f in r}
+    if r.get('reception'): o['reception'] = {'stars': r['reception']['stars'], 'of': r['reception']['of']}
+    if r.get('audience'): o['audience'] = {k: r['audience'][k] for k in ('level', 'label', 'hours') if k in r['audience']}
+    if o.get('provisional'): o['provisional'] = True
+    return o
 ddir = os.path.join(ROOT, 'assets/compass'); os.makedirs(ddir, exist_ok=True)
 for f in os.listdir(ddir):
     if f.endswith('.json') and f[:-5] not in out['games']: os.remove(os.path.join(ddir, f))
 for k, r in out['games'].items():
     json.dump({'key': k, **r}, open(os.path.join(ddir, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 summary = {k: v for k, v in out.items() if k != 'games'}
-summary['games'] = {k: {f: r[f] for f in SUMMARY if f in r} for k, r in out['games'].items()}
+summary['games'] = {k: slim(r) for k, r in out['games'].items()}
 json.dump(summary, open(os.path.join(ROOT, 'assets/compass.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-for k, r in out['games'].items(): print(f"{k:28} {str(r['index']):>4} {r['band']} {r['dims']} | {r['price']['big']} · {r['price']['small']}")
+for k, r in out['games'].items(): print(f"{k:28} {str(r['index']):>4} {r['band']} {r['dims']} | {r['price'].get('fig')} {r['price'].get('unit')}" + (' SOLO ' + r['audience']['label'] if r.get('solo') else '') + (' PROVISIONAL' if r.get('provisional') else ''))
