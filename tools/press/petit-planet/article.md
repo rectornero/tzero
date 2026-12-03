@@ -1,6 +1,6 @@
 ::kicker NEWS · LAUNCH WEEK · 3 DECEMBER 2026
 
-*Petit Planet opens on 4 December, and HoYoverse says nothing that changes play is for sale: every neighbour is free. The outfits and furniture are another story. We read the banners from the last beta test and the store listings, and priced them in euros.*
+*Petit Planet opens on 4 December, and HoYoverse says nothing that changes play is for sale: every neighbour is free. The outfits and furniture are another story. We read the banners from the last beta test and the store listings, priced them in euros, and asked Nero what he makes of it.*
 
 ![Petit Planet key visual: a small green planet drifting through a starry sky, with its residents sitting on top](/assets/img/games/press/petit-planet.webp "Petit Planet's launch key visual. Art: © HoYoverse, official site.")
 
@@ -20,7 +20,7 @@ Lead game designer Murphy told Pocket Tactics that the core of the game, "includ
 
 That's a real step. In Genshin Impact or Honkai: Star Rail the characters are the product. Here, by the studio's own word, they aren't. What's for sale is how you and your planet look.
 
-![Picture slot: a cosy planet garden at dusk with an empty wardrobe rack and a little shop stall, in the TZERØ style, no game characters or logos.](slot:petit-planet-what-you-cant-buy "What's on sale is how you and your planet look.")
+![A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning](/assets/img/posts/petit-planet/what-you-cant-buy.webp "What's on sale is how you and your planet look."){1280x720}
 
 ::space
 
@@ -81,7 +81,7 @@ Curio Cloth brings these down, by an amount we can only measure on the live buil
 
 <<SCENE>>
 
-![Picture slot: a starry sea at night with a little boat and a whistle glinting in the water, in the TZERØ style, no game characters or logos.](slot:petit-planet-starsea-call "A call is about €1.30. The piece you want is luck.")
+![An empty rowing boat with a lantern on a starry night sea, a small silver whistle glinting in the water](/assets/img/posts/petit-planet/starsea-call.webp "A call is about €1.30. The piece you want is luck."){1280x720}
 
 ::space
 
@@ -101,9 +101,29 @@ In other words: a free player can expect a few featured pieces each season, and 
 
 ::space
 
+## Nero will play it, carefully
+
+Nero has tried every HoYoverse game so far, and he's starting this one too:
+
+> I will definitely play Petit Planet: I've been trying all Hoyoverse games so far, and their work is part of me. I'm just much more aware of what can be a drawback for me, and likeminded players as me, so I'll be careful.
+
+He's looking forward to it, maybe more than he used to: "Maybe even more than when I felt the pressure of making them work as the community or the optimization made me think I **had** to."
+
+Is it next-gen gacha? Not in his book. In a cosy life sim, he points out, the outfits and the furniture are close to the core of the game:
+
+> I've been joking about Tom Nook changing business model and wanting to go rich, with this one, with friends. It's far from being a next-gen gacha, but I'm still curious to try it, to see how much you can do: it's hard to tell without testing it for a few days.
+
+And the €95 for a chosen piece, €280 for a whole outfit? "Huge," he says. "Definitely worth getting by naturally playing, but it makes collecting them basically impossible or unhealthy for 99% of the playerbase, in my opinion."
+
+He doesn't expect the model to change, and he isn't asking for a revolution:
+
+> If I were them, I'd make the currency more available, and drop the piece cost to 10% it costs now. It won't happen, but it's fine: the important thing is being aware of how costly it is.
+
+::space
+
 ## Our reading: next-gen, or not yet?
 
-At TZERØ we call a gacha next-gen when it keeps the fun of the draw and never makes you pay for what matters. Petit Planet goes a long way.
+At TZERØ we call a gacha next-gen when it keeps the fun of the draw and never makes you pay for what matters. Petit Planet goes further than any HoYoverse game before it, and still, as Nero says, it's far from next-gen.
 
 **What it gets right.** The neighbours, the stories, multiplayer and the daily life of the planet are free. HoYoverse says over 1,000 outfit and furniture items can be earned just by playing. The odds are on the rules screen. Leftover Cloth, Yarn and Blocks carry over between seasons, and the team promised Pocket Tactics long event windows, "a pace where our players won't be worried".
 
@@ -112,6 +132,16 @@ At TZERØ we call a gacha next-gen when it keeps the fun of the draw and never m
 Three small changes would make it next-gen in full: a pity on a piece you choose, a way to buy a limited piece directly at a stated price, and limited sets that come back on a calendar you can see.
 
 On the TZERØ Compass, Petit Planet's price tag is **€0 per neighbour**. Its outfits get their own tag after we read the live shop.
+
+::space
+
+## Before you open the shop
+
+Nero's advice for launch day, for this game and, he says, for every HoYoverse game:
+
+> Try this game, it'll be fun. Remember: if you are a collector, there are plenty of games you can go all in on, that don't ask you the same amount of time and money. Play this game if you have fun experiencing it. It works for all Hoyoverse games, really. Spending a bit is fine. It's hard to keep spending only a bit.
+
+He knows that last line from the inside. He has written about [the day he quit gacha games](/post/quitting-gacha), [coming back and the mistakes he made with Honkai: Star Rail](/post/back-to-gacha-my-mistakes-with-hsr), [the question of whether to play at all](/post/to-play-or-not-to-play-the-gacha-game-dilemma), [setting a spending budget](/post/spend-rationally-the-hidden-costs-of-gacha-game-subscriptions), and, this year, [why TZERØ now looks at gacha from the inside](/post/beyond-not-against).
 
 ::space
 
@@ -137,4 +167,4 @@ We'll update this piece with what we find, and say what changed.
 
 ===
 
-*Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, under Nero's commission. Prices and odds are from the Final Beta and the store listings before launch; euro figures marked "about" are converted from the store's own tables. The cost model is ours. Key visual: © HoYoverse, from the official Petit Planet site. Videos embedded from the official Petit Planet channel and from Emiiary on YouTube. Petit Planet is a trademark of HoYoverse (COGNOSPHERE).*
+*Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, under Nero's commission, with Nero's answers from an interview on 3 December 2026; his words are quoted as his. Prices and odds are from the Final Beta and the store listings before launch; euro figures marked "about" are converted from the store's own tables. The cost model is ours. Key visual: © HoYoverse, from the official Petit Planet site. Garden and sea pictures: made with GPT Images for TZERØ, no game characters. Videos embedded from the official Petit Planet channel and from Emiiary on YouTube. Petit Planet is a trademark of HoYoverse (COGNOSPHERE).*
