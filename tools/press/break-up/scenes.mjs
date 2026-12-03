@@ -100,7 +100,7 @@ r.oninput=up;up();`;
 // A premium game's price next to the wanted-character prices of the gacha games we have read
 export function premium(name, g, others) {
   const fig = parseInt(String(g.price.fig).replace(/[^\d]/g, ''), 10);
-  const rows = [[`${name}: the whole game`, fig, true], [`${name}: one new card set`, 25, true], ...others.map(([n, v]) => [`${n}: one wanted unit`, v, false])];
+  const rows = [[`${name}: the whole game`, fig, true], [`${name}: one new card set`, 25, true], ...others.map(([n, v]) => [/:/.test(n) ? n : `${n}: one wanted unit`, v, false])];
   const max = Math.max(...rows.map(r => r[1]));
   const css = `.bar{display:grid;grid-template-columns:minmax(150px,44%) 1fr 48px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
 .bar i{display:block;height:14px;border-radius:5px;background:var(--line);width:0;transition:width .9s}.bar.us i{background:#1f6b4a}.bar b{text-align:right;color:var(--navy)}
