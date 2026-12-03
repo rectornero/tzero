@@ -61,7 +61,34 @@
    },
    "measured": [
     "P1"
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "84",
+      "score": 84,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/genshin-impact/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "4.1",
+      "score": 41.0,
+      "kind": "players",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/genshin-impact/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€179",
+    "unit": "per 5★ character"
+   }
   },
   "honkai-star-rail": {
    "kind": "gacha",
@@ -127,6 +154,33 @@
      45,
      75
     ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "80",
+      "score": 80,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/honkai-star-rail/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "6.4",
+      "score": 64.0,
+      "kind": "players",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/honkai-star-rail/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€177",
+    "unit": "per 5★ character"
    }
   },
   "zenless-zone-zero": {
@@ -189,6 +243,32 @@
      35,
      65
     ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "77",
+      "score": 77,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/zenless-zone-zero/"
+     },
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "75",
+      "score": 75,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/16965/zenless-zone-zero"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€185",
+    "unit": "per S-rank Agent"
    }
   },
   "wuthering-waves": {
@@ -255,6 +335,24 @@
      45,
      75
     ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "71",
+      "score": 71,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/wuthering-waves/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€161",
+    "unit": "per 5★ Resonator"
    }
   },
   "aether-gazer": {
@@ -322,7 +420,25 @@
      60
     ]
    },
-   "ended": "Content updates end in December 2026."
+   "ended": "Content updates end in December 2026.",
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "Player rating",
+      "text": "3.2 of 5",
+      "score": 64.0,
+      "kind": "players",
+      "url": "https://play.google.com/store/apps/details?id=com.YoStar.AetherGazer",
+      "note": "via AppGoblin, Nov 2025"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€108",
+    "unit": "per S-rank Modifier"
+   }
   },
   "ash-echoes": {
    "kind": "gacha",
@@ -389,7 +505,25 @@
      65
     ]
    },
-   "ended": "Global service ended on 18 June 2026; this reading describes the game as it was."
+   "ended": "Global service ended on 18 June 2026; this reading describes the game as it was.",
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "Player rating",
+      "text": "4.5 of 5",
+      "score": 90.0,
+      "kind": "players",
+      "url": "https://play.google.com/store/apps/details?id=com.emagroups.ash",
+      "note": "Global, last snapshot May 2026"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€153",
+    "unit": "per 6★ Echomancer"
+   }
   },
   "beyblade-x": {
    "kind": "gacha",
@@ -422,6 +556,10 @@
    "price": {
     "big": "Toys + app prizes",
     "small": "an app bey: no fixed price, worst case open-ended"
+   },
+   "tag": {
+    "fig": "€?",
+    "unit": "no fixed price"
    }
   },
   "coromon": {
@@ -454,6 +592,32 @@
    "price": {
     "big": "€20",
     "small": "everything included"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "73",
+      "score": 73,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/coromon/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Very Positive (85%)",
+      "score": 85,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/1218210/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€20",
+    "unit": "all in"
    }
   },
   "nier-automata": {
@@ -486,6 +650,33 @@
    "price": {
     "big": "€40",
     "small": "everything included in the full edition"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/nier-automata/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.9",
+      "score": 89.0,
+      "kind": "players",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/nier-automata/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€40",
+    "unit": "all in"
    }
   },
   "persona-5": {
@@ -518,6 +709,33 @@
    "price": {
     "big": "€60",
     "small": "Royal includes the old DLC"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "95",
+      "score": 95,
+      "kind": "critic",
+      "note": "Royal, PS4",
+      "url": "https://www.metacritic.com/game/persona-5-royal/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.5",
+      "score": 85.0,
+      "kind": "players",
+      "note": "Royal, PS4",
+      "url": "https://www.metacritic.com/game/persona-5-royal/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "all in"
    }
   },
   "ratchet-and-clank": {
@@ -550,6 +768,33 @@
    "price": {
     "big": "€20",
     "small": "everything included"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "85",
+      "score": 85,
+      "kind": "critic",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/ratchet-clank/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.4",
+      "score": 84.0,
+      "kind": "players",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/ratchet-clank/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€20",
+    "unit": "all in"
    }
   },
   "zelda-ocarina-of-time": {
@@ -591,6 +836,24 @@
    "price": {
     "big": "€60",
     "small": "everything included"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "96",
+      "score": 96,
+      "kind": "critic",
+      "note": "Switch 2 remake, Nov 2026",
+      "url": "https://www.metacritic.com/search/ocarina%20of%20time/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "all in"
    }
   },
   "pokemon-violet": {
@@ -628,6 +891,33 @@
    "price": {
     "big": "€60",
     "small": "+ €35 for the DLC, never random"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "71",
+      "score": 71,
+      "kind": "critic",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-violet/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "4",
+      "score": 40.0,
+      "kind": "players",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-violet/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "+ €35 DLC"
    }
   },
   "temtem": {
@@ -665,6 +955,32 @@
    "price": {
     "big": "€45",
     "small": "shop closed in 2024: nothing more to buy"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "79",
+      "score": 79,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/temtem/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Very Positive (81%)",
+      "score": 81,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/745920/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€45",
+    "unit": "all in"
    }
   },
   "vanguard-dear-days": {
@@ -710,63 +1026,23 @@
    "price": {
     "big": "€65",
     "small": "+ about €25 per new card set, never random"
-   }
-  },
-  "overwatch": {
-   "kind": "free",
-   "inputs": {
-    "M1": 10,
-    "M2": 0,
-    "M3": 40,
-    "M4": 2,
-    "T1": 0,
-    "T2": 90,
-    "T3": 100,
-    "P1": 0,
-    "P2": 70,
-    "S1": 67,
-    "S2": 4,
-    "S3": null
    },
-   "clarity": {
-    "odds_on_purchase": null,
-    "real_money_price": 0,
-    "one_currency_1to1": 0.5,
-    "pity_shown": 1,
-    "packs_match": 0.5,
-    "odds_changes_announced": null,
-    "history_90d": null,
-    "unused_refund": null
-   },
-   "ranges": {
-    "M1": [
-     5,
-     20
-    ],
-    "M3": [
-     10,
-     80
-    ],
-    "T1": [
-     0,
-     5
-    ],
-    "T2": [
-     75,
-     100
-    ],
-    "P2": [
-     55,
-     85
-    ],
-    "S2": [
-     2,
-     8
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mixed",
+      "score": 69,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/2457540/"
+     }
     ]
    },
-   "price": {
-    "big": "Free",
-    "small": "heroes never sold; cosmetics bought directly"
+   "tag": {
+    "fig": "€65",
+    "unit": "+ card sets"
    }
   },
   "pokemon-unite": {
@@ -833,7 +1109,34 @@
     "big": "Free to start",
     "small": "a wanted Pokémon: €10 or about 4 weeks of free play"
    },
-   "ended": "Service ends on 23 March 2027; gems are no longer sold."
+   "ended": "Service ends on 23 March 2027; gems are no longer sold.",
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "70",
+      "score": 70,
+      "kind": "critic",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-unite/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "3.9",
+      "score": 39.0,
+      "kind": "players",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-unite/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€10",
+    "unit": "per Pokémon"
+   }
   },
   "pokemon-champions": {
    "kind": "free",
@@ -910,6 +1213,33 @@
    "price": {
     "big": "Free to start",
     "small": "a wanted Pokémon: earned with free points, or moved over from HOME"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "66",
+      "score": 66,
+      "kind": "critic",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-champions/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "5.1",
+      "score": 51.0,
+      "kind": "players",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-champions/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€7",
+    "unit": "per Pokémon"
    }
   },
   "pokemon-tcg-pocket": {
@@ -981,7 +1311,25 @@
      75
     ]
    },
-   "unitShort": "a wanted deck's key cards"
+   "unitShort": "a wanted deck's key cards",
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "75",
+      "score": 75,
+      "kind": "critic",
+      "note": "iOS",
+      "url": "https://www.metacritic.com/game/pokemon-tcg-pocket/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€109",
+    "unit": "per top deck"
+   }
   },
   "shadowverse-worlds-beyond": {
    "kind": "gacha",
@@ -1052,7 +1400,32 @@
      75
     ]
    },
-   "unitShort": "a wanted deck's key cards"
+   "unitShort": "a wanted deck's key cards",
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "82",
+      "score": 82,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/18795/shadowverse-worlds-beyond"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mostly Negative",
+      "score": 30,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/2584990/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "per top deck"
+   }
   },
   "sword-of-convallaria": {
    "kind": "gacha",
@@ -1122,6 +1495,32 @@
      30,
      60
     ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "70",
+      "score": 70,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/sword-of-convallaria/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mostly Positive (74%)",
+      "score": 74,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/2526380/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€196",
+    "unit": "per SSR character"
    }
   },
   "girls-frontline-2": {
@@ -1188,6 +1587,23 @@
      45,
      75
     ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mixed",
+      "score": 55,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/3308670/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€215",
+    "unit": "per Elite Doll"
    }
   },
   "neverness-to-everness": {
@@ -1258,6 +1674,31 @@
      25,
      55
     ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "71",
+      "score": 71,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/20186/nte-neverness-to-everness"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Very Positive",
+      "score": 87,
+      "kind": "players",
+      "url": "https://store.steampowered.com/search/?term=Neverness%20to%20Everness"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€145",
+    "unit": "per S-rank"
    }
   },
   "007-first-light": {
@@ -1324,7 +1765,33 @@
      "publisher": "Epic Games Store",
      "url": "https://store.epicgames.com/p/007-first-light-deluxe-edition-2e45e0"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "note": "PS5",
+      "url": "https://www.metacritic.com/game/007-first-light/"
+     },
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "89",
+      "score": 89,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/19224/007-first-light"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€70",
+    "unit": "+ cosmetics"
+   }
   },
   "omori": {
    "kind": "premium",
@@ -1385,7 +1852,42 @@
      "publisher": "Deku Deals",
      "url": "https://www.dekudeals.com/items/omori"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/omori/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "9.2",
+      "score": 92.0,
+      "kind": "players",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/omori/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Overwhelmingly Positive (97%)",
+      "score": 97,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/1150690/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€20",
+    "unit": "all in"
+   }
   },
   "bang-dream-our-notes": {
    "kind": "gacha",
@@ -1509,6 +2011,345 @@
      "title": "BanG Dream! Our Notes releases globally September 24",
      "publisher": "Game8",
      "url": "https://game8.co/articles/latest/bang-dream-our-notes-releases-globally-september-24-with-25-characters-and-free-gacha-rewards"
+    }
+   ],
+   "tag": {
+    "fig": "~€280",
+    "unit": "per SSR member"
+   }
+  },
+  "project-sekai": {
+   "kind": "gacha",
+   "unit": "a wanted featured 4★ card",
+   "inputs": {
+    "M1": 100,
+    "M2": 250,
+    "M3": 900,
+    "M4": 0.5,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 365,
+    "P2": 85,
+    "S1": 33,
+    "S2": 4,
+    "S3": 30
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 1,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     150,
+     400
+    ],
+    "M3": [
+     500,
+     1600
+    ],
+    "M4": [
+     0.3,
+     0.9
+    ],
+    "T1": [
+     8,
+     25
+    ],
+    "T2": [
+     30,
+     65
+    ],
+    "P1": [
+     180,
+     900
+    ],
+    "P2": [
+     70,
+     95
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     20,
+     45
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted featured 4★ card: about €250 (our estimate) or about 12 weeks of free play"
+   },
+   "tag": {
+    "fig": "~€250",
+    "unit": "per featured 4★"
+   },
+   "version": "Global server, December 2026",
+   "asOf": "2026-12-03",
+   "good": "A 300-pull exchange lets you pick the card you want, and story events stay readable after they end.",
+   "gap": "Cards are sold only as random draws (about 0.4% for each featured 4★), and our price is an estimate until we confirm what crystals cost.",
+   "facts": {
+    "money": [
+     {
+      "text": "4★ rate 3% (6% on festival banners); each featured 4★ about 0.4%. A pull costs 300 crystals; 300 seals can be traded for a chosen card. Euro price of crystals not confirmed (estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Gachas",
+     "publisher": "Project SEKAI Wiki (Miraheze)",
+     "url": "https://projectsekai.miraheze.org/wiki/Gachas"
+    },
+    {
+     "id": 2,
+     "title": "Project Sekai gacha schedule 2026",
+     "publisher": "GamsGo",
+     "url": "https://www.gamsgo.com/blog/project-sekai-gacha-schedule"
+    }
+   ]
+  },
+  "bang-dream-girls-band-party": {
+   "kind": "gacha",
+   "unit": "a wanted featured 4★ member",
+   "inputs": {
+    "M1": 100,
+    "M2": 220,
+    "M3": 700,
+    "M4": 0.5,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 365,
+    "P2": 85,
+    "S1": 33,
+    "S2": 4,
+    "S3": 30
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     120,
+     400
+    ],
+    "M3": [
+     400,
+     1300
+    ],
+    "M4": [
+     0.3,
+     0.9
+    ],
+    "T1": [
+     8,
+     25
+    ],
+    "T2": [
+     30,
+     65
+    ],
+    "P1": [
+     180,
+     900
+    ],
+    "P2": [
+     70,
+     95
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     20,
+     45
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted featured 4★ member: about €220 (our estimate) or about 12 weeks of free play"
+   },
+   "tag": {
+    "fig": "~€220",
+    "unit": "per featured 4★"
+   },
+   "version": "Global server, December 2026 (9.5th anniversary)",
+   "asOf": "2026-12-03",
+   "good": "Unused gacha seals turn into Star Seals that can be traded for past 4★ members, so pulls are never fully lost.",
+   "gap": "Members are sold only as random draws; we have not confirmed the euro price of stars, so this first reading leans on estimates.",
+   "facts": {
+    "money": [
+     {
+      "text": "Members come from random draws bought with stars; anniversary campaigns double 4★ and 5★ rates. Leftover gacha seals convert into Star Seals for past 4★ members. Pull price in euros not confirmed (estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "BanG Dream! Girls Band Party! 5th anniversary",
+     "publisher": "QooApp News",
+     "url": "https://news.qoo-app.com/en/post/85406"
+    },
+    {
+     "id": 2,
+     "title": "FAQ",
+     "publisher": "Bushiroad (official)",
+     "url": "https://bang-dream-gbp-en.bushiroad.com/faq/"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "App Store",
+      "what": "Player rating",
+      "text": "4.8 of 5",
+      "score": 96,
+      "kind": "players",
+      "url": "https://apps.apple.com/de/app/id1335529760",
+      "note": "Germany store"
+     }
+    ]
+   }
+  },
+  "ensemble-stars-music": {
+   "kind": "gacha",
+   "unit": "a wanted 5★ card",
+   "inputs": {
+    "M1": 100,
+    "M2": 250,
+    "M3": 800,
+    "M4": 0.5,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 365,
+    "P2": 85,
+    "S1": 33,
+    "S2": 4,
+    "S3": 30
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     150,
+     450
+    ],
+    "M3": [
+     450,
+     1500
+    ],
+    "M4": [
+     0.3,
+     0.9
+    ],
+    "T1": [
+     8,
+     25
+    ],
+    "T2": [
+     30,
+     65
+    ],
+    "P1": [
+     180,
+     900
+    ],
+    "P2": [
+     70,
+     95
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     20,
+     45
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted 5★ card: about €250 (our estimate) or about 12 weeks of free play"
+   },
+   "tag": {
+    "fig": "~€250",
+    "unit": "per 5★ card"
+   },
+   "version": "English server, December 2026",
+   "asOf": "2026-12-03",
+   "good": "Events often add a scout that guarantees a 5★, and a 10-pull without a 4★ guarantees one on the next.",
+   "gap": "Cards are sold only as random draws and we could not confirm the 5★ odds or the euro price of diamonds; this first reading leans on estimates.",
+   "facts": {
+    "money": [
+     {
+      "text": "A pull costs 350 diamonds (3,500 for ten). A 10-pull that misses a 4★ guarantees one on the next; events have run guaranteed 5★ scouts. 5★ odds and diamond prices not confirmed (estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "How scouting works in Ensemble Stars Music",
+     "publisher": "Gamepur",
+     "url": "https://www.gamepur.com/guides/how-scouting-works-in-ensemble-stars-music"
+    },
+    {
+     "id": 2,
+     "title": "Getting diamonds in Ensemble Stars Music",
+     "publisher": "otome.com",
+     "url": "https://otome.com/2025/07/17/getting-diamonds-in-ensemble-stars-music/"
     }
    ]
   }

@@ -127,18 +127,21 @@ def nextgen():
 
 # ---------- the Compass (/compass and the readings table on /next-gen) ----------
 CP = json.load(open(os.path.join(ROOT, 'assets/compass.json')))
+# names for games whose room is still being added on /games (the UI thread adds rooms under the same keys)
+NAMES = {'project-sekai': 'Colorful Stage (Project Sekai)', 'bang-dream-girls-band-party': 'BanG Dream! Girls Band Party!', 'ensemble-stars-music': 'Ensemble Stars!! Music'}
+def gname(k): return GAMES['rooms'].get(k, {}).get('name') or NAMES.get(k, k)
 
 def readings_table():
     rows = sorted(((k, g) for k, g in CP['games'].items() if g.get('index') is not None), key=lambda kg: (-kg[1]['index'], kg[0]))
-    out = ('<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Freedom</th><th>Likely range</th><th>Price</th></tr></thead><tbody>')
+    out = ('<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Freedom</th><th>Likely range</th><th>Price tag</th></tr></thead><tbody>')
     for k, g in rows:
-        name = GAMES['rooms'].get(k, {}).get('name', k)
+        name = gname(k)
         out += ('<tr><th><a href="/games/' + E(k) + '#analysis">' + E(name) + '</a></th><td><span class="ng-bar" style="--v:' + str(g['index']) + '"></span><b>' + str(g['index']) + '</b></td>'
-                '<td>' + str(g['band'][0]) + '–' + str(g['band'][1]) + '</td><td>' + E(g['price']['big']) + '</td></tr>')
-    na = [GAMES['rooms'].get(k, {}).get('name', k) for k, g in CP['games'].items() if g.get('index') is None]
+                '<td>' + str(g['band'][0]) + '–' + str(g['band'][1]) + '</td><td>' + E((g['price'].get('fig') or g['price']['big']) + (' ' + g['price']['unit'] if g['price'].get('unit') else '')) + '</td></tr>')
+    na = [gname(k) for k, g in CP['games'].items() if g.get('index') is None]
     out += '</tbody></table></div>'
     out += ('<p class="ng-note">Readings of ' + month(CP['method']['asOf']) + ', drafts Nero reviews before they count. Games whose ranges overlap are effectively tied, '
-            'so read the order loosely. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') + 'Fun stars appear on each game as Nero rates it.</p>')
+            'so read the order loosely. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') + 'Fun shows our reception estimate from critics and players until Nero signs his own stars.</p>')
     return out
 
 def compass():
@@ -149,11 +152,15 @@ def compass():
     b += '<div class="shore"><div class="wrap ng-wrap">\n'
     b += ('<section class="ng-sec" id="three"><h2>Three readings, kept apart</h2>'
           '<div class="ng-cols"><div><h3>Fun · Nero’s stars</h3><p>One to five stars, signed by Nero and openly personal. He rates a game after enough hours to mean it, answering seven questions taken from player-experience research '
-          '(mastery, freedom of choice, curiosity, immersion, meaning, friction and the overall feeling), and says when his stars differ from the store’s score. Live games stay “provisional” for a while and are re-dated after big updates.</p></div>'
+          '(mastery, freedom of choice, curiosity, immersion, meaning, friction and the overall feeling), and says when his stars differ from the store’s score. Live games stay “provisional” for a while and are re-dated after big updates. '
+          'Until he has rated a game, its card shows <b>our reception estimate</b> instead: the average of what critics and players gave it on Metacritic, OpenCritic, Steam or the app stores, read by hand, '
+          'dated and linked on the game’s page, turned into half stars and labelled “critics”, “players” or “critics + players”. It is our estimate, not any site’s score.</p></div>'
           '<div><h3>Freedom · measured</h3><p>How much room a game leaves your money, time and attention, from 0 to 100, with the range it likely sits in. Thirteen public facts in five dimensions, fixed goalposts, '
-          'and maths published below. It is TZERØ’s own contribution, and the one we put most care into.</p></div>'
-          '<div><h3>Price · plain</h3><p>What you pay for what you want, in euros. A full-price game says “€60, everything included”. A free gacha game says “Free to start” and what a wanted character costs on average, '
-          'or how many weeks of free play reach it. A free game that sells only cosmetics says so.</p></div></div>'
+          'and maths published below. It is TZERØ’s own contribution, and the one we put most care into. '
+          'The seal is a compass whose needle points at the number, tinted by how close it is to 100: <b>green</b> from 70, <b>blue</b> from 40 to 69, <b>red</b> under 40. The small range under it is where the reading likely sits.</p></div>'
+          '<div><h3>Price · a real tag</h3><p>One figure and a few words, like a shop tag: “€60 all in” for a full-price game, “€179 per 5★ character” for a gacha game. '
+          'We lead with what the thing you want costs on average, not with “free to start”: that phrase is true but says nothing, and it invites in a misleading way. '
+          'The figure is worked out from the published odds and pity, at the best regular pack; each game’s page explains it and adds how long free play takes to reach the same thing.</p></div></div>'
           '<p>Why not one score? Because a game can be fun and unfree, or free and dull, and that trade-off is exactly what next-gen gacha is about. A single grade would hide it. '
           'Beside these three, each game’s page describes <b>what it offers</b> in six checklists (meaning, growth, connection, expression, craft, access), as descriptions, not grades.</p></section>\n')
     b += ('<section class="ng-sec" id="freedom"><h2>Freedom, measure by measure</h2>'
