@@ -235,10 +235,12 @@
      },
      "image": {
       "src": {
-       "url": "slot:petit-planet-what-you-cant-buy"
-      }
+       "url": "/assets/img/posts/petit-planet/what-you-cant-buy.webp"
+      },
+      "width": 1280,
+      "height": 720
      },
-     "altText": "Picture slot: a cosy planet garden at dusk with an empty wardrobe rack and a little shop stall, in the TZERØ style, no game characters or logos."
+     "altText": "A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning"
     }
    },
    {
@@ -1450,10 +1452,12 @@
      },
      "image": {
       "src": {
-       "url": "slot:petit-planet-starsea-call"
-      }
+       "url": "/assets/img/posts/petit-planet/starsea-call.webp"
+      },
+      "width": 1280,
+      "height": 720
      },
-     "altText": "Picture slot: a starry sea at night with a little boat and a whistle glinting in the water, in the TZERØ style, no game characters or logos."
+     "altText": "An empty rowing boat with a lantern on a starry night sea, a small silver whistle glinting in the water"
     }
    },
    {
