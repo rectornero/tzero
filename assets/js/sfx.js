@@ -1,7 +1,8 @@
+// LIC-049: all sounds synthesized here, no samples or audio files. A recorded or AI sound needs its own register entry.
 /* Sound effects (Nero, 3 Dec 2026: "bring back the audio, in the form of sound effects").
    Short interface sounds only: no music, no voices, nothing plays on page load.
    - Every sound is synthesized here with Web Audio: no audio files, nothing downloaded, nothing licensed, no AI audio
-     (logged with the Licensing office as original work, synthesized in code).
+     (Licensing LIC-049, own-made).
    - OFF by default. "Sound: Off / On" in page settings (the sliders button) switches it, remembered in this browser
      (localStorage tz-sfx). The sound of 2 Dec and before used tz-sound; that key is ignored so everyone starts silent.
    - Autoplay rules: the audio engine is only created inside a real click, tap or key press. After a reload with sound on,
