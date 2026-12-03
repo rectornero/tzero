@@ -144,7 +144,11 @@ const ok = (img, min = 640) => {
   if (!url || /^slot:/.test(url) || !(url.startsWith(WIX) || url.startsWith('/assets/'))) return null;
   return w && w < min ? null : url;
 };
+// old studio notes whose pictures may show the old Contrary Quest cast, the old crew or stickers (banned since 11 Nov):
+// never used as a card banner or room picture (Licensing, 3 Dec 2026); their cards fall back to the room's picture
+const NO_PICTURE = new Set(['from-zerø', 'brand-new-days-tzerø-s-horizons-for-2026', 'looking-for-tzerø-experiencing-beauty-in-games', 'new-year-weekly-schedule']);
 function postPicture(p, min) {
+  if (NO_PICTURE.has(p.s)) return null;
   let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
   const cover = d.media && d.media.wixMedia && d.media.wixMedia.image;
   const url = cover && ok({ src: cover.url || (cover.id ? WIX + cover.id : ''), width: cover.width }, min);

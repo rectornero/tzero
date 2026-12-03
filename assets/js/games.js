@@ -312,7 +312,7 @@
     if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
     tx.prepend(el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game')));
     if (to) tx.append(el('span', 'gm-go', 'See all ' + rooms.length + ' →'));
-    h.append(emblem(g), tx);
+    h.append(...(g === SOLO ? [] : [emblem(g)]), tx); // no emblem drawn for the single-player group yet
     // the stripe's pictures are publishers' key art: credit them right under it (Licensing, LIC-039/041)
     const owners = [...new Set(pics.map(r => owner(r)).filter(Boolean))];
     const cr = owners.length ? el('p', 'gm-gh-credit', 'Stripe art: ' + owners.join(' · ')) : null;
