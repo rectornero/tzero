@@ -21,7 +21,7 @@
 <canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
-  <nav class="main-nav"><a href="/#latest">Latest</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/games">Games</a><a href="/story" aria-current="page">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g class="orbit"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 12 12)"/><circle cx="21" cy="8.6" r="1.6" fill="#d7182a"/></g></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+  <nav class="main-nav"><a href="/#latest">Latest</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/games">Games</a><a href="/story" aria-current="page">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
 </div></header>
 
 <div class="sea">
@@ -270,7 +270,7 @@
 
   <section id="shelf">
     <h2>The tape shelf <small>reviews and tidbits since 2017</small></h2>
-    <p class="shelf-intro">Before the gacha years there were anime reviews with a score and a one-word verdict, a hero-by-hero look at how Overwatch feels, and notes on making visual novels. Every case shows its back: tap one to flip it, tap again to play it.</p>
+    <p class="shelf-intro">Before the gacha years there were anime reviews with a score and a one-word verdict, a hero-by-hero look at how Overwatch feels, and notes on making visual novels. Every case shows its cover: tap one to turn it over and read the back, tap again to play it.</p>
     <div class="chips" role="group" aria-label="Filter the shelf"><button type="button" class="chip" data-k="all" aria-pressed="true">All 28</button><button type="button" class="chip" data-k="anime" aria-pressed="false">Anime 12</button><button type="button" class="chip" data-k="game" aria-pressed="false">Game 6</button><button type="button" class="chip" data-k="design" aria-pressed="false">Design 7</button><button type="button" class="chip" data-k="tidbit" aria-pressed="false">Tidbit 3</button></div>
     <ul class="tapes" id="tapes">
       <li class="tape-item" data-kind="tidbit" data-say="shelf">
@@ -278,9 +278,9 @@
           <span class="face back"><span class="case-band">Tidbit · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“There is NO opportunity in big consulting firms. They make you feel right, but it’s just illusion.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-08-25</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_02a0862bb84343d9a8d69178279aa3f1~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Consulting Firms, Identity &amp; Persona 5</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_02a0862bb84343d9a8d69178279aa3f1~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Consulting Firms, Identity &amp; Persona 5</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -288,9 +288,9 @@
           <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">10/10 – MASTERPIECE</span>
             <span class="case-hook">“Each piece found its place and nothing seems useless anymore.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-07</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_77a1b91d73c444d4911699178ad9ab8e~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Mawaru Penguindrum – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_77a1b91d73c444d4911699178ad9ab8e~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Mawaru Penguindrum – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -298,9 +298,9 @@
           <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“The keyword here is, indeed, “fun”: I play Overwatch for fun”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-14</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_ae96a827eeeb4f15bc2b7d7da5acedd8~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Heroes UX</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_ae96a827eeeb4f15bc2b7d7da5acedd8~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Heroes UX</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -308,9 +308,9 @@
           <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">9/10 (final fun rating)</span>
             <span class="case-hook">“you find yourself with a glowing blue stream that wrecks through anything, even mechs”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-14</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_598fec510ef742ab9740a4cd936a5731~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: Symmetra</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_598fec510ef742ab9740a4cd936a5731~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: Symmetra</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -318,9 +318,9 @@
           <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">9.5/10 (final fun rating)</span>
             <span class="case-hook">“Who doesn’t love turrets?”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-19</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_555ff19455ca4ef5854443d637cce1b7~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: Torbjörn</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_555ff19455ca4ef5854443d637cce1b7~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: Torbjörn</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -328,9 +328,9 @@
           <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">8/10 (final fun rating)</span>
             <span class="case-hook">“Boosters actually boost D.VA fun!”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-27</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_7f718fc713ce4e418870778cb60047ea~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: D.VA</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_7f718fc713ce4e418870778cb60047ea~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: D.VA</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -338,9 +338,9 @@
           <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7.5/10 – interesting</span>
             <span class="case-hook">“Do not contemplate failure / constraints, focus on success / options.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-29</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_648cb20c11d841d6ba6f9217a581d5fb~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>No Game No Life – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_648cb20c11d841d6ba6f9217a581d5fb~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>No Game No Life – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -348,9 +348,9 @@
           <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">6.5/10 – okay (Lisa is, though, a 10/10)</span>
             <span class="case-hook">“I’d say that we can notice happiness better when life is harsh.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-10-02</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_445ea17590c54de6a54c9bb19e097e75~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Terror In Resonance – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_445ea17590c54de6a54c9bb19e097e75~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Terror In Resonance – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="game" data-say="shelf">
@@ -358,9 +358,9 @@
           <span class="face back"><span class="case-band">Game · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7/10 – could have been better</span>
             <span class="case-hook">“Nier:Automata failed to ignite in me passion.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-10-05</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_de4b016346be4d85a4a908cedabe95f3~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Nier:Automata – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_de4b016346be4d85a4a908cedabe95f3~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Nier:Automata – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="tidbit" data-say="shelf">
@@ -368,9 +368,9 @@
           <span class="face back"><span class="case-band">Tidbit · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">Weekly roundup: EA’s Battlefront 2 “Lootgate”, Mega Man 11’s reveal, Overwatch eSports and Hunter x Hunter’s return.</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-06</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_4fa5130f2a504acba484808dd06d4dc1~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Press Review</span><b>Press Review – 06/12/2017</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_4fa5130f2a504acba484808dd06d4dc1~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Press Review</span><b>Press Review – 06/12/2017</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -378,9 +378,9 @@
           <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“Mawaru Penguindrum is a labyrinth of symbols, each episode having multiple levels of interpretation.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-07</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_507e9626838a44dead10edcb4be26bb6~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S: Mawaru Penguindrum Analysis</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_507e9626838a44dead10edcb4be26bb6~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S: Mawaru Penguindrum Analysis</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -388,9 +388,9 @@
           <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“Fate in Mawaru Penguindrum is seen from a sociological – and human – point of view”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-07</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_632fc8a3db9f46339fc206504fb25a5d~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S #01 – The Bell of Fate Tolls</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_632fc8a3db9f46339fc206504fb25a5d~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S #01 – The Bell of Fate Tolls</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -398,9 +398,9 @@
           <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“Making visual novel is both literature and cinema”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-11</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_30ec55e2f2974757acece240472c5e11~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Game Design Bits</span><b>Game Design Bits – Ren’Py Visual Novel Making</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_30ec55e2f2974757acece240472c5e11~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Game Design Bits</span><b>Game Design Bits – Ren’Py Visual Novel Making</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -408,9 +408,9 @@
           <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“For the author, Fate is clearly determined by psychological traumas.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-14</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_a2b165cbf62741a881c88fb5f6afe98c~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S #02 – Risky Survival Strategy</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_a2b165cbf62741a881c88fb5f6afe98c~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S #02 – Risky Survival Strategy</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -418,9 +418,9 @@
           <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7/10 – good (character art is really nice)</span>
             <span class="case-hook">“This is, for sure, the path to become a villain.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-02-22</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_7d4aec439d3c4f65bb0bba9252d463a2~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Re:Zero – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_7d4aec439d3c4f65bb0bba9252d463a2~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Re:Zero – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -428,9 +428,9 @@
           <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7.5/10 – good (can’t stop repeating themes in my head)</span>
             <span class="case-hook">“The promise was fulfilled: Angel Beats made me laugh as much as I cried.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-08-30</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_0b2d3e769a2d47b9a48959275826d953~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Angel Beats! – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_0b2d3e769a2d47b9a48959275826d953~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Angel Beats! – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -438,9 +438,9 @@
           <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">8.5/10 – very good</span>
             <span class="case-hook">“something extraordinary out of the ordinary. Which is how I’d describe the entire series.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-09-22</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_a8d751429c904a2bb2e74cbae1907f8a~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Spice and Wolf – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_a8d751429c904a2bb2e74cbae1907f8a~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Spice and Wolf – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -448,9 +448,9 @@
           <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7.5/10 – good (the feeling has been kept alive)</span>
             <span class="case-hook">“If the first part is an 8.5 and the second is a 5, we have a 7.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-09-28</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_f77b0600fd53438b8953ce4ba77423ec~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Spice and Wolf (S2) – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_f77b0600fd53438b8953ce4ba77423ec~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Spice and Wolf (S2) – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -458,9 +458,9 @@
           <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“New Game!” is a splendid, fun anime, which still feels “real” in its scenes.</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-10-02</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_dd93554e935841c3b924354b97538304~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>New Game! – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_dd93554e935841c3b924354b97538304~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>New Game! – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="anime" data-say="shelf">
@@ -468,9 +468,9 @@
           <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">9/10 – impressive</span>
             <span class="case-hook">“it’s a story of men doing what the system can’t.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-10-25</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_6fc9e863adac493fa1837835f593e14f~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Psycho-Pass – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_6fc9e863adac493fa1837835f593e14f~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Psycho-Pass – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="tidbit" data-say="shelf">
@@ -478,9 +478,9 @@
           <span class="face back"><span class="case-band">Tidbit · 2022</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“Now that the ninth generation is out, this will be my main content for a while!”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2022-12-15</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_b7da1751e79e41aa8e9703babdd47582~mv2.webp/v1/fill/w_280,h_480,al_c,q_85/pic.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Pokémon Violet - Blind Run</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_b7da1751e79e41aa8e9703babdd47582~mv2.webp/v1/fill/w_280,h_480,al_c,q_85/pic.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Pokémon Violet - Blind Run</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -488,9 +488,9 @@
           <span class="face back"><span class="case-band">Design · 2023</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“Is a png that says &quot;1st&quot; enough for this hell?”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2023-06-18</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_675bdc8e95774e8aac29cce0c05ae843~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>How (not to) Play Rhythm Games</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_675bdc8e95774e8aac29cce0c05ae843~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>How (not to) Play Rhythm Games</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="game" data-say="shelf">
@@ -498,9 +498,9 @@
           <span class="face back"><span class="case-band">Game · 2024</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">A first look at Coromon’s pixel art, side quests and Titan Battles; full review after the main story.</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2024-10-20</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><span class="ph3" aria-hidden="true">▶</span><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Videogame Reviews</span><b>Coromon</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><span class="ph3" aria-hidden="true">▶</span><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Videogame Reviews</span><b>Coromon</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="game" data-say="shelf">
@@ -508,9 +508,9 @@
           <span class="face back"><span class="case-band">Game · 2024</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“it&#x27;s one of the main reasons why I play games: make meaningful encounters that tell stories.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2024-10-31</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_b382ff23efca424396fcd16d5316218b~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>TemTem - Overview</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_b382ff23efca424396fcd16d5316218b~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>TemTem - Overview</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="design" data-say="shelf">
@@ -518,9 +518,9 @@
           <span class="face back"><span class="case-band">Design · 2024</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">“I attempted this challenge once, and got third place in a very popular event.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2024-12-12</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_034b5034f2ee4220ac42aa76e59c12a6~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Let&#x27;s Talk About Gacha Rhythm Games</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_034b5034f2ee4220ac42aa76e59c12a6~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Let&#x27;s Talk About Gacha Rhythm Games</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="game" data-say="shelf">
@@ -528,9 +528,9 @@
           <span class="face back"><span class="case-band">Game · 2025</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">3/5: Acceptable</span>
             <span class="case-hook">“Monetization isn’t generous, but it’s not predatory either”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2025-07-22</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_c60fbd70ac9b40c8a2e7c9ff34b31af4~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">TZERØ Review</span><b>Shadowverse: Worlds Beyond: Review</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_c60fbd70ac9b40c8a2e7c9ff34b31af4~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">TZERØ Review</span><b>Shadowverse: Worlds Beyond: Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="game" data-say="shelf">
@@ -538,9 +538,9 @@
           <span class="face back"><span class="case-band">Game · 2026</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">8/10 - Amazing!</span>
             <span class="case-hook">“great games come from dedication, and attention to detail.”</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2026-02-10</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_978e5be6822c49c899889e06eb7fcc7a~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">TZERØ Review</span><b>Ratchet &amp; Clank (2016)</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_978e5be6822c49c899889e06eb7fcc7a~mv2.png/v1/fill/w_280,h_480,al_c,q_85/pic.png" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">TZERØ Review</span><b>Ratchet &amp; Clank (2016)</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
       <li class="tape-item" data-kind="game" data-say="shelf">
@@ -548,9 +548,9 @@
           <span class="face back"><span class="case-band">Game · 2026</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
             <span class="case-hook">Beyblade X is secretly a card-based autobattler: collect parts, build a three-bey deck, launch, then watch.</span>
             <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2026-06-09</span></span>
-            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
-          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_b8e5aa8a43404d288231130937ec07d2~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Introduction to Beyblade X</b><span class="vhs-house">TZERØ Home Video</span></span>
             <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="https://static.wixstatic.com/media/38ba49_b8e5aa8a43404d288231130937ec07d2~mv2.jpg/v1/fill/w_280,h_480,al_c,q_85/pic.jpg" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Introduction to Beyblade X</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
         </span></a>
       </li>
     </ul>

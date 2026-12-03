@@ -325,10 +325,10 @@
   .gm-arts.big .gm-art-body{padding:16px 18px 18px}
 }
 /* A room of another studio's game sits on that game's dark backdrop (worlds.css, data-world=game) */
-:root[data-world=game] .gm-room > :is(.gm-sec,.gm-start) :is(h2,.gm-label),:root[data-world=game] .gm-room > .gm-sec summary h2{color:var(--page-ink)}
-:root[data-world=game] .gm-room .gm-sec h2 small,:root[data-world=game] .gm-room > .gm-sec .gm-hint{color:var(--page-soft)}
-:root[data-world=game] .gm-room > .gm-foot,:root[data-world=game] .gm-room > .gm-foot a{color:var(--page-soft)}
-:root[data-world=game] .gm-road a{color:var(--w-accent)}
+:root[data-dark] .gm-room > :is(.gm-sec,.gm-start) :is(h2,.gm-label),:root[data-dark] .gm-room > .gm-sec summary h2{color:var(--page-ink)}
+:root[data-dark] .gm-room .gm-sec h2 small,:root[data-dark] .gm-room > .gm-sec .gm-hint{color:var(--page-soft)}
+:root[data-dark] .gm-room > .gm-foot,:root[data-dark] .gm-room > .gm-foot a{color:var(--page-soft)}
+:root[data-dark] .gm-road a{color:var(--w-accent)}
 /* Single-player games (Nero, 3 Dec 2026): on /games only their stripe, as a link to their showcase page */
 a.gm-gh{text-decoration:none;transition:transform .2s,box-shadow .2s}
 a.gm-gh:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(12,16,30,.6)}
@@ -339,9 +339,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-solo .gm-genre{margin-top:10px}
 .gm-solo .cp-legend{margin:4px 0 22px}
 .gm-shot-credit{margin:14px 0 0;font:11.5px var(--mono);color:var(--soft)}.gm-shot-credit a{color:inherit}
-:root[data-world=game] .gm-room > .gm-shot-credit{color:var(--page-soft)}
+:root[data-dark] .gm-room > .gm-shot-credit{color:var(--page-soft)}
 /* on a game's dark backdrop the Analysis sits on paper, like the article sheets */
-:root[data-world=game] .gm-room > .cp-analysis{background:var(--paper,#fff);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+:root[data-dark] .gm-room > .cp-analysis{background:var(--paper,#fff);color:#13224b;--ink:#13224b;--soft:#47648c;--page-ink:#13224b;--page-soft:#47648c;border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
 .gm-solo .gm-gh-art img,.gm-teaser .gm-gh-art img{filter:saturate(.95)}
 /* ---- Compass round 2 (Nero, 3 Dec 2026) ----
    The seal is tinted by how close Freedom is to 100: green 70+, blue 40-69, red under 40 (our own colours, not a
@@ -388,7 +388,16 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-price .cp-tag{align-self:flex-start;width:max-content;max-width:100%}
 .cp-tag small{max-width:150px}
 .cp-price{padding:0 2px 2px 0}
+/* narrow cards keep Fun, Freedom and Price on one row (Nero, 3 Dec: "blank space on the card"): a smaller tag whose
+   caption wraps on two lines; only the narrowest cards (about 205px inside) still give the tag its own row */
 @container (max-width:300px){
+  .cp-three:not(.big){gap:6px}
+  .cp-three:not(.big) .cp-srow{font-size:12.5px}
+  .cp-three:not(.big) .cp-tag{padding-left:15px;padding-right:7px}
+  .cp-three:not(.big) .cp-tag b{font-size:16px}
+  .cp-three:not(.big) .cp-tag small{font-size:10.5px;max-width:96px}
+}
+@container (max-width:205px){
   .cp-three{grid-template-columns:auto auto 1fr}
   .cp-three:not(.big) .cp-price{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
   .cp-three:not(.big) .cp-price .cp-k{align-self:center;padding-left:0}
@@ -408,3 +417,20 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-prov{background:#fff6e0;border-color:#e3c77a}
 .cp-audbox .cp-aud{flex-direction:row;align-items:center;gap:10px}.cp-audbox .cp-aud .cp-k{display:none}.cp-audbox .cp-aud small{max-width:none}
 .cp-aud>small{white-space:nowrap}
+/* Fun as five stars with halves (Nero, 3 Dec 2026): gold for Nero's stars and the reception estimate, grey when not rated */
+.cp-srow{display:inline-flex;gap:1px;line-height:1;padding:6px 0 3px;font-size:14px;letter-spacing:0}
+.cp-srow i{font-style:normal;color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.cp-srow i.on{color:var(--cp-gold)}
+.cp-srow i.half{background:linear-gradient(90deg,var(--cp-gold) 50%,color-mix(in srgb,var(--ink) 18%,transparent) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-three.big .cp-srow{font-size:21px;gap:2px;padding:10px 0 4px}
+.gm-card.hl .cp-srow i{color:rgba(255,255,255,.22)}.gm-card.hl .cp-srow i.on{color:#ffd166}
+.gm-card.hl .cp-srow i.half{background:linear-gradient(90deg,#ffd166 50%,rgba(255,255,255,.22) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-key-i .cp-srow{font-size:18px}
+/* a shelf header on its own picture (The Videogame Journal, Nero 3 Dec 2026) */
+.gm-roomhead.gm-covered{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1fr);min-height:clamp(220px,26vw,320px);align-items:end;
+  padding:clamp(20px,3vw,34px);border:0;color:#fff;background:#141a2c var(--cover) center 40%/cover no-repeat;box-shadow:0 22px 40px -28px rgba(12,18,38,.9)}
+.gm-roomhead.gm-covered::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,18,34,.86),rgba(14,18,34,.55) 55%,rgba(14,18,34,.1)),linear-gradient(0deg,rgba(14,18,34,.5),transparent 60%)}
+.gm-covered h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.gm-covered .gm-stats,.gm-covered .gm-take{color:rgba(255,255,255,.88)}
+.gm-covered .gm-info{max-width:640px}
+.gm-ban img{color:transparent} /* a picture that fails to load never shows its alt text over the card */
