@@ -16,9 +16,16 @@
     status.appendChild(a);
   }
 
+  // Where the article lives: the game it is about (Nero, 3 Dec 2026: game articles leave the Archive), else its category
+  const game = () => window.TZW && document.documentElement.dataset.world === 'game' ? TZW.game : null;
+  const home = post => { const g = game(); return g ? { label: g.n, href: '/games/' + g.key } : { label: WIX.category(post).label, href: WIX.categoryUrl(post) } };
   function crumbs(post) {
-    const nav = document.getElementById('crumbs');
-    const a = el('a', '', WIX.category(post).label); a.href = WIX.categoryUrl(post);
+    const nav = document.getElementById('crumbs'), g = game();
+    if (g) { // TZERØ / Games / <game>, without the page's default "Latest"
+      const latest = nav.querySelector('a[href="/#latest"]'); if (latest) { const sep = latest.previousElementSibling; latest.remove(); if (sep && sep.tagName === 'SPAN') sep.remove() }
+      const a = el('a', '', 'Games'); a.href = '/games'; nav.append(el('span', '', '/'), a);
+    }
+    const h = home(post), a = el('a', '', h.label); a.href = h.href;
     nav.append(el('span', '', '/'), a);
   }
 
@@ -86,7 +93,7 @@
     const box = el('div', 'side-box side-meta');
     const who = el('div', 'side-who');
     who.append(el('span', 'side-avatar', WIX.author(post).charAt(0)), el('strong', '', WIX.author(post)));
-    box.append(el('span', 'tag', WIX.category(post).label), who, el('span', 'meta', WIX.date(post.firstPublishedDate) + (post.minutesToRead ? ' · ' + post.minutesToRead + ' min read' : '')));
+    box.append(el('span', 'tag', home(post).label), who, el('span', 'meta', WIX.date(post.firstPublishedDate) + (post.minutesToRead ? ' · ' + post.minutesToRead + ' min read' : '')));
     // How far through the article the reader is
     const prog = el('div', 'side-progress'), bar = el('i'), pct = el('span', 'meta', '0% read');
     prog.append(bar); box.append(prog, pct);
@@ -228,10 +235,14 @@
     : isPage ? fromLive()
     : fromLive().then(p => p || WIX.bySlug(slug));
   // The game world the article lives in (assets/worlds.json): the page travels there before it renders
-  const withWorld = post => post && window.TZW ? TZW.ready.then(() => { TZW.enter(TZW.of(post)); return post }) : post;
+  // An article about another studio's game wears that game instead of the Archive (assets/game-of.json)
+  const withWorld = post => post && window.TZW ? TZW.ready.then(() => {
+    const w = TZW.of(post);
+    return (!w || w === 'archive' ? TZW.gameOf(post.slug || slug) : Promise.resolve(null))
+      .then(g => g ? TZW.enterGame(g) : TZW.enter(w)).then(() => post);
+  }) : post;
   source.then(withWorld).then(post => {
     if (!post) throw new Error('missing');
-    const cat = WIX.category(post);
     document.title = post.title + ' · TZERØ';
     if (!document.querySelector('link[rel=canonical]')) {
       const canon = document.createElement('link'); canon.rel = 'canonical'; canon.href = 'https://tzero.live/' + (post.kind === 'page' ? 'p/' : 'post/') + post.slug;
@@ -253,7 +264,7 @@
     const sheet = el('div', 'post-sheet');
     const head = el('div', 'post-head');
     const meta = el('div', 'post-meta');
-    const tag = el('a', 'tag', cat.label); tag.href = WIX.categoryUrl(post);
+    const where = home(post), tag = el('a', 'tag', where.label); tag.href = where.href;
     const by = el('span', '', 'by ');
     const href = WIX.authorUrl(post);
     if (href) { const a = el('a', 'post-author', WIX.author(post)); a.href = href; by.append(a) } else by.append(WIX.author(post));
@@ -273,9 +284,9 @@
     if (ex && !echoed) head.append(el('p', 'post-dek', ex));
 
     const foot = el('div', 'post-foot');
-    foot.append(el('span', '', 'Written by ' + WIX.author(post) + ' · ' + cat.label + ' · ' + WIX.date(post.firstPublishedDate)));
+    foot.append(el('span', '', 'Written by ' + WIX.author(post) + ' · ' + where.label + ' · ' + WIX.date(post.firstPublishedDate)));
 
-    const wk = window.TZW ? TZW.of(post) : '';
+    const wk = window.TZW ? (game() ? 'game' : TZW.of(post)) : '';
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
     if (ng && ng.then) sheet.append(thenNow(ng));

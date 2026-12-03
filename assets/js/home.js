@@ -78,11 +78,15 @@
     (G.genres || []).forEach(g => { GEN[g.key] = g }); CODES = G.codes || {};
     const all = Object.values(G.rooms).filter(r => r.genre && !r.ours);
     const byCount = (a, b) => b.count - a.count;
-    const now = all.filter(r => NOW[r.status]).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b));
-    const before = all.filter(r => !NOW[r.status] && r.count).sort(byCount).slice(0, 8);
+    // single-player games bought once have their own showcase (Nero, 3 Dec 2026): the shelf shows the games we keep playing,
+    // the eight we've written most about first; the rest are one click away on /games
+    const ongoing = all.filter(r => !r.solo), solo = all.filter(r => r.solo);
+    const now = ongoing.filter(r => NOW[r.status]).sort((a, b) => (a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1) || byCount(a, b)).slice(0, 8);
+    const before = ongoing.filter(r => !NOW[r.status] && r.count).sort(byCount).slice(0, 8);
     const out = [];
     if (now.length) { const p = el('div', 'posters'); p.append(...now.map(r => card(r, true))); out.push(el('p', 'shelf-h', 'Playing now'), p) }
     if (before.length) { const t = el('div', 'tiles'); t.append(...before.map(r => card(r, false))); out.push(el('p', 'shelf-h', 'Played and written about'), t) }
+    if (solo.length) { const a = el('a', 'shelf-solo'); a.href = '/games/single-player'; a.textContent = 'Single-player games we picked: ' + solo.length + ' →'; out.push(a) }
     // name every publisher whose key art is on the shelf (Licensing, LIC-039/041)
     const owners = [...new Set([...now, ...before].filter(r => r.art && /^©/.test(r.art.credit || '') && noVideo(r.art.src)).map(r => r.art.credit.split(' · ')[0]))];
     out.push(el('p', 'shelf-credit', 'Key art: ' + (owners.length ? owners.join(' · ') + '. ' : '') + "It belongs to each game's publisher; every game's room credits it and links the source."));

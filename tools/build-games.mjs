@@ -8,7 +8,8 @@ import fs from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/search.json'), 'utf8'));
 
-// status: playing | paused | left | ended (a service that closed) | making (our own games, in the works).
+// status: playing | paused | left | ended (a service that closed) | upcoming (announced, not out) | making (our own games, in the works).
+// solo (Nero, 3 Dec 2026): bought once, played alone. Those get their own section on /games, apart from the games we keep playing.
 // take and status are drafts from the posts themselves until Nero confirms them (draft: true).
 // tag + color (Nero, 2 Dec 2026): each genre's short label and colour, on tags and stripes across the site.
 // The colours pass a colour-blind check as one set (dataviz validator), and white text on each is at least 4.5:1.
@@ -25,48 +26,67 @@ const GENRES = [
 // Short genre codes on tags (Nero, 2 Dec 2026, round 5): the full words travel with them for tooltips and screen readers
 const CODES = { ARPG: 'Action RPG', TRPG: 'Tactics RPG', CCG: 'Collectible card game', LCG: 'Living card game', MON: 'Monster tamer', PVP: 'Competitive',
   MOBA: 'Team arena battler (MOBA)', FPS: 'Hero shooter', SIM: 'Strategy sim', ADV: 'Adventure', VN: 'Visual novel', RHY: 'Rhythm', ACT: 'Action adventure',
-  JRPG: 'Japanese RPG', RPG: 'Role-playing game' };
+  JRPG: 'Japanese RPG', RPG: 'Role-playing game', DBG: 'Deckbuilder', MMO: 'Online RPG (MMO)', TPS: 'Third-person shooter', LIFE: 'Life sim' };
 const G = (key, name, genre, o = {}) => ({ key, name, genre, ...o });
+// Official store screenshots for article-card banners in rooms with many video posts (Licensing LIC-047, credited once per room)
+const S = (key, n, credit, href) => ({ src: Array.from({ length: n }, (_, i) => '/assets/img/games/press/shots/' + key + '-' + (i + 1) + '.webp'), credit, href });
 const GAMES = [
   G('genshin-impact', 'Genshin Impact', 'action', { art: { src: '/assets/img/games/press/genshin-impact.webp', credit: "© HoYoverse · Epic Games Store key art", href: 'https://store.epicgames.com/p/genshin-impact' }, maker: 'HoYoverse', status: 'left', accent: '#4f9fd6', match: /genshin/i, start: 'what-brought-me-back-to-genshin-impact', take: 'The game that pulled Nero back in, and the one he learned to put down.' }),
-  G('wuthering-waves', 'Wuthering Waves', 'action', { art: { src: '/assets/img/games/press/wuthering-waves.webp', credit: "© Kuro Games · Steam store key art", href: 'https://store.steampowered.com/app/3513350/' }, maker: 'Kuro Games', status: 'left', accent: '#c9a46a', match: /wuthering waves/i, start: '1-1-quality-of-life-changes-wuthering-waves', take: 'Covered from launch: a sharp combat game that fixed a lot in its first patch.' }),
-  G('zenless-zone-zero', 'Zenless Zone Zero', 'action', { art: { src: '/assets/img/games/press/zenless-zone-zero.webp', credit: "© HoYoverse · Steam store key art", href: 'https://store.steampowered.com/app/4162040/', strip: false }, maker: 'HoYoverse', status: 'playing', accent: '#f0b429', match: /zenless|\bzzz\b/i, start: '10-reasons-why-zzz-is-now-my-favorite-gacha', take: 'Nero\'s favourite gacha in 2026: style first, and generous where others aren\'t.' }),
+  G('wuthering-waves', 'Wuthering Waves', 'action', { shots: S('wuthering-waves', 6, "© Kuro Games · Steam store screenshots", 'https://store.steampowered.com/app/3513350/'), art: { src: '/assets/img/games/press/wuthering-waves.webp', credit: "© Kuro Games · Steam store key art", href: 'https://store.steampowered.com/app/3513350/' }, maker: 'Kuro Games', status: 'left', accent: '#c9a46a', match: /wuthering waves/i, start: '1-1-quality-of-life-changes-wuthering-waves', take: 'Covered from launch: a sharp combat game that fixed a lot in its first patch.' }),
+  G('zenless-zone-zero', 'Zenless Zone Zero', 'action', { shots: S('zenless-zone-zero', 6, "© HoYoverse · Steam store screenshots", 'https://store.steampowered.com/app/4162040/'), art: { src: '/assets/img/games/press/zenless-zone-zero.webp', credit: "© HoYoverse · Steam store key art", href: 'https://store.steampowered.com/app/4162040/', strip: false }, maker: 'HoYoverse', status: 'playing', accent: '#f0b429', match: /zenless|\bzzz\b/i, start: '10-reasons-why-zzz-is-now-my-favorite-gacha', take: 'Nero\'s favourite gacha in 2026: style first, and generous where others aren\'t.' }),
   G('aether-gazer', 'Aether Gazer', 'action', { art: { src: '/assets/img/games/press/aether-gazer.webp', credit: "© Yostar · official site key art", href: 'https://www.aethergazer.com/' }, maker: 'Yostar', status: 'left', accent: '#6a7bd6', match: /aether gazer/i, start: 'aether-gazer-in-2024-what-s-new-aether-gazer', take: 'A fast action game the journal covered through its 2024 anniversary.' }),
   G('neverness-to-everness', 'Neverness to Everness', 'action', { art: { src: '/assets/img/games/press/neverness-to-everness.webp', credit: "© Hotta Studio / Perfect World Games · Steam store key art", href: 'https://store.steampowered.com/app/4508340/' }, maker: 'Hotta Studio', status: 'playing', accent: '#8f6ad6', match: /neverness to everness/i, start: 'game-overview-neverness-to-everness', take: 'A city-life open world with its own ideas about what a gacha can give away.' }),
   G('honkai-star-rail', 'Honkai: Star Rail', 'tactics', { art: { src: '/assets/img/games/press/honkai-star-rail.webp', credit: "© HoYoverse · Epic Games Store key art", href: 'https://store.epicgames.com/p/honkai-star-rail' }, maker: 'HoYoverse', status: 'left', accent: '#7a8ce0', match: /star rail|\bhsr\b/i, start: 'my-journey-honkai-star-rail', take: 'The game the journal knew best, from meta guides to why Nero kept going back.' }),
-  G('sword-of-convallaria', 'Sword of Convallaria', 'tactics', { art: { src: '/assets/img/games/press/sword-of-convallaria.webp', credit: "© XD · Steam store key art", href: 'https://store.steampowered.com/app/2526380/' }, maker: 'XD', status: 'left', accent: '#b8873e', match: /sword of convallaria/i, start: 'first-impressions-sword-of-convallaria', take: 'A tactics RPG with a painter\'s eye, covered character by character in 2024.' }),
+  G('sword-of-convallaria', 'Sword of Convallaria', 'tactics', { shots: S('sword-of-convallaria', 5, "© XD · Steam store screenshots", 'https://store.steampowered.com/app/2526380/'), art: { src: '/assets/img/games/press/sword-of-convallaria.webp', credit: "© XD · Steam store key art", href: 'https://store.steampowered.com/app/2526380/' }, maker: 'XD', status: 'left', accent: '#b8873e', match: /sword of convallaria/i, start: 'first-impressions-sword-of-convallaria', take: 'A tactics RPG with a painter\'s eye, covered character by character in 2024.' }),
   G('ash-echoes', 'Ash Echoes', 'tactics', { art: { src: '/assets/img/games/press/ash-echoes.webp', credit: "© Neocraft · launch key visual from Neocraft's press release", href: 'https://www.bluestacks.com/blog/news/ash-echoes-launch-en.html' }, maker: 'Neocraft', status: 'left', accent: '#d07a5a', match: /ash echoes/i, start: 'beginner-guide-pulls-shop-ash-echoes', take: 'Real-time tactics with a deep build system, explained from the ground up.' }),
-  G('girls-frontline-2', "Girls' Frontline 2: Exilium", 'tactics', { art: { src: '/assets/img/games/press/girls-frontline-2.webp', credit: "© Sunborn · Steam store key art", href: 'https://store.steampowered.com/app/3347400/' }, maker: 'Sunborn', status: 'left', accent: '#9aa5b8', match: /girls'? frontline/i, start: 'first-impressions-gameplay-review-girls-frontline-2-exilium', take: 'Turn-based tactics on a grid, covered at its global launch.' }),
+  G('girls-frontline-2', "Girls' Frontline 2: Exilium", 'tactics', { shots: S('girls-frontline-2', 4, "© Sunborn · Steam store screenshots", 'https://store.steampowered.com/app/3347400/'), art: { src: '/assets/img/games/press/girls-frontline-2.webp', credit: "© Sunborn · Steam store key art", href: 'https://store.steampowered.com/app/3347400/' }, maker: 'Sunborn', status: 'left', accent: '#9aa5b8', match: /girls'? frontline/i, start: 'first-impressions-gameplay-review-girls-frontline-2-exilium', take: 'Turn-based tactics on a grid, covered at its global launch.' }),
   // our games use the same pictures as the homepage cards Nero liked (round 6)
   G('starchasers', 'Contrary Quest: Starchasers', 'tactics', { maker: 'Artache', ours: true, status: 'making', accent: '#8a6ad6', world: 'starchasers', home: '/starchasers', art: { src: '/assets/img/starchasers/cg-weary-reach.webp', credit: 'Artache', pos: '45% 50%' }, take: 'Our space-fantasy RPG, where every boss you befriend breaks one gacha mechanic for good.' }),
   G('pokemon-tcg-pocket', 'Pokémon TCG Pocket', 'cards', { art: { src: '/assets/img/games/press/pokemon-tcg-pocket.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK / DeNA · official site art", href: 'https://tcgpocket.pokemon.com/en-us/' }, maker: 'Creatures / DeNA', status: 'left', accent: '#e8c43c', match: /tcg pocket/i, start: 'global-launch-tips-gameplay-and-what-to-expect-pokémon-tcg-pocket', take: 'Pocket-sized Pokémon cards: deck guides from the first months of the meta.' }),
-  G('shadowverse-worlds-beyond', 'Shadowverse: Worlds Beyond', 'cards', { art: { src: '/assets/img/games/press/shadowverse-worlds-beyond.webp', credit: "© Cygames · Steam store key art", href: 'https://store.steampowered.com/app/2584990/' }, maker: 'Cygames', status: 'left', accent: '#5a8fd0', match: /shadowverse/i, start: 'shadowverse-worlds-beyond-review', take: 'A digital card game with a real problem at its core, reviewed in 2025.' }),
   G('vanguard-dear-days', 'Cardfight!! Vanguard Dear Days', 'cards', { art: { src: '/assets/img/games/press/vanguard-dear-days.webp', credit: "© Bushiroad · Steam store key art", href: 'https://store.steampowered.com/app/1881420/' }, maker: 'Bushiroad', status: 'left', accent: '#c2485a', match: /vanguard/i, take: 'What a card-game simulator should cost, and the controversy that asked it.' }),
   G('ai-ice', 'AI-ICE', 'cards', { tag: 'LCG', maker: 'Artache', ours: true, status: 'making', accent: '#7fd6e0', world: 'ai-ice', home: '/posts/worlds/ai-ice', art: { src: '/assets/img/games/og-ai-ice.webp', credit: 'Artache' }, take: 'Our two-player card game of deep-space nostalgia.' }),
   G('pokemon-champions', 'Pokémon Champions', 'creatures', { art: { src: '/assets/img/games/press/pokemon-champions.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK · official site key art", href: 'https://champions.pokemon.com/en-us/' }, maker: 'The Pokémon Company', status: 'left', accent: '#e0574a', match: /pokémon champions/i, start: 'recruitment-tips-roster-building-pokémon-champions', take: 'Pokémon battles on their own: roster building and starter strategies.' }),
   G('pokemon-violet', 'Pokémon Violet', 'creatures', { art: { src: '/assets/img/games/press/pokemon-violet.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/pokemon-violet-switch/' }, maker: 'Game Freak', status: 'left', accent: '#8e5ac8', match: /pokémon violet/i, take: 'A blind run through Paldea.' }),
-  G('coromon', 'Coromon', 'creatures', { art: { src: '/assets/img/games/press/coromon.webp', credit: "© TRAGsoft / indie.io · Steam store key art", href: 'https://store.steampowered.com/app/1218210/' }, maker: 'TRAGsoft', status: 'left', accent: '#4fb08a', match: /^coromon/i, take: 'An indie monster tamer, reviewed.' }),
+  G('coromon', 'Coromon', 'creatures', { solo: true, art: { src: '/assets/img/games/press/coromon.webp', credit: "© TRAGsoft / indie.io · Steam store key art", href: 'https://store.steampowered.com/app/1218210/' }, maker: 'TRAGsoft', status: 'left', accent: '#4fb08a', match: /^coromon/i, take: 'An indie monster tamer, reviewed.' }),
   G('temtem', 'Temtem', 'creatures', { art: { src: '/assets/img/games/press/temtem.webp', credit: "© Crema / Humble Games · Steam store key art", href: 'https://store.steampowered.com/app/745920/' }, maker: 'Crema', status: 'left', accent: '#47b3c9', match: /temtem/i, start: 'temtem-videogame-reviews', take: 'The online creature catcher, from overview to review.' }),
-  G('pokemon-unite', 'Pokémon UNITE', 'competitive', { tag: 'MOBA', art: { src: '/assets/img/games/press/pokemon-unite.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK / TiMi · official site key art", href: 'https://unite.pokemon.com/en-us/' }, maker: 'TiMi / The Pokémon Company', status: 'ended', accent: '#f08a2c', match: /pokémon unite|pokemon unite|unite\b/i, start: 'pokemon-unite-is-ending', take: 'Nero\'s ranked home for years, now closing. What it got right, and what it didn\'t have to do.' }),
-  G('overwatch', 'Overwatch', 'competitive', { tag: 'FPS', art: { src: '/assets/img/games/press/overwatch.webp', credit: "© Blizzard Entertainment · Steam store key art", href: 'https://store.steampowered.com/app/2357570/' }, maker: 'Blizzard', status: 'left', accent: '#f49b2a', match: /overwatch/i, start: 'overwatch-heroes-ux', take: 'Hero design read as UX, from the journal\'s first year.' }),
   G('beyblade-x', 'Beyblade X', 'competitive', { art: { src: '/assets/img/games/press/beyblade-x.webp', credit: "© Takara Tomy / Bandai Namco · BEYBLADE X XONE Steam store key art", href: 'https://store.steampowered.com/app/3023070/' }, maker: 'Takara Tomy', status: 'left', accent: '#3fa0e0', match: /beyblade/i, take: 'Spinning tops, taken seriously.' }),
   G('overgame', 'Overgame', 'competitive', { tag: 'SIM', maker: 'Artache', ours: true, status: 'making', accent: '#ff3b4e', world: 'overgame', home: '/posts/worlds/overgame', art: { src: '/assets/img/games/og-overgame.webp', credit: 'Artache' }, take: 'Our social strategy game: everyone sees your Zone, no one sees your deals.' }),
-  G('persona-5', 'Persona 5', 'story', { tag: 'JRPG', art: { src: '/assets/img/games/press/persona-5.webp', credit: "© ATLUS / SEGA · Persona 5 Royal Steam store key art", href: 'https://store.steampowered.com/app/1687950/' }, maker: 'Atlus', status: 'left', accent: '#d7182a', match: /persona 5/i, take: 'Tokyo, identity and consulting firms: where the journal began in 2017.' }),
-  G('nier-automata', 'NieR:Automata', 'story', { art: { src: '/assets/img/games/press/nier-automata.webp', credit: "© Square Enix · Steam store key art", href: 'https://store.steampowered.com/app/524220/' }, maker: 'PlatinumGames / Square Enix', status: 'left', accent: '#bdb49a', match: /nier/i, take: 'A review from 2017.' }),
-  G('ratchet-and-clank', 'Ratchet & Clank (2016)', 'story', { art: { src: '/assets/img/games/press/ratchet-and-clank.webp', credit: "© Sony Interactive Entertainment / Insomniac Games · PlayStation.com key art", href: 'https://www.playstation.com/en-us/games/ratchet-and-clank/' }, maker: 'Insomniac Games', status: 'left', accent: '#e07a2c', match: /ratchet/i, take: 'A remake that respects your time.' }),
-  G('zelda-ocarina-of-time', 'The Legend of Zelda: Ocarina of Time', 'story', { art: { src: '/assets/img/games/press/zelda-ocarina-of-time.webp', credit: "© Nintendo · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/' }, maker: 'Nintendo', status: 'playing', accent: '#5fae6a', slugs: ['ocarina-of-time-is-back-and-safe-is-fine'], take: 'Back on Switch 2, and "safe" is fine.' }),
+  G('persona-5', 'Persona 5', 'story', { solo: true, tag: 'JRPG', art: { src: '/assets/img/games/press/persona-5.webp', credit: "© ATLUS / SEGA · Persona 5 Royal Steam store key art", href: 'https://store.steampowered.com/app/1687950/' }, maker: 'Atlus', status: 'left', accent: '#d7182a', match: /persona 5/i, take: 'Tokyo, identity and consulting firms: where the journal began in 2017.' }),
+  G('nier-automata', 'NieR:Automata', 'story', { solo: true, art: { src: '/assets/img/games/press/nier-automata.webp', credit: "© Square Enix · Steam store key art", href: 'https://store.steampowered.com/app/524220/' }, maker: 'PlatinumGames / Square Enix', status: 'left', accent: '#bdb49a', match: /nier/i, take: 'A review from 2017.' }),
+  G('ratchet-and-clank', 'Ratchet & Clank (2016)', 'story', { solo: true, art: { src: '/assets/img/games/press/ratchet-and-clank.webp', credit: "© Sony Interactive Entertainment / Insomniac Games · PlayStation.com key art", href: 'https://www.playstation.com/en-us/games/ratchet-and-clank/' }, maker: 'Insomniac Games', status: 'left', accent: '#e07a2c', match: /ratchet/i, take: 'A remake that respects your time.' }),
+  G('zelda-ocarina-of-time', 'The Legend of Zelda: Ocarina of Time', 'story', { solo: true, art: { src: '/assets/img/games/press/zelda-ocarina-of-time.webp', credit: "© Nintendo · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/' }, maker: 'Nintendo', status: 'playing', accent: '#5fae6a', slugs: ['ocarina-of-time-is-back-and-safe-is-fine'], take: 'Back on Switch 2, and "safe" is fine.' }),
   G('liminal-outliers', 'Liminal Outliers', 'story', { tag: 'VN', maker: 'Artache', ours: true, status: 'making', accent: '#4f8a8f', world: 'liminal-outliers', home: '/posts/worlds/liminal-outliers', art: { src: '/assets/img/games/og-liminal-outliers.webp', credit: 'Artache' }, take: 'Our mystery visual novel: a white block of flats by the sea.' }),
   G('deadend', 'DeadenD', 'story', { tag: 'VN', maker: 'Artache', ours: true, status: 'making', accent: '#ffb347', world: 'deadend', home: '/posts/worlds/deadend', art: { src: '/assets/img/games/og-deadend.webp', credit: 'Artache', pos: '50% 25%' }, take: 'Our noir visual novel, in the works since 2018.' }),
   // Nero's playing list, 2 Dec 2026 (key art LIC-041, official sources only)
-  G('007-first-light', '007 First Light', 'action', { tag: 'ACT', art: { src: '/assets/img/games/press/007-first-light.webp', credit: "© IO Interactive · 007 and related James Bond trademarks © Danjaq / MGM · Steam store key art", href: 'https://store.steampowered.com/app/3768760/', pos: '74% 40%' }, maker: 'IO Interactive', status: 'playing', accent: '#c9a24a', match: /007 first light/i, take: 'A young Bond, before the number.' }),
-  G('omori', 'OMORI', 'story', { tag: 'RPG', art: { src: '/assets/img/games/press/omori.webp', credit: "© OMOCAT · Steam store key art", href: 'https://store.steampowered.com/app/1150690/' }, maker: 'OMOCAT', status: 'playing', accent: '#8f8f8f', match: /\bomori\b/i, take: 'A quiet, strange RPG about a boy and his friends.' }),
+  G('007-first-light', '007 First Light', 'action', { solo: true, tag: 'ACT', art: { src: '/assets/img/games/press/007-first-light.webp', credit: "© IO Interactive · 007 and related James Bond trademarks © Danjaq / MGM · Steam store key art", href: 'https://store.steampowered.com/app/3768760/', pos: '74% 40%' }, maker: 'IO Interactive', status: 'playing', accent: '#c9a24a', match: /007 first light/i, take: 'A young Bond, before the number.' }),
+  G('omori', 'OMORI', 'story', { solo: true, tag: 'RPG', art: { src: '/assets/img/games/press/omori.webp', credit: "© OMOCAT · Steam store key art", href: 'https://store.steampowered.com/app/1150690/' }, maker: 'OMOCAT', status: 'playing', accent: '#8f8f8f', match: /\bomori\b/i, take: 'A quiet, strange RPG about a boy and his friends.' }),
   G('bang-dream-our-notes', 'BanG Dream! Our Notes', 'rhythm', { art: { src: '/assets/img/games/press/bang-dream-our-notes.webp', credit: "© BanG Dream! Project © FROMTOKYO © Bushiroad · official site key visual", href: 'https://bang-dream-on.bushimo.jp/' }, maker: 'Bushiroad', status: 'playing', accent: '#6f5bd8', match: /our notes/i, take: 'The new BanG Dream! rhythm game, just started.' }),
+  // Nero, 3 Dec 2026: rhythm games and the rest of his playing list (key art LIC-041 batch 2, official sources only)
+  G('bang-dream-girls-band-party', 'BanG Dream! Girls Band Party!', 'rhythm', { art: { src: '/assets/img/games/press/bang-dream-girls-band-party.webp', credit: "© BanG Dream! Project © Craft Egg Inc. © bushiroad All Rights Reserved. · official site key visual", href: 'https://bang-dream-gbp-en.bushiroad.com/' }, maker: 'Craft Egg / Bushiroad', status: 'playing', accent: '#ff3b77', match: /girls band party|garupa/i, take: 'The band game BanG Dream! grew up in, still running.' }),
+  G('project-sekai', 'Hatsune Miku: Colorful Stage!', 'rhythm', { art: { src: '/assets/img/games/press/project-sekai.webp', credit: "© SEGA / © Colorful Palette Inc. / © Crypton Future Media, INC. www.piapro.net · official site key visual", href: 'https://www.colorfulstage.com/' }, maker: 'SEGA / Colorful Palette', status: 'playing', accent: '#33bbaa', match: /project sekai|colorful stage/i, take: 'Miku and five units, one song at a time.' }),
+  G('ensemble-stars-music', 'Ensemble Stars!! Music', 'rhythm', { art: { src: '/assets/img/games/press/ensemble-stars-music.webp', credit: "© Happy Elements · official site art", href: 'https://ensemblestars.com/' }, maker: 'Happy Elements', status: 'playing', accent: '#e9a23b', match: /ensemble stars/i, take: 'Idol units on a stage of their own.' }),
+  G('pokemon-tcg-live', 'Pokémon TCG Live', 'cards', { art: { src: '/assets/img/games/press/pokemon-tcg-live.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK · official site art", href: 'https://tcg.pokemon.com/en-us/tcgl/', pos: '15% 50%' }, maker: 'The Pokémon Company', status: 'playing', accent: '#3d7dca', match: /tcg live/i, take: 'The full Pokémon card game, on PC and phone.' }),
+  G('chaos-zero-nightmare', 'Chaos Zero Nightmare', 'cards', { art: { src: '/assets/img/games/press/chaos-zero-nightmare.webp', credit: "© Smilegate · Google Play store art", href: 'https://play.google.com/store/apps/details?id=com.smilegate.chaoszero.stove.google', strip: false }, tag: 'DBG', maker: 'Smilegate', status: 'playing', accent: '#c23a5a', match: /chaos zero nightmare/i, take: 'A dark roguelite deckbuilder, played run by run.' }),
+  G('pokemon-legends-z-a', 'Pokémon Legends: Z-A', 'creatures', { art: { src: '/assets/img/games/press/pokemon-legends-z-a.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK · official site screenshot", href: 'https://legends.pokemon.com/en-us' }, tag: 'ARPG', maker: 'Game Freak', status: 'playing', accent: '#2fae6e', match: /legends:? z-a/i, take: 'Pokémon battles in real time, all inside Lumiose City.' }),
+  G('nexus-anima', 'Honkai: Nexus Anima', 'creatures', { art: { src: '/assets/img/games/press/nexus-anima.webp', credit: "© HoYoverse · official site key visual", href: 'https://hna.hoyoverse.com/en-us', strip: false }, maker: 'HoYoverse', status: 'upcoming', accent: '#6fc2a0', match: /nexus anima/i, take: 'HoYoverse\'s open-world creature-catching RPG, due in spring 2027.' }),
+  G('stella-sora', 'Stella Sora', 'action', { art: { src: '/assets/img/games/press/stella-sora.webp', credit: "© Yostar · Steam store screenshot", href: 'https://store.steampowered.com/app/4813850/' }, maker: 'Yostar', status: 'playing', accent: '#7ab0ee', match: /stella sora/i, take: 'A bright action RPG built around short runs.' }),
+  G('arknights-endfield', 'Arknights: Endfield', 'action', { art: { src: '/assets/img/games/press/arknights-endfield.webp', credit: "© Hypergryph / GRYPHLINE · Steam store art", href: 'https://store.steampowered.com/app/4732690/' }, maker: 'Hypergryph / GRYPHLINE', status: 'playing', accent: '#e3cf3a', match: /endfield/i, take: 'Arknights in 3D: real-time fights and a base to build.' }),
+  G('monster-hunter-world', 'Monster Hunter: World', 'action', { art: { src: '/assets/img/games/press/monster-hunter-world.webp', credit: "© CAPCOM · Steam store key art", href: 'https://store.steampowered.com/app/582010/' }, tag: 'ACT', maker: 'Capcom', accent: '#c98a3c', match: /monster hunter:? world|\bmhw\b/i, take: 'Hunting together: big monsters, bigger weapons, friends on call.' }),
+  G('monster-hunter-rise', 'Monster Hunter Rise', 'action', { art: { src: '/assets/img/games/press/monster-hunter-rise.webp', credit: "© CAPCOM · Steam store key art", href: 'https://store.steampowered.com/app/1446780/' }, tag: 'ACT', maker: 'Capcom', accent: '#d0563c', match: /monster hunter rise|\bmhr\b/i, take: 'Monster Hunter with wirebugs, faster and lighter, made for playing together.' }),
+  G('blue-protocol-star-resonance', 'Blue Protocol: Star Resonance', 'action', { art: { src: '/assets/img/games/press/blue-protocol-star-resonance.webp', credit: "© Bandai Namco Entertainment / A PLUS JAPAN / Shanghai BOKURA · Steam store art", href: 'https://store.steampowered.com/app/3681810/' }, tag: 'MMO', maker: 'Bokura', status: 'playing', accent: '#4e9fe6', match: /star resonance/i, take: 'An anime online RPG, back from Blue Protocol\'s first life.' }),
+  G('snowbreak', 'Snowbreak: Containment Zone', 'action', { art: { src: '/assets/img/games/press/snowbreak.webp', credit: "© Seasun · Steam store art", href: 'https://store.steampowered.com/app/2668080/' }, tag: 'TPS', maker: 'Seasun', status: 'playing', accent: '#8fb2c8', match: /snowbreak/i, take: 'A squad shooter seen over the shoulder.' }),
+  G('reverse-1999', 'Reverse: 1999', 'tactics', { art: { src: '/assets/img/games/press/reverse-1999.webp', credit: "© Bluepoch · Steam store key art", href: 'https://store.steampowered.com/app/3092660/' }, maker: 'Bluepoch', status: 'playing', accent: '#b8865a', match: /reverse:? ?1999/i, take: 'Turn-based time travel through the twentieth century.' }),
+  G('persona-3-reload', 'Persona 3 Reload', 'story', { art: { src: '/assets/img/games/press/persona-3-reload.webp', credit: "© ATLUS / SEGA · Steam store key art", href: 'https://store.steampowered.com/app/2161700/' }, solo: true, tag: 'JRPG', maker: 'Atlus', status: 'playing', accent: '#2f7fd8', match: /persona 3/i, take: 'The 2024 remake of Persona 3.' }),
+  G('metaphor-refantazio', 'Metaphor: ReFantazio', 'story', { art: { src: '/assets/img/games/press/metaphor-refantazio.webp', credit: "© ATLUS / SEGA · Steam store key art", href: 'https://store.steampowered.com/app/2679460/' }, solo: true, tag: 'JRPG', maker: 'Atlus', status: 'playing', accent: '#c9a44c', match: /metaphor/i, take: 'Atlus\'s fantasy RPG about a race for the throne.' }),
+  G('petit-planet', 'Petit Planet', 'story', { art: { src: '/assets/img/games/press/petit-planet.webp', credit: "© HoYoverse · official site key visual", href: 'https://planet.hoyoverse.com/en-us/' }, tag: 'LIFE', maker: 'HoYoverse', status: 'upcoming', accent: '#f0a0b8', match: /petit planet/i, take: 'HoYoverse\'s cosy life sim on a small planet, out on 4 December 2026.' }),
 ];
 // Shelves for posts that aren't about one game (Nero: keep the hard-to-file ones together)
 const SHELVES = [
   { key: 'across', name: 'Across games', blurb: 'Pieces about gacha and games as a whole: spending, design, the industry.' },
   { key: 'anime', name: 'Anime', blurb: 'Reviews from the journal\'s first years.' },
   { key: 'journal', name: 'The journal', blurb: 'Where TZERØ comes from: schedules, backstories, turning points.' },
+  // Nero, 3 Dec 2026: Overwatch, Shadowverse: Worlds Beyond and Pokémon UNITE no longer get a room; their articles stay here
+  { key: 'more', name: 'More games', blurb: 'Games that no longer have a room of their own: Pokémon UNITE, Shadowverse: Worlds Beyond, Overwatch.' },
 ];
 // Explicit homes for posts the title rules can't place
 const SLUG = {
@@ -80,12 +100,14 @@ const SLUG = {
   'hsr-s-meta-future-talk-part-1-3': 'honkai-star-rail', 'back-to-gacha-my-mistakes-with-hsr': 'honkai-star-rail', 'the-star-rail-situation-jul-2025': 'honkai-star-rail',
   'game-design-bits-ren-py-visual-novel-making': 'across', 'what-a-small-studio-keeps-from-bioware': 'across',
   'nero-on-uchikoshi-and-ai': 'across', 'sakurai-doesnt-use-ai-and-still-says-dont-ignore-it': 'across', 'steam-is-filling-up-with-clones-nero-isnt-worried': 'across',
-  'pokemon-unite-is-ending': 'pokemon-unite', 'nero-on-the-end-of-unite': 'pokemon-unite', 'pokémon-unite-master-rank-with-you': 'pokemon-unite',
+  'pokemon-unite-is-ending': 'more', 'nero-on-the-end-of-unite': 'more', 'pokémon-unite-master-rank-with-you': 'more',
   'mawaru-penguindrum-review': 'anime', 'no-game-no-life-review': 'anime', 'terror-in-resonance-review': 'anime', 're-zero-review': 'anime',
   'angel-beats-review': 'anime', 'spice-and-wolf-review': 'anime', 'spice-and-wolf-s2-review': 'anime', 'new-game-review': 'anime', 'psycho-pass-review': 'anime',
   'mp4s-mawaru-penguindrum-analysis': 'anime', 'mp4s-01-the-bell-of-fate-tolls': 'anime', 'mp4s-02-risky-survival-strategy': 'anime',
   'nier-automata-review': 'nier-automata',
 };
+// games whose rooms were removed (Nero, 3 Dec 2026): their articles go to the More games shelf
+const GONE = [/overwatch/i, /shadowverse/i, /pokémon unite|pokemon unite|\bunite\b/i];
 const JOURNAL = /schedule|press review|nightly considerations|introducing tzero|backstory|what to expect|a channel for everyone|the day we gathered|radical decision|our voyage|looking for tzer|brand new days|breaking the habit|striving for beauty|from zer|why i \*thought\* i'd quit/i;
 
 // what kind of piece: dated guides (tier lists, banners, patches, metas) go to Patch history with a version stamp
@@ -103,6 +125,7 @@ for (const r of rows) {
   if (r.w === 'starchasers' || r.w === 'liminal-outliers' || r.w === 'deadend' || r.w === 'overgame' || r.w === 'ai-ice') { rooms[r.w].posts.push(r); continue }
   let key = SLUG[r.s] || (GAMES.find(g => g.slugs && g.slugs.includes(r.s)) || {}).key;
   if (!key) { const t = r.t; const g = GAMES.find(g => g.match && (g.match.test(t.split('|').pop()) || g.match.test(t))); key = g && g.key }
+  if (!key && GONE.some(m => m.test(r.t))) key = 'more';
   if (!key && JOURNAL.test(r.t)) key = 'journal';
   if (!key) { loose.push(r.s); key = 'across' }
   rooms[key].posts.push(r);
@@ -113,30 +136,53 @@ for (const r of rows) {
 // rooms whose articles only hold videos get the publisher's official key art (art: { credit, href }). Wix pictures are asked for at card size.
 const WIX = 'https://static.wixstatic.com/media/';
 const sized = (u, w, h) => u.startsWith(WIX) ? u.split('/v1/')[0] + '/v1/fill/w_' + w + ',h_' + h + ',al_c,q_80/' + u.slice(WIX.length).split('/')[0].replace(/~mv2(\.\w+)$/, '$1') : u;
+// one post's own picture: its cover, else its first large picture (never a video thumbnail)
+const ok = (img, min = 640) => {
+  if (!img) return null;
+  const src = img.src || img, url = typeof src === 'string' ? src : src.url || (src.id ? WIX + src.id : '');
+  const w = img.width || 0;
+  if (!url || /^slot:/.test(url) || !(url.startsWith(WIX) || url.startsWith('/assets/'))) return null;
+  return w && w < min ? null : url;
+};
+function postPicture(p, min) {
+  let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
+  const cover = d.media && d.media.wixMedia && d.media.wixMedia.image;
+  const url = cover && ok({ src: cover.url || (cover.id ? WIX + cover.id : ''), width: cover.width }, min);
+  if (url) return url;
+  const walk = ns => { for (const n of ns || []) { if (n.type === 'IMAGE' && n.imageData && n.imageData.image) { const u = ok(n.imageData.image, min); if (u) return u } const r = walk(n.nodes); if (r) return r } return null };
+  return walk(d.richContent && d.richContent.nodes);
+}
 function picture(posts) {
-  const ok = (img, min = 640) => {
-    if (!img) return null;
-    const src = img.src || img, url = typeof src === 'string' ? src : src.url || (src.id ? WIX + src.id : '');
-    const w = img.width || 0;
-    if (!url || /^slot:/.test(url) || !(url.startsWith(WIX) || url.startsWith('/assets/'))) return null;
-    return w && w < min ? null : url;
-  };
-  const files = posts.map(p => { try { return [p, JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8'))] } catch (e) { return null } }).filter(Boolean);
-  for (const [p, d] of files) {
-    const cover = d.media && d.media.wixMedia && d.media.wixMedia.image;
-    let url = cover && ok({ src: cover.url || (cover.id ? WIX + cover.id : ''), width: cover.width });
-    if (!url) {
-      const walk = ns => { for (const n of ns || []) { if (n.type === 'IMAGE' && n.imageData && n.imageData.image) { const u = ok(n.imageData.image); if (u) return u } const r = walk(n.nodes); if (r) return r } return null };
-      url = walk(d.richContent && d.richContent.nodes);
-    }
-    if (url) return { src: sized(url, 960, 540), from: p.s, fromTitle: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t };
-  }
+  for (const p of posts) { const url = postPicture(p); if (url) return { src: sized(url, 960, 540), from: p.s, fromTitle: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t } }
   return null;
 }
 
+// each article card's description: the excerpt, cleaned of links, video notes and headings; when there is none, the
+// article's first real paragraph
+const tidy = t => String(t || '').replace(/https?:\/\/\S+/g, '').replace(/^(?:related video|video exclusive infographics)[^.!?]*?(?:here!|:)\s*/i, '')
+  .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?/gu, '').replace(/\s+/g, ' ').replace(/ ([,.;:!?])/g, '$1').trim();
+function firstParagraph(p) {
+  let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return '' }
+  const text = n => (n.nodes || []).map(c => c.textData ? c.textData.text : text(c)).join('');
+  for (const n of (d.richContent && d.richContent.nodes) || []) if (n.type === 'PARAGRAPH') { const t = tidy(text(n)); if (t.length > 60 && !BYLINE.test(t)) return t }
+  return '';
+}
+// a disclosure line ("Written by Claude, the studio's AI...") is a byline, not a description
+const BYLINE = /^written by\b/i;
+const blurb = p => {
+  let t = /^\s*#/.test(p.e || '') ? '' : tidy(p.e); if (BYLINE.test(t)) t = '';
+  if (t.length < 40) t = firstParagraph(p) || t;
+  if (t.length > 190) t = t.slice(0, 190);
+  if (t && !/[.!?…"”')]$/.test(t)) t = t.replace(/[\s,;:–-]+\S*$/, '') + '…';
+  return t;
+};
+// each article card's banner (Nero, 3 Dec: banner, title, description for every game article)
+const banners = new Map();
+const banner = p => { if (!banners.has(p.s)) { const u = postPicture(p, 400); banners.set(p.s, u ? sized(u, 640, 360) : null) } return banners.get(p.s) };
+
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), rooms: {} };
 for (const room of Object.values(rooms)) {
-  const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: p.e }));
+  const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
   const { match, slugs, posts: _, ...meta } = room;
   if (!meta.art) { const pic = picture(posts); if (pic) meta.art = pic }
@@ -144,5 +190,15 @@ for (const room of Object.values(rooms)) {
     years: years.length ? [Math.min(...years), Math.max(...years)] : null, posts };
 }
 fs.writeFileSync(path.join(ROOT, 'assets/games.json'), JSON.stringify(out));
+// Which game an article is about, for the article page (Nero, 3 Dec: game articles wear their game, not the Archive).
+// Only rooms of other studios' games: our own games have their worlds, shelves (Across games, Anime, the journal) keep the Archive.
+const gameOf = { rooms: {}, of: {} };
+for (const r of Object.values(out.rooms)) {
+  if (r.ours || SHELVES.some(s => s.key === r.key) || !r.art) continue;
+  const g = GENRES.find(x => x.key === r.genre) || {};
+  gameOf.rooms[r.key] = { n: r.name, a: r.accent || '', m: r.maker || '', art: r.art.src, pos: r.art.pos || '', code: r.tag || g.tag || '', g: g.name || '' };
+  r.posts.forEach(p => { gameOf.of[p.s] = r.key });
+}
+fs.writeFileSync(path.join(ROOT, 'assets/game-of.json'), JSON.stringify(gameOf));
 const n = Object.values(out.rooms).reduce((a, r) => a + r.count, 0);
 console.log('games.json:', Object.keys(out.rooms).length, 'rooms,', n, 'posts' + (loose.length ? '; filed under Across games by default: ' + loose.join(', ') : ''));

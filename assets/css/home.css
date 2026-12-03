@@ -240,3 +240,6 @@
 }
 @media (prefers-reduced-motion:reduce){.pc,.pc-bg,.menu .door{transition:none}.menu .door:hover,.menu .door:focus-visible{transform:none}}
 :root[data-motion="2"] .pt-window i{animation:none}
+/* the way to the single-player showcase under the games shelf (Nero, 3 Dec 2026) */
+.shelf-solo{align-self:flex-start;display:inline-flex;margin:4px 0 0;padding:8px 14px;border-radius:99px;font:600 13px var(--mono);color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--ink) 6%,#fff);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.shelf-solo:hover{border-color:var(--red);color:var(--red)}

@@ -398,3 +398,26 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 
 /* picture stand-ins: the journal's star on the world colour, never a flat block */
 .row .rp,.ticket .tk-ph{background:var(--wc,#13224b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' fill-opacity='.85' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center/34% no-repeat}
+
+/* ---------- games from other studios (Nero, 3 Dec 2026) ----------
+   An article about another studio's game wears that game, not the Archive: the game's key art, blurred under a dark
+   veil tinted with its colour, behind the white paper (like the Starchasers card on /games he liked), its name on the
+   strip and in the crumbs. worlds.js sets --game-acc, --game-art and --game-pos from assets/game-of.json. */
+:root[data-world=game]{
+  --gacc:var(--game-acc,#7a8ce0);
+  --sun:color-mix(in srgb,var(--gacc) 12%,#0d1120);--sand:color-mix(in srgb,var(--gacc) 16%,#11162a);--sky:color-mix(in srgb,var(--gacc) 22%,#161c33);
+  --b1:color-mix(in srgb,var(--gacc) 40%,#2a3150);--b2:color-mix(in srgb,var(--gacc) 50%,#141a2c);--b3:color-mix(in srgb,var(--gacc) 65%,#0d1120);--abyss:#0a0d18;
+  --ink:#191c2a;--soft:#585d72;--page-ink:#f1f2f8;--page-soft:#bfc3d6;--paper:#fff;--w-accent:color-mix(in srgb,var(--gacc) 78%,#fff);
+  --display:"Bricolage Grotesque","Geist",system-ui,sans-serif}
+:root[data-world=game] #bg,:root[data-world=game] #waves{opacity:0}
+.game-bg{display:none}
+:root[data-world=game] .game-bg{display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+:root[data-world=game] :is(.post-sea,.game-bg){background:var(--sun)}
+:root[data-world=game] :is(.post-sea,.game-bg)::before{content:"";position:absolute;inset:-80px;background:var(--game-art,none) var(--game-pos,50% 30%)/cover no-repeat;filter:blur(34px) saturate(1.1);opacity:.62}
+:root[data-world=game] :is(.post-sea,.game-bg)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--sun) 30%,transparent) 0,color-mix(in srgb,var(--sun) 62%,transparent) 50%,color-mix(in srgb,var(--sun) 88%,transparent) 100%)}
+:root[data-world=game] .post-head h1{font-weight:700;letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.world-strip[data-world=game],.next-stop[data-world=game]{--wc:color-mix(in srgb,var(--game-acc,#7a8ce0) 30%,#141a2c);--wg:color-mix(in srgb,var(--game-acc,#7a8ce0) 70%,#fff)}
+.world-strip[data-world=game]{padding-block:18px;background:linear-gradient(90deg,var(--wc) 18%,color-mix(in srgb,var(--wc) 45%,transparent) 55%,color-mix(in srgb,var(--wc) 8%,transparent)),var(--game-art,none) var(--game-pos,50% 30%)/cover no-repeat,var(--wc)}
+.world-strip[data-world=game] .ws-name{font:700 19px/1.1 "Bricolage Grotesque","Geist",system-ui,sans-serif}
+.world-strip[data-world=game] .ws-genre{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;opacity:.85}
+.world-strip[data-world=game] .ws-go{text-shadow:0 1px 6px rgba(0,0,0,.5)}

@@ -52,7 +52,10 @@ http.createServer(async (req, res) => {
       res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); return;
     }
     let file = p;
-    for (const [from, to] of rules) {
+    // like Netlify: a file that exists wins over a 200 rewrite that isn't forced (frozen /post/<slug>.html pages)
+    const own = path.join(ROOT, p), shadow = !p.endsWith('/') && own.startsWith(ROOT) && (fs.existsSync(own + '.html') || (fs.existsSync(own) && fs.statSync(own).isFile()));
+    for (const [from, to, code] of rules) {
+      if (shadow && !code.endsWith('!')) continue;
       if (from === p || (from.endsWith('/*') && p.startsWith(from.slice(0, -1)))) { file = to; break }
     }
     if (file.endsWith('/')) file += 'index.html';

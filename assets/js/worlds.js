@@ -40,7 +40,29 @@ window.TZW = (() => {
     if (!post.own && (post.categoryIds || []).includes(ARCHIVE_CAT)) return 'archive';
     return '';
   }
-  const info = k => REG[k || 'tzero'] || REG.tzero || { name: 'TZERØ', code: 'TZ0', genre: '', tagline: '' };
+  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'TZERØ', code: 'TZ0', genre: '', tagline: '' };
+
+  // Games from other studios (Nero, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
+  // page; its colour; its name on the strip), not the Archive. The Archive look stays for old studio notes and
+  // pieces that belong to no one game. assets/game-of.json comes from tools/build-games.mjs.
+  let GAMES = null, GAME = null;
+  const games = () => GAMES || (GAMES = fetch('/assets/game-of.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
+  function gameInfo() {
+    const g = GAME || {};
+    return { name: g.n || 'Games', code: g.code || 'GAME', genre: g.g || '', home: g.key ? '/games/' + g.key : '/games', dark: true,
+      fonts: 'family=Bricolage+Grotesque:opsz,wght@12..96,500..800' };
+  }
+  function wear(g) {
+    GAME = g;
+    root.dataset.game = g.key;
+    root.style.setProperty('--game-acc', g.a || '#7a8ce0');
+    if (g.art && /^(\/assets\/|https:\/\/static\.wixstatic\.com\/)/.test(g.art)) root.style.setProperty('--game-art', 'url("' + g.art.replace(/["\\]/g, '') + '")');
+    if (g.pos) root.style.setProperty('--game-pos', g.pos);
+    // pages without the article's backdrop (a game's room on /games) get one
+    if (!document.querySelector('.post-sea,.game-bg')) { const bg = el('div', 'game-bg'); bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg) }
+  }
+  function enterGame(g) { wear(g); return enter('game') }
 
   // Fonts load only for the worlds a reader actually visits
   const fontsDone = new Set();
@@ -112,7 +134,7 @@ window.TZW = (() => {
   // the travel pass already played on the page the reader left (travel() above).
   function enter(k) {
     k = k && k !== 'tzero' ? k : '';
-    stamp(k);
+    if (k !== 'game') stamp(k);
     store.sset('tz-world-last', k || 'tzero');
     current = k;
     paint(k);
@@ -223,7 +245,7 @@ window.TZW = (() => {
   function strip(k) {
     const W = info(k), s = el('a', 'world-strip'); s.href = W.home || '/posts/worlds/' + k;
     s.dataset.world = k;
-    s.append(el('span', 'ws-code', W.code), el('span', 'ws-name', W.name), el('span', 'ws-genre', W.genre), el('span', 'ws-go', 'More from this world →'));
+    s.append(el('span', 'ws-code', W.code), el('span', 'ws-name', W.name), el('span', 'ws-genre', k === 'game' && GAME && GAME.m ? GAME.m : W.genre), el('span', 'ws-go', k === 'game' ? 'Everything on this game →' : 'More from this world →'));
     return s;
   }
 
@@ -266,6 +288,7 @@ window.TZW = (() => {
     if (c) c.addEventListener('click', openAtlas);
     // pages that know their world (or are the hub) enter it now; articles and world listings decide themselves
     if (!OWN) enter(root.dataset.world || '');
+    else if (root.dataset.world === 'game' && root.dataset.game) gameOf(decodeURIComponent(location.pathname.replace(/^\/(post|p)\//, '').replace(/\/$/, ''))).then(g => { if (g && root.dataset.world === 'game') { wear(g); paint('game') } });
     else if (root.dataset.world) paint(root.dataset.world);
     const dep = document.getElementById('departures-board'); if (dep) departures(dep);
     // Hero: one pill per world; tapping travels
@@ -277,5 +300,5 @@ window.TZW = (() => {
     });
   });
 
-  return { ready, of, info, enter, travel, preview, unpreview, decorate, strip, departures, stamps, get list() { return REG } };
+  return { ready, of, info, enter, gameOf, enterGame, get game() { return GAME }, get games() { return GAMES }, travel, preview, unpreview, decorate, strip, departures, stamps, get list() { return REG } };
 })();
