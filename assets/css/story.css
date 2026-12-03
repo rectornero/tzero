@@ -175,3 +175,5 @@ figure.sc-pic .slot-what{font-size:12.5px}
 .rc-src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .rc-src a:hover{color:var(--red)}
 .polaroid img.whole{aspect-ratio:auto;height:auto;max-height:300px;object-fit:contain;background:#f3eee2}
+/* a save whose polaroid is on hold (Licensing, 3 Dec 2026) uses the whole card for its text */
+.save-card:not(:has(.save-pic)){grid-template-columns:minmax(0,1fr)}
