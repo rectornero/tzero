@@ -443,7 +443,7 @@
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));
-    const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); info.append(st);
+    const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')])); info.append(st);
     if (r.take) info.append(el('p', 'gm-take big', r.take));
     if (r.home) info.append(a(r.home, 'btn gm-enter', 'Enter the world →'));
     head.append(info);
