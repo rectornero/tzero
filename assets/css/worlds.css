@@ -433,3 +433,7 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 :root[data-dark] .chat button:hover{border-color:#d7182a;color:#b01322}
 .tweaks-pop .skin-set small{opacity:1}
 .home2 .band{--page-ink:#13224b;--page-soft:#47648c}
+/* arriving: the gates are already shut (no closing animation) and open as soon as the page is there; clicks pass through */
+.arrival.arrive{pointer-events:none;cursor:default}
+.arrival.arrive .gate{animation:none}
+@media (prefers-reduced-motion:reduce){.arrival.arrive{display:none}}
