@@ -128,7 +128,10 @@ def nextgen():
 # ---------- the Compass (/compass and the readings table on /next-gen) ----------
 CP = json.load(open(os.path.join(ROOT, 'assets/compass.json')))
 # names for games whose room is still being added on /games (the UI thread adds rooms under the same keys)
-NAMES = {'project-sekai': 'Colorful Stage (Project Sekai)', 'bang-dream-girls-band-party': 'BanG Dream! Girls Band Party!', 'ensemble-stars-music': 'Ensemble Stars!! Music', 'petit-planet': 'Petit Planet'}
+NAMES = {'project-sekai': 'Colorful Stage (Project Sekai)', 'bang-dream-girls-band-party': 'BanG Dream! Girls Band Party!', 'ensemble-stars-music': 'Ensemble Stars!! Music', 'petit-planet': 'Petit Planet',
+         'pokemon-tcg-live': 'Pokémon TCG Live', 'pokemon-legends-z-a': 'Pokémon Legends: Z-A', 'persona-3-reload': 'Persona 3 Reload', 'metaphor-refantazio': 'Metaphor: ReFantazio',
+         'stella-sora': 'Stella Sora', 'arknights-endfield': 'Arknights: Endfield', 'nexus-anima': 'Honkai: Nexus Anima', 'blue-protocol-star-resonance': 'Blue Protocol: Star Resonance',
+         'snowbreak': 'Snowbreak: Containment Zone', 'reverse-1999': 'Reverse: 1999', 'chaos-zero-nightmare': 'Chaos Zero Nightmare', 'monster-hunter-world': 'Monster Hunter: World', 'monster-hunter-rise': 'Monster Hunter Rise'}
 def gname(k): return GAMES['rooms'].get(k, {}).get('name') or NAMES.get(k, k)
 
 def readings_table():

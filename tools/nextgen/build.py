@@ -38,7 +38,8 @@ for f in sorted(os.listdir(mdir)) if os.path.isdir(mdir) else []:
     # articles quote the Compass Freedom index and its range (tools/compass/build.py runs first)
     cg = CP.get(key)
     # single-player games bought once have no Freedom scale (Nero, 3 Dec 2026): their notes carry no meter
-    if cg is not None and cg.get('solo'): del g['meter']; continue
+    # and games that left the Compass (cut from the roster) keep no stale meter either
+    if cg is None or cg.get('solo'): del g['meter']; continue
     if cg is not None:
         g['meter'].update({'score': cg['index'], 'band': cg['band'], 'methodHref': '/compass', 'method': CP_METHOD})
 for slug in N.CLASSIC_POSTS:
