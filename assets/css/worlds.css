@@ -421,3 +421,15 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .world-strip[data-world=game] .ws-name{font:700 19px/1.1 "Bricolage Grotesque","Geist",system-ui,sans-serif}
 .world-strip[data-world=game] .ws-genre{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;opacity:.85}
 .world-strip[data-world=game] .ws-go{text-shadow:0 1px 6px rgba(0,0,0,.5)}
+/* the travel chip's icon is a windrose since 3 Dec 2026 (Nero: the planet looked like an eye); the needle sways a little */
+.wc-rose{width:20px;height:20px}
+.wc-rose .needle{transform-origin:12px 12px;animation:wc-sway 6s ease-in-out infinite}
+@keyframes wc-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.world-chip:hover .wc-rose .needle{animation-duration:1.6s}
+@media (prefers-reduced-motion:reduce){.wc-rose .needle{animation:none}}
+/* Readable in every palette (Nero, 3 Dec 2026): Ache's chat is always a white card, so its options keep light buttons
+   with navy text in the dark worlds too; the settings hint loses its fade; homepage bands sit on fixed cream paper */
+:root[data-dark] .chat button{background:#fffaf0;color:#13224b;border-color:#8cc8f2}
+:root[data-dark] .chat button:hover{border-color:#d7182a;color:#b01322}
+.tweaks-pop .skin-set small{opacity:1}
+.home2 .band{--page-ink:#13224b;--page-soft:#47648c}

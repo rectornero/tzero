@@ -61,7 +61,7 @@
     count.textContent = 'Pulls ' + pulls + ' · spent €0 · ' + (secs < 60 ? secs + ' s' : Math.round(secs / 60) + ' min') + ' of your time';
   });
 
-  // The tape shelf: every case shows its back; the first tap flips it to the front, the second plays it (opens the post)
+  // The tape shelf: every case shows its cover (Nero, 3 Dec 2026); the first tap turns it to the back, the second plays it (opens the post)
   const shelf = $('tapes');
   shelf.addEventListener('click', ev => {
     const c = ev.target.closest('.case'); if (!c || c.classList.contains('flipped')) return;
