@@ -1,0 +1,757 @@
+{
+ "_about": "Per-article breakers for tools/press/break-up/enhance.mjs. Anchors: 'after' = a phrase from the paragraph to insert after; 'afterHeading' = an H2's text. Dates and facts only from the article's own text and sources.",
+ "beyond-not-against": {
+  "bold": [
+   "the thrill of spending resources I had earned the hard way",
+   "The panic of losing my resources without control.",
+   "this journal was against gacha",
+   "I like integration more than giving something up.",
+   "TZERØ and Artache go beyond classic gacha, not against it.",
+   "a gacha that supports challenges, but doesn't rely on unchangeable regret",
+   "flexibility could become the driving idea",
+   "money, time, freedom, connections",
+   "Tell me what you love, and how I could feel it too.",
+   "The old guides are my story as a creator.",
+   "Let's explore the new frontier together.",
+   "I don't like leaving anyone behind, and that includes my past self."
+  ],
+  "pictures": [
+   {
+    "after": "The first time gacha really clicked for me was Dragonspine",
+    "src": "/assets/img/games/press/genshin-impact.webp",
+    "size": "800x450",
+    "alt": "Genshin Impact key art",
+    "caption": "Where it clicked: Genshin Impact. Key art © HoYoverse, Epic Games Store."
+   },
+   {
+    "afterHeading": "Why I stopped opposing",
+    "src": "/assets/img/pages/ng-road-path.webp",
+    "size": "1774x887",
+    "alt": "A stone path along a sunny coast, a signpost with a star and an old book on a milestone",
+    "caption": "Curiosity, not opposition."
+   },
+   {
+    "after": "Contrary Quest: Starchasers is my first attempt",
+    "src": "/assets/img/starchasers/cast-key-visual.webp",
+    "size": "1600x900",
+    "alt": "The crew of the starship Contrary on deck under a purple starry sky",
+    "caption": "The crew of the Contrary, Starchasers' new cast."
+   },
+   {
+    "after": "The heart of the matter is this: I loved your games.",
+    "src": "/assets/img/pages/ng-partners-bridge.webp",
+    "size": "1774x887",
+    "alt": "Two small sailing boats meeting on a calm sea at sunset, their crews passing a lantern",
+    "caption": "Our door is open."
+   }
+  ],
+  "pulls": [
+   {
+    "after": "Opposing takes energy, and it doesn't build anything.",
+    "text": "Opposing takes energy, and it doesn't build anything."
+   }
+  ],
+  "scenes": [
+   {
+    "kind": "timeline",
+    "after": "So for a long time this journal was against gacha.",
+    "title": "The road so far",
+    "sub": "How this journal went from loving gacha to going beyond it. Step through it.",
+    "items": [
+     [
+      "Loved it",
+      "<b>Dragonspine</b> with my cousin at Christmas, a team picked for how it felt, and Albedo, earned the hard way."
+     ],
+     [
+      "Wrote about it",
+      "Guides, tier lists and <b>banner advice</b> for the games I played."
+     ],
+     [
+      "Pushed back",
+      "Panic, FOMO, lost 50/50s, no time left for my own projects: I wrote about <b>quitting</b>."
+     ],
+     [
+      "Put it away",
+      "The journal turned against gacha, and <b>archived</b> all of it."
+     ],
+     [
+      "Beyond, not against",
+      "Curiosity won. The old guides are <b>back</b>, each with a note from now, and the work goes into games that keep the thrill and drop the trap."
+     ]
+    ]
+   },
+   {
+    "kind": "dial",
+    "after": "Next-gen gacha is a gacha that supports challenges"
+   },
+   {
+    "kind": "keep",
+    "after": "I understand your feelings and your wishes."
+   }
+  ]
+ },
+ "state-of-aether-gazer-2026": {
+  "bold": [
+   "Version 5.2, on 1 December 2026, is the final content update",
+   "farewell gift",
+   "can be refunded",
+   "companion server"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "If you played in 2023 or 2024 and drifted away"
+   },
+   {
+    "kind": "timeline",
+    "after": "The business behind the game changed first.",
+    "title": "How the ending unfolds",
+    "sub": "Aether Gazer's planned goodbye, as announced.",
+    "items": [
+     [
+      "21 April 2025",
+      "Global publishing moves from Yostar to <b>Yongshi</b> (reported, one source)."
+     ],
+     [
+      "23 July 2026",
+      "The Chinese version gets its <b>final content update</b>."
+     ],
+     [
+      "17 September 2026",
+      "China moves to the <b>\"With You\"</b> companion server."
+     ],
+     [
+      "1 December 2026",
+      "Global <b>Version 5.2</b>, the final update, with a farewell gift for everyone who logs in."
+     ],
+     [
+      "14 Dec 2026 – 14 Jan 2027",
+      "Reported window to <b>refund</b> unspent Shifting Flowers."
+     ],
+     [
+      "Until 2031",
+      "The Companion Server is planned to run, with a <b>review around March 2031</b>."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "ended": true,
+    "after": "We could not confirm the exact price of a scan."
+   }
+  ],
+  "pulls": [
+   {
+    "after": "The way it is ending is the strongest part.",
+    "text": "Stopping top-ups a week before the final update, refunding unspent paid currency and keeping the game playable for years is rare in this genre."
+   },
+   {
+    "after": "Aether Gazer shows that a gacha game can end without taking players' time with it.",
+    "text": "A downloadable offline build would be the one step that turns a planned goodbye into a permanent one."
+   }
+  ]
+ },
+ "state-of-ash-echoes-2026": {
+  "bold": [
+   "the global version is gone",
+   "stop adding new characters from 26 February 2026",
+   "player data was deleted when the servers closed"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "If you played Ash Echoes and drifted away"
+   },
+   {
+    "kind": "timeline",
+    "after": "Ash Echoes launched globally in November 2024",
+    "title": "From launch to shutdown",
+    "sub": "Eighteen months of the global version.",
+    "items": [
+     [
+      "November 2024",
+      "Global launch on <b>iOS, Android and PC</b>, after the Chinese release."
+     ],
+     [
+      "2025",
+      "Global follows China's updates; the anniversary patch upgrades older characters and adds a <b>growth fund</b>."
+     ],
+     [
+      "January 2026",
+      "China announces <b>no new characters</b> from 26 February, with a free 6-star selector."
+     ],
+     [
+      "6 May 2026",
+      "The <b>global end</b> is announced."
+     ],
+     [
+      "7 May 2026",
+      "Store listings and purchases stop; the final <b>Chapter 9</b> arrives."
+     ],
+     [
+      "June 2026",
+      "Servers close and <b>accounts are deleted</b>. No offline version."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "ended": true,
+    "after": "The **Cost of a wanted character** was probably"
+   }
+  ],
+  "pulls": [
+   {
+    "after": "Its pity was clear.",
+    "text": "Ash Echoes was, in several ways, kinder than its peers."
+   },
+   {
+    "text": "A next-gen design would sell nothing random and plan for the end from day one, with an offline build, a save export or an archive, so that what players love does not disappear with the servers.",
+    "beforeHeading": "Summary"
+   }
+  ]
+ },
+ "state-of-genshin-impact-2026": {
+  "bold": [
+   "Capturing Radiance",
+   "a free limited 5-star character",
+   "skipped 6.8",
+   "never expire",
+   "about 60 a month"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "Six years after launch, Genshin Impact"
+   },
+   {
+    "kind": "timeline",
+    "after": "The biggest structural change came in Version 5.0",
+    "title": "Genshin since 2024",
+    "sub": "The changes a returning player will notice.",
+    "items": [
+     [
+      "Mid-2024 · 4.7",
+      "Resin cap rises from <b>160 to 200</b>."
+     ],
+     [
+      "August 2024 · 5.0",
+      "<b>Capturing Radiance</b> loss protection; the weapon path needs one Fate Point."
+     ],
+     [
+      "January 2025",
+      "<b>$20 million</b> settlement with the US FTC on loot boxes."
+     ],
+     [
+      "September 2025 · Luna I",
+      "<b>Nod-Krai</b> and Lunar reactions."
+     ],
+     [
+      "May 2026 · 6.6",
+      "Players protest the version's rewards."
+     ],
+     [
+      "12 August 2026 · 7.0",
+      "6.8 is skipped; <b>Snezhnaya</b> opens."
+     ],
+     [
+      "23 September 2026 · 7.1",
+      "Sixth anniversary: <b>a free limited 5-star</b> of your choice."
+     ],
+     [
+      "4 Nov – 15 Dec 2026 · 7.2",
+      "\"Hour of Ruin\", with the new 5-star <b>Mitya</b>."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "after": "**Cost.** At the best regular price, 99.99 dollars for 8,080 Genesis Crystals"
+   }
+  ],
+  "pulls": [
+   {
+    "after": "The year 2026 was eventful.",
+    "text": "Version 7.1, the sixth anniversary on 23 September, did something Genshin had never done before."
+   },
+   {
+    "after": "The free path has improved.",
+    "text": "Patience now pays in a way it did not in 2023."
+   },
+   {
+    "after": "Your account, pity and guarantee are where you left them.",
+    "text": "The game is more forgiving to patient players than it was, and that is the direction the Compass rewards."
+   }
+  ]
+ },
+ "state-of-girls-frontline-2-2026": {
+  "bold": [
+   "rebuilt the Crew Deck pass system",
+   "more than 470 free pulls",
+   "the first MOD form of an existing Doll",
+   "more than 115 pulls plus 12,000 Collapse Pieces"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "Girls' Frontline 2: Exilium launched worldwide on 3 December 2024"
+   },
+   {
+    "kind": "timeline",
+    "after": "The game started strong.",
+    "title": "Two years of Exilium",
+    "sub": "From launch to the second anniversary.",
+    "items": [
+     [
+      "3 December 2024",
+      "Worldwide launch: about <b>$25 million</b> on mobile in the first month (estimate)."
+     ],
+     [
+      "27 Nov – 17 Dec 2025",
+      "First global anniversary: the <b>Crew Deck</b> pass is rebuilt."
+     ],
+     [
+      "January 2026",
+      "A dispute on the Chinese server ends in an <b>apology</b> and refunds for a costume series."
+     ],
+     [
+      "March 2026",
+      "The <b>Corposant</b> update."
+     ],
+     [
+      "June – August 2026",
+      "1.5-year anniversary: two free Elite Dolls and <b>470+ free pulls</b>."
+     ],
+     [
+      "Aug – Sep 2026",
+      "Chiral Redundancy: the first <b>MOD form</b> and a free Elite of your choice."
+     ],
+     [
+      "19 November 2026",
+      "Second anniversary, <b>Siege of Ilion</b>: 115+ pulls just for logging in."
+     ],
+     [
+      "2027",
+      "SSSS.GRIDMAN and DJMAX <b>collaborations</b> planned."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "after": "The **Cost of a wanted character** sits in the normal range."
+   }
+  ],
+  "pulls": [
+   {
+    "after": "**Daily obligation** is light for the genre.",
+    "text": "Once a stage's objectives are cleared it can be swept in one click at zero time."
+   },
+   {
+    "after": "Girls' Frontline 2: Exilium already does several things",
+    "text": "Selling cosmetics directly and paying endgame rewards for taking part rather than for ranking would close much of the gap."
+   }
+  ]
+ },
+ "state-of-honkai-star-rail-2026": {
+  "bold": [
+   "a new Path, Elation",
+   "Free limited characters became a regular event.",
+   "Aeon Aha a playable 5-star character",
+   "takes 30 hours to overflow"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "Honkai: Star Rail turned three in April 2026"
+   },
+   {
+    "kind": "timeline",
+    "after": "Version 4.0, \"No Aha At Full Moon\"",
+    "title": "Star Rail in 2026",
+    "sub": "The Planarcadia year, stop by stop.",
+    "items": [
+     [
+      "13 February 2026 · 4.0",
+      "\"No Aha At Full Moon\" opens <b>Planarcadia</b> and the Elation Path, after a two-week delay."
+     ],
+     [
+      "February 2026",
+      "Lunar New Year: <b>a free limited 5-star</b> of your choice. Blade and Kafka outfits arrive in Fortnite."
+     ],
+     [
+      "April 2026 · 4.2",
+      "Third anniversary: <b>a second free limited 5-star</b>."
+     ],
+     [
+      "May 2026",
+      "Leaks about paid \"DLC weapons\" spark debate. <b>Not confirmed</b>."
+     ],
+     [
+      "September 2026",
+      "A <b>\"quitting wave\"</b> of posts on power creep and endgame."
+     ],
+     [
+      "11 November 2026 · 4.7",
+      "The Planarcadia arc closes; <b>Aeon Aha</b> becomes playable."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "after": "**Cost.** At the best regular price, 99.99 dollars for 8,080 Oneiric Shards"
+   }
+  ],
+  "pulls": [
+   {
+    "after": "Star Rail is the most respectful of the player's time",
+    "text": "Star Rail is the most respectful of the player's time among HoYoverse's big games."
+   },
+   {
+    "text": "Star Rail shows how far a gacha can go in respecting time, and how much weight a fixed-price path and a roster-friendly endgame would still add.",
+    "beforeHeading": "What a returning player should know"
+   }
+  ]
+ },
+ "state-of-pokemon-tcg-pocket-2026": {
+  "bold": [
+   "removed Trade Tokens in 2025",
+   "about every six weeks instead of every four",
+   "Rental decks no longer have a use limit",
+   "Pack Points are still tied to each set"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "Pokémon TCG Pocket turned two at the end of October 2026."
+   },
+   {
+    "kind": "timeline",
+    "after": "The biggest change in 2025 was trading.",
+    "title": "Pocket since launch",
+    "sub": "What changed for collectors and players.",
+    "items": [
+     [
+      "2025",
+      "<b>Trade Tokens removed</b>: rarer trades now cost Shinedust, and a wishlist arrives."
+     ],
+     [
+      "2025",
+      "<b>Ranked Match</b>, with cosmetic rewards only."
+     ],
+     [
+      "October 2026",
+      "The producers' letter: <b>C Series</b>, sets every six weeks, unlimited rental decks, a free weekly pack."
+     ],
+     [
+      "29 October 2026",
+      "<b>Dual Fusion</b>, the first dual-type cards."
+     ],
+     [
+      "Until mid-December 2026",
+      "Anniversary events and a <b>reissue</b> of earlier promo cards."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "after": "**Cost of a wanted card.**"
+   }
+  ],
+  "pulls": [
+   {
+    "after": "**Odds and pity, in the open.** Offering rates",
+    "text": "Offering rates are shown in the game, and Pack Points give every card a known ceiling."
+   },
+   {
+    "after": "Your collection, Pack Points and old sets are all where you left them.",
+    "text": "The free packs are still the heart of the experience."
+   }
+  ]
+ },
+ "state-of-shadowverse-worlds-beyond-2026": {
+  "bold": [
+   "Mostly Negative within days",
+   "a new pack about every two months",
+   "up to 120 free packs",
+   "Beginner (Simplified) format"
+  ],
+  "scenes": [
+   {
+    "kind": "timeline",
+    "after": "The launch was loud.",
+    "title": "Worlds Beyond so far",
+    "sub": "From a rocky launch to the first anniversary and beyond.",
+    "items": [
+     [
+      "17 June 2025",
+      "Worldwide launch on phones and Steam: 100,000+ players at once, and reviews that turn <b>Mostly Negative</b> over pack prices."
+     ],
+     [
+      "Early July 2025",
+      "<b>2 million</b> downloads."
+     ],
+     [
+      "February 2026",
+      "<b>Apocalypse Pact</b>, the first fully original set: 76 new cards."
+     ],
+     [
+      "June 2026",
+      "<b>Chronicle of Destiny</b>, and the first rotation of older sets."
+     ],
+     [
+      "17 June 2026",
+      "First anniversary: up to <b>120 free packs</b> and a Beginner format."
+     ],
+     [
+      "August 2026",
+      "<b>Revenants of Azvaldt</b>."
+     ],
+     [
+      "28 October 2026",
+      "<b>Deicide in Nacreheim</b>, the current set."
+     ]
+    ]
+   },
+   {
+    "kind": "stats",
+    "after": "**Free path.** You get one free pack a day",
+    "title": "Pack math",
+    "sub": "The numbers behind a free collection in Worlds Beyond.",
+    "tiles": [
+     [
+      "500 Rupies",
+      "a pack (100 in the first game)"
+     ],
+     [
+      "1 a day",
+      "free pack, lost if you skip"
+     ],
+     [
+      "55–70",
+      "free packs a month (our estimate)"
+     ],
+     [
+      "1 in 10",
+      "packs ends on a guaranteed Legendary"
+     ],
+     [
+      "10,500 vials",
+      "a playset of one Legendary"
+     ],
+     [
+      "$45–60",
+      "a key card's playset, average (our estimate)"
+     ]
+    ],
+    "note": "From the sources listed at the end; estimates are ours."
+   }
+  ],
+  "pulls": [
+   {
+    "after": "Draw rates are shown in the game",
+    "text": "Every tenth pack's last card is a guaranteed Legendary."
+   },
+   {
+    "after": "**Power creep and meta pressure.** A new set every two months",
+    "text": "A new set every two months, and a Rotation format that moves older sets out, keep asking for new Legendaries to stay competitive in Rotation."
+   },
+   {
+    "after": "Your old cards still count",
+    "text": "The core design already has what a next-gen card game keeps: crafting and a visible guarantee."
+   }
+  ]
+ },
+ "state-of-sword-of-convallaria-2026": {
+  "bold": [
+   "closed the first long Spiral of Destinies storyline",
+   "Ciri was free to every player",
+   "the Luccian Tundra",
+   "continues to operate steadily"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "Sword of Convallaria, XD's pixel-art tactics RPG"
+   },
+   {
+    "kind": "timeline",
+    "after": "The first anniversary on 1 August 2025",
+    "title": "Convallaria's second year",
+    "sub": "Anniversaries and crossovers.",
+    "items": [
+     [
+      "1 August 2025",
+      "First anniversary: <b>\"For This World of Peace\"</b> closes the first Spiral of Destinies storyline."
+     ],
+     [
+      "29 Aug – 25 Sep 2025",
+      "<b>Delicious in Dungeon</b> crossover."
+     ],
+     [
+      "28 Nov 2025 – 22 Jan 2026",
+      "<b>The Witcher 3</b> crossover; Ciri free for everyone who logged in."
+     ],
+     [
+      "Late July 2026",
+      "Second anniversary: the <b>Luccian Tundra</b> arc and new strategy and roguelike modes."
+     ],
+     [
+      "Until 17 December 2026",
+      "The <b>\"Sagas of Ice and Blood\"</b> event."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "after": "The **Cost of a wanted character** is in the normal range for the genre"
+   }
+  ],
+  "pulls": [
+   {
+    "after": "Returning players are now treated as a group worth designing for.",
+    "text": "Returning players are now treated as a group worth designing for."
+   },
+   {
+    "text": "Units that return, pity that does not reset behind your back, and a real welcome for returning players.",
+    "beforeHeading": "Summary"
+   }
+  ]
+ },
+ "state-of-vanguard-dear-days-2026": {
+  "bold": [
+   "over 3,000 cards",
+   "Card Unlock volumes",
+   "updated the restricted cards",
+   "a full-price game with fixed add-ons"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "The Dear Days series is Bushiroad's console and PC home"
+   },
+   {
+    "kind": "timeline",
+    "after": "Dear Days 2 brought in the characters of the DivineZ anime",
+    "title": "Dear Days 2, set by set",
+    "sub": "New cards arrive as fixed-price add-ons, never as random paid packs.",
+    "items": [
+     [
+      "30 January 2025",
+      "Launch on Switch and Steam with <b>3,000+ cards</b>."
+     ],
+     [
+      "April 2025",
+      "The first <b>Card Unlock</b> volume, \"Destined Showdown\"."
+     ],
+     [
+      "September – December 2025",
+      "More volumes; the <b>four-volume pass</b> is complete by year's end."
+     ],
+     [
+      "4–5 February 2026",
+      "Version <b>1.6.0</b> updates the restricted cards."
+     ],
+     [
+      "April 2026",
+      "Card Unlock Vol. 8, <b>\"Festival Booster 2025\"</b>."
+     ]
+    ]
+   },
+   {
+    "kind": "premium",
+    "after": "**Cost of a wanted card**, read for a card game.",
+    "others": [
+     "genshin-impact",
+     "honkai-star-rail",
+     "wuthering-waves",
+     "pokemon-tcg-pocket"
+    ],
+    "names": {
+     "genshin-impact": "Genshin Impact",
+     "honkai-star-rail": "Honkai: Star Rail",
+     "wuthering-waves": "Wuthering Waves",
+     "pokemon-tcg-pocket": "Pokémon TCG Pocket: one top deck"
+    }
+   }
+  ],
+  "pulls": [
+   {
+    "after": "**Player control and return.** The story mode can be paused",
+    "text": "Nothing you pay for is random."
+   },
+   {
+    "text": "Of the card games we have read so far, this is the closest to the next-gen idea: the collection and the packs are kept, and nothing paid is random.",
+    "beforeHeading": "What a returning player should know"
+   }
+  ]
+ },
+ "state-of-wuthering-waves-2026": {
+  "bold": [
+   "Chapter III",
+   "a long run of quality-of-life work",
+   "replay the main quest",
+   "no free standard 5-star selector"
+  ],
+  "scenes": [
+   {
+    "kind": "compass",
+    "after": "Commercially it is doing well."
+   },
+   {
+    "kind": "timeline",
+    "after": "The biggest shift is Chapter III.",
+    "title": "Wuthering Waves since Chapter III",
+    "sub": "A year of quality-of-life work, version by version.",
+    "items": [
+     [
+      "25 December 2025 · 3.0",
+      "<b>Chapter III</b>: Lahai-Roi, Lynae and Mornye, a Persona and Sonic collaboration."
+     ],
+     [
+      "3.1 – 3.2",
+      "<b>Echo</b> upgrades get batch tools and better set targeting."
+     ],
+     [
+      "30 April 2026 · 3.3",
+      "Second anniversary: about <b>40 free pulls</b>, no free standard selector."
+     ],
+     [
+      "3.6",
+      "<b>Replay the main quest</b> from the Journey Log."
+     ],
+     [
+      "3.7",
+      "Saved team setups; <b>redo older quests</b>."
+     ],
+     [
+      "12 November 2026 · 3.8",
+      "\"Lilies in a Dying Dream\": <b>Lily</b>, the Train of Souls, a Blitz Mode and a <b>lighter PC download</b>."
+     ]
+    ]
+   },
+   {
+    "kind": "cost",
+    "after": "The price of one specific character is high."
+   }
+  ],
+  "pulls": [
+   {
+    "after": "The story does not expire.",
+    "text": "The weapon side is fairer than the genre norm."
+   },
+   {
+    "after": "The fair summary is this",
+    "text": "Wuthering Waves has removed real friction from its weapon banner, its gear grind and its story, and it listens when players complain."
+   }
+  ]
+ },
+ "nero-on-uchikoshi-and-ai": {
+  "boldJson": [
+   "the game his team had worked on for about a year and a half was suddenly cancelled",
+   "he called his stance on generative AI positive",
+   "the difference is who decides",
+   "AI makes a one-person studio possible. It doesn't make it easy.",
+   "every detail might matter"
+  ]
+ }
+}

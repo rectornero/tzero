@@ -1202,7 +1202,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Four of the seventy notes, as he typed them. Drawing: TZERØ.",
+         "text": "Four of the seventy notes, as he typed them.",
          "decorations": []
         }
        }
@@ -1220,8 +1220,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/cycle-notepad.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A notepad window titled test-notes-0.9.0.txt with four of Nero's notes under the headings The opening, Weary Reach, Inside the Machine and Fight"
     }

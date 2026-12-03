@@ -1,0 +1,493 @@
+/* Games (/games, /games/<key>): one room per game, by genre. Light pages; each room takes its game's colour (--acc). */
+.games{max-width:1180px;margin:0 auto;padding-bottom:40px}.gm-intro{padding-bottom:0}
+.gm-head{margin:8px 0 26px}
+.gm-head .kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0}
+.gm-head h1{font:800 clamp(44px,7vw,84px)/.95 var(--display);letter-spacing:-.04em;margin:.1em 0 .15em;color:var(--ink)}
+.gm-head .sub{font-size:18px;color:var(--soft);max-width:60ch;margin:0 0 18px}
+.gm-jump{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start;height:auto}
+.gm-jump a{font:500 13px var(--mono);padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink);text-decoration:none;background:color-mix(in srgb,#fff 70%,transparent)}
+.gm-jump a:hover{border-color:var(--red);color:var(--red)}
+.gm-jump a.gm-more{border-style:dashed}
+.gm-genre{margin:34px 0 0;scroll-margin-top:90px}
+.gm-gh{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:6px 16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-bottom:10px;margin-bottom:16px}
+.gm-gh h2{font:700 clamp(22px,2.6vw,30px)/1.1 var(--display);letter-spacing:-.02em;margin:0;color:var(--ink)}
+.gm-gh p{margin:0;color:var(--soft);font-size:14.5px}
+.gm-n{font:12px var(--mono);color:var(--soft)}
+.gm-grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:16px}
+@media (max-width:1020px){.gm-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+.gm-card{--acc:var(--red);display:flex;flex-direction:column;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-top:4px solid var(--acc);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.gm-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(19,34,75,.45)}
+.gm-card.ours{border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+.gm-art{margin:0;aspect-ratio:16/9;background:color-mix(in srgb,var(--acc) 12%,#f4f1ea);overflow:hidden}
+.gm-art img{width:100%;height:100%;object-fit:cover;display:block}
+.gm-art.gpt-slot .slot-box{border-radius:0;border-width:0 0 2px;padding:10px;--slot-ratio:16/9}
+.gm-art.gpt-slot .slot-tag{font-size:10px}.gm-art.gpt-slot .slot-what{font-size:12.5px}
+.gm-art.big{aspect-ratio:16/9;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.gm-art.big.gpt-slot .slot-box{border-width:0}
+.gm-art figcaption{font:11px var(--mono);color:var(--soft);padding:6px 10px;background:#fff}
+.gm-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gm-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gm-ours{font:700 11px var(--mono);letter-spacing:.06em;color:#fff;background:var(--red);padding:3px 8px;border-radius:999px}
+.gm-status{font:500 11px var(--mono);padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--soft)}
+.gm-status.s-playing{background:#e3f5ea;color:#17744a}.gm-status.s-paused{background:#fff2d6;color:#8a5a00}.gm-status.s-ended{background:#fde5e7;color:#a3121f}.gm-status.s-making{background:color-mix(in srgb,var(--acc) 16%,#fff);color:var(--ink)}
+.gm-genre-link{font:500 11px var(--mono);color:var(--soft)}
+.gm-card h3{font:700 19px/1.15 var(--display);letter-spacing:-.01em;margin:2px 0 0}
+.gm-maker{margin:0;font-size:13px;color:var(--soft)}
+.gm-stats{margin:0;display:flex;gap:12px;font:12px var(--mono);color:var(--soft)}
+.gm-take{margin:2px 0 0;font-size:14px;line-height:1.4;color:var(--ink)}
+.gm-take.big{font-size:17px;max-width:52ch}
+.gm-meter{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--soft)}
+.gm-label{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.gm-bar{flex:1;height:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent);position:relative;overflow:hidden;max-width:120px}
+.gm-bar::after{content:"";position:absolute;inset:0;width:calc(var(--v) * 1%);background:var(--acc,var(--red));border-radius:inherit}
+.gm-pending{font-style:italic}
+.gm-shelves{margin:46px 0 0;scroll-margin-top:90px}
+.gm-shelves>h2{font:700 clamp(22px,2.6vw,30px)/1.1 var(--display);margin:0 0 14px;color:var(--ink)}
+.gm-shelf-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.gm-shelf{background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:16px}
+.gm-shelf h3{margin:0;font:700 18px var(--display);color:var(--ink)}.gm-shelf>p{margin:4px 0 10px;color:var(--soft);font-size:14px}
+.gm-shelf ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}
+.gm-shelf li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.gm-shelf li a{color:var(--ink)}.gm-shelf li small{font:11px var(--mono);color:var(--soft);white-space:nowrap}
+.gm-all{font:500 13px var(--mono);color:var(--red)}
+.gm-foot{margin:26px 0 0;color:var(--soft);font-size:14px}.gm-foot a{color:var(--ink)}
+/* a game's room */
+.gm-room{--acc:var(--red)}
+.gm-roomhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.gm-roomhead h1{font:800 clamp(36px,5.4vw,64px)/1 var(--display);letter-spacing:-.035em;margin:8px 0 4px;color:var(--ink)}
+.gm-info{display:flex;flex-direction:column;gap:8px}
+.gm-enter{align-self:flex-start;margin-top:6px}
+.gm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0 0}
+.gm-meter.big{flex-wrap:wrap;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:14px 16px;align-content:flex-start}
+.gm-meter.big .gm-bar{max-width:none;height:8px}
+.gm-method{flex-basis:100%;margin:6px 0 0;font:14px/1.45 var(--body);color:var(--ink)}
+.gm-sources{flex-basis:100%;font:13px var(--body)}.gm-sources summary{cursor:pointer;color:var(--soft)}
+.gm-note{background:#fff;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-left:4px solid var(--acc);border-radius:14px;padding:14px 16px}
+.gm-note p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
+.gm-road{margin:0;align-self:center}.gm-road a{color:var(--red);font-weight:600}
+.gm-start{margin:28px 0 0}
+.gm-sec{margin:26px 0 0}
+.gm-sec h2{font:700 22px var(--display);margin:0 0 10px;color:var(--ink);display:inline-flex;align-items:baseline;gap:8px}
+.gm-sec h2 small{font:500 12px var(--mono);color:var(--soft)}
+.gm-orig{font-size:12px;color:var(--soft);font-style:italic}
+.gm-patch summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.gm-patch summary::-webkit-details-marker{display:none}
+.gm-patch summary h2{margin:0}.gm-patch summary h2::before{content:"▸ ";color:var(--acc)}.gm-patch[open] summary h2::before{content:"▾ "}
+.gm-hint{font-size:13.5px;color:var(--soft)}
+.gm-patch .gm-arts{margin-top:14px}
+@media (max-width:760px){
+  .gm-gh{grid-template-columns:1fr}.gm-n{display:none}
+  .gm-roomhead{grid-template-columns:1fr;padding:16px}
+  .gm-grid{gap:12px}
+}
+.games section{padding:0}.games .gm-sec,.games .gm-start{margin-top:26px}
+/* The full Freedom meter reading in a room */
+.gm-meter.big .gm-ver{margin:6px 0 0;font:12px var(--mono);color:var(--soft)}
+.gm-meter.big .gm-good,.gm-meter.big .gm-gap{margin:10px 0 0;font-size:14px;line-height:1.5}
+.gm-crit{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gm-crit li{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.gm-crit-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gm-crit-n{font-weight:600;font-size:14px;flex:1 1 140px}
+.gm-crit small{font:12px var(--mono);color:var(--soft)}
+.gm-dots{display:inline-flex;gap:3px}.gm-dots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 15%,transparent)}.gm-dots i.on{background:var(--red)}
+.gm-crit details summary{cursor:pointer;font:12px var(--mono);color:var(--b3,#1a5aa6);margin-top:4px}
+.gm-crit details p{margin:6px 0 2px;font-size:13px;line-height:1.5}
+.gm-mfoot{margin:12px 0 0;font-size:13px;color:var(--soft)}.gm-mfoot a{color:var(--red);font-weight:600}
+.gm-draft{margin:10px 0 0;font:12px var(--mono);color:#8a5a00}
+.gm-sources ol{padding-left:22px;font-size:13px;line-height:1.5}
+.gm-meter.big .gm-good,.gm-meter.big .gm-gap,.gm-meter.big .gm-method,.gm-crit,.gm-mfoot,.gm-sources{font-family:var(--body);color:var(--ink)}
+.gm-art{position:relative}.gm-art.big figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);border-radius:8px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(19,34,75,.15)}.gm-art figcaption a{color:var(--ink)}
+
+/* Round 4 of Nero's review (2 Dec 2026): genre stripes with the GPT emblems, our games highlighted (inverted on a quiet
+   blue, as on the old Wix shelf), (round 5 changes below). */
+.gm-jump a{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px}
+.gm-jump a.gm-more{padding:7px 12px}
+.gm-jemb{width:22px;height:22px;flex:none;display:block}
+.gm-jump a:not(.gm-more):hover{border-color:var(--gc);color:var(--gc)}
+.gm-genre-link{display:inline-flex;align-items:center;gap:5px}.gm-genre-link .gm-jemb{width:18px;height:18px}
+.gm-gh{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;margin-bottom:18px;padding:14px 22px 14px 14px;border:0;border-radius:18px;color:#fff;
+  background:linear-gradient(100deg,var(--gc) 0%,color-mix(in srgb,var(--gc) 78%,#13224b) 100%);box-shadow:0 18px 36px -26px color-mix(in srgb,var(--gc) 80%,#000)}
+.gm-gh .gm-emblem{width:64px;height:64px;display:block;border-radius:50%;background:#fff8ec;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.25)}
+.gm-ght{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gm-gh h2{color:#fff}
+.gm-gh p{color:rgba(255,255,255,.88)}
+.gm-gh .gm-n{align-self:center;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+.gm-card{border-top-color:var(--gc,var(--acc))}
+.gm-card.hl{color:#f4efe6}
+.gm-card.hl h3,.gm-card.hl .gm-take{color:#f4efe6}
+.gm-card.hl .gm-maker,.gm-card.hl .gm-stats,.gm-card.hl .gm-label,.gm-card.hl .gm-pending,.gm-card.hl .gm-meter{color:#b9c8e4}
+.gm-card.hl .gm-status{background:rgba(255,255,255,.12);color:#f4efe6}
+.gm-card.hl .gm-ours{background:#ffd27a;color:#13224b}
+.gm-score{display:inline-flex;align-items:baseline;gap:3px}
+.gm-score b{font:800 22px/1 var(--display);color:var(--ink)}.gm-card.hl .gm-score b{color:#fff}
+.gm-score small{font:12px var(--mono);color:var(--soft)}.gm-card.hl .gm-score small{color:#b9c8e4}
+@media (max-width:760px){.gm-gh{grid-template-columns:auto minmax(0,1fr);padding:12px 14px 12px 10px}.gm-gh .gm-emblem{width:48px;height:48px}.gm-gh .gm-n{grid-column:2;justify-self:start}}
+/* Round 5 (Nero, 2 Dec 2026): softer genre stripes and frames, our games on a deep blue, the title on a stripe in the card's
+   opposite colour, and the Freedom meter as a score alone (the radar read badly). Text contrast checked: >= 4.6 on the
+   stripes, >= 3.6 for the large card titles on their bands. */
+.gm-gh{background:color-mix(in srgb,var(--gc) 16%,#fffaf2);border:1.5px solid color-mix(in srgb,var(--gc) 32%,#fffaf2);box-shadow:none;color:var(--ink)}
+.gm-gh h2{color:color-mix(in srgb,var(--gc) 78%,#13224b)}
+.gm-gh p{color:var(--soft)}
+.gm-gh .gm-n{background:#fff;color:color-mix(in srgb,var(--gc) 78%,#13224b);border:1px solid color-mix(in srgb,var(--gc) 28%,#fffaf2)}
+.gm-gh .gm-emblem{background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 22%,#fff),0 4px 10px rgba(19,34,75,.12)}
+.gm-card{border-top:0;border-color:color-mix(in srgb,var(--gc,var(--acc)) 30%,#ece6da)}
+.gm-card .gm-title{margin:0;padding:9px 14px 10px;font:700 19px/1.15 var(--display);letter-spacing:-.01em;color:#fff;background:color-mix(in srgb,var(--gc,var(--acc)) 86%,#fff8ec)}
+.gm-card.hl{background:#0e2470;border-color:#0e2470;box-shadow:0 18px 36px -24px rgba(14,36,112,.75)}
+.gm-card.hl .gm-title{background:#fff3dc;color:#0e2470}
+.gm-meter:not(.big){display:flex;align-items:baseline;gap:10px}
+.gm-meter.big .gm-score{flex-basis:100%}
+.gm-meter:not(.big){flex-wrap:wrap;row-gap:2px}.gm-label{white-space:nowrap}
+/* Round 6 (Nero, 2 Dec 2026: titles "bland", "maybe the font", blue "should be darker"), steered by the style check in
+   /mnt/project-files/ui/style-check: every part Nero liked carries a picture, so the stripes carry the genre's key art and
+   the card title sits over the bottom of its own art; the highlight is a darker, calmer navy; titles in Bricolage Grotesque. */
+.gm-genre{--tf:"Bricolage Grotesque",var(--display);--veil:color-mix(in srgb,var(--gc) 26%,#141a2c)}
+.gm-gh{position:relative;overflow:hidden;isolation:isolate;min-height:112px;padding:16px 22px 16px 16px;border:0;border-radius:18px;color:#fff;
+  background:var(--veil);box-shadow:0 18px 34px -26px rgba(12,18,38,.8)}
+.gm-gh-art{position:absolute;inset:0 0 0 52%;z-index:-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.gm-gh-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.7)}
+.gm-gh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--veil) 52%,color-mix(in srgb,var(--veil) 82%,transparent) 64%,color-mix(in srgb,var(--veil) 55%,transparent) 100%)}
+.gm-gh h2{font:800 clamp(26px,3vw,36px)/1.02 var(--tf);letter-spacing:-.015em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.gm-gh p{color:rgba(255,255,255,.86);font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.gm-kick{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--gc) 35%,#fff)}
+.gm-gh .gm-emblem{width:76px;height:76px;background:#fff8ec;box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 70%,#fff),0 8px 18px rgba(0,0,0,.35)}
+.gm-gh{grid-template-columns:auto minmax(0,1fr)}
+.gm-card .gm-title{position:relative;z-index:1;margin:-64px 0 0;padding:26px 14px 10px;font:800 21px/1.08 var(--tf,var(--display));letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--gc,var(--acc)) 46%,#0c1226) 46%);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.gm-card{border:1px solid color-mix(in srgb,var(--gc,var(--acc)) 30%,#ece6da);border-bottom:4px solid color-mix(in srgb,var(--gc,var(--acc)) 70%,#0c1226)}
+.gm-card.hl{position:relative;isolation:isolate;overflow:hidden;background:#131a2e;border-color:#131a2e;box-shadow:0 18px 36px -24px rgba(12,18,38,.8)}
+.gm-card.hl .gm-title{background:linear-gradient(180deg,transparent 0,rgba(19,26,46,.86) 58%);color:#ffe2a6}
+.gm-card.hl::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(16,24,52,.55),rgba(16,24,52,.55)),var(--art) center/cover no-repeat;filter:blur(16px) saturate(1.25) brightness(.6);transform:scale(1.1)}
+.gm-card.hl .gm-body{position:relative}
+.gm-stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:4px 0 0;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;overflow:hidden}
+.gm-stat3>div{padding:7px 10px;min-width:0}.gm-stat3>div+div{border-left:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.gm-stat3 dt{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.gm-stat3 dd{margin:2px 0 0;font:800 18px/1.1 var(--tf,var(--display));color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-stat3 dd small{font:500 11px var(--mono);color:var(--soft);margin-left:2px}
+.gm-stat3>div:first-child dd{color:color-mix(in srgb,var(--gc,var(--acc)) 75%,#13224b)}
+.gm-card.hl .gm-stat3{border-color:rgba(255,255,255,.16)}.gm-card.hl .gm-stat3>div+div{border-color:rgba(255,255,255,.16)}
+.gm-card.hl .gm-stat3 dt,.gm-card.hl .gm-stat3 dd small{color:#aab6d3}.gm-card.hl .gm-stat3 dd,.gm-card.hl .gm-stat3>div:first-child dd{color:#fff}
+@media (max-width:760px){.gm-gh{min-height:96px}.gm-gh-art{inset:0 0 0 45%}.gm-gh .gm-emblem{width:56px;height:56px}.gm-gh h2{font-size:24px}}
+
+.gm-ght{max-width:min(100%,640px)}
+@media (min-width:761px){.gm-ght{max-width:calc(52% - 90px)}}
+@media (max-width:760px){.gm-gh-art{inset:0;opacity:.5}.gm-gh::before{background:color-mix(in srgb,var(--veil) 78%,transparent)}.gm-ght{max-width:none}}
+.gm-gh-credit{margin:-10px 4px 14px;text-align:right;font:11px var(--mono);color:var(--soft)}
+.gm-credits{margin:28px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.gm-credits b{color:var(--ink)}
+/* Round 7 (Nero, 2 Dec 2026): the title band ends flush on the white body, a calmer fade, the developer in light italics under
+   the title, and the stripe's three pictures cross-fading into each other instead of meeting at hard edges. */
+.gm-card .gm-art{position:relative}
+.gm-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:40px 14px 11px;
+  background:linear-gradient(180deg,transparent 0,color-mix(in srgb,color-mix(in srgb,var(--gc,var(--acc)) 40%,#0c1226) 55%,transparent) 42%,color-mix(in srgb,var(--gc,var(--acc)) 40%,#0c1226 60%) 100%)}
+.gm-card .gm-cap .gm-title{margin:0;padding:0;background:none;font:800 21px/1.08 var(--tf,var(--display));color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.gm-dev{margin:3px 0 0;font:italic 400 15px/1.2 Fraunces,Georgia,serif;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.gm-card.hl .gm-cap{background:linear-gradient(180deg,transparent 0,rgba(19,26,46,.6) 42%,rgba(19,26,46,.94) 100%)}
+.gm-card.hl .gm-cap .gm-title{color:#ffe2a6}.gm-card.hl .gm-dev{color:#d9ccb2}
+.gm-gh-art{display:flex}
+.gm-gh-art img{flex:1 1 0;min-width:0;margin-left:-9%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%)}
+.gm-gh-art img:first-child{margin-left:0}
+.gm-gh-art img:last-child{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+/* the three pictures share one light: blended into the stripe's colour, wider overlaps, so they read as one scene, not glued tiles */
+.gm-gh-art{background:var(--veil)}
+.gm-gh-art img{margin-left:-16%;opacity:.92;filter:saturate(.85);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 34%,#000 66%,transparent 100%)}
+.gm-gh-art img:first-child{margin-left:0}
+.gm-gh-art img:last-child{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.gm-gh-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 22%,transparent),transparent 60%);mix-blend-mode:soft-light;pointer-events:none}
+.gm-gh-art{position:absolute}
+@media (max-width:760px){.gm-gh::before{background:color-mix(in srgb,var(--veil) 86%,transparent)}}
+
+/* ---- The TZERØ Compass (Nero, 2-3 Dec 2026): three objects on each card (star sticker = Fun, compass seal = Freedom,
+   shop tag = Price) and the Analysis section in each room. One calm hue for measures, no red alarms (not a judge). */
+.games{--cp-free:#1d6f86;--cp-free-soft:#e1eff3;--cp-gold:#e3a400;--cp-gold-ink:#5a3e00;--cp-tag:#fff8e6;--cp-tag-line:#d9c28a}
+.cp-three{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;margin:4px 0 0}
+.cp-obj{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.cp-obj small{font:500 10.5px/1.2 var(--mono);color:var(--soft);white-space:nowrap}
+.cp-k{font:600 9.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+.cp-sticker{position:relative;width:46px;height:46px;display:grid;place-items:center}
+.cp-star{position:absolute;inset:0;width:100%;height:100%}.cp-star path{fill:var(--cp-gold);stroke:var(--cp-gold-ink);stroke-opacity:.25;stroke-width:3;stroke-linejoin:round}
+.cp-sticker b{position:relative;font:800 15px var(--display);color:var(--cp-gold-ink);padding-top:4px}
+.cp-sticker.none{border:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:50%;width:40px;height:40px;margin:3px;font:600 15px var(--mono);color:var(--soft)}
+.cp-seal{width:50px;height:50px;display:block}.cp-seal.big{width:84px;height:84px}
+.cp-seal-o{fill:var(--cp-free-soft);stroke:var(--cp-free);stroke-width:3}
+.cp-seal-r{fill:none;stroke:var(--cp-free);stroke-opacity:.35;stroke-dasharray:2 5}
+.cp-seal-n{font:700 11px var(--mono);fill:var(--cp-free)}
+.cp-needle{fill:var(--cp-free);fill-opacity:.85}
+.cp-seal-c{fill:#fff;stroke:var(--cp-free);stroke-width:2}
+.cp-seal-v{font:800 14px var(--display);fill:var(--ink)}
+.cp-price{align-items:stretch}.cp-price .cp-k{align-self:flex-start;padding-left:4px}
+.cp-tag{position:relative;display:block;background:var(--cp-tag);border:1.5px solid var(--cp-tag-line);border-radius:6px 14px 14px 6px;padding:6px 10px 6px 20px;min-width:0}
+.cp-tag::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;border:1.5px solid var(--cp-tag-line)}
+.cp-tag b{display:block;font:800 17px/1.15 var(--display);color:var(--ink)}
+.cp-tag small{display:block;font:12px/1.3 var(--body);color:var(--soft);white-space:normal}
+.cp-three.big{gap:16px;margin:8px 0 0;flex-basis:100%}
+.cp-three.big .cp-sticker{width:64px;height:64px}.cp-three.big .cp-sticker b{font-size:20px}
+.cp-three.big .cp-sticker.none{width:56px;height:56px}
+.cp-three.big .cp-tag b{font-size:19px}.cp-three.big .cp-tag small{font-size:13px}
+.cp-panel .gm-mfoot{flex-basis:100%}
+.gm-card.hl .cp-k,.gm-card.hl .cp-obj small{color:#aab6d3}
+.gm-card.hl .cp-tag{background:rgba(255,248,230,.1);border-color:rgba(217,194,138,.55)}.gm-card.hl .cp-tag b{color:#fff}.gm-card.hl .cp-tag small{color:#cfd7ea}
+.gm-card.hl .cp-tag::before{background:#131a2e}.gm-card.hl .cp-sticker.none{border-color:rgba(255,255,255,.25);color:#aab6d3}
+.cp-reset{font:500 12px var(--mono);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+/* the Analysis section */
+.cp-analysis{margin:34px 0 0;padding:22px 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.cp-ahead h2{margin:4px 0 6px;font:700 clamp(22px,2.6vw,30px)/1.15 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.cp-you{margin:0;max-width:72ch;font-size:15px;line-height:1.55;color:var(--ink)}.cp-you a{color:var(--red);font-weight:600}
+.cp-stamp{margin:10px 0 0;font:12px var(--mono);color:var(--soft)}
+.cp-ended{margin:8px 0 0;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:10px;padding:8px 12px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0 0;align-items:start}
+.games .cp-card{padding:16px 18px}.games .cp-analysis{padding:22px 0 0}
+.cp-card{background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:16px 18px;min-width:0}
+.cp-card+.cp-card,.cp-analysis>.cp-card{margin-top:16px}.cp-grid>.cp-card{margin-top:0}
+.cp-card h3{margin:0 0 4px;font:700 19px var(--display);color:var(--ink)}
+.cp-card p{font-size:14.5px;line-height:1.55;margin:6px 0 0}
+.cp-what{color:var(--soft)!important;font-size:13.5px!important}
+.cp-none{color:var(--soft);font-style:italic}
+.cp-stars{font-size:28px;letter-spacing:2px;margin:8px 0 0!important}.cp-stars span{color:color-mix(in srgb,var(--ink) 18%,transparent)}.cp-stars span.on{color:var(--cp-gold)}
+.cp-sub{font:13.5px/1.5 var(--body);color:var(--soft)}
+.cp-tag.big{margin:8px 0 0;display:inline-block}.cp-tag.big b{font-size:20px}
+.cp-plist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.cp-plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 14%,transparent);padding-bottom:5px}
+.cp-plist li small{grid-column:1/-1;font:11.5px var(--mono);color:var(--soft)}
+.cp-ftop{display:flex;gap:16px;align-items:center;margin:10px 0 4px}
+.cp-big{font:800 30px/1 var(--display)!important;margin:0!important;color:var(--ink)}
+.cp-range{position:relative;height:10px;border-radius:999px;background:color-mix(in srgb,var(--cp-free) 10%,#f2f2f2);margin:8px 0 0;max-width:420px}
+.cp-range i{position:absolute;top:0;bottom:0;border-radius:999px;background:color-mix(in srgb,var(--cp-free) 40%,#fff)}
+.cp-range b{position:absolute;top:-3px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--cp-free)}
+.cp-dims{margin:12px 0 0;display:grid;gap:6px}
+.cp-dim{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:10px;padding:8px 12px}
+.cp-dim summary{display:grid;grid-template-columns:110px minmax(0,1fr) 34px 70px;gap:10px;align-items:center;cursor:pointer;list-style:none}
+.cp-dim summary::-webkit-details-marker{display:none}
+.cp-dim summary::after{content:none}
+.cp-dn{font-weight:600;font-size:14.5px;color:var(--ink)}.cp-dn::before{content:"▸ ";color:var(--soft)}.cp-dim[open] .cp-dn::before{content:"▾ "}
+.cp-dim summary b{font:700 14px var(--mono);text-align:right;color:var(--ink)}.cp-dim summary small{font:11.5px var(--mono);color:var(--soft)}
+.cp-bar{display:block;height:9px;border-radius:999px;background:color-mix(in srgb,var(--cp-free) 9%,#f2f2f2);position:relative;overflow:hidden}
+.cp-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--v) * 1%);background:var(--cp-free);border-radius:999px;opacity:.8}
+.cp-bar.thin{height:6px}.cp-bar.na::after{display:none}
+.cp-inds{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.cp-ih{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) 30px auto;gap:8px;align-items:center;font-size:14px}
+.cp-ih b{font:600 13px var(--mono);text-align:right}
+.cp-ev{font:normal 500 10.5px var(--mono);padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--soft);white-space:nowrap}
+.cp-ev.ev-measured,.cp-ev.ev-publisher,.cp-ev.ev-computed{background:var(--cp-free-soft);color:var(--cp-free)}
+.cp-ev.ev-estimated{background:transparent;border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.cp-raw{margin:2px 0 0!important;font-size:13.5px!important;color:var(--ink)}
+.cp-goal{display:block;font:11.5px var(--mono);color:var(--soft)}
+.cp-checks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:3px;font-size:13px}
+.cp-checks span{display:inline-block;width:18px;font-weight:700;color:var(--cp-free)}.cp-checks .n span,.cp-checks .q span{color:var(--soft)}
+.cp-facts{margin:10px 0 0;padding:8px 12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:8px}
+.cp-facts p{font-size:13px!important;margin:4px 0 0!important}
+.cp-weights{margin:14px 0 0}.cp-weights summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.cp-w{max-width:520px;display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px;margin:6px 0 0}
+.cp-w input{width:100%;accent-color:var(--cp-free)}.cp-w b{font:600 13px var(--mono);text-align:right}
+.cp-mine{font:700 15px var(--mono)!important;color:var(--cp-free)}
+.cp-axes{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.cp-axes li{display:flex;flex-direction:column;gap:2px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.cp-axes b{font-size:14.5px;color:var(--ink)}.cp-axes span{color:var(--soft)}.cp-axes small{font:11.5px var(--mono);color:var(--soft)}
+.cp-how .gm-sources{margin:10px 0 0}
+@media (max-width:560px){
+  .cp-dim summary{grid-template-columns:92px minmax(0,1fr) 30px}.cp-dim summary small{display:none}
+  .cp-ih{grid-template-columns:minmax(0,1fr) 30px auto}.cp-ih .cp-bar{display:none}
+  .cp-three{gap:8px}.cp-seal{width:46px;height:46px}.cp-sticker{width:42px;height:42px}
+}
+.cp-ftop .cp-seal{flex:none}.cp-plist li b{text-align:right}
+@media (max-width:560px){.cp-plist li{grid-template-columns:1fr}.cp-plist li b{text-align:left}}
+
+/* Article cards in a room (Nero, 3 Dec 2026): one shape for every piece, banner, title, description */
+.gm-arts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gm-arts li{display:flex;min-width:0}
+.gm-art-card{display:flex;flex-direction:column;width:100%;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 12px 26px -16px rgba(12,16,30,.45);transition:transform .2s,box-shadow .2s}
+.gm-art-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent),0 18px 30px -16px rgba(12,16,30,.55)}
+.gm-ban{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:color-mix(in srgb,var(--acc) 28%,#141a2c)}
+.gm-ban img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gm-ban.from-room img{object-position:var(--crop,50% 40%);transform:scale(1.22);transform-origin:var(--crop,50% 40%)}
+.gm-art-card:hover .gm-ban img{transform:scale(1.04)}.gm-art-card:hover .gm-ban.from-room img{transform:scale(1.28)}
+.gm-kind{position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:6px;background:rgba(14,17,30,.74);color:#fff;font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.gm-art-body{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 15px}
+.gm-art-body h3{margin:0;font:700 18.5px/1.2 "Bricolage Grotesque",var(--display);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.gm-art-card:hover h3{color:color-mix(in srgb,var(--acc) 55%,var(--ink))}
+.gm-desc{margin:0;font-size:14px;line-height:1.5;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gm-art-body small{margin-top:auto;padding-top:4px;font:11.5px var(--mono);color:var(--soft)}
+/* Start here: the same card, wide, on the game's dark colour */
+.gm-arts.big{grid-template-columns:1fr;margin-top:8px}
+.gm-arts.big .gm-art-card{flex-direction:row;background:color-mix(in srgb,var(--acc) 18%,#121728);color:#fff;position:relative;isolation:isolate}
+/* like the Starchasers card Nero liked: the banner itself, blurred and dark, under the text */
+.gm-arts.big .gm-art-body{position:relative}
+.gm-arts.big .gm-art-body::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--ban,none) center/cover;filter:blur(22px) saturate(1.35) brightness(.72);opacity:.9}
+.gm-arts.big .gm-art-body{overflow:hidden}
+.gm-arts.big .gm-ban{flex:0 0 46%;aspect-ratio:16/9;align-self:stretch}
+.gm-arts.big .gm-art-body{justify-content:center;padding:22px 26px;gap:10px}
+.gm-arts.big h3{font-size:clamp(22px,2.5vw,30px);line-height:1.12;letter-spacing:-.02em}
+.gm-arts.big .gm-art-card:hover h3{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.gm-arts.big .gm-desc{color:rgba(255,255,255,.84);font-size:15.5px;-webkit-line-clamp:4}
+.gm-arts.big small,.gm-arts.big .gm-orig{color:rgba(255,255,255,.7)}
+@media (max-width:760px){
+  .gm-arts{grid-template-columns:1fr;gap:14px}
+  .gm-arts.big .gm-art-card{flex-direction:column}.gm-arts.big .gm-ban{aspect-ratio:16/9;min-height:0}
+  .gm-arts.big .gm-art-body{padding:16px 18px 18px}
+}
+/* A room of another studio's game sits on that game's dark backdrop (worlds.css, data-world=game) */
+:root[data-dark] .gm-room > :is(.gm-sec,.gm-start) :is(h2,.gm-label),:root[data-dark] .gm-room > .gm-sec summary h2{color:var(--page-ink)}
+:root[data-dark] .gm-room .gm-sec h2 small,:root[data-dark] .gm-room > .gm-sec .gm-hint{color:var(--page-soft)}
+:root[data-dark] .gm-room > .gm-foot,:root[data-dark] .gm-room > .gm-foot a{color:var(--page-soft)}
+:root[data-dark] .gm-road a{color:var(--w-accent)}
+/* Single-player games (Nero, 3 Dec 2026): on /games only their stripe, as a link to their showcase page */
+a.gm-gh{text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.gm-gh:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(12,16,30,.6)}
+.gm-go{display:inline-block;margin-top:6px;font:600 12.5px var(--mono);letter-spacing:.04em;color:#fff}
+a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
+.gm-teaser{margin-bottom:6px}
+.gm-solo .gm-gh h1{margin:0;font:800 clamp(28px,3.2vw,38px)/1.05 var(--tf,"Bricolage Grotesque"),var(--display);letter-spacing:-.025em;color:#fff}
+.gm-solo .gm-genre{margin-top:10px}
+.gm-solo .cp-legend{margin:4px 0 22px}
+.gm-shot-credit{margin:14px 0 0;font:11.5px var(--mono);color:var(--soft)}.gm-shot-credit a{color:inherit}
+:root[data-dark] .gm-room > .gm-shot-credit{color:var(--page-soft)}
+/* on a game's dark backdrop the Analysis sits on paper, like the article sheets */
+:root[data-dark] .gm-room > .cp-analysis{background:var(--paper,#fff);color:#13224b;--ink:#13224b;--soft:#47648c;--page-ink:#13224b;--page-soft:#47648c;border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.gm-solo .gm-gh-art img,.gm-teaser .gm-gh-art img{filter:saturate(.95)}
+/* ---- Compass round 2 (Nero, 3 Dec 2026) ----
+   The seal is tinted by how close Freedom is to 100: green 70+, blue 40-69, red under 40 (our own colours, not a
+   review-site badge: Licensing LIC-046). Price tags show one real figure and a few words, shaped like a paper shop tag,
+   and never overflow the card. Fun shows our reception estimate until Nero signs his own stars. */
+.cp-seal.t-hi,.cp-free.t-hi{--cp-free:#2f7d4a;--cp-free-soft:#e2f2e7}
+.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#1d6f86;--cp-free-soft:#e1eff3}
+.cp-seal.t-lo,.cp-free.t-lo{--cp-free:#b0413e;--cp-free-soft:#f8e4e2}
+.cp-free.t-hi small,.cp-free.t-mid small,.cp-free.t-lo small{color:var(--cp-free);font-weight:600}
+.gm-card.hl .cp-free small{color:#cfd7ea}
+.cp-three{grid-template-columns:auto auto minmax(0,1fr)}
+.cp-price{min-width:0;filter:drop-shadow(0 1px 1.5px rgba(40,30,10,.22))}
+.cp-tag{position:relative;display:block;max-width:100%;box-sizing:border-box;background:linear-gradient(170deg,#fffbf2,#f6ead0);border:0;border-radius:0 7px 7px 0;
+  padding:6px 10px 7px 24px;transform:rotate(-2deg);transform-origin:left center;
+  clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%)}
+.cp-tag::before{content:none}
+.cp-tag::after{content:"";position:absolute;inset:3px 3px 3px 15px;border:1px dashed rgba(120,90,30,.35);border-radius:0 5px 5px 0;pointer-events:none}
+.cp-hole{position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.cp-tag b{display:block;font:800 19px/1.05 var(--display);color:#3a2a08;letter-spacing:-.01em;white-space:nowrap}
+.cp-tag small{display:block;font:500 11.5px/1.25 var(--mono);color:#6b5326;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-three.big .cp-tag b{font-size:24px}.cp-three.big .cp-tag small{font-size:12.5px}
+.gm-card.hl .cp-tag{background:linear-gradient(170deg,#fff6e2,#ecdcb6)}.gm-card.hl .cp-tag b{color:#3a2a08}.gm-card.hl .cp-tag small{color:#6b5326}.gm-card.hl .cp-hole{background:#131a2e}
+.cp-tag.big{display:inline-block;margin:10px 0 2px}.cp-tag.big b{font-size:26px}.cp-tag.big small{font-size:13px}
+.cp-pline{font-weight:600;color:var(--ink)}
+.cp-sticker.est .cp-star path{fill:#f1c75b}
+.cp-stars span.half{background:linear-gradient(90deg,var(--cp-gold) 50%,color-mix(in srgb,var(--ink) 18%,transparent) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-rec li a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cp-how-read{flex-basis:100%;margin:10px 0 0;font:12.5px/1.45 var(--body);color:var(--soft)}
+/* How to read a card, under the /games heading */
+.cp-key{margin:16px 0 0;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:10px 16px;max-width:1100px}
+.cp-key summary{cursor:pointer;font:700 15px var(--display);color:var(--ink)}
+.cp-key-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0 4px}
+.cp-key-i{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.cp-key-i b{font:700 14px var(--display);color:var(--ink)}.cp-key-i p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--soft)}
+.cp-key-seals{display:flex;gap:2px}.cp-key-seals .cp-seal{width:38px;height:38px}
+.cp-key-i .cp-tag{width:120px}
+.cp-key-more{margin:8px 0 2px;font-size:13px;color:var(--soft)}.cp-key-more a{color:var(--red);font-weight:600}
+.cp-tag small{font:500 12px/1.2 var(--body);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cp-key-i .cp-tag{width:auto;min-width:118px;max-width:150px}
+/* tags never pass the card's edge (Nero, 3 Dec: "over the limit of the card, being cut"): the captions under the sticker
+   and the seal wrap inside their own column, and on a narrow card the tag takes its own full-width row */
+.gm-body{container-type:inline-size}
+.cp-obj>small{white-space:normal;text-align:center;max-width:68px}
+.cp-price .cp-tag{align-self:flex-start;width:max-content;max-width:100%}
+.cp-tag small{max-width:150px}
+.cp-price{padding:0 2px 2px 0}
+/* audience (single-player showcase, Nero 3 Dec 2026): five steps from Casual to Hardcore, in the same family as the seal */
+.cp-aud{min-width:0}
+.cp-aud-scale{display:flex;align-items:flex-end;gap:3px;height:34px;padding:4px 2px}
+.cp-aud-scale i{display:block;width:8px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.cp-aud-scale i:nth-child(1){height:9px}.cp-aud-scale i:nth-child(2){height:14px}.cp-aud-scale i:nth-child(3){height:19px}.cp-aud-scale i:nth-child(4){height:24px}.cp-aud-scale i:nth-child(5){height:29px}
+.cp-aud-scale i.on{background:#6544bd}
+.cp-aud-scale.big{height:46px;gap:4px}.cp-aud-scale.big i{width:11px}
+.cp-aud-l{font:700 12.5px/1.1 var(--display);color:var(--ink)}
+.gm-card.hl .cp-aud-l{color:#fff}.gm-card.hl .cp-aud-scale i{background:rgba(255,255,255,.2)}.gm-card.hl .cp-aud-scale i.on{background:#b9a6ff}
+.cp-audbox .cp-aud{align-items:flex-start;margin:6px 0 4px}
+.cp-free.prov .cp-seal{opacity:.85}.cp-free.prov small{font-style:italic}
+.cp-prov{background:#fff6e0;border-color:#e3c77a}
+.cp-audbox .cp-aud{flex-direction:row;align-items:center;gap:10px}.cp-audbox .cp-aud .cp-k{display:none}.cp-audbox .cp-aud small{max-width:none}
+.cp-aud>small{white-space:nowrap}
+
+/* a shelf header on its own picture (The Videogame Journal, Nero 3 Dec 2026) */
+.gm-roomhead.gm-covered{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1fr);min-height:clamp(220px,26vw,320px);align-items:end;
+  padding:clamp(20px,3vw,34px);border:0;color:#fff;background:#141a2c var(--cover) center 40%/cover no-repeat;box-shadow:0 22px 40px -28px rgba(12,18,38,.9)}
+.gm-roomhead.gm-covered::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,18,34,.86),rgba(14,18,34,.55) 55%,rgba(14,18,34,.1)),linear-gradient(0deg,rgba(14,18,34,.5),transparent 60%)}
+.gm-covered h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.gm-covered .gm-stats,.gm-covered .gm-take{color:rgba(255,255,255,.88)}
+.gm-covered .gm-info{max-width:640px}
+.gm-ban img{color:transparent} /* a picture that fails to load never shows its alt text over the card */
+/* Compass row, round 5 (Nero, 3 Dec 2026): three equal columns, each centred on the same middle line (label, object,
+   caption); the tag holds only the figure; rounded, lit stars; the likely range flanks the compass */
+.cp-three{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;align-items:start;gap:4px 6px}
+.cp-obj{display:grid;grid-template-rows:auto 50px auto;justify-items:center;align-items:center;row-gap:3px;text-align:center;width:100%}
+.cp-three.big .cp-obj{grid-template-rows:auto 88px auto}
+.cp-three.big{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:24px;width:max-content;max-width:100%}.cp-three.big .cp-obj{width:auto;min-width:auto}
+.cp-price{align-items:center}.cp-price .cp-k{align-self:center;padding-left:0}
+.cp-price .cp-tag{align-self:center;width:max-content;max-width:100%;padding:5px 10px 5px 17px}
+.cp-price .cp-tag b{font-size:17px}.cp-price .cp-tag.long b{font-size:15px}.cp-three.big .cp-price .cp-tag b{font-size:22px}
+.cp-obj>small{max-width:92px;white-space:normal}
+.cp-fmid{display:flex;align-items:center;gap:3px}
+.cp-rg{font:700 10.5px/1 var(--mono);color:var(--cp-free,var(--soft));min-width:14px;text-align:center}
+.cp-three.big .cp-rg{font-size:13px;min-width:20px}
+.gm-card.hl .cp-rg{color:#cfd7ea}
+.cp-aud{display:grid}
+.cp-srow{display:inline-flex;gap:1px;line-height:1;font-size:15px}
+.cp-srow i{position:relative;display:block;width:1em;height:1em}
+.cp-srow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cp-st .cp-st-b{fill:color-mix(in srgb,var(--ink) 13%,transparent)}
+.cp-st.on .cp-st-b{fill:url(#cp-sg-on);stroke:#d98d0b;stroke-width:.55;stroke-linejoin:round}
+.cp-st.on{filter:drop-shadow(0 1px .8px rgba(170,105,0,.28))}
+.cp-st-l{fill:#fff;opacity:.62}
+.cp-srow i.half .cp-st.on{clip-path:inset(0 50% 0 0)}
+.cp-three.big .cp-srow{font-size:20px;gap:2px}
+.cp-three.big .cp-fmid{gap:6px}
+.cp-key-i .cp-srow{font-size:18px}
+.gm-card.hl .cp-st .cp-st-b{fill:rgba(255,255,255,.2)}
+.gm-card.hl .cp-st.on .cp-st-b{fill:url(#cp-sg-hl);stroke:#e7a21c}
+@container (max-width:262px){
+  .cp-three:not(.big) .cp-srow{font-size:13.5px}
+  .cp-three:not(.big) .cp-free>small{max-width:72px}
+  .cp-three:not(.big) .cp-price .cp-tag.long{padding:5px 7px 5px 16px}
+  .cp-three:not(.big) .cp-price .cp-tag.long b{font-size:14px}
+}
+@container (max-width:230px){
+  .cp-three:not(.big){gap:4px}
+  .cp-three:not(.big) .cp-srow{font-size:12.5px}
+  .cp-three:not(.big) .cp-seal{width:42px;height:42px}
+  .cp-three:not(.big) .cp-price .cp-tag{padding:4px 7px 4px 17px}
+  .cp-three:not(.big) .cp-price .cp-tag b{font-size:15px}
+  .cp-three:not(.big) .cp-rg{font-size:9.5px;min-width:11px}
+  .cp-three:not(.big) .cp-price .cp-tag.long b{font-size:13.5px}
+}
+@container (max-width:212px){
+  .cp-three:not(.big){gap:4px 3px}
+  .cp-three:not(.big) .cp-srow{font-size:11px;gap:.5px}
+  .cp-three:not(.big) .cp-fmid{gap:2px}
+  .cp-three:not(.big) .cp-price .cp-tag.long{padding:4px 5px 4px 15px}
+  .cp-three:not(.big) .cp-price .cp-tag.long b{font-size:12.5px}
+  .cp-three:not(.big) .cp-price .cp-tag.long .cp-hole{left:6px}
+}
+.cp-panel.big{container-type:inline-size}
+/* the room's own row shrinks in steps with its panel, so the range never runs into the stars or the tag */
+@container (max-width:420px){
+  .cp-three.big{column-gap:16px}
+  .cp-three.big .cp-obj{grid-template-rows:auto 74px auto}
+  .cp-three.big .cp-srow{font-size:17px;gap:1.5px}
+  .cp-three.big .cp-seal{width:70px;height:70px}
+  .cp-three.big .cp-fmid{gap:5px}
+  .cp-three.big .cp-rg{font-size:12.5px;min-width:17px}
+  .cp-three.big .cp-price .cp-tag b{font-size:20px}
+}
+@container (max-width:350px){
+  .cp-three.big{column-gap:10px}
+  .cp-three.big .cp-obj{grid-template-rows:auto 60px auto}
+  .cp-three.big .cp-srow{font-size:13.5px;gap:1px}
+  .cp-three.big .cp-seal{width:56px;height:56px}
+  .cp-three.big .cp-fmid{gap:3px}
+  .cp-three.big .cp-rg{font-size:11px;min-width:14px}
+  .cp-three.big .cp-price .cp-tag{padding:4px 8px 4px 16px}
+  .cp-three.big .cp-price .cp-tag b{font-size:16.5px}
+}
+@container (max-width:300px){
+  .cp-three.big{column-gap:5px}
+  .cp-three.big .cp-srow{font-size:11px;gap:.5px}
+  .cp-three.big .cp-seal{width:46px;height:46px}
+  .cp-three.big .cp-fmid{gap:2px}
+  .cp-three.big .cp-rg{font-size:10px;min-width:12px}
+  .cp-three.big .cp-price .cp-tag b{font-size:14.5px}
+}

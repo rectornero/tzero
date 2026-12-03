@@ -19,62 +19,80 @@
 <canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
-  <nav class="main-nav"><a href="/#latest">Latest</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/posts/categories/archive">Archive</a><a href="/story">Story</a><a href="/characters">Characters</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g class="orbit"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 12 12)"/><circle cx="21" cy="8.6" r="1.6" fill="#d7182a"/></g></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season, sound and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="snd" type="button" aria-pressed="false">♪ Sound off</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+  <nav class="main-nav"><a href="/#latest">Latest</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/games">Games</a><a href="/story">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
 </div></header>
 
 <section class="sea open" id="open" aria-labelledby="open-h">
   <div class="sunball" aria-hidden="true"></div>
   <canvas id="waves" aria-hidden="true"></canvas>
   <div class="open-veil" aria-hidden="true"></div>
-  <div class="countdown" id="countdown" aria-hidden="true"><b>T-3</b></div>
   <div class="wrap open-in">
     <div class="mast">
-      <h1 class="mark" id="open-h" aria-label="TZERØ"><span class="l" aria-hidden="true">T</span><span class="l" aria-hidden="true">Z</span><span class="l" aria-hidden="true">E</span><span class="l" aria-hidden="true">R</span><button class="portal" id="portal" type="button" aria-label="Ø: open a portal to a game world"><span class="pt-window" aria-hidden="true"><i></i></span><span class="pt-glyph" aria-hidden="true">Ø</span></button></h1>
+      <h1 class="mark" id="open-h" aria-label="TZERØ"><span class="l" aria-hidden="true">T</span><span class="l" aria-hidden="true">Z</span><span class="l" aria-hidden="true">E</span><span class="l" aria-hidden="true">R</span><button class="portal" id="portal" type="button" aria-label="Ø: open the atlas of game worlds"><span class="pt-window" aria-hidden="true"><i></i></span><span class="pt-glyph" aria-hidden="true">Ø</span></button></h1>
       <div class="mast-side">
-        <p class="mast-line"><b data-say="motto">With AI. For People.</b> The journal of <a href="/studio">Artache Creative Studio</a>: devlogs, studio notes and essays on games that respect your time.</p>
+        <p class="mast-line"><b data-say="motto">With AI. For People.</b> The journal of <a href="/studio">Artache Creative Studio</a>: the games we make, the games we play, and how both get made.</p>
         <button class="open-search" id="open-search" type="button" aria-label="Search the journal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="os-ph">Search <b>167</b> articles</span><kbd>/</kbd></button>
       </div>
     </div>
-    <div class="stage">
-      <article class="feature sk" id="feature" aria-live="polite" aria-roledescription="carousel">
-        <a class="ft-link" id="ft-link" href="/posts"><span class="ft-pic" id="ft-pic" aria-hidden="true"></span><span class="ft-body"><span class="ft-kick" id="ft-kick">Loading the newest article…</span><b class="ft-title" id="ft-title"></b><span class="ft-ex" id="ft-ex"></span><span class="ft-go">Read it <span aria-hidden="true">→</span></span></span></a>
-        <div class="ft-bars" id="ft-bars" aria-hidden="true"></div>
-        <div class="ft-nav"><button type="button" id="ft-prev" aria-label="Previous article">‹</button><button type="button" id="ft-next" aria-label="Next article">›</button></div>
-      </article>
-      <aside class="boarding upnext" aria-labelledby="board-h">
-        <h2 class="board-h" id="board-h"><span class="live-dot" aria-hidden="true"></span>Up next</h2>
-        <ol class="tickets" id="tickets"><li class="ticket sk"></li><li class="ticket sk"></li><li class="ticket sk"></li><li class="ticket sk"></li></ol>
-        <a class="board-all" href="/posts">Every article →</a>
-      </aside>
-    </div>
+    <nav class="doors menu" aria-label="The three ways in">
+      <img class="menu-bg" src="/assets/img/starchasers/cast-key-visual.webp" alt="" decoding="async">
+      <p class="menu-h" aria-hidden="true">Choose where to start</p>
+      <a class="door d-ours" href="#our-games" data-say="world"><span class="door-th"><img src="/assets/img/starchasers/cg-pull-day.webp" alt="" decoding="async"></span><span class="door-in"><span class="dn">01 · Our games</span><b>Five stories in the works</b><span class="dd">Contrary Quest: Starchasers and four more</span></span><span class="door-arrow" aria-hidden="true">→</span></a>
+      <a class="door d-play" href="#we-play" data-say="archive"><span class="door-th quad"><img src="/assets/img/games/press/zenless-zone-zero.webp" alt="" decoding="async"><img src="/assets/img/games/press/neverness-to-everness.webp" alt="" decoding="async"><img src="/assets/img/games/press/bang-dream-our-notes.webp" alt="" decoding="async"><img src="/assets/img/games/press/project-sekai.webp" alt="" decoding="async"></span><span class="door-in"><span class="dn">02 · Games we play</span><b>What we're playing</b><span class="dd">Zenless Zone Zero, NTE, Our Notes, Colorful Stage and more</span></span><span class="door-arrow" aria-hidden="true">→</span></a>
+      <a class="door d-studio" href="#studio" data-say="studio"><span class="door-th logo"><img src="/assets/img/pages/artache-logo-light.webp" alt="" decoding="async"></span><span class="door-in"><span class="dn">03 · The studio</span><b>Artache</b><span class="dd">Who we are and how we work</span></span><span class="door-arrow" aria-hidden="true">→</span></a>
+    </nav>
   </div>
-  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 </section>
 
-<main class="wrap bento" id="now">
-  <section class="tile t-worlds" aria-labelledby="w-h">
-    <div class="tile-h"><h2 id="w-h">Worlds</h2><small>hover one: the page goes there</small></div>
-    <div class="portals" id="portals"></div>
+<main class="home-main" id="now">
+  <section class="band wrap" id="our-games" aria-labelledby="og-h">
+    <div class="band-h"><div><p class="eyebrow">01 · Our games</p><h2 id="og-h">What we're making</h2></div><a href="/studio#workbench">On the workbench →</a></div>
+    <ul class="og-grid">
+      <li class="og og-lead"><a class="pc gframe" style="--gc:#3a55c4" href="/starchasers" data-w="starchasers" data-say="loop"><img class="pc-bg" src="/assets/img/starchasers/cg-weary-reach.webp" alt="The Starchasers crew walking through Weary Reach at dusk" decoding="async" style="object-position:45% 50%"><span class="gtab" title="Tactics RPG"><img src="/assets/img/genres/tactics.webp" alt="" width="22" height="22" decoding="async"><span aria-hidden="true">TRPG</span><span class="sr">Tactics RPG</span></span><span class="pc-in"><small>Explore, fight, befriend · in the works</small><b>Contrary Quest: Starchasers</b><span>Our space-fantasy RPG, where every boss you befriend breaks one gacha mechanic for good.</span><span class="go red">Board the Contrary →</span></span></a></li>
+      <li class="og"><a class="pc gframe" style="--gc:#6544bd" href="/posts/worlds/liminal-outliers" data-w="liminal-outliers" data-say="world"><img class="pc-bg" src="/assets/img/games/og-liminal-outliers.webp" alt="Miriam on the terrace of a white block of flats by the sea" loading="lazy" decoding="async"><span class="gtab" title="Visual novel"><img src="/assets/img/genres/story.webp" alt="" width="22" height="22" decoding="async"><span aria-hidden="true">VN</span><span class="sr">Visual novel</span></span><span class="pc-in"><small>Read and choose · mystery</small><b>Liminal Outliers</b><span>A white block of flats by the sea. Nine storeys. Probably.</span></span></a></li>
+      <li class="og"><a class="pc gframe" style="--gc:#b35a0e" href="/posts/worlds/overgame" data-w="overgame" data-say="world"><img class="pc-bg" src="/assets/img/games/og-overgame.webp" alt="Vesper Kade with a lantern in a night market" loading="lazy" decoding="async"><span class="gtab" title="Strategy sim"><img src="/assets/img/genres/competitive.webp" alt="" width="22" height="22" decoding="async"><span aria-hidden="true">SIM</span><span class="sr">Strategy sim</span></span><span class="pc-in"><small>Make deals, keep secrets</small><b>Overgame</b><span>Everyone sees your Zone, no one sees your deals.</span></span></a></li>
+      <li class="og"><a class="pc gframe" style="--gc:#257d36" href="/posts/worlds/ai-ice" data-w="ai-ice" data-say="world"><img class="pc-bg" src="/assets/img/games/og-ai-ice.webp" alt="Aqua Beat drumming under the sea" loading="lazy" decoding="async"><span class="gtab" title="Living card game"><img src="/assets/img/genres/cards.webp" alt="" width="22" height="22" decoding="async"><span aria-hidden="true">LCG</span><span class="sr">Living card game</span></span><span class="pc-in"><small>Head to head · two players</small><b>AI◆ICE</b><span>A two-player card game of deep-space nostalgia.</span></span></a></li>
+      <li class="og"><a class="pc gframe" style="--gc:#6544bd" href="/posts/worlds/deadend" data-w="deadend" data-say="world"><img class="pc-bg" src="/assets/img/games/og-deadend.webp" alt="Elise outside a café at night" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="gtab" title="Visual novel"><img src="/assets/img/genres/story.webp" alt="" width="22" height="22" decoding="async"><span aria-hidden="true">VN</span><span class="sr">Visual novel</span></span><span class="pc-in"><small>Read and choose · noir, since 2018</small><b>DeadenD</b><span>Nero's first visual novel, where the thrillers started.</span></span></a></li>
+    </ul>
   </section>
-  <section class="tile t-latest" id="latest" aria-labelledby="l-h">
-    <div class="tile-h"><h2 id="l-h">Latest</h2><a href="/posts">All posts →</a></div>
-    <ol class="rows" id="latest-rows" aria-busy="true"></ol>
+
+  <section class="band wrap" id="we-play" aria-labelledby="wp-h">
+    <div class="band-h"><div><p class="eyebrow">02 · Games we play</p><h2 id="wp-h">On our shelf</h2></div><a href="/games">Every game →</a></div>
+    <div class="shelf-grid" id="wp-grid" aria-busy="true"></div>
   </section>
-  <a class="tile t-continue" id="continue" href="/story" data-say="story"><span class="tk">Start here</span><b>The story so far</b><span>RectorNews in 2017, a tiering team called TZERO, the gacha years, the way out, and a studio. Eleven save points.</span><span class="go">Load the first save →</span></a>
-  <nav class="tile t-sections" aria-label="Sections">
-    <a href="/posts/categories/devlog" data-say="devlog"><b>Devlog</b><span>How the games get made</span></a>
-    <a href="/posts/categories/studio" data-say="studio"><b>Studio</b><span>News and choices from Artache</span></a>
-    <a href="/posts/categories/archive" data-say="archive"><b>Archive</b><span>Early issues, 2017 to 2026</span></a>
+
+  <section class="ticker" id="latest" aria-labelledby="tk-h">
+    <h2 class="tk-h boarding" id="tk-h"><span class="tk-dot" aria-hidden="true"></span>Latest</h2>
+    <div class="tk-view"><div class="tk-track" id="latest-rows" aria-busy="true"></div></div>
+    <a class="tk-all" href="/posts">All posts <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="band wrap" id="studio" aria-labelledby="studio-h">
+    <div class="badge">
+      <img class="badge-bg" src="/assets/img/pages/home-studio.webp" alt="" loading="lazy" decoding="async">
+      <h2 id="studio-h" class="badge-logo"><img src="/assets/img/pages/artache-logo-light.webp" alt="Artache Creative Studio" width="1000" height="282" loading="lazy" decoding="async"></h2>
+      <div class="badge-txt">
+        <p class="badge-lede">Stories you can play, simple to build and built to last. One person, many drafts, from a seaside town in Italy.</p>
+        <ul class="badge-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 14.5h-4l-.7 1.1A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.6" cy="13" r=".6" fill="currentColor"/></svg><span><b>5</b> games in the works</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span><b id="n-articles">179</b> articles since 2017</span></li></ul>
+        <p class="badge-cta"><a class="cta" href="/studio">Meet the studio <span aria-hidden="true">→</span></a><a class="cta2" href="/story" data-say="story">Read our story</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <a class="story-strip" id="continue" href="/story" data-say="story"><img class="ss-pic" src="https://static.wixstatic.com/media/38ba49_1b3be0970824468db72e06a6b16b991b~mv2.png/v1/fill/w_240,h_160,al_c,q_80/pic.png" alt="The TZERO logo, 2023" width="120" height="80" loading="lazy" decoding="async"><span class="tk">Start here</span><b>The story so far</b><span class="ss-txt">RectorNews in 2017, a tiering team called TZERO, the gacha years, the way out, and a studio. Eleven save points.</span><span class="go">Load the first save →</span></a>
+  </div>
+
+  <nav class="wrap extras" aria-label="More to explore">
+    <a class="pc" href="/lab"><img class="pc-bg" src="/assets/img/lab/lmo-light.jpg" alt="" loading="lazy" decoding="async"><span class="pc-in"><small>Play</small><b>Idea Lab</b><span>One small toy for each of our games.</span></span></a>
+    <a class="pc pc-stickers" href="/scrapbook"><span class="stk-pile" aria-hidden="true"><img src="/assets/img/stickers/polaroid.webp" alt="" loading="lazy"><img src="/assets/img/stickers/heartache.webp" alt="" loading="lazy"><img src="/assets/img/stickers/crown.webp" alt="" loading="lazy"><img src="/assets/img/stickers/vhs.webp" alt="" loading="lazy"></span><span class="pc-in"><small>Earn</small><b>Ache's stickers</b><span id="stickers-n">Earned by reading and exploring.</span><span class="bar" aria-hidden="true"><i id="stickers-bar"></i></span></span></a>
+    <a class="pc" href="/next-gen"><img class="pc-bg" src="/assets/img/pages/ng-hero-shore.webp" alt="" loading="lazy" decoding="async"><span class="pc-in"><small>Read</small><b>Next-gen games</b><span>Fair games from inside the genre: our pledge.</span></span></a>
   </nav>
-  <a class="tile t-small t-lab" href="/lab"><span class="tk">Idea Lab</span><b>One toy per game</b><span>30 seconds each. Heart the ones you want.</span></a>
-  <a class="tile t-small t-scrap" href="/scrapbook"><span class="tk">Scrapbook</span><b id="stickers-n">24 stickers hidden</b><span>Ache left them across the site.</span></a>
-  <a class="tile t-small t-conduct" href="/conduct"><span class="tk">Our rules</span><b>No timers. No paid luck.</b><span>Odds always shown. Statement of Conduct →</span></a>
-  <a class="tile t-small t-chars" href="/characters"><span class="tk">Cast</span><b>Characters across worlds</b><span>Being redrawn. Meet who's back.</span></a>
 </main>
 
 <footer id="publisher"><div class="wrap">
   <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
-  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">All posts</a><br><a href="https://www.youtube.com/@neroatlas" target="_blank" rel="noopener">YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">All posts</a> · <a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/@neroatlas" target="_blank" rel="noopener">YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
 </div></footer>
 <script src="/assets/js/worlds.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>

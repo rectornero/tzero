@@ -27,6 +27,10 @@ update the Slate below in the same commit as your work. It's Markdown, so editin
 8. **Sincere, by Claude.** Posts say who wrote them; Nero's own words are quoted as his.
 9. **Dates:** `firstPublishedDate` is when the post goes live, except devlog catch-ups, which may carry the date
    of the work they describe.
+10. **Not only text (Nero, 2026-12-03).** No walls of text: pictures, scenes (charts, timelines, game-like toys),
+   no-code blocks, pull quotes, lists or tables break every stretch, and key phrases are **bold**. Before every
+   article PR run `node tools/press/not-only-text.mjs <slug>`: at most 320 words in a row of plain paragraphs, one
+   breaker per 260 words, one bold phrase per 300. Ready-made scenes and per-article extras: `tools/press/break-up/`.
 
 ## Slate
 

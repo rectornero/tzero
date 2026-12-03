@@ -1,0 +1,1739 @@
+{
+ "id": "ng-state-pokemon-tcg-pocket",
+ "slug": "state-of-pokemon-tcg-pocket-2026",
+ "title": "The state of the game in 2026 | Pokémon TCG Pocket",
+ "excerpt": "Pokémon TCG Pocket turned two at the end of October 2026. It is still one of the most played card games on phones: Sensor Tower counted more than 100 million downloads by late February 2026 . If you opened packs every day in the first winter and then…",
+ "firstPublishedDate": "2026-11-29T12:00:00Z",
+ "lastPublishedDate": "2026-11-29T12:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 6,
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/state-2026/pokemon-tcg-pocket.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "The state of Pokémon TCG Pocket in 2026 | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Pokémon TCG Pocket turned two at the end of October 2026. It is still one of the most played card games on phones: Sensor Tower counted more than 100 million downloads by late February 2026 . If you opened packs every day in the first winter and then…"
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STATE OF THE GAME · 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Pokémon TCG Pocket in November 2026. Compass Freedom index: 57/100 (likely 50–64), a draft reading Nero reviews. ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "How we read games",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/compass",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " · ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pokémon TCG Pocket on TZERØ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/games/pokemon-tcg-pocket",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/posts/state-2026/pokemon-tcg-pocket.webp"
+      },
+      "width": 1672,
+      "height": 941
+     },
+     "altText": "Hands holding a phone over a café table as a card pack opens in a burst of light"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pokémon TCG Pocket turned two at the end of October 2026. It is still one of the most played card games on phones: Sensor Tower counted more than 100 million downloads by late February 2026 [14]. If you opened packs every day in the first winter and then drifted away, the game you come back to is calmer, a little more generous in places, and built around the same core idea: open packs, collect cards, build small 20-card decks.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.top{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}\n.idx{min-width:112px;text-align:center;border-radius:12px;padding:8px 10px;background:var(--navy);color:#fff}\n.idx b{display:block;font-size:38px;line-height:1}.idx span{font-size:11px;opacity:.8}\n.idx.low{background:#7a2232}.idx.mid{background:#8a5a12}.idx.high{background:#1f6b4a}\n.range{flex:1;min-width:200px}.scale{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#f3d4d8,#f6ebcf 50%,#d5efe2)}\n.band{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(19,34,75,.22);border:1.5px solid var(--navy)}\n.pin{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--red)}\n.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}\n.rl{font-size:12.5px;color:var(--mute);margin-top:4px}\n.dim{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:5px 6px;cursor:pointer;text-align:left;color:var(--ink)}\n.dim:hover,.dim.on{background:var(--soft)}.dim.on .dn{color:var(--red);font-weight:700}\n.dim b{text-align:right;color:var(--navy)}\n.track{height:10px;border-radius:5px;background:#e6eaf3;overflow:hidden}.fill{display:block;height:100%;width:0;background:var(--navy);border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}\n.go .fill{width:var(--v)}\n.say{min-height:3.2em;margin-top:8px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:13.5px}\n.tag{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#fff8e6;border:1px solid #ecd9a6;font-size:12.5px}\n@media (max-width:420px){.dim{grid-template-columns:82px 1fr 28px}.idx b{font-size:32px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The Compass reading for Pokémon TCG Pocket\"><h3>The Compass at a glance</h3><p class=\"sub\">Pokémon TCG Pocket: how much freedom the game leaves you, in five dimensions. Tap one to see what it measures.</p>\n<div class=\"top\"><div class=\"idx mid\"><b>57</b><span>Freedom / 100</span></div>\n<div class=\"range\"><div class=\"scale\"><span class=\"band\" style=\"left:50%;width:14%\"></span><span class=\"pin\" style=\"left:57%\"></span></div>\n<div class=\"ticks\"><span>0</span><span>50</span><span>100</span></div><div class=\"rl\">Likely between <b>50</b> and <b>64</b>: the shaded band is how sure we are.</div></div></div>\n<div id=\"dims\"><button class=\"dim on\" data-i=\"0\" aria-pressed=\"true\"><span class=\"dn\">Money</span><span class=\"track\"><span class=\"fill\" style=\"--v:37%\"></span></span><b>37</b></button><button class=\"dim\" data-i=\"1\" aria-pressed=\"false\"><span class=\"dn\">Clarity</span><span class=\"track\"><span class=\"fill\" style=\"--v:69%\"></span></span><b>69</b></button><button class=\"dim\" data-i=\"2\" aria-pressed=\"false\"><span class=\"dn\">Time</span><span class=\"track\"><span class=\"fill\" style=\"--v:71%\"></span></span><b>71</b></button><button class=\"dim\" data-i=\"3\" aria-pressed=\"false\"><span class=\"dn\">Permanence</span><span class=\"track\"><span class=\"fill\" style=\"--v:92%\"></span></span><b>92</b></button><button class=\"dim\" data-i=\"4\" aria-pressed=\"false\"><span class=\"dn\">Protection</span><span class=\"track\"><span class=\"fill\" style=\"--v:57%\"></span></span><b>57</b></button></div><div class=\"say\" id=\"say\" aria-live=\"polite\"></div>\n<span class=\"tag\"><b>Price</b> · Free to start · a wanted deck's key cards: €109 or about 6 weeks of free play</span>\n<p class=\"note\">A draft reading Nero reviews. Weights and sources: tzero.live/compass.</p></div><script>const B=[\"<b>Money</b> · 35% of the index. What it costs to get what you want, and whether chance decides it.\",\"<b>Clarity</b> · 15% of the index. Whether prices and odds are shown plainly, in real money.\",\"<b>Time</b> · 20% of the index. How much the game asks of your days, and what skipping costs.\",\"<b>Permanence</b> · 15% of the index. Whether what you missed comes back, and whether content stays.\",\"<b>Protection</b> · 15% of the index. Care for minors, a quiet shop and no pressure to keep buying the newest.\"],say=document.getElementById('say'),ds=[...document.querySelectorAll('.dim')];\nfunction pick(i){ds.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-pressed',k===i)});say.innerHTML=B[i]}\nds.forEach((d,i)=>d.addEventListener('click',()=>pick(i)));pick(0);requestAnimationFrame(()=>setTimeout(()=>document.getElementById('dims').classList.add('go'),60));</script></body></html>"
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What changed since 2024",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The biggest change in 2025 was trading. At launch, trading needed Trade Tokens, which you got by giving up cards you already owned. Players disliked it, and the team ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "removed Trade Tokens in 2025",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". Trades of the rarer cards (three and four diamonds, and one-star) now cost Shinedust, a currency you earn by playing, and old tokens were converted [6][7]. A wishlist came with it.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}\nol:before{content:\"\";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}\nli{position:relative;padding:4px 8px 8px 30px;border-radius:8px;transition:background .25s}\nli:before{content:\"\";position:absolute;left:5px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:all .25s}\nli.on{background:var(--soft)}li.on:before{background:var(--red);border-color:var(--red);transform:scale(1.25)}\n.w{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}\n.t{font-size:14px}.t b{color:var(--navy)}\n.row{display:flex;gap:8px;margin-top:6px;align-items:center}\n.row button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}\n.row button.p{background:var(--navy);color:#fff}.row span{font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"Pocket since launch\"><h3>Pocket since launch</h3><p class=\"sub\">What changed for collectors and players.</p><ol><li><span class=\"w\">2025</span><span class=\"t\"><b>Trade Tokens removed</b>: rarer trades now cost Shinedust, and a wishlist arrives.</span></li><li><span class=\"w\">2025</span><span class=\"t\"><b>Ranked Match</b>, with cosmetic rewards only.</span></li><li><span class=\"w\">October 2026</span><span class=\"t\">The producers' letter: <b>C Series</b>, sets every six weeks, unlimited rental decks, a free weekly pack.</span></li><li><span class=\"w\">29 October 2026</span><span class=\"t\"><b>Dual Fusion</b>, the first dual-type cards.</span></li><li><span class=\"w\">Until mid-December 2026</span><span class=\"t\">Anniversary events and a <b>reissue</b> of earlier promo cards.</span></li></ol>\n<div class=\"row\"><button id=\"b\" aria-label=\"Previous stop\">◀</button><button class=\"p\" id=\"n\">Walk the road ▶</button><span id=\"c\" aria-live=\"polite\"></span></div></div><script>const L=[...document.querySelectorAll('li')],c=document.getElementById('c');let i=-1;\nfunction go(k){i=(k+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===i));c.textContent=(i+1)+' of '+L.length;document.getElementById('n').textContent=i===L.length-1?'Back to the start ▶':'Next stop ▶'}\ndocument.getElementById('n').onclick=()=>go(i+1);document.getElementById('b').onclick=()=>go(i<0?L.length-1:i-1);</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Ranked Match also arrived in 2025, and its rewards are emblems and other cosmetics, not stronger cards [16].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "In October 2026 the producers published a letter that sets the tone for the \"C Series\". New sets will come ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "about every six weeks instead of every four",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Rental decks no longer have a use limit",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", and a Community Decks browser shows what other people are playing. Some immersive cards can now be earned from missions, and a free First Partners special pack can be opened once a week [8]. One thing many players asked for did not happen: ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pack Points are still tied to each set",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", not shared across the whole game [9].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The first C Series set, Dual Fusion, went live on 29 October 2026 with the first dual-type cards, such as a Psychic and Fighting Mega Mewtwo X ex [10]. Anniversary events run until mid-December, including a reissue of earlier promo cards [19].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Spending has cooled since the first year. AppMagic put first-year revenue at about $1.3 billion [18]; a later AppMagic figure gives $975.2 million net over two years [15]. The firms count differently, so treat these as rough signals.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What it does well",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On our Compass, Pocket scores 57 out of 100, likely between 50 and 64. Its strengths are real.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Odds and pity, in the open.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Offering rates are shown in the game, and Pack Points give every card a known ceiling. Each pack you open gives 5 points. A four-diamond ex card costs 500 points, so you never need more than 100 packs of that set to choose one; a Crown Rare costs 2,500 points [3][4]. This is the clearest part of the design: randomness with a hard, visible end.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Offering rates are shown in the game, and Pack Points give every card a known ceiling.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Free path.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " One free pack refills every 12 hours, so two a day, and missions, events and the weekly First Partners pack add more [1][8]. We estimate 80 to 100 free packs a month. That is enough to finish a two-copy playset of one new ex card in about two to two and a half months without paying, even in the worst case.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "No clock on what you love.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Old sets stay in the pack list, and points saved for them keep their value. Promo cards are time-limited, but reissue events now bring them back [19].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Player control and return.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Nothing you own is lost while you are away, and unlimited rental decks mean you can play the current top decks on your first evening back [8].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Where it still limits players",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Paid randomness",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " is the main gap. Poké Gold, the paid currency, is spent mostly on packs at 6 Poké Gold each [1], and every pack is random. Some cosmetic bundles can be bought directly [20], and in 2025 a shiny Mewtwo card was sold inside a bundle of about $23 [17], but the core paid loop stays random.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Cost of a wanted card.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " We read this criterion as \"a full playset of one new meta deck's key card\", since Pocket has no characters to pull. Decks allow two copies of a card. At the best regular bundle we found, about $0.87 a pack, two copies of one key ex cost at most 200 packs, about $174, and on average around 120 to 130 packs [2][3]. A deck usually needs two such cards, so its core can reach about $348 in the worst case. A Crown Rare chase card tops out at 500 packs, about $435, and that ceiling is the realistic price, because the random rate is far lower [3][4]. Because points are locked to one set, saved points cannot help with the next one.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}\n.bar i{display:block;height:16px;border-radius:5px;background:var(--line)}.bar.w i{background:var(--red)}.bar b{text-align:right;color:var(--navy)}\n.calc{margin-top:12px;padding:10px;border-radius:10px;background:var(--soft)}\n.calc label{font-size:13px;display:flex;justify-content:space-between}\ninput[type=range]{width:100%;accent-color:#13224b;margin:8px 0 4px}\n.out{font-size:15px}.out b{color:var(--red);font-size:20px}\n@media (max-width:420px){.bar{grid-template-columns:104px 1fr 46px;font-size:12.5px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"What one top deck costs in Pokémon TCG Pocket\"><h3>What one character costs</h3><p class=\"sub\">Pokémon TCG Pocket: one wanted top deck at average luck, next to a full premium game.</p>\n<div class=\"bar w\"><span>One wanted top deck</span><i style=\"width:100%\"></i><b>€109</b></div>\n<div class=\"bar\"><span>A full premium game</span><i style=\"width:64%\"></i><b>€70</b></div>\n<div class=\"bar\"><span>Or, playing for free</span><i style=\"width:0;background:none\"></i><b style=\"grid-column:2/4;text-align:left\">about 6 weeks</b></div>\n<div class=\"calc\"><label for=\"r\"><span>If you set aside a monthly budget of</span><b id=\"v\">€20</b></label><input id=\"r\" type=\"range\" min=\"5\" max=\"100\" step=\"5\" value=\"20\">\n<div class=\"out\" id=\"o\" aria-live=\"polite\"></div></div>\n<p class=\"note\">Our estimate from the published odds and the best regular price, averaged over many players. Some players pay less, some much more.</p></div><script>const r=document.getElementById('r'),v=document.getElementById('v'),o=document.getElementById('o'),F=109;\nfunction up(){const b=+r.value,m=F/b;v.textContent='€'+b;o.innerHTML='one wanted top deck takes about <b>'+(m<1.5?m.toFixed(1):Math.round(m))+' month'+(m>=1.5||m.toFixed(1)!=='1.0'?'s':'')+'</b>, or <b>'+(F/70).toFixed(1)+'</b> full games of money.'}\nr.oninput=up;up();</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Daily obligation.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Pack stamina holds only two packs. If you do not open them within a day, the free pack is wasted [1]. Hourglasses can be saved, which helps, but the rhythm still asks for a daily, ideally twice-daily, visit.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Power creep and meta pressure.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " New sets reshape the meta often. The move to six-week sets slows this down, and ranked rewards are cosmetic, which keeps the pressure moderate [8][16].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Safeguards.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Pocket is not released in Belgium or the Netherlands because of their loot box rules [12], and since June 2026 it carries a PEGI 16 rating in Europe for selling paid random items [13]. We found no in-game monthly spending limit.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What a returning player should know",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Your collection, Pack Points and old sets are all where you left them. Trading is simpler than you remember and runs on Shinedust, not Trade Tokens [6]. Rental decks let you try the current meta before you open a single pack [8]. New sets now come more slowly, about every six weeks, so the game asks a bit less of your time than before. The free packs are still the heart of the experience; the limits that remain are the random paid packs and the small stamina cap, both of which a future update could loosen without changing what makes opening a pack fun.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "The free packs are still the heart of the experience.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "What to Get with Poke Gold in Pokemon TCG Pocket",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamerant.com/pokemon-tcg-pocket-poke-gold-best-thing-to-buy-currency-spend-guide/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Game Rant",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Poke Gold Farming Guide (bundle table)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://game8.co/games/Pokemon-TCG-Pocket/archives/481400",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Game8",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pack Points Guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://20cards.com/guides/pack-points",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", 20cards",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pull rates and rarity tables",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://game8.co/games/Pokemon-TCG-Pocket/archives/474500",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Game8",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "All Pokemon TCG Pocket currencies, microtransactions and how to get them",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamesradar.com/games/pokemon/pokemon-tcg-pocket-currencies-gold-shop-tickets-hourglasses",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GamesRadar+",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket update to remove Trade Tokens following player feedback",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.nintendolife.com/news/2025/03/pokemon-tcg-pocket-update-to-remove-trade-tokens-following-player-feedback",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Nintendo Life, 2025-03",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket reverses a controversial feature",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.pockettactics.com/pokemon-tcg-pocket/trade-update",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Pocket Tactics, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Oct 2026 Producer Letter: 6-week release cycle, new mission rewards, new battle events",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://bulbagarden.net/threads/pokemon-tcg-pocket-oct-2026-producer-letter-reveals-upcoming-changes-to-the-game-6-week-release-cycle-new-mission-rewards-new-battle-events-more.311793/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Bulbagarden forums (relaying the official letter), 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokemon TCG Pocket's Wholesale Changes Don't Include Universal Pack Points",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.thegamer.com/pokemon-tcg-pocket-changes-universal-pack-points/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", TheGamer, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Dual-type Cards to Debut in Pokémon TCG Pocket with new Dual Fusion Expansion",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.gamespress.com/Dual-type-Cards-to-Debut-in-Pokemon-TCG-Pocket-with-new-Dual-Fusion-Ex",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", The Pokémon Company International via Games Press, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Poké Gold sale deals November 2026",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.pokemon-zone.com/events/poke-gold-sale-deals-november-2026/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Pokemon-Zone, 2026-11",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket, gacha and loot boxes",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://kotaku.com/pokemon-tcg-pocket-gacha-loot-box-gambling-1851690838",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Kotaku, 2024-11",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Games with loot boxes receive updated PEGI 16 rating for paid random items",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.pocketgamer.biz/games-with-loot-boxes-receive-updated-pegi-16-rating-for-paid-random-items/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", PocketGamer.biz, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket surpasses 100 million downloads",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://sensortower.com/blog/pokemon-tcg-pocket-100-million-downloads",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Sensor Tower, 2026-02",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Trading Card Game Pocket celebrates second anniversary",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.pocketgamer.biz/pokmon-trading-card-game-pocket-celebrates-second-anniversary/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", PocketGamer.biz (AppMagic data), 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket is finally getting ranked matches",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamesradar.com/games/pokemon/pokemon-tcg-pocket-is-finally-getting-ranked-matches-along-with-a-special-event-and-a-new-set-of-cards-adding-god-itself-to-the-gacha",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GamesRadar+, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket locks a new shiny Mewtwo card behind a $23 premium currency bundle",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.videogameschronicle.com/news/pokemon-tcg-pocket-locks-a-new-shiny-mewtwo-card-behind-a-23-premium-currency-bundle",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Video Games Chronicle, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon TCG Pocket surpasses Pokémon Go with $1.3B (AppMagic)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://respawn.outlookindia.com/gaming/gaming-news/pokémon-digital-card-game-surpasses-pokémon-gos-debut-performance",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Outlook Respawn, 2025",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Various events for Pokémon TCG Pocket's second anniversary celebration now underway",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://bulbagarden.net/threads/various-events-for-pokemon-tcg-pockets-second-anniversary-celebration-now-underway.311891/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Bulbagarden forums, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Shop (TCG Pocket)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://bulbapedia.bulbagarden.net/wiki/Shop_(TCG_Pocket)",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Bulbapedia",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Spotted a fact that has changed? Studios and readers can write to us on ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Work with us",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/partners",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "; we correct readings in the open.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ }
+}

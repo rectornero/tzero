@@ -10,8 +10,11 @@
    Signed in (see ../lib/admin.mjs for roles; collaborators only see and change their own articles, and never
    scene code or pages; Claude, with its key, only saves drafts):
    GET    /api/admin/items                 -> drafts and published items
-   GET    /api/admin/item/<slug>           -> { draft, published }
-   PUT    /api/admin/item/<slug>           -> { post, publish?: true } saves a draft (and a version); publish puts it live
+   GET    /api/admin/item/<slug>           -> { draft, published, frozen? } (frozen: the article as the last deploy has it,
+                                              /post-data/<slug>.json, when it was never edited here; Nero, admins, Claude)
+   PUT    /api/admin/item/<slug>           -> { post, publish?: true } saves a draft (and a version); publish puts it live.
+                                              The first save of an old article (one that only exists as a deployed
+                                              page) imports it: it keeps its byline, first date, id and Ache's note.
    POST   /api/admin/unpublish/<slug>      -> takes it off the site, keeps the draft
    DELETE /api/admin/item/<slug>           -> deletes a draft that isn't published
    GET    /api/admin/versions/<slug>       -> saved versions, newest first
@@ -42,16 +45,19 @@ import { readSettings, log } from '../lib/site.mjs';
 // Author ids from the Wix days, still used by the site's bylines
 const CLAUDE_MEMBER = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', NERO_MEMBER = '38ba494c-02f6-400e-9e2d-5cb850448e7a';
 
-const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
+// Lower-case letters of any script (old Wix addresses carry é, ø, ö), digits and dashes
+const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,118}[\p{Ll}\p{Lo}\p{N}])?$/u;
 const MAX_POST = 1_500_000, MAX_HTML = 400_000, MAX_MEDIA = 2_000_000;
 const MEDIA_TYPES = { 'image/webp': 1, 'image/png': 1, 'image/jpeg': 1, 'image/gif': 1 };
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'content' };
-const CARD = ['world', 'slug', 'kind', 'title', 'excerpt', 'authorName', 'authorSlug', 'firstPublishedDate', 'lastPublishedDate', 'publishAt', 'categoryIds', 'tagIds', 'memberId', 'minutesToRead', 'media'];
+const CARD = ['world', 'imported', 'slug', 'kind', 'title', 'excerpt', 'authorName', 'authorSlug', 'firstPublishedDate', 'lastPublishedDate', 'publishAt', 'categoryIds', 'tagIds', 'memberId', 'minutesToRead', 'media'];
 
 // The node types ricos.js knows how to draw. Anything else is refused, so nothing unknown is ever stored.
 const NODES = new Set(['PARAGRAPH', 'TEXT', 'HEADING', 'BLOCKQUOTE', 'DIVIDER', 'BULLETED_LIST', 'ORDERED_LIST', 'LIST_ITEM', 'CODE_BLOCK',
-  'IMAGE', 'GALLERY', 'VIDEO', 'TABLE', 'TABLE_ROW', 'TABLE_CELL', 'BUTTON', 'HTML', 'CAPTION', 'TZ_BLOCK']);
-const DECOS = new Set(['BOLD', 'ITALIC', 'UNDERLINE', 'LINK', 'COLOR', 'FONT_SIZE']);
+  'IMAGE', 'GALLERY', 'VIDEO', 'TABLE', 'TABLE_ROW', 'TABLE_CELL', 'BUTTON', 'HTML', 'CAPTION', 'TZ_BLOCK',
+  // Kept from the Wix days in old articles: ricos.js draws them as a safe link to the original, or just their text
+  'POLL', 'AUDIO', 'EMBED', 'GIF', 'LINK_PREVIEW', 'APP_EMBED', 'FILE']);
+const DECOS = new Set(['BOLD', 'ITALIC', 'UNDERLINE', 'LINK', 'COLOR', 'FONT_SIZE', 'CUT']);
 
 export function check(post) {
   const errs = [];
@@ -113,8 +119,12 @@ async function editIndex(store, fn) {
   throw new Error('index busy');
 }
 
-export async function handle(req, { store, media, auth, purge = async (tags = ['content']) => { try { await purgeCache({ tags }) } catch (e) { console.log('purge', e.message) } } }) {
+export async function handle(req, { store, media, auth, purge = async (tags = ['content']) => { try { await purgeCache({ tags }) } catch (e) { console.log('purge', e.message) } }, frozen }) {
   const url = new URL(req.url);
+  // An old article as the last deploy has it (a static file of this site, so no Blobs read and no credits to speak of)
+  const deployed = frozen || (async s => {
+    try { const r = await fetch(url.origin + '/post-data/' + encodeURIComponent(s) + '.json'); return r.ok ? await r.json() : null } catch (e) { return null }
+  });
   const parts = url.pathname.split('/').filter(Boolean).slice(1).map(decodeURIComponent); // drop "api"
   const [area, a, b] = parts;
 
@@ -255,7 +265,11 @@ export async function handle(req, { store, media, auth, purge = async (tags = ['
   const exists = draft || published;
   if (exists && !mine(draft || published)) return json({ error: 'That one belongs to someone else' }, 403);
 
-  if (a === 'item' && req.method === 'GET') return json({ draft, published });
+  // Never edited here: the deployed copy, so the editor (and Claude) can start from it
+  const base = exists ? null : await deployed(slug);
+  if (base && !all) return json({ error: 'Old articles are for Nero and the admins' }, 403);
+
+  if (a === 'item' && req.method === 'GET') return json({ draft, published, ...(base ? { frozen: { ...base, slug } } : {}) });
 
   if (a === 'item' && req.method === 'PUT') {
     const text = await req.text();
@@ -271,22 +285,33 @@ export async function handle(req, { store, media, auth, purge = async (tags = ['
     }
     const now = new Date().toISOString();
     const old = published;
-    const clean = { ...post, slug, own: true, live: true, kind: post.kind || 'article', ownerId: ownerOf(exists) || me.id };
+    // An old article (first imported from its deployed copy, or edited here before) keeps what made it itself
+    const prev = (draft && draft.post) || published || base, imported = Boolean(base || (prev && prev.imported));
+    const clean = { ...post, slug, own: imported ? Boolean(prev.own) : true, live: true, kind: post.kind || 'article', ownerId: ownerOf(exists) || me.id };
+    if (imported) {
+      clean.imported = true;
+      for (const k of ['id', 'url', 'ache']) if (clean[k] == null && prev[k] != null) clean[k] = prev[k];
+      // the next-gen notes (Then and now, stamps, margin notes) come from the deployed copy, never from the editor
+      if (prev.ng) clean.ng = prev.ng; else delete clean.ng;
+    } else { delete clean.imported; delete clean.ng }
     // The byline. Claude signs as Claude; collaborators as themselves; Nero and admins pick "self" or Claude, and
     // anything else keeps the byline an article already has (an admin fixing someone else's piece).
-    const prev = (draft && draft.post) || published, sign = post.memberId;
-    if (me.role === 'claude' || (can.everything(me.role) && sign === CLAUDE_MEMBER)) Object.assign(clean, { memberId: CLAUDE_MEMBER, authorName: 'Claude', authorSlug: 'claude' });
+    const sign = post.memberId;
+    // An old article keeps its byline (Claude fixing a typo in Nero's 2024 review doesn't sign it), unless Nero or
+    // an admin picks "Me" or Claude on purpose.
+    if (imported && !(can.everything(me.role) && (sign === 'self' || sign === CLAUDE_MEMBER))) Object.assign(clean, { memberId: prev.memberId, authorName: prev.authorName, authorSlug: prev.authorSlug });
+    else if (me.role === 'claude' || (can.everything(me.role) && sign === CLAUDE_MEMBER)) Object.assign(clean, { memberId: CLAUDE_MEMBER, authorName: 'Claude', authorSlug: 'claude' });
     else if (can.everything(me.role) && sign !== 'self' && prev && ownerOf(exists) !== me.id) Object.assign(clean, { memberId: prev.memberId, authorName: prev.authorName, authorSlug: prev.authorSlug });
     else Object.assign(clean, { memberId: me.role === 'owner' ? NERO_MEMBER : undefined, authorName: me.name, authorSlug: me.slug });
     if (!clean.memberId) delete clean.memberId;
-    clean.firstPublishedDate = (old && old.firstPublishedDate) || post.publishAt || now;
+    clean.firstPublishedDate = (old && old.firstPublishedDate) || (imported && prev.firstPublishedDate) || post.publishAt || now;
     clean.lastPublishedDate = now;
     await store.setJSON('draft/' + slug, { post: clean, savedAt: now });
     await store.setJSON('ver/' + slug + '/' + now, { post: clean, savedAt: now, published: Boolean(body.publish) });
     if (body.publish) {
       await store.setJSON('pub/' + slug, clean);
       await editIndex(store, idx => idx.filter(p => p.slug !== slug).concat(card(clean)));
-      await purge();
+      await purge(['content', 'site']);
     }
     await log(store, me, body.publish ? 'published' : 'saved draft', (clean.kind === 'page' ? 'page ' : '') + slug + ' · ' + clean.title);
     return json({ ok: true, savedAt: now, published: Boolean(body.publish) || Boolean(old) });
@@ -296,7 +321,7 @@ export async function handle(req, { store, media, auth, purge = async (tags = ['
     if (me.role === 'claude') { const c = (await readSettings(store)).claude; if (!c.publish && !c.takedowns) return json({ error: 'Claude may not take posts down here' }, 403) }
     await store.delete('pub/' + slug);
     await editIndex(store, idx => idx.filter(p => p.slug !== slug));
-    await purge();
+    await purge(['content', 'site']);
     await log(store, me, 'unpublished', slug);
     return json({ ok: true });
   }

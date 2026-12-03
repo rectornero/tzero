@@ -117,6 +117,17 @@ window.RICOS = (() => {
         const fig = el('figure', 'pic');
         const custom = d.containerData && d.containerData.width && d.containerData.width.custom;
         if (custom) fig.style.maxWidth = parseInt(custom, 10) + 'px';
+        // "slot:<id>": a picture still to make with GPT Images (Nero, 29 Nov 2026: no code-drawn pictures).
+        // The alt text says what goes there; swap the url for the real file when it exists.
+        if (/^slot:/.test(url)) {
+          fig.classList.add('gpt-slot'); fig.dataset.slot = url.slice(5);
+          if (img.width && img.height) fig.style.setProperty('--slot-ratio', img.width + '/' + img.height);
+          const box = el('div', 'slot-box'), tag = el('span', 'slot-tag'), what = el('span', 'slot-what'), id = el('small', 'slot-id');
+          tag.textContent = 'Picture slot · GPT Images pass pending'; what.textContent = d.altText || ''; id.textContent = url.slice(5);
+          box.append(tag, what, id); fig.appendChild(box);
+          const c = caption(n); if (c) fig.appendChild(c);
+          return fig;
+        }
         const i = el('img'); i.src = url; i.alt = d.altText || ''; i.loading = 'lazy';
         if (img.width && img.height) { i.width = img.width; i.height = img.height }
         fig.appendChild(i);

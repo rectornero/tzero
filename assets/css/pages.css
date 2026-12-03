@@ -306,3 +306,111 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .ideas .wip.idea:not(.snapped) .wip-tape.t2{transform:rotate(1deg)}
 .ideas .wip.idea .wip-body{max-width:640px}
 .ideas .wip.idea h3{margin:0}
+
+/* Next-gen reorg (Nov 2026): Nero's "Then and now" note on old gacha posts, version stamps, margin notes, afterwords */
+.then-now{position:relative;margin:0 0 30px;padding:22px clamp(16px,3vw,28px) 18px;border-radius:14px;background:linear-gradient(160deg,#f4f7ff,#fff 65%);border:1px solid color-mix(in srgb,var(--b3,#13224b) 18%,transparent);box-shadow:0 18px 36px -28px rgba(19,34,75,.55)}
+.then-now::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;border-radius:14px 0 0 14px;background:linear-gradient(180deg,var(--b3,#13224b),var(--red,#d7182a))}
+.tn-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.tn-kicker{font:700 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red,#d7182a)}
+.tn-when{font:400 12px/1.2 var(--mono);color:var(--soft)}
+.then-now h3,.ng-after h3{margin:4px 0 8px;font-family:var(--display);font-size:clamp(20px,2.6vw,25px);line-height:1.2;color:var(--ink)}
+.then-now p,.ng-after p{margin:0 0 10px;font-size:17px;line-height:1.6;color:var(--ink)}
+.tn-sign{font-family:"Caveat",cursive;font-size:22px!important;color:var(--b3,#13224b)!important}
+.tn-meter{display:inline-flex;gap:6px;align-items:baseline;margin:2px 0 10px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--b3,#13224b) 20%,transparent);font:400 13px/1.3 var(--mono);color:var(--b3,#13224b);text-decoration:none}
+.tn-meter b{color:var(--red,#d7182a)}.tn-meter:hover{border-color:var(--red,#d7182a)}
+.tn-risk{font-size:14px!important;color:var(--soft)!important;border-top:1px dashed color-mix(in srgb,var(--b3,#13224b) 20%,transparent);padding-top:10px;margin-top:6px!important}
+.tn-risk a,.ng-term{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--red,#d7182a) 60%,transparent);text-underline-offset:3px}
+.ng-term:hover,.tn-risk a:hover{color:var(--red,#d7182a)}
+.ng-orig{margin:0;font:400 13px/1.4 var(--mono);color:var(--soft)}
+.ng-stamp{margin:0;display:inline-flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:6px 12px;border-radius:8px;background:#fff8e8;border:1px solid #f0d9a8;font:400 13px/1.4 var(--mono);color:#7a4b00;width:fit-content}
+.ng-stamp b{font-weight:600}
+nav.ng-series{display:flex;flex-wrap:wrap;gap:4px 8px;font:400 13px/1.4 var(--mono);color:var(--soft)}
+nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
+.ng-margin{margin:6px 0 22px;padding:10px 14px;border-left:3px solid var(--red,#d7182a);background:#fff6f5;border-radius:0 10px 10px 0}
+.ng-margin p{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+.ng-margin-tag{font:700 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
+.ng-after{margin:34px 0 10px;padding:22px clamp(16px,3vw,28px);border-radius:14px;background:#f7f7fb;border:1px solid color-mix(in srgb,var(--b3,#13224b) 14%,transparent)}
+/* Cards that ARE the content (studio, Starchasers, Statement of Conduct, Idea Lab pitches) show their whole text:
+   the two-line clamp is for listings, where the article is one click away (UI polish, 29 Nov) */
+:is(.studio-page,.sc-page,.conduct-page,.lab-page) .card:not(.has-pic) p,.lab-page .idea .pitch{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+/* WIP cards, picture side first (Nero, 30 Nov 2026; UI homepage thread): the picture shows under the tape, a click turns
+   the card over to its text (assets/js/wip.js adds .wip-front and .flip) */
+.wip.flip{cursor:pointer}
+.wip.flip:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wip.flip .wip-body{display:none}
+.wip.flip.turned .wip-body{display:flex}
+.wip.flip.turned .wip-front{display:none}
+.wip-front{display:flex;flex-direction:column;gap:8px}
+.wip-front .gpt-slot{margin:0}
+.wip.flip .wip-front{flex:1;min-height:0}
+.wip-front .gpt-slot{flex:1;min-height:0;display:flex}
+.wip-front .slot-box{aspect-ratio:auto;flex:1;min-height:120px;background-color:#fffdf3}
+.wip-front .gpt-filled{flex:1;min-height:0;display:flex}
+.wip-front .gpt-filled img{flex:1;width:100%;min-height:120px;height:100%;object-fit:cover;border-radius:12px;aspect-ratio:auto}
+.wip-turn{align-self:flex-start;padding:3px 9px;border-radius:99px;background:#16130f;color:#ffd21f;font:600 11px var(--mono);letter-spacing:.04em}
+.wip.flip.turning{animation:wip-turn .38s ease-in-out}
+@keyframes wip-turn{50%{transform:perspective(900px) rotateY(88deg)}}
+:root[data-motion="2"] .wip.flip.turning{animation:none}
+.ideas .wip.idea .wip-front{max-width:420px}
+.wip.card{padding:54px 20px}
+
+/* ---------- Page title panel (2 Dec 2026, thread "Upgrade the neglected site pages") ----------
+   The inner pages open the way the homepage does: a deep navy panel with a full picture behind it, the page title on
+   the dark side, and "On this page" rows that jump to the sections (same look as the homepage's "Choose where to start").
+   Pictures are GPT Images already cleared for the site; no code-drawn art. */
+.ptitle-hero{position:relative;z-index:1;padding-block:34px 150px}
+.ptitle{position:relative;display:grid;grid-template-columns:minmax(0,600px);gap:22px;min-height:520px;padding:clamp(22px,3.4vw,40px);border-radius:26px;overflow:hidden;isolation:isolate;background:#13224b;color:#fff;box-shadow:0 30px 60px -36px rgba(10,14,40,.9)}
+.pt-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--pt-pos,70% 40%)}
+.ptitle::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,22,52,.95) 0%,rgba(13,22,52,.86) 36%,rgba(13,22,52,.3) 62%,rgba(13,22,52,0) 78%)}
+.pt-kick{margin:0;font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a}
+.ptitle h1{display:block;margin:6px 0 0;font:800 clamp(48px,7.4vw,96px)/.95 var(--display);letter-spacing:-.045em;word-spacing:.12em;color:#fff;text-wrap:balance}
+.ptitle h1 em{font-style:normal;color:#ff5a5f}
+.pt-lede{margin:14px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:rgba(255,255,255,.88);max-width:46ch}
+.pt-lede a{color:#fff;text-decoration-color:#ff5a5f;text-underline-offset:3px}
+.pt-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.pt-cta .btn{margin:0;background:var(--red);color:#fff}
+.pt-cta .pt-link{color:#fff;font:600 13px var(--mono);text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:4px}
+.pt-doors{display:grid;gap:8px;align-self:end}
+.pt-h{margin:0 0 2px 4px;font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a}
+.pt-door{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:14px;color:#fff;text-decoration:none;background:rgba(16,28,84,.55);-webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4);border:1px solid rgba(251,248,241,.18);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.pt-door:hover,.pt-door:focus-visible{transform:translateX(8px);background:rgba(251,248,241,.16);border-color:rgba(251,248,241,.4)}
+.pt-door:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.pt-th{width:92px;height:58px;border-radius:9px;overflow:hidden;background:#0d1634;display:grid;place-items:center;font:800 20px var(--display);color:#ffd27a}
+.pt-th img{width:100%;height:100%;object-fit:cover;display:block}
+/* rows cut from the panel's own picture: each shows a different detail of it */
+.pt-th img.zoom{transform:scale(2.4);transform-origin:var(--o,50% 50%)}
+.pt-door b{display:block;font:800 19px/1.15 var(--display);letter-spacing:-.02em}
+.pt-door small{display:block;font-family:var(--body);font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.8)}
+.pt-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#13224b;font:700 15px var(--display)}
+@media (min-width:980px){
+  .ptitle.pt-split{grid-template-columns:minmax(0,1fr) minmax(0,420px);column-gap:36px;align-items:end}
+  .ptitle.pt-split::after{background:linear-gradient(90deg,rgba(13,22,52,.8) 0%,rgba(13,22,52,var(--pt-mid,.42)) 38%,rgba(13,22,52,.06) 58%,rgba(13,22,52,var(--pt-end,.36)) 100%)}
+}
+@media (max-width:760px){
+  .ptitle-hero{padding-block:16px 110px}
+  .ptitle{grid-template-columns:minmax(0,1fr);min-height:0;padding:min(46vw,220px) 14px 14px;border-radius:20px;gap:16px}
+  .pt-bg{height:min(56vw,270px)}
+  .ptitle::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,.1) min(24vw,110px),#13224b min(56vw,270px))}
+  .ptitle h1{font-size:clamp(40px,12vw,58px)}
+  .pt-door{grid-template-columns:60px minmax(0,1fr) auto;gap:10px}
+  .pt-door:hover,.pt-door:focus-visible{transform:none}
+  .pt-th{width:60px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){.pt-door{transition:none}.pt-door:hover{transform:none}}
+:root[data-dark] .ptitle,:root[data-dark] .ptitle h1{color:#fff}
+/* a title panel with no rows: shorter, the picture shows through on the right */
+.ptitle.pt-solo{min-height:420px;align-content:end}
+.ptitle.pt-solo::after{background:linear-gradient(90deg,rgba(13,22,52,.9) 0%,rgba(13,22,52,.62) 40%,rgba(13,22,52,.08) 70%,rgba(13,22,52,0) 100%)}
+@media (max-width:760px){.ptitle.pt-solo{min-height:0}.ptitle.pt-solo::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,.1) min(24vw,110px),#13224b min(56vw,270px))}}
+.pt-kick a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,210,122,.5);text-underline-offset:3px}
+.pt-draft{display:inline-block;margin-left:8px;padding:2px 8px;border:1.5px solid #ff5a5f;border-radius:6px;color:#ff8a8d;font-size:10.5px;letter-spacing:.14em;transform:rotate(-4deg)}
+.pt-door.pt-mini{grid-template-columns:64px minmax(0,1fr) auto;padding:6px 12px 6px 6px;gap:12px;background:rgba(16,28,84,.42);-webkit-backdrop-filter:blur(6px) saturate(1.9);backdrop-filter:blur(6px) saturate(1.9)}
+.pt-mini .pt-th{width:64px;height:40px}
+.pt-mini b{font-size:16px}
+.pt-mini .pt-arrow{width:26px;height:26px;font-size:13px}
+/* the scrapbook's panel sits inside its page column */
+.scrap-title{margin:0 0 34px}
+.scrap-title .scrap-count{justify-content:flex-start;margin-top:18px;max-width:100%;box-sizing:border-box}
+.scrap-title .scrap-stars{flex-wrap:wrap;max-width:100%}
+@media (max-width:760px){.pt-mini .pt-th{width:52px;height:36px}.pt-door.pt-mini{grid-template-columns:52px minmax(0,1fr) auto}}

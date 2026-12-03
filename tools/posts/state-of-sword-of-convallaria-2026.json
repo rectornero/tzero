@@ -1,0 +1,1731 @@
+{
+ "id": "ng-state-sword-of-convallaria",
+ "slug": "state-of-sword-of-convallaria-2026",
+ "title": "The state of the game in 2026 | Sword of Convallaria",
+ "excerpt": "Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the…",
+ "firstPublishedDate": "2026-11-29T12:00:00Z",
+ "lastPublishedDate": "2026-11-29T12:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 6,
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/state-2026/sword-of-convallaria.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "The state of Sword of Convallaria in 2026 | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the…"
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STATE OF THE GAME · 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Sword of Convallaria in November 2026. Compass Freedom index: 39/100 (likely 33–48), a draft reading Nero reviews. ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "How we read games",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/compass",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " · ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sword of Convallaria on TZERØ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/games/sword-of-convallaria",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/posts/state-2026/sword-of-convallaria.webp"
+      },
+      "width": 1672,
+      "height": 941
+     },
+     "altText": "A tactics grid over a grassy mountain island, banners at its edges"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the habits that made it stand out among gacha titles. It also keeps the limits that come with any game whose units are sold through random pulls. Here is a calm look at both, measured against the TZERØ Compass (39 out of 100, likely between 33 and 48, because several numbers rest on community guides).",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.top{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}\n.idx{min-width:112px;text-align:center;border-radius:12px;padding:8px 10px;background:var(--navy);color:#fff}\n.idx b{display:block;font-size:38px;line-height:1}.idx span{font-size:11px;opacity:.8}\n.idx.low{background:#7a2232}.idx.mid{background:#8a5a12}.idx.high{background:#1f6b4a}\n.range{flex:1;min-width:200px}.scale{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#f3d4d8,#f6ebcf 50%,#d5efe2)}\n.band{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(19,34,75,.22);border:1.5px solid var(--navy)}\n.pin{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--red)}\n.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}\n.rl{font-size:12.5px;color:var(--mute);margin-top:4px}\n.dim{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:5px 6px;cursor:pointer;text-align:left;color:var(--ink)}\n.dim:hover,.dim.on{background:var(--soft)}.dim.on .dn{color:var(--red);font-weight:700}\n.dim b{text-align:right;color:var(--navy)}\n.track{height:10px;border-radius:5px;background:#e6eaf3;overflow:hidden}.fill{display:block;height:100%;width:0;background:var(--navy);border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}\n.go .fill{width:var(--v)}\n.say{min-height:3.2em;margin-top:8px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:13.5px}\n.tag{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#fff8e6;border:1px solid #ecd9a6;font-size:12.5px}\n@media (max-width:420px){.dim{grid-template-columns:82px 1fr 28px}.idx b{font-size:32px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The Compass reading for Sword of Convallaria\"><h3>The Compass at a glance</h3><p class=\"sub\">Sword of Convallaria: how much freedom the game leaves you, in five dimensions. Tap one to see what it measures.</p>\n<div class=\"top\"><div class=\"idx low\"><b>39</b><span>Freedom / 100</span></div>\n<div class=\"range\"><div class=\"scale\"><span class=\"band\" style=\"left:33%;width:15%\"></span><span class=\"pin\" style=\"left:39%\"></span></div>\n<div class=\"ticks\"><span>0</span><span>50</span><span>100</span></div><div class=\"rl\">Likely between <b>33</b> and <b>48</b>: the shaded band is how sure we are.</div></div></div>\n<div id=\"dims\"><button class=\"dim on\" data-i=\"0\" aria-pressed=\"true\"><span class=\"dn\">Money</span><span class=\"track\"><span class=\"fill\" style=\"--v:24%\"></span></span><b>24</b></button><button class=\"dim\" data-i=\"1\" aria-pressed=\"false\"><span class=\"dn\">Clarity</span><span class=\"track\"><span class=\"fill\" style=\"--v:32%\"></span></span><b>32</b></button><button class=\"dim\" data-i=\"2\" aria-pressed=\"false\"><span class=\"dn\">Time</span><span class=\"track\"><span class=\"fill\" style=\"--v:71%\"></span></span><b>71</b></button><button class=\"dim\" data-i=\"3\" aria-pressed=\"false\"><span class=\"dn\">Permanence</span><span class=\"track\"><span class=\"fill\" style=\"--v:52%\"></span></span><b>52</b></button><button class=\"dim\" data-i=\"4\" aria-pressed=\"false\"><span class=\"dn\">Protection</span><span class=\"track\"><span class=\"fill\" style=\"--v:52%\"></span></span><b>52</b></button></div><div class=\"say\" id=\"say\" aria-live=\"polite\"></div>\n<span class=\"tag\"><b>Price</b> · Free to start · wanted SSR character: €196 or about 5 weeks of free play</span>\n<p class=\"note\">A draft reading Nero reviews. Weights and sources: tzero.live/compass.</p></div><script>const B=[\"<b>Money</b> · 35% of the index. What it costs to get what you want, and whether chance decides it.\",\"<b>Clarity</b> · 15% of the index. Whether prices and odds are shown plainly, in real money.\",\"<b>Time</b> · 20% of the index. How much the game asks of your days, and what skipping costs.\",\"<b>Permanence</b> · 15% of the index. Whether what you missed comes back, and whether content stays.\",\"<b>Protection</b> · 15% of the index. Care for minors, a quiet shop and no pressure to keep buying the newest.\"],say=document.getElementById('say'),ds=[...document.querySelectorAll('.dim')];\nfunction pick(i){ds.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-pressed',k===i)});say.innerHTML=B[i]}\nds.forEach((d,i)=>d.addEventListener('click',()=>pick(i)));pick(0);requestAnimationFrame(()=>setTimeout(()=>document.getElementById('dims').classList.add('go'),60));</script></body></html>"
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What changed since 2024",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The first anniversary on 1 August 2025 brought the \"For This World of Peace\" expansion, which ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "closed the first long Spiral of Destinies storyline",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", and new units including an SP version of Inanna [10][15]. Two crossovers followed. Delicious in Dungeon ran from 29 August to 25 September 2025 [11], and The Witcher 3: Wild Hunt collaboration, made with CD Projekt Red, ran from 28 November 2025 to 22 January 2026 with Geralt, Yennefer, Triss and Ciri as playable characters; ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Ciri was free to every player",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " who logged in during the event [8][9].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}\nol:before{content:\"\";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}\nli{position:relative;padding:4px 8px 8px 30px;border-radius:8px;transition:background .25s}\nli:before{content:\"\";position:absolute;left:5px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:all .25s}\nli.on{background:var(--soft)}li.on:before{background:var(--red);border-color:var(--red);transform:scale(1.25)}\n.w{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}\n.t{font-size:14px}.t b{color:var(--navy)}\n.row{display:flex;gap:8px;margin-top:6px;align-items:center}\n.row button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}\n.row button.p{background:var(--navy);color:#fff}.row span{font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"Convallaria's second year\"><h3>Convallaria's second year</h3><p class=\"sub\">Anniversaries and crossovers.</p><ol><li><span class=\"w\">1 August 2025</span><span class=\"t\">First anniversary: <b>\"For This World of Peace\"</b> closes the first Spiral of Destinies storyline.</span></li><li><span class=\"w\">29 Aug – 25 Sep 2025</span><span class=\"t\"><b>Delicious in Dungeon</b> crossover.</span></li><li><span class=\"w\">28 Nov 2025 – 22 Jan 2026</span><span class=\"t\"><b>The Witcher 3</b> crossover; Ciri free for everyone who logged in.</span></li><li><span class=\"w\">Late July 2026</span><span class=\"t\">Second anniversary: the <b>Luccian Tundra</b> arc and new strategy and roguelike modes.</span></li><li><span class=\"w\">Until 17 December 2026</span><span class=\"t\">The <b>\"Sagas of Ice and Blood\"</b> event.</span></li></ol>\n<div class=\"row\"><button id=\"b\" aria-label=\"Previous stop\">◀</button><button class=\"p\" id=\"n\">Walk the road ▶</button><span id=\"c\" aria-live=\"polite\"></span></div></div><script>const L=[...document.querySelectorAll('li')],c=document.getElementById('c');let i=-1;\nfunction go(k){i=(k+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===i));c.textContent=(i+1)+' of '+L.length;document.getElementById('n').textContent=i===L.length-1?'Back to the start ▶':'Next stop ▶'}\ndocument.getElementById('n').onclick=()=>go(i+1);document.getElementById('b').onclick=()=>go(i<0?L.length-1:i-1);</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The second anniversary arrived in late July 2026. XD opened a new arc, ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "the Luccian Tundra",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", with the Spiral of Destinies chapter \"Frozen Path of Blood\", added new strategy and roguelike modes, and sent every player a free anniversary gift in the mail on 1 August [6][7]. A community wiki lists the arc's \"Sagas of Ice and Blood\" event running until 17 December 2026 [14].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On the business side, XD does not publish revenue for the game. Its 2025 annual results only say the title \"",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "continues to operate steadily",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "\" [13]. We could not find a trustworthy third-party revenue figure.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What it does well",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The strongest point is what happens to regular units after their debut. Guides describe the Standard banner as holding all Legendary units, and older units come back on two-unit \"Destined\" banners [1]. That matters for the Compass's ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Permanence",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " dimension: missing a debut is not the end of the road for most characters.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pity is also friendlier than average in one specific way. A Legendary is guaranteed by pull 100 on any banner, and the featured unit is guaranteed by pull 180. That featured counter only resets when you actually get the featured unit, and it carries over to the next featured banner [1][2]. Under ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Odds and pity, in the open",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", a counter that never quietly resets is a real strength.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Returning players are now treated as a group worth designing for. Since the second anniversary, anyone away for more than 45 days gets a \"Vow of Reunion\" summon on their first login and picks two heroes for a raised rate, and support events for new and returning players were expanded [6][7]. This is the best part of its ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Player control and return",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " score.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Returning players are now treated as a group worth designing for.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Where it still limits players",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Paid randomness",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " is the largest gap, as in most of the genre. Almost everything you can buy ends up as pulls with uncertain results. Fixed-price items exist, such as the monthly card (300 Hope Luxite at once plus 80 a day for 30 days, about 5 US dollars) [3][17], but there is no general way to buy the specific unit you want.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Cost of a wanted character",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " is in the normal range for the genre, though our figure has to be an estimate. One pull costs 150 Hope Luxite [18]. The best bulk pack we found is 6,480 Astral Gems at roughly 100 US dollars [5], but we could not confirm how Astral Gems convert into Luxite. If the rate is one to one, a featured unit costs about 196 dollars on average and about 416 dollars in the worst case. We mark this as unconfirmed.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}\n.bar i{display:block;height:16px;border-radius:5px;background:var(--line)}.bar.w i{background:var(--red)}.bar b{text-align:right;color:var(--navy)}\n.calc{margin-top:12px;padding:10px;border-radius:10px;background:var(--soft)}\n.calc label{font-size:13px;display:flex;justify-content:space-between}\ninput[type=range]{width:100%;accent-color:#13224b;margin:8px 0 4px}\n.out{font-size:15px}.out b{color:var(--red);font-size:20px}\n@media (max-width:420px){.bar{grid-template-columns:104px 1fr 46px;font-size:12.5px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"What one SSR character costs in Sword of Convallaria\"><h3>What one character costs</h3><p class=\"sub\">Sword of Convallaria: one wanted SSR character at average luck, next to a full premium game.</p>\n<div class=\"bar w\"><span>One wanted SSR character</span><i style=\"width:100%\"></i><b>€196</b></div>\n<div class=\"bar\"><span>A full premium game</span><i style=\"width:36%\"></i><b>€70</b></div>\n<div class=\"bar\"><span>Or, playing for free</span><i style=\"width:0;background:none\"></i><b style=\"grid-column:2/4;text-align:left\">about 5 weeks</b></div>\n<div class=\"calc\"><label for=\"r\"><span>If you set aside a monthly budget of</span><b id=\"v\">€20</b></label><input id=\"r\" type=\"range\" min=\"5\" max=\"100\" step=\"5\" value=\"20\">\n<div class=\"out\" id=\"o\" aria-live=\"polite\"></div></div>\n<p class=\"note\">Our estimate from the published odds and the best regular price, averaged over many players. Some players pay less, some much more.</p></div><script>const r=document.getElementById('r'),v=document.getElementById('v'),o=document.getElementById('o'),F=196;\nfunction up(){const b=+r.value,m=F/b;v.textContent='€'+b;o.innerHTML='one wanted SSR character takes about <b>'+(m<1.5?m.toFixed(1):Math.round(m))+' month'+(m>=1.5||m.toFixed(1)!=='1.0'?'s':'')+'</b>, or <b>'+(F/70).toFixed(1)+'</b> full games of money.'}\nr.oninput=up;up();</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Collaborations are the one place where the clock comes back. Delicious in Dungeon units are not added to the regular banner [12], and the Witcher units were only obtainable until 22 January 2026 [8]. For a player who loves a crossover character, that window is final.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On the ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Free path",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", community estimates put steady free income at roughly 50 to 80 pulls a month [4], which means two and a half to three months of free play to be sure of one featured unit. That is close to the genre norm, not ahead of it.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "We could not find solid figures for ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Power creep and meta pressure",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Daily obligation",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " or ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Safeguards",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", so those are marked as estimates with wide ranges on the game's page.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What a returning player should know",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "If you have been away more than 45 days, the reunion summon is waiting for you on first login, so it is worth reading its terms before doing anything else [6]. Characters you missed during their debut are very likely in the permanent pool now [1]. Collaboration characters you missed are not coming back through the regular banner [12].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Your featured pity counter, if you left one partway, should still be where you left it, because it carries over between featured banners [2]. Check the in-game rate page before you pull, since it is the only source that is guaranteed to be current.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The story has moved on to a new arc, and the older chapters stay playable, so you can catch up at your own pace.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Units that return, pity that does not reset behind your back, and a real welcome for returning players.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Summary",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sword of Convallaria keeps the mechanics people enjoy in a gacha while softening some of its edges: units that return, pity that does not reset behind your back, and a real welcome for returning players. The limits that remain, random paid pulls and collaboration units that vanish, are the kind a next-gen gacha can overcome by letting players buy what they want directly and by giving every unit a way back.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "List of Available Banners - Gacha and Pity System Guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamewith.net/sword-of-convallaria/68920",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameWith",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Reroll/Basic Tips/Tier list/Best in Slot equips/Destiny guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3300871099",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Steam Community guide",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria spender's guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://lootandwaifus.com/guides/sword-of-convallaria-spenders-guide",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Loot and Waifus, 2024-07",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "F2P currency income",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://lootandwaifus.com/guides/f2p-currency-income",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Loot and Waifus",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria top-up (6480 Astral Gems)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.lapakgaming.com/id-id/sword-of-convallaria",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Lapakgaming, 2026-08",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "'Sword of Convallaria' Marks 2nd Anniversary with 'Frozen Path of Blood' Chapter Update",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.invenglobal.com/articles/24322/sword-of-convallaria-marks-2nd-anniversary-with-frozen-path-of-blood-chapter-update",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Inven Global, 2026-07-30",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria Reveals 2nd Anniversary Celebration and Teases Next Story Arc",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://finalweapon.net/2026/07/24/sword-of-convallaria-reveals-2nd-anniversary-celebration-and-teases-next-story-arc/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Final Weapon, 2026-07-24",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria X The Witcher 3: Wild Hunt collaboration begins on November 28",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.rpgsite.net/news/18978-sword-of-convallaria-x-the-witcher-3-collaboration-characters-gear-list",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", RPG Site, 2025-11",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria Launches The Witcher 3: Wild Hunt Collaboration on November 28",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://finalweapon.net/2025/11/21/sword-of-convallaria-the-witcher-3-wild-hunt-collaboration-november-28/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Final Weapon, 2025-11-21",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria For This World of Peace expansion revealed, anniversary update detailed",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.rpgsite.net/news/18007-sword-of-convallaria-for-this-world-of-peace-expansion-revealed-anniversary-update-detailed",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", RPG Site, 2025-07",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria x Delicious in Dungeon crossover now live until September 25",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.gamerbraves.com/sword-of-convallaria-x-delicious-in-dungeon-crossover-now-live-until-september-25/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GamerBraves, 2025-08-29",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Delicious in Dungeon (Dungeon Meshi) x SoC Collab Guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamewith.net/sword-of-convallaria/70098",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameWith, 2025-08",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "XD Inc. annual results / annual report for the year ended 31 December 2025",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903788.pdf",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", XD Inc. via HKEXnews, 2026-04-29",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "List of All Available Events",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamewith.net/sword-of-convallaria/68934",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameWith",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria celebrates its one year anniversary with new features, modes, characters, and more",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.rpgsite.net/news/18064-sword-of-convallaria-delicious-in-dungeon-collaboration-release-date-meshi-anniversary-celebration-pack",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", RPG Site, 2025-08",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria pity explained",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://escapistmagazine.com/sword-of-convallaria-pity-explained",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", The Escapist",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "How to Get and Farm Hope Luxites",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gamewith.net/sword-of-convallaria/69371",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GameWith",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Sword of Convallaria gacha guide",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.bluestacks.com/blog/game-guides/sword-of-convallaria/soc-gacha-guide-en.html",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", BlueStacks",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Spotted a fact that has changed? Studios and readers can write to us on ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Work with us",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/partners",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "; we correct readings in the open.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ }
+}

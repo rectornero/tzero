@@ -17,11 +17,11 @@ import { handle as siteHandle } from './site.mjs';
 const CATS = { devlog: '986847d2-3b96-464b-8b8b-338e07845d9c', studio: 'de8055a9-ce06-426e-a47f-d860d026981f' };
 const CAT_NAME = Object.fromEntries(Object.entries(CATS).map(([k, v]) => [v, k]));
 const TAG_TZERO = 'ee35b6d4-c6dc-490a-83cd-4cd17980a6bc';
-// Licensing (Nero, 2026-11-11): no Starchasers crew art and no old characters anywhere on the site. These
+// Licensing (Nero, 2026-11-11; crew ban lifted 2026-12-02 for the v3 cast, LIC-042): no OLD Starchasers crew art and no old characters. These
 // patterns only warn (a person still decides); anything on the takedown list is refused outright.
 const LICENSING = [
   [/contrary|cnq-|agata|\/caw\/(outfit|banner|token|door|ref)/i, 'looks like an old character picture (old characters are down until they are redrawn)'],
-  [/starchasers\/(?!(logo-emblem|title-key-art|weary-reach))/i, 'a Starchasers picture other than the emblem, title key art (ship only) or Weary Reach maps: crew art is banned until the new designs'],
+  [/starchasers\/(?!(logo-emblem|title-key-art|weary-reach|cast-key-visual|cg-))/i, 'a Starchasers picture outside the cleared set (emblem, title key art, Weary Reach maps, the v3 cast key visual and chapter 1 CGs): check it is v3 art (LIC-042), never the old pack-derived crew'],
   [/crew|captain|aria|charlotte|matilda|wilhelm|zephir/i, 'the file name suggests Starchasers crew art, which is banned'],
 ];
 
@@ -32,7 +32,7 @@ const MANUAL = {
   rules: [
     'You are Claude. Drafts you save are signed by Claude and wait for Nero, unless Nero switched on "publish" for you.',
     'Changes to areas Nero has not opened to you become proposals; Nero approves them in /admin/site → Claude. The response says proposed: true.',
-    'Licensing: never use Starchasers crew art or old characters (Contrary Quest, Characters Across Worlds cast). Check pictures with POST /api/ai/posts/<slug>/check.',
+    'Licensing: Starchasers crew art only from the new v3 cast (LIC-042), never the old pack-derived looks; no old Contrary Quest characters. Check pictures with POST /api/ai/posts/<slug>/check.',
     'No spoilers about Starchasers (boss names, ending, late twists, secret modes).',
     'Each production deploy costs 15 Netlify credits; nothing here deploys. Do not call this API on a schedule or in a loop.',
   ],
@@ -133,6 +133,8 @@ const S = (d, ...a) => inner(d, siteHandle, ...a);
 async function draftOf(d, slug) {
   const r = await C(d, 'GET', '/api/admin/item/' + encodeURIComponent(slug));
   if (r.status !== 200) return { status: r.status, body: r.body };
+  // An old article never edited here: start from its deployed copy (the first save imports it, byline kept)
+  if (!r.body.draft && !r.body.published && r.body.frozen) return { status: 200, draft: { post: r.body.frozen, savedAt: null }, published: null, frozen: true };
   return { status: 200, draft: r.body.draft, published: r.body.published };
 }
 
@@ -194,7 +196,8 @@ function buildPost(base, a) {
   else if (a.richContent) post.richContent = a.richContent;
   if (a.category) { if (!CATS[a.category]) throw new Error('category: studio or devlog'); post.categoryIds = [CATS[a.category]] }
   if (post.kind === 'page') { post.categoryIds = []; post.tagIds = [] }
-  else if (!(post.tagIds || []).includes(TAG_TZERO)) post.tagIds = [...(post.tagIds || []), TAG_TZERO];
+  // (old articles keep their own tags: an archive post doesn't join the TZERØ feeds by being edited)
+  else if (!(base && (base.imported || base.url)) && !(post.tagIds || []).includes(TAG_TZERO)) post.tagIds = [...(post.tagIds || []), TAG_TZERO];
   if (a.publishAt !== undefined) { if (a.publishAt) post.publishAt = new Date(a.publishAt).toISOString(); else delete post.publishAt }
   // Same shape the editor saves: search title and description
   const oldSeo = ((post.seoData && post.seoData.tags) || []).find(t => t.type === 'title');
@@ -354,12 +357,12 @@ async function route(method, p, body, q, d, req) {
 
     if (area === 'posts') {
       if (!slug && method === 'GET') return C(d, 'GET', '/api/admin/items');
-      if (!SLUG.test(slug || '')) return { status: 400, body: { error: 'slug: a-z, 0-9 and dashes' } };
+      if (!SLUG.test(slug || '')) return { status: 400, body: { error: 'slug: lower-case letters, digits and dashes' } };
       const at = '/api/admin/item/' + encodeURIComponent(slug);
       if (!sub && method === 'GET') {
         const r = await draftOf(d, slug); if (r.status !== 200) return r;
         if (!r.draft && !r.published) return { status: 404, body: { error: 'no such post' } };
-        if (q.get('as') === 'text') return plain(asText(slug, q.get('published') === '1' && r.published ? r.published : (r.draft && r.draft.post) || r.published, r.published ? 'live' : 'draft'));
+        if (q.get('as') === 'text') return plain(asText(slug, q.get('published') === '1' && r.published ? r.published : (r.draft && r.draft.post) || r.published, r.published ? 'live' : r.frozen ? 'deployed, never edited here' : 'draft'));
         if (q.get('as') === 'outline') return plain(parts(((r.draft && r.draft.post) || r.published).richContent).filter(x => x.kind === 'heading' || x.kind.startsWith('block:') || x.kind === 'image' || x.kind === 'html').map(x => x.index + ' ' + x.kind + ' ' + (x.ache ? (x.ache.set || x.ache.lines[0]) : x.text)).join('\n'));
         return { body: { slug, live: Boolean(r.published), draft: describe(r.draft && r.draft.post, { savedAt: r.draft && r.draft.savedAt }), published: q.get('published') === '1' ? describe(r.published) : undefined } };
       }
@@ -538,7 +541,7 @@ const GUIDES = {
   start: `TZERØ admin for AI. You are Claude; drafts are signed Claude. Spend few calls: one "do" can carry many ops.
 RULES
 - What Nero has not switched on for you becomes a proposal (answer says proposed: true); he approves it on /admin/site. state shows his answers.
-- Licensing: no Starchasers crew art, no old characters (Contrary Quest, Characters Across Worlds cast). Allowed Starchasers art: emblem, title key art (ship only), Weary Reach maps.
+- Licensing: Starchasers crew art only from the new v3 cast (LIC-042: banner splashes, cast key visual, chapter 1 CGs), never the old pack-derived looks; no old Contrary Quest characters.
 - No Starchasers spoilers. Never call this on a schedule or in a loop (Netlify credits). Nothing here deploys.
 OPS (POST /api/ai/do { ops: [{ op, ... }] } or the MCP tool "do")
 - state {full?}                         start here

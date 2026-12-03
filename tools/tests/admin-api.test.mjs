@@ -6,6 +6,8 @@ const { handle: content } = await import('../../netlify/functions/content.mjs');
 const { handle: site } = await import('../../netlify/functions/site.mjs');
 const { handle: ai } = await import('../../netlify/functions/ai.mjs');
 const { issue } = await import('../../netlify/lib/admin.mjs');
+const { handle: lettersFn } = await import('../../netlify/functions/letters.mjs');
+const { toRicos, toMarkdown } = await import('../../netlify/lib/markdown.mjs');
 
 function fakeStore() {
   const m = new Map(); let n = 0;
@@ -242,4 +244,78 @@ ok('mcp guide', r.body.result.content[0].text.includes(':::ache'));
 r = await rpc('tools/call', { name: 'state', arguments: {} });
 ok('mcp state is compact', !r.body.result.content[0].text.includes('\n '));
 ok('mcp needs the key', (await call(ai, 'POST', '/api/mcp', { jsonrpc: '2.0', id: 1, method: 'tools/list' })).status === 401);
+
+// --- reader letters (Reader's choice box) ---
+d.letters = fakeStore();
+const L = { 'x-tz': '1' };
+ok('letter needs the site header', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-1', choice: 0 })).status === 403);
+ok('letter needs a choice or a line', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-1', choice: -1, text: '  ' }, L)).status === 400);
+ok('letter refuses a bad post', (await call(lettersFn, 'POST', '/api/letters', { post: '../x', box: 'ask-1', choice: 1 }, L)).status === 400);
+ok('letter refuses a bad choice', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-1', choice: 7 }, L)).status === 400);
+ok('letter takes the fourth (own answer) choice', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-0', choice: 3, label: 'My own answer', text: 'A moon of bells' }, L)).status === 200);
+for (const k of [...d.letters.m.keys()]) d.letters.m.delete(k);
+ok('bot trap answers ok, stores nothing', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-1', choice: 1, website: 'spam' }, L)).status === 200 && d.letters.m.size === 0);
+ok('letter sent', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-1', question: 'Where?', choice: 1, label: 'A library city', text: 'x'.repeat(900) }, L)).status === 200);
+ok('letter sent (line only)', (await call(lettersFn, 'POST', '/api/letters', { post: 'd500', box: 'ask-1', text: 'Hello!' }, L)).status === 200);
+ok('letters are private', (await call(lettersFn, 'GET', '/api/letters')).status === 401);
+r = await call(lettersFn, 'GET', '/api/letters', undefined, { cookie });
+ok('Nero reads letters', r.status === 200 && r.body.letters.length === 2 && r.body.letters.some(l => l.label === 'A library city' && l.text.length === 600) && !JSON.stringify(r.body).includes('ip'));
+r = await call(lettersFn, 'GET', '/api/letters', undefined, KEY);
+ok('Claude reads letters with its key', r.status === 200 && r.body.total === 2);
+const lid = r.body.letters[0].id;
+ok('Claude may not delete letters', (await call(lettersFn, 'DELETE', '/api/letters/' + lid, undefined, KEY)).status === 403);
+ok('Nero deletes a letter', (await call(lettersFn, 'DELETE', '/api/letters/' + lid, undefined, NERO)).status === 200 && d.letters.m.size === 1);
+const askMd = ':::ask box=d500 own="My own answer" hint="Why?" button="Send to TZERØ" thanks="Thanks!"\nWhere should the next quest take you?\n- A sky garden\n- A quiet library city\n- A festival harbour\n:::';
+const askNodes = toRicos(askMd).nodes;
+ok('ask block from markdown', askNodes[0].blockData.kind === 'ask' && askNodes[0].blockData.data.choices[2] === 'A festival harbour' && askNodes[0].blockData.data.own === 'My own answer');
+ok('ask block round trip', toMarkdown({ nodes: askNodes }).trim() === askMd);
+// --- old articles (only on the deployed site) are editable ---
+const OLD = { id: 'wix-1', url: 'https://journal.tzero.live/post/dark-dark-darkrai-pokémon-unite', slug: 'dark-dark-darkrai-pokémon-unite', title: 'Dark dark Darkrai', excerpt: 'Old', firstPublishedDate: '2024-10-01T10:00:00.000Z', categoryIds: ['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'], tagIds: [], memberId: '38ba494c-02f6-400e-9e2d-5cb850448e7a', ache: { lines: ['old-gen'] },
+  richContent: { nodes: [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'Darkrai is back', decorations: [{ type: 'CUT' }] } }] }, { type: 'POLL', nodes: [] }] } };
+d.frozen = async s => s === OLD.slug ? JSON.parse(JSON.stringify(OLD)) : null;
+const oldAt = '/api/admin/item/' + encodeURIComponent(OLD.slug);
+r = await call(content, 'GET', oldAt, undefined, NERO);
+ok('an old article opens from its deployed copy', r.status === 200 && !r.body.draft && !r.body.published && r.body.frozen.title === 'Dark dark Darkrai');
+const edit = { ...OLD, title: 'Dark dark Darkrai (fixed)', memberId: undefined, id: undefined, ache: undefined };
+r = await call(content, 'PUT', oldAt, { post: edit, publish: true }, NERO);
+ok('Nero edits and publishes an old article', r.status === 200 && r.body.published);
+const oldPub = JSON.parse(d.store.m.get('pub/' + OLD.slug).data);
+ok('it keeps its first date, byline, id, tags and Ache note', oldPub.firstPublishedDate === OLD.firstPublishedDate && oldPub.memberId === OLD.memberId && oldPub.id === 'wix-1' && oldPub.ache.lines[0] === 'old-gen' && oldPub.imported === true && oldPub.own === false && oldPub.tagIds.length === 0);
+r = await call(site, 'GET', '/api/site');
+ok('its deployed page is told to load the edit', r.body.posts.includes(OLD.slug));
+r = await call(ai, 'GET', '/api/ai/posts/' + encodeURIComponent('psycho-pass-review') + '?as=text', undefined, KEY);
+ok('the AI desk says when there is no such post', r.status === 404);
+d.frozen = async s => s === 'psycho-pass-review' ? { ...JSON.parse(JSON.stringify(OLD)), slug: s, id: 'wix-2', title: 'Psycho-Pass review' } : s === OLD.slug ? OLD : null;
+r = await call(ai, 'GET', '/api/ai/posts/psycho-pass-review?as=text', undefined, KEY);
+ok('the AI desk reads an old article', r.status === 200 && String(r.body).includes('Psycho-Pass review') && String(r.body).includes('deployed'));
+r = await call(ai, 'POST', '/api/ai/posts/psycho-pass-review/edit', { edits: [{ find: 'Darkrai is back', replace: 'Darkrai is back again' }] }, KEY);
+const pp = JSON.parse(d.store.m.get('draft/psycho-pass-review').data).post;
+ok('Claude edits an old article without signing it', r.status === 200 && pp.memberId === OLD.memberId && pp.authorName !== 'Claude' && pp.tagIds.length === 0 && pp.firstPublishedDate === OLD.firstPublishedDate && JSON.stringify(pp).includes('"POLL"'));
+r = await call(content, 'POST', '/api/admin/unpublish/' + encodeURIComponent(OLD.slug), undefined, NERO);
+ok('back to the deployed copy', r.status === 200 && !(await call(site, 'GET', '/api/site')).body.posts.includes(OLD.slug));
+// --- hand-written pages edited in /admin/pages ---
+ok('an old article with a long address (88 characters) is a valid address', (await call(content, 'PUT', '/api/admin/item/' + 'a'.repeat(88), { post: { title: 'Long' } }, NERO)).body.error !== 'slug' && (await call(content, 'PUT', '/api/admin/item/' + 'a'.repeat(121), { post: { title: 'Long' } }, NERO)).body.error === 'slug');
+ok('unknown page refused', (await call(site, 'GET', '/api/site/nope')).status === 404);
+ok('game rooms and the Compass are pages', (await call(site, 'GET', '/api/site/game-omori')).body.page.key === 'game-omori' && (await call(site, 'GET', '/api/site/compass')).body.page.key === 'compass');
+ok('a game room key must be a room name', (await call(site, 'GET', '/api/site/game-' + 'x'.repeat(61))).status === 404 && (await call(site, 'GET', '/api/site/game-Bad_Key')).status === 404);
+r = await call(site, 'PUT', '/api/settings/page/game-omori', { edits: [{ k: 'h1:abc123:0', t: 'OMORI, <b>again</b>' }], publish: true }, NERO);
+ok('Nero edits a game room', r.status === 200 && (await call(site, 'GET', '/api/settings/page/game-omori', undefined, NERO)).body.path === '/games/omori');
+ok('the room edit reaches readers', (await call(site, 'GET', '/api/site/game-omori')).body.page.edits.length === 1);
+r = await call(site, 'GET', '/api/site/studio');
+ok('a page view is still one request, with the page edits', r.status === 200 && r.body.flags && Array.isArray(r.body.page.edits) && r.body.page.edits.length === 0);
+const goodEdits = [{ k: 'h1:abc123:0', t: 'A <b>bold</b> new <a href="/games">title</a>' }, { k: 'img:x9:1', src: '/api/media/abcdefghij12.webp', alt: 'Ship' }, { k: 'slot:sc-hook-machine', src: '/assets/img/x.webp', alt: 'Machine' }, { k: 'p:zz:2', hide: true }];
+for (const bad of [[{ k: 'h1:a:0', t: '<img src=x onerror=alert(1)>' }], [{ k: 'h1:a:0', t: '<a href="javascript:alert(1)">x</a>' }], [{ k: 'h1:a:0', t: '<b onclick="x()">x</b>' }], [{ k: 'p:a:0', src: 'javascript:alert(1)' }], [{ k: 'bad key', t: 'x' }], [{ k: 'p:a:0', t: 'x', style: 'x' }]])
+  ok('page edit refused: ' + JSON.stringify(bad).slice(0, 50), (await call(site, 'PUT', '/api/settings/page/studio', { edits: bad }, NERO)).status === 400);
+r = await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits }, NERO);
+ok('Nero saves page edits', r.status === 200 && !r.body.published);
+ok('a draft is not public', (await call(site, 'GET', '/api/site/studio')).body.page.edits.length === 0);
+ok('Claude may not publish page edits', (await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits, publish: true }, KEY)).status === 403);
+r = await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits, publish: true }, NERO);
+r = await call(site, 'GET', '/api/site/studio');
+ok('published page edits reach readers', r.body.page.edits.length === 4 && r.body.page.edits[0].t.includes('<b>bold</b>'));
+r = await call(site, 'GET', '/api/settings/pages', undefined, NERO);
+ok('pages list', r.body.pages.find(x => x.key === 'studio').pubEdits === 4 && r.body.pages.find(x => x.key === 'home').path === '/');
+ok('page versions', (await call(site, 'GET', '/api/settings/page/studio/versions', undefined, NERO)).body.versions.length === 2);
+await call(site, 'POST', '/api/settings/page/studio/unpublish', undefined, NERO);
+ok('back to the deployed page', (await call(site, 'GET', '/api/site/studio')).body.page.edits.length === 0 && (await call(site, 'GET', '/api/settings/page/studio', undefined, NERO)).body.draft.edits.length === 4);
 console.log('all', n, 'checks passed');

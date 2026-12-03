@@ -99,8 +99,8 @@
 /* a VHS clamshell: black plastic frame, ribbed hinge on the left, the paper sleeve inside */
 .face{position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;padding:9px 9px 9px 19px;border:4px solid #1c1a1f;border-radius:5px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 18px -10px rgba(19,34,75,.7)}
 .face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;z-index:2;background:repeating-linear-gradient(180deg,#2c2930 0 2px,#141216 2px 4px);box-shadow:1px 0 0 rgba(255,255,255,.12)}
-.back{background:#fbf6ea;color:var(--ink)}
-.front{transform:rotateY(180deg);background:var(--k);color:#fff;justify-content:flex-end}
+.back{transform:rotateY(180deg);background:#fbf6ea;color:var(--ink)}
+.front{background:var(--k);color:#fff;justify-content:flex-end}
 .k-anime{--k:var(--b3)}.k-game{--k:var(--b2)}.k-design{--k:var(--abyss)}.k-tidbit{--k:#7d8fa8}
 .case-band{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--k);color:#fff;padding:3px 6px;border-radius:2px}
 .vhs-window{flex:none;height:28px;border-radius:6px;background:#26232a;display:flex;align-items:center;justify-content:space-around;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
@@ -137,6 +137,19 @@
 .st-empty h4{color:var(--soft)}
 .st-empty .slot-state{background:transparent;border:1px dashed var(--b2)}
 a.slot-card h4::after{content:" →";color:var(--b2)}
+/* every slot has a picture (Nero, 30 Nov 2026): Artache art for our games, Ache on the empty one, a marked slot where none exists */
+.slot-card{overflow:hidden}
+.sc-pic{display:block;margin:-20px -20px 6px;aspect-ratio:16/10;overflow:hidden;background:#13224b}
+.sc-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-pic.contain img{object-fit:contain;padding:8%;box-sizing:border-box}
+.sc-pic.dark{background:#1d1630}.sc-pic.navy{background:#0f2a48}
+.st-empty .sc-pic{background:transparent;margin:-18px -18px 6px}
+.st-empty .sc-pic img{opacity:.85}
+figure.sc-pic{background:none}
+figure.sc-pic .slot-box{--slot-ratio:16/10;height:100%;border-radius:12px 12px 0 0;border-width:0 0 2px;padding:10px}
+figure.sc-pic .slot-what{font-size:12.5px}
+.wip.wip-slot .wip-front .slot-box{min-height:96px;padding:10px}
+.wip.wip-slot .wip-front .slot-what{font-size:12.5px}
 
 /* The receipt: what the loop cost, in Nero's own numbers */
 .receipt{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:center}
@@ -147,14 +160,14 @@ a.slot-card h4::after{content:" →";color:var(--b2)}
 .rc-head{display:block;text-align:center;letter-spacing:.1em;margin-bottom:14px;line-height:1.6}
 .rc-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0}
 .rc-row span{display:flex;flex-direction:column}
-.rc-row small{font-size:11px;color:#777;margin-top:2px;font-style:italic}
+.rc-row small{font-size:11px;color:#5f5f5f;margin-top:2px;font-style:italic}
 .rc-row b{font-weight:500;white-space:nowrap}
-.rc-row.plan b{color:#2f7fd0}
+.rc-row.plan b{color:#1f63ad}
 .rc-row.total{font-size:15px;font-weight:600}
 .rc-row.total b{font-weight:700;font-size:18px}
 .rc-red{color:var(--red)!important;font-weight:700!important}
 .rc-sep{border-top:1px dashed #bbb;margin:8px 0}
-.rc-foot{display:block;margin-top:16px;text-align:center;font-size:10px;letter-spacing:.08em;color:#888;text-transform:uppercase}
+.rc-foot{display:block;margin-top:16px;text-align:center;font-size:10.5px;letter-spacing:.08em;color:#6b6b6b;text-transform:uppercase}
 .receipt figcaption{display:flex;flex-direction:column;gap:10px}
 .receipt h3{font-family:var(--display);font-size:clamp(24px,3.2vw,34px);letter-spacing:-.03em;line-height:1.05;margin:0;color:var(--ink)}
 .receipt figcaption p{margin:0;color:var(--soft);font-size:17px;max-width:52ch}
@@ -162,3 +175,6 @@ a.slot-card h4::after{content:" →";color:var(--b2)}
 .rc-src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .rc-src a:hover{color:var(--red)}
 .polaroid img.whole{aspect-ratio:auto;height:auto;max-height:300px;object-fit:contain;background:#f3eee2}
+/* a save whose polaroid is on hold (Licensing, 3 Dec 2026) uses the whole card for its text */
+.save-card:not(:has(.save-pic)){grid-template-columns:minmax(0,1fr)}
+/* Nero, 3 Dec 2026: the cover faces out; the first tap turns the case to its back (data), the second plays it */
