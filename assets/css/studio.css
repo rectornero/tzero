@@ -20,7 +20,7 @@
 .eq-op{color:var(--soft);font-weight:300}
 .eq-result{padding:0 14px 4px;border-radius:12px;background:var(--abyss);color:var(--sun)}
 .eq-result i{color:var(--b1)}
-.equation:hover .eq-word i{color:var(--red)}
+.equation:hover .eq-word i{color:#fc5c65} /* the old Wix coral, warmer than the brand red (Nero, 4 Dec 2026) */
 .eq-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin-top:22px;font-size:18px;color:var(--soft);max-width:860px}
 .eq-notes p{margin:0}
 .eq-notes em{font-family:"Caveat",cursive;font-style:normal;font-size:1.45em;color:var(--ink)}

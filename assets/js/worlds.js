@@ -149,8 +149,18 @@ window.TZW = (() => {
     if (t && Date.now() - t.at < 15000 && t.href && new URL(t.href, location.href).pathname === location.pathname) {
       const k = t.to === 'tzero' ? '' : t.to;
       if (k && /^[a-z0-9-]{1,40}$/.test(k)) { root.dataset.world = k; current = k }
+      if (!calm()) arrive(t.to);
     }
   } catch (e) {}
+  // The arrival (Nero, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
+  // closed gates, in the destination's colours, and they slide apart. Reduced motion or Motion: Still skips it.
+  function arrive(to) {
+    const box = el('div', 'arrival arrive'); box.setAttribute('aria-hidden', 'true'); box.dataset.to = /^[a-z0-9-]{1,40}$/.test(to || '') ? to : 'tzero';
+    box.append(el('div', 'gate gate-l'), el('div', 'gate gate-r'));
+    (document.body || root).appendChild(box);
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => box.classList.add('open'), 120)));
+    setTimeout(() => box.remove(), 1100);
+  }
 
   // Which world a link leads to, when the page knows: data-w / data-world on the link or its card, or a world's home
   function destination(a) {
