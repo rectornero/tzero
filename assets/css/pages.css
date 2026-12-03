@@ -346,6 +346,8 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 .wip.flip .wip-front{flex:1;min-height:0}
 .wip-front .gpt-slot{flex:1;min-height:0;display:flex}
 .wip-front .slot-box{aspect-ratio:auto;flex:1;min-height:120px;background-color:#fffdf3}
+.wip-front .gpt-filled{flex:1;min-height:0;display:flex}
+.wip-front .gpt-filled img{flex:1;width:100%;min-height:120px;height:100%;object-fit:cover;border-radius:12px;aspect-ratio:auto}
 .wip-turn{align-self:flex-start;padding:3px 9px;border-radius:99px;background:#16130f;color:#ffd21f;font:600 11px var(--mono);letter-spacing:.04em}
 .wip.flip.turning{animation:wip-turn .38s ease-in-out}
 @keyframes wip-turn{50%{transform:perspective(900px) rotateY(88deg)}}
