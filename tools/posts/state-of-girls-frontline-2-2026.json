@@ -183,6 +183,23 @@
     "paragraphData": {}
    },
    {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.top{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}\n.idx{min-width:112px;text-align:center;border-radius:12px;padding:8px 10px;background:var(--navy);color:#fff}\n.idx b{display:block;font-size:38px;line-height:1}.idx span{font-size:11px;opacity:.8}\n.idx.low{background:#7a2232}.idx.mid{background:#8a5a12}.idx.high{background:#1f6b4a}\n.range{flex:1;min-width:200px}.scale{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#f3d4d8,#f6ebcf 50%,#d5efe2)}\n.band{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(19,34,75,.22);border:1.5px solid var(--navy)}\n.pin{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--red)}\n.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}\n.rl{font-size:12.5px;color:var(--mute);margin-top:4px}\n.dim{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:5px 6px;cursor:pointer;text-align:left;color:var(--ink)}\n.dim:hover,.dim.on{background:var(--soft)}.dim.on .dn{color:var(--red);font-weight:700}\n.dim b{text-align:right;color:var(--navy)}\n.track{height:10px;border-radius:5px;background:#e6eaf3;overflow:hidden}.fill{display:block;height:100%;width:0;background:var(--navy);border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}\n.go .fill{width:var(--v)}\n.say{min-height:3.2em;margin-top:8px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:13.5px}\n.tag{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#fff8e6;border:1px solid #ecd9a6;font-size:12.5px}\n@media (max-width:420px){.dim{grid-template-columns:82px 1fr 28px}.idx b{font-size:32px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The Compass reading for Girls' Frontline 2: Exilium\"><h3>The Compass at a glance</h3><p class=\"sub\">Girls' Frontline 2: Exilium: how much freedom the game leaves you, in five dimensions. Tap one to see what it measures.</p>\n<div class=\"top\"><div class=\"idx low\"><b>44</b><span>Freedom / 100</span></div>\n<div class=\"range\"><div class=\"scale\"><span class=\"band\" style=\"left:34%;width:16%\"></span><span class=\"pin\" style=\"left:44%\"></span></div>\n<div class=\"ticks\"><span>0</span><span>50</span><span>100</span></div><div class=\"rl\">Likely between <b>34</b> and <b>50</b>: the shaded band is how sure we are.</div></div></div>\n<div id=\"dims\"><button class=\"dim on\" data-i=\"0\" aria-pressed=\"true\"><span class=\"dn\">Money</span><span class=\"track\"><span class=\"fill\" style=\"--v:31%\"></span></span><b>31</b></button><button class=\"dim\" data-i=\"1\" aria-pressed=\"false\"><span class=\"dn\">Clarity</span><span class=\"track\"><span class=\"fill\" style=\"--v:39%\"></span></span><b>39</b></button><button class=\"dim\" data-i=\"2\" aria-pressed=\"false\"><span class=\"dn\">Time</span><span class=\"track\"><span class=\"fill\" style=\"--v:82%\"></span></span><b>82</b></button><button class=\"dim\" data-i=\"3\" aria-pressed=\"false\"><span class=\"dn\">Permanence</span><span class=\"track\"><span class=\"fill\" style=\"--v:47%\"></span></span><b>47</b></button><button class=\"dim\" data-i=\"4\" aria-pressed=\"false\"><span class=\"dn\">Protection</span><span class=\"track\"><span class=\"fill\" style=\"--v:46%\"></span></span><b>46</b></button></div><div class=\"say\" id=\"say\" aria-live=\"polite\"></div>\n<span class=\"tag\"><b>Price</b> · Free to start · wanted Elite Doll: €215 or about 3 weeks of free play</span>\n<p class=\"note\">A draft reading Nero reviews. Weights and sources: tzero.live/compass.</p></div><script>const B=[\"<b>Money</b> · 35% of the index. What it costs to get what you want, and whether chance decides it.\",\"<b>Clarity</b> · 15% of the index. Whether prices and odds are shown plainly, in real money.\",\"<b>Time</b> · 20% of the index. How much the game asks of your days, and what skipping costs.\",\"<b>Permanence</b> · 15% of the index. Whether what you missed comes back, and whether content stays.\",\"<b>Protection</b> · 15% of the index. Care for minors, a quiet shop and no pressure to keep buying the newest.\"],say=document.getElementById('say'),ds=[...document.querySelectorAll('.dim')];\nfunction pick(i){ds.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-pressed',k===i)});say.innerHTML=B[i]}\nds.forEach((d,i)=>d.addEventListener('click',()=>pick(i)));pick(0);requestAnimationFrame(()=>setTimeout(()=>document.getElementById('dims').classList.add('go'),60));</script></body></html>"
+    }
+   },
+   {
     "type": "HEADING",
     "id": "",
     "nodes": [
@@ -217,6 +234,23 @@
     "paragraphData": {}
    },
    {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}\nol:before{content:\"\";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}\nli{position:relative;padding:4px 8px 8px 30px;border-radius:8px;transition:background .25s}\nli:before{content:\"\";position:absolute;left:5px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:all .25s}\nli.on{background:var(--soft)}li.on:before{background:var(--red);border-color:var(--red);transform:scale(1.25)}\n.w{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}\n.t{font-size:14px}.t b{color:var(--navy)}\n.row{display:flex;gap:8px;margin-top:6px;align-items:center}\n.row button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}\n.row button.p{background:var(--navy);color:#fff}.row span{font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"Two years of Exilium\"><h3>Two years of Exilium</h3><p class=\"sub\">From launch to the second anniversary.</p><ol><li><span class=\"w\">3 December 2024</span><span class=\"t\">Worldwide launch: about <b>$25 million</b> on mobile in the first month (estimate).</span></li><li><span class=\"w\">27 Nov – 17 Dec 2025</span><span class=\"t\">First global anniversary: the <b>Crew Deck</b> pass is rebuilt.</span></li><li><span class=\"w\">January 2026</span><span class=\"t\">A dispute on the Chinese server ends in an <b>apology</b> and refunds for a costume series.</span></li><li><span class=\"w\">March 2026</span><span class=\"t\">The <b>Corposant</b> update.</span></li><li><span class=\"w\">June – August 2026</span><span class=\"t\">1.5-year anniversary: two free Elite Dolls and <b>470+ free pulls</b>.</span></li><li><span class=\"w\">Aug – Sep 2026</span><span class=\"t\">Chiral Redundancy: the first <b>MOD form</b> and a free Elite of your choice.</span></li><li><span class=\"w\">19 November 2026</span><span class=\"t\">Second anniversary, <b>Siege of Ilion</b>: 115+ pulls just for logging in.</span></li><li><span class=\"w\">2027</span><span class=\"t\">SSSS.GRIDMAN and DJMAX <b>collaborations</b> planned.</span></li></ol>\n<div class=\"row\"><button id=\"b\" aria-label=\"Previous stop\">◀</button><button class=\"p\" id=\"n\">Walk the road ▶</button><span id=\"c\" aria-live=\"polite\"></span></div></div><script>const L=[...document.querySelectorAll('li')],c=document.getElementById('c');let i=-1;\nfunction go(k){i=(k+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===i));c.textContent=(i+1)+' of '+L.length;document.getElementById('n').textContent=i===L.length-1?'Back to the start ▶':'Next stop ▶'}\ndocument.getElementById('n').onclick=()=>go(i+1);document.getElementById('b').onclick=()=>go(i<0?L.length-1:i-1);</script></body></html>"
+    }
+   },
+   {
     "type": "PARAGRAPH",
     "id": "",
     "nodes": [
@@ -225,7 +259,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The first global anniversary, from 27 November to 17 December 2025, rebuilt the Crew Deck pass system and added three new Dolls [21][22]. In January 2026, the Chinese server went through a dispute about a story decision and costume pricing. The team apologised, mailed compensation to players, withdrew one costume series with refund vouchers, and publicly denied rumours that the game would close [16][17]. Earlier, a costume sold through a random banner had pushed recent Steam reviews to \"Overwhelmingly Negative\" [15].",
+       "text": "The first global anniversary, from 27 November to 17 December 2025, ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "rebuilt the Crew Deck pass system",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " and added three new Dolls [21][22]. In January 2026, the Chinese server went through a dispute about a story decision and costume pricing. The team apologised, mailed compensation to players, withdrew one costume series with refund vouchers, and publicly denied rumours that the game would close [16][17]. Earlier, a costume sold through a random banner had pushed recent Steam reviews to \"Overwhelmingly Negative\" [15].",
        "decorations": []
       }
      }
@@ -241,7 +298,76 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The rest of 2026 was steady content. The Corposant update came in March [23]. The 1.5-year anniversary, from late June to early August, gave away the Elite Dolls Harpsy and Loreley and, by the developers' estimate, more than 470 free pulls over about four months, or over 720 with daily tasks [9][10]. Chiral Redundancy in August and September added OTs-14 and Soppo, introduced the first MOD form of an existing Doll, and offered one Elite Doll or weapon of the player's choice at no cost [11][12]. The second-anniversary update, Siege of Ilion, went live on 19 November 2026 with the Elite Dolls Koleda and Asteria, a new system called Common Key Topologization, and more than 115 pulls plus 12,000 Collapse Pieces just for logging in. Collaborations with SSSS.GRIDMAN and DJMAX are planned for 2027 [13][14].",
+       "text": "The rest of 2026 was steady content. The Corposant update came in March [23]. The 1.5-year anniversary, from late June to early August, gave away the Elite Dolls Harpsy and Loreley and, by the developers' estimate, ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "more than 470 free pulls",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " over about four months, or over 720 with daily tasks [9][10]. Chiral Redundancy in August and September added OTs-14 and Soppo, introduced ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "the first MOD form of an existing Doll",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", and offered one Elite Doll or weapon of the player's choice at no cost [11][12]. The second-anniversary update, Siege of Ilion, went live on 19 November 2026 with the Elite Dolls Koleda and Asteria, a new system called Common Key Topologization, and ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "more than 115 pulls plus 12,000 Collapse Pieces",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " just for logging in. Collaborations with SSSS.GRIDMAN and DJMAX are planned for 2027 [13][14].",
        "decorations": []
       }
      }
@@ -334,6 +460,31 @@
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Once a stage's objectives are cleared it can be swept in one click at zero time.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
    },
    {
     "type": "PARAGRAPH",
@@ -460,6 +611,23 @@
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}\n.bar i{display:block;height:16px;border-radius:5px;background:var(--line)}.bar.w i{background:var(--red)}.bar b{text-align:right;color:var(--navy)}\n.calc{margin-top:12px;padding:10px;border-radius:10px;background:var(--soft)}\n.calc label{font-size:13px;display:flex;justify-content:space-between}\ninput[type=range]{width:100%;accent-color:#13224b;margin:8px 0 4px}\n.out{font-size:15px}.out b{color:var(--red);font-size:20px}\n@media (max-width:420px){.bar{grid-template-columns:104px 1fr 46px;font-size:12.5px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"What one Elite Doll costs in Girls' Frontline 2: Exilium\"><h3>What one character costs</h3><p class=\"sub\">Girls' Frontline 2: Exilium: one wanted Elite Doll at average luck, next to a full premium game.</p>\n<div class=\"bar w\"><span>One wanted Elite Doll</span><i style=\"width:100%\"></i><b>€215</b></div>\n<div class=\"bar\"><span>A full premium game</span><i style=\"width:33%\"></i><b>€70</b></div>\n<div class=\"bar\"><span>Or, playing for free</span><i style=\"width:0;background:none\"></i><b style=\"grid-column:2/4;text-align:left\">about 3 weeks</b></div>\n<div class=\"calc\"><label for=\"r\"><span>If you set aside a monthly budget of</span><b id=\"v\">€20</b></label><input id=\"r\" type=\"range\" min=\"5\" max=\"100\" step=\"5\" value=\"20\">\n<div class=\"out\" id=\"o\" aria-live=\"polite\"></div></div>\n<p class=\"note\">Our estimate from the published odds and the best regular price, averaged over many players. Some players pay less, some much more.</p></div><script>const r=document.getElementById('r'),v=document.getElementById('v'),o=document.getElementById('o'),F=215;\nfunction up(){const b=+r.value,m=F/b;v.textContent='€'+b;o.innerHTML='one wanted Elite Doll takes about <b>'+(m<1.5?m.toFixed(1):Math.round(m))+' month'+(m>=1.5||m.toFixed(1)!=='1.0'?'s':'')+'</b>, or <b>'+(F/70).toFixed(1)+'</b> full games of money.'}\nr.oninput=up;up();</script></body></html>"
+    }
    },
    {
     "type": "PARAGRAPH",
@@ -620,6 +788,31 @@
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Selling cosmetics directly and paying endgame rewards for taking part rather than for ranking would close much of the gap.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
    },
    {
     "type": "HEADING",

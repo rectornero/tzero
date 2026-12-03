@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { toRicos } from '../../netlify/lib/markdown.mjs';
+import { enhance } from '../press/break-up/enhance.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const NG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/nextgen.json'), 'utf8'));
 const DIR = path.join(ROOT, 'tools/nextgen/articles');
@@ -37,8 +38,10 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
   ].filter(Boolean).join('\n\n');
   const src = (m.sources || []).map(s => `${s.id}. ${s.url ? `[${s.title}](${s.url})` : s.title}${s.publisher ? ', ' + s.publisher : ''}${s.date ? ', ' + s.date : ''}`).join('\n');
   md = head + '\n\n' + md.trim() + '\n\n## Sources\n\n' + src + '\n\n*Spotted a fact that has changed? Studios and readers can write to us on [Work with us](/partners); we correct readings in the open.*\n';
-  const words = md.split(/\s+/).length;
   const slug = 'state-of-' + key + '-2026';
+  const words = md.split(/\s+/).length;
+  // "Not only text" (Nero, 3 Dec 2026): bold, pull quotes, the Compass chart, a timeline and the cost calculator
+  md = enhance(slug, md, { key, name });
   const title = `The state of the game in 2026 | ${name}`;
   const excerpt = intro.length > 260 ? intro.slice(0, intro.lastIndexOf(' ', 255)) + '…' : intro;
   const post = {

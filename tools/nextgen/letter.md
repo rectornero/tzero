@@ -2,7 +2,7 @@
 
 *Nero's letter, assembled from his own answers to our next-gen interview (November 2026). A draft he reviews before it goes live.*
 
-![Picture slot: the open letter's lead picture. A handwritten letter on a windowsill above a calm sea at dawn, a small capsule toy beside it, open and empty, with light spilling out. Warm, hopeful, TZERØ palette, no text, no characters from existing games.](slot:letter-beyond-not-against)
+![A handwritten letter on a windowsill above a calm sea at dawn, a small capsule toy beside it, open and empty, with light spilling out. Warm, hopeful, TZERØ palette, no text, no characters from existing games.](/assets/img/posts/next-gen/beyond-not-against.webp){1672x941}
 
 ## How it started
 
