@@ -67,7 +67,7 @@ if (fs.existsSync(ngFile)) {
     const ng = {};
     if (e.title && e.title !== p.title) { ng.origTitle = e.origTitle || p.title; p.title = e.title }
     else if (e.origTitle) ng.origTitle = e.origTitle;
-    if (g && g.note && !e.noNote && !p.own) ng.then = { game: g.name || '', title: g.noteTitle || '', body: String(g.note), risk: NGD.risk || '', meter: g.meter && g.meter.score != null ? { score: g.meter.score, href: '/games/' + key + '#meter' } : null };
+    if (g && g.note && !e.noNote && !p.own) ng.then = { game: g.name || '', title: g.noteTitle || '', body: String(g.note), risk: NGD.risk || '', meter: g.meter && g.meter.score != null ? { score: g.meter.score, band: g.meter.band || null, href: '/games/' + key + '#meter' } : null };
     if ((k === 'guide' || k === 'patch') && !p.own) ng.stamp = { label: v ? 'Written for version ' + v : 'Written in ' + monthYear(p.firstPublishedDate), text: (v ? '(' + monthYear(p.firstPublishedDate) + '). ' : '') + 'The game has changed since; read it as a snapshot of its time.' };
     if (e.margins && e.margins.length) ng.margins = e.margins;
     if (e.afterword) ng.afterword = e.afterword;
@@ -168,7 +168,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
   frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
 }
-const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games'];
+const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass'];
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + pages.map(p => '  <url><loc>' + SITE + p + '</loc></url>').join('\n') + '\n'
   + frozen.map(f => '  <url><loc>' + esc(SITE + '/post/' + encodeURI(f.slug)) + '</loc><lastmod>' + f.lastmod + '</lastmod></url>').join('\n')

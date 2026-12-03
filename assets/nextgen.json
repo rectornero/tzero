@@ -99,14 +99,14 @@
    "noteTitle": "Where it clicked for me",
    "note": "Genshin is where gacha first clicked for me: Dragonspine at Christmas with my cousin, the music, discovering elemental reactions with a team that wasn't even good, and saving my hard-earned resources for Albedo. I still love those memories, and I share them openly.\n\nWhat I wrote back then also carries the other side: resources I felt I could lose, events on a clock, a 50/50 that decided whether a dream came true. Those are limits of classic gacha design, not of the world Genshin built. A next-gen version would keep Dragonspine and let me choose how hard the clock hits.",
    "meter": {
-    "score": 47,
+    "score": 37,
     "confidence": "B",
     "version": "7.2 'Hour of Ruin', live 2026-11-04 to 2026-12-15",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Genshin keeps its whole story, world and quests permanent, publishes rates and hard pity, carries pity between banners, and has added loss protection (Capturing Radiance) and, from 2026, a free limited 5-star every anniversary.",
     "gap": "Every 5-star character and weapon is still sold only as a random draw at about $180 on average for one featured unit, and limited units and events run on a clock; a direct-buy path, a visible loss counter and replayable events would close most of the gap.",
     "criteria": [
@@ -403,7 +403,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     30,
+     45
+    ]
    }
   },
   "honkai-star-rail": {
@@ -411,14 +415,14 @@
    "noteTitle": "The game I gave the most to",
    "note": "Star Rail is where I gave the most: two accounts, tier lists, banner plans, and the 1,500 euros on The Herta that made me stop. I don't regret the guides. People found them useful and I learned how this design works from the inside.\n\nReading them now, I see a beautiful game whose power depends more and more on duplicates and new arrivals. That is a solvable problem. Fewer, clearer choices and power that doesn't run away would let everything Star Rail does well breathe.",
    "meter": {
-    "score": 49,
+    "score": 39,
     "confidence": "B",
     "version": "4.7 'Now, Lay Laughter to All Stars', live 2026-11-11 to about 2026-12-23",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Star Rail respects the player's time better than most of its genre (big stamina cap, a 2,400 reserve, auto-battle and sweeps), publishes rates and hard pity, and gave two free limited 5-star selectors in 2026.",
     "gap": "Every 5-star is still a random paid draw with no loss protection on the 50/50, and endgame rewards are tuned toward the newest units; fixed-price paths and endgame that rewards a broad roster rather than the latest Path would remove the main pressure.",
     "criteria": [
@@ -740,7 +744,11 @@
       "kind": "official"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     30,
+     48
+    ]
    }
   },
   "zenless-zone-zero": {
@@ -748,14 +756,14 @@
    "noteTitle": "Still playing, with intention",
    "note": "ZZZ is the HoYoverse game I still enjoy, and some of these posts show why: style, music, and real steps like full reruns and free S-Ranks. It also showed me power creep at its sharpest, and my most expensive stretch as a player.\n\nBoth things are true, and that's the point of these notes. ZZZ is proof that a big studio can move the formula. The next move is power that doesn't need the newest character to keep up.",
    "meter": {
-    "score": 49,
+    "score": 36,
     "confidence": "C",
     "version": "3.3 'Journey to the Sky', live 2026-10-21; 3.4 expected 2026-12-02",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "ZZZ publishes rates and pity, and its anniversary selectors are the most generous of HoYoverse's games: in 2026 a free limited S-rank came with its signature W-Engine.",
     "gap": "Agents and W-Engines are still sold only as random draws, at the same price per featured unit as its siblings; a fixed-price path would change the picture most.",
     "criteria": [
@@ -956,7 +964,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     29,
+     47
+    ]
    }
   },
   "wuthering-waves": {
@@ -964,14 +976,14 @@
    "noteTitle": "A sharp game I met at launch",
    "note": "I covered Wuthering Waves from day one: pull priorities at 1.0, last-minute banner calls, account builds. The combat was, and is, excellent, and Kuro listened fast in its first patches.\n\nLooking back, most of my advice was about choosing under a clock. That clock is the limit worth naming. A game this good would only get better if meeting its characters came before deciding on them.",
    "meter": {
-    "score": 47,
+    "score": 38,
     "confidence": "C",
     "version": "3.8 'Lilies in a Dying Dream', live since 2026-11-12 (Phase II from 2026-12-03)",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "The featured weapon banner never loses a 50/50, the standard weapon banner lets players choose their target, and the main story stays permanent and, since 2026, replayable. Kuro has also answered backlash quickly with extra free pulls and steady quality-of-life work.",
     "gap": "Characters and their signature weapons are only reachable through paid randomness, with a 160-pull worst case and no fixed rerun calendar, so wanting one specific character still means racing a clock. A visible pity counter, a published rerun schedule and a recurring standard selector would remove most of that pressure without touching the core loop.",
     "criteria": [
@@ -1341,7 +1353,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     33,
+     47
+    ]
    }
   },
   "aether-gazer": {
@@ -1349,14 +1365,14 @@
    "noteTitle": "Where my guides began",
    "note": "Some of my very first guides were about Aether Gazer, and I'm fond of them. It was a generous game in many ways: anniversaries full of gifts, free S-Ranks for those who kept up. Its global service is now winding down, which makes these posts a small time capsule.\n\nWhat I'd change in a game like it is the price of that generosity in routine. Free characters that cost a daily habit are still a step forward. The next step is letting the player set the pace of that habit.",
    "meter": {
-    "score": 59,
+    "score": 51,
     "confidence": "C",
     "version": "Global 5.x; Version 5.2, the final content update, due 2026-12-01 (CN 5.2 was 2026-07-23)",
     "asOf": "2026-11-29",
     "status": "announced-end (content updates end 2026-12-01; top-ups closed 2026-11-24; servers stay online as a long-term 'Companion Server', planned to September 2031)",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Its wind-down is unusually player-respecting: paid currency is refunded, top-ups stop before the end, and the game stays playable as a long-term Companion Server instead of vanishing. During live service the Anchored banner gave a guaranteed rate-up unit at 90 and free income was generous for its genre.",
     "gap": "Characters were only reachable through paid randomness with a 140-scan worst case on the standard rate-up path, and the Companion Server's end date is a plan, not a promise. An offline or self-hostable build and a guaranteed date would close the last gap in the right to come back.",
     "criteria": [
@@ -1592,7 +1608,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     43,
+     55
+    ]
    }
   },
   "neverness-to-everness": {
@@ -1600,14 +1620,14 @@
    "noteTitle": "A step in the right direction",
    "note": "Neverness to Everness gave everyone a free S-Rank of their choice, and I loved helping people pick. Choice instead of luck is exactly the direction I believe in.\n\nThe same patch also reminded me how much the rest of the roster costs. NTE is closer than most to what I call next-gen, and less polished. If it keeps choosing choice, it could lead the way.",
    "meter": {
-    "score": 54,
+    "score": 42,
     "confidence": "C",
     "version": "1.5 'Once Upon a Glitched Call', live since 2026-11-11 (runs to 2026-12-23)",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Removing the 50/50 and carrying pity across limited boards makes the price of a wanted character predictable, and free S-Class gifts at launch gave every player a real choice early. Weekly rather than daily City Stamina is a lighter clock than the genre norm.",
     "gap": "Paid randomness spreads beyond characters to weapons, skins and licensed cars, and there is no published rerun policy yet. Selling cars and skins directly, publishing the rerun rules and confirming the steady free income would lift it into the next-gen range.",
     "criteria": [
@@ -1898,7 +1918,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     36,
+     50
+    ]
    }
   },
   "sword-of-convallaria": {
@@ -1906,14 +1930,14 @@
    "noteTitle": "Tactics I loved, on a classic engine",
    "note": "Sword of Convallaria hit everything I love: tactics, a Sakimoto soundtrack, characters with real depth. I wrote starter guides, a reroll guide, and one evening I went all in for Edda.\n\nThe game underneath was a classic gacha, with limited units, layered offers and copies that add power. A tactics RPG this thoughtful deserves a shop as clear as its grid. That is the version I'd love to play again.",
    "meter": {
-    "score": 53,
+    "score": 39,
     "confidence": "C",
     "version": "2nd-anniversary cycle, Spiral of Destinies 'Frozen Path of Blood' (live 2026-07-30); current event 'Sagas of Ice and Blood' (Luccian Tundra arc) listed until 2026-12-17. No numbered version found.",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Regular units do not vanish: they join the permanent pool and come back on two-unit Destined banners, the featured guarantee carries over between banners, and returning players get a dedicated reunion summon with a chosen rate-up.",
     "gap": "Most paid value still turns into random pulls with a 180-pull worst case, and collaboration units are gone for good once their window closes; a direct-buy path for wanted units and a return route for collab units would lift it.",
     "criteria": [
@@ -2170,7 +2194,11 @@
       "kind": "community"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     33,
+     48
+    ]
    }
   },
   "ash-echoes": {
@@ -2178,14 +2206,14 @@
    "noteTitle": "Deep systems, and a community that explained them",
    "note": "Ash Echoes had some of the deepest systems I've written about, and a community that worked them out together. That part I miss. Its global servers closed in June 2026, so these pages are now a record of a world you can no longer visit.\n\nMy beginner guide also told you that daily logins were crucial. That advice was right for the game, and it is exactly the limit I'd remove: value that's still there on the days you don't show up.",
    "meter": {
-    "score": 47,
+    "score": 35,
     "confidence": "C",
     "version": "Final global build: Main Story Chapter 9 (2026-05-07); global service ended 2026-06-18. Reading describes the game as it was in its last live months.",
     "asOf": "2026-11-29",
     "status": "ended",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Featured characters were not truly limited (they joined the permanent pool after about two versions), pity carried over, early free selectors were generous, and the Memory Trace banner let players choose which SSR Trace a guarantee would land on.",
     "gap": "Two separate paid random systems stacked on each other, and the shutdown under two years after launch erased every global account with no offline mode; a next-gen design would sell nothing random and plan an end-of-service path (offline build or archive) from day one.",
     "criteria": [
@@ -2435,7 +2463,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     30,
+     44
+    ]
    }
   },
   "girls-frontline-2": {
@@ -2443,14 +2475,14 @@
    "noteTitle": "A careful look at a careful game",
    "note": "Girls' Frontline 2 impressed me with its tactics and presentation, and I wrote my first impressions and a beginner guide at launch.\n\nI also ranked weapons that came from three different shops: standard, pass and limited. Three doors to the same room is a classic gacha habit. One clear door would make a strong game easier to love.",
    "meter": {
-    "score": 54,
+    "score": 44,
     "confidence": "B",
     "version": "Global 2nd-anniversary major update 'Siege of Ilion' (new Elite Dolls Koleda and Asteria), live 2026-11-19; community tier lists call it version 3.0",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Generous free currency and frequent free or selectable Elite Dolls, pity that carries between limited banners, and one-click zero-time sweeps with stored stamina keep both the wallet and the daily clock fairly light by genre standards.",
     "gap": "Every Doll and most of its strength still sit behind random pulls (about USD 2,900 worst case for a full copy), ranked endgame rewards favour the newest units, and cosmetics have been sold through random banners; direct-buy skins and non-ranked endgame rewards would close most of the gap.",
     "criteria": [
@@ -2749,7 +2781,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     34,
+     50
+    ]
    }
   },
   "pokemon-tcg-pocket": {
@@ -2757,14 +2793,14 @@
    "noteTitle": "Cards I opened with a child's eyes",
    "note": "TCG Pocket brought back the feeling of opening packs as a kid, and the decks I wrote about were often the cheap, odd ones I loved most, like a Caterpie that wouldn't evolve.\n\nThe packs are the gacha here, wrapped in nostalgia. A next-gen card game would keep the thrill of opening and still let you build the deck you dream of without chasing rare prints.",
    "meter": {
-    "score": 64,
+    "score": 57,
     "confidence": "B",
     "version": "C Series, first set Dual Fusion (C1), live 2026-10-29 (UTC); Ranked Match Season C1 from 2026-11-30",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Pack Points give every card a known, finite ceiling, two free packs a day make a real free path, and old sets never leave the shop, so nothing you love is on a clock. Unlimited rental decks let anyone play the current meta without owning it.",
     "gap": "Almost everything bought with money is still a random pack, and points stay locked to one set, so the ceiling for a chase card is high (500 packs). The 2-pack stamina cap ties the free path to a daily check-in that a bankable or universal reward would remove.",
     "criteria": [
@@ -3047,7 +3083,11 @@
       "kind": "community"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     50,
+     64
+    ]
    }
   },
   "shadowverse-worlds-beyond": {
@@ -3055,14 +3095,14 @@
    "noteTitle": "When a launch tells you everything",
    "note": "I wrote about Shadowverse: Worlds Beyond when its launch went wrong: a pack price five times higher and a crafting system that held your duplicates hostage. The game itself was polished and beautiful.\n\nIt was a clear lesson: players notice when the economy fights them. The fix is simple to say and hard to do: let the cards you own work for you.",
    "meter": {
-    "score": 57,
+    "score": 58,
     "confidence": "C",
     "version": "10th card pack 'Deicide in Nacreheim', live 2026-10-28",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Any card can be crafted, every 10th pack guarantees a Legendary and rates are shown in game, so a single wanted card has a bounded cost; the 2026 Beginner format and big login campaigns make starting over easier.",
     "gap": "Paid packs stay random and the free economy is slow (500 Rupies a pack), while rotation and a new set every two months keep asking for new Legendaries; cheaper vials or a direct-buy playset for each new set would turn the bounded cost into a fair, visible price.",
     "criteria": [
@@ -3380,7 +3420,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     52,
+     64
+    ]
    }
   },
   "vanguard-dear-days": {
@@ -3388,14 +3432,14 @@
    "noteTitle": "A card game simulator and its price tag",
    "note": "My piece on Vanguard Dear Days looked at what a card game simulator should cost, and why players reacted the way they did.\n\nI still believe a digital card game can be generous and still sustainable. The limit is pricing randomness on top of a game people already paid for. Direct prices would fix most of it.",
    "meter": {
-    "score": 87,
+    "score": 89,
     "confidence": "B",
     "version": "Dear Days 2, released 2025-01-30 (Switch, Steam); latest confirmed patch Ver. 1.6.0 (2026-02-04/05); latest confirmed card DLC Card Unlock Vol. 8 [DZ-SS11] 'Festival Booster 2025' (April 2026). Dear Days 2 is the current game; no Dear Days 3 found.",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Nothing paid is random: you buy the game and fixed card sets, earn packs by playing, craft what you want, and can buy a complete playset outright, so cost is known up front and nothing is on a clock.",
     "gap": "New sets are paid DLC on top of a full-price game, so keeping up with the card pool costs about $20 to $35 a set; pack odds are not clearly published and the real-world card pool still brings power creep.",
     "criteria": [
@@ -3637,7 +3681,11 @@
       "kind": "official"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     82,
+     94
+    ]
    }
   },
   "pokemon-unite": {
@@ -3645,14 +3693,14 @@
    "noteTitle": "A game I loved, and watched end",
    "note": "Pokémon UNITE is the game I've written about most, from Master rank to the day it announced its end. I loved the matches, the community and my mains.\n\nThe posts here also show the other side: expiring tickets, gem maths, skin gacha, my coins gone after a break. Those were choices, not necessities. A next-gen UNITE would have kept everything I loved and let what I earned stay mine.",
    "meter": {
-    "score": 51,
+    "score": 55,
     "confidence": "B",
     "version": "Final season of service; update on 12 Nov 2026 added a farewell event and a \"library\" feature",
     "asOf": "2026-11-29",
     "status": "announced-end",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Characters were never random: every Pokémon is a fixed-price license, also earnable with free tickets, and gem sales stopped as soon as the end of service was announced.",
     "gap": "Paid random cosmetics with no published odds, and a service whose purchases vanish in March 2027 with no refund or offline mode. An offline or archive mode and refunds of unspent currency would turn the ending into a fair one.",
     "criteria": [
@@ -3860,7 +3908,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     45,
+     68
+    ]
    }
   },
   "pokemon-champions": {
@@ -3868,14 +3920,14 @@
    "noteTitle": "A different kind of collecting",
    "note": "Pokémon Champions isn't a classic gacha, and I liked it for that. Recruiting on a timer and limited tickets still left me checking in more than I wanted to.\n\nIt's a small thing, and an easy one to change: timers that wait for you instead of the other way around.",
    "meter": {
-    "score": 67,
+    "score": 70,
     "confidence": "B",
     "version": "Ver. 1.2.0 (9 Sep 2026, Regulation M-C); a further Switch update on 6 Oct 2026; ranked season M-7/M-8 in Nov 2026",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Nothing paid is sealed: you see the Pokémon before you recruit it, VP cannot be bought, and HOME transfers let you bring Pokémon you already earned in the mainline games. Revenue leans on passes, storage and membership, not on draws.",
     "gap": "The random 22-hour lineup decides which species you can recruit, and its weights are not published. Publishing lineup odds and adding a direct, priced-in-VP path to a chosen species would close the main gap.",
     "criteria": [
@@ -4109,20 +4161,24 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     62,
+     76
+    ]
    }
   },
   "beyblade-x": {
    "name": "Beyblade X (official BEYBLADE X app, Takara Tomy)",
    "meter": {
-    "score": 37,
+    "score": null,
     "confidence": "C",
     "version": "Second app iteration (March 2024) with ongoing prize rotations; Rare Bey Get Battle prize re-opened after maintenance on 5 Nov 2026",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "The app itself sells nothing directly and has no daily pressure; most parts are bought as fixed physical products, so a player can choose exactly what they get outside Random Boosters and app prizes.",
     "gap": "App-exclusive and lottery parts make some competitive pieces depend on luck and Japan-only access. Publishing full odds and offering a direct, priced route to every part would remove the random gate.",
     "criteria": [
@@ -4299,20 +4355,21 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": null
    }
   },
   "coromon": {
    "name": "Coromon",
    "meter": {
-    "score": 100,
+    "score": 97,
     "confidence": "B",
     "version": "Free \"remaster\" update, March 2026",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "A monster-taming RPG sold once, with a large free update in 2026 and no clocks.",
     "gap": "Few limits; the spin-off Coromon: Rogue Planet should be read separately when it launches.",
     "criteria": [
@@ -4425,20 +4482,24 @@
       "kind": "official"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     96,
+     98
+    ]
    }
   },
   "nier-automata": {
    "name": "NieR:Automata",
    "meter": {
-    "score": 100,
+    "score": 95,
     "confidence": "B",
     "version": "Game of the YoRHa Edition (PS4, PC, Xbox); The End of YoRHa Edition (Switch)",
     "asOf": "2026-11-29",
     "status": "live (complete)",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "A complete package with the only DLC folded in and difficulty you can change any time.",
     "gap": "No real gaps.",
     "criteria": [
@@ -4560,20 +4621,24 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     93,
+     98
+    ]
    }
   },
   "overwatch": {
    "name": "Overwatch (formerly Overwatch 2)",
    "meter": {
-    "score": 77,
+    "score": 80,
     "confidence": "B",
     "version": "Reign of Talon, 2026 Season 5 \"A Grim Doctrine\" (launched 6 Oct 2026; midseason 3 Nov 2026)",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "Heroes are free at launch, loot boxes came back only as earned rewards with published guarantees, and old battle passes can now be bought and finished later instead of being lost.",
     "gap": "Prices for skins and Mythics stay high, Mythic skins stay locked out of unvaulted passes, and the 2026 box odds are not restated. Bringing every past cosmetic back for direct sale, with current odds published, would close most gaps.",
     "criteria": [
@@ -4779,20 +4844,24 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     71,
+     86
+    ]
    }
   },
   "persona-5": {
    "name": "Persona 5 Royal (and Persona 5)",
    "meter": {
-    "score": 100,
+    "score": 94,
     "confidence": "B",
     "version": "Persona 5 Royal on PS4, PS5, Switch, Xbox, PC; no new patches in 2026",
     "asOf": "2026-11-29",
     "status": "live (complete)",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "A complete edition that folded earlier DLC in, with difficulty you can change at any time.",
     "gap": "No real gaps; the gacha spin-off Persona 5: The Phantom X (2025) is a separate product and would need its own reading.",
     "criteria": [
@@ -4922,20 +4991,24 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     91,
+     97
+    ]
    }
   },
   "pokemon-violet": {
    "name": "Pokémon Violet",
    "meter": {
-    "score": 91,
+    "score": 92,
     "confidence": "B",
     "version": "Ver. 3.0.x with Switch 2 Edition patch (5 June 2025); raid events still running in Oct 2026",
     "asOf": "2026-11-29",
     "status": "live (events ongoing)",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "A one-off purchase with everything earned in play, plus free events and gifts long after launch.",
     "gap": "The only clock is time-limited raid and gift Pokémon; a permanent archive of past event Pokémon would remove it.",
     "criteria": [
@@ -5076,20 +5149,24 @@
       "kind": "community"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     89,
+     95
+    ]
    }
   },
   "ratchet-and-clank": {
    "name": "Ratchet & Clank (2016)",
    "meter": {
-    "score": 100,
+    "score": 97,
     "confidence": "B",
     "version": "PS4 release (2016), playable on PS5 by backward compatibility",
     "asOf": "2026-11-29",
     "status": "live (complete)",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "A one-purchase platformer with no clocks or shops, replayable through Challenge Mode.",
     "gap": "No real gaps; PS4-only, playable on PS5 by backward compatibility.",
     "criteria": [
@@ -5194,20 +5271,24 @@
       "kind": "official"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     96,
+     98
+    ]
    }
   },
   "temtem": {
    "name": "Temtem",
    "meter": {
-    "score": 93,
+    "score": 94,
     "confidence": "B",
     "version": "Patch 1.8 (2024), final feature update; maintenance mode since",
     "asOf": "2026-11-29",
     "status": "live (maintenance, no new content)",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "It removed all monetisation when development ended and kept servers on, a rare way to end live service.",
     "gap": "Being online-only remains the risk; an offline mode, which the developers said they would provide if servers close, would make it future-proof.",
     "criteria": [
@@ -5338,20 +5419,24 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     91,
+     96
+    ]
    }
   },
   "zelda-ocarina-of-time": {
    "name": "The Legend of Zelda: Ocarina of Time",
    "meter": {
-    "score": 99,
+    "score": 94,
     "confidence": "B",
     "version": "Original (1998) on Nintendo Switch Online + Expansion Pack; full remake for Nintendo Switch 2 released 5 Nov 2026",
     "asOf": "2026-11-29",
     "status": "live (remake released 2026)",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
-    "methodHref": "/next-gen#meter",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
     "good": "A one-purchase classic, now remade for Switch 2, with the original still in the Switch Online library.",
     "gap": "The remake is Switch 2 only and the original needs a subscription; a standalone purchase of the original would give a permanent way to own it.",
     "criteria": [
@@ -5482,7 +5567,11 @@
       "kind": "press"
      }
     ],
-    "draft": true
+    "draft": true,
+    "band": [
+     91,
+     97
+    ]
    }
   },
   "_classic": {

@@ -1,6 +1,6 @@
 # The state of Honkai: Star Rail in 2026
 
-Honkai: Star Rail turned three in April 2026 and spent the year on a new world, Planarcadia. If you left during the Penacony or Amphoreus arcs, you will find a game that is still easy on your time, that gave away more free limited characters than ever, and whose community spent much of 2026 arguing about power creep. This piece covers what changed, what the game does well and where it still limits players, using the nine criteria of the TZERØ Freedom meter. Its reading for Star Rail is 49 out of 100, confidence B.
+Honkai: Star Rail turned three in April 2026 and spent the year on a new world, Planarcadia. If you left during the Penacony or Amphoreus arcs, you will find a game that is still easy on your time, that gave away more free limited characters than ever, and whose community spent much of 2026 arguing about power creep. This piece covers what changed, what the game does well and where it still limits players, using the TZERØ Compass, which measures freedom in five dimensions. Its reading for Star Rail is 39 out of 100, likely between 30 and 48.
 
 ## What changed since 2024
 

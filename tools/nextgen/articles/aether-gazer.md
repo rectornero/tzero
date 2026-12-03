@@ -16,7 +16,7 @@ For the global end, the developer has set out a clear plan. Players who log in a
 
 ## What it does well
 
-On the TZERØ Freedom meter Aether Gazer scores 59 out of 100, with confidence C, because most of the gacha numbers come from community guides and could not be checked against the live store.
+On the TZERØ Compass Aether Gazer scores 51 out of 100, likely between 43 and 55, because most of the gacha numbers come from community guides and could not be checked against the live store.
 
 The way it is ending is the strongest part. Stopping top-ups a week before the final update, refunding unspent paid currency and keeping the game playable for years is rare in this genre. That is why it scores 4 on **Player control and return** and 3 on **Safeguards**. AUTOMATON reports the team's stated aim is to preserve the game experience over the long term [8].
 

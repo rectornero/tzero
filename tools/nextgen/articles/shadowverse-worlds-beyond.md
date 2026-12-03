@@ -12,7 +12,7 @@ The first anniversary on 17 June 2026, also the series' tenth, brought the bigge
 
 ## What it does well
 
-On our Freedom meter, Worlds Beyond scores 57 out of 100, with C confidence, because several of the economy figures are estimates.
+On our Compass, Worlds Beyond scores 58 out of 100, likely between 52 and 64, because several of the economy figures are estimates.
 
 **Odds and pity, in the open.** Draw rates are shown in the game [9]. Community tables put each of the first seven cards in a pack at 1.5% Legendary, and every tenth pack's last card is a guaranteed Legendary [3][4]. Most important, any card can be crafted directly: a Legendary costs 3,500 vials [1]. That gives every wanted card a bounded cost instead of an open-ended hunt.
 

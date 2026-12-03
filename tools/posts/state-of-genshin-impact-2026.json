@@ -13,17 +13,7 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 6,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/state-2026/genshin-impact.webp",
-    "width": 1672,
-    "height": 941
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
+ "media": {},
  "seoData": {
   "tags": [
    {
@@ -73,7 +63,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Genshin Impact in November 2026. Freedom meter: 47/100, confidence B, a draft reading Nero reviews. ",
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Genshin Impact in November 2026. Compass Freedom index: 37/100 (likely 30–45), a draft reading Nero reviews. ",
        "decorations": [
         {
          "type": "ITALIC",
@@ -97,7 +87,7 @@
          "type": "LINK",
          "linkData": {
           "link": {
-           "url": "/next-gen#meter",
+           "url": "/compass",
            "target": "BLANK"
           }
          }
@@ -158,12 +148,10 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/state-2026/genshin-impact.webp"
-      },
-      "width": 1672,
-      "height": 941
+       "url": "slot:state-genshin-impact"
+      }
      },
-     "altText": "key scene for \"The state of Genshin Impact in 2026\""
+     "altText": "Picture slot: key scene for \"The state of Genshin Impact in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
     }
    },
    {
@@ -175,7 +163,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Six years after launch, Genshin Impact has reached the place it promised from the start: Snezhnaya, the seventh and last nation of Teyvat. If you stopped playing somewhere around Fontaine or Natlan, the game you would come back to is bigger, a little more generous, and still built on the same paid Wish system. This piece walks through what changed, what Genshin does well, and where it still limits players, using the nine criteria of the TZERØ Freedom meter. Its reading for Genshin is 47 out of 100, confidence B.",
+       "text": "Six years after launch, Genshin Impact has reached the place it promised from the start: Snezhnaya, the seventh and last nation of Teyvat. If you stopped playing somewhere around Fontaine or Natlan, the game you would come back to is bigger, a little more generous, and still built on the same paid Wish system. This piece walks through what changed, what Genshin does well, and where it still limits players, using the TZERØ Compass, which measures freedom in five dimensions. Its reading for Genshin is 37 out of 100, likely between 30 and 45.",
        "decorations": []
       }
      }
@@ -555,7 +543,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Your account, pity and guarantee are where you left them. The story waits for you, and you can do it in any order your progress allows. Since 2024 the game has added loss protection on the character banner, a one-point weapon path, a higher Resin cap and, from 2026, a free limited 5-star every anniversary. What has not changed is the core: characters are sold as random draws, the best events are on a timer, and endgame leans toward the newest units. The game is more forgiving to patient players than it was, and that is the direction the Freedom meter rewards.",
+       "text": "Your account, pity and guarantee are where you left them. The story waits for you, and you can do it in any order your progress allows. Since 2024 the game has added loss protection on the character banner, a one-point weapon path, a higher Resin cap and, from 2026, a free limited 5-star every anniversary. What has not changed is the core: characters are sold as random draws, the best events are on a timer, and endgame leans toward the newest units. The game is more forgiving to patient players than it was, and that is the direction the Compass rewards.",
        "decorations": []
       }
      }

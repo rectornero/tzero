@@ -1,5 +1,5 @@
 # Builds the next-gen pages (Nero's writs 12, 13, 25, 27, 29; Nov 2026):
-#   next-gen.html (the standard, heart board, Freedom meter method and readings, help), partners.html,
+#   next-gen.html (the standard, heart board, Compass readings, help), compass.html (the Compass method), partners.html,
 #   timeline.html, road-to-next-gen.html, design-studies.html.
 # Head, header and footer come from games.html, so a later nav or footer sweep is picked up by re-running:
 #   python3 tools/nextgen/build.py && python3 tools/nextgen/pages.py
@@ -75,7 +75,7 @@ TABLE = [('Pulls', 'Bought with money, random', 'Earned by playing'), ('What you
 def nextgen():
     b = hero('TZERØ · Artache Creative Studio · a standard in the making', 'Next-gen <span>gacha</span>',
              '“A gacha that supports challenges, but doesn’t rely on unchangeable regret. Freedom over constraints.” — Nero',
-             [('The principles', '#principles'), ('Freedom meter', '#meter'), ('Help', '#help'), ('Work with us', '/partners')])
+             [('The principles', '#principles'), ('The Compass', '#meter'), ('Help', '#help'), ('Work with us', '/partners')])
     b += '<div class="shore"><div class="wrap ng-wrap">\n'
     b += ('<section class="ng-sec ng-stance" id="stance"><h2>Beyond, not against</h2>'
           '<p class="ng-lead">TZERØ and Artache make next-gen gacha, from inside the genre. We keep what gacha does well: the art, the animation, '
@@ -103,32 +103,13 @@ def nextgen():
     for r in TABLE:
         b += '<tr><th>' + E(r[0]) + '</th><td>' + E(r[1]) + '</td><td>' + E(r[2]) + '</td></tr>'
     b += '</tbody></table></div><p class="ng-note">“Old-gen” is the word for the model, not for the people who make or play these games. Everywhere else on the journal we say “classic gacha”.</p></section>\n'
-    # Freedom meter
-    games = [(k, g) for k, g in NG['games'].items() if g.get('meter') and not k.startswith('_')]
-    games.sort(key=lambda kg: -kg[1]['meter']['score'])
-    b += ('<section class="ng-sec" id="meter"><h2>The Freedom meter <small>2026 readings · draft</small></h2>'
-          '<p class="ng-lead">Every game on the journal gets a 2026 reading: how free it leaves you, measured on public facts, not on taste. '
-          'A high reading doesn’t mean a game is better, and a low one doesn’t mean it’s bad. It reads the business model, not the art.</p>'
-          '<div class="ng-cols"><div><h3>How we read a game</h3><ol class="ng-crit">')
-    for c in NG['criteria']:
-        b += '<li><b>' + E(c['name']) + '</b> <span>' + str(c['weight']) + ' points</span></li>'
-    b += ('</ol></div><div><h3>The rules we keep</h3><ul class="ng-rules">'
-          '<li>Each criterion is scored 0 to 5 from facts: shop prices, published odds and pity, event rules, patch notes, official notices, and reliable press.</li>'
-          '<li>Score × weight, summed: 100 is a game that leaves you completely free.</li>'
-          '<li>Every reading lists its sources on the game’s page, and says how sure we are: <b>A</b> checked on official pages and in play, <b>B</b> official notices and reliable press, <b>C</b> press and community reports still to confirm.</li>'
-          '<li>A reading is dated and tied to a version. Games change; so will the reading.</li>'
-          '<li>We never score our own games. Someone else should.</li>'
-          '<li>No studio can pay to change a reading. Studios can send us facts, and we correct mistakes in the open.</li>'
-          '</ul></div></div>'
-          '<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Reading</th><th>Sure</th><th>Status</th></tr></thead><tbody>')
-    for k, g in games:
-        m = g['meter']
-        st = m.get('status', '')
-        st = 'ended' if st.startswith('ended') else ('ending' if st.startswith('announced-end') else 'live')
-        b += ('<tr><th><a href="/games/' + E(k) + '">' + E(g['name']) + '</a></th><td><span class="ng-bar" style="--v:' + str(m['score']) + '"></span><b>' + str(m['score']) + '</b></td>'
-              '<td>' + E(m['confidence']) + '</td><td>' + st + '</td></tr>')
-    b += ('</tbody></table></div><p class="ng-note">Readings of November 2026, drafts waiting for Nero’s review. '
-          'No game we cover keeps all six principles yet; several come close on single points, and those are named on each game’s page.</p></section>\n')
+    # The Compass (Nero, 3 Dec 2026) replaces the nine-criteria Freedom meter; the full method is its own page, /compass
+    b += ('<section class="ng-sec" id="meter"><h2>The Compass <small>how we read games · method 0.1, draft</small></h2>'
+          '<p class="ng-lead">Every game on the journal gets three things, kept apart on purpose: <b>Fun</b>, Nero’s own signed stars; '
+          '<b>Freedom</b>, measured from public facts, 0 to 100 with a likely range; and <b>Price</b>, what you pay for what you want. '
+          'A high Freedom number doesn’t mean a game is better, and a low one doesn’t mean it’s bad: it reads the business model, not the art.</p>'
+          + readings_table() +
+          '<p class="ng-more"><a href="/compass">How the Compass works, measure by measure →</a></p></section>\n')
     b += ('<section class="ng-sec ng-help" id="help"><h2>If a game is weighing on you</h2>'
           '<p>Gacha games can still be hard territory for some of us, and I’ve been there. If spending or time in a game worries you, you’re not alone, and it’s not a small thing.</p>'
           '<ul class="ng-rules"><li>Set a spending limit where you pay: your phone’s app store and your console account both have budget and purchase controls.</li>'
@@ -142,7 +123,75 @@ def nextgen():
           '<a href="/design-studies"><b>Design studies</b><span>Analyses, with 2026 afterwords</span></a>'
           '<a href="/timeline"><b>Timeline</b><span>How the journal got here</span></a></div></section>\n')
     b += '</div></div>'
-    page('next-gen', 'Next-gen gacha', 'What next-gen gacha means for TZERØ and Artache: six draft principles readers can heart, the Freedom meter method and its 2026 readings, and where to find help.', b, 'ng-standard')
+    page('next-gen', 'Next-gen gacha', 'What next-gen gacha means for TZERØ and Artache: six draft principles readers can heart, the Compass readings of every game, and where to find help.', b, 'ng-standard')
+
+# ---------- the Compass (/compass and the readings table on /next-gen) ----------
+CP = json.load(open(os.path.join(ROOT, 'assets/compass.json')))
+
+def readings_table():
+    rows = sorted(((k, g) for k, g in CP['games'].items() if g.get('index') is not None), key=lambda kg: (-kg[1]['index'], kg[0]))
+    out = ('<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Freedom</th><th>Likely range</th><th>Price</th></tr></thead><tbody>')
+    for k, g in rows:
+        name = GAMES['rooms'].get(k, {}).get('name', k)
+        out += ('<tr><th><a href="/games/' + E(k) + '#analysis">' + E(name) + '</a></th><td><span class="ng-bar" style="--v:' + str(g['index']) + '"></span><b>' + str(g['index']) + '</b></td>'
+                '<td>' + str(g['band'][0]) + '–' + str(g['band'][1]) + '</td><td>' + E(g['price']['big']) + '</td></tr>')
+    na = [GAMES['rooms'].get(k, {}).get('name', k) for k, g in CP['games'].items() if g.get('index') is None]
+    out += '</tbody></table></div>'
+    out += ('<p class="ng-note">Readings of ' + month(CP['method']['asOf']) + ', drafts Nero reviews before they count. Games whose ranges overlap are effectively tied, '
+            'so read the order loosely. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') + 'Fun stars appear on each game as Nero rates it.</p>')
+    return out
+
+def compass():
+    D = {d['key']: d for d in CP['dims']}
+    b = hero('TZERØ · how we read games · method 0.1, draft', 'The <span>Compass</span>',
+             'Three readings for every game, never merged into one grade: Fun, Freedom and Price. This page shows how each is made, so anyone can check it, argue with it, or borrow it.',
+             [('Three readings', '#three'), ('Freedom, measure by measure', '#freedom'), ('Not a judge', '#rules'), ('All readings', '#readings')])
+    b += '<div class="shore"><div class="wrap ng-wrap">\n'
+    b += ('<section class="ng-sec" id="three"><h2>Three readings, kept apart</h2>'
+          '<div class="ng-cols"><div><h3>Fun · Nero’s stars</h3><p>One to five stars, signed by Nero and openly personal. He rates a game after enough hours to mean it, answering seven questions taken from player-experience research '
+          '(mastery, freedom of choice, curiosity, immersion, meaning, friction and the overall feeling), and says when his stars differ from the store’s score. Live games stay “provisional” for a while and are re-dated after big updates.</p></div>'
+          '<div><h3>Freedom · measured</h3><p>How much room a game leaves your money, time and attention, from 0 to 100, with the range it likely sits in. Thirteen public facts in five dimensions, fixed goalposts, '
+          'and maths published below. It is TZERØ’s own contribution, and the one we put most care into.</p></div>'
+          '<div><h3>Price · plain</h3><p>What you pay for what you want, in euros. A full-price game says “€60, everything included”. A free gacha game says “Free to start” and what a wanted character costs on average, '
+          'or how many weeks of free play reach it. A free game that sells only cosmetics says so.</p></div></div>'
+          '<p>Why not one score? Because a game can be fun and unfree, or free and dull, and that trade-off is exactly what next-gen gacha is about. A single grade would hide it. '
+          'Beside these three, each game’s page describes <b>what it offers</b> in six checklists (meaning, growth, connection, expression, craft, access), as descriptions, not grades.</p></section>\n')
+    b += ('<section class="ng-sec" id="freedom"><h2>Freedom, measure by measure</h2>'
+          '<p class="ng-lead">The method follows the OECD and EU Joint Research Centre handbook for composite indicators. Weights follow the evidence: money matters most because paid randomness is the best-documented harm in games research.</p>')
+    for d in CP['dims']:
+        b += '<h3>' + E(d['name']) + ' <small>weight ' + str(d['weight']) + '</small></h3><p>' + E(d['blurb']) + '</p><div class="ng-table-wrap"><table class="ng-table"><thead><tr><th>Measure</th><th>What we count</th><th>Goalposts</th></tr></thead><tbody>'
+        for i in CP['indicators']:
+            if i['dim'] != d['key']: continue
+            b += '<tr><th>' + E(i['name']) + '</th><td>' + E(i['measure']) + '</td><td>' + E(i['goal']) + '</td></tr>'
+        b += '</tbody></table></div>'
+        if d['key'] == 'clarity':
+            b += '<p>The eight clarity checks and their weights (how many regulators and consumer bodies ask for each): ' + E('; '.join(c['name'] + ' ' + str(c['weight']) for c in CP['clarity'])) + '.</p>'
+    b += ('<h3>How the numbers combine</h3><ul class="ng-rules">'
+          '<li>Every measure is turned into 0–100 against fixed goalposts, never against the other games, so a reading can’t move just because another game changed. Money and waiting times use log curves: the first €70 matters more than the next.</li>'
+          '<li>Inside a dimension, measures are averaged. Across dimensions we use a weighted geometric mean, so one very low dimension can’t be bought back by the others.</li>'
+          '<li>A dimension needs at least two thirds of its measures; otherwise the game reads “not enough data”. We never fill gaps silently.</li>'
+          '<li>The likely range comes from 5,000 runs that let our estimates move within their ranges, the weights wobble around the published ones, and the combining rule change a quarter of the time. Games whose ranges overlap are effectively tied.</li>'
+          '<li>Gacha prices are worked out exactly from the published odds and pity (a Markov chain, not a simulation), at the best regular pack, without first-purchase bonuses. Where a euro price isn’t confirmed we use the identical dollar tier and say so.</li>'
+          '<li>Every measure says where it comes from: measured by us, from the publisher, worked out from the publisher’s numbers, reported by press or players, or our estimate.</li>'
+          '<li>On each game’s page you can set your own weights; the cards then show your number, marked “your weights”. It stays in your browser.</li></ul></section>\n')
+    b += ('<section class="ng-sec" id="rules"><h2>Not a judge</h2><p class="ng-lead">We measure; you decide. These are the rules we hold ourselves to.</p><ul class="ng-rules">'
+          '<li>We describe, we don’t command: no “avoid”, no “must”. Calm colours, no red alarms.</li>'
+          '<li>The three readings stay separate, and the scale leaves headroom: no game we cover reaches 100.</li>'
+          '<li>The method comes before the readings and changes in the open, with a dated change log.</li>'
+          '<li>Our own games are measured by the same rules once playable, and their readings are checked by someone outside the studio.</li>'
+          '<li>Studios can answer: send us facts and we publish corrections with a dated note. No studio can pay to change a reading.</li>'
+          '<li>The AI is part of the process, in the open: Claude, the studio’s AI, gathers public facts and runs the maths; Nero reviews every reading and signs the Fun stars himself.</li>'
+          '<li>Every claim carries its evidence level and its sources, listed on the game’s page.</li></ul></section>\n')
+    b += '<section class="ng-sec" id="readings"><h2>All readings</h2>' + readings_table() + '</section>\n'
+    b += ('<section class="ng-sec"><h2>Limits we know about</h2><ul class="ng-rules">'
+          '<li>Much of the research on harm is cross-sectional and self-reported, mostly from Western samples. We weigh it, we don’t overstate it.</li>'
+          '<li>Many inputs are still estimates: daily minutes, free income, how much content stays. We are measuring them game by game, and the ranges shrink as we do.</li>'
+          '<li>Community data (usage stats, free-income tallies) leans toward very engaged players.</li>'
+          '<li>This is method 0.1. A full study, with every source, is being prepared for publication.</li></ul>'
+          '<h3>Change log</h3><ul class="ng-rules"><li><b>' + month(CP['method']['asOf']) + ' · 0.1</b>: the Compass replaces the nine-criteria Freedom meter of November 2026. '
+          'Readings are lower for most gacha games because the price of a wanted character is now measured against the price of a full game.</li></ul></section>\n')
+    b += '</div></div>'
+    page('compass', 'The Compass', 'How TZERØ reads games: Fun (Nero’s stars), Freedom (measured, 0 to 100 with a likely range) and Price, kept apart. The method, every measure and every reading.', b, 'ng-standard ng-compass')
 
 # ---------- /partners ----------
 def partners():
@@ -159,7 +208,7 @@ def partners():
           '</section>\n')
     b += ('<section class="ng-sec" id="offer"><h2>What we can do together</h2><div class="ng-doors ng-offers">'
           '<div><b>Honest coverage</b><span>Reviews, first looks and long reads, written the way we write everything: what works, what doesn’t, and why.</span></div>'
-          '<div><b>A Freedom meter reading</b><span>A dated reading of your game on public facts. Send us facts and we correct mistakes in the open. You can’t buy a score.</span></div>'
+          '<div><b>A Compass reading</b><span>A dated reading of your game on public facts. Send us facts and we correct mistakes in the open. You can’t buy a score.</span></div>'
           '<div><b>Design conversations</b><span>We share how our own model works, with numbers. If you’re testing a fairer shop, selectors, reruns or open odds, we’d like to compare notes.</span></div>'
           '<div><b>Made-together pieces</b><span>Interviews, developer notes and behind-the-scenes articles about the changes you make for players.</span></div>'
           '<div><b>Crossovers</b><span>Small, careful collaborations with our own games, when both sides keep their values.</span></div>'
@@ -184,7 +233,7 @@ def partners():
           '<div class="ng-row"><button class="btn" type="submit">Send</button><small>Your note goes only to Nero. We keep what you write and nothing else: no cookie, no address of your device.</small></div>'
           '<p class="ng-msg" role="status"></p></form></section>\n')
     b += '</div></div>'
-    page('partners', 'Work with us', 'Artache and TZERØ are open for business with studios moving toward next-gen gacha: honest coverage, Freedom meter readings, design conversations and collaborations, always disclosed.', b, 'ng-partners')
+    page('partners', 'Work with us', 'Artache and TZERØ are open for business with studios moving toward next-gen gacha: honest coverage, Compass readings, design conversations and collaborations, always disclosed.', b, 'ng-partners')
 
 # ---------- /timeline ----------
 TIMELINE = [
@@ -237,7 +286,7 @@ def series(key, path, title, kicker, h1, sub, intro, desc, slot_html):
     page(path, title, desc, b, 'ng-serieslist')
 
 def build():
-    nextgen(); partners(); timeline()
+    nextgen(); compass(); partners(); timeline()
     series('road', 'road-to-next-gen', 'The road to next-gen', 'TZERØ · a reading path, in order', 'The road to <span>next-gen</span>',
            'My essays from the gacha years, in the order I wrote them: from careful spending, to quitting, to making peace.',
            '<p class="ng-lead">Making peace with the past means healing: getting back energy, understanding and connections, and the strength to push forward. '
@@ -251,4 +300,4 @@ def build():
            slot('ng-studies-desk', 'Picture for /design-studies: a tidy desk by a sunny window with a notebook of hand-drawn charts and a single capsule toy used as a paperweight; calm, TZERØ palette, no text.', '21/9'))
 
 if __name__ == '__main__':
-    build(); print('pages: next-gen, partners, timeline, road-to-next-gen, design-studies')
+    build(); print('pages: next-gen, compass, partners, timeline, road-to-next-gen, design-studies')

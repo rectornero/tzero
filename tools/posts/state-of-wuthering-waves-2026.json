@@ -13,17 +13,7 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 6,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/state-2026/wuthering-waves.webp",
-    "width": 1672,
-    "height": 941
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
+ "media": {},
  "seoData": {
   "tags": [
    {
@@ -73,7 +63,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Wuthering Waves in November 2026. Freedom meter: 47/100, confidence C, a draft reading Nero reviews. ",
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Wuthering Waves in November 2026. Compass Freedom index: 38/100 (likely 33–47), a draft reading Nero reviews. ",
        "decorations": [
         {
          "type": "ITALIC",
@@ -97,7 +87,7 @@
          "type": "LINK",
          "linkData": {
           "link": {
-           "url": "/next-gen#meter",
+           "url": "/compass",
            "target": "BLANK"
           }
          }
@@ -158,12 +148,10 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/state-2026/wuthering-waves.webp"
-      },
-      "width": 1672,
-      "height": 941
+       "url": "slot:state-wuthering-waves"
+      }
      },
-     "altText": "key scene for \"The state of Wuthering Waves in 2026\""
+     "altText": "Picture slot: key scene for \"The state of Wuthering Waves in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
     }
    },
    {
@@ -293,7 +281,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Measured on the TZERØ Freedom meter, Wuthering Waves scores 47 out of 100, with confidence C because many of the numbers come from community guides rather than official pages. Several of its choices are ones a next-gen design would keep.",
+       "text": "Measured on the TZERØ Compass, Wuthering Waves scores 38 out of 100, likely between 33 and 47, because many of the numbers come from community guides rather than official pages. Several of its choices are ones a next-gen design would keep.",
        "decorations": []
       }
      }

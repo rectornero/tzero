@@ -16,7 +16,7 @@ Spending has cooled since the first year. AppMagic put first-year revenue at abo
 
 ## What it does well
 
-On our Freedom meter, Pocket scores 64 out of 100, with B confidence. Its strengths are real.
+On our Compass, Pocket scores 57 out of 100, likely between 50 and 64. Its strengths are real.
 
 **Odds and pity, in the open.** Offering rates are shown in the game, and Pack Points give every card a known ceiling. Each pack you open gives 5 points. A four-diamond ex card costs 500 points, so you never need more than 100 packs of that set to choose one; a Crown Rare costs 2,500 points [3][4]. This is the clearest part of the design: randomness with a hard, visible end.
 

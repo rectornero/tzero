@@ -20,12 +20,13 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
   let md = fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, '');
   md = md.replace(/^# .*\n+/, '');
   // keep the reading in the text equal to the built reading
-  md = md.replace(/(reading for [^.]*? is )\d+( out of 100, confidence )[ABC]/, `$1${m.score}$2${m.confidence}`)
-         .replace(/(\bis )\d+( out of 100, confidence )[ABC]/, `$1${m.score}$2${m.confidence}`);
+  // the Compass index and its likely range (tools/compass/build.py), so the text always equals the built reading
+  const band = m.band ? `, likely between ${m.band[0]} and ${m.band[1]}` : '';
+  md = md.replace(/\b\d+ out of 100, likely between \d+ and \d+/g, `${m.score} out of 100${band}`);
   const intro = md.split(/\n\n/)[0].replace(/\[\d+\]/g, '').replace(/\*\*/g, '').trim();
   const head = [
     '**STATE OF THE GAME · 2026**',
-    `*Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of ${name} in ${asOf(m.asOf)}. Freedom meter: ${m.score}/100, confidence ${m.confidence}, a draft reading Nero reviews. [How we read games](/next-gen#meter) · [${name} on TZERØ](/games/${key})*`,
+    `*Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of ${name} in ${asOf(m.asOf)}. Compass Freedom index: ${m.score}/100${m.band ? ' (likely ' + m.band[0] + '–' + m.band[1] + ')' : ''}, a draft reading Nero reviews. [How we read games](/compass) · [${name} on TZERØ](/games/${key})*`,
     KEEP_ENDED[key] ? `**${KEEP_ENDED[key]}**` : '',
     `![Picture slot: key scene for "The state of ${name} in 2026". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo.](slot:state-${key})`,
   ].filter(Boolean).join('\n\n');

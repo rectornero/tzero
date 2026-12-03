@@ -13,17 +13,7 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 6,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/state-2026/girls-frontline-2.webp",
-    "width": 1672,
-    "height": 941
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
+ "media": {},
  "seoData": {
   "tags": [
    {
@@ -73,7 +63,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Girls' Frontline 2: Exilium in November 2026. Freedom meter: 54/100, confidence B, a draft reading Nero reviews. ",
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Girls' Frontline 2: Exilium in November 2026. Compass Freedom index: 44/100 (likely 34–50), a draft reading Nero reviews. ",
        "decorations": [
         {
          "type": "ITALIC",
@@ -97,7 +87,7 @@
          "type": "LINK",
          "linkData": {
           "link": {
-           "url": "/next-gen#meter",
+           "url": "/compass",
            "target": "BLANK"
           }
          }
@@ -158,12 +148,10 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/state-2026/girls-frontline-2.webp"
-      },
-      "width": 1672,
-      "height": 941
+       "url": "slot:state-girls-frontline-2"
+      }
      },
-     "altText": "key scene for \"The state of Girls' Frontline 2: Exilium in 2026\""
+     "altText": "Picture slot: key scene for \"The state of Girls' Frontline 2: Exilium in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
     }
    },
    {
@@ -175,7 +163,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Girls' Frontline 2: Exilium launched worldwide on 3 December 2024 and has just celebrated its second anniversary. It is a turn-based tactics game with squads moving on a grid, and it has a reputation for being generous with free currency. It also had a rough year in public relations. On the TZERØ Freedom meter it reads 54 out of 100, with confidence B: most numbers come from official listings or well-known guides, a few from community sheets.",
+       "text": "Girls' Frontline 2: Exilium launched worldwide on 3 December 2024 and has just celebrated its second anniversary. It is a turn-based tactics game with squads moving on a grid, and it has a reputation for being generous with free currency. It also had a rough year in public relations. On the TZERØ Compass it reads 44 out of 100, likely between 34 and 50: most numbers come from official listings or well-known guides, a few from community sheets.",
        "decorations": []
       }
      }

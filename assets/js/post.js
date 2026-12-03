@@ -169,7 +169,8 @@
     box.append(head, el('h3', '', t.title), ...para(t.body));
     if (t.meter) {
       const m = el('a', 'tn-meter'); m.href = t.meter.href;
-      m.append(el('b', '', t.meter.score + '/100'), document.createTextNode(' Freedom meter, 2026 reading · how we measure it →'));
+      // the Compass Freedom index (Dec 2026) and its likely range; older frozen notes carry no band
+      m.append(el('b', '', t.meter.score + '/100'), document.createTextNode(' Freedom' + (t.meter.band ? ' (likely ' + t.meter.band[0] + '–' + t.meter.band[1] + ')' : '') + ', the Compass reading · see the analysis →'));
       box.append(m);
     }
     const sign = el('p', 'tn-sign', '— Nero');

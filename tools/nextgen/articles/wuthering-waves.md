@@ -14,7 +14,7 @@ The second anniversary, in Version 3.3 on 30 April 2026, handed out about 40 fre
 
 ## What it does well
 
-Measured on the TZERØ Freedom meter, Wuthering Waves scores 47 out of 100, with confidence C because many of the numbers come from community guides rather than official pages. Several of its choices are ones a next-gen design would keep.
+Measured on the TZERØ Compass, Wuthering Waves scores 38 out of 100, likely between 33 and 47, because many of the numbers come from community guides rather than official pages. Several of its choices are ones a next-gen design would keep.
 
 The weapon side is fairer than the genre norm. On the featured weapon banner, the first 5-star weapon you pull is always the featured one, with no coin flip, and on the standard weapon banner you choose your target [4][5]. That matters for **Odds and pity, in the open**, where the game scores 3 of 5.
 

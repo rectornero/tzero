@@ -1,6 +1,6 @@
 # The state of Ash Echoes in 2026
 
-If you played Ash Echoes and drifted away, the most important news is simple: the global version is gone. Neocraft announced on 6 May 2026 that the real-time tactics RPG would end its global service, and the servers closed on 18 June 2026, less than two years after the November 2024 launch [8][9][16]. This article looks at what the game did, what it did well, and what its ending says about the limits of the model. Its TZERØ Freedom meter reading is 47 out of 100, confidence C, measured on its last live months. Several numbers could not be confirmed and are marked as estimates on the meter page.
+If you played Ash Echoes and drifted away, the most important news is simple: the global version is gone. Neocraft announced on 6 May 2026 that the real-time tactics RPG would end its global service, and the servers closed on 18 June 2026, less than two years after the November 2024 launch [8][9][16]. This article looks at what the game did, what it did well, and what its ending says about the limits of the model. Its TZERØ Compass reading is 35 out of 100, likely between 30 and 44, measured on its last live months. Several numbers could not be confirmed and are marked as estimates on the game's page.
 
 ## What changed since 2024
 

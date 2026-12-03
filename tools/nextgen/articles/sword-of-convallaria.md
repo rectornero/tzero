@@ -1,6 +1,6 @@
 # The state of Sword of Convallaria in 2026
 
-Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the habits that made it stand out among gacha titles. It also keeps the limits that come with any game whose units are sold through random pulls. Here is a calm look at both, measured against the TZERØ Freedom meter (53 out of 100, confidence C, because several numbers rest on community guides).
+Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the habits that made it stand out among gacha titles. It also keeps the limits that come with any game whose units are sold through random pulls. Here is a calm look at both, measured against the TZERØ Compass (39 out of 100, likely between 33 and 48, because several numbers rest on community guides).
 
 ## What changed since 2024
 
@@ -12,7 +12,7 @@ On the business side, XD does not publish revenue for the game. Its 2025 annual 
 
 ## What it does well
 
-The strongest point is what happens to regular units after their debut. Guides describe the Standard banner as holding all Legendary units, and older units come back on two-unit "Destined" banners [1]. That matters for the meter's **No clock on what you love** criterion: missing a debut is not the end of the road for most characters.
+The strongest point is what happens to regular units after their debut. Guides describe the Standard banner as holding all Legendary units, and older units come back on two-unit "Destined" banners [1]. That matters for the Compass's **Permanence** dimension: missing a debut is not the end of the road for most characters.
 
 Pity is also friendlier than average in one specific way. A Legendary is guaranteed by pull 100 on any banner, and the featured unit is guaranteed by pull 180. That featured counter only resets when you actually get the featured unit, and it carries over to the next featured banner [1][2]. Under **Odds and pity, in the open**, a counter that never quietly resets is a real strength.
 
@@ -28,7 +28,7 @@ Collaborations are the one place where the clock comes back. Delicious in Dungeo
 
 On the **Free path**, community estimates put steady free income at roughly 50 to 80 pulls a month [4], which means two and a half to three months of free play to be sure of one featured unit. That is close to the genre norm, not ahead of it.
 
-We could not find solid figures for **Power creep and meta pressure**, **Daily obligation** or **Safeguards**, so those sit at the middle or at the norm, and we say so on the meter page.
+We could not find solid figures for **Power creep and meta pressure**, **Daily obligation** or **Safeguards**, so those are marked as estimates with wide ranges on the game's page.
 
 ## What a returning player should know
 

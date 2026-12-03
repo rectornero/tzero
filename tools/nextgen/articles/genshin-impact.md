@@ -1,6 +1,6 @@
 # The state of Genshin Impact in 2026
 
-Six years after launch, Genshin Impact has reached the place it promised from the start: Snezhnaya, the seventh and last nation of Teyvat. If you stopped playing somewhere around Fontaine or Natlan, the game you would come back to is bigger, a little more generous, and still built on the same paid Wish system. This piece walks through what changed, what Genshin does well, and where it still limits players, using the nine criteria of the TZERØ Freedom meter. Its reading for Genshin is 47 out of 100, confidence B.
+Six years after launch, Genshin Impact has reached the place it promised from the start: Snezhnaya, the seventh and last nation of Teyvat. If you stopped playing somewhere around Fontaine or Natlan, the game you would come back to is bigger, a little more generous, and still built on the same paid Wish system. This piece walks through what changed, what Genshin does well, and where it still limits players, using the TZERØ Compass, which measures freedom in five dimensions. Its reading for Genshin is 37 out of 100, likely between 30 and 45.
 
 ## What changed since 2024
 
@@ -36,4 +36,4 @@ The free path has improved. A player who clears events and endgame can expect ar
 
 ## What a returning player should know
 
-Your account, pity and guarantee are where you left them. The story waits for you, and you can do it in any order your progress allows. Since 2024 the game has added loss protection on the character banner, a one-point weapon path, a higher Resin cap and, from 2026, a free limited 5-star every anniversary. What has not changed is the core: characters are sold as random draws, the best events are on a timer, and endgame leans toward the newest units. The game is more forgiving to patient players than it was, and that is the direction the Freedom meter rewards.
+Your account, pity and guarantee are where you left them. The story waits for you, and you can do it in any order your progress allows. Since 2024 the game has added loss protection on the character banner, a one-point weapon path, a higher Resin cap and, from 2026, a free limited 5-star every anniversary. What has not changed is the core: characters are sold as random draws, the best events are on a timer, and endgame leans toward the newest units. The game is more forgiving to patient players than it was, and that is the direction the Compass rewards.
