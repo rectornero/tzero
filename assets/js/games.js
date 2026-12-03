@@ -1,6 +1,6 @@
 /* Games (/games and /games/<key>): one room per game, sorted by genre (Nero's desk answers, 29 Nov 2026).
-   Data: /assets/games.json (tools/build-games.mjs) and, when it exists, /assets/nextgen.json from the next-gen
-   reorg (notes, Freedom meter readings, calmer titles, kinds and version stamps; its values win).
+   Data: /assets/games.json (tools/build-games.mjs), /assets/nextgen.json from the next-gen reorg (notes, calmer titles,
+   kinds and version stamps; its values win) and /assets/compass.json + /assets/compass/<key>.json (the Compass readings).
    Static files only: no function, no database. Built with createElement/textContent. */
 (() => {
   const $ = id => document.getElementById(id);
@@ -15,7 +15,8 @@
   const years = y => !y ? 'No articles yet' : y[0] === y[1] ? String(y[0]) : y[0] + '–' + y[1];
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
-  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json')]).then(([G, N]) => {
+  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json'), get('/assets/compass.json')]).then(([G, N, CP]) => {
+    if (CP && CP.games) C = CP;
     if (!G) { root.replaceChildren(el('p', 'post-status', "The Games shelf didn't load. Try again in a moment.")); return }
     N = N || {};
     const NG = N.games || {}, NP = N.posts || {};
@@ -42,47 +43,64 @@
   }
   // Genre look (Nero, 2 Dec 2026): each genre has a colour and a GPT-drawn emblem (games.json genres, /assets/img/genres/)
   const emblem = (g, cls) => { const i = el('img', cls || 'gm-emblem'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.decoding = 'async'; i.onerror = () => i.remove(); return i };
-  // The Freedom meter shows its score alone: the radar was pretty but hard to read (Nero, round 5), and stars are for fun,
-  // not freedom; the method itself is being reworked in its own thread. The game's page lists the nine criteria.
-  function meter(r, ng, big) {
-    const m = ng.meter, box = el('div', 'gm-meter' + (big ? ' big' : ''));
-    if (big) box.id = 'meter'; // "Then and now" notes on old articles link to /games/<key>#meter
-    box.append(el('span', 'gm-label', 'Freedom meter' + (big && m && m.asOf ? ' · ' + month(m.asOf) : '')));
-    if (m && m.score != null) {
-      const sc = el('span', 'gm-score'); sc.append(el('b', '', String(m.score)), el('small', '', '/100'));
-      box.append(sc);
-      if (big) {
-        if (m.version) box.append(el('p', 'gm-ver', 'Read on version ' + m.version));
-        if (m.good) { const p = el('p', 'gm-good'); p.append(el('b', '', 'What it does right. '), m.good); box.append(p) }
-        if (m.gap) { const p = el('p', 'gm-gap'); p.append(el('b', '', 'What keeps it from next-gen. '), m.gap); box.append(p) }
-        // the nine criteria, each with its score out of 5 and the numbers behind it
-        if (m.criteria && m.criteria.length) {
-          const ol = el('ol', 'gm-crit');
-          m.criteria.forEach(c => {
-            const li = el('li'), head = el('div', 'gm-crit-h');
-            const dots = el('span', 'gm-dots'); dots.setAttribute('aria-label', c.score + ' out of 5');
-            for (let i = 1; i <= 5; i++) dots.append(el('i', i <= c.score ? 'on' : ''));
-            head.append(el('span', 'gm-crit-n', c.name), dots, el('small', '', c.score + '/5' + (c.weight ? ' · weight ' + c.weight : '')));
-            li.append(head);
-            if (c.data) { const d = el('details'); d.append(el('summary', '', 'The numbers'), el('p', '', c.data + (c.src && c.src.length ? ' [' + c.src.join(', ') + ']' : ''))); li.append(d) }
-            ol.append(li);
-          });
-          box.append(ol);
-        }
-        if (m.method) box.append(el('p', 'gm-method', m.method));
-        const foot = el('p', 'gm-mfoot');
-        if (m.confidenceText) foot.append(el('span', '', m.confidenceText + ' '));
-        if (m.methodHref) foot.append(a(m.methodHref, '', 'How we read games →'));
-        if (foot.childNodes.length) box.append(foot);
-        if (m.sources && m.sources.length) {
-          const d = el('details', 'gm-sources'); d.append(el('summary', '', 'Sources (' + m.sources.length + ')'));
-          const ul = el('ol'); m.sources.forEach(s => { const li = el('li'); if (s.id) li.value = s.id; const t = (s.title || s.url || String(s)) + (s.publisher ? ' · ' + s.publisher : '') + (s.date ? ', ' + s.date : ''); if (s.url && /^https:\/\//.test(s.url)) li.append(a(s.url, '', t)); else li.textContent = t; ul.append(li) });
-          d.append(ul); box.append(d);
-        }
-        if (m.draft) box.append(el('p', 'gm-draft', 'Draft reading: Nero confirms it before it counts.'));
-      }
-    } else box.append(el('span', 'gm-pending', r.ours ? 'We measure our own games by the same rules' : '2026 reading in progress'));
-    return box;
+  // ---- The TZERØ Compass (Nero, 2-3 Dec 2026): Fun stars (Nero's own), Freedom (measured, 0-100 with its range) and Price,
+  // never merged into one grade. Cards show those three; each room's Analysis section shows everything behind them.
+  // Data: /assets/compass.json (small, for the cards) and /assets/compass/<key>.json (one room's full reading), built by
+  // tools/compass/build.py. Method: /compass. Readers can weigh the five Freedom dimensions their own way (kept in this browser).
+  const SVG = 'http://www.w3.org/2000/svg';
+  const svg = (tag, at) => { const e = document.createElementNS(SVG, tag); for (const k in at) e.setAttribute(k, at[k]); return e };
+  const WKEY = 'tz-compass-weights';
+  const myWeights = () => { try { const w = JSON.parse(localStorage.getItem(WKEY) || 'null'); return w && typeof w === 'object' ? w : null } catch (e) { return null } };
+  const saveWeights = w => { try { w ? localStorage.setItem(WKEY, JSON.stringify(w)) : localStorage.removeItem(WKEY) } catch (e) {} };
+  // the published rule: weighted geometric mean of the five dimensions (floor 1), so a very low one can't be bought back
+  const combine = (dims, w) => {
+    if (!dims) return null; let tw = 0, s = 0;
+    for (const k in w) { if (dims[k] == null) return null; tw += +w[k] || 0 }
+    if (!tw) return null;
+    for (const k in w) s += (+w[k] || 0) / tw * Math.log(Math.max(1, dims[k]));
+    return Math.round(Math.exp(s));
+  };
+  let C = { dims: [], games: {} };
+  const pubWeights = () => Object.fromEntries(C.dims.map(d => [d.key, d.weight]));
+  // the reading a reader sees: the published one, or theirs when they set their own weights
+  const freedom = cg => {
+    if (!cg || cg.index == null) return null;
+    const w = myWeights(); const mine = w ? combine(cg.dims, w) : null;
+    return mine != null && mine !== cg.index ? { v: mine, mine: true, band: cg.band } : { v: cg.index, band: cg.band };
+  };
+  // the Freedom seal: a compass whose needle points further north the freer the game (a data mark, not a picture)
+  function seal(v, big) {
+    const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-seal' + (big ? ' big' : ''), 'aria-hidden': 'true' });
+    s.append(svg('circle', { cx: 50, cy: 50, r: 46, class: 'cp-seal-o' }), svg('circle', { cx: 50, cy: 50, r: 38, class: 'cp-seal-r' }));
+    const n = svg('text', { x: 50, y: 17, 'text-anchor': 'middle', class: 'cp-seal-n' }); n.textContent = 'N'; s.append(n);
+    if (v != null) {
+      const a = (-90 + (100 - v) / 100 * 180) * Math.PI / 180, c = Math.cos(a), si = Math.sin(a), q = Math.PI / 2;
+      const pt = (r, t) => (50 + r * Math.cos(t)).toFixed(1) + ',' + (50 + r * Math.sin(t)).toFixed(1);
+      s.append(svg('polygon', { points: [(50 + 40 * c).toFixed(1) + ',' + (50 + 40 * si).toFixed(1), pt(5, a + q), (50 - 10 * c).toFixed(1) + ',' + (50 - 10 * si).toFixed(1), pt(5, a - q)].join(' '), class: 'cp-needle' }));
+    }
+    s.append(svg('circle', { cx: 50, cy: 50, r: 13, class: 'cp-seal-c' }));
+    const t = svg('text', { x: 50, y: 55, 'text-anchor': 'middle', class: 'cp-seal-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
+    return s;
+  }
+  const starIcon = () => { const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-star', 'aria-hidden': 'true' }); s.append(svg('path', { d: 'M50 4 L62 36 L96 37 L69 58 L79 92 L50 72 L21 92 L31 58 L4 37 L38 36 Z' })); return s };
+  // the three objects: a star sticker (Fun), the compass seal (Freedom) and a shop tag (Price)
+  function three(r, cg, big) {
+    const row = el('div', 'cp-three' + (big ? ' big' : ''));
+    const fun = el('div', 'cp-obj cp-fun'); fun.append(el('span', 'cp-k', 'Fun'));
+    if (cg && cg.fun && cg.fun.stars) {
+      const st = el('span', 'cp-sticker'); st.append(starIcon(), el('b', '', String(cg.fun.stars))); fun.append(st, el('small', '', 'Nero, of 5'));
+      fun.title = 'Fun: Nero gives it ' + cg.fun.stars + ' of 5 (his own taste)';
+    } else { fun.classList.add('none'); fun.append(el('span', 'cp-sticker none', '–'), el('small', '', r.ours ? 'not for us to say' : 'not rated yet')) }
+    const fr = el('div', 'cp-obj cp-free'); fr.append(el('span', 'cp-k', 'Freedom'));
+    const f = freedom(cg); fr.append(seal(f ? f.v : null, big));
+    fr.append(el('small', '', f ? (f.mine ? 'your weights' : f.band ? f.band[0] + '–' + f.band[1] : 'of 100') : r.ours ? 'same rules, later' : cg ? 'not enough data' : 'reading soon'));
+    fr.title = f ? 'Freedom ' + f.v + ' of 100' + (f.band ? ', likely between ' + f.band[0] + ' and ' + f.band[1] : '') + (f.mine ? ' (with your weights)' : '') : 'Freedom: no reading yet';
+    const pr = el('div', 'cp-obj cp-price'); pr.append(el('span', 'cp-k', 'Price'));
+    const tag = el('span', 'cp-tag');
+    if (cg && cg.price) tag.append(el('b', '', cg.price.big), el('small', '', cg.price.small)); else tag.append(el('b', '', '?'), el('small', '', r.ours ? 'when it ships' : 'checking'));
+    pr.append(tag);
+    row.append(fun, fr, pr);
+    return row;
   }
 
   function card(r, ng, g) {
@@ -101,17 +119,135 @@
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
     top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
     body.append(top);
-    // three stats on the card (Nero, 2 Dec 2026: "a list of three stats"); the full readings go to the game's Analysis section
-    // once the new rating model lands. Fun stars join only when Nero has rated a game: no empty stars.
-    const st = el('dl', 'gm-stat3'), stat = (k, v, small) => { const d = el('div'); const dd = el('dd'); dd.append(v); if (small) dd.append(el('small', '', small)); d.append(el('dt', '', k), dd); st.append(d) };
-    const m = ng.meter;
-    if (m && m.score != null) stat('Freedom', String(m.score), '/100'); else stat('Freedom', r.ours ? 'ours' : 'soon');
-    stat('Articles', String(r.count || 0));
-    stat('Years', !r.years ? 'new' : r.years[0] === r.years[1] ? String(r.years[0]) : r.years[0] + '–' + String(r.years[1]).slice(2));
-    body.append(st);
+    // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
+    body.append(three(r, C.games[r.key]));
     if (r.take) body.append(el('p', 'gm-take', r.take));
     c.append(body);
     return c;
+  }
+
+  // the room's side panel: the same three objects, bigger, and the way into the Analysis ("Then and now" notes link to #meter)
+  function compassPanel(r, cg) {
+    const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
+    box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
+    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we read games →')); box.append(f);
+    return box;
+  }
+  const EV = { measured: 'measured', publisher: 'publisher', computed: 'worked out', reported: 'reported', estimated: 'estimate' };
+  function bar(v, cls) { const b = el('span', 'cp-bar' + (cls ? ' ' + cls : '')); b.style.setProperty('--v', v == null ? 0 : v); if (v == null) b.classList.add('na'); return b }
+  // the whole reading, from /assets/compass/<key>.json: Fun, Freedom (five dimensions, thirteen measures, your weights), Price,
+  // what it offers, and how the reading was made. Descriptive words only: it measures a business model, not the game's worth.
+  function fillAnalysis(box, r) {
+    const head = el('div', 'cp-ahead');
+    head.append(el('span', 'gm-label', 'Analysis · the TZERØ Compass'), el('h2', '', 'How ' + r.name + ' treats your money, time and attention'));
+    const you = el('p', 'cp-you'); you.append('These are measurements and one person\'s taste, kept apart on purpose, not a verdict on the game or on the people who play it. Weigh them your way. ', a('/compass', '', 'How the Compass works →'));
+    head.append(you); box.append(head);
+    if (r.ours) { box.append(el('p', 'cp-none', 'Our own games are measured by the same rules once they are playable, and their readings are checked by someone outside the studio.')); return }
+    const wait = el('p', 'post-status', 'Opening the analysis…'); box.append(wait);
+    get('/assets/compass/' + encodeURIComponent(r.key) + '.json').then(d => {
+      if (!d) { wait.textContent = 'No reading for this game yet: it is in progress.'; return }
+      wait.remove();
+      const stamp = el('p', 'cp-stamp', 'Read on ' + (d.version ? 'version ' + d.version : 'the current version') + ' · ' + month(d.asOf) + ' · method ' + ((C.method && C.method.version) || '0.1') + (d.draft ? ' · draft: Nero reviews it before it counts' : ''));
+      box.append(stamp);
+      if (d.ended) box.append(el('p', 'cp-ended', d.ended));
+      const grid = el('div', 'cp-grid');
+      // Fun
+      const fun = el('section', 'cp-card cp-funbox'); fun.append(el('h3', '', 'Fun'), el('p', 'cp-what', 'Nero\'s own stars, signed and personal: how much he enjoys it, with the hours behind them.'));
+      if (d.fun && d.fun.stars) {
+        const s = el('p', 'cp-stars'); s.setAttribute('aria-label', d.fun.stars + ' of 5 stars');
+        for (let i = 1; i <= 5; i++) s.append(el('span', i <= d.fun.stars ? 'on' : '', '★'));
+        fun.append(s);
+        if (d.fun.hours || d.fun.date) fun.append(el('small', 'cp-sub', [d.fun.hours ? d.fun.hours + ' hours played' : '', d.fun.date ? month(d.fun.date) : ''].filter(Boolean).join(' · ')));
+        if (d.fun.note) fun.append(el('p', '', d.fun.note));
+      } else fun.append(el('p', 'cp-none', 'Not rated yet. Stars appear only after Nero has played enough to sign them.'));
+      // Price
+      const pr = el('section', 'cp-card cp-pricebox'); pr.append(el('h3', '', 'Price'));
+      const tg = el('p', 'cp-tag big'); tg.append(el('b', '', d.price.big), el('small', '', d.price.small)); pr.append(tg);
+      const pl = el('ul', 'cp-plist');
+      const pi = (label, i) => { const x = d.ind[i]; if (!x || x.raw == null || x.score == null) return; const li = el('li'); li.append(el('span', '', label), el('b', '', x.raw)); if (x.range && x.range.length) li.append(el('small', '', 'range ' + x.range.join(' to '))); pl.append(li) };
+      if (d.kind === 'gacha') { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
+      else { pi('Price of what you want', 'M2'); pi('Everything, all in', 'M3') }
+      if (pl.childNodes.length) pr.append(pl);
+      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Weeks of free play" is how long the free income of a player who logs in takes to reach the same unit.'));
+      grid.append(fun, pr);
+      box.append(grid);
+      // Freedom
+      const fr = el('section', 'cp-card cp-freebox');
+      fr.append(el('h3', '', 'Freedom'), el('p', 'cp-what', 'How much room the game leaves you, measured on public facts in five dimensions. 100 is a game that asks nothing of your wallet or your calendar.'));
+      if (d.index == null) fr.append(el('p', 'cp-none', 'Not enough data yet: a dimension needs at least two thirds of its measures before we combine anything. We never fill gaps silently.'));
+      else {
+        const top = el('div', 'cp-ftop'); top.append(seal(d.index, true));
+        const tx = el('div'); tx.append(el('p', 'cp-big', d.index + ' of 100'));
+        if (d.band) {
+          tx.append(el('p', 'cp-sub', 'Likely between ' + d.band[0] + ' and ' + d.band[1] + ', once our estimates and the weights are allowed to vary (5,000 runs). Games whose ranges overlap are effectively tied.'));
+          const rng = el('div', 'cp-range'); rng.setAttribute('aria-hidden', 'true'); const in_ = el('i'); in_.style.left = d.band[0] + '%'; in_.style.width = (d.band[1] - d.band[0]) + '%'; const dot = el('b'); dot.style.left = d.index + '%'; rng.append(in_, dot); tx.append(rng);
+        }
+        top.append(tx); fr.append(top);
+        const dl = el('div', 'cp-dims');
+        C.dims.forEach(dm => {
+          const v = d.dims[dm.key], det = el('details', 'cp-dim'), sm = el('summary');
+          sm.append(el('span', 'cp-dn', dm.name), bar(v), el('b', '', v == null ? 'n/a' : String(v)), el('small', '', 'weight ' + dm.weight));
+          det.append(sm, el('p', 'cp-what', dm.blurb));
+          const ul = el('ul', 'cp-inds');
+          (C.indicators || []).filter(i => i.dim === dm.key).forEach(i => {
+            const x = d.ind[i.id] || {}, li = el('li'), h = el('div', 'cp-ih');
+            h.append(el('span', '', i.name), bar(x.score, 'thin'), el('b', '', x.score == null ? 'n/a' : String(x.score)), el('em', 'cp-ev ev-' + (x.ev || 'reported'), EV[x.ev] || x.ev || ''));
+            li.append(h, el('p', 'cp-raw', (x.raw || 'not measured yet') + (x.range && x.range.length ? ' (range ' + x.range.join(' to ') + ')' : '')));
+            const g = el('small', 'cp-goal', i.goal); li.append(g);
+            if (i.id === 'C1') {
+              const cl = el('ul', 'cp-checks');
+              (C.clarity || []).forEach(c => { const v2 = (d.clarity || {})[c.key]; const li2 = el('li', v2 == null ? 'q' : v2 >= 1 ? 'y' : v2 > 0 ? 'h' : 'n'); li2.append(el('span', '', v2 == null ? '?' : v2 >= 1 ? '✓' : v2 > 0 ? '½' : '✗'), c.name + ' (weight ' + c.weight + ')'); cl.append(li2) });
+              li.append(cl);
+            }
+            ul.append(li);
+          });
+          det.append(ul);
+          const facts = (d.facts || {})[dm.key];
+          if (facts && facts.length) { const fx = el('div', 'cp-facts'); fx.append(el('span', 'cp-k', 'The facts we read')); facts.forEach(f => fx.append(el('p', '', f.text + (f.src && f.src.length ? ' [' + f.src.join(', ') + ']' : '')))); det.append(fx) }
+          dl.append(det);
+        });
+        fr.append(dl);
+        // your weights: the same rule, the reader's numbers; kept only in this browser
+        const yw = el('details', 'cp-weights'); yw.append(el('summary', '', 'Weigh it your way'));
+        const pub = pubWeights(), w = { ...pub, ...(myWeights() || {}) }, out = el('p', 'cp-mine');
+        const show = () => { const v = combine(d.dims, w); out.textContent = 'With your weights: ' + (v == null ? 'n/a' : v + ' of 100') + ' · published weights: ' + d.index };
+        C.dims.forEach(dm => {
+          const lab = el('label', 'cp-w'), inp = el('input'); inp.type = 'range'; inp.min = 0; inp.max = 60; inp.step = 5; inp.value = w[dm.key];
+          const val = el('b', '', String(w[dm.key]));
+          inp.oninput = () => { w[dm.key] = +inp.value; val.textContent = inp.value; saveWeights(w); show() };
+          lab.append(el('span', '', dm.name), inp, val); yw.append(lab);
+        });
+        const reset = el('button', 'cp-reset', 'Back to the published weights'); reset.type = 'button';
+        reset.onclick = () => { saveWeights(null); Object.assign(w, pub); yw.querySelectorAll('input').forEach((x, i) => { x.value = pub[C.dims[i].key]; x.nextSibling.textContent = x.value }); show() };
+        yw.append(out, reset, el('p', 'cp-what', 'Your weights stay in this browser and change the Freedom number on every card for you, marked "your weights".'));
+        show(); fr.append(yw);
+      }
+      box.append(fr);
+      // what it does well / what would change the reading most (descriptive, from the reading's facts)
+      if (d.good || d.gap) {
+        const gg = el('div', 'cp-grid');
+        if (d.good) { const s = el('section', 'cp-card'); s.append(el('h3', '', 'What it does well'), el('p', '', d.good)); gg.append(s) }
+        if (d.gap) { const s = el('section', 'cp-card'); s.append(el('h3', '', 'What would change the reading most'), el('p', '', d.gap)); gg.append(s) }
+        box.append(gg);
+      }
+      // what it offers: six descriptive axes, not graded
+      const of = el('section', 'cp-card cp-offers'); of.append(el('h3', '', 'What it offers'), el('p', 'cp-what', 'Six descriptive checklists, not grades: a low one means "not what this game is for". They join each game as we assess them.'));
+      const ax = el('ul', 'cp-axes');
+      [['Meaning', 'a story or theme that stays with you'], ['Growth', 'skills it asks you to build'], ['Connection', 'playing with and alongside others'], ['Expression', 'room to make it your own'], ['Craft', 'care in art, sound and feel'], ['Access', 'options that let more people play']]
+        .forEach(([n, t]) => { const li = el('li'); const v = d.axes && d.axes[n.toLowerCase()]; li.append(el('b', '', n), el('span', '', t), el('small', '', v != null ? v + ' of 5' : 'not assessed yet')); ax.append(li) });
+      of.append(ax); box.append(of);
+      // how it was made
+      const how = el('section', 'cp-card cp-how');
+      how.append(el('h3', '', 'How this reading was made'));
+      how.append(el('p', '', 'Claude, the studio\'s AI, gathered the public facts and ran the published maths; Nero reviews every reading before it counts. Each measure says where it comes from: measured by us, from the publisher, worked out from the publisher\'s numbers, reported by press or players, or our estimate. Estimates carry a range, and the range is in the Freedom band above.'));
+      how.append(el('p', '', 'No studio can pay to change a reading. Studios and readers can send us facts; we correct mistakes in the open, with a dated note.'));
+      if (d.sources && d.sources.length) {
+        const sd = el('details', 'gm-sources'); sd.append(el('summary', '', 'Sources (' + d.sources.length + ')'));
+        const ol = el('ol'); d.sources.forEach(s => { const li = el('li'); if (s.id) li.value = s.id; const t = (s.title || s.url || String(s)) + (s.publisher ? ' · ' + s.publisher : '') + (s.date ? ', ' + s.date : ''); if (s.url && /^https:\/\//.test(s.url)) { const l = a(s.url, '', t); l.target = '_blank'; l.rel = 'noopener'; li.append(l) } else li.textContent = t; ol.append(li) });
+        sd.append(ol); how.append(sd);
+      }
+      box.append(how);
+    });
   }
 
   function drawIndex(G, NG, missing) {
@@ -124,6 +260,12 @@
     G.genres.forEach(g => { const j = a('#' + g.key, '', ''); if (g.color) j.style.setProperty('--gc', g.color); j.append(emblem(g, 'gm-jemb'), g.name); jump.append(j) });
     jump.append(a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
+    // what the three objects on each card mean, and whether the reader's own weights are on
+    head.querySelectorAll('.cp-legend').forEach(x => x.remove());
+    const lg = el('p', 'cp-legend');
+    lg.append(el('b', '', 'On each card: '), 'Fun is Nero\'s own stars · Freedom is measured, 0 to 100 with its likely range (the needle points north the freer a game leaves you) · Price is what you pay for what you want. ', a('/compass', '', 'How we read games →'));
+    if (myWeights()) { const b = el('button', 'cp-reset', 'Freedom uses your weights · reset'); b.type = 'button'; b.onclick = () => { saveWeights(null); location.reload() }; lg.append(' ', b) }
+    head.append(lg);
     const parts = [];
     if (missing) parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
     // the owner part of a key-art credit ("© HoYoverse · Steam store key art" -> "© HoYoverse"); our own art needs none
@@ -201,7 +343,7 @@
     wrap.append(crumbs, head);
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
-      side.append(meter(r, ng, true));
+      side.append(compassPanel(r, C.games[r.key]));
       if (ng.note) { const n = el('aside', 'gm-note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
       if (N.pages && N.pages.road) { const p = el('p', 'gm-road'); p.append(a(N.pages.road, '', 'Nero\'s road to next-gen gacha →')); side.append(p) }
       wrap.append(side);
@@ -228,6 +370,7 @@
         d.append(sm, list(patch, true)); wrap.append(d);
       }
     }
+    if (!G.shelves.includes(r.key)) { const an = el('section', 'cp-analysis'); an.id = 'analysis'; wrap.append(an); fillAnalysis(an, r) }
     const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games'), ' · ', a('/posts/categories/archive', '', 'The full archive'));
     wrap.append(back);
     root.replaceChildren(wrap);

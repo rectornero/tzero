@@ -13,17 +13,7 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 6,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/state-2026/sword-of-convallaria.webp",
-    "width": 1672,
-    "height": 941
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
+ "media": {},
  "seoData": {
   "tags": [
    {
@@ -73,7 +63,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Sword of Convallaria in November 2026. Freedom meter: 53/100, confidence C, a draft reading Nero reviews. ",
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Sword of Convallaria in November 2026. Compass Freedom index: 39/100 (likely 33–48), a draft reading Nero reviews. ",
        "decorations": [
         {
          "type": "ITALIC",
@@ -97,7 +87,7 @@
          "type": "LINK",
          "linkData": {
           "link": {
-           "url": "/next-gen#meter",
+           "url": "/compass",
            "target": "BLANK"
           }
          }
@@ -158,12 +148,10 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/state-2026/sword-of-convallaria.webp"
-      },
-      "width": 1672,
-      "height": 941
+       "url": "slot:state-sword-of-convallaria"
+      }
      },
-     "altText": "key scene for \"The state of Sword of Convallaria in 2026\""
+     "altText": "Picture slot: key scene for \"The state of Sword of Convallaria in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
     }
    },
    {
@@ -175,7 +163,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the habits that made it stand out among gacha titles. It also keeps the limits that come with any game whose units are sold through random pulls. Here is a calm look at both, measured against the TZERØ Freedom meter (53 out of 100, confidence C, because several numbers rest on community guides).",
+       "text": "Sword of Convallaria, XD's pixel-art tactics RPG, turned two in summer 2026 and is still running on PC and mobile. If you stepped away during its first year, the game you would come back to is bigger, has a new story arc underway, and keeps most of the habits that made it stand out among gacha titles. It also keeps the limits that come with any game whose units are sold through random pulls. Here is a calm look at both, measured against the TZERØ Compass (39 out of 100, likely between 33 and 48, because several numbers rest on community guides).",
        "decorations": []
       }
      }
@@ -275,7 +263,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The strongest point is what happens to regular units after their debut. Guides describe the Standard banner as holding all Legendary units, and older units come back on two-unit \"Destined\" banners [1]. That matters for the meter's ",
+       "text": "The strongest point is what happens to regular units after their debut. Guides describe the Standard banner as holding all Legendary units, and older units come back on two-unit \"Destined\" banners [1]. That matters for the Compass's ",
        "decorations": []
       }
      },
@@ -284,7 +272,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "No clock on what you love",
+       "text": "Permanence",
        "decorations": [
         {
          "type": "BOLD",
@@ -298,7 +286,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": " criterion: missing a debut is not the end of the road for most characters.",
+       "text": " dimension: missing a debut is not the end of the road for most characters.",
        "decorations": []
       }
      }
@@ -603,7 +591,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": ", so those sit at the middle or at the norm, and we say so on the meter page.",
+       "text": ", so those are marked as estimates with wide ranges on the game's page.",
        "decorations": []
       }
      }

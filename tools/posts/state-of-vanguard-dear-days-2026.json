@@ -13,17 +13,7 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 5,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/state-2026/vanguard-dear-days.webp",
-    "width": 1672,
-    "height": 941
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
+ "media": {},
  "seoData": {
   "tags": [
    {
@@ -73,7 +63,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Cardfight!! Vanguard Dear Days in November 2026. Freedom meter: 87/100, confidence B, a draft reading Nero reviews. ",
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Cardfight!! Vanguard Dear Days in November 2026. Compass Freedom index: 89/100 (likely 82–94), a draft reading Nero reviews. ",
        "decorations": [
         {
          "type": "ITALIC",
@@ -97,7 +87,7 @@
          "type": "LINK",
          "linkData": {
           "link": {
-           "url": "/next-gen#meter",
+           "url": "/compass",
            "target": "BLANK"
           }
          }
@@ -158,12 +148,10 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/state-2026/vanguard-dear-days.webp"
-      },
-      "width": 1672,
-      "height": 941
+       "url": "slot:state-vanguard-dear-days"
+      }
      },
-     "altText": "key scene for \"The state of Cardfight!! Vanguard Dear Days in 2026\""
+     "altText": "Picture slot: key scene for \"The state of Cardfight!! Vanguard Dear Days in 2026\". A GPT Images picture in the TZERØ style, evocative of the game's world without copying its characters or logo."
     }
    },
    {
@@ -259,7 +247,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "On our Freedom meter, Dear Days 2 scores 87 out of 100, with B confidence. It reads very differently from the free-to-play card games, because its business model is a full-price game with fixed add-ons.",
+       "text": "On our Compass, Dear Days 2 scores 89 out of 100, likely between 82 and 94. It reads very differently from the free-to-play card games, because its business model is a full-price game with fixed add-ons.",
        "decorations": []
       }
      }
@@ -457,7 +445,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": " Every card in the base game can be earned by playing, and some players say they built a favourite deck in under five hours [13]. But every set released after launch first needs a paid Card Unlock volume [4][6]. Some players feel that charging for new sets on top of a full-price game is too much [13]; others find the in-game income generous. Both views are fair, and the meter scores this as strong rather than perfect.",
+       "text": " Every card in the base game can be earned by playing, and some players say they built a favourite deck in under five hours [13]. But every set released after launch first needs a paid Card Unlock volume [4][6]. Some players feel that charging for new sets on top of a full-price game is too much [13]; others find the in-game income generous. Both views are fair, and the Compass reads this as strong rather than perfect.",
        "decorations": []
       }
      }

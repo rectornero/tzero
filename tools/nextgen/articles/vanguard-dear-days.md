@@ -10,7 +10,7 @@ Patches have kept the rules current. Version 1.6.0, released on 4 and 5 February
 
 ## What it does well
 
-On our Freedom meter, Dear Days 2 scores 87 out of 100, with B confidence. It reads very differently from the free-to-play card games, because its business model is a full-price game with fixed add-ons.
+On our Compass, Dear Days 2 scores 89 out of 100, likely between 82 and 94. It reads very differently from the free-to-play card games, because its business model is a full-price game with fixed add-ons.
 
 **Paid randomness.** Nothing you pay for is random. You buy the game, at around $64.99 to $69.99 [1][15]. Booster packs inside the game are bought with points you earn in story fights and online matches, and duplicate cards turn into crafting points so you can make the cards you want [12][13]. Card Unlock DLC adds a new set's booster to the in-game shop and makes its cards craftable [4]. Complete Playset DLC sells four copies of every C, R, RR and RRR card of a set outright, at fixed prices of about $6.99 to $14.99 on Steam [7][8].
 
@@ -24,7 +24,7 @@ On our Freedom meter, Dear Days 2 scores 87 out of 100, with B confidence. It re
 
 ## Where it still limits players
 
-**Free path.** Every card in the base game can be earned by playing, and some players say they built a favourite deck in under five hours [13]. But every set released after launch first needs a paid Card Unlock volume [4][6]. Some players feel that charging for new sets on top of a full-price game is too much [13]; others find the in-game income generous. Both views are fair, and the meter scores this as strong rather than perfect.
+**Free path.** Every card in the base game can be earned by playing, and some players say they built a favourite deck in under five hours [13]. But every set released after launch first needs a paid Card Unlock volume [4][6]. Some players feel that charging for new sets on top of a full-price game is too much [13]; others find the in-game income generous. Both views are fair, and the Compass reads this as strong rather than perfect.
 
 **Odds and pity, in the open.** Because packs are bought only with earned points, their odds matter less than in a gacha. Still, we could not find the in-game pack rates published, and showing them would be an easy win.
 
