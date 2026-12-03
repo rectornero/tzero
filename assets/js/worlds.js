@@ -124,6 +124,7 @@ window.TZW = (() => {
     const fresh = !stamps()[to || 'tzero'];
     store.sset('tz-travel', JSON.stringify({ to: to || 'tzero', href, at: Date.now() }));
     store.sset('tz-world-last', to || 'tzero');
+    if (window.TZSFX) TZSFX.travel(); // the gates, the pass and the stamp, when sound is on (sfx.js)
     if (calm()) { location.href = href; return }
     depart(from, to, fresh).then(() => { location.href = href });
   }

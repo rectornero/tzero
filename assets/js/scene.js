@@ -6,7 +6,7 @@
 /* A hand-written page asks for its own edits in the same request (/api/site/<page>, made in /admin/pages). */
 window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers':'starchasers','/games':'games','/lab':'lab','/story':'story','/redache':'redache','/conduct':'conduct','/scrapbook':'scrapbook','/people':'people','/posts':'posts','/next-gen':'next-gen','/partners':'partners','/timeline':'timeline','/road-to-next-gen':'road-to-next-gen','/design-studies':'design-studies'}[location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1')]||'';
 window.TZSITE=window.TZSITE||fetch('/api/site'+(window.TZPAGEKEY?'/'+window.TZPAGEKEY:'')).then(r=>r.ok?r.json():{}).catch(()=>({}));
-(()=>{const s=document.createElement('script');s.src='/assets/js/site.js';document.head.appendChild(s)})();
+(()=>{['/assets/js/site.js','/assets/js/sfx.js'].forEach(u=>{const s=document.createElement('script');s.src=u;document.head.appendChild(s)})})();
 const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
 let MODE='auto';try{const m=localStorage.getItem('tz-motion');if(m==='light'||m==='still')MODE=m}catch(e){}
 function autoLevel(){const n=navigator,cores=n.hardwareConcurrency||8,mem=n.deviceMemory||8,save=n.connection&&n.connection.saveData;if(LITE&&(cores<=2||mem<=1))return 2;return LITE||save?1:0}
@@ -724,8 +724,9 @@ const mem=['the first save file','summer 2004, a borrowed console','blowing on a
 function memory(e){const d=document.createElement('div');d.className='memory';d.textContent=L('memories',mem)[mi++%L('memories',mem).length];d.style.left=e.clientX+'px';d.style.top=e.clientY-24+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),3700)}
 
 /* sound: everything is synthesized live with Web Audio (no files, no licences). Off by default, toggle in the header */
-/* No sound on the site (Nero, 2 Dec 2026: "really just annoying"). Callers keep working against this silent stub. */
-const SND={voice(){},fx(){},play(){},stop(){},state:()=>({on:false,pick:null}),watch(){},phase(){}};
+/* No music and no voices (Nero, 2 Dec 2026: "really just annoying"). Short sound effects came back on 3 Dec 2026, off until the
+   reader switches them on: assets/js/sfx.js (window.TZSFX) plays the ones it knows and ignores the rest. */
+const SND={voice(){},fx(k){if(window.TZSFX)TZSFX.fx(k)},play(){},stop(){},state:()=>({on:false,pick:null}),watch(){},phase(){}};
 
 
 
