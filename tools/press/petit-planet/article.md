@@ -127,7 +127,9 @@ At TZERØ we call a gacha next-gen when it keeps the fun of the draw and never m
 
 **What it gets right.** The neighbours, the stories, multiplayer and the daily life of the planet are free. HoYoverse says over 1,000 outfit and furniture items can be earned just by playing. The odds are on the rules screen. Leftover Cloth, Yarn and Blocks carry over between seasons, and the team promised Pocket Tactics long event windows, "a pace where our players won't be worried".
 
-**Where it stops.** What's sold is still random. The piece you want has no guarantee of its own, and limited sets leave after a month or two. A cosmetic isn't power, but in a game about how your planet looks, the outfit is what many players came for.
+**Where it stops.** What's sold is still random. The piece you want has no guarantee of its own, and limited sets leave after a month or two.
+
+> A cosmetic isn't power. But in a game about how your planet looks, the outfit is what many players came for.
 
 Three small changes would make it next-gen in full: a pity on a piece you choose, a way to buy a limited piece directly at a stated price, and limited sets that come back on a calendar you can see.
 

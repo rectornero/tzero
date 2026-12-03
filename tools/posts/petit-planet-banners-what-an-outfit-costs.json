@@ -1987,12 +1987,37 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": " What's sold is still random. The piece you want has no guarantee of its own, and limited sets leave after a month or two. A cosmetic isn't power, but in a game about how your planet looks, the outfit is what many players came for.",
+       "text": " What's sold is still random. The piece you want has no guarantee of its own, and limited sets leave after a month or two.",
        "decorations": []
       }
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "A cosmetic isn't power. But in a game about how your planet looks, the outfit is what many players came for.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
    },
    {
     "type": "PARAGRAPH",
