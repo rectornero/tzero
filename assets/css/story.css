@@ -99,8 +99,8 @@
 /* a VHS clamshell: black plastic frame, ribbed hinge on the left, the paper sleeve inside */
 .face{position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;padding:9px 9px 9px 19px;border:4px solid #1c1a1f;border-radius:5px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 18px -10px rgba(19,34,75,.7)}
 .face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;z-index:2;background:repeating-linear-gradient(180deg,#2c2930 0 2px,#141216 2px 4px);box-shadow:1px 0 0 rgba(255,255,255,.12)}
-.back{background:#fbf6ea;color:var(--ink)}
-.front{transform:rotateY(180deg);background:var(--k);color:#fff;justify-content:flex-end}
+.back{transform:rotateY(180deg);background:#fbf6ea;color:var(--ink)}
+.front{background:var(--k);color:#fff;justify-content:flex-end}
 .k-anime{--k:var(--b3)}.k-game{--k:var(--b2)}.k-design{--k:var(--abyss)}.k-tidbit{--k:#7d8fa8}
 .case-band{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--k);color:#fff;padding:3px 6px;border-radius:2px}
 .vhs-window{flex:none;height:28px;border-radius:6px;background:#26232a;display:flex;align-items:center;justify-content:space-around;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
@@ -177,3 +177,4 @@ figure.sc-pic .slot-what{font-size:12.5px}
 .polaroid img.whole{aspect-ratio:auto;height:auto;max-height:300px;object-fit:contain;background:#f3eee2}
 /* a save whose polaroid is on hold (Licensing, 3 Dec 2026) uses the whole card for its text */
 .save-card:not(:has(.save-pic)){grid-template-columns:minmax(0,1fr)}
+/* Nero, 3 Dec 2026: the cover faces out; the first tap turns the case to its back (data), the second plays it */

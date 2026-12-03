@@ -84,7 +84,7 @@ const GAMES = [
 const SHELVES = [
   { key: 'across', name: 'Across games', blurb: 'Pieces about gacha and games as a whole: spending, design, the industry.' },
   { key: 'anime', name: 'Anime', blurb: 'Reviews from the journal\'s first years.' },
-  { key: 'journal', name: 'The journal', blurb: 'Where TZERØ comes from: schedules, backstories, turning points.' },
+  { key: 'journal', name: 'The Videogame Journal', blurb: 'Where TZERØ comes from: schedules, backstories, turning points.', cover: '/assets/img/pages/story-archive.webp' },
   // Nero, 3 Dec 2026: Overwatch, Shadowverse: Worlds Beyond and Pokémon UNITE no longer get a room; their articles stay here
   { key: 'more', name: 'More games', blurb: 'Games that no longer have a room of their own: Pokémon UNITE, Shadowverse: Worlds Beyond, Overwatch.' },
 ];

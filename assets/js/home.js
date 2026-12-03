@@ -86,9 +86,30 @@
     const out = [];
     if (now.length) { const p = el('div', 'posters'); p.append(...now.map(r => card(r, true))); out.push(el('p', 'shelf-h', 'Playing now'), p) }
     if (before.length) { const t = el('div', 'tiles'); t.append(...before.map(r => card(r, false))); out.push(el('p', 'shelf-h', 'Played and written about'), t) }
-    if (solo.length) { const a = el('a', 'shelf-solo'); a.href = '/games/single-player'; a.textContent = 'Single-player games we picked: ' + solo.length + ' →'; out.push(a) }
+    // single-player games we picked (Nero, 3 Dec 2026: "make it look like an awesome shelf"): a dark showcase band, the
+    // games standing like boxes on a shelf, the band lit by the first game's own art, blurred
+    if (solo.length) {
+      const pick = solo.slice().sort((a, b) => ((a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1)) || byCount(a, b)).filter(r => r.art && noVideo(r.art.src));
+      const band = el('section', 'solo-shelf'); band.setAttribute('aria-label', 'Single-player games we picked');
+      if (pick[0]) band.style.setProperty('--glow', 'url("' + pick[0].art.src + '")');
+      const head = el('div', 'ss-head'), ht = el('div');
+      ht.append(el('span', 'ss-kick', 'Bought once, played through'), el('b', 'ss-title', 'Single-player games we picked'));
+      const all = el('a', 'ss-all', 'See all ' + solo.length + ' →'); all.href = '/games/single-player';
+      head.append(ht, all);
+      const row = el('div', 'ss-row');
+      pick.slice(0, 6).forEach(r => {
+        const a = el('a', 'ss-box'); a.href = '/games/' + r.key; a.dataset.say = 'world'; if (r.accent) a.style.setProperty('--acc', r.accent);
+        const credit = r.name + ' key art' + (r.art.credit ? ' · ' + r.art.credit : '');
+        const i = img('ss-pic', r.art.src, credit, credit); if (r.art.pos) i.style.objectPosition = r.art.pos;
+        const cap = el('span', 'ss-cap'); cap.append(el('b', '', r.name));
+        if (r.maker) cap.append(el('i', '', r.maker));
+        if (r.status === 'playing') a.append(el('span', 'playing', 'playing'));
+        a.append(i, cap); row.append(a);
+      });
+      band.append(head, row); out.push(band);
+    }
     // name every publisher whose key art is on the shelf (Licensing, LIC-039/041)
-    const owners = [...new Set([...now, ...before].filter(r => r.art && /^©/.test(r.art.credit || '') && noVideo(r.art.src)).map(r => r.art.credit.split(' · ')[0]))];
+    const owners = [...new Set([...now, ...before, ...solo].filter(r => r.art && /^©/.test(r.art.credit || '') && noVideo(r.art.src)).map(r => r.art.credit.split(' · ')[0]))];
     out.push(el('p', 'shelf-credit', 'Key art: ' + (owners.length ? owners.join(' · ') + '. ' : '') + "It belongs to each game's publisher; every game's room credits it and links the source."));
     wp.replaceChildren(...out);
     const link = document.querySelector('#we-play .band-h > a'); if (link && all.length) link.textContent = 'All ' + all.length + ' games →';
