@@ -103,7 +103,7 @@
       "width": 1672,
       "height": 941
      },
-     "altText": "the open letter's lead picture. A handwritten letter on a windowsill above a calm sea at dawn, a small capsule toy beside it, open and empty, with light spilling out. Warm, hopeful, TZERØ palette, no text, no characters from existing games."
+     "altText": "A handwritten letter on a windowsill above a calm sea at dawn, a small capsule toy beside it, open and empty, with light spilling out. Warm, hopeful, TZERØ palette, no text, no characters from existing games."
     }
    },
    {
@@ -133,12 +133,72 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The first time gacha really clicked for me was Dragonspine, in Genshin Impact. I played it with my cousin at Christmas, and the music fit the season so well it felt like a fantasy winter of our own. I loved discovering team-building there: Sucrose, Chongyun, Fischl and Bennett, picked for how the elemental reactions felt, not for how strong they were. And I remember the thrill of spending resources I had earned the hard way on a rare character I had dreamed of, Albedo.",
+       "text": "The first time gacha really clicked for me was Dragonspine, in Genshin Impact. I played it with my cousin at Christmas, and the music fit the season so well it felt like a fantasy winter of our own. I loved discovering team-building there: Sucrose, Chongyun, Fischl and Bennett, picked for how the elemental reactions felt, not for how strong they were. And I remember ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "the thrill of spending resources I had earned the hard way",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " on a rare character I had dreamed of, Albedo.",
        "decorations": []
       }
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "CAPTION",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Where it clicked: Genshin Impact. Key art © HoYoverse, Epic Games Store.",
+         "decorations": []
+        }
+       }
+      ]
+     }
+    ],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/games/press/genshin-impact.webp"
+      },
+      "width": 800,
+      "height": 450
+     },
+     "altText": "Genshin Impact key art"
+    }
    },
    {
     "type": "PARAGRAPH",
@@ -183,7 +243,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Then came the other side. The panic of losing my resources without control. Feeling trapped, with little say over my own day, and the natural resistance to tasks I had to do or face a consequence. The fear of missing out. The frustration of not having what I wanted without a lot of sacrifice. Not having time left for my own projects and my own creativity. And losing gambles like 50/50s, feeling unlucky, below some standard I hadn't chosen.",
+       "text": "Then came the other side. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The panic of losing my resources without control.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Feeling trapped, with little say over my own day, and the natural resistance to tasks I had to do or face a consequence. The fear of missing out. The frustration of not having what I wanted without a lot of sacrifice. Not having time left for my own projects and my own creativity. And losing gambles like 50/50s, feeling unlucky, below some standard I hadn't chosen.",
        "decorations": []
       }
      }
@@ -199,12 +282,52 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "So for a long time this journal was against gacha. I wrote guides, tier lists and banner advice, then I wrote about quitting, and then I archived all of it.",
+       "text": "So for a long time ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "this journal was against gacha",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". I wrote guides, tier lists and banner advice, then I wrote about quitting, and then I archived all of it.",
        "decorations": []
       }
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}\nol:before{content:\"\";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}\nli{position:relative;padding:4px 8px 8px 30px;border-radius:8px;transition:background .25s}\nli:before{content:\"\";position:absolute;left:5px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:all .25s}\nli.on{background:var(--soft)}li.on:before{background:var(--red);border-color:var(--red);transform:scale(1.25)}\n.w{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}\n.t{font-size:14px}.t b{color:var(--navy)}\n.row{display:flex;gap:8px;margin-top:6px;align-items:center}\n.row button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}\n.row button.p{background:var(--navy);color:#fff}.row span{font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The road so far\"><h3>The road so far</h3><p class=\"sub\">How this journal went from loving gacha to going beyond it. Step through it.</p><ol><li><span class=\"w\">Loved it</span><span class=\"t\"><b>Dragonspine</b> with my cousin at Christmas, a team picked for how it felt, and Albedo, earned the hard way.</span></li><li><span class=\"w\">Wrote about it</span><span class=\"t\">Guides, tier lists and <b>banner advice</b> for the games I played.</span></li><li><span class=\"w\">Pushed back</span><span class=\"t\">Panic, FOMO, lost 50/50s, no time left for my own projects: I wrote about <b>quitting</b>.</span></li><li><span class=\"w\">Put it away</span><span class=\"t\">The journal turned against gacha, and <b>archived</b> all of it.</span></li><li><span class=\"w\">Beyond, not against</span><span class=\"t\">Curiosity won. The old guides are <b>back</b>, each with a note from now, and the work goes into games that keep the thrill and drop the trap.</span></li></ol>\n<div class=\"row\"><button id=\"b\" aria-label=\"Previous stop\">◀</button><button class=\"p\" id=\"n\">Walk the road ▶</button><span id=\"c\" aria-live=\"polite\"></span></div></div><script>const L=[...document.querySelectorAll('li')],c=document.getElementById('c');let i=-1;\nfunction go(k){i=(k+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===i));c.textContent=(i+1)+' of '+L.length;document.getElementById('n').textContent=i===L.length-1?'Back to the start ▶':'Next stop ▶'}\ndocument.getElementById('n').onclick=()=>go(i+1);document.getElementById('b').onclick=()=>go(i<0?L.length-1:i-1);</script></body></html>"
+    }
    },
    {
     "type": "HEADING",
@@ -225,6 +348,43 @@
     }
    },
    {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "CAPTION",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Curiosity, not opposition.",
+         "decorations": []
+        }
+       }
+      ]
+     }
+    ],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/pages/ng-road-path.webp"
+      },
+      "width": 1774,
+      "height": 887
+     },
+     "altText": "A stone path along a sunny coast, a signpost with a star and an old book on a milestone"
+    }
+   },
+   {
     "type": "PARAGRAPH",
     "id": "",
     "nodes": [
@@ -233,7 +393,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "I think it was simply curiosity. I like integration more than giving something up. In a way I want it all: I've always wanted a complete victory for everyone, an open field, over a conflict where someone loses what they hoped for and everyone loses something. It's a bit idealistic, but I think real progress comes from strong beliefs.",
+       "text": "I think it was simply curiosity. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "I like integration more than giving something up.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " In a way I want it all: I've always wanted a complete victory for everyone, an open field, over a conflict where someone loses what they hoped for and everyone loses something. It's a bit idealistic, but I think real progress comes from strong beliefs.",
        "decorations": []
       }
      }
@@ -249,12 +432,51 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Opposing takes energy, and it doesn't build anything. So TZERØ and Artache go beyond classic gacha, not against it.",
+       "text": "Opposing takes energy, and it doesn't build anything. So ",
        "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "TZERØ and Artache go beyond classic gacha, not against it.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
       }
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Opposing takes energy, and it doesn't build anything.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
    },
    {
     "type": "HEADING",
@@ -283,12 +505,52 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Next-gen gacha is a gacha that supports challenges, but doesn't rely on unchangeable regret. Freedom over constraints. I understand the appeal of gacha as a challenge, so removing every constraint doesn't work. But games can move toward being fit for the player.",
+       "text": "Next-gen gacha is ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "a gacha that supports challenges, but doesn't rely on unchangeable regret",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". Freedom over constraints. I understand the appeal of gacha as a challenge, so removing every constraint doesn't work. But games can move toward being fit for the player.",
        "decorations": []
       }
      }
     ],
     "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}\ninput[type=range]{width:100%;accent-color:#d7182a;margin:6px 0 10px;height:28px}\n.zone{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:-4px}.zone i{flex:1}.zone i:nth-child(1){background:#e7b9bf}.zone i:nth-child(2){background:#9fcfb7;flex:1.4}.zone i:nth-child(3){background:#d8dce6}\n.card{margin-top:12px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;transition:border-color .3s}\n.card h4{margin:0 0 4px;font-size:16px;color:var(--navy)}.card p{margin:0;font-size:14px}\n.card.old{border-color:#c9707c}.card.next{border-color:#3d8f68;background:#f4fbf7}.card.none{border-color:#a3aabb}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"Freedom over constraints dial\"><h3>Freedom over constraints</h3><p class=\"sub\">Drag the dial. Where does a game stop being a challenge you chose?</p>\n<div class=\"ends\"><span>Every constraint</span><span>No constraint</span></div>\n<input id=\"r\" type=\"range\" min=\"0\" max=\"100\" value=\"12\" aria-label=\"From every constraint to no constraint\">\n<div class=\"zone\" aria-hidden=\"true\"><i></i><i></i><i></i></div>\n<div class=\"card\" id=\"c\" aria-live=\"polite\"><h4></h4><p></p></div>\n<p class=\"note\">Nero's idea of next-gen gacha, from the letter: keep the challenge, lose the regret you can't undo.</p></div><script>const r=document.getElementById('r'),c=document.getElementById('c'),h=c.querySelector('h4'),p=c.querySelector('p');\nconst Z=[[30,'old','Old-gen: regret you can’t undo','Lost 50/50s, timers that close for good, a day that belongs to the game. The challenge is real, but so is the trap.'],\n[72,'next','Next-gen: a challenge you choose','The tension stays: goals worth chasing, luck that still sparkles. But what you miss can come back, and what you spend is your call.'],\n[101,'none','No constraint at all','Everything handed over at once. Nothing to strive for, and the thrill of earning it is gone. Removing every constraint doesn’t work either.']];\nfunction up(){const v=+r.value,z=Z.find(z=>v<z[0]);c.className='card '+z[1];h.textContent=z[2];p.textContent=z[3]}r.oninput=up;up();</script></body></html>"
+    }
    },
    {
     "type": "PARAGRAPH",
@@ -327,7 +589,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": " are still in the making. Some are already outdated, and I think flexibility could become the driving idea behind all of them. That takes much more work, and I'm willing to do it. You can heart the ones that matter to you there, and suggest your own.",
+       "text": " are still in the making. Some are already outdated, and I think ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "flexibility could become the driving idea",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " behind all of them. That takes much more work, and I'm willing to do it. You can heart the ones that matter to you there, and suggest your own.",
        "decorations": []
       }
      }
@@ -361,7 +646,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "I understand your feelings and your wishes. You're trying to win a challenge, and walking that path is the way. I won't brush it off as \"only a game\": what matters to us is ours to decide. I hope you find a way to reach what you're striving for without giving up what you care about: money, time, freedom, connections. I commit to helping by making games that let you dive in with the same intensity and tension while protecting all of those things. If you need a hand now, ",
+       "text": "I understand your feelings and your wishes. You're trying to win a challenge, and walking that path is the way. I won't brush it off as \"only a game\": what matters to us is ours to decide. I hope you find a way to reach what you're striving for without giving up what you care about: ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "money, time, freedom, connections",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". I commit to helping by making games that let you dive in with the same intensity and tension while protecting all of those things. If you need a hand now, ",
        "decorations": []
       }
      },
@@ -397,6 +705,23 @@
     "paragraphData": {}
    },
    {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}\n.g button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 6px;cursor:pointer;color:var(--navy);font-weight:700;transition:all .2s}\n.g button span{display:block;font-size:20px;margin-bottom:2px}\n.g button[aria-pressed=true]{border-color:var(--red);background:#fff4f5;transform:translateY(-2px)}\n.say{min-height:2.8em;margin-top:10px;font-size:14px;padding:8px 10px;border-left:3px solid var(--red)}\n@media (max-width:420px){.g{grid-template-columns:repeat(2,1fr)}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"What a next-gen game protects\"><h3>Same intensity, nothing given up</h3><p class=\"sub\">The four things a next-gen game protects while you play. Tap one.</p>\n<div class=\"g\"><button data-i=\"0\" aria-pressed=\"false\"><span aria-hidden=\"true\">◆</span>Money</button><button data-i=\"1\" aria-pressed=\"false\"><span aria-hidden=\"true\">◷</span>Time</button><button data-i=\"2\" aria-pressed=\"false\"><span aria-hidden=\"true\">✦</span>Freedom</button><button data-i=\"3\" aria-pressed=\"false\"><span aria-hidden=\"true\">❀</span>Connections</button></div>\n<div class=\"say\" id=\"s\" aria-live=\"polite\"></div></div><script>const T=[\"Spend because you want to, never to escape a loss.\",\"Dive in with the same intensity, and still have your evenings.\",\"What matters to you is yours to decide, not the game’s.\",\"Play together, not apart: the game makes room for the people you share it with.\"],bs=[...document.querySelectorAll('.g button')],s=document.getElementById('s');\nfunction pick(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));s.textContent=T[i]}bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);</script></body></html>"
+    }
+   },
+   {
     "type": "HEADING",
     "id": "",
     "nodes": [
@@ -423,7 +748,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "I understand your happiness: I love the genre too. Tell me what you love, and how I could feel it too. Remind me of what matters, so I can enjoy what I play more, and make games that don't forget what moves us all toward our beloved virtual worlds.",
+       "text": "I understand your happiness: I love the genre too. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Tell me what you love, and how I could feel it too.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Remind me of what matters, so I can enjoy what I play more, and make games that don't forget what moves us all toward our beloved virtual worlds.",
        "decorations": []
       }
      }
@@ -457,7 +805,21 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The old guides are my story as a creator. I want them to stay and tell that story to curious, like-minded friends from around the net. One of them could be you. Each one now opens with a short \"Then and now\" note from me, and some carry notes in the margin. I'll be back with new content too, some of it finally the fruit of my own work, with the help of new technology.",
+       "text": "The old guides are my story as a creator.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " I want them to stay and tell that story to curious, like-minded friends from around the net. One of them could be you. Each one now opens with a short \"Then and now\" note from me, and some carry notes in the margin. I'll be back with new content too, some of it finally the fruit of my own work, with the help of new technology.",
        "decorations": []
       }
      }
@@ -499,6 +861,43 @@
     "paragraphData": {}
    },
    {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "CAPTION",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "The crew of the Contrary, Starchasers' new cast.",
+         "decorations": []
+        }
+       }
+      ]
+     }
+    ],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/starchasers/cast-key-visual.webp"
+      },
+      "width": 1600,
+      "height": 900
+     },
+     "altText": "The crew of the starship Contrary on deck under a purple starry sky"
+    }
+   },
+   {
     "type": "HEADING",
     "id": "",
     "nodes": [
@@ -525,7 +924,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The heart of the matter is this: I loved your games. I owe you, even if I struggled. You achieved great things, and I thank you for what you taught me, even indirectly. Let's explore the new frontier together. We can do even better, for our own goals and to make our players' journey worth it. Our door is open: ",
+       "text": "The heart of the matter is this: I loved your games. I owe you, even if I struggled. You achieved great things, and I thank you for what you taught me, even indirectly. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Let's explore the new frontier together.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " We can do even better, for our own goals and to make our players' journey worth it. Our door is open: ",
        "decorations": []
       }
      },
@@ -561,6 +983,43 @@
     "paragraphData": {}
    },
    {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "CAPTION",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Our door is open.",
+         "decorations": []
+        }
+       }
+      ]
+     }
+    ],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/pages/ng-partners-bridge.webp"
+      },
+      "width": 1774,
+      "height": 887
+     },
+     "altText": "Two small sailing boats meeting on a calm sea at sunset, their crews passing a lantern"
+    }
+   },
+   {
     "type": "HEADING",
     "id": "",
     "nodes": [
@@ -587,8 +1046,22 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Making peace with the past means healing: getting back energy, strength, understanding and connections. It means having the strength to push forward. It matters a lot to me. I don't like leaving anyone behind, and that includes my past self.",
+       "text": "Making peace with the past means healing: getting back energy, strength, understanding and connections. It means having the strength to push forward. It matters a lot to me. ",
        "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "I don't like leaving anyone behind, and that includes my past self.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
       }
      }
     ],

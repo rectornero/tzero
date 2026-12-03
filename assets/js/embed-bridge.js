@@ -6,10 +6,13 @@
   addEventListener('error', e => send({ type: 'error', msg: String(e.message || 'error').slice(0, 200) }));
   let last = 0;
   const size = () => {
-    const h = Math.ceil(document.documentElement.scrollHeight);
+    // a scene that marks <body data-fit> is measured by its own content, so the box can also shrink below its
+    // first height (the document's scrollHeight never drops under the box's height)
+    const b = document.body, fit = b && b.hasAttribute('data-fit');
+    const h = fit ? Math.ceil(b.getBoundingClientRect().height) + 2 : Math.ceil(document.documentElement.scrollHeight);
     if (Math.abs(h - last) > 2) { last = h; send({ type: 'size', h }) }
   };
-  addEventListener('load', () => { size(); new ResizeObserver(size).observe(document.documentElement) });
+  addEventListener('load', () => { size(); const ro = new ResizeObserver(size); ro.observe(document.documentElement); if (document.body) ro.observe(document.body) });
   // For scenes: TZ.fit() asks the page to resize the box to the scene's height right now
   window.TZ = Object.freeze({ fit: size });
 })();
