@@ -142,7 +142,7 @@ nav a[aria-current=page]{color:var(--red)}
 .projects.lead h4{font-size:clamp(22px,2.6vw,30px)}
 /* title on the navy page-title panel (2 Dec 2026) */
 .ptitle .studio-title{display:flex;font-size:clamp(56px,9vw,120px);color:#fff}
-.ptitle .studio-title .ache{color:var(--b1)} /* the softer blue "ache" of the first studio page (Nero, 3 Dec), lightened for the dark title panel */
+.ptitle .studio-title .ache{color:#ff5a5f} /* warm coral (Nero, 3 Dec: not the blue) */
 .eq-heart{cursor:default}
 /* On the workbench: picture cards in the homepage's language (picture behind, text on a dark band, genre tab),
    a bento instead of the old mix of white boxes (2 Dec 2026) */
