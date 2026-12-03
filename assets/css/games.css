@@ -388,21 +388,6 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-price .cp-tag{align-self:flex-start;width:max-content;max-width:100%}
 .cp-tag small{max-width:150px}
 .cp-price{padding:0 2px 2px 0}
-/* narrow cards keep Fun, Freedom and Price on one row (Nero, 3 Dec: "blank space on the card"): a smaller tag whose
-   caption wraps on two lines; only the narrowest cards (about 205px inside) still give the tag its own row */
-@container (max-width:300px){
-  .cp-three:not(.big){gap:6px}
-  .cp-three:not(.big) .cp-srow{font-size:12.5px}
-  .cp-three:not(.big) .cp-tag{padding-left:15px;padding-right:7px}
-  .cp-three:not(.big) .cp-tag b{font-size:16px}
-  .cp-three:not(.big) .cp-tag small{font-size:10.5px;max-width:96px}
-}
-@container (max-width:205px){
-  .cp-three{grid-template-columns:auto auto 1fr}
-  .cp-three:not(.big) .cp-price{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
-  .cp-three:not(.big) .cp-price .cp-k{align-self:center;padding-left:0}
-  .cp-three:not(.big) .cp-price .cp-tag{flex:0 1 auto}
-}
 /* audience (single-player showcase, Nero 3 Dec 2026): five steps from Casual to Hardcore, in the same family as the seal */
 .cp-aud{min-width:0}
 .cp-aud-scale{display:flex;align-items:flex-end;gap:3px;height:34px;padding:4px 2px}
@@ -417,15 +402,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-prov{background:#fff6e0;border-color:#e3c77a}
 .cp-audbox .cp-aud{flex-direction:row;align-items:center;gap:10px}.cp-audbox .cp-aud .cp-k{display:none}.cp-audbox .cp-aud small{max-width:none}
 .cp-aud>small{white-space:nowrap}
-/* Fun as five stars with halves (Nero, 3 Dec 2026): gold for Nero's stars and the reception estimate, grey when not rated */
-.cp-srow{display:inline-flex;gap:1px;line-height:1;padding:6px 0 3px;font-size:14px;letter-spacing:0}
-.cp-srow i{font-style:normal;color:color-mix(in srgb,var(--ink) 18%,transparent)}
-.cp-srow i.on{color:var(--cp-gold)}
-.cp-srow i.half{background:linear-gradient(90deg,var(--cp-gold) 50%,color-mix(in srgb,var(--ink) 18%,transparent) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cp-three.big .cp-srow{font-size:21px;gap:2px;padding:10px 0 4px}
-.gm-card.hl .cp-srow i{color:rgba(255,255,255,.22)}.gm-card.hl .cp-srow i.on{color:#ffd166}
-.gm-card.hl .cp-srow i.half{background:linear-gradient(90deg,#ffd166 50%,rgba(255,255,255,.22) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cp-key-i .cp-srow{font-size:18px}
+
 /* a shelf header on its own picture (The Videogame Journal, Nero 3 Dec 2026) */
 .gm-roomhead.gm-covered{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1fr);min-height:clamp(220px,26vw,320px);align-items:end;
   padding:clamp(20px,3vw,34px);border:0;color:#fff;background:#141a2c var(--cover) center 40%/cover no-repeat;box-shadow:0 22px 40px -28px rgba(12,18,38,.9)}
@@ -434,3 +411,83 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-covered .gm-stats,.gm-covered .gm-take{color:rgba(255,255,255,.88)}
 .gm-covered .gm-info{max-width:640px}
 .gm-ban img{color:transparent} /* a picture that fails to load never shows its alt text over the card */
+/* Compass row, round 5 (Nero, 3 Dec 2026): three equal columns, each centred on the same middle line (label, object,
+   caption); the tag holds only the figure; rounded, lit stars; the likely range flanks the compass */
+.cp-three{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;align-items:start;gap:4px 6px}
+.cp-obj{display:grid;grid-template-rows:auto 50px auto;justify-items:center;align-items:center;row-gap:3px;text-align:center;width:100%}
+.cp-three.big .cp-obj{grid-template-rows:auto 88px auto}
+.cp-three.big{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:24px;width:max-content;max-width:100%}.cp-three.big .cp-obj{width:auto;min-width:auto}
+.cp-price{align-items:center}.cp-price .cp-k{align-self:center;padding-left:0}
+.cp-price .cp-tag{align-self:center;width:max-content;max-width:100%;padding:5px 10px 5px 17px}
+.cp-price .cp-tag b{font-size:17px}.cp-price .cp-tag.long b{font-size:15px}.cp-three.big .cp-price .cp-tag b{font-size:22px}
+.cp-obj>small{max-width:92px;white-space:normal}
+.cp-fmid{display:flex;align-items:center;gap:3px}
+.cp-rg{font:700 10.5px/1 var(--mono);color:var(--cp-free,var(--soft));min-width:14px;text-align:center}
+.cp-three.big .cp-rg{font-size:13px;min-width:20px}
+.gm-card.hl .cp-rg{color:#cfd7ea}
+.cp-aud{display:grid}
+.cp-srow{display:inline-flex;gap:1px;line-height:1;font-size:15px}
+.cp-srow i{position:relative;display:block;width:1em;height:1em}
+.cp-srow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cp-st .cp-st-b{fill:color-mix(in srgb,var(--ink) 13%,transparent)}
+.cp-st.on .cp-st-b{fill:url(#cp-sg-on);stroke:#d98d0b;stroke-width:.55;stroke-linejoin:round}
+.cp-st.on{filter:drop-shadow(0 1px .8px rgba(170,105,0,.28))}
+.cp-st-l{fill:#fff;opacity:.62}
+.cp-srow i.half .cp-st.on{clip-path:inset(0 50% 0 0)}
+.cp-three.big .cp-srow{font-size:20px;gap:2px}
+.cp-three.big .cp-fmid{gap:6px}
+.cp-key-i .cp-srow{font-size:18px}
+.gm-card.hl .cp-st .cp-st-b{fill:rgba(255,255,255,.2)}
+.gm-card.hl .cp-st.on .cp-st-b{fill:url(#cp-sg-hl);stroke:#e7a21c}
+@container (max-width:262px){
+  .cp-three:not(.big) .cp-srow{font-size:13.5px}
+  .cp-three:not(.big) .cp-free>small{max-width:72px}
+  .cp-three:not(.big) .cp-price .cp-tag.long{padding:5px 7px 5px 16px}
+  .cp-three:not(.big) .cp-price .cp-tag.long b{font-size:14px}
+}
+@container (max-width:230px){
+  .cp-three:not(.big){gap:4px}
+  .cp-three:not(.big) .cp-srow{font-size:12.5px}
+  .cp-three:not(.big) .cp-seal{width:42px;height:42px}
+  .cp-three:not(.big) .cp-price .cp-tag{padding:4px 7px 4px 17px}
+  .cp-three:not(.big) .cp-price .cp-tag b{font-size:15px}
+  .cp-three:not(.big) .cp-rg{font-size:9.5px;min-width:11px}
+  .cp-three:not(.big) .cp-price .cp-tag.long b{font-size:13.5px}
+}
+@container (max-width:212px){
+  .cp-three:not(.big){gap:4px 3px}
+  .cp-three:not(.big) .cp-srow{font-size:11px;gap:.5px}
+  .cp-three:not(.big) .cp-fmid{gap:2px}
+  .cp-three:not(.big) .cp-price .cp-tag.long{padding:4px 5px 4px 15px}
+  .cp-three:not(.big) .cp-price .cp-tag.long b{font-size:12.5px}
+  .cp-three:not(.big) .cp-price .cp-tag.long .cp-hole{left:6px}
+}
+.cp-panel.big{container-type:inline-size}
+/* the room's own row shrinks in steps with its panel, so the range never runs into the stars or the tag */
+@container (max-width:420px){
+  .cp-three.big{column-gap:16px}
+  .cp-three.big .cp-obj{grid-template-rows:auto 74px auto}
+  .cp-three.big .cp-srow{font-size:17px;gap:1.5px}
+  .cp-three.big .cp-seal{width:70px;height:70px}
+  .cp-three.big .cp-fmid{gap:5px}
+  .cp-three.big .cp-rg{font-size:12.5px;min-width:17px}
+  .cp-three.big .cp-price .cp-tag b{font-size:20px}
+}
+@container (max-width:350px){
+  .cp-three.big{column-gap:10px}
+  .cp-three.big .cp-obj{grid-template-rows:auto 60px auto}
+  .cp-three.big .cp-srow{font-size:13.5px;gap:1px}
+  .cp-three.big .cp-seal{width:56px;height:56px}
+  .cp-three.big .cp-fmid{gap:3px}
+  .cp-three.big .cp-rg{font-size:11px;min-width:14px}
+  .cp-three.big .cp-price .cp-tag{padding:4px 8px 4px 16px}
+  .cp-three.big .cp-price .cp-tag b{font-size:16.5px}
+}
+@container (max-width:300px){
+  .cp-three.big{column-gap:5px}
+  .cp-three.big .cp-srow{font-size:11px;gap:.5px}
+  .cp-three.big .cp-seal{width:46px;height:46px}
+  .cp-three.big .cp-fmid{gap:2px}
+  .cp-three.big .cp-rg{font-size:10px;min-width:12px}
+  .cp-three.big .cp-price .cp-tag b{font-size:14.5px}
+}

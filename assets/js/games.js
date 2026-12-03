@@ -87,10 +87,30 @@
     const t = svg('text', { x: 50, y: 55, 'text-anchor': 'middle', class: 'cp-seal-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
     return s;
   }
-  // Fun as five stars with halves, never a bare number (Nero, 3 Dec 2026)
+  // Fun as five stars with halves, never a bare number (Nero, 3 Dec 2026). Round 5: rounded stars with a soft light on top
+  // (an icon, the rounded star of Material Icons, Apache 2.0), gold from one shared gradient
+  const STAR_D = 'M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z';
+  function starDefs() {
+    if (document.getElementById('cp-star-defs')) return;
+    const s = svg('svg', { id: 'cp-star-defs', width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false', style: 'position:absolute;width:0;height:0;overflow:hidden' }), d = svg('defs', {});
+    const grad = (id, a, b) => { const g = svg('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }); g.append(svg('stop', { offset: '0', 'stop-color': a }), svg('stop', { offset: '1', 'stop-color': b })); return g };
+    d.append(grad('cp-sg-on', '#ffe79a', '#f3a312'), grad('cp-sg-hl', '#fff2c2', '#ffbf33'));
+    s.append(d); document.body.append(s);
+  }
+  function starSvg(on) {
+    const s = svg('svg', { viewBox: '2 2 20 20', class: 'cp-st' + (on ? ' on' : ''), 'aria-hidden': 'true' });
+    s.append(svg('path', { d: STAR_D, class: 'cp-st-b' }));
+    if (on) s.append(svg('ellipse', { cx: 9.8, cy: 8.9, rx: 2.2, ry: 1.15, transform: 'rotate(-28 9.8 8.9)', class: 'cp-st-l' }));
+    return s;
+  }
   function starRow(v, cls) {
+    starDefs();
     const s = el('span', 'cp-srow' + (cls ? ' ' + cls : '')); s.setAttribute('role', 'img'); s.setAttribute('aria-label', v ? v + ' of 5 stars' : 'not rated');
-    for (let i = 1; i <= 5; i++) s.append(el('i', v && i <= v ? 'on' : v && i - 0.5 === v ? 'half' : '', '★'));
+    for (let i = 1; i <= 5; i++) {
+      const full = v && i <= v, half = v && i - 0.5 === v, k = el('i', full ? 'on' : half ? 'half' : '');
+      if (half) k.append(starSvg(false), starSvg(true)); else k.append(starSvg(full));
+      s.append(k);
+    }
     return s;
   }
   const starIcon = () => { const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-star', 'aria-hidden': 'true' }); s.append(svg('path', { d: 'M50 4 L62 36 L96 37 L69 58 L79 92 L50 72 L21 92 L31 58 L4 37 L38 36 Z' })); return s };
@@ -115,7 +135,8 @@
       fun.title = 'Fun: Nero gives it ' + cg.fun.stars + ' of 5 (his own taste)';
     } else if (cg && cg.reception && cg.reception.stars) {
       // until Nero rates it: our reception estimate from critics and players (Nero, 3 Dec 2026; sources on the game's page)
-      fun.append(starRow(cg.reception.stars, 'est'), el('small', '', cg.reception.of === 'critics and players' ? 'critics + players' : cg.reception.of));
+      // round 5 (Nero: "critics" as a tag is unclear): the caption says where the stars come from, the tooltip says whose reviews
+      fun.append(starRow(cg.reception.stars, 'est'), el('small', '', 'from reviews'));
       fun.title = 'Fun: ' + cg.reception.stars + ' of 5, our estimate from what ' + cg.reception.of + ' say (sources on the game\'s page)';
     } else { fun.classList.add('none'); fun.append(starRow(0, 'none'), el('small', '', r.ours ? 'not ours to rate' : 'not rated yet')); fun.title = 'Fun: not rated yet' }
     // single-player games bought once: no Freedom scale, an audience mark instead (Nero, 3 Dec 2026)
@@ -123,17 +144,25 @@
     if (r.solo || (cg && cg.solo)) fr = audienceMark(cg, big);
     else {
       fr = el('div', 'cp-obj cp-free'); fr.append(el('span', 'cp-k', 'Freedom'));
-      const f = freedom(cg); fr.append(seal(f ? f.v : null, big));
-      fr.append(el('small', '', f ? (cg.provisional ? 'provisional' : f.mine ? 'your weights' : f.band ? f.band[0] + '–' + f.band[1] : 'of 100') : r.ours ? 'at launch' : cg ? 'too little data' : 'reading soon'));
+      // round 5 (Nero, 3 Dec): the likely range sits around the compass, low end on the left and high end on the right,
+      // and the caption under it names the tint (a lot of room, some room, little room)
+      const f = freedom(cg), mid = el('span', 'cp-fmid'), flank = f && f.band && !f.mine;
+      if (flank) mid.append(el('span', 'cp-rg', String(f.band[0])));
+      mid.append(seal(f ? f.v : null, big));
+      if (flank) mid.append(el('span', 'cp-rg', String(f.band[1])));
+      if (flank) mid.setAttribute('aria-label', 'likely between ' + f.band[0] + ' and ' + f.band[1]);
+      fr.append(mid);
+      fr.append(el('small', '', f ? (cg.provisional ? 'provisional' : f.mine ? 'your weights' : TINT[tint(f.v)]) : r.ours ? 'at launch' : cg ? 'too little data' : 'reading soon'));
       if (f) fr.classList.add('t-' + tint(f.v));
       if (cg && cg.provisional) fr.classList.add('prov');
       fr.title = f ? 'Freedom ' + f.v + ' of 100 (' + TINT[tint(f.v)] + ')' + (f.band ? ', likely between ' + f.band[0] + ' and ' + f.band[1] : '') + (f.mine ? ' (with your weights)' : '') + (cg.provisional ? '. Provisional: read before launch from what the studio has said' : '') : 'Freedom: no reading yet';
     }
     const pr = el('div', 'cp-obj cp-price'); pr.append(el('span', 'cp-k', 'Price'));
     const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
-    if (cg && cg.price) { tag.append(el('b', '', cg.price.fig || cg.price.big), el('small', '', cg.price.unit || '')); pr.title = cg.price.big + ' · ' + cg.price.small }
-    else tag.append(el('b', '', '–'), el('small', '', r.ours ? 'when it ships' : 'checking'));
-    pr.append(tag);
+    // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
+    // under it, like the captions under Fun and Freedom
+    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', cg.price.unit || '')); pr.title = cg.price.big + ' · ' + cg.price.small }
+    else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
     row.append(fun, fr, pr);
     return row;
   }
