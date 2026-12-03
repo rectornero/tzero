@@ -135,6 +135,12 @@ function seo(post) {
 
 // The game world the page wears (assets/worlds.json): the post's own "world", else the archive for old issues
 const world = post => /^[a-z0-9-]{1,40}$/.test(post.world || '') ? post.world : !post.own && (post.categoryIds || []).includes('6fecd53b-e26c-46ca-a508-d8b36cda3c3b') ? 'archive' : '';
+// Articles about another studio's game wear that game (assets/game-of.json, made by build-games.mjs), not the Archive
+let GAME_OF = {}; try { GAME_OF = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/game-of.json'), 'utf8')).of || {} } catch (e) {}
+const worldAttr = post => {
+  const w = world(post), g = (!w || w === 'archive') && GAME_OF[post.slug];
+  return g ? ' data-world="game" data-game="' + esc(g) + '"' : w ? ' data-world="' + esc(w) + '"' : '';
+};
 const frozen = [];
 for (const post of posts) {
   if (!post.own && (post.categoryIds || []).some(id => LIVE.has(id))) continue;
@@ -143,7 +149,7 @@ for (const post of posts) {
   const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.firstPublishedDate, dateModified: post.lastPublishedDate, author: { '@type': 'Person', name: author }, publisher: { '@type': 'Organization', name: 'Artache Creative Studio' }, mainEntityOfPage: url, articleSection: cat.label };
   if (cover) ld.image = cover.url;
   let page = template
-    .replace('<html lang="en">', '<html lang="en" data-frozen' + (post.live ? ' data-live' : '') + (world(post) ? ' data-world="' + esc(world(post)) + '"' : '') + '>')
+    .replace('<html lang="en">', '<html lang="en" data-frozen' + (post.live ? ' data-live' : '') + worldAttr(post) + '>')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(post.title) + ' · TZERØ</title>')
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(meta.desc) + '">\n<link rel="canonical" href="' + esc(url) + '">\n<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(meta.title) + '">\n<meta property="og:description" content="' + esc(meta.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">' + (cover ? '\n<meta property="og:image" content="' + esc(cover.url) + '">' : '') + '\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>')
     .replace(/<article id="article" class="post" aria-busy="true">[\s\S]*?<\/article>/, '<article id="article" class="post">' + html + '</article>');

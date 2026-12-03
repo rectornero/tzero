@@ -10,7 +10,7 @@
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const month = d => d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '';
-  const STATUS = { playing: 'Playing', paused: 'Paused', left: 'Left', ended: 'Service ended', making: 'In the works' };
+  const STATUS = { playing: 'Playing', paused: 'Paused', left: 'Left', ended: 'Service ended', upcoming: 'Coming soon', making: 'In the works' };
   const KINDS = [['review', 'Reviews'], ['essay', 'Essays'], ['news', 'News'], ['guide', 'Guides']];
   const years = y => !y ? 'No articles yet' : y[0] === y[1] ? String(y[0]) : y[0] + '–' + y[1];
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -24,7 +24,8 @@
     const key = decodeURIComponent((location.pathname.match(/^\/games\/([^/]+)/) || [])[1] || '');
     const room = key && G.rooms[key];
     root.removeAttribute('aria-busy');
-    if (room) drawRoom(G, room, NG[key] || {}, post, N); else drawIndex(G, NG, key);
+    G0 = G;
+    if (room) drawRoom(G, room, NG[key] || {}, post, N); else if (key === 'single-player') drawSolo(G, NG); else drawIndex(G, NG, key);
   });
 
   // a picture: our own art, the publisher's official key art (credited, linked to its source), or a cover from our own articles
@@ -61,6 +62,7 @@
     return Math.round(Math.exp(s));
   };
   let C = { dims: [], games: {} };
+  let G0 = { genres: [] }; // games.json, once loaded
   const pubWeights = () => Object.fromEntries(C.dims.map(d => [d.key, d.weight]));
   // the reading a reader sees: the published one, or theirs when they set their own weights
   const freedom = cg => {
@@ -143,7 +145,7 @@
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
-    top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
     body.append(top);
     // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
     body.append(three(r, C.games[r.key]));
@@ -295,6 +297,49 @@
     });
   }
 
+  // single-player games bought once are another kind of game (Nero, 3 Dec 2026): their own showcase, /games/single-player,
+  // with no Freedom reading (the Compass cards show Fun, Price and an audience mark for them); each card keeps its genre's colour
+  const SOLO = { key: 'solo', tag: 'SOLO', color: '#a8761a', pick: ['persona-3-reload', 'zelda-ocarina-of-time', 'metaphor-refantazio'], name: 'Single-player games', blurb: 'Bought once, played through: the ones we picked, apart from the games we keep coming back to.' };
+  // the owner part of a key-art credit ("© HoYoverse · Steam store key art" -> "© HoYoverse"); our own art needs none
+  const owner = r => r.art && r.art.credit && !r.ours && /^©/.test(r.art.credit) ? r.art.credit.split(' · ')[0] : '';
+  // one genre: its stripe (colour, emblem, key art) and its cards; with "to", only the stripe, as a link there
+  function genreSection(g, rooms, NG, to) {
+    const s = el('section', 'gm-genre' + (to ? ' gm-teaser' : '')); s.id = g.key; if (g.color) s.style.setProperty('--gc', g.color);
+    const h = to ? a(to, 'gm-gh') : el('div', 'gm-gh'), tx = el('div', 'gm-ght'); tx.append(el('h2', '', g.name), el('p', '', g.blurb));
+    // round 6: the stripe carries the genre's own key art behind a tinted veil (flat bands read bland or loud in the style check)
+    const fit = r => r.art && r.art.src && r.art.fit !== 'contain' && r.art.strip !== false, pick = (g.pick || []).map(k => rooms.find(r => r.key === k)).filter(r => r && fit(r));
+    const pics = [...new Set([...pick, ...rooms.filter(fit)])].slice(0, 3); // strip:false = art with a big logo block
+    if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
+    tx.prepend(el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game')));
+    if (to) tx.append(el('span', 'gm-go', 'See all ' + rooms.length + ' →'));
+    h.append(...(g === SOLO ? [] : [emblem(g)]), tx); // no emblem drawn for the single-player group yet
+    // the stripe's pictures are publishers' key art: credit them right under it (Licensing, LIC-039/041)
+    const owners = [...new Set(pics.map(r => owner(r)).filter(Boolean))];
+    const cr = owners.length ? el('p', 'gm-gh-credit', 'Stripe art: ' + owners.join(' · ')) : null;
+    s.append(...[h, cr].filter(Boolean));
+    if (!to) {
+      const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3);
+      rooms.forEach(r => grid.append(card(r, NG[r.key] || {}, g === SOLO ? G0.genres.find(x => x.key === r.genre) : g)));
+      s.append(grid);
+    }
+    return s;
+  }
+  function drawSolo(G, NG) {
+    document.title = 'Single-player games | Games | TZERØ';
+    const top = document.querySelector('.gm-intro'); if (top) top.hidden = true;
+    const wrap = el('div', 'gm-solo');
+    const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
+    crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', 'Single-player'));
+    const rooms = Object.values(G.rooms).filter(r => r.solo).sort((x, y) => ((x.status === 'playing' ? 0 : 1) - (y.status === 'playing' ? 0 : 1)) || (y.count - x.count) || x.name.localeCompare(y.name));
+    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun is Nero\'s own stars · Price is what the game costs · Audience runs from Casual to Hardcore. No Freedom reading: a game you buy once leaves you free by design.');
+    const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
+    wrap.append(crumbs, sec, lg);
+    const owners = [...new Set(rooms.map(owner).filter(Boolean))];
+    if (owners.length) { const f = el('p', 'gm-credits'); f.append(el('b', '', 'Art credits. '), owners.join(' · ') + '. Key art belongs to each game\'s publisher; every game\'s room names its source.'); wrap.append(f) }
+    const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games')); wrap.append(back);
+    root.replaceChildren(wrap);
+  }
+
   function drawIndex(G, NG, missing) {
     document.title = 'Games | TZERØ';
     // The heading is in games.html (so it can be edited in /admin/pages); the genre chips join it here
@@ -303,7 +348,7 @@
     head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
     G.genres.forEach(g => { const j = a('#' + g.key, '', ''); if (g.color) j.style.setProperty('--gc', g.color); j.append(emblem(g, 'gm-jemb'), g.name); jump.append(j) });
-    jump.append(a('#shelves', 'gm-more', 'Beyond one game'));
+    jump.append(a('#solo', 'gm-more', 'Single-player'), a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
     // a key that shows the three objects themselves, each with one plain line, open on the first visit
@@ -326,26 +371,12 @@
     head.append(key);
     const parts = [];
     if (missing) parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
-    // the owner part of a key-art credit ("© HoYoverse · Steam store key art" -> "© HoYoverse"); our own art needs none
-    const owner = r => r.art && r.art.credit && !r.ours && /^©/.test(r.art.credit) ? r.art.credit.split(' · ')[0] : '';
     const allOwners = new Set();
-    G.genres.forEach(g => {
-      const rooms = Object.values(G.rooms).filter(r => r.genre === g.key).sort((x, y) => (y.count - x.count) || x.name.localeCompare(y.name));
+    [...G.genres, SOLO].forEach(g => {
+      const rooms = Object.values(G.rooms).filter(r => g === SOLO ? r.solo : r.genre === g.key && !r.solo).sort((x, y) => (y.count - x.count) || x.name.localeCompare(y.name));
       if (!rooms.length) return;
-      const s = el('section', 'gm-genre'); s.id = g.key; if (g.color) s.style.setProperty('--gc', g.color);
-      // the genre stripe: its colour and emblem, then the name, the line and the count
-      const h = el('div', 'gm-gh'), tx = el('div', 'gm-ght'); tx.append(el('h2', '', g.name), el('p', '', g.blurb));
-      // round 6: the stripe carries the genre's own key art behind a tinted veil (flat bands read bland or loud in the style check)
-      const pics = rooms.filter(r => r.art && r.art.src && r.art.fit !== 'contain' && r.art.strip !== false).slice(0, 3); // strip:false = art with a big logo block
-      if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
-      const kick = el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game'));
-      tx.prepend(kick);
-      h.append(emblem(g), tx);
-      const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3); rooms.forEach(r => grid.append(card(r, NG[r.key] || {}, g)));
-      // the stripe's pictures are publishers' key art: credit them right under it (Licensing, LIC-039/041)
-      const owners = [...new Set(pics.map(r => owner(r)).filter(Boolean))];
-      const cr = owners.length ? el('p', 'gm-gh-credit', 'Stripe art: ' + owners.join(' · ')) : null;
-      s.append(...[h, cr, grid].filter(Boolean)); parts.push(s);
+      // single-player games have their own showcase page (Nero, 3 Dec 2026): here only its stripe, as the way in
+      parts.push(g === SOLO ? genreSection(g, rooms, NG, '/games/single-player') : genreSection(g, rooms, NG));
       rooms.forEach(r => { const o = owner(r); if (o) allOwners.add(o) });
     });
     // every publisher whose key art appears on this page, at its foot (Licensing): each room credits and links its source
@@ -365,13 +396,32 @@
     root.replaceChildren(...parts);
   }
 
-  function list(posts, stamp) {
-    const ul = el('ul', 'gm-list');
-    posts.forEach(p => {
-      const li = el('li'); const l = a('/post/' + p.s, '', p.t); li.append(l);
-      if (p.o && p.o !== p.t) li.append(el('span', 'gm-orig', 'Originally: ' + p.o));
-      const m = el('small', 'gm-when', stamp ? (p.v ? 'Written for version ' + p.v + ', ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min' : ''));
-      li.append(m); ul.append(li);
+  // Article cards (Nero, 3 Dec 2026): every piece has the same shape, banner, title, description. The banner is the
+  // article's own picture (never a video thumbnail, games.json "i"); without one, a different crop of the game's key art.
+  const KIND = { review: 'Review', essay: 'Essay', news: 'News', guide: 'Guide', patch: 'Patch' };
+  const CROPS = ['30% 25%', '85% 20%', '15% 80%', '75% 75%', '50% 45%', '10% 30%', '90% 55%', '45% 90%'];
+  function list(posts, stamp, r, big) {
+    const ul = el('ul', 'gm-arts' + (big ? ' big' : ''));
+    posts.forEach((p, n) => {
+      const li = el('li'), c = a('/post/' + p.s, 'gm-art-card');
+      const fig = el('figure', 'gm-ban'), room = r && r.art && r.art.src, shots = (r && r.shots && r.shots.src) || [];
+      const img = el('img'); img.alt = ''; img.loading = big ? 'eager' : 'lazy'; img.decoding = 'async';
+      // without its own picture: the room's official screenshots in turn (LIC-047), else a crop of its key art
+      const fromRoom = () => {
+        const i = r._n = (r._n || 0) + 1;
+        if (shots.length) { img.src = shots[(i - 1) % shots.length]; img.alt = r.name + ', official screenshot'; return }
+        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.src = room; img.alt = r.name + ', key art';
+      };
+      if (p.i) { img.src = p.i; img.onerror = () => { img.onerror = null; room || shots.length ? fromRoom() : img.remove() } } else if (room || shots.length) fromRoom();
+      if (img.src) fig.append(img);
+      fig.append(el('span', 'gm-kind', p.k === 'patch' && p.v ? 'v' + p.v : KIND[p.k] || 'Article'));
+      const body = el('div', 'gm-art-body');
+      body.append(el('h3', '', p.t));
+      if (p.o && p.o !== p.t) body.append(el('span', 'gm-orig', 'First published as “' + p.o + '”'));
+      body.append(el('p', 'gm-desc', p.e || 'A video ' + (KIND[p.k] || 'piece').toLowerCase() + ', with notes from the journal.'));
+      body.append(el('small', '', stamp ? (p.v ? 'Written for version ' + p.v + ' · ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min read' : '')));
+      if (big) { const set = () => img.src && c.style.setProperty('--ban', 'url("' + img.src.replace(/["\\]/g, '') + '")'); set(); img.addEventListener('load', set) }
+      c.append(fig, body); li.append(c); ul.append(li);
     });
     return ul;
   }
@@ -393,7 +443,7 @@
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));
-    const st = el('p', 'gm-stats'); st.append(el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))); info.append(st);
+    const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')])); info.append(st);
     if (r.take) info.append(el('p', 'gm-take big', r.take));
     if (r.home) info.append(a(r.home, 'btn gm-enter', 'Enter the world →'));
     head.append(info);
@@ -414,23 +464,29 @@
       const older = posts.filter(p => p !== state).every(p => (p.d || '') < '2025');
       const start = (state && older ? state : null) || posts.find(p => p.s === r.start) || posts.find(p => p.k === 'review' || p.k === 'essay') || posts[0];
       const st = el('section', 'gm-start'); st.append(el('span', 'gm-label', 'Start here'));
-      const sa = a('/post/' + start.s, 'gm-start-card'); sa.append(el('h2', '', start.t), el('p', '', start.e || ''), el('small', '', month(start.d) + (start.m ? ' · ' + start.m + ' min read' : '')));
-      st.append(sa); wrap.append(st);
+      st.append(list([start], false, r, true)); wrap.append(st);
       const rest = posts.filter(p => p !== start);
       KINDS.forEach(([k, name]) => {
         const these = rest.filter(p => p.k === k); if (!these.length) return;
-        const s = el('section', 'gm-sec'); s.append(el('h2', '', name + ' '), list(these)); s.firstChild.append(el('small', '', String(these.length))); wrap.append(s);
+        const s = el('section', 'gm-sec'); s.append(el('h2', '', name + ' '), list(these, false, r)); s.firstChild.append(el('small', '', String(these.length))); wrap.append(s);
       });
       const patch = rest.filter(p => p.k === 'patch');
       if (patch.length) {
         const d = el('details', 'gm-sec gm-patch'); const sm = el('summary'); sm.append(el('h2', '', 'Patch history '), el('span', 'gm-hint', plural(patch.length, 'dated piece') + ': tier lists, banners and patches, each stamped with the version it was written for'));
         sm.firstChild.append(el('small', '', String(patch.length)));
-        d.append(sm, list(patch, true)); wrap.append(d);
+        d.append(sm, list(patch, true, r)); wrap.append(d);
       }
     }
+    // the screenshots on the article cards are the publisher's: credited once, here (Licensing, LIC-047)
+    if (posts.length && r.shots && r.shots.credit) { const c = el('p', 'gm-shot-credit', 'Card pictures: '); const l = a(r.shots.href || '#', '', r.shots.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l); wrap.append(c) }
     if (!G.shelves.includes(r.key)) { const an = el('section', 'cp-analysis'); an.id = 'analysis'; wrap.append(an); fillAnalysis(an, r) }
     const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games'), ' · ', a('/posts/categories/archive', '', 'The full archive'));
     wrap.append(back);
     root.replaceChildren(wrap);
+    // a room of another studio's game wears that game, like its articles (Nero, 3 Dec 2026: not the Archive)
+    if (window.TZW && TZW.enterGame && !r.ours && !G.shelves.includes(r.key) && r.art && r.art.src) {
+      const g = G.genres.find(x => x.key === r.genre) || {};
+      TZW.ready.then(() => TZW.enterGame({ key: r.key, n: r.name, a: r.accent, m: r.maker, art: r.art.src, pos: r.art.pos, code: r.tag || g.tag || '', g: g.name || '' }));
+    }
   }
 })();

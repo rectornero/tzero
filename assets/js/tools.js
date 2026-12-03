@@ -115,16 +115,17 @@
   // Next stop: at the end of an article, the next one in the same world (older first, like the next station down the line)
   function nextStop() {
     const foot = document.querySelector('.post-sheet .post-foot'); if (!foot || document.querySelector('.next-stop')) return;
-    const slug = here().slug, w = root.dataset.world || '';
-    load().then(rows => {
-      const same = rows.filter(r => (r.w || '') === w);
+    const slug = here().slug, w = root.dataset.world || '', gk = w === 'game' && root.dataset.game;
+    // in a game from another studio, the next stop is the next article about that same game (assets/game-of.json)
+    const gameRows = rows => Promise.resolve(window.TZW && TZW.games).then(j => { const of = (j && j.of) || {}; return rows.filter(r => of[r.s] === gk) });
+    load().then(rows => Promise.resolve(gk ? gameRows(rows) : rows.filter(r => (r.w || '') === w)).then(same => {
       const i = same.findIndex(r => r.s === slug);
       const pick = (i >= 0 && same[i + 1]) || same.find(r => r.s !== slug) || rows.find(r => r.s !== slug);
       if (!pick) return;
       const a = el('a', 'next-stop'); a.href = '/post/' + pick.s; if (w) a.dataset.world = w;
       a.append(el('span', 'ns-kick', w ? 'Next stop in ' + WNAME(w) : 'Next stop'), el('b', '', pick.t), el('span', 'ns-sub', (pick.e || '').split(/(?<=[.!?])\s/)[0]), el('span', 'ns-go', 'Keep travelling →'));
       foot.before(a);
-    });
+    }));
   }
   if (isPost) {
     // the drop cap goes on the first real paragraph, never on a kicker line or a one-liner

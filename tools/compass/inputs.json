@@ -2438,6 +2438,15 @@
       "note": "PC"
      },
      {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "6.3",
+      "score": 63,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/arknights-endfield/",
+      "note": "253 ratings"
+     },
+     {
       "src": "OpenCritic",
       "what": "Top Critic average",
       "text": "79",
@@ -2556,11 +2565,11 @@
      {
       "src": "App Store",
       "what": "Player rating",
-      "text": "3.1 of 5",
-      "score": 62,
+      "text": "3.4 of 5",
+      "score": 68,
       "kind": "players",
-      "url": "https://apps.apple.com/app/id6738407069",
-      "note": "US store"
+      "url": "https://apps.apple.com/us/app/id6738407069",
+      "note": "US store, 787 ratings"
      }
     ]
    }
@@ -2665,11 +2674,12 @@
     "items": [
      {
       "src": "Steam",
-      "what": "User reviews",
+      "what": "User reviews, all languages",
       "text": "Very Positive (93%)",
       "score": 93,
       "kind": "players",
-      "url": "https://store.steampowered.com/app/3092660/"
+      "url": "https://store.steampowered.com/app/3092660/",
+      "note": "5,612 reviews"
      }
     ]
    }
@@ -2781,11 +2791,12 @@
     "items": [
      {
       "src": "Steam",
-      "what": "User reviews",
-      "text": "Mixed (65%)",
-      "score": 65,
+      "what": "User reviews, all languages",
+      "text": "Mixed (63%)",
+      "score": 63,
       "kind": "players",
-      "url": "https://store.steampowered.com/app/2668080/"
+      "url": "https://store.steampowered.com/app/2668080/",
+      "note": "10,880 reviews"
      }
     ]
    }
@@ -3012,11 +3023,12 @@
     "items": [
      {
       "src": "Steam",
-      "what": "User reviews",
-      "text": "Mixed (48%)",
-      "score": 48,
+      "what": "User reviews, all languages",
+      "text": "Mixed (50%)",
+      "score": 50,
       "kind": "players",
-      "url": "https://store.steampowered.com/app/3681810/"
+      "url": "https://store.steampowered.com/app/3681810/",
+      "note": "18,955 reviews"
      }
     ]
    }
@@ -3241,8 +3253,17 @@
       "text": "78",
       "score": 78,
       "kind": "critic",
-      "url": "https://www.metacritic.com/game/pokemon-legends-z-a-nintendo-switch-2-edition/",
-      "note": "Switch 2 Edition"
+      "url": "https://www.metacritic.com/game/pokemon-legends-z-a/",
+      "note": "main score, 107 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "4.9",
+      "score": 49,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/pokemon-legends-z-a/",
+      "note": "4,494 ratings"
      }
     ]
    }
@@ -3319,16 +3340,16 @@
       "score": 90,
       "kind": "critic",
       "url": "https://www.metacritic.com/game/monster-hunter-world/",
-      "note": "PS4"
+      "note": "main score, 93 critics"
      },
      {
       "src": "Metacritic",
       "what": "User score",
-      "text": "7.7",
-      "score": 77.0,
+      "text": "7.8",
+      "score": 78,
       "kind": "players",
       "url": "https://www.metacritic.com/game/monster-hunter-world/",
-      "note": "PS4"
+      "note": "2,847 ratings"
      }
     ]
    }
@@ -3405,7 +3426,16 @@
       "score": 88,
       "kind": "critic",
       "url": "https://www.metacritic.com/game/monster-hunter-rise/",
-      "note": "Switch"
+      "note": "main score, 122 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.3",
+      "score": 83,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/monster-hunter-rise/",
+      "note": "1,393 ratings"
      }
     ]
    }
@@ -3471,7 +3501,16 @@
       "score": 87,
       "kind": "critic",
       "url": "https://www.metacritic.com/game/persona-3-reload/",
-      "note": "PS5"
+      "note": "main score, 68 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.7",
+      "score": 87,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/persona-3-reload/",
+      "note": "2,507 ratings"
      }
     ]
    }
@@ -3537,7 +3576,16 @@
       "score": 94,
       "kind": "critic",
       "url": "https://www.metacritic.com/game/metaphor-refantazio/",
-      "note": "PS5"
+      "note": "main score, 54 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.5",
+      "score": 85,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/metaphor-refantazio/",
+      "note": "3,192 ratings"
      }
     ]
    }

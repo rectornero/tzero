@@ -65,28 +65,19 @@
 .gm-note p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
 .gm-road{margin:0;align-self:center}.gm-road a{color:var(--red);font-weight:600}
 .gm-start{margin:28px 0 0}
-.gm-start-card{display:block;margin-top:8px;padding:18px 20px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;border-left:6px solid var(--acc)}
-.gm-start-card h2{margin:0 0 6px;font:700 clamp(20px,2.4vw,28px)/1.15 var(--display);letter-spacing:-.02em}
-.gm-start-card p{margin:0 0 8px;opacity:.85;max-width:70ch}.gm-start-card small{font:12px var(--mono);opacity:.75}
-.gm-start-card:hover h2{text-decoration:underline}
 .gm-sec{margin:26px 0 0}
 .gm-sec h2{font:700 22px var(--display);margin:0 0 10px;color:var(--ink);display:inline-flex;align-items:baseline;gap:8px}
 .gm-sec h2 small{font:500 12px var(--mono);color:var(--soft)}
-.gm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px 18px}
-.gm-list li{display:flex;flex-direction:column;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-.gm-list a{color:var(--ink);font-weight:600;text-decoration:none}.gm-list a:hover{color:var(--red)}
-.gm-when{font:11.5px var(--mono);color:var(--soft);margin-top:3px}
-.gm-orig{font-size:12px;color:var(--soft)}
+.gm-orig{font-size:12px;color:var(--soft);font-style:italic}
 .gm-patch summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .gm-patch summary::-webkit-details-marker{display:none}
 .gm-patch summary h2{margin:0}.gm-patch summary h2::before{content:"▸ ";color:var(--acc)}.gm-patch[open] summary h2::before{content:"▾ "}
 .gm-hint{font-size:13.5px;color:var(--soft)}
-.gm-patch .gm-list{margin-top:12px}
+.gm-patch .gm-arts{margin-top:14px}
 @media (max-width:760px){
   .gm-gh{grid-template-columns:1fr}.gm-n{display:none}
   .gm-roomhead{grid-template-columns:1fr;padding:16px}
   .gm-grid{gap:12px}
-  .gm-list{grid-template-columns:1fr}
 }
 .games section{padding:0}.games .gm-sec,.games .gm-start{margin-top:26px}
 /* The full Freedom meter reading in a room */
@@ -300,6 +291,58 @@
 .cp-ftop .cp-seal{flex:none}.cp-plist li b{text-align:right}
 @media (max-width:560px){.cp-plist li{grid-template-columns:1fr}.cp-plist li b{text-align:left}}
 
+/* Article cards in a room (Nero, 3 Dec 2026): one shape for every piece, banner, title, description */
+.gm-arts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gm-arts li{display:flex;min-width:0}
+.gm-art-card{display:flex;flex-direction:column;width:100%;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 12px 26px -16px rgba(12,16,30,.45);transition:transform .2s,box-shadow .2s}
+.gm-art-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent),0 18px 30px -16px rgba(12,16,30,.55)}
+.gm-ban{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:color-mix(in srgb,var(--acc) 28%,#141a2c)}
+.gm-ban img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gm-ban.from-room img{object-position:var(--crop,50% 40%);transform:scale(1.22);transform-origin:var(--crop,50% 40%)}
+.gm-art-card:hover .gm-ban img{transform:scale(1.04)}.gm-art-card:hover .gm-ban.from-room img{transform:scale(1.28)}
+.gm-kind{position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:6px;background:rgba(14,17,30,.74);color:#fff;font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.gm-art-body{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 15px}
+.gm-art-body h3{margin:0;font:700 18.5px/1.2 "Bricolage Grotesque",var(--display);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.gm-art-card:hover h3{color:color-mix(in srgb,var(--acc) 55%,var(--ink))}
+.gm-desc{margin:0;font-size:14px;line-height:1.5;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gm-art-body small{margin-top:auto;padding-top:4px;font:11.5px var(--mono);color:var(--soft)}
+/* Start here: the same card, wide, on the game's dark colour */
+.gm-arts.big{grid-template-columns:1fr;margin-top:8px}
+.gm-arts.big .gm-art-card{flex-direction:row;background:color-mix(in srgb,var(--acc) 18%,#121728);color:#fff;position:relative;isolation:isolate}
+/* like the Starchasers card Nero liked: the banner itself, blurred and dark, under the text */
+.gm-arts.big .gm-art-body{position:relative}
+.gm-arts.big .gm-art-body::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--ban,none) center/cover;filter:blur(22px) saturate(1.35) brightness(.72);opacity:.9}
+.gm-arts.big .gm-art-body{overflow:hidden}
+.gm-arts.big .gm-ban{flex:0 0 46%;aspect-ratio:16/9;align-self:stretch}
+.gm-arts.big .gm-art-body{justify-content:center;padding:22px 26px;gap:10px}
+.gm-arts.big h3{font-size:clamp(22px,2.5vw,30px);line-height:1.12;letter-spacing:-.02em}
+.gm-arts.big .gm-art-card:hover h3{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.gm-arts.big .gm-desc{color:rgba(255,255,255,.84);font-size:15.5px;-webkit-line-clamp:4}
+.gm-arts.big small,.gm-arts.big .gm-orig{color:rgba(255,255,255,.7)}
+@media (max-width:760px){
+  .gm-arts{grid-template-columns:1fr;gap:14px}
+  .gm-arts.big .gm-art-card{flex-direction:column}.gm-arts.big .gm-ban{aspect-ratio:16/9;min-height:0}
+  .gm-arts.big .gm-art-body{padding:16px 18px 18px}
+}
+/* A room of another studio's game sits on that game's dark backdrop (worlds.css, data-world=game) */
+:root[data-world=game] .gm-room > :is(.gm-sec,.gm-start) :is(h2,.gm-label),:root[data-world=game] .gm-room > .gm-sec summary h2{color:var(--page-ink)}
+:root[data-world=game] .gm-room .gm-sec h2 small,:root[data-world=game] .gm-room > .gm-sec .gm-hint{color:var(--page-soft)}
+:root[data-world=game] .gm-room > .gm-foot,:root[data-world=game] .gm-room > .gm-foot a{color:var(--page-soft)}
+:root[data-world=game] .gm-road a{color:var(--w-accent)}
+/* Single-player games (Nero, 3 Dec 2026): on /games only their stripe, as a link to their showcase page */
+a.gm-gh{text-decoration:none;transition:transform .2s,box-shadow .2s}
+a.gm-gh:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(12,16,30,.6)}
+.gm-go{display:inline-block;margin-top:6px;font:600 12.5px var(--mono);letter-spacing:.04em;color:#fff}
+a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
+.gm-teaser{margin-bottom:6px}
+.gm-solo .gm-gh h1{margin:0;font:800 clamp(28px,3.2vw,38px)/1.05 var(--tf,"Bricolage Grotesque"),var(--display);letter-spacing:-.025em;color:#fff}
+.gm-solo .gm-genre{margin-top:10px}
+.gm-solo .cp-legend{margin:4px 0 22px}
+.gm-shot-credit{margin:14px 0 0;font:11.5px var(--mono);color:var(--soft)}.gm-shot-credit a{color:inherit}
+:root[data-world=game] .gm-room > .gm-shot-credit{color:var(--page-soft)}
+/* on a game's dark backdrop the Analysis sits on paper, like the article sheets */
+:root[data-world=game] .gm-room > .cp-analysis{background:var(--paper,#fff);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.gm-solo .gm-gh-art img,.gm-teaser .gm-gh-art img{filter:saturate(.95)}
 /* ---- Compass round 2 (Nero, 3 Dec 2026) ----
    The seal is tinted by how close Freedom is to 100: green 70+, blue 40-69, red under 40 (our own colours, not a
    review-site badge: Licensing LIC-046). Price tags show one real figure and a few words, shaped like a paper shop tag,
