@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--gold:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}
+h3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.sub{margin:0 0 12px;color:#56607a;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:var(--navy);color:#fff}
+button.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.stat{background:var(--soft);border-radius:10px;padding:7px 8px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--navy)}
+.stat span{font-size:11px;color:#56607a}
+.set{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+.piece{border:1.5px dashed var(--line);border-radius:9px;padding:6px 3px;text-align:center;font-size:11.5px;color:#8a93a8;min-height:44px;display:flex;align-items:center;justify-content:center}
+.piece.got{border:1.5px solid var(--gold);background:#fff8e6;color:var(--ink);font-weight:700}
+.piece.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.log{font-size:12.5px;color:#56607a;min-height:2.6em}
+.log b{color:var(--navy)}
+.note{font-size:11.5px;color:#7a8299;margin-top:8px}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.set{grid-template-columns:repeat(5,1fr)}.piece{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.piece.new{animation:none}}
+</style></head>
+<body>
+<div class="wrap" role="group" aria-label="Try the outfit banner with the Final Beta odds">
+<h3>Try the banner, for free</h3>
+<p class="sub">An outfit banner with the odds HoYoverse showed in the Final Beta: 7% a featured piece, one featured piece at least every 10 calls. Here it costs nothing.</p>
+<div class="row">
+<button id="one">Call ×1</button><button id="ten">Call ×10</button><button id="full" class="alt">Call until the set is done</button><button id="reset" class="alt">Start over</button>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="calls">0</b><span>calls</span></div>
+<div class="stat"><b id="eur">€0</b><span>at €1.30 a call</span></div>
+<div class="stat"><b id="pieces">0/10</b><span>featured pieces</span></div>
+<div class="stat"><b id="refund">0</b><span>Lucasprouts back</span></div>
+</div>
+<div class="set" id="set"></div>
+<div class="log" id="log" aria-live="polite">Ten featured pieces to find. Everything else a call gives is a small extra.</div>
+<p class="note">A model of the beta rules, not the game: we assume the ten pieces are equally likely, and leave out Curio Cloth, which lets you redeem missing pieces from duplicates. Lucasprouts back: Starsea's Grace at 5, 25, 60, 95 and 130 calls.</p>
+</div>
+<script>
+const NAMES=['dress','hair','shoes','hat','staff','gloves','bag','earrings','socks','face paint'];
+const GRACE={5:100,25:200,60:200,95:200,130:200};
+let calls=0,since=0,refund=0,got=new Set();
+const $=id=>document.getElementById(id);
+function draw(fresh){const s=$('set');s.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='piece'+(got.has(i)?' got':'')+(fresh&&fresh.has(i)?' new':'');d.textContent=got.has(i)?n:'?';s.appendChild(d)});
+$('calls').textContent=calls;$('eur').textContent='€'+Math.round(calls*1.299);$('pieces').textContent=got.size+'/10';$('refund').textContent=refund;}
+function call(){calls++;since++;if(GRACE[calls])refund+=GRACE[calls];if(Math.random()<0.07||since===10){since=0;return Math.floor(Math.random()*10)}return -1}
+function run(n){const fresh=new Set();let featured=0,dupes=0;for(let k=0;k<n;k++){const r=call();if(r>=0){featured++;if(got.has(r))dupes++;else{got.add(r);fresh.add(r)}}}
+draw(fresh);const names=[...fresh].map(i=>NAMES[i]);$('log').innerHTML=(n===1?'One call: ':n+' calls: ')+(featured?'<b>'+featured+' featured</b>'+(names.length?' (new: '+names.join(', ')+')':'')+(dupes?', '+dupes+' duplicate'+(dupes>1?'s':''):''):'small extras only')+'.'+(got.size===10?' <b>Set complete.</b>':'')}
+$('one').onclick=()=>run(1);$('ten').onclick=()=>run(10);
+$('full').onclick=()=>{const start=calls,fresh=new Set();let guard=0;while(got.size<10&&guard<5000){const r=call();if(r>=0&&!got.has(r)){got.add(r);fresh.add(r)}guard++}draw(fresh);$('log').innerHTML='<b>'+(calls-start)+' more calls</b> to finish the set, about <b>€'+Math.round((calls-start)*1.299)+'</b> if every call were bought. Try again: the number swings a lot.'};
+$('reset').onclick=()=>{calls=0;since=0;refund=0;got=new Set();draw();$('log').textContent='Ten featured pieces to find. Everything else a call gives is a small extra.'};
+draw();
+</script>
+</body></html>
