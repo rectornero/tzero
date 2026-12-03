@@ -1,8 +1,8 @@
 /* Contrary Quest is behind construction tape while its characters are redrawn (Nero, 11 Nov).
    Each .wip card: poke it for a new sign; poke enough and the tape snaps, then Ache re-tapes it.
    Picture side first (Nero, 30 Nov): the card shows its picture under the tape; a click turns it over to the text,
-   another click turns it back. The picture is a marked slot (cq-redrawn) until a new GPT picture exists: the old
-   ContraryQuest art is retired (licensing LIC-034), so no old characters or screens go here. */
+   another click turns it back. The picture is a GPT picture of the storybook village with no characters (cq-redrawn,
+   3 Dec): the old ContraryQuest art is retired (licensing LIC-034), so no old characters or screens go here. */
 (() => {
   const SIGNS = [
     'Hard hats only beyond this point.',
@@ -26,11 +26,10 @@
     if (bodyEl && !card.querySelector('.wip-front')) {
       const h = card.querySelector('h4,h3'), front = document.createElement('div');
       front.className = 'wip-front';
-      const fig = document.createElement('figure'); fig.className = 'gpt-slot'; fig.dataset.slot = 'cq-redrawn';
-      const box = document.createElement('div'); box.className = 'slot-box';
-      const tag = document.createElement('span'); tag.className = 'slot-tag'; tag.textContent = 'Picture slot';
-      const what = document.createElement('span'); what.className = 'slot-what'; what.textContent = 'ContraryQuest, redrawn: a new picture is being made';
-      box.append(tag, what); fig.append(box);
+      const fig = document.createElement('figure'); fig.className = 'gpt-filled wip-pic';
+      const img = document.createElement('img'); img.src = '/assets/img/pages/cq-redrawn.webp'; img.width = 1100; img.height = 688;
+      img.loading = 'lazy'; img.alt = 'A sunny storybook village square with giant four-leaf clovers growing between the cottages';
+      fig.append(img);
       const turn = document.createElement('span'); turn.className = 'wip-turn'; turn.textContent = (h ? h.textContent + ' · ' : '') + 'tap to turn over ↻';
       front.append(fig, turn);
       bodyEl.before(front);

@@ -29,6 +29,8 @@
 
 /* What we make */
 .make{position:relative}
+/* every card gets a picture (Nero, 3 Dec 2026): GPT pictures, LIC-051 */
+.make-pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#16130f}
 .make-ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--b2) 12%,#fff);margin-bottom:4px}
 .make-ico svg{width:34px;height:34px;fill:none;stroke:var(--b3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .make:hover .make-ico svg{transform:rotate(-8deg) scale(1.12);stroke:var(--red)}
