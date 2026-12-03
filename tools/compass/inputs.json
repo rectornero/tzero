@@ -591,7 +591,7 @@
    "ranges": {},
    "price": {
     "big": "€20",
-    "small": "everything included"
+    "small": "the whole game; no paid DLC"
    },
    "reception": {
     "asOf": "2026-12",
@@ -617,7 +617,7 @@
    },
    "tag": {
     "fig": "€20",
-    "unit": "all in"
+    "unit": "no DLC"
    },
    "audience": {
     "hours": 24,
@@ -654,7 +654,7 @@
    "ranges": {},
    "price": {
     "big": "€40",
-    "small": "everything included in the full edition"
+    "small": "the Game of the YoRHa edition includes the 3C3C1D119440 DLC"
    },
    "reception": {
     "asOf": "2026-12",
@@ -681,7 +681,7 @@
    },
    "tag": {
     "fig": "€40",
-    "unit": "all in"
+    "unit": "DLC included"
    },
    "audience": {
     "hours": 22,
@@ -718,7 +718,7 @@
    "ranges": {},
    "price": {
     "big": "€60",
-    "small": "Royal includes the old DLC"
+    "small": "Persona 5 Royal on today's platforms includes the old DLC (costumes, music, bonus battles)"
    },
    "reception": {
     "asOf": "2026-12",
@@ -745,7 +745,7 @@
    },
    "tag": {
     "fig": "€60",
-    "unit": "all in"
+    "unit": "DLC included"
    },
    "audience": {
     "hours": 100,
@@ -782,7 +782,7 @@
    "ranges": {},
    "price": {
     "big": "€20",
-    "small": "everything included"
+    "small": "the whole game; no paid DLC"
    },
    "reception": {
     "asOf": "2026-12",
@@ -809,7 +809,7 @@
    },
    "tag": {
     "fig": "€20",
-    "unit": "all in"
+    "unit": "no DLC"
    },
    "audience": {
     "hours": 11,
@@ -855,11 +855,11 @@
    },
    "price": {
     "big": "€60",
-    "small": "everything included"
+    "small": "the whole game on the eShop (the cartridge is about €70); no paid DLC"
    },
    "tag": {
     "fig": "€60",
-    "unit": "all in"
+    "unit": "no DLC"
    },
    "audience": {
     "hours": 26,
@@ -1572,8 +1572,8 @@
     ]
    },
    "price": {
-    "big": "€70",
-    "small": "deluxe outfits and skins extra, never random"
+    "big": "€70 + €10",
+    "small": "the game is €70; the Deluxe upgrade (outfits and gadget skins) is about €10 more, never random"
    },
    "version": "Launch version (26-27 May 2026; PC, PS5, Xbox)",
    "asOf": "2026-12-03",
@@ -1627,8 +1627,8 @@
     ]
    },
    "tag": {
-    "fig": "€70",
-    "unit": "+ cosmetics"
+    "fig": "€80",
+    "unit": "with Deluxe extras"
    },
    "audience": {
     "hours": 14,
@@ -1665,7 +1665,7 @@
    "ranges": {},
    "price": {
     "big": "€20",
-    "small": "everything included"
+    "small": "the whole game; no paid DLC"
    },
    "version": "Steam / Switch / Xbox / PlayStation release, no live updates",
    "asOf": "2026-12-03",
@@ -1729,7 +1729,7 @@
    },
    "tag": {
     "fig": "€20",
-    "unit": "all in"
+    "unit": "no DLC"
    },
    "audience": {
     "hours": 20,
@@ -2464,7 +2464,7 @@
     "M1": 100,
     "M2": 145,
     "M3": 1120,
-    "M4": 0.5,
+    "M4": 0.9,
     "T1": 12,
     "T2": 50,
     "T3": 100,
@@ -2494,8 +2494,8 @@
      1450
     ],
     "M4": [
-     0.3,
-     0.8
+     0.6,
+     1.2
     ],
     "T1": [
      6,
@@ -2557,6 +2557,12 @@
      "title": "Stella Sora Eleanor banner: 120-pull guarantee",
      "publisher": "Kaiden",
      "url": "https://www.kaiden.gg/blog/stella-sora-eleanor-limited-recruitment/"
+    },
+    {
+     "id": 3,
+     "title": "Stella Sora celebrates 1st anniversary with Firstlight Noya and 100 free recruits",
+     "publisher": "Inven Global",
+     "url": "https://www.invenglobal.com/articles/27424/stella-sora-celebrates-1st-anniversary-with-firstlight-noya-and-100-free-recruits"
     }
    ],
    "reception": {
@@ -2572,7 +2578,16 @@
       "note": "US store, 787 ratings"
      }
     ]
-   }
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's question, 3 Dec 2026: the launch complaints about thin free income (about 100 premium currency a day against 300 a pull) no longer tell the whole story. Patches now hand out about 20 free pulls at login and the first anniversary gave 100 limited tickets, so the free route is read at about 0.9 featured Trekkers every six weeks (was 0.5). Everything else holds: Trekkers are sold only as random draws and a wanted one costs about €145 on average.",
+     "src": [
+      3
+     ]
+    }
+   ]
   },
   "reverse-1999": {
    "kind": "gacha",
@@ -3445,7 +3460,7 @@
    "inputs": {
     "M1": 0,
     "M2": 70,
-    "M3": 95,
+    "M3": 105,
     "M4": 2,
     "T1": 0,
     "T2": 100,
@@ -3475,12 +3490,12 @@
    "asOf": "2026-12-03",
    "version": "With Episode Aigis: The Answer",
    "tag": {
-    "fig": "€70",
-    "unit": "all in"
+    "fig": "€105",
+    "unit": "with Expansion Pass"
    },
    "price": {
-    "big": "€70",
-    "small": "everything included; the Episode Aigis epilogue is about €25 extra"
+    "big": "€70 + €35",
+    "small": "the game is €70; the Expansion Pass (Episode Aigis epilogue, costumes, music) is about €35"
    },
    "audience": {
     "hours": 60,
@@ -3520,7 +3535,7 @@
    "inputs": {
     "M1": 0,
     "M2": 70,
-    "M3": 70,
+    "M3": 110,
     "M4": 2,
     "T1": 0,
     "T2": 100,
@@ -3550,12 +3565,12 @@
    "asOf": "2026-12-03",
    "version": "Release version (October 2024)",
    "tag": {
-    "fig": "€70",
-    "unit": "all in"
+    "fig": "€110",
+    "unit": "with all DLC"
    },
    "price": {
-    "big": "€70",
-    "small": "everything included; optional paid items are cosmetic or convenience, never random"
+    "big": "€70 + €40",
+    "small": "the game is €70; eight costume and music sets at about €5 each add about €40, never random"
    },
    "audience": {
     "hours": 65,

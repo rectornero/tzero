@@ -388,7 +388,16 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-price .cp-tag{align-self:flex-start;width:max-content;max-width:100%}
 .cp-tag small{max-width:150px}
 .cp-price{padding:0 2px 2px 0}
+/* narrow cards keep Fun, Freedom and Price on one row (Nero, 3 Dec: "blank space on the card"): a smaller tag whose
+   caption wraps on two lines; only the narrowest cards (about 205px inside) still give the tag its own row */
 @container (max-width:300px){
+  .cp-three:not(.big){gap:6px}
+  .cp-three:not(.big) .cp-srow{font-size:12.5px}
+  .cp-three:not(.big) .cp-tag{padding-left:15px;padding-right:7px}
+  .cp-three:not(.big) .cp-tag b{font-size:16px}
+  .cp-three:not(.big) .cp-tag small{font-size:10.5px;max-width:96px}
+}
+@container (max-width:205px){
   .cp-three{grid-template-columns:auto auto 1fr}
   .cp-three:not(.big) .cp-price{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
   .cp-three:not(.big) .cp-price .cp-k{align-self:center;padding-left:0}
@@ -408,3 +417,12 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-prov{background:#fff6e0;border-color:#e3c77a}
 .cp-audbox .cp-aud{flex-direction:row;align-items:center;gap:10px}.cp-audbox .cp-aud .cp-k{display:none}.cp-audbox .cp-aud small{max-width:none}
 .cp-aud>small{white-space:nowrap}
+/* Fun as five stars with halves (Nero, 3 Dec 2026): gold for Nero's stars and the reception estimate, grey when not rated */
+.cp-srow{display:inline-flex;gap:1px;line-height:1;padding:6px 0 3px;font-size:14px;letter-spacing:0}
+.cp-srow i{font-style:normal;color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.cp-srow i.on{color:var(--cp-gold)}
+.cp-srow i.half{background:linear-gradient(90deg,var(--cp-gold) 50%,color-mix(in srgb,var(--ink) 18%,transparent) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-three.big .cp-srow{font-size:21px;gap:2px;padding:10px 0 4px}
+.gm-card.hl .cp-srow i{color:rgba(255,255,255,.22)}.gm-card.hl .cp-srow i.on{color:#ffd166}
+.gm-card.hl .cp-srow i.half{background:linear-gradient(90deg,#ffd166 50%,rgba(255,255,255,.22) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-key-i .cp-srow{font-size:18px}
