@@ -12,7 +12,7 @@
   "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
- "minutesToRead": 7,
+ "minutesToRead": 9,
  "media": {
   "wixMedia": {
    "image": {
@@ -87,7 +87,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Petit Planet opens on 4 December, and HoYoverse says nothing that changes play is for sale: every neighbour is free. The outfits and furniture are another story. We read the banners from the last beta test and the store listings, and priced them in euros.",
+       "text": "Petit Planet opens on 4 December, and HoYoverse says nothing that changes play is for sale: every neighbour is free. The outfits and furniture are another story. We read the banners from the last beta test and the store listings, priced them in euros, and asked Nero what he makes of it.",
        "decorations": [
         {
          "type": "ITALIC",
@@ -235,10 +235,12 @@
      },
      "image": {
       "src": {
-       "url": "slot:petit-planet-what-you-cant-buy"
-      }
+       "url": "/assets/img/posts/petit-planet/what-you-cant-buy.webp"
+      },
+      "width": 1280,
+      "height": 720
      },
-     "altText": "Picture slot: a cosy planet garden at dusk with an empty wardrobe rack and a little shop stall, in the TZERØ style, no game characters or logos."
+     "altText": "A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning"
     }
    },
    {
@@ -1450,10 +1452,12 @@
      },
      "image": {
       "src": {
-       "url": "slot:petit-planet-starsea-call"
-      }
+       "url": "/assets/img/posts/petit-planet/starsea-call.webp"
+      },
+      "width": 1280,
+      "height": 720
      },
-     "altText": "Picture slot: a starry sea at night with a little boat and a whistle glinting in the water, in the TZERØ style, no game characters or logos."
+     "altText": "An empty rowing boat with a lantern on a starry night sea, a small silver whistle glinting in the water"
     }
    },
    {
@@ -1703,6 +1707,208 @@
       "id": "",
       "nodes": [],
       "textData": {
+       "text": "Nero will play it, carefully",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Nero has tried every HoYoverse game so far, and he's starting this one too:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I will definitely play Petit Planet: I've been trying all Hoyoverse games so far, and their work is part of me. I'm just much more aware of what can be a drawback for me, and likeminded players as me, so I'll be careful.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "He's looking forward to it, maybe more than he used to: \"Maybe even more than when I felt the pressure of making them work as the community or the optimization made me think I ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "had",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " to.\"",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Is it next-gen gacha? Not in his book. In a cosy life sim, he points out, the outfits and the furniture are close to the core of the game:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I've been joking about Tom Nook changing business model and wanting to go rich, with this one, with friends. It's far from being a next-gen gacha, but I'm still curious to try it, to see how much you can do: it's hard to tell without testing it for a few days.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "And the €95 for a chosen piece, €280 for a whole outfit? \"Huge,\" he says. \"Definitely worth getting by naturally playing, but it makes collecting them basically impossible or unhealthy for 99% of the playerbase, in my opinion.\"",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "He doesn't expect the model to change, and he isn't asking for a revolution:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "If I were them, I'd make the currency more available, and drop the piece cost to 10% it costs now. It won't happen, but it's fine: the important thing is being aware of how costly it is.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
        "text": "Our reading: next-gen, or not yet?",
        "decorations": []
       }
@@ -1721,7 +1927,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "At TZERØ we call a gacha next-gen when it keeps the fun of the draw and never makes you pay for what matters. Petit Planet goes a long way.",
+       "text": "At TZERØ we call a gacha next-gen when it keeps the fun of the draw and never makes you pay for what matters. Petit Planet goes further than any HoYoverse game before it, and still, as Nero says, it's far from next-gen.",
        "decorations": []
       }
      }
@@ -1837,6 +2043,227 @@
       "nodes": [],
       "textData": {
        "text": ". Its outfits get their own tag after we read the live shop.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Before you open the shop",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Nero's advice for launch day, for this game and, he says, for every HoYoverse game:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Try this game, it'll be fun. Remember: if you are a collector, there are plenty of games you can go all in on, that don't ask you the same amount of time and money. Play this game if you have fun experiencing it. It works for all Hoyoverse games, really. Spending a bit is fine. It's hard to keep spending only a bit.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "He knows that last line from the inside. He has written about ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "the day he quit gacha games",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/post/quitting-gacha",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "coming back and the mistakes he made with Honkai: Star Rail",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/post/back-to-gacha-my-mistakes-with-hsr",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "the question of whether to play at all",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/post/to-play-or-not-to-play-the-gacha-game-dilemma",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "setting a spending budget",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/post/spend-rationally-the-hidden-costs-of-gacha-game-subscriptions",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", and, this year, ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "why TZERØ now looks at gacha from the inside",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/post/beyond-not-against",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ".",
        "decorations": []
       }
      }
@@ -2325,7 +2752,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, under Nero's commission. Prices and odds are from the Final Beta and the store listings before launch; euro figures marked \"about\" are converted from the store's own tables. The cost model is ours. Key visual: © HoYoverse, from the official Petit Planet site. Videos embedded from the official Petit Planet channel and from Emiiary on YouTube. Petit Planet is a trademark of HoYoverse (COGNOSPHERE).",
+       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, under Nero's commission, with Nero's answers from an interview on 3 December 2026; his words are quoted as his. Prices and odds are from the Final Beta and the store listings before launch; euro figures marked \"about\" are converted from the store's own tables. The cost model is ours. Key visual: © HoYoverse, from the official Petit Planet site. Garden and sea pictures: made with GPT Images for TZERØ, no game characters. Videos embedded from the official Petit Planet channel and from Emiiary on YouTube. Petit Planet is a trademark of HoYoverse (COGNOSPHERE).",
        "decorations": [
         {
          "type": "ITALIC",
