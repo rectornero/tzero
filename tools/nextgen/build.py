@@ -37,6 +37,8 @@ for f in sorted(os.listdir(mdir)) if os.path.isdir(mdir) else []:
     # The Compass (Nero, 3 Dec 2026) replaces the nine-criteria score: the frozen "Then and now" notes and the state-of-the-game
     # articles quote the Compass Freedom index and its range (tools/compass/build.py runs first)
     cg = CP.get(key)
+    # single-player games bought once have no Freedom scale (Nero, 3 Dec 2026): their notes carry no meter
+    if cg is not None and cg.get('solo'): del g['meter']; continue
     if cg is not None:
         g['meter'].update({'score': cg['index'], 'band': cg['band'], 'methodHref': '/compass', 'method': CP_METHOD})
 for slug in N.CLASSIC_POSTS:

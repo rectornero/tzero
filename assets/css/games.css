@@ -351,3 +351,17 @@
   .cp-three:not(.big) .cp-price .cp-k{align-self:center;padding-left:0}
   .cp-three:not(.big) .cp-price .cp-tag{flex:0 1 auto}
 }
+/* audience (single-player showcase, Nero 3 Dec 2026): five steps from Casual to Hardcore, in the same family as the seal */
+.cp-aud{min-width:0}
+.cp-aud-scale{display:flex;align-items:flex-end;gap:3px;height:34px;padding:4px 2px}
+.cp-aud-scale i{display:block;width:8px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.cp-aud-scale i:nth-child(1){height:9px}.cp-aud-scale i:nth-child(2){height:14px}.cp-aud-scale i:nth-child(3){height:19px}.cp-aud-scale i:nth-child(4){height:24px}.cp-aud-scale i:nth-child(5){height:29px}
+.cp-aud-scale i.on{background:#6544bd}
+.cp-aud-scale.big{height:46px;gap:4px}.cp-aud-scale.big i{width:11px}
+.cp-aud-l{font:700 12.5px/1.1 var(--display);color:var(--ink)}
+.gm-card.hl .cp-aud-l{color:#fff}.gm-card.hl .cp-aud-scale i{background:rgba(255,255,255,.2)}.gm-card.hl .cp-aud-scale i.on{background:#b9a6ff}
+.cp-audbox .cp-aud{align-items:flex-start;margin:6px 0 4px}
+.cp-free.prov .cp-seal{opacity:.85}.cp-free.prov small{font-style:italic}
+.cp-prov{background:#fff6e0;border-color:#e3c77a}
+.cp-audbox .cp-aud{flex-direction:row;align-items:center;gap:10px}.cp-audbox .cp-aud .cp-k{display:none}.cp-audbox .cp-aud small{max-width:none}
+.cp-aud>small{white-space:nowrap}

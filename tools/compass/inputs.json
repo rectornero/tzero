@@ -434,11 +434,11 @@
     "T3": 100,
     "M2": 153,
     "M3": 1100,
-    "M4": 0.7,
+    "M4": 1.0,
     "T1": 15,
     "T2": 45,
     "P1": 84,
-    "P2": 0,
+    "P2": 40,
     "S1": 20,
     "S2": 3,
     "S3": 50
@@ -463,8 +463,8 @@
      1500
     ],
     "M4": [
-     0.4,
-     1.0
+     0.7,
+     1.3
     ],
     "T1": [
      10,
@@ -489,6 +489,10 @@
     "S3": [
      35,
      65
+    ],
+    "P2": [
+     0,
+     60
     ]
    },
    "ended": "Global service ended on 18 June 2026; this reading describes the game as it was.",
@@ -509,7 +513,17 @@
    "tag": {
     "fig": "€153",
     "unit": "per 6★ Echomancer"
-   }
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: free income was among the most generous of its genre: free 6★ selectors (one after the first 30 pulls), event pulls and featured characters joining the standard pool after about two versions. The free route rises from 0.7 to about 1 featured character every six weeks."
+    },
+    {
+     "dim": "permanence",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: while the game ran, story chapters and most event stories stayed replayable, so content that stays is now read at about 40% (was 0%, which counted only the shutdown). The range runs down to 0 because the June 2026 shutdown erased every global account with no offline build."
+    }
+   ]
   },
   "beyblade-x": {
    "kind": "gacha",
@@ -604,6 +618,11 @@
    "tag": {
     "fig": "€20",
     "unit": "all in"
+   },
+   "audience": {
+    "hours": 24,
+    "demand": 3,
+    "why": "About 24 hours of story; a monster tamer with difficulty modes from gentle to punishing."
    }
   },
   "nier-automata": {
@@ -663,6 +682,11 @@
    "tag": {
     "fig": "€40",
     "unit": "all in"
+   },
+   "audience": {
+    "hours": 22,
+    "demand": 3,
+    "why": "About 22 hours to the first ending, more for the real ones; action you can tune from auto-play Easy to one-hit Very Hard."
    }
   },
   "persona-5": {
@@ -722,6 +746,11 @@
    "tag": {
     "fig": "€60",
     "unit": "all in"
+   },
+   "audience": {
+    "hours": 100,
+    "demand": 2,
+    "why": "Around 100 hours of calendar-driven story; turn-based, with gentle difficulty options. The time is the commitment."
    }
   },
   "ratchet-and-clank": {
@@ -781,6 +810,11 @@
    "tag": {
     "fig": "€20",
     "unit": "all in"
+   },
+   "audience": {
+    "hours": 11,
+    "demand": 2,
+    "why": "About 11 hours of friendly shooting and platforming, with an easier mode."
    }
   },
   "zelda-ocarina-of-time": {
@@ -826,6 +860,11 @@
    "tag": {
     "fig": "€60",
     "unit": "all in"
+   },
+   "audience": {
+    "hours": 26,
+    "demand": 3,
+    "why": "About 26 hours of dungeons and puzzles; fair, but it expects you to work things out."
    }
   },
   "pokemon-violet": {
@@ -1113,10 +1152,10 @@
   "pokemon-champions": {
    "kind": "free",
    "inputs": {
-    "M1": 30,
-    "M2": 7,
+    "M1": 10,
+    "M2": 0,
     "M3": 15,
-    "M4": 1.5,
+    "M4": 2,
     "T1": 10,
     "T2": 50,
     "T3": 100,
@@ -1127,7 +1166,7 @@
     "S3": 45
    },
    "clarity": {
-    "odds_on_purchase": 0,
+    "odds_on_purchase": null,
     "real_money_price": 0.5,
     "one_currency_1to1": 1,
     "pity_shown": null,
@@ -1138,19 +1177,19 @@
    },
    "ranges": {
     "M1": [
-     20,
-     50
+     0,
+     25
     ],
     "M2": [
      0,
-     15
+     10
     ],
     "M3": [
      7,
      25
     ],
     "M4": [
-     1,
+     1.5,
      2
     ],
     "T1": [
@@ -1183,8 +1222,8 @@
     ]
    },
    "price": {
-    "big": "Free to start",
-    "small": "a wanted Pokémon: earned with free points, or moved over from HOME"
+    "big": "€0 per Pokémon",
+    "small": "recruited with free Victory Points, Teammate Tickets or a free daily trial, or moved over from HOME; passes, membership and storage are the paid extras"
    },
    "reception": {
     "asOf": "2026-12",
@@ -1210,9 +1249,19 @@
     ]
    },
    "tag": {
-    "fig": "€7",
-    "unit": "per Pokémon"
-   }
+    "fig": "€0",
+    "unit": "per Pokémon, earned in play"
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: Victory Points cannot be bought. Pokémon are recruited with VP from ranked battles, missions and the pass, with Teammate Tickets from missions, or on a free daily trial, and HOME brings in Pokémon you already have (Bulbapedia, Victory Road). Money buys passes, membership and storage, so paid randomness is read at about 10% (was 30%) and the price of a wanted Pokémon at €0 (was €7)."
+    },
+    {
+     "dim": "clarity",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: no paid purchase in the game is a random draw, so \"odds on the purchase screen\" no longer applies; the random 22-hour lineup is free, and its unpublished weights stay noted as the main gap."
+    }
+   ]
   },
   "pokemon-tcg-pocket": {
    "kind": "gacha",
@@ -1309,8 +1358,8 @@
    "inputs": {
     "M1": 70,
     "T3": 100,
-    "M2": 60,
-    "M3": 150,
+    "M2": 100,
+    "M3": 400,
     "M4": 1.0,
     "T1": 20,
     "T2": 30,
@@ -1318,7 +1367,7 @@
     "P2": 70,
     "S1": 33,
     "S2": 5,
-    "S3": 60
+    "S3": 70
    },
    "clarity": {
     "odds_on_purchase": 1,
@@ -1336,12 +1385,12 @@
      90
     ],
     "M2": [
-     40,
-     90
+     70,
+     160
     ],
     "M3": [
-     100,
-     250
+     250,
+     650
     ],
     "M4": [
      0.6,
@@ -1368,8 +1417,8 @@
      8
     ],
     "S3": [
-     45,
-     75
+     55,
+     85
     ]
    },
    "unitShort": "a wanted deck's key cards",
@@ -1395,9 +1444,19 @@
     ]
    },
    "tag": {
-    "fig": "€60",
+    "fig": "€100",
     "unit": "per top deck"
-   }
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: a competitive deck in a new set needs roughly 30,000 to 40,000 vials (a Legendary crafts at 3,500 vials, GameWith), which for a player starting from scratch is about €100 of packs, not €60. A complete collection of a set costs about €400 (was €150)."
+    },
+    {
+     "dim": "protection",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: a new set every two months and format rotation keep top decks built on the newest Legendaries, so power-creep pressure is read higher (70% of top slots from the last three sets, was 60%)."
+    }
+   ]
   },
   "sword-of-convallaria": {
    "kind": "gacha",
@@ -1584,9 +1643,9 @@
    "inputs": {
     "M1": 100,
     "T3": 100,
-    "M2": 145,
-    "M3": 1150,
-    "M4": 1.3,
+    "M2": 120,
+    "M3": 1000,
+    "M4": 1.55,
     "T1": 12,
     "T2": 50,
     "P1": 300,
@@ -1607,16 +1666,16 @@
    },
    "ranges": {
     "M2": [
-     120,
-     170
+     105,
+     140
     ],
     "M3": [
-     900,
-     1400
+     800,
+     1300
     ],
     "M4": [
-     1.0,
-     1.5
+     1.2,
+     1.8
     ],
     "T1": [
      8,
@@ -1669,9 +1728,15 @@
     ]
    },
    "tag": {
-    "fig": "€145",
+    "fig": "€120",
     "unit": "per S-rank"
-   }
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: there is no 50/50 on limited character boards: every S-Class pull is the featured character, soft pity starts at 70, hard pity is 90 and carries over between limited boards (PC Gamer, Prydwen, GamesRadar). That is about 62 pulls per featured character on average, so the price of a wanted character drops to about €120 (was €145, which priced in a 50/50). The weapon board keeps a 50/50. The same free income now reaches a featured character more often: about 1.5 every six weeks (was 1.3)."
+    }
+   ]
   },
   "007-first-light": {
    "kind": "premium",
@@ -1763,6 +1828,11 @@
    "tag": {
     "fig": "€70",
     "unit": "+ cosmetics"
+   },
+   "audience": {
+    "hours": 14,
+    "demand": 3,
+    "why": "About 14 hours of stealth and action (our estimate), with difficulty options."
    }
   },
   "omori": {
@@ -1859,6 +1929,11 @@
    "tag": {
     "fig": "€20",
     "unit": "all in"
+   },
+   "audience": {
+    "hours": 20,
+    "demand": 2,
+    "why": "About 20 hours; the turn-based fights are gentle, but its themes (depression, anxiety, self-harm) are heavy, and it opens with a content warning."
    }
   },
   "bang-dream-our-notes": {
@@ -2322,6 +2397,128 @@
      "title": "Getting diamonds in Ensemble Stars Music",
      "publisher": "otome.com",
      "url": "https://otome.com/2025/07/17/getting-diamonds-in-ensemble-stars-music/"
+    }
+   ]
+  },
+  "petit-planet": {
+   "kind": "free",
+   "unit": "a wanted neighbour",
+   "provisional": "read on 3 December 2026, the day before launch, from what HoYoverse and the press have said. Nero reviews it once it is out, and the reading is redone on the launch build.",
+   "inputs": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 60,
+    "M4": 2,
+    "T1": 15,
+    "T2": 60,
+    "T3": 100,
+    "P1": 0,
+    "P2": 80,
+    "S1": 67,
+    "S2": 3,
+    "S3": 20
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M1": [
+     0,
+     20
+    ],
+    "M2": [
+     0,
+     30
+    ],
+    "M3": [
+     0,
+     300
+    ],
+    "M4": [
+     1.5,
+     2
+    ],
+    "T1": [
+     5,
+     30
+    ],
+    "T2": [
+     40,
+     80
+    ],
+    "P2": [
+     50,
+     95
+    ],
+    "S1": [
+     33,
+     100
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     20,
+     40
+    ]
+   },
+   "price": {
+    "big": "€0 per neighbour",
+    "small": "every neighbour and their story is free, by the studio's word; draws sell outfits and decorations, and their price is read on the launch build"
+   },
+   "tag": {
+    "fig": "€0",
+    "unit": "per neighbour · outfits by draw"
+   },
+   "version": "Pre-launch (global launch 4 December 2026, PC, iOS, Android; Switch 2 in 2027)",
+   "asOf": "2026-12-03",
+   "good": "HoYoverse says nothing that changes play is sold: every neighbour (NPC) and their story is open to everyone, and the draws are for cosmetics only. If the launch build keeps that promise, this is the first HoYoverse game without characters behind a draw.",
+   "gap": "Outfits and decorations are still sold through draws, and the price of a wanted outfit, the odds and the daily routine of a life sim are unknown until launch.",
+   "facts": {
+    "money": [
+     {
+      "text": "Lead designer: monetisation is cosmetics only; core interaction, including every NPC, is open to everyone. Draws use a gacha system like HoYoverse's other games, for cosmetics and customisation.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ],
+    "time": [
+     {
+      "text": "A cosy life sim; daily routines and timers are not documented before launch (our estimate: about 15 minutes a day).",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Petit Planet moves away from HoYoverse's traditional microtransaction model",
+     "publisher": "Prima Games",
+     "url": "https://primagames.com/news/petit-planet-moves-away-from-hoyoverses-traditional-microtransaction-model"
+    },
+    {
+     "id": 2,
+     "title": "Petit Planet is out in just a couple of weeks",
+     "publisher": "Respec",
+     "url": "https://www.respec.net/interview/310-petit-planet-out-in-just-couple-weeks-this-hoyoverses-first-truly-family-friendly-game"
+    },
+    {
+     "id": 3,
+     "title": "Petit Planet Preview: Creature Comforts",
+     "publisher": "Game Informer",
+     "url": "https://gameinformer.com/preview/2026/11/09/creature-comforts"
     }
    ]
   }

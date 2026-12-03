@@ -128,20 +128,21 @@ def nextgen():
 # ---------- the Compass (/compass and the readings table on /next-gen) ----------
 CP = json.load(open(os.path.join(ROOT, 'assets/compass.json')))
 # names for games whose room is still being added on /games (the UI thread adds rooms under the same keys)
-NAMES = {'project-sekai': 'Colorful Stage (Project Sekai)', 'bang-dream-girls-band-party': 'BanG Dream! Girls Band Party!', 'ensemble-stars-music': 'Ensemble Stars!! Music'}
+NAMES = {'project-sekai': 'Colorful Stage (Project Sekai)', 'bang-dream-girls-band-party': 'BanG Dream! Girls Band Party!', 'ensemble-stars-music': 'Ensemble Stars!! Music', 'petit-planet': 'Petit Planet'}
 def gname(k): return GAMES['rooms'].get(k, {}).get('name') or NAMES.get(k, k)
 
 def readings_table():
     rows = sorted(((k, g) for k, g in CP['games'].items() if g.get('index') is not None), key=lambda kg: (-kg[1]['index'], kg[0]))
     out = ('<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Freedom</th><th>Likely range</th><th>Price tag</th></tr></thead><tbody>')
     for k, g in rows:
-        name = gname(k)
+        name = gname(k) + (' (provisional)' if g.get('provisional') else '')
         out += ('<tr><th><a href="/games/' + E(k) + '#analysis">' + E(name) + '</a></th><td><span class="ng-bar" style="--v:' + str(g['index']) + '"></span><b>' + str(g['index']) + '</b></td>'
                 '<td>' + str(g['band'][0]) + '–' + str(g['band'][1]) + '</td><td>' + E((g['price'].get('fig') or g['price']['big']) + (' ' + g['price']['unit'] if g['price'].get('unit') else '')) + '</td></tr>')
-    na = [gname(k) for k, g in CP['games'].items() if g.get('index') is None]
+    na = [gname(k) for k, g in CP['games'].items() if g.get('index') is None and not g.get('solo')]
     out += '</tbody></table></div>'
     out += ('<p class="ng-note">Readings of ' + month(CP['method']['asOf']) + ', drafts Nero reviews before they count. Games whose ranges overlap are effectively tied, '
-            'so read the order loosely. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') + 'Fun shows our reception estimate from critics and players until Nero signs his own stars.</p>')
+            'so read the order loosely. Provisional readings were made before a game’s launch and are redone on the launch build. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') +
+            'Single-player games you buy once have no Freedom scale: they sit on their own showcase with their price tag, Fun and audience. ' + 'Fun shows our reception estimate from critics and players until Nero signs his own stars.</p>')
     return out
 
 def compass():

@@ -86,6 +86,17 @@
     return s;
   }
   const starIcon = () => { const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-star', 'aria-hidden': 'true' }); s.append(svg('path', { d: 'M50 4 L62 36 L96 37 L69 58 L79 92 L50 72 L21 92 L31 58 L4 37 L38 36 Z' })); return s };
+  // audience, for single-player games: a five-step scale from Casual to Hardcore, from main-story length and how much skill it asks
+  const AUD = ['Casual', 'Relaxed', 'Balanced', 'Committed', 'Hardcore'];
+  function audienceMark(cg, big) {
+    const o = el('div', 'cp-obj cp-aud'); o.append(el('span', 'cp-k', 'Audience'));
+    const au = cg && cg.audience, lv = au ? au.level : 0;
+    const sc = el('span', 'cp-aud-scale' + (big ? ' big' : '')); sc.setAttribute('aria-hidden', 'true');
+    for (let i = 1; i <= 5; i++) sc.append(el('i', i <= lv ? 'on' : ''));
+    o.append(sc, el('b', 'cp-aud-l', au ? au.label : '–'), el('small', '', au && au.hours ? '~' + au.hours + ' h story' : 'not read yet'));
+    o.title = au ? 'Audience: ' + au.label + ' (' + lv + ' of 5, Casual to Hardcore)' + (au.hours ? ', about ' + au.hours + ' hours for the main story' : '') : 'Audience: not read yet';
+    return o;
+  }
   // the three objects: a star sticker (Fun), the compass seal (Freedom) and a shop tag (Price)
   function three(r, cg, big) {
     const row = el('div', 'cp-three' + (big ? ' big' : ''));
@@ -98,11 +109,17 @@
       const st = el('span', 'cp-sticker est'); st.append(starIcon(), el('b', '', String(cg.reception.stars))); fun.append(st, el('small', '', cg.reception.of === 'critics and players' ? 'critics + players' : cg.reception.of));
       fun.title = 'Fun: ' + cg.reception.stars + ' of 5, our estimate from what ' + cg.reception.of + ' say (sources on the game\'s page)';
     } else { fun.classList.add('none'); fun.append(el('span', 'cp-sticker none', '–'), el('small', '', r.ours ? 'not ours to rate' : 'not rated yet')) }
-    const fr = el('div', 'cp-obj cp-free'); fr.append(el('span', 'cp-k', 'Freedom'));
-    const f = freedom(cg); fr.append(seal(f ? f.v : null, big));
-    fr.append(el('small', '', f ? (f.mine ? 'your weights' : f.band ? f.band[0] + '–' + f.band[1] : 'of 100') : r.ours ? 'at launch' : cg ? 'too little data' : 'reading soon'));
-    if (f) fr.classList.add('t-' + tint(f.v));
-    fr.title = f ? 'Freedom ' + f.v + ' of 100 (' + TINT[tint(f.v)] + ')' + (f.band ? ', likely between ' + f.band[0] + ' and ' + f.band[1] : '') + (f.mine ? ' (with your weights)' : '') : 'Freedom: no reading yet';
+    // single-player games bought once: no Freedom scale, an audience mark instead (Nero, 3 Dec 2026)
+    let fr;
+    if (r.solo || (cg && cg.solo)) fr = audienceMark(cg, big);
+    else {
+      fr = el('div', 'cp-obj cp-free'); fr.append(el('span', 'cp-k', 'Freedom'));
+      const f = freedom(cg); fr.append(seal(f ? f.v : null, big));
+      fr.append(el('small', '', f ? (cg.provisional ? 'provisional' : f.mine ? 'your weights' : f.band ? f.band[0] + '–' + f.band[1] : 'of 100') : r.ours ? 'at launch' : cg ? 'too little data' : 'reading soon'));
+      if (f) fr.classList.add('t-' + tint(f.v));
+      if (cg && cg.provisional) fr.classList.add('prov');
+      fr.title = f ? 'Freedom ' + f.v + ' of 100 (' + TINT[tint(f.v)] + ')' + (f.band ? ', likely between ' + f.band[0] + ' and ' + f.band[1] : '') + (f.mine ? ' (with your weights)' : '') + (cg.provisional ? '. Provisional: read before launch from what the studio has said' : '') : 'Freedom: no reading yet';
+    }
     const pr = el('div', 'cp-obj cp-price'); pr.append(el('span', 'cp-k', 'Price'));
     const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
     if (cg && cg.price) { tag.append(el('b', '', cg.price.fig || cg.price.big), el('small', '', cg.price.unit || '')); pr.title = cg.price.big + ' · ' + cg.price.small }
@@ -139,7 +156,7 @@
   function compassPanel(r, cg) {
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
-    box.append(el('p', 'cp-how-read', 'Fun in stars · Freedom from 0 to 100, the needle points north the freer the game (green 70+, blue 40–69, red under 40) · Price as a real figure.'));
+    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun in stars · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun in stars · Freedom from 0 to 100, the needle points north the freer the game (green 70+, blue 40–69, red under 40) · Price as a real figure.'));
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →')); box.append(f);
     return box;
   }
@@ -160,6 +177,7 @@
       const stamp = el('p', 'cp-stamp', 'Read on ' + (d.version ? 'version ' + d.version : 'the current version') + ' · ' + month(d.asOf) + ' · method ' + ((C.method && C.method.version) || '0.1') + (d.draft ? ' · draft: Nero reviews it before it counts' : ''));
       box.append(stamp);
       if (d.ended) box.append(el('p', 'cp-ended', d.ended));
+      if (d.provisional) box.append(el('p', 'cp-ended cp-prov', 'Provisional: ' + d.provisional));
       const grid = el('div', 'cp-grid');
       // Fun
       const fun = el('section', 'cp-card cp-funbox'); fun.append(el('h3', '', 'Fun'), el('p', 'cp-what', 'How much fun it is, in stars: Nero\'s own once he signs them, until then what critics and players say.'));
@@ -191,7 +209,15 @@
       grid.append(fun, pr);
       box.append(grid);
       // Freedom
+      if (d.solo) {
+        const au = d.audience, s = el('section', 'cp-card cp-audbox');
+        s.append(el('h3', '', 'Audience'), audienceMark(d, true));
+        s.append(el('p', '', au.why || ''), el('p', 'cp-what', 'A single-player game you buy once has no Freedom scale: nothing in it is sold by chance or on a clock, so the price tag says what it asks of your wallet. '
+          + 'Audience runs from Casual to Hardcore and is our estimate from two things: how long the main story takes (about ' + au.hours + ' hours here) and how much skill and patience the game asks, with its difficulty options counted in.'));
+        box.append(s);
+      }
       const fr = el('section', 'cp-card cp-freebox');
+      if (d.solo) fr.hidden = true;
       fr.append(el('h3', '', 'Freedom'), el('p', 'cp-what', 'How much room the game leaves you, measured on public facts in five dimensions. 100 is a game that asks nothing of your wallet or your calendar.'));
       if (d.index == null) fr.append(el('p', 'cp-none', 'Not enough data yet: a dimension needs at least two thirds of its measures before we combine anything. We never fill gaps silently.'));
       else {

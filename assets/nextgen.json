@@ -1620,7 +1620,7 @@
    "noteTitle": "A step in the right direction",
    "note": "Neverness to Everness gave everyone a free S-Rank of their choice, and I loved helping people pick. Choice instead of luck is exactly the direction I believe in.\n\nThe same patch also reminded me how much the rest of the roster costs. NTE is closer than most to what I call next-gen, and less polished. If it keeps choosing choice, it could lead the way.",
    "meter": {
-    "score": 42,
+    "score": 45,
     "confidence": "C",
     "version": "1.5 'Once Upon a Glitched Call', live since 2026-11-11 (runs to 2026-12-23)",
     "asOf": "2026-11-29",
@@ -1920,8 +1920,8 @@
     ],
     "draft": true,
     "band": [
-     36,
-     50
+     39,
+     51
     ]
    }
   },
@@ -2206,7 +2206,7 @@
    "noteTitle": "Deep systems, and a community that explained them",
    "note": "Ash Echoes had some of the deepest systems I've written about, and a community that worked them out together. That part I miss. Its global servers closed in June 2026, so these pages are now a record of a world you can no longer visit.\n\nMy beginner guide also told you that daily logins were crucial. That advice was right for the game, and it is exactly the limit I'd remove: value that's still there on the days you don't show up.",
    "meter": {
-    "score": 35,
+    "score": 40,
     "confidence": "C",
     "version": "Final global build: Main Story Chapter 9 (2026-05-07); global service ended 2026-06-18. Reading describes the game as it was in its last live months.",
     "asOf": "2026-11-29",
@@ -2465,8 +2465,8 @@
     ],
     "draft": true,
     "band": [
-     30,
-     44
+     33,
+     47
     ]
    }
   },
@@ -3095,7 +3095,7 @@
    "noteTitle": "When a launch tells you everything",
    "note": "I wrote about Shadowverse: Worlds Beyond when its launch went wrong: a pack price five times higher and a crafting system that held your duplicates hostage. The game itself was polished and beautiful.\n\nIt was a clear lesson: players notice when the economy fights them. The fix is simple to say and hard to do: let the cards you own work for you.",
    "meter": {
-    "score": 58,
+    "score": 53,
     "confidence": "C",
     "version": "10th card pack 'Deicide in Nacreheim', live 2026-10-28",
     "asOf": "2026-11-29",
@@ -3422,8 +3422,8 @@
     ],
     "draft": true,
     "band": [
-     52,
-     64
+     46,
+     61
     ]
    }
   },
@@ -3920,7 +3920,7 @@
    "noteTitle": "A different kind of collecting",
    "note": "Pokémon Champions isn't a classic gacha, and I liked it for that. Recruiting on a timer and limited tickets still left me checking in more than I wanted to.\n\nIt's a small thing, and an easy one to change: timers that wait for you instead of the other way around.",
    "meter": {
-    "score": 70,
+    "score": 82,
     "confidence": "B",
     "version": "Ver. 1.2.0 (9 Sep 2026, Regulation M-C); a further Switch update on 6 Oct 2026; ranked season M-7/M-8 in Nov 2026",
     "asOf": "2026-11-29",
@@ -4163,8 +4163,8 @@
     ],
     "draft": true,
     "band": [
-     62,
-     76
+     74,
+     84
     ]
    }
   },
@@ -4360,285 +4360,22 @@
    }
   },
   "coromon": {
-   "name": "Coromon",
-   "meter": {
-    "score": 97,
-    "confidence": "B",
-    "version": "Free \"remaster\" update, March 2026",
-    "asOf": "2026-11-29",
-    "status": "live",
-    "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
-    "methodHref": "/compass",
-    "good": "A monster-taming RPG sold once, with a large free update in 2026 and no clocks.",
-    "gap": "Few limits; the spin-off Coromon: Rogue Planet should be read separately when it launches.",
-    "criteria": [
-     {
-      "id": "F1",
-      "name": "Paid randomness",
-      "weight": 20,
-      "score": 5,
-      "data": "Nothing random is sold. Premium game (PC, Switch, mobile); no microtransactions found.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F2",
-      "name": "Odds and pity, in the open",
-      "weight": 10,
-      "score": 5,
-      "data": "No paid odds. Rare variants (Potent/Perfect) exist in play only.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F3",
-      "name": "Cost of a wanted character",
-      "weight": 15,
-      "score": 5,
-      "data": "Every Coromon is caught by playing; one-off price.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F4",
-      "name": "Free path",
-      "weight": 10,
-      "score": 5,
-      "data": "All content included; the March 2026 remaster update was free.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F5",
-      "name": "No clock on what you love",
-      "weight": 15,
-      "score": 5,
-      "data": "Nothing time-limited found.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F6",
-      "name": "Power creep and meta pressure",
-      "weight": 10,
-      "score": 5,
-      "data": "Single-player; no paid power.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F7",
-      "name": "Daily obligation",
-      "weight": 10,
-      "score": 5,
-      "data": "No dailies.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F8",
-      "name": "Player control and return",
-      "weight": 5,
-      "score": 5,
-      "data": "Difficulty settings at the start of a save (TRAGsoft game options; not re-checked in 2026).",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F9",
-      "name": "Safeguards",
-      "weight": 5,
-      "score": 5,
-      "data": "No microtransactions.",
-      "src": [
-       1
-      ]
-     }
-    ],
-    "sources": [
-     {
-      "id": 1,
-      "title": "Coromon gets surprise remaster update plus celebratory discount",
-      "publisher": "GameGrin",
-      "url": "https://www.gamegrin.com/news/coromon-gets-surprise-remaster-update-plus-celebratory-discount/",
-      "date": "2026-03",
-      "kind": "press"
-     },
-     {
-      "id": 2,
-      "title": "Coromon: Rogue Planet (Steam page)",
-      "publisher": "Steam",
-      "url": "https://store.steampowered.com/app/3195360",
-      "date": "",
-      "kind": "official"
-     }
-    ],
-    "draft": true,
-    "band": [
-     96,
-     98
-    ]
-   }
+   "name": "Coromon"
   },
   "nier-automata": {
-   "name": "NieR:Automata",
-   "meter": {
-    "score": 95,
-    "confidence": "B",
-    "version": "Game of the YoRHa Edition (PS4, PC, Xbox); The End of YoRHa Edition (Switch)",
-    "asOf": "2026-11-29",
-    "status": "live (complete)",
-    "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
-    "methodHref": "/compass",
-    "good": "A complete package with the only DLC folded in and difficulty you can change any time.",
-    "gap": "No real gaps.",
-    "criteria": [
-     {
-      "id": "F1",
-      "name": "Paid randomness",
-      "weight": 20,
-      "score": 5,
-      "data": "Nothing random is sold. One paid DLC, 3C3C1D119440927 ($9.99: three colosseums and costumes), included in the Game of the YoRHa and End of YoRHa editions.",
-      "src": [
-       1,
-       2
-      ]
-     },
-     {
-      "id": "F2",
-      "name": "Odds and pity, in the open",
-      "weight": 10,
-      "score": 5,
-      "data": "No paid odds.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F3",
-      "name": "Cost of a wanted character",
-      "weight": 15,
-      "score": 5,
-      "data": "One-off price; the full edition is often discounted (60% off on Steam in Sep 2026).",
-      "src": [
-       2
-      ]
-     },
-     {
-      "id": "F4",
-      "name": "Free path",
-      "weight": 10,
-      "score": 5,
-      "data": "All content included in the complete editions.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F5",
-      "name": "No clock on what you love",
-      "weight": 15,
-      "score": 5,
-      "data": "Nothing time-limited.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F6",
-      "name": "Power creep and meta pressure",
-      "weight": 10,
-      "score": 5,
-      "data": "Single-player.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F7",
-      "name": "Daily obligation",
-      "weight": 10,
-      "score": 5,
-      "data": "No dailies.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F8",
-      "name": "Player control and return",
-      "weight": 5,
-      "score": 5,
-      "data": "Difficulty from Easy (with auto chips) to Very Hard, changeable any time.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F9",
-      "name": "Safeguards",
-      "weight": 5,
-      "score": 5,
-      "data": "No microtransactions.",
-      "src": [
-       1
-      ]
-     }
-    ],
-    "sources": [
-     {
-      "id": 1,
-      "title": "NieR:Automata - 3C3C1D119440927",
-      "publisher": "Green Man Gaming",
-      "url": "https://www.greenmangaming.com/games/nierautomata-3c3c1d119440927-new-pc",
-      "date": "",
-      "kind": "press"
-     },
-     {
-      "id": 2,
-      "title": "NieR:Automata and Replicant are 60% off on Steam while the series future remains a mystery",
-      "publisher": "Noisy Pixel",
-      "url": "https://noisypixel.net/nierautomata-and-replicant-are-60-off-on-steam-while-the-series-future-remains-a-mystery/",
-      "date": "2026-09",
-      "kind": "press"
-     },
-     {
-      "id": 3,
-      "title": "NieR: Automata sales reach 10 million nearly a decade later",
-      "publisher": "Outlook Respawn",
-      "url": "https://respawn.outlookindia.com/gaming/gaming-news/nier-automata-sales-reach-10-million-nearly-a-decade-later",
-      "date": "2026-02",
-      "kind": "press"
-     }
-    ],
-    "draft": true,
-    "band": [
-     93,
-     98
-    ]
-   }
+   "name": "NieR:Automata"
   },
   "overwatch": {
    "name": "Overwatch (formerly Overwatch 2)",
    "meter": {
-    "score": 80,
+    "score": 77,
     "confidence": "B",
     "version": "Reign of Talon, 2026 Season 5 \"A Grim Doctrine\" (launched 6 Oct 2026; midseason 3 Nov 2026)",
     "asOf": "2026-11-29",
     "status": "live",
     "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
-    "methodHref": "/compass",
+    "method": "A 2026 reading on nine weighted criteria (paid randomness, open odds and pity, cost of a wanted character, free path, no clock on what you love, power creep, daily obligation, player control, safeguards), each scored 0 to 5 from public facts. A draft: Nero reviews every reading.",
+    "methodHref": "/next-gen#meter",
     "good": "Heroes are free at launch, loot boxes came back only as earned rewards with published guarantees, and old battle passes can now be bought and finished later instead of being lost.",
     "gap": "Prices for skins and Mythics stay high, Mythic skins stay locked out of unvaulted passes, and the 2026 box odds are not restated. Bringing every past cosmetic back for direct sale, with current odds published, would close most gaps.",
     "criteria": [
@@ -4844,159 +4581,11 @@
       "kind": "press"
      }
     ],
-    "draft": true,
-    "band": [
-     71,
-     86
-    ]
+    "draft": true
    }
   },
   "persona-5": {
-   "name": "Persona 5 Royal (and Persona 5)",
-   "meter": {
-    "score": 94,
-    "confidence": "B",
-    "version": "Persona 5 Royal on PS4, PS5, Switch, Xbox, PC; no new patches in 2026",
-    "asOf": "2026-11-29",
-    "status": "live (complete)",
-    "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
-    "methodHref": "/compass",
-    "good": "A complete edition that folded earlier DLC in, with difficulty you can change at any time.",
-    "gap": "No real gaps; the gacha spin-off Persona 5: The Phantom X (2025) is a separate product and would need its own reading.",
-    "criteria": [
-     {
-      "id": "F1",
-      "name": "Paid randomness",
-      "weight": 20,
-      "score": 5,
-      "data": "Nothing random is sold. Original Persona 5 sold costume and Persona DLC; Royal on newer platforms bundles the DLC (Steam bundle listed free since 21 Oct 2022).",
-      "src": [
-       1,
-       2
-      ]
-     },
-     {
-      "id": "F2",
-      "name": "Odds and pity, in the open",
-      "weight": 10,
-      "score": 5,
-      "data": "No paid odds.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F3",
-      "name": "Cost of a wanted character",
-      "weight": 15,
-      "score": 5,
-      "data": "Every Persona is fused in play; one-off price.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F4",
-      "name": "Free path",
-      "weight": 10,
-      "score": 5,
-      "data": "All content included in Royal.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F5",
-      "name": "No clock on what you love",
-      "weight": 15,
-      "score": 5,
-      "data": "The in-game calendar is fiction, not a real-world clock; New Game+ keeps progress.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F6",
-      "name": "Power creep and meta pressure",
-      "weight": 10,
-      "score": 5,
-      "data": "Single-player.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F7",
-      "name": "Daily obligation",
-      "weight": 10,
-      "score": 5,
-      "data": "No dailies.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F8",
-      "name": "Player control and return",
-      "weight": 5,
-      "score": 5,
-      "data": "Difficulty choice from Safety to Merciless, changeable during play.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F9",
-      "name": "Safeguards",
-      "weight": 5,
-      "score": 5,
-      "data": "No microtransactions in Royal; age-rated M/16.",
-      "src": [
-       1
-      ]
-     }
-    ],
-    "sources": [
-     {
-      "id": 1,
-      "title": "Persona 5 Royal",
-      "publisher": "Megami Tensei Wiki",
-      "url": "https://megatenwiki.com/wiki/Persona_5_Royal",
-      "date": "",
-      "kind": "community"
-     },
-     {
-      "id": 2,
-      "title": "Persona 5 Royal DLC bundle (Steam)",
-      "publisher": "Steam",
-      "url": "https://store.steampowered.com/sub/838488",
-      "date": "",
-      "kind": "official"
-     },
-     {
-      "id": 3,
-      "title": "Sega confirms Persona 5 Royal pushes series past 13 million copies",
-      "publisher": "Notebookcheck",
-      "url": "https://www.notebookcheck.net/Sega-confirms-Persona-5-Royal-pushes-series-past-13-million-copies-sold-as-franchise-sales-surpass-23M.1157144.0.html",
-      "date": "2025",
-      "kind": "press"
-     },
-     {
-      "id": 4,
-      "title": "Persona5: The Phantom X - Kasumi Yoshizawa from Persona 5 Royal makes her debut",
-      "publisher": "Anime News Network (press release)",
-      "url": "https://www.animenewsnetwork.com/press-release/2026-03-19/persona5-the-phantom-x-kasumi-yoshizawa-from-persona-5-royal-makes-her-debut/.235481",
-      "date": "2026-03-19",
-      "kind": "press"
-     }
-    ],
-    "draft": true,
-    "band": [
-     91,
-     97
-    ]
-   }
+   "name": "Persona 5 Royal (and Persona 5)"
   },
   "pokemon-violet": {
    "name": "Pokémon Violet",
@@ -5157,126 +4746,7 @@
    }
   },
   "ratchet-and-clank": {
-   "name": "Ratchet & Clank (2016)",
-   "meter": {
-    "score": 97,
-    "confidence": "B",
-    "version": "PS4 release (2016), playable on PS5 by backward compatibility",
-    "asOf": "2026-11-29",
-    "status": "live (complete)",
-    "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
-    "methodHref": "/compass",
-    "good": "A one-purchase platformer with no clocks or shops, replayable through Challenge Mode.",
-    "gap": "No real gaps; PS4-only, playable on PS5 by backward compatibility.",
-    "criteria": [
-     {
-      "id": "F1",
-      "name": "Paid randomness",
-      "weight": 20,
-      "score": 5,
-      "data": "Nothing random is sold.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F2",
-      "name": "Odds and pity, in the open",
-      "weight": 10,
-      "score": 5,
-      "data": "No paid odds.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F3",
-      "name": "Cost of a wanted character",
-      "weight": 15,
-      "score": 5,
-      "data": "One-off price; no microtransactions found.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F4",
-      "name": "Free path",
-      "weight": 10,
-      "score": 5,
-      "data": "All content included. It left the PS Plus Collection on 9 May 2023.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F5",
-      "name": "No clock on what you love",
-      "weight": 15,
-      "score": 5,
-      "data": "Nothing time-limited.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F6",
-      "name": "Power creep and meta pressure",
-      "weight": 10,
-      "score": 5,
-      "data": "Single-player.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F7",
-      "name": "Daily obligation",
-      "weight": 10,
-      "score": 5,
-      "data": "No dailies.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F8",
-      "name": "Player control and return",
-      "weight": 5,
-      "score": 5,
-      "data": "Difficulty settings and Challenge Mode (New Game+).",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F9",
-      "name": "Safeguards",
-      "weight": 5,
-      "score": 5,
-      "data": "No microtransactions.",
-      "src": [
-       1
-      ]
-     }
-    ],
-    "sources": [
-     {
-      "id": 1,
-      "title": "Ratchet & Clank",
-      "publisher": "PlayStation",
-      "url": "https://www.playstation.com/en-us/games/ratchet-and-clank/",
-      "date": "",
-      "kind": "official"
-     }
-    ],
-    "draft": true,
-    "band": [
-     96,
-     98
-    ]
-   }
+   "name": "Ratchet & Clank (2016)"
   },
   "temtem": {
    "name": "Temtem",
@@ -5427,152 +4897,7 @@
    }
   },
   "zelda-ocarina-of-time": {
-   "name": "The Legend of Zelda: Ocarina of Time",
-   "meter": {
-    "score": 94,
-    "confidence": "B",
-    "version": "Original (1998) on Nintendo Switch Online + Expansion Pack; full remake for Nintendo Switch 2 released 5 Nov 2026",
-    "asOf": "2026-11-29",
-    "status": "live (remake released 2026)",
-    "confidenceText": "Confidence B: from official notices and reliable press.",
-    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
-    "methodHref": "/compass",
-    "good": "A one-purchase classic, now remade for Switch 2, with the original still in the Switch Online library.",
-    "gap": "The remake is Switch 2 only and the original needs a subscription; a standalone purchase of the original would give a permanent way to own it.",
-    "criteria": [
-     {
-      "id": "F1",
-      "name": "Paid randomness",
-      "weight": 20,
-      "score": 5,
-      "data": "Nothing random is sold. No microtransactions found for the 2026 remake (DLC unconfirmed).",
-      "src": [
-       1,
-       2
-      ]
-     },
-     {
-      "id": "F2",
-      "name": "Odds and pity, in the open",
-      "weight": 10,
-      "score": 5,
-      "data": "No paid odds.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F3",
-      "name": "Cost of a wanted character",
-      "weight": 15,
-      "score": 5,
-      "data": "Remake $59.99 digital (one report); original playable inside the Nintendo Switch Online + Expansion Pack subscription.",
-      "src": [
-       2,
-       3
-      ]
-     },
-     {
-      "id": "F4",
-      "name": "Free path",
-      "weight": 10,
-      "score": 5,
-      "data": "All content included.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F5",
-      "name": "No clock on what you love",
-      "weight": 15,
-      "score": 5,
-      "data": "Nothing time-limited in the game; the NSO version depends on an active subscription.",
-      "src": [
-       3
-      ]
-     },
-     {
-      "id": "F6",
-      "name": "Power creep and meta pressure",
-      "weight": 10,
-      "score": 5,
-      "data": "Single-player.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F7",
-      "name": "Daily obligation",
-      "weight": 10,
-      "score": 5,
-      "data": "No dailies.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F8",
-      "name": "Player control and return",
-      "weight": 5,
-      "score": 4,
-      "data": "Play at your own pace; Master Quest variant in older releases; remake difficulty options unconfirmed.",
-      "src": [
-       1
-      ]
-     },
-     {
-      "id": "F9",
-      "name": "Safeguards",
-      "weight": 5,
-      "score": 5,
-      "data": "No microtransactions found.",
-      "src": [
-       1
-      ]
-     }
-    ],
-    "sources": [
-     {
-      "id": 1,
-      "title": "The Legend of Zelda: Ocarina of Time remake launches November 5",
-      "publisher": "Gematsu",
-      "url": "https://www.gematsu.com/2026/09/the-legend-of-zelda-ocarina-of-time-remake-launches-november-5",
-      "date": "2026-09",
-      "kind": "press"
-     },
-     {
-      "id": 2,
-      "title": "The Legend of Zelda: Ocarina of Time Remake Is Out Now on Switch 2",
-      "publisher": "Technobezz",
-      "url": "https://www.technobezz.com/news/zelda-ocarina-of-time-remake-out-now-switch-2",
-      "date": "2026-11-05",
-      "kind": "press"
-     },
-     {
-      "id": 3,
-      "title": "Legend of Zelda: Ocarina of Time remake announced for Switch 2",
-      "publisher": "TechSpot",
-      "url": "https://www.techspot.com/news/112705-legend-zelda-ocarina-time-remake-announced-switch-2.html",
-      "date": "2026-06",
-      "kind": "press"
-     },
-     {
-      "id": 4,
-      "title": "The Switch 2 remake of The Legend of Zelda: Ocarina of Time (Nintendo Direct)",
-      "publisher": "Game Informer",
-      "url": "https://gameinformer.com/nintendo-direct/2026/06/09/the-nintendo-switch-2-remake-of-the-legend-of-zelda-ocarina-of-time",
-      "date": "2026-06-09",
-      "kind": "press"
-     }
-    ],
-    "draft": true,
-    "band": [
-     91,
-     97
-    ]
-   }
+   "name": "The Legend of Zelda: Ocarina of Time"
   },
   "_classic": {
    "name": "",
