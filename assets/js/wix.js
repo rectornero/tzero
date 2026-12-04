@@ -25,7 +25,6 @@ window.WIX = (() => {
   const NEWS_TAG_SLUG = 'ache-grief';
   const STORE = 'tz-wix-token';
   // Where the Wix site lives once tzero.live points at this site (comments, likes, old pages)
-  const JOURNAL = 'https://journal.tzero.live';
   const OWN_HOSTS = /^(www\.|journal\.)?tzero\.live$/;
 
   function load() { try { return JSON.parse(sessionStorage.getItem(STORE)) } catch (e) { return null } }
@@ -100,7 +99,6 @@ window.WIX = (() => {
   }
 
   return {
-    JOURNAL,
     CATEGORIES,
     ownPosts: own,
     // Own posts and the newest TZERØ-tagged posts on Wix, merged by date
@@ -171,8 +169,6 @@ window.WIX = (() => {
     // The author's profile page (people who write here since the editor; Nero and Claude too)
     authorUrl: post => post.authorSlug ? '/people/' + encodeURIComponent(post.authorSlug) : null,
     lineKey,
-    // The post on Wix (own posts have none). Wix reports its own primary address, so this follows the domain switch by itself
-    wixUrl: post => (post.url && post.url.base && new URL(post.url.base).host !== location.host ? post.url.base + post.url.path : JOURNAL + '/post/' + post.slug),
     date: iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
     categoryUrl: post => '/posts/categories/' + category(post).key,
     // A post as a white card: used by the Latest shelf and by "Keep reading" under articles
