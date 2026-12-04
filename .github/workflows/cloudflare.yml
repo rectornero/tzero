@@ -1,0 +1,36 @@
+# Publishes tzero to Cloudflare Pages. Pushes to main (and to the move branch while testing) publish. "Run workflow",
+# or a pushed commit whose message has [cf-copy], also copies the content from Netlify first.
+# Repo secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, TZ_CLAUDE_KEY, TZ_GITHUB_CLIENT_ID,
+# TZ_GITHUB_CLIENT_SECRET, TZ_SESSION_SECRET (optional), NETLIFY_AUTH_TOKEN (only for "copy").
+name: Cloudflare Pages
+on:
+  push:
+    branches: [main, claude/project-thread-swyv5r]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'deploy, or copy (Netlify content into Cloudflare, then deploy)'
+        default: deploy
+        type: choice
+        options: [deploy, copy]
+concurrency: cloudflare-pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: cloudflare/deploy.sh "${{ github.event.inputs.task || (contains(github.event.head_commit.message, '[cf-copy]') && 'copy') || 'deploy' }}"
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TZ_CLAUDE_KEY: ${{ secrets.TZ_CLAUDE_KEY }}
+          TZ_GITHUB_CLIENT_ID: ${{ secrets.TZ_GITHUB_CLIENT_ID }}
+          TZ_GITHUB_CLIENT_SECRET: ${{ secrets.TZ_GITHUB_CLIENT_SECRET }}
+          TZ_SESSION_SECRET: ${{ secrets.TZ_SESSION_SECRET }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

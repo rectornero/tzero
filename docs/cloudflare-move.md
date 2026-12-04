@@ -14,7 +14,8 @@ Netlify stays live and untouched until the Cloudflare copy is proven and Nero co
 | `cloudflare/build.mjs` | Pages build command: rewrites `_redirects` for Cloudflare, writes `_headers` from `netlify.toml`, writes `404.html` |
 | `cloudflare/copy-from-netlify.mjs` | One-time copy of every Blobs entry into D1, through `/api/_import` (open only while `TZ_IMPORT=open`) |
 | `_routes.json` | Only `/api/*` and `/go/*` run code; every other file is static (free, unlimited) |
-| `wrangler.toml` | Output dir `.`, `nodejs_compat`, D1 binding `DB` |
+| `wrangler.toml` | Output dir `.`, `nodejs_compat`, D1 binding `DB` (the id is filled in by `deploy.sh`) |
+| `.github/workflows/cloudflare.yml`, `cloudflare/deploy.sh` | Publishing through GitHub Actions with `wrangler pages deploy` |
 
 Differences from Netlify, on purpose:
 - Cloudflare applies `_redirects` before files, so `build.mjs` adds a self-rewrite for each frozen `/post/<slug>.html`
@@ -32,4 +33,4 @@ read and 100,000 rows written a day. Pages: 500 builds a month, 20,000 files of 
 until 00:00 UTC; nothing is billed.
 
 ## Nero's steps
-See `/mnt/project-files/netlify-credits/cloudflare-guide.md` (project files) for the click-by-click guide.
+Publishing: `.github/workflows/cloudflare.yml` runs `cloudflare/deploy.sh` (creates the D1 database and the Pages project, pushes the app secrets, builds, deploys to the production branch `main`). A commit message with `[cf-copy]` (or Run workflow → copy) first copies the content from Netlify. Click-by-click guide for Nero: `/mnt/project-files/netlify-credits/cloudflare-guide.md` (project files).
