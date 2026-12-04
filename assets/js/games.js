@@ -454,7 +454,8 @@
         if (shots.length) { img.src = shots[(i - 1) % shots.length]; img.alt = r.name + ', official screenshot'; return }
         fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.src = room; img.alt = r.cover ? '' : r.name + ', key art';
       };
-      if (p.i) { img.src = p.i; img.onerror = () => { img.onerror = null; room || shots.length ? fromRoom() : img.remove() } } else if (room || shots.length) fromRoom();
+      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture
+      if (p.i) { img.src = p.i; img.onerror = () => { if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return } img.onerror = null; room || shots.length ? fromRoom() : img.remove() } } else if (room || shots.length) fromRoom();
       if (img.src) fig.append(img);
       fig.append(el('span', 'gm-kind', p.k === 'patch' && p.v ? 'v' + p.v : KIND[p.k] || 'Article'));
       const body = el('div', 'gm-art-body');

@@ -182,7 +182,15 @@ const blurb = p => {
 };
 // each article card's banner (Nero, 3 Dec: banner, title, description for every game article)
 const banners = new Map();
-const banner = p => { if (!banners.has(p.s)) { const u = postPicture(p, 400); banners.set(p.s, u ? sized(u, 640, 360) : null) } return banners.get(p.s) };
+// Video articles (Nero, 4 Dec: the short posts made around one of his YouTube videos) show the video's thumbnail:
+// Wix stored the video as the post's cover (media.embedMedia). Only on article cards, never as a room's picture.
+function videoThumb(p) {
+  if (NO_PICTURE.has(p.s)) return null;
+  let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
+  const e = d.media && d.media.embedMedia, m = e && /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\//.exec((e.thumbnail && e.thumbnail.url) || '');
+  return m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : null;
+}
+const banner = p => { if (!banners.has(p.s)) { const v = videoThumb(p), u = !v && postPicture(p, 400); banners.set(p.s, v || (u ? sized(u, 640, 360) : null)) } return banners.get(p.s) };
 
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), rooms: {} };
 for (const room of Object.values(rooms)) {
