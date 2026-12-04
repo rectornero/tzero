@@ -72,21 +72,23 @@
     const w = myWeights(); const mine = w ? combine(cg.dims, w) : null;
     return mine != null && mine !== cg.index ? { v: mine, mine: true, band: cg.band } : { v: cg.index, band: cg.band };
   };
-  // the Freedom seal: a compass whose needle points further north the freer the game (a data mark, not a picture), tinted by
-  // how close it is to 100 (Nero, 3 Dec 2026): green 70 and up, blue 40 to 69, red under 40
+  // the Freedom gauge (Nero, 4 Dec 2026: "the needle is hard to read"): a rounded half-circle that fills from 0 on the left to
+  // 100 on the right, with the reading as a big number in the gauge's own colour; tinted by how close it is to 100
+  // (Nero, 3 Dec 2026): green 70 and up, blue 40 to 69, red under 40. A data mark, not a picture.
   const tint = v => v == null ? 'none' : v >= 70 ? 'hi' : v >= 40 ? 'mid' : 'lo';
   const TINT = { hi: 'a lot of room', mid: 'some room', lo: 'little room', none: '' };
   function seal(v, big) {
-    const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-seal t-' + tint(v) + (big ? ' big' : ''), 'aria-hidden': 'true' });
-    s.append(svg('circle', { cx: 50, cy: 50, r: 46, class: 'cp-seal-o' }), svg('circle', { cx: 50, cy: 50, r: 38, class: 'cp-seal-r' }));
-    const n = svg('text', { x: 50, y: 17, 'text-anchor': 'middle', class: 'cp-seal-n' }); n.textContent = 'N'; s.append(n);
-    if (v != null) {
-      const a = (-90 + (100 - v) / 100 * 180) * Math.PI / 180, c = Math.cos(a), si = Math.sin(a), q = Math.PI / 2;
-      const pt = (r, t) => (50 + r * Math.cos(t)).toFixed(1) + ',' + (50 + r * Math.sin(t)).toFixed(1);
-      s.append(svg('polygon', { points: [(50 + 40 * c).toFixed(1) + ',' + (50 + 40 * si).toFixed(1), pt(5, a + q), (50 - 10 * c).toFixed(1) + ',' + (50 - 10 * si).toFixed(1), pt(5, a - q)].join(' '), class: 'cp-needle' }));
+    const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-seal cp-gauge t-' + tint(v) + (big ? ' big' : ''), 'aria-hidden': 'true' });
+    const R = 40, cy = 64, pt = f => { const a = Math.PI * (1 - f); return (50 + R * Math.cos(a)).toFixed(2) + ' ' + (cy - R * Math.sin(a)).toFixed(2) };
+    const arc = f => 'M' + pt(0) + ' A' + R + ' ' + R + ' 0 0 1 ' + pt(f);
+    s.append(svg('path', { d: arc(1), class: 'cp-g-track' }));
+    if (v != null && v > 0) {
+      const f = Math.min(v, 100) / 100;
+      s.append(svg('path', { d: arc(f), class: 'cp-g-fill' }));
+      const [x, y] = pt(f).split(' ');
+      s.append(svg('circle', { cx: x, cy: y, r: 4.2, class: 'cp-g-tip' }));  // the tip, where the needle used to point
     }
-    s.append(svg('circle', { cx: 50, cy: 50, r: 13, class: 'cp-seal-c' }));
-    const t = svg('text', { x: 50, y: 55, 'text-anchor': 'middle', class: 'cp-seal-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
+    const t = svg('text', { x: 50, y: 66, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'cp-seal-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
     return s;
   }
   // Fun as five stars with halves, never a bare number (Nero, 3 Dec 2026). Round 5: rounded stars with a soft light on top
@@ -146,13 +148,10 @@
     if (r.solo || (cg && cg.solo)) fr = audienceMark(cg, big);
     else {
       fr = el('div', 'cp-obj cp-free'); fr.append(el('span', 'cp-k', 'Freedom'));
-      // round 5 (Nero, 3 Dec): the likely range sits around the compass, low end on the left and high end on the right,
-      // and the caption under it names the tint (a lot of room, some room, little room)
-      const f = freedom(cg), mid = el('span', 'cp-fmid'), flank = f && f.band && !f.mine;
-      if (flank) mid.append(el('span', 'cp-rg', String(f.band[0])));
+      // the caption under the seal names the tint (a lot of room, some room, little room); the likely range is no longer
+      // on the row (Nero, 4 Dec 2026: "it's in the sheet anyways"), only in the tooltip and the room's Analysis
+      const f = freedom(cg), mid = el('span', 'cp-fmid');
       mid.append(seal(f ? f.v : null, big));
-      if (flank) mid.append(el('span', 'cp-rg', String(f.band[1])));
-      if (flank) mid.setAttribute('aria-label', 'likely between ' + f.band[0] + ' and ' + f.band[1]);
       fr.append(mid);
       fr.append(el('small', '', f ? (cg.provisional ? 'provisional' : f.mine ? 'your weights' : TINT[tint(f.v)]) : r.ours ? 'at launch' : cg ? 'too little data' : 'reading soon'));
       if (f) fr.classList.add('t-' + tint(f.v));
@@ -196,7 +195,7 @@
   function compassPanel(r, cg) {
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
-    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun in stars · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun in stars · Freedom from 0 to 100, the needle points north the freer the game (green 70+, blue 40–69, red under 40) · Price as a real figure.'));
+    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun in stars · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun in stars · Freedom from 0 to 100, the the gauge fills further the freer the game (green 70+, blue 40–69, red under 40) · Price as a real figure.'));
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →')); box.append(f);
     return box;
   }
@@ -403,7 +402,7 @@
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
     item(starRow(3.5, 'est'), 'Fun, in stars', 'Nero\'s own stars once he signs them; until then, what critics and players say. Sources on each game\'s page.');
     const sl = el('div', 'cp-key-seals'); [85, 55, 25].forEach(v => sl.append(seal(v)));
-    item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The needle points north the freer it is: green 70 and up, blue 40 to 69, red under 40. The small numbers are its likely range.');
+    item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading: green 70 and up, blue 40 to 69, red under 40. Its likely range is in each game\'s Analysis.');
     const tg = el('span', 'cp-tag'); tg.append(el('i', 'cp-hole'), el('b', '', '€179'), el('small', '', 'per 5★ character'));
     item(tg, 'Price, as a real figure', 'What you pay for what you want: a full game\'s price, or what a wanted character costs on average in a free game.');
     key.append(krow);

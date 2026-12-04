@@ -213,7 +213,7 @@
 .cp-seal-n{font:700 11px var(--mono);fill:var(--cp-free)}
 .cp-needle{fill:var(--cp-free);fill-opacity:.85}
 .cp-seal-c{fill:#fff;stroke:var(--cp-free);stroke-width:2}
-.cp-seal-v{font:800 14px var(--display);fill:var(--ink)}
+.cp-seal-v{font:800 27px var(--display);fill:var(--cp-free,var(--ink));letter-spacing:-.03em}
 .cp-price{align-items:stretch}.cp-price .cp-k{align-self:flex-start;padding-left:4px}
 .cp-tag{position:relative;display:block;background:var(--cp-tag);border:1.5px solid var(--cp-tag-line);border-radius:6px 14px 14px 6px;padding:6px 10px 6px 20px;min-width:0}
 .cp-tag::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;border:1.5px solid var(--cp-tag-line)}
@@ -491,3 +491,11 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .cp-three.big .cp-rg{font-size:10px;min-width:12px}
   .cp-three.big .cp-price .cp-tag b{font-size:14.5px}
 }
+/* the Freedom gauge (Nero, 4 Dec 2026): a rounded half circle instead of the compass needle; the number is the focus */
+.cp-gauge .cp-g-track{fill:none;stroke:var(--cp-free-soft,color-mix(in srgb,var(--ink) 12%,transparent));stroke-width:13;stroke-linecap:round}
+.cp-gauge.t-none .cp-g-track{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
+.cp-gauge .cp-g-fill{fill:none;stroke:var(--cp-free);stroke-width:13;stroke-linecap:round}
+.cp-gauge .cp-g-tip{fill:#fff;stroke:var(--cp-free);stroke-width:2}
+.cp-gauge .cp-seal-v{font:800 34px var(--display);fill:var(--cp-free,var(--soft));letter-spacing:-.03em}
+.gm-card.hl .cp-gauge .cp-g-track{stroke:rgba(255,255,255,.16)}
+.gm-card.hl .cp-gauge .cp-seal-v{fill:#e8ecf7}
