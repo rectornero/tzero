@@ -510,20 +510,6 @@
     ]
    },
    "ended": "Global service ended on 18 June 2026; this reading describes the game as it was.",
-   "reception": {
-    "asOf": "2026-12",
-    "items": [
-     {
-      "src": "Google Play",
-      "what": "Player rating",
-      "text": "4.5 of 5",
-      "score": 90.0,
-      "kind": "players",
-      "url": "https://play.google.com/store/apps/details?id=com.emagroups.ash",
-      "note": "Global, last snapshot May 2026"
-     }
-    ]
-   },
    "tag": {
     "fig": "€153",
     "unit": "per 6★ Echomancer"
@@ -574,20 +560,6 @@
    "tag": {
     "fig": "€?",
     "unit": "no fixed price"
-   },
-   "reception": {
-    "asOf": "2026-12-04",
-    "items": [
-     {
-      "src": "Google Play",
-      "what": "User rating",
-      "text": "3.3",
-      "score": 66.0,
-      "kind": "players",
-      "note": "Italy, all devices, 4.9K ratings, Hasbro's Beyblade X App",
-      "url": "https://play.google.com/store/apps/details?id=com.hasbro.BeybladeX"
-     }
-    ]
    }
   },
   "coromon": {
@@ -883,7 +855,7 @@
    },
    "price": {
     "big": "€60",
-    "small": "the whole game on the eShop (the cartridge is about €70); no paid DLC"
+    "small": "the 2026 remake for Nintendo Switch 2 on the Nintendo eShop (Italy, €59.99, read 4 Dec 2026); no paid DLC"
    },
    "tag": {
     "fig": "€60",
@@ -892,7 +864,30 @@
    "audience": {
     "hours": 26,
     "demand": 3,
-    "why": "About 26 hours of dungeons and puzzles; fair, but it expects you to work things out."
+    "why": "The 2026 remake: about 26 hours of dungeons and puzzles; fair, but it expects you to work things out."
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "95",
+      "score": 95,
+      "kind": "critic",
+      "note": "Nintendo Switch 2, the 2026 remake, 143 critic reviews",
+      "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "9.1",
+      "score": 91.0,
+      "kind": "players",
+      "note": "Nintendo Switch 2, the 2026 remake, 39,031 ratings",
+      "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+     }
+    ]
    }
   },
   "pokemon-violet": {
@@ -2136,7 +2131,7 @@
     }
    ],
    "reception": {
-    "asOf": "2026-12",
+    "asOf": "2026-12-04",
     "items": [
      {
       "src": "App Store",
@@ -2145,7 +2140,7 @@
       "score": 96,
       "kind": "players",
       "url": "https://apps.apple.com/de/app/id1335529760",
-      "note": "Germany store"
+      "note": "Germany store, 914 ratings"
      }
     ]
    }

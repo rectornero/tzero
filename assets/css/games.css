@@ -350,7 +350,8 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-seal.t-hi,.cp-free.t-hi{--cp-free:#2f7d4a;--cp-free-soft:#e2f2e7;--cp-free-arc:#2f8f52}
 .cp-seal.t-mid,.cp-free.t-mid{--cp-free:#7a5600;--cp-free-soft:#fbefc4;--cp-free-arc:#f0b400} /* golden amber (Nero, 4 Dec 2026): a yellow arc far from the red (hue 45 vs 2) and a dark golden-brown number (6.6:1 on white); not a review site's yellow */
 .cp-seal.t-lo,.cp-free.t-lo{--cp-free:#b0413e;--cp-free-soft:#f8e4e2;--cp-free-arc:#c4443f}
-.cp-free.t-hi small,.cp-free.t-mid small,.cp-free.t-lo small{color:var(--cp-free);font-weight:600}
+.cp-seal.t-good,.cp-free.t-good{--cp-free:#1d6a9e;--cp-free-soft:#e0edf8;--cp-free-arc:#2b86c5}
+.cp-free.t-hi small,.cp-free.t-good small,.cp-free.t-mid small,.cp-free.t-lo small{color:var(--cp-free);font-weight:600}
 .gm-card.hl .cp-free small{color:#cfd7ea}
 .cp-three{grid-template-columns:auto auto minmax(0,1fr)}
 .cp-price{min-width:0;filter:drop-shadow(0 1px 1.5px rgba(40,30,10,.22))}
@@ -501,10 +502,20 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-card.hl .cp-gauge .cp-seal-v{fill:#e8ecf7}
 /* Fun as a score out of 10 (Nero, 4 Dec 2026) */
 .cp-score{display:inline-flex;align-items:baseline;gap:2px;color:var(--cp-free,var(--ink));line-height:1}
-.cp-score.t-hi{--cp-free:#2f7d4a}.cp-score.t-mid{--cp-free:#7a5600}.cp-score.t-lo{--cp-free:#b0413e}
+.cp-score.t-hi{--cp-free:#2f7d4a}.cp-score.t-good{--cp-free:#1d6a9e}.cp-score.t-mid{--cp-free:#7a5600}.cp-score.t-lo{--cp-free:#b0413e}
 .cp-score b{font:800 30px/1 var(--display);letter-spacing:-.03em}
 .cp-score i{font:600 11px var(--mono);font-style:normal;color:var(--soft)}
 .cp-score.none b{color:color-mix(in srgb,var(--ink) 25%,transparent)}
 .cp-three.big .cp-score b{font-size:40px}
-.gm-card.hl .cp-score{color:#fff}.gm-card.hl .cp-score.t-hi{color:#7fd39a}.gm-card.hl .cp-score.t-mid{color:#f3c64a}.gm-card.hl .cp-score.t-lo{color:#f08a83}.gm-card.hl .cp-score i{color:#aab6d3}.gm-card.hl .cp-score.none b{color:rgba(255,255,255,.3)}
+.gm-card.hl .cp-score{color:#fff}.gm-card.hl .cp-score.t-hi{color:#7fd39a}.gm-card.hl .cp-score.t-mid{color:#f3c64a}.gm-card.hl .cp-score.t-good{color:#8cc4f0}.gm-card.hl .cp-score.t-lo{color:#f08a83}.gm-card.hl .cp-score i{color:#aab6d3}.gm-card.hl .cp-score.none b{color:rgba(255,255,255,.3)}
 @container (max-width:230px){ .cp-three:not(.big) .cp-score b{font-size:26px} }
+/* Commitment (Nero, 4 Dec 2026): hours as a big number, the level word under it; no bars, so it can't read as popularity */
+.cp-hours{display:inline-flex;align-items:baseline;gap:2px;color:#5b3fb0;line-height:1}
+.cp-hours b{font:800 30px/1 var(--display);letter-spacing:-.03em}
+.cp-hours i{font:700 14px var(--display);font-style:normal}
+.cp-hours.none{color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.cp-three.big .cp-hours b{font-size:40px}
+.cp-obj>small.cp-aud-l{font:700 11.5px/1.2 var(--display);color:#5b3fb0;white-space:normal}
+.gm-card.hl .cp-hours,.gm-card.hl .cp-obj>small.cp-aud-l{color:#c9b8ff}
+@container (max-width:230px){ .cp-three:not(.big) .cp-hours b{font-size:26px} }
+.cp-key-scores{display:grid;grid-template-columns:repeat(2,auto);gap:2px 10px;align-items:baseline}.cp-key-scores .cp-score b{font-size:20px;color:inherit;display:inline}
