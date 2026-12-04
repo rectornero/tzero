@@ -74,7 +74,7 @@
   };
   // the Freedom gauge (Nero, 4 Dec 2026: "the needle is hard to read"): a rounded half-circle that fills from 0 on the left to
   // 100 on the right, with the reading as a big number in the gauge's own colour; tinted by how close it is to 100
-  // (Nero, 3 Dec 2026): green 70 and up, blue 40 to 69, red under 40. A data mark, not a picture.
+  // (Nero, 3 Dec 2026): green 70 and up, amber 40 to 69, red under 40. A data mark, not a picture.
   const tint = v => v == null ? 'none' : v >= 70 ? 'hi' : v >= 40 ? 'mid' : 'lo';
   const TINT = { hi: 'a lot of room', mid: 'some room', lo: 'little room', none: '' };
   function seal(v, big) {
@@ -195,7 +195,7 @@
   function compassPanel(r, cg) {
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
-    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun in stars · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun in stars · Freedom from 0 to 100, the the gauge fills further the freer the game (green 70+, blue 40–69, red under 40) · Price as a real figure.'));
+    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun in stars · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun in stars · Freedom from 0 to 100, the the gauge fills further the freer the game (green 70+, amber 40–69, red under 40) · Price as a real figure.'));
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →')); box.append(f);
     return box;
   }
@@ -402,7 +402,7 @@
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
     item(starRow(3.5, 'est'), 'Fun, in stars', 'Nero\'s own stars once he signs them; until then, what critics and players say. Sources on each game\'s page.');
     const sl = el('div', 'cp-key-seals'); [85, 55, 25].forEach(v => sl.append(seal(v)));
-    item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading: green 70 and up, blue 40 to 69, red under 40. Its likely range is in each game\'s Analysis.');
+    item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading: green 70 and up, amber 40 to 69, red under 40. Its likely range is in each game\'s Analysis.');
     const tg = el('span', 'cp-tag'); tg.append(el('i', 'cp-hole'), el('b', '', '€179'), el('small', '', 'per 5★ character'));
     item(tg, 'Price, as a real figure', 'What you pay for what you want: a full game\'s price, or what a wanted character costs on average in a free game.');
     key.append(krow);

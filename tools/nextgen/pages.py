@@ -161,7 +161,7 @@ def compass():
           'dated and linked on the game’s page, turned into half stars and labelled “critics”, “players” or “critics + players”. It is our estimate, not any site’s score.</p></div>'
           '<div><h3>Freedom · measured</h3><p>How much room a game leaves your money, time and attention, from 0 to 100, with the range it likely sits in. Thirteen public facts in five dimensions, fixed goalposts, '
           'and maths published below. It is TZERØ’s own contribution, and the one we put most care into. '
-          'The gauge is a half circle that fills from 0 on the left to 100 on the right, with the reading as the big number, tinted by how close it is to 100: <b>green</b> from 70, <b>blue</b> from 40 to 69, <b>red</b> under 40. The likely range is in each game's Analysis.</p></div>'
+          'The gauge is a half circle that fills from 0 on the left to 100 on the right, with the reading as the big number, tinted by how close it is to 100: <b>green</b> from 70, <b>amber</b> from 40 to 69, <b>red</b> under 40. The likely range is in each game's Analysis.</p></div>'
           '<div><h3>Price · a real tag</h3><p>One figure and a few words, like a shop tag: “€60 all in” for a full-price game, “€179 per 5★ character” for a gacha game. '
           'We lead with what the thing you want costs on average, not with “free to start”: that phrase is true but says nothing, and it invites in a misleading way. '
           'The figure is worked out from the published odds and pity, at the best regular pack; each game’s page explains it and adds how long free play takes to reach the same thing.</p></div></div>'

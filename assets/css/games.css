@@ -348,7 +348,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
    review-site badge: Licensing LIC-046). Price tags show one real figure and a few words, shaped like a paper shop tag,
    and never overflow the card. Fun shows our reception estimate until Nero signs his own stars. */
 .cp-seal.t-hi,.cp-free.t-hi{--cp-free:#2f7d4a;--cp-free-soft:#e2f2e7}
-.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#1d6f86;--cp-free-soft:#e1eff3}
+.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#9e6106;--cp-free-soft:#f8ead0} /* our warm amber (Nero, 4 Dec 2026), not a review site's yellow; 5:1 on white */
 .cp-seal.t-lo,.cp-free.t-lo{--cp-free:#b0413e;--cp-free-soft:#f8e4e2}
 .cp-free.t-hi small,.cp-free.t-mid small,.cp-free.t-lo small{color:var(--cp-free);font-weight:600}
 .gm-card.hl .cp-free small{color:#cfd7ea}
