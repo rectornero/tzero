@@ -5,19 +5,29 @@
      (Licensing LIC-049, own-made).
    - OFF by default. "Sound: Off / On" in page settings (the sliders button) switches it, remembered in this browser
      (localStorage tz-sfx). The sound of 2 Dec and before used tz-sound; that key is ignored so everyone starts silent.
-   - Autoplay rules: the audio engine is only created inside a real click, tap or key press. After a reload with sound on,
+   - Autoplay rules: the audio engine is only created after a real click, tap or key press. After a reload with sound on,
      it waits for the first one; hover ticks before that are skipped, never queued.
+   - No open audio channel while quiet (Nero, 4 Dec 2026: his speakers buzz while a page holds the sound card open):
+     with sound off nothing is ever created, and with sound on the engine is CLOSED 3 s after the last sound and
+     opened again for the next one. So the device is only in use for a few seconds around each sound.
    - Reduced motion or Motion: Still = no hover ticks and no travel sequence (the click still answers, once).
    - Hover ticks only with a mouse (fine pointer), at most one every 90 ms, only when the arrow enters a new control.
    Palette: paper and brass, to match the journal and its travel passes. Every sound is under 0.8 s. */
 (() => {
   if (window.TZSFX) return;
   const KEY = 'tz-sfx', root = document.documentElement;
-  let on = false, ac = null, out = null, noiseBuf = null, lastHover = 0, hoverEl = null, quietUntil = 0;
+  let on = false, ac = null, out = null, noiseBuf = null, lastHover = 0, hoverEl = null, quietUntil = 0, idle = null;
   try { on = localStorage.getItem(KEY) === '1' } catch (e) {}
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === '2';
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const live = () => ac && ac.state === 'running';
+  // after a first gesture on this page the browser lets audio start again without a new one
+  const activated = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+  function shut() {
+    clearTimeout(idle); idle = null;
+    if (ac) { const a = ac; ac = out = noiseBuf = null; a.close().catch(() => {}) }
+  }
+  function rest(ms) { clearTimeout(idle); idle = setTimeout(shut, ms || 3000) }
 
   // Only ever called from inside a user gesture (click, key, the toggle), so the browser lets the audio start.
   function wake() {
@@ -30,6 +40,7 @@
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (ac.state !== 'running') ac.resume().catch(() => {});
+    rest(); // nothing played within 3 s of opening: close again
     return true;
   }
 
@@ -83,8 +94,10 @@
 
   function play(k, { force = false } = {}) {
     if ((!on && !force) || !BOOK[k] || document.hidden) return;
-    if (!live()) return; // never start audio outside a gesture; gesture handlers call wake() first
-    try { BOOK[k](ac.currentTime + .005) } catch (e) {}
+    if (!ac) { if (!activated()) return; wake() } // never before the reader's first gesture
+    if (!ac) return;
+    const go = () => { if (!ac || !live()) return; try { BOOK[k](ac.currentTime + .005) } catch (e) {} rest(3000) };
+    if (live()) go(); else { const t0 = performance.now(); ac.resume().then(() => { if (performance.now() - t0 < 200) go() }).catch(() => {}) }
   }
 
   // The switch, in page settings next to Ache and Motion
@@ -99,7 +112,7 @@
     on = !!v; try { localStorage.setItem(KEY, on ? '1' : '0') } catch (e) {}
     label();
     if (on) { wake(); quietUntil = performance.now() + 60; setTimeout(() => play('on'), 30) }
-    else if (live()) { BOOK.off(ac.currentTime + .005); setTimeout(() => { if (!on && ac) ac.suspend().catch(() => {}) }, 400) }
+    else { if (live()) { BOOK.off(ac.currentTime + .005); setTimeout(() => { if (!on) shut() }, 400) } else shut() }
   }
   function mount() {
     const pop = document.querySelector('.tweaks-pop'); if (!pop || document.getElementById('sfx-toggle')) return;
@@ -131,12 +144,13 @@
   }, true);
   // Hover: a whisper of a tick when the mouse arrow enters a new control
   document.addEventListener('pointerover', e => {
-    if (!on || !live() || e.pointerType !== 'mouse' || !finePointer.matches || calm()) return;
+    if (!on || !activated() || e.pointerType !== 'mouse' || !finePointer.matches || calm()) return;
     const c = e.target.closest && e.target.closest(CTRL); if (!c || c === hoverEl) return;
     hoverEl = c; const n = performance.now(); if (n - lastHover < 90) return; lastHover = n; play('hover');
   });
   document.addEventListener('pointerout', e => { if (hoverEl && !hoverEl.contains(e.relatedTarget)) hoverEl = null });
-  addEventListener('pagehide', () => { if (ac) ac.suspend().catch(() => {}) });
+  addEventListener('pagehide', shut);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) shut() });
 
   // For the rest of the site: TZSFX.fx(name) from scene.js (Ache), TZSFX.travel() from worlds.js
   window.TZSFX = {
