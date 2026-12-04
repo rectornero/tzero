@@ -141,6 +141,8 @@ const worldAttr = post => {
   const w = world(post), g = (!w || w === 'archive') && GAME_OF[post.slug];
   return g ? ' data-world="game" data-game="' + esc(g) + '"' : w ? ' data-world="' + esc(w) + '"' : '';
 };
+// Share previews (chat apps, social): an absolute picture URL, and the journal picture when the post has no cover
+const shareImage = cover => !cover ? SITE + '/assets/img/share/tzero.jpg' : /^https?:/.test(cover.url) ? cover.url : SITE + cover.url;
 const frozen = [];
 for (const post of posts) {
   if (!post.own && (post.categoryIds || []).some(id => LIVE.has(id))) continue;
@@ -148,10 +150,10 @@ for (const post of posts) {
   const meta = seo(post), url = SITE + '/post/' + post.slug;
   const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.firstPublishedDate, dateModified: post.lastPublishedDate, author: { '@type': 'Person', name: author }, publisher: { '@type': 'Organization', name: 'Artache Creative Studio' }, mainEntityOfPage: url, articleSection: cat.label };
   if (cover) ld.image = cover.url;
-  let page = template
+  let page = template.replace(/\n?<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*">/g, '')
     .replace('<html lang="en">', '<html lang="en" data-frozen' + (post.live ? ' data-live' : '') + worldAttr(post) + '>')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(post.title) + ' · TZERØ</title>')
-    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(meta.desc) + '">\n<link rel="canonical" href="' + esc(url) + '">\n<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(meta.title) + '">\n<meta property="og:description" content="' + esc(meta.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">' + (cover ? '\n<meta property="og:image" content="' + esc(cover.url) + '">' : '') + '\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(meta.desc) + '">\n<link rel="canonical" href="' + esc(url) + '">\n<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(meta.title) + '">\n<meta property="og:description" content="' + esc(meta.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">' + '\n<meta property="og:site_name" content="TZERØ">\n<meta property="og:image" content="' + esc(shareImage(cover)) + '">\n<meta name="twitter:card" content="summary_large_image">' + '\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>')
     .replace(/<article id="article" class="post" aria-busy="true">[\s\S]*?<\/article>/, '<article id="article" class="post">' + html + '</article>');
   if (!page.includes('data-frozen') || !page.includes('rel="canonical"')) throw new Error('template changed: ' + post.slug);
   fs.writeFileSync(path.join(ROOT, 'post', post.slug + '.html'), page);

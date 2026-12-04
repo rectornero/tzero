@@ -54,7 +54,7 @@ const GAMES = [
   G('persona-5', 'Persona 5', 'story', { solo: true, tag: 'JRPG', art: { src: '/assets/img/games/press/persona-5.webp', credit: "© ATLUS / SEGA · Persona 5 Royal Steam store key art", href: 'https://store.steampowered.com/app/1687950/' }, maker: 'Atlus', status: 'left', accent: '#d7182a', match: /persona 5/i, take: 'Tokyo, identity and consulting firms: where the journal began in 2017.' }),
   G('nier-automata', 'NieR:Automata', 'story', { solo: true, art: { src: '/assets/img/games/press/nier-automata.webp', credit: "© Square Enix · Steam store key art", href: 'https://store.steampowered.com/app/524220/' }, maker: 'PlatinumGames / Square Enix', status: 'left', accent: '#bdb49a', match: /nier/i, take: 'A review from 2017.' }),
   G('ratchet-and-clank', 'Ratchet & Clank (2016)', 'story', { solo: true, art: { src: '/assets/img/games/press/ratchet-and-clank.webp', credit: "© Sony Interactive Entertainment / Insomniac Games · PlayStation.com key art", href: 'https://www.playstation.com/en-us/games/ratchet-and-clank/' }, maker: 'Insomniac Games', status: 'left', accent: '#e07a2c', match: /ratchet/i, take: 'A remake that respects your time.' }),
-  G('zelda-ocarina-of-time', 'The Legend of Zelda: Ocarina of Time', 'story', { solo: true, art: { src: '/assets/img/games/press/zelda-ocarina-of-time.webp', credit: "© Nintendo · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/' }, maker: 'Nintendo', status: 'playing', accent: '#5fae6a', slugs: ['ocarina-of-time-is-back-and-safe-is-fine'], take: 'Back on Switch 2, and "safe" is fine.' }),
+  G('zelda-ocarina-of-time', 'The Legend of Zelda: Ocarina of Time (2026 remake)', 'story', { solo: true, art: { src: '/assets/img/games/press/zelda-ocarina-of-time.webp', credit: "© Nintendo · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/' }, maker: 'Nintendo · Switch 2 remake', status: 'playing', accent: '#5fae6a', slugs: ['ocarina-of-time-is-back-and-safe-is-fine'], take: 'The 2026 remake on Switch 2, not the 1998 original: "safe" is fine.' }),
   G('liminal-outliers', 'Liminal Outliers', 'story', { tag: 'VN', maker: 'Artache', ours: true, status: 'making', accent: '#4f8a8f', world: 'liminal-outliers', home: '/posts/worlds/liminal-outliers', art: { src: '/assets/img/games/og-liminal-outliers.webp', credit: 'Artache' }, take: 'Our mystery visual novel: a white block of flats by the sea.' }),
   G('deadend', 'DeadenD', 'story', { tag: 'VN', maker: 'Artache', ours: true, status: 'making', accent: '#ffb347', world: 'deadend', home: '/posts/worlds/deadend', art: { src: '/assets/img/games/og-deadend.webp', credit: 'Artache', pos: '50% 25%' }, take: 'Our noir visual novel, in the works since 2018.' }),
   // Nero's playing list, 2 Dec 2026 (key art LIC-041, official sources only)
@@ -146,7 +146,7 @@ const ok = (img, min = 640) => {
 };
 // old studio notes whose pictures may show the old Contrary Quest cast, the old crew or stickers (banned since 11 Nov):
 // never used as a card banner or room picture (Licensing, 3 Dec 2026); their cards fall back to the room's picture
-const NO_PICTURE = new Set(['from-zerø', 'brand-new-days-tzerø-s-horizons-for-2026', 'looking-for-tzerø-experiencing-beauty-in-games', 'new-year-weekly-schedule']);
+const NO_PICTURE = new Set(['from-zerø', 'looking-for-tzerø-experiencing-beauty-in-games', 'new-year-weekly-schedule']);
 function postPicture(p, min) {
   if (NO_PICTURE.has(p.s)) return null;
   let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
@@ -182,7 +182,17 @@ const blurb = p => {
 };
 // each article card's banner (Nero, 3 Dec: banner, title, description for every game article)
 const banners = new Map();
-const banner = p => { if (!banners.has(p.s)) { const u = postPicture(p, 400); banners.set(p.s, u ? sized(u, 640, 360) : null) } return banners.get(p.s) };
+// Video articles (Nero, 4 Dec: the short posts made around one of his YouTube videos) show the video's thumbnail:
+// Wix stored the video as the post's cover (media.embedMedia). Only on article cards, never as a room's picture.
+// thumbnails showing an old Contrary Quest character or avatar (Licensing LIC-052 check, 4 Dec 2026): room picture instead
+const NO_THUMB = new Set([]); // none: the Bushiroad avatar is commissioned art, cleared (Nero + Licensing, 4 Dec)
+function videoThumb(p) {
+  if (NO_PICTURE.has(p.s) || NO_THUMB.has(p.s)) return null;
+  let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
+  const e = d.media && d.media.embedMedia, m = e && /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\//.exec((e.thumbnail && e.thumbnail.url) || '');
+  return m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : null;
+}
+const banner = p => { if (!banners.has(p.s)) { const v = videoThumb(p), u = !v && postPicture(p, 400); banners.set(p.s, v || (u ? sized(u, 640, 360) : null)) } return banners.get(p.s) };
 
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), rooms: {} };
 for (const room of Object.values(rooms)) {
