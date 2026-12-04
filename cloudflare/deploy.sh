@@ -39,9 +39,9 @@ if [ "${1:-deploy}" = "copy" ] && [ "$B" = main ]; then
   secret TZ_IMPORT "$TZ_IMPORT"
   publish
   sleep 20
-  CF_SITE=$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | tail -1) node cloudflare/copy-from-netlify.mjs </dev/null
+  CF_SITE=$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | head -1) node cloudflare/copy-from-netlify.mjs </dev/null
   $W pages secret delete TZ_IMPORT --project-name "$P" >/dev/null <<< "y" || true
 fi
 publish
 # Check the new deployment from outside (pages, all frozen articles, redirects, headers, API)
-node cloudflare/check.mjs "$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | tail -1)" || true
+node cloudflare/check.mjs "$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | head -1)" || true
