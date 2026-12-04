@@ -25,12 +25,14 @@ publish() {
 }
 
 secret TZ_CLAUDE_KEY "${TZ_CLAUDE_KEY:-}"
-secret TZ_GITHUB_CLIENT_ID "${TZ_GITHUB_CLIENT_ID:-}"
+secret TZ_GITHUB_CLIENT_ID "${TZ_GITHUB_CLIENT_ID:-Iv23liAKITdgwIHpJ1L8}" # public: it is in the sign-in link
 secret TZ_GITHUB_CLIENT_SECRET "${TZ_GITHUB_CLIENT_SECRET:-}"
 secret TZ_SESSION_SECRET "${TZ_SESSION_SECRET:-}"
 
 if [ "${1:-deploy}" = "copy" ]; then
-  secret TZ_IMPORT open
+  export TZ_IMPORT=$(node -e 'process.stdout.write(require("crypto").randomBytes(24).toString("hex"))')
+  echo "::add-mask::$TZ_IMPORT"
+  secret TZ_IMPORT "$TZ_IMPORT"
   publish
   sleep 20
   CF_SITE=$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | tail -1) node cloudflare/copy-from-netlify.mjs </dev/null

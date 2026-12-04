@@ -1,7 +1,7 @@
 // One-time copy of everything in Netlify Blobs (published edits, pictures, people, letters, hearts) into the
 // Cloudflare copy of the site. Run from the repo folder after `npm ci`:
 //   NETLIFY_AUTH_TOKEN=... TZ_CLAUDE_KEY=... CF_SITE=https://tzero.pages.dev node cloudflare/copy-from-netlify.mjs
-// It only reads from Netlify. On Cloudflare, the variable TZ_IMPORT must be "open" while it runs (then delete it).
+// It only reads from Netlify. cloudflare/deploy.sh runs it with a one-time TZ_IMPORT key and removes the key after.
 // Running it twice is safe: each entry is simply written again.
 import { getStore } from '@netlify/blobs';
 import readline from 'node:readline/promises';
@@ -12,7 +12,7 @@ const rl = readline.createInterface({ input: process.stdin, output: process.stdo
 const ask = async (name, q) => process.env[name] || (await rl.question(q)).trim();
 const site = (await ask('CF_SITE', 'Cloudflare address (for example https://tzero.pages.dev): ')).replace(/\/$/, '');
 const token = await ask('NETLIFY_AUTH_TOKEN', 'Netlify personal access token: ');
-const key = await ask('TZ_CLAUDE_KEY', 'TZ_CLAUDE_KEY (the same value as in Netlify): ');
+const key = await ask('TZ_IMPORT', 'Import key (the TZ_IMPORT secret on Cloudflare): ');
 rl.close();
 if (!token || !key || !site) { console.error('All three values are needed.'); process.exit(1) }
 const STORES = ['site-content', 'site-media', 'admin-auth', 'reader-letters', 'idea-votes'];

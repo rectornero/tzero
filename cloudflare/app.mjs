@@ -26,11 +26,11 @@ function route(p) {
 
 const STORES = ['site-content', 'site-media', 'admin-auth', 'reader-letters', 'idea-votes'];
 
-// One-time copy of the Netlify Blobs (cloudflare/copy-from-netlify.mjs). Only open while the Cloudflare
-// variable TZ_IMPORT is "open", and only with Claude's key. Delete the variable when the copy is done.
+// One-time copy of the Netlify Blobs (cloudflare/copy-from-netlify.mjs). Only open while the Cloudflare secret
+// TZ_IMPORT holds a random one-time key (cloudflare/deploy.sh sets it for the copy and deletes it after).
 async function importOne(request, env) {
-  const key = env.TZ_CLAUDE_KEY, h = request.headers.get('authorization') || '';
-  if (env.TZ_IMPORT !== 'open' || !key || key.length < 24 || h !== 'Bearer ' + key) return new Response('closed', { status: 403 });
+  const key = env.TZ_IMPORT, h = request.headers.get('authorization') || '';
+  if (!key || key.length < 24 || h !== 'Bearer ' + key) return new Response('closed', { status: 403 });
   const b = await request.json();
   if (!STORES.includes(b.store) || typeof b.key !== 'string' || typeof b.b64 !== 'string') return new Response('bad', { status: 400 });
   const bin = Uint8Array.from(atob(b.b64), c => c.charCodeAt(0));

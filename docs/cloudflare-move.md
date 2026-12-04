@@ -12,7 +12,7 @@ Netlify stays live and untouched until the Cloudflare copy is proven and Nero co
 | `cloudflare/blobs-d1.mjs` | The Netlify Blobs calls our code makes, kept in one Cloudflare D1 table (strongly consistent, conditional writes) |
 | `cloudflare/schema.sql` | That table. Paste it once into the D1 console |
 | `cloudflare/build.mjs` | Pages build command: rewrites `_redirects` for Cloudflare, writes `_headers` from `netlify.toml`, writes `404.html` |
-| `cloudflare/copy-from-netlify.mjs` | One-time copy of every Blobs entry into D1, through `/api/_import` (open only while `TZ_IMPORT=open`) |
+| `cloudflare/copy-from-netlify.mjs` | One-time copy of every Blobs entry into D1, through `/api/_import` (open only while the one-time `TZ_IMPORT` key exists) |
 | `_routes.json` | Only `/api/*` and `/go/*` run code; every other file is static (free, unlimited) |
 | `wrangler.toml` | Output dir `.`, `nodejs_compat`, D1 binding `DB` (the id is filled in by `deploy.sh`) |
 | `.github/workflows/cloudflare.yml`, `cloudflare/deploy.sh` | Publishing through GitHub Actions with `wrangler pages deploy` |

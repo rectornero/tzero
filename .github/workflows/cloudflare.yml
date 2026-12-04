@@ -1,7 +1,7 @@
 # Publishes tzero to Cloudflare Pages. Pushes to main (and to the move branch while testing) publish. "Run workflow",
 # or a pushed commit whose message has [cf-copy], also copies the content from Netlify first.
-# Repo secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, TZ_CLAUDE_KEY, TZ_GITHUB_CLIENT_ID,
-# TZ_GITHUB_CLIENT_SECRET, TZ_SESSION_SECRET (optional), NETLIFY_AUTH_TOKEN (only for "copy").
+# Repo secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, TZ_GITHUB_CLIENT_SECRET, NETLIFY_AUTH_TOKEN (for "copy").
+# Optional: TZ_CLAUDE_KEY (turns on the AI desk), TZ_SESSION_SECRET, TZ_GITHUB_CLIENT_ID (default in deploy.sh).
 name: Cloudflare Pages
 on:
   push:
