@@ -26,16 +26,40 @@ function route(p) {
 
 const STORES = ['site-content', 'site-media', 'admin-auth', 'reader-letters', 'idea-votes'];
 
-// One-time copy of the Netlify Blobs (cloudflare/copy-from-netlify.mjs). Only open while the Cloudflare secret
+// Copy of the Netlify Blobs into D1 (cloudflare/copy-from-netlify.mjs). Only open while the Cloudflare secret
 // TZ_IMPORT holds a random one-time key (cloudflare/deploy.sh sets it for the copy and deletes it after).
+// It MERGES, because readers use both sites until the switch: every copy also stores what it wrote as a base
+// ("_base/<store>"), so the next copy can tell which side changed an entry since.
+//   new on Netlify -> added          same on both -> nothing        only Netlify changed -> Netlify's version
+//   only Cloudflare changed -> kept   heart counts -> Netlify + hearts added on Cloudflare since the last copy
+//   both changed -> Cloudflare's kept, Netlify's saved under "_conflict/<store>" and reported
+const eq = (x, y) => x && y && x.byteLength === y.byteLength && x.every((v, i) => v === y[i]);
+const raw = async (db, store, key) => { const r = await db.prepare('SELECT data FROM blobs WHERE store = ? AND key = ?').bind(store, key).first(); return r ? new Uint8Array(r.data) : null };
 async function importOne(request, env) {
   const key = env.TZ_IMPORT, h = request.headers.get('authorization') || '';
   if (!key || key.length < 24 || h !== 'Bearer ' + key) return new Response('closed', { status: 403 });
   const b = await request.json();
   if (!STORES.includes(b.store) || typeof b.key !== 'string' || typeof b.b64 !== 'string') return new Response('bad', { status: 400 });
-  const bin = Uint8Array.from(atob(b.b64), c => c.charCodeAt(0));
-  await d1Store(env.DB, b.store).set(b.key, bin, { metadata: b.meta || {} });
-  return new Response('ok');
+  const net = Uint8Array.from(atob(b.b64), c => c.charCodeAt(0));
+  const db = env.DB, main = d1Store(db, b.store), base = d1Store(db, '_base/' + b.store);
+  const [cur, was] = await Promise.all([raw(db, b.store, b.key), raw(db, '_base/' + b.store, b.key)]);
+  const done = async (result, data) => {
+    if (data) await main.set(b.key, data, { metadata: b.meta || {} });
+    await base.set(b.key, net);
+    return Response.json({ result });
+  };
+  if (!cur) return done('added', net);
+  if (eq(cur, net)) return done('same');
+  if (b.store === 'idea-votes') { // counts: Netlify's + what Cloudflare added since the last copy
+    const dec = u => { try { return JSON.parse(new TextDecoder().decode(u)) } catch (e) { return {} } };
+    const n = dec(net), c = dec(cur), w = was ? dec(was) : {}, out = {};
+    for (const k of new Set([...Object.keys(n), ...Object.keys(c)])) out[k] = Math.max(0, (n[k] || 0) + (c[k] || 0) - (w[k] || 0));
+    return done('merged', new TextEncoder().encode(JSON.stringify(out)));
+  }
+  if (was && eq(cur, was)) return done('netlify', net);
+  if (was && eq(net, was)) return done('kept');
+  await d1Store(db, '_conflict/' + b.store).set(b.key, net, { metadata: b.meta || {} });
+  return Response.json({ result: 'conflict' });
 }
 
 export async function onRequest({ request, env }) {
