@@ -4,9 +4,6 @@
 [build]
   publish = "."
   command = ""
-  # Skip the deploy when a push only changes Markdown (README, CLAUDE.md): a production deploy costs 15 credits.
-  # Both checks must find no change. The second one matters for releases: the merge commit of a PR has the same files
-  # as the PR's last preview build, so the first check alone saw "no change" and cancelled the 4 Dec 2026 release.
   # tzero.live moved to Cloudflare Pages on 2026-12-04 (.github/workflows/cloudflare.yml). Netlify never builds again:
   # this skips every build, so no credits are spent. The [[headers]] below are still read by cloudflare/build.mjs.
   ignore = "exit 0"
