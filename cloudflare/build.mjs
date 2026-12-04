@@ -2,10 +2,11 @@
 // It turns the Netlify rules into Cloudflare's, in the Pages build checkout only:
 //  - _redirects: Cloudflare applies redirects BEFORE files (Netlify lets an existing file win), and it serves
 //    /studio for studio.html by itself. So rewrites point at the pretty path, rules that only restate a
-//    pretty path are dropped, "!" is dropped, and the catch-all to the old Wix journal moves into 404.html.
+//    pretty path are dropped, "!" is dropped, and the catch-all to the old Wix journal is dropped.
 //    Real files under a splat rewrite (frozen /post/<slug>.html pages) get a rule of their own.
 //  - _headers: written from the [[headers]] blocks of netlify.toml.
-//  - 404.html: sends any unknown address on to journal.tzero.live (what the Netlify catch-all did).
+//  - 404.html: a plain "not here" page (the Netlify catch-all sent unknown addresses to journal.tzero.live,
+//    which is being shut down).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,8 +53,12 @@ const headers = blocks.map(b => {
 }).filter(Boolean);
 write('_headers', headers.join('\n\n') + '\n');
 
-if (wix) write('404.html', `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title>
-<script>location.replace(${JSON.stringify(wix)} + location.pathname.replace(/^\\//, '') + location.search + location.hash)</script>
-<p>This page lives on the old journal: <a href="${wix}">${wix}</a></p>
+// journal.tzero.live is being shut down (Nero, 2026-12-04), so unknown addresses get a plain "not here" page
+// instead of being sent to the old Wix journal.
+write('404.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Not here · TZERØ</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#1d1d1f;background:#fbfaf7}a{color:#c0392b}</style>
+<h1>This page isn't here</h1><p>It may have moved when the journal changed homes.</p>
+<p><a href="/">Go to the homepage</a> · <a href="/posts">All articles</a></p></html>
 `);
-console.log(`Cloudflare rules written: ${out.filter(l => l.trim() && !l.trim().startsWith('#')).length} redirects, ${headers.length} header blocks${wix ? ', 404.html to ' + wix : ''}.`);
+console.log(`Cloudflare rules written: ${out.filter(l => l.trim() && !l.trim().startsWith('#')).length} redirects, ${headers.length} header blocks.`);

@@ -15,7 +15,7 @@ for (const [p, want] of [['/', 'TZERØ: a journal'], ['/studio', 'Artache Creati
 for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio']]) {
   const r = await get(p); ok([301, 302, 308].includes(r.status) && (r.headers.get('location') || '').endsWith(to), `${p} -> ${r.headers.get('location')}`);
 }
-{ const r = await get('/some-old-wix-page'), t = await r.text(); ok(r.status === 404 && t.includes('journal.tzero.live'), '/some-old-wix-page sends on to journal.tzero.live') }
+{ const r = await get('/some-old-wix-page'), t = await r.text(); ok(r.status === 404 && t.includes("This page isn't here"), '/some-old-wix-page shows the not-here page') }
 { const r = await get('/embed'); ok((r.headers.get('content-security-policy') || '').includes("connect-src 'none'"), '/embed has the no-network policy') }
 { const r = await get('/admin/site'); ok((r.headers.get('x-robots-tag') || '').includes('noindex') && r.headers.get('cache-control') === 'no-store', '/admin/site headers') }
 let same = 0, diff = [];

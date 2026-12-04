@@ -19,8 +19,8 @@ Netlify stays live and untouched until the Cloudflare copy is proven and Nero co
 
 Differences from Netlify, on purpose:
 - Cloudflare applies `_redirects` before files, so `build.mjs` adds a self-rewrite for each frozen `/post/<slug>.html`
-  page (all 180 checked byte for byte) and moves the "everything else goes to journal.tzero.live" rule into `404.html`
-  (a script redirect, not a 301).
+  page (all 180 checked byte for byte) and drops the "everything else goes to journal.tzero.live" rule (the journal is
+  being shut down); unknown addresses get a plain `404.html`.
 - No CDN caching of `/api/*` (Netlify purged by tag; Cloudflare's free cache can't). Every page view runs `/api/site`
   once and reads about 4 rows from D1. Free plan: 100,000 function runs and 5 million rows read a day.
 - Pictures upload up to 1.9 MB (D1 rows hold 2 MB; Netlify allowed 2.0 MB).
