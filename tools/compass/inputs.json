@@ -424,6 +424,20 @@
    "tag": {
     "fig": "€108",
     "unit": "per S-rank Modifier"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.1",
+      "score": 82.0,
+      "kind": "players",
+      "note": "Italy, all devices, 34.9K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.YoStar.AetherGazer"
+     }
+    ]
    }
   },
   "ash-echoes": {
@@ -496,20 +510,6 @@
     ]
    },
    "ended": "Global service ended on 18 June 2026; this reading describes the game as it was.",
-   "reception": {
-    "asOf": "2026-12",
-    "items": [
-     {
-      "src": "Google Play",
-      "what": "Player rating",
-      "text": "4.5 of 5",
-      "score": 90.0,
-      "kind": "players",
-      "url": "https://play.google.com/store/apps/details?id=com.emagroups.ash",
-      "note": "Global, last snapshot May 2026"
-     }
-    ]
-   },
    "tag": {
     "fig": "€153",
     "unit": "per 6★ Echomancer"
@@ -855,7 +855,7 @@
    },
    "price": {
     "big": "€60",
-    "small": "the whole game on the eShop (the cartridge is about €70); no paid DLC"
+    "small": "the 2026 remake for Nintendo Switch 2 on the Nintendo eShop (Italy, €59.99, read 4 Dec 2026); no paid DLC"
    },
    "tag": {
     "fig": "€60",
@@ -864,7 +864,30 @@
    "audience": {
     "hours": 26,
     "demand": 3,
-    "why": "About 26 hours of dungeons and puzzles; fair, but it expects you to work things out."
+    "why": "The 2026 remake: about 26 hours of dungeons and puzzles; fair, but it expects you to work things out."
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "95",
+      "score": 95,
+      "kind": "critic",
+      "note": "Nintendo Switch 2, the 2026 remake, 143 critic reviews",
+      "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "9.1",
+      "score": 91.0,
+      "kind": "players",
+      "note": "Nintendo Switch 2, the 2026 remake, 39,031 ratings",
+      "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+     }
+    ]
    }
   },
   "pokemon-violet": {
@@ -1864,6 +1887,20 @@
    "tag": {
     "fig": "~€280",
     "unit": "per SSR member"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "3.8",
+      "score": 76.0,
+      "kind": "players",
+      "note": "Italy, all devices, 3.07K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.bilibili.sirius"
+     }
+    ]
    }
   },
   "project-sekai": {
@@ -1971,7 +2008,21 @@
      "publisher": "GamsGo",
      "url": "https://www.gamsgo.com/blog/project-sekai-gacha-schedule"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.5",
+      "score": 90.0,
+      "kind": "players",
+      "note": "Italy, all devices, 167K ratings, English version",
+      "url": "https://play.google.com/store/apps/details?id=com.sega.ColorfulStage.en"
+     }
+    ]
+   }
   },
   "bang-dream-girls-band-party": {
    "kind": "gacha",
@@ -2080,7 +2131,7 @@
     }
    ],
    "reception": {
-    "asOf": "2026-12",
+    "asOf": "2026-12-04",
     "items": [
      {
       "src": "App Store",
@@ -2089,7 +2140,7 @@
       "score": 96,
       "kind": "players",
       "url": "https://apps.apple.com/de/app/id1335529760",
-      "note": "Germany store"
+      "note": "Germany store, 914 ratings"
      }
     ]
    }
@@ -2199,7 +2250,21 @@
      "publisher": "otome.com",
      "url": "https://otome.com/2025/07/17/getting-diamonds-in-ensemble-stars-music/"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.0",
+      "score": 80.0,
+      "kind": "players",
+      "note": "Italy, all devices, 21K ratings, English version",
+      "url": "https://play.google.com/store/apps/details?id=com.happyelements.es2.en.gp"
+     }
+    ]
+   }
   },
   "petit-planet": {
    "kind": "free",
@@ -2917,7 +2982,21 @@
      "publisher": "Game8",
      "url": "https://game8.co/games/Chaos-Zero-Nightmare/archives/559641"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.4",
+      "score": 88.0,
+      "kind": "players",
+      "note": "Italy, all devices, 159K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.smilegate.chaoszero.stove.google"
+     }
+    ]
+   }
   },
   "blue-protocol-star-resonance": {
    "kind": "gacha",
@@ -3195,7 +3274,21 @@
      "publisher": "Dot Esports",
      "url": "https://dotesports.com/pokemon/news/all-pokemon-tcg-live-currency-explained-coins-credits-and-crystals"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.4",
+      "score": 88.0,
+      "kind": "players",
+      "note": "Italy, all devices, 108K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.pokemon.pokemontcgl"
+     }
+    ]
+   }
   },
   "pokemon-legends-z-a": {
    "kind": "premium",

@@ -1,0 +1,37 @@
+// Checks a Cloudflare deployment from outside: pages, frozen articles (byte for byte), redirects, headers, API.
+//   node cloudflare/check.mjs https://<deployment>.pages.dev        (exit code 1 if anything is wrong)
+import fs from 'node:fs';
+const B = (process.argv[2] || '').replace(/\/$/, '');
+let bad = 0;
+const ok = (cond, msg) => { if (!cond) bad++; console.log((cond ? 'ok   ' : 'FAIL ') + msg) };
+const get = (p, o = {}) => fetch(B + p, { redirect: 'manual', ...o });
+const title = t => (t.match(/<title>([^<]*)/) || [])[1] || '';
+
+for (const [p, want] of [['/', 'TZERØ: a journal'], ['/studio', 'Artache Creative Studio'], ['/games', 'Games'], ['/games/abc', 'Games'],
+  ['/posts/tags/x', 'Posts'], ['/admin', 'Editor'], ['/admin/site', 'Site desk'], ['/embed', 'Scene'], ['/compass', ''], ['/post/not-frozen-slug', 'TZERØ']]) {
+  const r = await get(p), t = await r.text();
+  ok(r.status === 200 && title(t).includes(want), `${p} ${r.status} "${title(t)}"`);
+}
+for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio']]) {
+  const r = await get(p); ok([301, 302, 308].includes(r.status) && (r.headers.get('location') || '').endsWith(to), `${p} -> ${r.headers.get('location')}`);
+}
+{ const r = await get('/some-old-wix-page'), t = await r.text(); ok(r.status === 404 && t.includes("This page isn't here"), '/some-old-wix-page shows the not-here page') }
+{ const r = await get('/embed'); ok((r.headers.get('content-security-policy') || '').includes("connect-src 'none'"), '/embed has the no-network policy') }
+{ const r = await get('/admin/site'); ok((r.headers.get('x-robots-tag') || '').includes('noindex') && r.headers.get('cache-control') === 'no-store', '/admin/site headers') }
+let same = 0, diff = [];
+const posts = fs.readdirSync('post').filter(f => f.endsWith('.html'));
+for (const f of posts) {
+  const slug = f.slice(0, -5), r = await get('/post/' + encodeURIComponent(slug)), t = await r.text();
+  if (r.status === 200 && t === fs.readFileSync('post/' + f, 'utf8')) same++; else diff.push(slug + ' ' + r.status);
+}
+ok(same === posts.length, `frozen articles identical: ${same} of ${posts.length}${diff.length ? ' (' + diff.slice(0, 5).join(', ') + ')' : ''}`);
+{ const r = await get('/api/site'), j = await r.json().catch(() => null); ok(r.ok && j && 'settings' in j || (j && 'notice' in j), `/api/site ${r.status}; edited articles listed: ${j && j.posts ? Object.keys(j.posts).length : 0}`) }
+{ const r = await get('/api/votes'), j = await r.json().catch(() => null); ok(r.ok && j && j.counts, `/api/votes ${r.status}; hearts total: ${j && j.counts ? Object.values(j.counts).reduce((a, b) => a + b, 0) : '?'}`) }
+{ const r = await get('/api/content'), j = await r.json().catch(() => null); ok(r.ok, `/api/content ${r.status}; published articles: ${j && Array.isArray(j.posts) ? j.posts.length : JSON.stringify(j).slice(0, 80)}`) }
+{ const r = await get('/api/auth/login'); ok(r.status === 302 && (r.headers.get('location') || '').includes('client_id=Iv23liAKITdgwIHpJ1L8'), `/api/auth/login ${r.status}`) }
+{ const r = await get('/api/_import', { method: 'POST', body: '{}' }); ok(r.status === 403, `/api/_import closed (${r.status})`) }
+{ const r = await get('/api/ai/guide'); ok(r.status === 401, `/api/ai without a key: ${r.status}`) }
+{ const r = await get('/favicon.ico'); ok(r.status === 200 && /icon/.test(r.headers.get('content-type') || ''), `/favicon.ico ${r.status} ${r.headers.get('content-type')}`) }
+{ const r = await get('/'), t = await r.text(); ok(/property="og:image" content="https:\/\/tzero\.live\/assets\/img\/share\//.test(t), 'homepage share picture is the TZERØ one') }
+console.log(bad ? `${bad} checks failed` : 'all checks passed');
+process.exit(bad ? 1 : 0);
