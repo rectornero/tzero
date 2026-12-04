@@ -39,3 +39,5 @@ if [ "${1:-deploy}" = "copy" ]; then
   $W pages secret delete TZ_IMPORT --project-name "$P" >/dev/null <<< "y" || true
 fi
 publish
+# Check the new deployment from outside (pages, all frozen articles, redirects, headers, API)
+node cloudflare/check.mjs "$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | tail -1)" || true
