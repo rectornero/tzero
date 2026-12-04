@@ -8,7 +8,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 // Old Wix pictures live in the site (tools/wix-pictures.mjs)
 const WIX = '/assets/img/wix/';
-const wixPic = id => WIX + id.replace(/~mv2(?=\.)/, '').toLowerCase();
+const wixPic = id => WIX + id.replace(/(~mv2)?\.\w+$/, '.webp');
 // Posts with neither a video nor a picture get the story-page picture of their era
 const PICKS = {
   'a-channel-for-everyone': wixPic('38ba49_5270e432e42144e49cb1b48b507dbe54~mv2.jpg'), // save 06, "logging in"

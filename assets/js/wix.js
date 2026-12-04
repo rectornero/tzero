@@ -72,14 +72,15 @@ window.WIX = (() => {
   function lineKey(post) { return LINE_KEYS[post.slug] || 'post-' + category(post).key }
 
   // Wix pictures live in the site since 4 Dec 2026 (tools/wix-pictures.mjs): a Wix link or media id maps to
-  // /assets/img/wix/<id>.<ext>; small gives the 640px webp thumbnail in /assets/img/wix/t/ (GIFs keep the original)
+  // /assets/img/wix/<id>.webp (web-sized; originals are kept outside the site); small gives the 640px thumbnail in
+  // /assets/img/wix/t/ (GIFs, now animated webp, have no thumbnail)
   const WIX_PIC = /^(?:https?:\/\/static\.wixstatic\.com\/media\/|\/assets\/img\/wix\/)?((?:[0-9a-f]{6}_)?[0-9a-f]{32})(?:~mv2)?\.(jpe?g|png|gif|webp)(?:\/v1\/\w+\/w_(\d+),h_(\d+))?/i;
   function localPic(u, small) {
     const m = WIX_PIC.exec(u || '');
     if (!m) return u;
     const ext = m[2].toLowerCase();
     if (small === undefined) small = !!m[3] && +m[3] <= 640 && +m[4] <= 640;
-    return small && ext !== 'gif' ? '/assets/img/wix/t/' + m[1] + '.webp' : '/assets/img/wix/' + m[1] + '.' + ext;
+    return (small && ext !== 'gif' ? '/assets/img/wix/t/' : '/assets/img/wix/') + m[1] + '.webp';
   }
   function mediaUrl(id) { return localPic(id) }
 

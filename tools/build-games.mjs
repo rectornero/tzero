@@ -134,11 +134,11 @@ for (const r of rows) {
 // slots): the newest article's cover, else its first large picture. Only pictures we published (Wix uploads or files in
 // this site). Never a video thumbnail (Nero, 30 Nov):
 // rooms whose articles only hold videos get the publisher's official key art (art: { credit, href }). Wix pictures are asked for at card size.
-// Old Wix pictures live in the site (tools/wix-pictures.mjs): a media id maps to /assets/img/wix/<id>.<ext>,
+// Old Wix pictures live in the site (tools/wix-pictures.mjs): a media id maps to /assets/img/wix/<id>.webp,
 // and pictures shown at 640px or less use the webp thumbnail in /assets/img/wix/t/
 const WIX = '/assets/img/wix/';
-const wixPic = id => WIX + id.replace(/^https?:\/\/static\.wixstatic\.com\/media\//, '').split('/')[0].replace(/~mv2(?=\.)/, '').toLowerCase();
-const sized = (u, w, h) => u.startsWith(WIX) && w <= 640 && h <= 640 && !/\.gif$/i.test(u) ? u.replace(/^\/assets\/img\/wix\/([^/]+)\.\w+$/, WIX + 't/$1.webp') : u;
+const wixPic = id => WIX + id.replace(/^https?:\/\/static\.wixstatic\.com\/media\//, '').split('/')[0].replace(/(~mv2)?\.\w+$/, '.webp');
+const sized = (u, w, h) => u.startsWith(WIX) && w <= 640 && h <= 640 && !/\.gif$/i.test(u) && fs.existsSync(path.join(ROOT, u.replace(/^\/assets\/img\/wix\//, 'assets/img/wix/t/'))) ? u.replace(/^\/assets\/img\/wix\/([^/]+)\.\w+$/, WIX + 't/$1.webp') : u;
 // one post's own picture: its cover, else its first large picture (never a video thumbnail)
 const ok = (img, min = 640) => {
   if (!img) return null;

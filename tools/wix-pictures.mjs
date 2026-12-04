@@ -2,6 +2,8 @@
 //   node tools/wix-pictures.mjs download   fetch every Wix picture the repo mentions into assets/img/wix/ (+ a 640px
 //                                          webp thumbnail in assets/img/wix/t/; needs network and `npm i sharp`)
 //   node tools/wix-pictures.mjs rewrite    point every full Wix link in the repo at those local files
+// Done once on 4 Dec 2026. The site keeps web copies only (<id>.webp, at most 1600px; GIFs as animated webp, 800px);
+// the untouched originals are in the project files, wix-backups/pictures-2026-12-04/.
 // Bare Wix media ids in article data (post-data/*.json) stay as they are: WIX.mediaUrl in assets/js/wix.js maps them.
 // Run by .github/workflows/wix-pictures.yml (this container can't reach Wix).
 import fs from 'node:fs';
@@ -31,7 +33,7 @@ const thumbOk = ext => !/gif/i.test(ext);
 function target(id, ext, params) {
   const w = /w_(\d+)/.exec(params || ''), h = /h_(\d+)/.exec(params || '');
   const small = params && w && h && +w[1] <= 640 && +h[1] <= 640 && thumbOk(ext);
-  return small ? '/assets/img/wix/t/' + id + '.webp' : '/assets/img/wix/' + local(id, ext);
+  return (small ? '/assets/img/wix/t/' : '/assets/img/wix/') + id + '.webp';
 }
 
 const mode = process.argv[2];
