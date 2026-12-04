@@ -145,7 +145,7 @@ def readings_table():
     out += '</tbody></table></div>'
     out += ('<p class="ng-note">Readings of ' + month(CP['method']['asOf']) + ', drafts Nero reviews before they count. Games whose ranges overlap are effectively tied, '
             'so read the order loosely. Provisional readings were made before a game’s launch and are redone on the launch build. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') +
-            'Single-player games you buy once have no Freedom scale: they sit on their own showcase with their price tag, Fun and audience. ' + 'Fun shows our estimate out of 10 from critics, players and the stores until Nero signs his own score.</p>')
+            'Single-player games you buy once have no Freedom scale: they sit on their own showcase with their price tag, Fun and Commitment (main-story hours, coloured by level from teal for Casual to plum for Hardcore). ' + 'Fun shows our estimate out of 10 from critics, players and the stores until Nero signs his own score.</p>')
     return out
 
 def compass():

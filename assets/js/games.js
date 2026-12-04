@@ -135,7 +135,10 @@
   function audienceMark(cg, big) {
     // round 6 (Nero, 4 Dec 2026: bars "may get mixed up with popularity"): the column reads as Commitment, a big number of
     // hours for the main story (our estimate) with the level word under it, Casual to Hardcore
-    const o = el('div', 'cp-obj cp-aud'); o.append(el('span', 'cp-k', 'Commitment'));
+    // colour-coded by level (Nero, 4 Dec 2026): a cool ramp from teal (Casual) to plum (Hardcore), kept apart from the
+    // red-yellow-blue-green of Fun and Freedom so more hours never read as better or worse
+    const lv = cg && cg.audience && cg.audience.level;
+    const o = el('div', 'cp-obj cp-aud' + (lv ? ' l' + lv : '')); o.append(el('span', 'cp-k', 'Commitment'));
     const au = cg && cg.audience, m = el('span', 'cp-hours' + (big ? ' big' : '') + (au && au.hours ? '' : ' none'));
     m.append(el('b', '', au && au.hours ? String(au.hours) : '–'), el('i', '', 'h'));
     o.append(m, el('small', 'cp-aud-l', au ? au.label : 'not read yet'));
@@ -210,7 +213,7 @@
   function compassPanel(r, cg) {
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
-    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun out of 10 · Commitment in hours, Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun out of 10 · Freedom from 0 to 100: the gauge fills further the freer the game (green 80+, blue 60–79, yellow 40–59, red under 40) · Price as a real figure.'));
+    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun out of 10 · Commitment in hours, coloured by level from teal (Casual) to plum (Hardcore), never good or bad (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun out of 10 · Freedom from 0 to 100: the gauge fills further the freer the game (green 80+, blue 60–79, yellow 40–59, red under 40) · Price as a real figure.'));
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →')); box.append(f);
     return box;
   }
@@ -386,7 +389,7 @@
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
     crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', 'Single-player'));
     const rooms = Object.values(G.rooms).filter(r => r.solo).sort(byOrder);
-    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (Nero\'s own score, or our estimate from critics, players and the stores until he rates it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore. No Freedom reading: a game you buy once leaves you free by design.');
+    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (Nero\'s own score, or our estimate from critics, players and the stores until he rates it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more). No Freedom reading: a game you buy once leaves you free by design.');
     const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
     wrap.append(crumbs, sec, lg);
     const owners = [...new Set(rooms.map(owner).filter(Boolean))];
@@ -410,7 +413,7 @@
     head.querySelectorAll('.cp-key').forEach(x => x.remove());
     const key = el('details', 'cp-key'); let seen = false; try { seen = localStorage.getItem('tz-compass-key') === 'seen' } catch (e) {}
     key.open = !seen; key.addEventListener('toggle', () => { try { localStorage.setItem('tz-compass-key', 'seen') } catch (e) {} });
-    key.append(el('summary', '', 'How to read a card: Fun, Freedom and Price'));
+    key.append(el('summary', '', 'How to read a card: Fun, Freedom or Commitment, and Price'));
     const krow = el('div', 'cp-key-row');
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
     const fs = el('div', 'cp-key-scores'); [3.5, 5.2, 7.5, 8.8].forEach(v => fs.append(scoreMark(v)));
@@ -418,7 +421,10 @@
     const sl = el('div', 'cp-key-seals'); [85, 70, 50, 25].forEach(v => sl.append(seal(v)));
     item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading, in the same four colours: red under 40, yellow 40 to 59, blue 60 to 79, green from 80. Its likely range is in each game\'s Analysis.');
     const tg = el('span', 'cp-tag'); tg.append(el('i', 'cp-hole'), el('b', '', '€179'));
-    item(tg, 'Price, as a real figure', 'What you pay for what you want: a full game\'s price with its DLC, or what a wanted character costs on average in a free game. The caption under the tag says what the figure buys.');
+    const ka = el('div', 'cp-key-aud'); AUD.forEach((w, i) => { const x = el('span', 'cp-aud l' + (i + 1)); x.append(el('small', 'cp-aud-l', w)); ka.append(x) });
+    const tgItem = () => item(tg, 'Price, as a real figure', 'What you pay for what you want: a full game\'s price with its DLC, or what a wanted character costs on average in a free game. The caption under the tag says what the figure buys.');
+    tgItem();
+    item(ka, 'Commitment, single-player games', 'In place of Freedom: the hours for the main story, big, with a word and a colour for how much the game asks of your days, from teal (Casual) to plum (Hardcore). Colour only tells the level apart; more hours is not better or worse.');
     key.append(krow);
     const more = el('p', 'cp-key-more'); more.append('Measurements, kept apart, never one grade: you decide what matters. ', a('/compass', '', 'How we measure →'));
     if (myWeights()) { const b = el('button', 'cp-reset', 'Freedom uses your weights · reset'); b.type = 'button'; b.onclick = () => { saveWeights(null); location.reload() }; more.append(' ', b) }
