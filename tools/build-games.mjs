@@ -184,8 +184,10 @@ const blurb = p => {
 const banners = new Map();
 // Video articles (Nero, 4 Dec: the short posts made around one of his YouTube videos) show the video's thumbnail:
 // Wix stored the video as the post's cover (media.embedMedia). Only on article cards, never as a room's picture.
+// thumbnails showing an old Contrary Quest character or avatar (Licensing LIC-052 check, 4 Dec 2026): room picture instead
+const NO_THUMB = new Set(['bushiroad-aiming-to-be-the-1-tcg-company']);
 function videoThumb(p) {
-  if (NO_PICTURE.has(p.s)) return null;
+  if (NO_PICTURE.has(p.s) || NO_THUMB.has(p.s)) return null;
   let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
   const e = d.media && d.media.embedMedia, m = e && /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\//.exec((e.thumbnail && e.thumbnail.url) || '');
   return m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : null;

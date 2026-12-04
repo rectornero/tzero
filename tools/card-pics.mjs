@@ -13,13 +13,17 @@ const PICKS = {
   'quitting-gacha': WIX + '38ba49_3fb1187529294630925d125a7f7faca8~mv2.png', // save 07, "a card on the desk"
 };
 
+const NO_THUMB = new Set(['bushiroad-aiming-to-be-the-1-tcg-company']);
+// old studio notes Licensing hid every picture of (3 Dec 2026, same list as NO_PICTURE in build-games.mjs): no card picture
+const HIDDEN = new Set(['from-zerø', 'brand-new-days-tzerø-s-horizons-for-2026', 'looking-for-tzerø-experiencing-beauty-in-games', 'new-year-weekly-schedule']);
 const out = {};
 const dir = path.join(ROOT, 'post-data');
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
   const post = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-  if (post.media && post.media.wixMedia && post.media.wixMedia.image) continue;
+  if (!post.slug || HIDDEN.has(post.slug) || (post.media && post.media.wixMedia && post.media.wixMedia.image)) continue;
   const body = JSON.stringify(post.richContent || {});
-  const yt = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(body);
+  // a thumbnail showing an old Contrary Quest character or avatar is skipped (Licensing LIC-052, 4 Dec 2026)
+  const yt = NO_THUMB.has(post.slug) ? null : /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(body);
   const img = /"image":\{"src":\{"id":"([^"]+)"/.exec(body);
   const url = yt ? 'https://i.ytimg.com/vi/' + yt[1] + '/hqdefault.jpg' : img ? WIX + img[1] : PICKS[post.slug];
   if (url) out[post.slug] = url;
