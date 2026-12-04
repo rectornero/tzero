@@ -45,7 +45,7 @@ for (const line of read('_redirects').split('\n')) {
 }
 write('_redirects', out.join('\n') + '\n');
 
-const toml = read('netlify.toml'), blocks = toml.split('[[headers]]').slice(1);
+const toml = read('netlify.toml'), blocks = toml.split(/^\[\[headers\]\]\s*$/m).slice(1).filter(b => b.includes('[headers.values]'));
 const headers = blocks.map(b => {
   const p = (b.match(/for\s*=\s*"([^"]+)"/) || [])[1];
   const vals = [...b.split('[headers.values]')[1].matchAll(/^\s*([A-Za-z-]+)\s*=\s*"(.*)"\s*$/gm)].map(m => `  ${m[1]}: ${m[2]}`);

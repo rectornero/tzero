@@ -5,7 +5,7 @@
   publish = "."
   command = ""
   # tzero.live moved to Cloudflare Pages on 2026-12-04 (.github/workflows/cloudflare.yml). Netlify never builds again:
-  # this skips every build, so no credits are spent. The [[headers]] below are still read by cloudflare/build.mjs.
+  # this skips every build, so no credits are spent. The headers rules below are still read by cloudflare/build.mjs.
   ignore = "exit 0"
 
 # Scripts, styles and lines.json revalidate on every visit (a cheap 304), so a deploy never leaves
