@@ -13,7 +13,7 @@ const PICKS = {
   'quitting-gacha': WIX + '38ba49_3fb1187529294630925d125a7f7faca8~mv2.png', // save 07, "a card on the desk"
 };
 
-const NO_THUMB = new Set(['bushiroad-aiming-to-be-the-1-tcg-company']);
+const NO_THUMB = new Set([]); // none: the Bushiroad avatar is commissioned art, cleared (Nero + Licensing, 4 Dec)
 // old studio notes Licensing hid every picture of (3 Dec 2026, same list as NO_PICTURE in build-games.mjs): no card picture
 const HIDDEN = new Set(['from-zerø', 'brand-new-days-tzerø-s-horizons-for-2026', 'looking-for-tzerø-experiencing-beauty-in-games', 'new-year-weekly-schedule']);
 const out = {};
