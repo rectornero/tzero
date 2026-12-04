@@ -62,7 +62,12 @@ def reception(g):
     parts = [sum(v) / len(v) for v in (crit, play) if v]
     v = sum(parts) / len(parts)
     stars = max(1.0, min(5.0, int(v / 20 * 2 + 0.5) / 2))
-    return {'stars': stars, 'of': 'critics and players' if crit and play else 'critics' if crit else 'players', 'asOf': r.get('asOf', ''),
+    # round 6 (Nero, 4 Dec 2026: "a /10 number, based on many platforms' reviews"; Licensing LIC-046): the same mean on a
+    # 0 to 10 scale with one decimal, with how many sources it rests on (and which one, when there is only one)
+    srcs = sorted({i['src'] + (' ' + i['kind'] if i['src'] == 'Metacritic' else '') for i in r['items']})
+    one = r['items'][0] if len(r['items']) == 1 else None
+    return {'stars': stars, 'score': round(v / 10, 1), 'n': len(r['items']), 'only': (one['src'] + ' ' + ('critics' if one['kind'] == 'critic' else 'players')) if one else '',
+            'of': 'critics and players' if crit and play else 'critics' if crit else 'players', 'asOf': r.get('asOf', ''),
             'items': [{k: i[k] for k in ('src', 'what', 'text', 'url', 'note') if i.get(k)} for i in r['items']]}
 
 def price(g, x):
@@ -121,7 +126,7 @@ SUMMARY = ('kind', 'index', 'band', 'dims', 'price', 'fun', 'ended', 'solo', 'pr
 # the cards need only the stars of the reception estimate
 def slim(r):
     o = {f: r[f] for f in SUMMARY if f in r}
-    if r.get('reception'): o['reception'] = {'stars': r['reception']['stars'], 'of': r['reception']['of']}
+    if r.get('reception'): o['reception'] = {k: r['reception'][k] for k in ('stars', 'score', 'n', 'only', 'of')}
     if r.get('audience'): o['audience'] = {k: r['audience'][k] for k in ('level', 'label', 'hours') if k in r['audience']}
     if o.get('provisional'): o['provisional'] = True
     return o
