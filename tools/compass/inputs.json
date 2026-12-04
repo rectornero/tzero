@@ -424,6 +424,20 @@
    "tag": {
     "fig": "€108",
     "unit": "per S-rank Modifier"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.1",
+      "score": 82.0,
+      "kind": "players",
+      "note": "Italy, all devices, 34.9K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.YoStar.AetherGazer"
+     }
+    ]
    }
   },
   "ash-echoes": {
@@ -560,6 +574,20 @@
    "tag": {
     "fig": "€?",
     "unit": "no fixed price"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "3.3",
+      "score": 66.0,
+      "kind": "players",
+      "note": "Italy, all devices, 4.9K ratings, Hasbro's Beyblade X App",
+      "url": "https://play.google.com/store/apps/details?id=com.hasbro.BeybladeX"
+     }
+    ]
    }
   },
   "coromon": {
@@ -1864,6 +1892,20 @@
    "tag": {
     "fig": "~€280",
     "unit": "per SSR member"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "3.8",
+      "score": 76.0,
+      "kind": "players",
+      "note": "Italy, all devices, 3.07K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.bilibili.sirius"
+     }
+    ]
    }
   },
   "project-sekai": {
@@ -1971,7 +2013,21 @@
      "publisher": "GamsGo",
      "url": "https://www.gamsgo.com/blog/project-sekai-gacha-schedule"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.5",
+      "score": 90.0,
+      "kind": "players",
+      "note": "Italy, all devices, 167K ratings, English version",
+      "url": "https://play.google.com/store/apps/details?id=com.sega.ColorfulStage.en"
+     }
+    ]
+   }
   },
   "bang-dream-girls-band-party": {
    "kind": "gacha",
@@ -2199,7 +2255,21 @@
      "publisher": "otome.com",
      "url": "https://otome.com/2025/07/17/getting-diamonds-in-ensemble-stars-music/"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.0",
+      "score": 80.0,
+      "kind": "players",
+      "note": "Italy, all devices, 21K ratings, English version",
+      "url": "https://play.google.com/store/apps/details?id=com.happyelements.es2.en.gp"
+     }
+    ]
+   }
   },
   "petit-planet": {
    "kind": "free",
@@ -2917,7 +2987,21 @@
      "publisher": "Game8",
      "url": "https://game8.co/games/Chaos-Zero-Nightmare/archives/559641"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.4",
+      "score": 88.0,
+      "kind": "players",
+      "note": "Italy, all devices, 159K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.smilegate.chaoszero.stove.google"
+     }
+    ]
+   }
   },
   "blue-protocol-star-resonance": {
    "kind": "gacha",
@@ -3195,7 +3279,21 @@
      "publisher": "Dot Esports",
      "url": "https://dotesports.com/pokemon/news/all-pokemon-tcg-live-currency-explained-coins-credits-and-crystals"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.4",
+      "score": 88.0,
+      "kind": "players",
+      "note": "Italy, all devices, 108K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.pokemon.pokemontcgl"
+     }
+    ]
+   }
   },
   "pokemon-legends-z-a": {
    "kind": "premium",

@@ -105,7 +105,7 @@ def nextgen():
     b += '</tbody></table></div><p class="ng-note">“Old-gen” is the word for the model, not for the people who make or play these games. Everywhere else on the journal we say “classic gacha”.</p></section>\n'
     # The Compass (Nero, 3 Dec 2026) replaces the nine-criteria Freedom meter; the full method is its own page, /compass
     b += ('<section class="ng-sec" id="meter"><h2>The Compass <small>how we read games · method 0.1, draft</small></h2>'
-          '<p class="ng-lead">Every game on the journal gets three things, kept apart on purpose: <b>Fun</b>, Nero’s own signed stars; '
+          '<p class="ng-lead">Every game on the journal gets three things, kept apart on purpose: <b>Fun</b>, a score out of 10 (Nero’s own once he signs it); '
           '<b>Freedom</b>, measured from public facts, 0 to 100 with a likely range; and <b>Price</b>, what you pay for what you want. '
           'A high Freedom number doesn’t mean a game is better, and a low one doesn’t mean it’s bad: it reads the business model, not the art.</p>'
           + readings_table() +
@@ -145,7 +145,7 @@ def readings_table():
     out += '</tbody></table></div>'
     out += ('<p class="ng-note">Readings of ' + month(CP['method']['asOf']) + ', drafts Nero reviews before they count. Games whose ranges overlap are effectively tied, '
             'so read the order loosely. Provisional readings were made before a game’s launch and are redone on the launch build. ' + (('Not enough data yet: ' + E(', '.join(na)) + '. ') if na else '') +
-            'Single-player games you buy once have no Freedom scale: they sit on their own showcase with their price tag, Fun and audience. ' + 'Fun shows our reception estimate from critics and players until Nero signs his own stars.</p>')
+            'Single-player games you buy once have no Freedom scale: they sit on their own showcase with their price tag, Fun and audience. ' + 'Fun shows our estimate out of 10 from critics, players and the stores until Nero signs his own score.</p>')
     return out
 
 def compass():
@@ -155,13 +155,15 @@ def compass():
              [('Three readings', '#three'), ('Freedom, measure by measure', '#freedom'), ('Not a judge', '#rules'), ('All readings', '#readings')])
     b += '<div class="shore"><div class="wrap ng-wrap">\n'
     b += ('<section class="ng-sec" id="three"><h2>Three readings, kept apart</h2>'
-          '<div class="ng-cols"><div><h3>Fun · Nero’s stars</h3><p>One to five stars, signed by Nero and openly personal. He rates a game after enough hours to mean it, answering seven questions taken from player-experience research '
-          '(mastery, freedom of choice, curiosity, immersion, meaning, friction and the overall feeling), and says when his stars differ from the store’s score. Live games stay “provisional” for a while and are re-dated after big updates. '
-          'Until he has rated a game, its card shows <b>our reception estimate</b> instead: the average of what critics and players gave it on Metacritic, OpenCritic, Steam or the app stores, read by hand, '
-          'dated and linked on the game’s page, turned into half stars and labelled “critics”, “players” or “critics + players”. It is our estimate, not any site’s score.</p></div>'
+          '<div class="ng-cols"><div><h3>Fun · out of 10</h3><p>A score out of 10. Once Nero has rated a game it is his, signed and openly personal (“Nero’s score”): he rates after enough hours to mean it, answering seven questions taken from player-experience research '
+          '(mastery, freedom of choice, curiosity, immersion, meaning, friction and the overall feeling), and says when he differs from the stores. Live games stay “provisional” for a while and are re-dated after big updates. '
+          'Until then, its card shows <b>our estimate</b>, worked out in the open: we read each score by hand on the page it links to (Metacritic and OpenCritic critics, Metacritic users, Steam’s share of positive reviews, Google Play and App Store averages), '
+          'put every one on 0 to 100 (a 4.4 out of 5 becomes 88, an 84% becomes 84), average the critics and the players separately, and take the two as equal halves, shown out of 10 with one decimal. '
+          'The card says how many sources it rests on, and names the source when there is only one (“Steam players only”); store pages with fewer than about 100 ratings don’t count. Store averages tend to run higher than review sites, so a single-source score is the weakest kind. '
+          'Every source is listed, dated and linked on the game’s page. It is our estimate, not any site’s score.</p></div>'
           '<div><h3>Freedom · measured</h3><p>How much room a game leaves your money, time and attention, from 0 to 100, with the range it likely sits in. Thirteen public facts in five dimensions, fixed goalposts, '
           'and maths published below. It is TZERØ’s own contribution, and the one we put most care into. '
-          'The gauge is a half circle that fills from 0 on the left to 100 on the right, with the reading as the big number, tinted by how close it is to 100: <b>green</b> from 70, <b>amber</b> from 40 to 69, <b>red</b> under 40. The likely range is in each game's Analysis.</p></div>'
+          'The gauge is a half circle that fills from 0 on the left to 100 on the right, with the reading as the big number, tinted by how close it is to 100: <b>green</b> from 70, <b>amber</b> from 40 to 69, <b>red</b> under 40. The likely range is in each game’s Analysis.</p></div>'
           '<div><h3>Price · a real tag</h3><p>One figure and a few words, like a shop tag: “€60 all in” for a full-price game, “€179 per 5★ character” for a gacha game. '
           'We lead with what the thing you want costs on average, not with “free to start”: that phrase is true but says nothing, and it invites in a misleading way. '
           'The figure is worked out from the published odds and pity, at the best regular pack; each game’s page explains it and adds how long free play takes to reach the same thing.</p></div></div>'
@@ -202,7 +204,7 @@ def compass():
           '<h3>Change log</h3><ul class="ng-rules"><li><b>' + month(CP['method']['asOf']) + ' · 0.1</b>: the Compass replaces the nine-criteria Freedom meter of November 2026. '
           'Readings are lower for most gacha games because the price of a wanted character is now measured against the price of a full game.</li></ul></section>\n')
     b += '</div></div>'
-    page('compass', 'The Compass', 'How TZERØ reads games: Fun (Nero’s stars), Freedom (measured, 0 to 100 with a likely range) and Price, kept apart. The method, every measure and every reading.', b, 'ng-standard ng-compass')
+    page('compass', 'The Compass', 'How TZERØ reads games: Fun (out of 10), Freedom (measured, 0 to 100 with a likely range) and Price, kept apart. The method, every measure and every reading.', b, 'ng-standard ng-compass')
 
 # ---------- /partners ----------
 def partners():

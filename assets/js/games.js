@@ -107,6 +107,16 @@
     if (on) s.append(svg('ellipse', { cx: 9.8, cy: 8.9, rx: 2.2, ry: 1.15, transform: 'rotate(-28 9.8 8.9)', class: 'cp-st-l' }));
     return s;
   }
+  // Fun as a score out of 10 (Nero, 4 Dec 2026: "Star rating I can't really read"): a big number in ink, never in the
+  // Freedom tints and never in a review site's colour bands
+  function scoreMark(v, big) {
+    // Nero, 4 Dec 2026: "No /10, and colored": the number alone, tinted with the Compass colours on the same steps as
+    // Freedom (7 and up green, 4 to 6.9 amber, under 4 red); never a review site's own colour bands (LIC-046)
+    const m = el('span', 'cp-score t-' + (v == null ? 'none' : tint(v * 10)) + (big ? ' big' : '') + (v == null ? ' none' : ''));
+    m.append(el('b', '', v == null ? '–' : (Math.round(v * 10) / 10).toFixed(1)));
+    m.setAttribute('role', 'img'); m.setAttribute('aria-label', v == null ? 'not rated' : v + ' out of 10');
+    return m;
+  }
   function starRow(v, cls) {
     starDefs();
     const s = el('span', 'cp-srow' + (cls ? ' ' + cls : '')); s.setAttribute('role', 'img'); s.setAttribute('aria-label', v ? v + ' of 5 stars' : 'not rated');
@@ -135,14 +145,17 @@
     const row = el('div', 'cp-three' + (big ? ' big' : ''));
     const fun = el('div', 'cp-obj cp-fun'); fun.append(el('span', 'cp-k', 'Fun'));
     if (cg && cg.fun && cg.fun.stars) {
-      fun.append(starRow(cg.fun.stars, 'nero'), el('small', '', 'Nero\'s stars'));
-      fun.title = 'Fun: Nero gives it ' + cg.fun.stars + ' of 5 (his own taste)';
+      fun.append(scoreMark(cg.fun.stars * 2, big), el('small', '', 'Nero\'s score'));
+      fun.title = 'Fun: Nero gives it ' + (cg.fun.stars * 2) + ' out of 10 (his own taste)';
     } else if (cg && cg.reception && cg.reception.stars) {
       // until Nero rates it: our reception estimate from critics and players (Nero, 3 Dec 2026; sources on the game's page)
       // round 5 (Nero: "critics" as a tag is unclear): the caption says where the stars come from, the tooltip says whose reviews
-      fun.append(starRow(cg.reception.stars, 'est'), el('small', '', 'from reviews'));
-      fun.title = 'Fun: ' + cg.reception.stars + ' of 5, our estimate from what ' + cg.reception.of + ' say (sources on the game\'s page)';
-    } else { fun.classList.add('none'); fun.append(starRow(0, 'none'), el('small', '', r.ours ? 'not ours to rate' : 'not rated yet')); fun.title = 'Fun: not rated yet' }
+      // round 6 (Nero, 4 Dec 2026): a score out of 10, our estimate from every platform we read; the caption says how many
+      // sources it rests on, or which one when there is only one (Licensing LIC-046)
+      const rc = cg.reception, sc = rc.score != null ? rc.score : rc.stars * 2;
+      fun.append(scoreMark(sc, big), el('small', '', rc.only ? rc.only + ' only' : 'our estimate, ' + rc.n + ' sources'));
+      fun.title = 'Fun: ' + sc + ' out of 10, our estimate from ' + (rc.only ? rc.only + ' only' : rc.n + ' sources (' + rc.of + ')') + '. Sources on the game\'s page';
+    } else { fun.classList.add('none'); fun.append(scoreMark(null, big), el('small', '', r.ours ? 'not ours to rate' : 'not rated yet')); fun.title = 'Fun: not rated yet' }
     // single-player games bought once: no Freedom scale, an audience mark instead (Nero, 3 Dec 2026)
     let fr;
     if (r.solo || (cg && cg.solo)) fr = audienceMark(cg, big);
@@ -195,7 +208,7 @@
   function compassPanel(r, cg) {
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
-    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun in stars · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun in stars · Freedom from 0 to 100, the the gauge fills further the freer the game (green 70+, amber 40–69, red under 40) · Price as a real figure.'));
+    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun out of 10 · Audience from Casual to Hardcore (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun out of 10 · Freedom from 0 to 100: the gauge fills further the freer the game (green 70+, amber 40–69, red under 40) · Price as a real figure.'));
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →')); box.append(f);
     return box;
   }
@@ -219,21 +232,19 @@
       if (d.provisional) box.append(el('p', 'cp-ended cp-prov', 'Provisional: ' + d.provisional));
       const grid = el('div', 'cp-grid');
       // Fun
-      const fun = el('section', 'cp-card cp-funbox'); fun.append(el('h3', '', 'Fun'), el('p', 'cp-what', 'How much fun it is, in stars: Nero\'s own once he signs them, until then what critics and players say.'));
+      const fun = el('section', 'cp-card cp-funbox'); fun.append(el('h3', '', 'Fun'), el('p', 'cp-what', 'How much fun it is, out of 10: Nero\'s own score once he signs it, until then our estimate from critics, players and the stores.'));
       if (d.fun && d.fun.stars) {
-        const s = el('p', 'cp-stars'); s.setAttribute('aria-label', d.fun.stars + ' of 5 stars');
-        for (let i = 1; i <= 5; i++) s.append(el('span', i <= d.fun.stars ? 'on' : '', '★'));
-        fun.append(s);
+        fun.append(scoreMark(d.fun.stars * 2, true), el('small', 'cp-sub', 'Nero\'s score'));
         if (d.fun.hours || d.fun.date) fun.append(el('small', 'cp-sub', [d.fun.hours ? d.fun.hours + ' hours played' : '', d.fun.date ? month(d.fun.date) : ''].filter(Boolean).join(' · ')));
         if (d.fun.note) fun.append(el('p', '', d.fun.note));
       } else if (d.reception) {
-        const rc = d.reception, s = el('p', 'cp-stars'); s.setAttribute('aria-label', rc.stars + ' of 5 stars');
-        for (let i = 1; i <= 5; i++) s.append(el('span', i <= rc.stars ? 'on' : i - 0.5 === rc.stars ? 'half' : '', '★'));
-        fun.append(s, el('p', '', 'Until Nero rates it himself, these stars are our reception estimate: the average of what ' + rc.of + ' say, as we read it by hand in ' + month(rc.asOf + '-01') + '.'));
+        const rc = d.reception, sc = rc.score != null ? rc.score : rc.stars * 2, n = rc.items.length;
+        fun.append(scoreMark(sc, true), el('p', '', 'Until Nero rates it himself, this is our estimate from ' + (n === 1 ? 'one source only (' + rc.items[0].src + ')' : n + ' sources') +
+          ': every score put on 0 to 100, critics and players as equal halves, read by hand in ' + month(rc.asOf.slice(0, 7) + '-01') + '. It is not any site\'s own score.'));
         const ul = el('ul', 'cp-plist cp-rec');
         rc.items.forEach(i => { const li = el('li'), l = a(i.url, '', i.src + ' · ' + i.what); l.target = '_blank'; l.rel = 'noopener'; li.append(l, el('b', '', i.text)); if (i.note) li.append(el('small', '', i.note)); ul.append(li) });
         fun.append(ul);
-      } else fun.append(el('p', 'cp-none', 'Not rated yet: there aren\'t enough reviews from critics or players to read, and Nero hasn\'t signed his stars.'));
+      } else fun.append(el('p', 'cp-none', 'Not rated yet: there aren\'t enough reviews from critics, players or the stores to read, and Nero hasn\'t signed his score.'));
       // Price
       const pr = el('section', 'cp-card cp-pricebox'); pr.append(el('h3', '', 'Price'));
       const tg = el('p', 'cp-tag big'); tg.append(el('i', 'cp-hole'), el('b', '', d.price.fig || d.price.big), el('small', '', d.price.unit || '')); pr.append(tg);
@@ -343,7 +354,7 @@
   // room order (Nero, 3 Dec 2026): the studio's own games, then the ones he's playing, then the ones he left; then Fun
   // (his stars, else the reception estimate), then how much we wrote, then the name
   const STAGE = r => r.ours ? 0 : r.status === 'playing' ? 1 : r.status === 'upcoming' ? 2 : r.status === 'left' ? 3 : 4;
-  const funOf = r => { const c = C.games[r.key] || {}; return (c.fun && c.fun.stars) || (c.reception && c.reception.stars) || 0 };
+  const funOf = r => { const c = C.games[r.key] || {}; return (c.fun && c.fun.stars * 2) || (c.reception && (c.reception.score != null ? c.reception.score : c.reception.stars * 2)) || 0 };
   const byOrder = (x, y) => (STAGE(x) - STAGE(y)) || (funOf(y) - funOf(x)) || (y.count - x.count) || x.name.localeCompare(y.name);
   function genreSection(g, rooms, NG, to) {
     const s = el('section', 'gm-genre' + (to ? ' gm-teaser' : '')); s.id = g.key; if (g.color) s.style.setProperty('--gc', g.color);
@@ -373,7 +384,7 @@
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
     crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', 'Single-player'));
     const rooms = Object.values(G.rooms).filter(r => r.solo).sort(byOrder);
-    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun in stars (Nero\'s own, or what critics and players say until he rates it) · Price is the whole game, DLC included · Audience: the more bars, the easier it fits your days (Casual five, Hardcore one). No Freedom reading: a game you buy once leaves you free by design.');
+    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (Nero\'s own score, or our estimate from critics, players and the stores until he rates it) · Price is the whole game, DLC included · Audience: the more bars, the easier it fits your days (Casual five, Hardcore one). No Freedom reading: a game you buy once leaves you free by design.');
     const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
     wrap.append(crumbs, sec, lg);
     const owners = [...new Set(rooms.map(owner).filter(Boolean))];
@@ -400,7 +411,7 @@
     key.append(el('summary', '', 'How to read a card: Fun, Freedom and Price'));
     const krow = el('div', 'cp-key-row');
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
-    item(starRow(3.5, 'est'), 'Fun, in stars', 'Nero\'s own stars once he signs them; until then, what critics and players say. Sources on each game\'s page.');
+    item(scoreMark(7.6), 'Fun, out of 10', 'Nero\'s own score once he signs it; until then, our estimate from critics, players and the stores, with how many sources it rests on. Sources on each game\'s page.');
     const sl = el('div', 'cp-key-seals'); [85, 55, 25].forEach(v => sl.append(seal(v)));
     item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading: green 70 and up, amber 40 to 69, red under 40. Its likely range is in each game\'s Analysis.');
     const tg = el('span', 'cp-tag'); tg.append(el('i', 'cp-hole'), el('b', '', '€179'), el('small', '', 'per 5★ character'));

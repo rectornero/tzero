@@ -499,3 +499,12 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-gauge .cp-seal-v{font:800 34px var(--display);fill:var(--cp-free,var(--soft));letter-spacing:-.03em}
 .gm-card.hl .cp-gauge .cp-g-track{stroke:rgba(255,255,255,.16)}
 .gm-card.hl .cp-gauge .cp-seal-v{fill:#e8ecf7}
+/* Fun as a score out of 10 (Nero, 4 Dec 2026) */
+.cp-score{display:inline-flex;align-items:baseline;gap:2px;color:var(--cp-free,var(--ink));line-height:1}
+.cp-score.t-hi{--cp-free:#2f7d4a}.cp-score.t-mid{--cp-free:#7a5600}.cp-score.t-lo{--cp-free:#b0413e}
+.cp-score b{font:800 30px/1 var(--display);letter-spacing:-.03em}
+.cp-score i{font:600 11px var(--mono);font-style:normal;color:var(--soft)}
+.cp-score.none b{color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.cp-three.big .cp-score b{font-size:40px}
+.gm-card.hl .cp-score{color:#fff}.gm-card.hl .cp-score.t-hi{color:#7fd39a}.gm-card.hl .cp-score.t-mid{color:#f3c64a}.gm-card.hl .cp-score.t-lo{color:#f08a83}.gm-card.hl .cp-score i{color:#aab6d3}.gm-card.hl .cp-score.none b{color:rgba(255,255,255,.3)}
+@container (max-width:230px){ .cp-three:not(.big) .cp-score b{font-size:26px} }
