@@ -31,5 +31,7 @@ ok(same === posts.length, `frozen articles identical: ${same} of ${posts.length}
 { const r = await get('/api/auth/login'); ok(r.status === 302 && (r.headers.get('location') || '').includes('client_id=Iv23liAKITdgwIHpJ1L8'), `/api/auth/login ${r.status}`) }
 { const r = await get('/api/_import', { method: 'POST', body: '{}' }); ok(r.status === 403, `/api/_import closed (${r.status})`) }
 { const r = await get('/api/ai/guide'); ok(r.status === 401, `/api/ai without a key: ${r.status}`) }
+{ const r = await get('/favicon.ico'); ok(r.status === 200 && /icon/.test(r.headers.get('content-type') || ''), `/favicon.ico ${r.status} ${r.headers.get('content-type')}`) }
+{ const r = await get('/'), t = await r.text(); ok(/property="og:image" content="https:\/\/tzero\.live\/assets\/img\/share\//.test(t), 'homepage share picture is the TZERØ one') }
 console.log(bad ? `${bad} checks failed` : 'all checks passed');
 process.exit(bad ? 1 : 0);
