@@ -2268,17 +2268,17 @@
   },
   "petit-planet": {
    "kind": "free",
-   "unit": "a wanted neighbour",
+   "unit": "a wanted outfit piece",
    "provisional": "money read on launch day (4 December 2026) from HoYoverse's official odds notice; the daily routine and the shop's pop-ups need a week of play, so they stay our estimate until Nero has played it.",
    "inputs": {
     "M1": 0,
-    "M2": 0,
+    "M2": 175,
     "M3": 260,
-    "M4": 2,
+    "M4": 0.25,
     "T1": 15,
     "T2": 60,
     "T3": 100,
-    "P1": 0,
+    "P1": 365,
     "P2": 80,
     "S1": 67,
     "S2": 3,
@@ -2300,16 +2300,16 @@
      20
     ],
     "M2": [
-     0,
-     30
+     150,
+     210
     ],
     "M3": [
      220,
      320
     ],
     "M4": [
-     1.5,
-     2
+     0.1,
+     0.5
     ],
     "T1": [
      5,
@@ -2334,15 +2334,19 @@
     "S3": [
      20,
      40
+    ],
+    "P1": [
+     180,
+     730
     ]
    },
    "price": {
-    "big": "€0 per neighbour",
-    "small": "every neighbour and their story is free; the limited outfits are sold by draw, and the top piece you want (a Miracle piece, like the dress) costs about €175 on average, never more than about €250 thanks to Curio Cloth (our estimate at about €1.30 a call, from HoYoverse's launch odds)"
+    "big": "~€175 per top outfit piece",
+    "small": "the limited outfits are sold by draw: the top piece you want (a Miracle piece, like the dress) costs about €175 on average, never more than about €250 thanks to Curio Cloth (our estimate at about €1.30 a call, from HoYoverse's launch odds). Every neighbour and their story is free"
    },
    "tag": {
-    "fig": "€0",
-    "unit": "per neighbour · top outfit piece ~€175"
+    "fig": "~€175",
+    "unit": "per top outfit piece · neighbours free"
    },
    "version": "1.0, launch build (4 December 2026, PC, iOS, Android; Switch 2 in 2027)",
    "asOf": "2026-12-04",
@@ -2381,6 +2385,14 @@
       "text": "A cosy life sim; daily routines and timers are not documented before launch (our estimate: about 15 minutes a day).",
       "src": [
        3
+      ]
+     }
+    ],
+    "permanence": [
+     {
+      "text": "The first limited set, Galactic Dreamseeker, runs from 4 December 2026 to 13 January 2027. HoYoverse has not said when limited sets come back (our estimate: about a year). Curio Cloth never expires, so it carries into the next season.",
+      "src": [
+       4
       ]
      }
     ]
