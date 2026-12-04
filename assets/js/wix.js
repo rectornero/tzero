@@ -66,12 +66,22 @@ window.WIX = (() => {
 
   function cover(post) {
     const img = post.media && post.media.wixMedia && post.media.wixMedia.image;
-    return img ? { url: img.url || mediaUrl(img.id), width: img.width, height: img.height, alt: post.title } : null;
+    return img ? { url: mediaUrl(img.url || img.id), width: img.width, height: img.height, alt: post.title } : null;
   }
 
   function lineKey(post) { return LINE_KEYS[post.slug] || 'post-' + category(post).key }
 
-  function mediaUrl(id) { return /^https?:/.test(id) ? id : 'https://static.wixstatic.com/media/' + id }
+  // Wix pictures live in the site since 4 Dec 2026 (tools/wix-pictures.mjs): a Wix link or media id maps to
+  // /assets/img/wix/<id>.<ext>; small gives the 640px webp thumbnail in /assets/img/wix/t/ (GIFs keep the original)
+  const WIX_PIC = /^(?:https?:\/\/static\.wixstatic\.com\/media\/|\/assets\/img\/wix\/)?((?:[0-9a-f]{6}_)?[0-9a-f]{32})(?:~mv2)?\.(jpe?g|png|gif|webp)(?:\/v1\/\w+\/w_(\d+),h_(\d+))?/i;
+  function localPic(u, small) {
+    const m = WIX_PIC.exec(u || '');
+    if (!m) return u;
+    const ext = m[2].toLowerCase();
+    if (small === undefined) small = !!m[3] && +m[3] <= 640 && +m[4] <= 640;
+    return small && ext !== 'gif' ? '/assets/img/wix/t/' + m[1] + '.webp' : '/assets/img/wix/' + m[1] + '.' + ext;
+  }
+  function mediaUrl(id) { return localPic(id) }
 
   const LIST_FIELDS = '&fieldsets=URL';
   const byDate = (a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || '');
@@ -92,7 +102,6 @@ window.WIX = (() => {
     return ownCards;
   }
 
-  const WIX_MEDIA = 'https://static.wixstatic.com/media/';
   let picsP;
   function cardPics() {
     return picsP || (picsP = fetch('/assets/card-pics.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
@@ -165,6 +174,7 @@ window.WIX = (() => {
     category,
     cover,
     mediaUrl,
+    localPic,
     author: post => post.authorName || AUTHORS[post.memberId] || 'TZERØ',
     // The author's profile page (people who write here since the editor; Nero and Claude too)
     authorUrl: post => post.authorSlug ? '/people/' + encodeURIComponent(post.authorSlug) : null,
@@ -189,8 +199,8 @@ window.WIX = (() => {
       const pic = url => {
         const img = document.createElement('img');
         img.className = 'card-pic';
-        // Wix crops to 16:9 so the card only downloads what it shows
-        img.src = url.startsWith(WIX_MEDIA) ? url.split('/v1/')[0] + '/v1/fill/w_640,h_360,al_c,q_80/' + encodeURIComponent(post.slug) + '.jpg' : url;
+        // Old Wix pictures load as their 640px thumbnail, so the card only downloads about what it shows
+        img.src = localPic(url, true);
         img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
         img.onerror = () => { img.remove(); a.classList.remove('has-pic') };
         // YouTube answers a removed video with a 120px grey stand-in instead of an error

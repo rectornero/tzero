@@ -357,7 +357,7 @@
     $('f-seo').value = seoT && seoT.children.replace(/ \| TZERØ$/, '') !== post.title ? seoT.children.replace(/ \| TZERØ$/, '') : '';
     $('f-when').value = post.publishAt ? new Date(new Date(post.publishAt).getTime() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
     const img = post.media && post.media.wixMedia && post.media.wixMedia.image;
-    setCover(img ? { url: img.url || WIX.mediaUrl(img.id), width: img.width, height: img.height } : null);
+    setCover(img ? { url: WIX.mediaUrl(img.url || img.id), width: img.width, height: img.height } : null);
     body.replaceChildren(fromRicos(post.richContent && post.richContent.nodes));
     if (!body.firstChild) body.append(el('p'));
     document.body.classList.toggle('is-page', doc.kind === 'page');

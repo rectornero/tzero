@@ -112,7 +112,7 @@ window.RICOS = (() => {
       case 'CODE_BLOCK': return kids(el('pre'), n.nodes);
       case 'IMAGE': {
         const d = n.imageData || {}, img = d.image || {}, src = img.src || {};
-        const url = src.url || (src.id && window.WIX.mediaUrl(src.id));
+        const url = (src.url || src.id) && window.WIX.mediaUrl(src.url || src.id);
         if (!url) return null;
         const fig = el('figure', 'pic');
         const custom = d.containerData && d.containerData.width && d.containerData.width.custom;
@@ -139,7 +139,7 @@ window.RICOS = (() => {
         const g = el('div', 'gallery');
         for (const it of (n.galleryData && n.galleryData.items) || []) {
           const s = it.image && it.image.media && it.image.media.src;
-          const url = s && (s.url || (s.id && window.WIX.mediaUrl(s.id)));
+          const url = s && (s.url || s.id) && window.WIX.mediaUrl(s.url || s.id);
           if (!url) continue;
           const i = el('img'); i.src = url; i.alt = it.altText || ''; i.loading = 'lazy'; g.appendChild(i);
         }
