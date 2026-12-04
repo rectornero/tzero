@@ -27,6 +27,10 @@ body{user-select:none;-webkit-user-select:none}a,button{cursor:pointer}
 body{background:var(--sun);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+:where(button,summary,select,textarea,input,[role=button],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main:focus{outline:none}
+.tz-skip{position:fixed;left:12px;top:-80px;z-index:10000;padding:10px 16px;border-radius:10px;background:#13224b;color:#fff;font:600 15px var(--body,system-ui);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:top .15s}
+.tz-skip:focus,.tz-skip:focus-visible{top:12px;outline:3px solid #fc5c65;outline-offset:2px}
 .wrap{position:relative;max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--sun) 65%,transparent);border-bottom:1px solid color-mix(in srgb,var(--b1) 50%,transparent)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sun)}
@@ -232,3 +236,4 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
 .gpt-slot .slot-id{font:11px "Geist Mono",ui-monospace,monospace;opacity:.6}
 /* a filled slot: the GPT picture takes the slot's place and shape (1 Dec 2026) */
 .gpt-filled{margin:0}.gpt-filled img{display:block;width:100%;height:auto;aspect-ratio:var(--slot-ratio,auto);object-fit:cover;border-radius:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

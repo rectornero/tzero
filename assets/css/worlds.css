@@ -437,3 +437,9 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .arrival.arrive{pointer-events:none;cursor:default}
 .arrival.arrive .gate{animation:none}
 @media (prefers-reduced-motion:reduce){.arrival.arrive{display:none}}
+
+/* Readability floor (quality round 1, 4 Dec 2026) */
+.card .tag,.card-world{font-size:12px}
+.pass-end small,.dep-head,.hw-pill i{font-size:11.5px}
+.card .tag{color:color-mix(in srgb,var(--b2) 82%,#000)}
+.card-world{color:color-mix(in srgb,var(--wc) 78%,#000)}.card-world i{background:color-mix(in srgb,var(--wc) 78%,#000)}

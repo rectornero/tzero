@@ -178,3 +178,6 @@ figure.sc-pic .slot-what{font-size:12.5px}
 /* a save whose polaroid is on hold (Licensing, 3 Dec 2026) uses the whole card for its text */
 .save-card:not(:has(.save-pic)){grid-template-columns:minmax(0,1fr)}
 /* Nero, 3 Dec 2026: the cover faces out; the first tap turns the case to its back (data), the second plays it */
+
+/* Readability floor (quality round 1, 4 Dec 2026): small print outside the tape cases at 12 px. The cases keep their sizes: there is no room inside them. */
+.back .tape-score,.rc-foot,.rc-row small,.pile-bars b,.banner-rates,.slot-state{font-size:12px}

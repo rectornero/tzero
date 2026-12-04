@@ -33,12 +33,15 @@
       const turn = document.createElement('span'); turn.className = 'wip-turn'; turn.textContent = (h ? h.textContent + ' · ' : '') + 'tap to turn over ↻';
       front.append(fig, turn);
       bodyEl.before(front);
-      card.classList.add('flip'); card.tabIndex = 0; card.setAttribute('aria-pressed', 'false');
+      card.classList.add('flip'); card.tabIndex = 0;
+      // a plain card has no role that may carry aria-pressed: make it a button unless it holds links or buttons of its own
+      const asBtn = !card.querySelector('a[href],button,input,select,textarea');
+      if (asBtn) { card.setAttribute('role', 'button'); card.setAttribute('aria-pressed', 'false') }
       const flip = () => {
         const to = !card.classList.contains('turned');
         if (still()) { card.classList.toggle('turned', to) }
         else { card.classList.add('turning'); setTimeout(() => card.classList.toggle('turned', to), 180); setTimeout(() => card.classList.remove('turning'), 380) }
-        card.setAttribute('aria-pressed', String(to));
+        if (asBtn) card.setAttribute('aria-pressed', String(to));
       };
       card.addEventListener('click', e => { if (e.target.closest('.wip-poke,a')) return; flip() });
       card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); flip() } });

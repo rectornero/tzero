@@ -14,6 +14,16 @@
   };
   const WNAME = k => (window.TZW && TZW.info(k).name) || k;
 
+  /* ---------- skip link: the first Tab on any page offers a jump past the header to the page's own content ---------- */
+  (function skip() {
+    const main = document.querySelector('main') || document.querySelector('article'); if (!main || document.querySelector('.tz-skip')) return;
+    if (!main.id) main.id = 'main';
+    if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    const a = el('a', 'tz-skip', 'Skip to content'); a.href = '#' + main.id;
+    a.addEventListener('click', e => { e.preventDefault(); main.focus({ preventScroll: true }); main.scrollIntoView() });
+    document.body.prepend(a);
+  })();
+
   /* ---------- reading preferences: text size and focus, remembered ---------- */
   const SIZES = [.9, 1, 1.12, 1.25, 1.4];
   let size = ls.get('tz-size', 1);
