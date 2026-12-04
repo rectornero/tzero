@@ -1,5 +1,16 @@
 # TZERØ main site: rules for every session
 
+## Hosting (since 2026-12-04): Cloudflare Pages, not Netlify
+
+tzero.live runs on Cloudflare Pages (free plan). Every push to `main` deploys through `.github/workflows/cloudflare.yml`
+(`cloudflare/deploy.sh`), which ends with `cloudflare/check.mjs` (pages, all frozen articles, redirects, headers, API).
+Netlify skips every build (`ignore = "exit 0"`). The functions in `netlify/functions/` still hold all server code; on
+Cloudflare they run through `functions/` + `cloudflare/app.mjs`, and "Netlify Blobs" means one D1 table
+(`cloudflare/blobs-d1.mjs`). Keep `_redirects` and the `[[headers]]` in `netlify.toml` as the source of rules:
+`cloudflare/build.mjs` converts them. Free limits: 100,000 function runs and 100,000 D1 row writes a day.
+Details: `docs/cloudflare-move.md`. Where the Netlify notes below talk about credits, deploy costs or Blobs, read them as
+history; the rules about asking Nero before releases still hold (a merge to `main` is now a Cloudflare release).
+
 ## Netlify credits (shared team "overgame-director", Personal plan)
 
 All of Nero's sites (laventina, artache, novaula, ai-ice, tzero) share one credit balance: 1,000 credits a month
