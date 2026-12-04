@@ -7,6 +7,8 @@ set -euo pipefail
 if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then echo "Cloudflare secrets not set yet: nothing published."; exit 0; fi
 W="npx --yes wrangler@4"
 P="${CF_PROJECT:-tzero}"
+# main publishes the live site; any other branch only a preview at <branch>.tzero-bg7.pages.dev
+B="${CF_BRANCH:-main}"
 
 # The database: create it once, put its id into wrangler.toml, make sure the table exists
 ID=$($W d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0));const d=l.find(x=>x.name==="tzero");process.stdout.write(d?d.uuid:"")')
@@ -21,23 +23,25 @@ secret() { if [ -n "${2:-}" ]; then printf '%s' "$2" | $W pages secret put "$1" 
 publish() {
   rm -f _headers 404.html; git checkout -- _redirects
   CF_PAGES=1 node cloudflare/build.mjs
-  $W pages deploy . --project-name "$P" --branch main --commit-dirty=true | tee /tmp/deploy.log
+  $W pages deploy . --project-name "$P" --branch "$B" --commit-dirty=true | tee /tmp/deploy.log
 }
 
+if [ "$B" = main ]; then
 secret TZ_CLAUDE_KEY "${TZ_CLAUDE_KEY:-}"
 secret TZ_GITHUB_CLIENT_ID "${TZ_GITHUB_CLIENT_ID:-Iv23liAKITdgwIHpJ1L8}" # public: it is in the sign-in link
 secret TZ_GITHUB_CLIENT_SECRET "${TZ_GITHUB_CLIENT_SECRET:-}"
 secret TZ_SESSION_SECRET "${TZ_SESSION_SECRET:-}"
+fi
 
-if [ "${1:-deploy}" = "copy" ]; then
+if [ "${1:-deploy}" = "copy" ] && [ "$B" = main ]; then
   export TZ_IMPORT=$(node -e 'process.stdout.write(require("crypto").randomBytes(24).toString("hex"))')
   echo "::add-mask::$TZ_IMPORT"
   secret TZ_IMPORT "$TZ_IMPORT"
   publish
   sleep 20
-  CF_SITE=$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | tail -1) node cloudflare/copy-from-netlify.mjs </dev/null
+  CF_SITE=$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | head -1) node cloudflare/copy-from-netlify.mjs </dev/null
   $W pages secret delete TZ_IMPORT --project-name "$P" >/dev/null <<< "y" || true
 fi
 publish
 # Check the new deployment from outside (pages, all frozen articles, redirects, headers, API)
-node cloudflare/check.mjs "$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | tail -1)" || true
+node cloudflare/check.mjs "$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | head -1)" || true

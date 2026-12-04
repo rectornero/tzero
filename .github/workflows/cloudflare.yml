@@ -1,4 +1,4 @@
-# Publishes tzero to Cloudflare Pages. Pushes to main (and to the move branch while testing) publish. "Run workflow",
+# Publishes tzero to Cloudflare Pages. Pushes to main publish the live site; pushes to the Claude branch only a preview. "Run workflow",
 # or a pushed commit whose message has [cf-copy], also copies the content from Netlify first.
 # Repo secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, TZ_GITHUB_CLIENT_SECRET, NETLIFY_AUTH_TOKEN (for "copy").
 # Optional: TZ_CLAUDE_KEY (turns on the AI desk), TZ_SESSION_SECRET, TZ_GITHUB_CLIENT_ID (default in deploy.sh).
@@ -34,3 +34,4 @@ jobs:
           TZ_GITHUB_CLIENT_SECRET: ${{ secrets.TZ_GITHUB_CLIENT_SECRET }}
           TZ_SESSION_SECRET: ${{ secrets.TZ_SESSION_SECRET }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          CF_BRANCH: ${{ github.ref_name }}
