@@ -347,9 +347,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
    The seal is tinted by how close Freedom is to 100: green 70+, blue 40-69, red under 40 (our own colours, not a
    review-site badge: Licensing LIC-046). Price tags show one real figure and a few words, shaped like a paper shop tag,
    and never overflow the card. Fun shows our reception estimate until Nero signs his own stars. */
-.cp-seal.t-hi,.cp-free.t-hi{--cp-free:#2f7d4a;--cp-free-soft:#e2f2e7}
-.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#9e6106;--cp-free-soft:#f8ead0} /* our warm amber (Nero, 4 Dec 2026), not a review site's yellow; 5:1 on white */
-.cp-seal.t-lo,.cp-free.t-lo{--cp-free:#b0413e;--cp-free-soft:#f8e4e2}
+.cp-seal.t-hi,.cp-free.t-hi{--cp-free:#2f7d4a;--cp-free-soft:#e2f2e7;--cp-free-arc:#2f8f52}
+.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#7a5600;--cp-free-soft:#fbefc4;--cp-free-arc:#f0b400} /* golden amber (Nero, 4 Dec 2026): a yellow arc far from the red (hue 45 vs 2) and a dark golden-brown number (6.6:1 on white); not a review site's yellow */
+.cp-seal.t-lo,.cp-free.t-lo{--cp-free:#b0413e;--cp-free-soft:#f8e4e2;--cp-free-arc:#c4443f}
 .cp-free.t-hi small,.cp-free.t-mid small,.cp-free.t-lo small{color:var(--cp-free);font-weight:600}
 .gm-card.hl .cp-free small{color:#cfd7ea}
 .cp-three{grid-template-columns:auto auto minmax(0,1fr)}
@@ -494,8 +494,8 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 /* the Freedom gauge (Nero, 4 Dec 2026): a rounded half circle instead of the compass needle; the number is the focus */
 .cp-gauge .cp-g-track{fill:none;stroke:var(--cp-free-soft,color-mix(in srgb,var(--ink) 12%,transparent));stroke-width:13;stroke-linecap:round}
 .cp-gauge.t-none .cp-g-track{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
-.cp-gauge .cp-g-fill{fill:none;stroke:var(--cp-free);stroke-width:13;stroke-linecap:round}
-.cp-gauge .cp-g-tip{fill:#fff;stroke:var(--cp-free);stroke-width:2}
+.cp-gauge .cp-g-fill{fill:none;stroke:var(--cp-free-arc,var(--cp-free));stroke-width:13;stroke-linecap:round}
+.cp-gauge .cp-g-tip{fill:#fff;stroke:var(--cp-free-arc,var(--cp-free));stroke-width:2}
 .cp-gauge .cp-seal-v{font:800 34px var(--display);fill:var(--cp-free,var(--soft));letter-spacing:-.03em}
 .gm-card.hl .cp-gauge .cp-g-track{stroke:rgba(255,255,255,.16)}
 .gm-card.hl .cp-gauge .cp-seal-v{fill:#e8ecf7}
