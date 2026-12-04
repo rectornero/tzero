@@ -7,7 +7,7 @@
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
   const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here with Nero, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
-  const NERO_PIC = 'https://static.wixstatic.com/media/38ba49_8b6ebd93c854474b92054a9707eaf39a~mv2.png/v1/fill/w_160,h_160,al_c,q_85/nero.png';
+  const NERO_PIC = '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp';
   const avatarOf = p => {
     const a = el('span', 'pp-avatar');
     // Nero's own portrait (the one on /studio) when his profile has no picture yet: no card without a picture (Nero, 3 Dec)
