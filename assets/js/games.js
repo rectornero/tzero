@@ -409,10 +409,10 @@
     jump.append(a('#solo', 'gm-more', 'Single-player'), a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
-    // a key that shows the three objects themselves, each with one plain line, open on the first visit
+    // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
+    // top of the page (Nero, 5 Dec 2026: "the Games page has a top part that is not content"); one click opens it.
     head.querySelectorAll('.cp-key').forEach(x => x.remove());
-    const key = el('details', 'cp-key'); let seen = false; try { seen = localStorage.getItem('tz-compass-key') === 'seen' } catch (e) {}
-    key.open = !seen; key.addEventListener('toggle', () => { try { localStorage.setItem('tz-compass-key', 'seen') } catch (e) {} });
+    const key = el('details', 'cp-key'); key.open = false;
     key.append(el('summary', '', 'How to read a card: Fun, Freedom or Commitment, and Price'));
     const krow = el('div', 'cp-key-row');
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };

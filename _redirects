@@ -27,6 +27,8 @@
 /partners                /partners.html 200
 /work-with-us            /partners      301
 /timeline                /timeline.html 200
+/channel                 /channel.html  200
+/youtube                 /channel       301
 /road-to-next-gen        /road-to-next-gen.html 200
 /design-studies          /design-studies.html 200
 /statement-of-conduct    /conduct       301
