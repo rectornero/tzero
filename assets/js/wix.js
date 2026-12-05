@@ -25,7 +25,6 @@ window.WIX = (() => {
   const NEWS_TAG_SLUG = 'ache-grief';
   const STORE = 'tz-wix-token';
   // Where the Wix site lives once tzero.live points at this site (comments, likes, old pages)
-  const JOURNAL = 'https://journal.tzero.live';
   const OWN_HOSTS = /^(www\.|journal\.)?tzero\.live$/;
 
   function load() { try { return JSON.parse(sessionStorage.getItem(STORE)) } catch (e) { return null } }
@@ -67,12 +66,23 @@ window.WIX = (() => {
 
   function cover(post) {
     const img = post.media && post.media.wixMedia && post.media.wixMedia.image;
-    return img ? { url: img.url || mediaUrl(img.id), width: img.width, height: img.height, alt: post.title } : null;
+    return img ? { url: mediaUrl(img.url || img.id), width: img.width, height: img.height, alt: post.title } : null;
   }
 
   function lineKey(post) { return LINE_KEYS[post.slug] || 'post-' + category(post).key }
 
-  function mediaUrl(id) { return /^https?:/.test(id) ? id : 'https://static.wixstatic.com/media/' + id }
+  // Wix pictures live in the site since 4 Dec 2026 (tools/wix-pictures.mjs): a Wix link or media id maps to
+  // /assets/img/wix/<id>.webp (web-sized; originals are kept outside the site); small gives the 640px thumbnail in
+  // /assets/img/wix/t/ (GIFs, now animated webp, have no thumbnail)
+  const WIX_PIC = /^(?:https?:\/\/static\.wixstatic\.com\/media\/|\/assets\/img\/wix\/)?((?:[0-9a-f]{6}_)?[0-9a-f]{32})(?:~mv2)?\.(jpe?g|png|gif|webp)(?:\/v1\/\w+\/w_(\d+),h_(\d+))?/i;
+  function localPic(u, small) {
+    const m = WIX_PIC.exec(u || '');
+    if (!m) return u;
+    const ext = m[2].toLowerCase();
+    if (small === undefined) small = !!m[3] && +m[3] <= 640 && +m[4] <= 640;
+    return (small && ext !== 'gif' ? '/assets/img/wix/t/' : '/assets/img/wix/') + m[1] + '.webp';
+  }
+  function mediaUrl(id) { return localPic(id) }
 
   const LIST_FIELDS = '&fieldsets=URL';
   const byDate = (a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || '');
@@ -84,21 +94,21 @@ window.WIX = (() => {
   function own() {
     const get = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
     ownCards = ownCards || Promise.all([get('/post-data/index.json'), get('/api/content')]).then(([frozen, live]) => {
-      const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article').map(p => ({ ...p, own: true, live: true }));
+      // An old article edited in /admin replaces its own card only: archive posts edited here aren't listed as new
+      const ours = new Set((frozen || []).map(p => p.slug));
+      const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
       const seen = new Set(fresh.map(p => p.slug));
       return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).sort(byDate);
     });
     return ownCards;
   }
 
-  const WIX_MEDIA = 'https://static.wixstatic.com/media/';
   let picsP;
   function cardPics() {
     return picsP || (picsP = fetch('/assets/card-pics.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
   }
 
   return {
-    JOURNAL,
     CATEGORIES,
     ownPosts: own,
     // Own posts and the newest TZERØ-tagged posts on Wix, merged by date
@@ -144,15 +154,15 @@ window.WIX = (() => {
       const j = await get('/blog/v3/tags/slugs/' + encodeURIComponent(slug));
       return j.tag ? { id: j.tag.id, label: j.tag.label } : null;
     },
-    // Links to tzero.live pages this site renders itself become local paths (same tab); other
-    // tzero.live pages go to the journal on Wix. Anything else is not ours: null.
+    // Links to tzero.live pages become local paths (same tab). The old Wix journal is being unpublished
+    // (Nero, 29 Nov 2026), so nothing points there any more. Anything else is not ours: null.
     localHref(url) {
       let u; try { u = new URL(url, location.href) } catch (e) { return null }
       if (!OWN_HOSTS.test(u.hostname) && u.host !== location.host) return null;
       if (/^\/(post\/[^/]+|posts(\/(categories|tags)\/[^/]+)?)\/?$/.test(u.pathname)) return u.pathname.replace(/\/$/, '') + u.hash;
       if (/^\/(studio|artache)\/?$/.test(u.pathname)) return '/studio';
       if (u.pathname === '/' || u.pathname === '') return '/' + u.hash;
-      return u.host === location.host ? null : JOURNAL + u.pathname + u.search + u.hash;
+      return u.host === location.host ? null : u.pathname + u.search + u.hash;
     },
     // Resolves null when the tag exists but no post carries it (news over); rejects when the tag is missing
     async news() {
@@ -165,12 +175,11 @@ window.WIX = (() => {
     category,
     cover,
     mediaUrl,
+    localPic,
     author: post => post.authorName || AUTHORS[post.memberId] || 'TZERØ',
     // The author's profile page (people who write here since the editor; Nero and Claude too)
     authorUrl: post => post.authorSlug ? '/people/' + encodeURIComponent(post.authorSlug) : null,
     lineKey,
-    // The post on Wix (own posts have none). Wix reports its own primary address, so this follows the domain switch by itself
-    wixUrl: post => (post.url && post.url.base && new URL(post.url.base).host !== location.host ? post.url.base + post.url.path : JOURNAL + '/post/' + post.slug),
     date: iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
     categoryUrl: post => '/posts/categories/' + category(post).key,
     // A post as a white card: used by the Latest shelf and by "Keep reading" under articles
@@ -191,8 +200,8 @@ window.WIX = (() => {
       const pic = url => {
         const img = document.createElement('img');
         img.className = 'card-pic';
-        // Wix crops to 16:9 so the card only downloads what it shows
-        img.src = url.startsWith(WIX_MEDIA) ? url.split('/v1/')[0] + '/v1/fill/w_640,h_360,al_c,q_80/' + encodeURIComponent(post.slug) + '.jpg' : url;
+        // Old Wix pictures load as their 640px thumbnail, so the card only downloads about what it shows
+        img.src = localPic(url, true);
         img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
         img.onerror = () => { img.remove(); a.classList.remove('has-pic') };
         // YouTube answers a removed video with a 120px grey stand-in instead of an error

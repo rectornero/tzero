@@ -7,9 +7,12 @@
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
   const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here with Nero, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
+  const NERO_PIC = '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp';
   const avatarOf = p => {
     const a = el('span', 'pp-avatar');
-    const src = p.avatar && (p.avatar.startsWith('/') ? p.avatar : safe(p.avatar));
+    // Nero's own portrait (the one on /studio) when his profile has no picture yet: no card without a picture (Nero, 3 Dec)
+    const av = p.avatar || (p.slug === 'nero' ? NERO_PIC : '');
+    const src = av && (av.startsWith('/') ? av : safe(av));
     if (src) { const i = el('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; a.append(i) } else a.textContent = (p.name || '?').charAt(0);
     return a;
   };
@@ -18,7 +21,7 @@
   fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })).then(async ({ people }) => {
     const list = people || [];
     // Nero shows up even before his first sign-in to the editor creates his profile
-    if (!list.some(x => x.role === 'Founder')) list.unshift({ slug: 'nero', name: 'Nero', role: 'Founder', avatar: '', bio: 'Founder of Artache Creative Studio. Writes TZERØ, makes visual novels and games.', links: [] });
+    if (!list.some(x => x.role === 'Founder')) list.unshift({ slug: 'nero', name: 'Nero', role: 'Founder', avatar: NERO_PIC, bio: 'Founder of Artache Creative Studio. Writes TZERØ, makes visual novels and games.', links: [] });
     const all = list.concat(CLAUDE_PROFILE);
     if (!slug) {
       document.title = 'People · TZERØ';

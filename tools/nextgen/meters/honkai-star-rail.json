@@ -1,0 +1,363 @@
+{
+ "key": "honkai-star-rail",
+ "name": "Honkai: Star Rail",
+ "maker": "HoYoverse (miHoYo / Cognosphere)",
+ "version": "4.7 'Now, Lay Laughter to All Stars', live 2026-11-11 to about 2026-12-23",
+ "asOf": "2026-11-29",
+ "status": "live",
+ "criteria": {
+  "F1": {
+   "score": 2,
+   "data": "All 5-star characters and Light Cones come from random Warps bought with Stellar Jade/Oneiric Shards. Direct buys: outfits (e.g. Hyacine outfit 1,680 Oneiric Shards, Evanescia outfit 3,280 Jade in 4.6), Express Supply Pass ($4.99), Nameless Honor battle pass (choice of 4-star Light Cone). A May 2026 leak about paid 'DLC weapons' that change kits is unconfirmed. Classic norm: paid randomness is the core.",
+   "src": [
+    22,
+    21,
+    2
+   ]
+  },
+  "F2": {
+   "score": 3,
+   "data": "Published rates: 0.6% base 5-star on character and standard Warps, 0.8% on Light Cone Warps; hard pity 90 (character) and 80 (Light Cone); character 50/50, Light Cone 75/25, guarantee after a loss; pity carries over between banners of the same type; in-game history lets players count pity. Soft pity (about pull 74 for characters) is not published as a curve. No loss-streak protection like Genshin's Capturing Radiance (unconfirmed for 2026).",
+   "src": [
+    11,
+    12
+   ]
+  },
+  "F3": {
+   "score": 2,
+   "data": "Best regular bulk price: 6,480 + 1,600 Oneiric Shards for $99.99 = 8,080 = 50.5 Warps at 160 each, about $1.98 per Warp. One featured limited 5-star: average about 94 Warps (62.5 x 1.5) = about $186; worst case 180 = about $356. Complete copy (E6 = 7 copies + signature Light Cone at 75/25): average about 656 + 67 = 723 Warps = about $1,430; worst case 1,260 + 160 = 1,420 Warps = about $2,810. Averages are our computation (B).",
+   "src": [
+    13,
+    14,
+    11
+   ]
+  },
+  "F4": {
+   "score": 3,
+   "data": "Free income per 42-day version: about 116-123 limited Warps estimated for 4.7 (about 14,660 Jade + 25 Special Passes in GamsGo's model, including one-off and endgame rewards); steady-state without one-offs is lower (dailies and weeklies alone about 23 Warps per version). Roughly 80 a month at full participation, so an average featured 5-star takes a little over a month of free play and a guarantee about 2 months. Free limited 5-star selectors twice in 2026: Lunar New Year (4.0, pool incl. Jing Yuan, Kafka, Imbibitor Lunae, Jingliu, Sparkle, Acheron, Aventurine) and the 3rd anniversary (4.2, Golden Companion Spirit, pool expanded with Robin and Huohuo).",
+   "src": [
+    17,
+    18,
+    9,
+    10
+   ]
+  },
+  "F5": {
+   "score": 2,
+   "data": "Limited 5-stars rerun irregularly, often several at once (4.7 reruns Sparxie, Yao Guang, Acheron, Imbibitor Lunae, Jing Yuan); exact median wait not measured (C). The yearly free limited selectors bring a pool of older units back for free. Limited events end; some outfits are only on time-limited discount, then stay purchasable. Main story stays permanent.",
+   "src": [
+    7,
+    9,
+    22
+   ]
+  },
+  "F6": {
+   "score": 2,
+   "data": "Four rotating endgame modes (Memory of Chaos, Pure Fiction, Apocalyptic Shadow, plus Anomaly Arbitration since 3.x) refresh every version or half-version and pay Stellar Jade; buffs are tuned around current Paths. Press and community describe power creep as the main 2026 complaint, cited in the September 2026 'quitting wave'. Clearing older content stays easy, but top endgame rewards increasingly ask for recent units.",
+   "src": [
+    23,
+    24,
+    19,
+    20
+   ]
+  },
+  "F7": {
+   "score": 4,
+   "data": "Trailblaze Power caps at 300 (raised from 240; 180 at launch), 1 per 6 minutes, so 30 hours to overflow, plus Reserved Trailblaze Power up to 2,400 that stores overflow. Auto-battle, 2x speed and multi-run sweeps of material stages; daily training takes about 5 minutes (our estimate, C). Weekly bosses and Simulated Universe weeklies remain.",
+   "src": [
+    15,
+    16
+   ]
+  },
+  "F8": {
+   "score": 3,
+   "data": "Main story permanent; pity never expires; Reserved Trailblaze Power softens short breaks. No story difficulty setting beyond some event modes. Returning-player rewards exist (2026 details unconfirmed). Missing a version loses its events and limited reruns.",
+   "src": [
+    15
+   ]
+  },
+  "F9": {
+   "score": 2,
+   "data": "FTC v. Cognosphere (HoYoverse), announced 2025-01-17: $20M civil penalty; ban on selling loot boxes to under-16s without parental consent; ban on misrepresenting odds and prices; must disclose loot box odds and the real-money exchange rate of multi-tier virtual currency; must offer a direct-purchase option for loot boxes sold for virtual currency; COPPA compliance and deletion of under-13 data. Cognosphere called the allegations 'inaccurate'. Applies to the US. Court entry date of the order: unconfirmed in our search. The FTC case names Genshin Impact, but the order binds Cognosphere's conduct generally (scope across HoYoverse titles: our reading, B). No adult spending cap found; Belgium/Netherlands availability unconfirmed.",
+   "src": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "total": 49,
+ "confidence": "B",
+ "good": "Star Rail respects the player's time better than most of its genre (big stamina cap, a 2,400 reserve, auto-battle and sweeps), publishes rates and hard pity, and gave two free limited 5-star selectors in 2026.",
+ "gap": "Every 5-star is still a random paid draw with no loss protection on the 50/50, and endgame rewards are tuned toward the newest units; fixed-price paths and endgame that rewards a broad roster rather than the latest Path would remove the main pressure.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)",
+   "publisher": "U.S. Federal Trade Commission",
+   "url": "https://www.ftc.gov/node/87282",
+   "date": "2025-01-17",
+   "kind": "official"
+  },
+  {
+   "id": 2,
+   "title": "United States v. Cognosphere, LLC: Stipulated Order",
+   "publisher": "U.S. Federal Trade Commission",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/cognosphere_stiporder.pdf",
+   "date": "2025-01-17",
+   "kind": "official"
+  },
+  {
+   "id": 3,
+   "title": "Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse",
+   "publisher": "FTC Business Blog",
+   "url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
+   "date": "2025-01",
+   "kind": "official"
+  },
+  {
+   "id": 4,
+   "title": "Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation",
+   "publisher": "Video Games Chronicle",
+   "url": "https://www.videogameschronicle.com/news/genshin-impact-maker-fined-20m-over-deceptive-loot-boxes-and-child-privacy-violation",
+   "date": "2025-01",
+   "kind": "press"
+  },
+  {
+   "id": 5,
+   "title": "Honkai: Star Rail version 4.0 update 'No Aha At Full Moon' launches February 13",
+   "publisher": "Gematsu",
+   "url": "https://www.gematsu.com/2026/02/honkai-star-rail-version-4-0-update-no-aha-at-full-moon-launches-february-13",
+   "date": "2026-02",
+   "kind": "press"
+  },
+  {
+   "id": 6,
+   "title": "Honkai: Star Rail fans think it got caught up in political tensions between Japan and China",
+   "publisher": "Mobilegamer.biz",
+   "url": "https://mobilegamer.biz/did-honkai-star-rails-big-4-0-update-get-caught-up-in-political-tensions-between-japan-and-china-many-fans-think-so/",
+   "date": "2026-02",
+   "kind": "press"
+  },
+  {
+   "id": 7,
+   "title": "Honkai: Star Rail Special Program Version 4.7 'Now, Lay Laughter to All Stars' overview",
+   "publisher": "Icy Veins",
+   "url": "https://www.icy-veins.com/honkai-star-rail/news/honkai-star-rail-special-program-version-4-7-now-lay-laughter-to-all-stars-overview/",
+   "date": "2026-10",
+   "kind": "press"
+  },
+  {
+   "id": 8,
+   "title": "Honkai: Star Rail news",
+   "publisher": "RPG Site",
+   "url": "https://www.rpgsite.net/games/1762-honkai-star-rail/news",
+   "date": "2026-10-31",
+   "kind": "press"
+  },
+  {
+   "id": 9,
+   "title": "Honkai Star Rail 4.2: how to get free limited 5-star character",
+   "publisher": "Beebom",
+   "url": "https://beebom.com/hsr-4-2-free-limited-5-star-character/amp/",
+   "date": "2026-04",
+   "kind": "press"
+  },
+  {
+   "id": 10,
+   "title": "Version 4.2 of Honkai: Star Rail includes 3rd anniversary events",
+   "publisher": "Siliconera",
+   "url": "https://www.siliconera.com/version-4-2-honkai-star-rail-includes-3rd-anniversary-events/",
+   "date": "2026-04",
+   "kind": "press"
+  },
+  {
+   "id": 11,
+   "title": "Honkai: Star Rail pity system explained",
+   "publisher": "Twinfinite",
+   "url": "https://twinfinite.net/guides/honkai-star-rail-pity-system-explained/",
+   "date": "",
+   "kind": "press"
+  },
+  {
+   "id": 12,
+   "title": "Gacha system",
+   "publisher": "Prydwen",
+   "url": "https://www.prydwen.gg/star-rail/guides/gacha-system",
+   "date": "",
+   "kind": "community"
+  },
+  {
+   "id": 13,
+   "title": "How to get Oneiric Shards (price table)",
+   "publisher": "Push Square",
+   "url": "https://pushsquare.com/guides/honkai-star-rail-how-to-get-oneiric-shards",
+   "date": "",
+   "kind": "press"
+  },
+  {
+   "id": 14,
+   "title": "Oneiric Shard prices",
+   "publisher": "StarDB",
+   "url": "https://stardb.gg/articles/oneiric-shard-price",
+   "date": "",
+   "kind": "community"
+  },
+  {
+   "id": 15,
+   "title": "Trailblaze Power",
+   "publisher": "Honkai: Star Rail Wiki (Fandom)",
+   "url": "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Power",
+   "date": "",
+   "kind": "community"
+  },
+  {
+   "id": 16,
+   "title": "Honkai: Star Rail auto-battle AI and Trailblaze Power limit increasing (1.3)",
+   "publisher": "Siliconera",
+   "url": "https://www.siliconera.com/honkai-star-rail-auto-battle-ai-and-trailblaze-power-limit-increasing/",
+   "date": "2023-08",
+   "kind": "press"
+  },
+  {
+   "id": 17,
+   "title": "HSR 4.7 Stellar Jade count: free pulls and rewards",
+   "publisher": "GamsGo blog",
+   "url": "https://www.gamsgo.com/blog/hsr-4-7-stellar-jade-count",
+   "date": "2026-11",
+   "kind": "community"
+  },
+  {
+   "id": 18,
+   "title": "HSR 4.7 pull count",
+   "publisher": "TopUpLive",
+   "url": "https://www.topuplive.com/news/hsr-4-7-pull-count.html",
+   "date": "2026-11",
+   "kind": "community"
+  },
+  {
+   "id": 19,
+   "title": "Why Honkai: Star Rail players are talking about quitting the game",
+   "publisher": "Kursiv Media",
+   "url": "https://uz.kursiv.media/en/2026-09-11/why-honkai-star-rail-players-are-talking-about-quitting-the-game/",
+   "date": "2026-09-11",
+   "kind": "press"
+  },
+  {
+   "id": 20,
+   "title": "The four complaints driving the Honkai: Star Rail quitting wave",
+   "publisher": "AllThings.How",
+   "url": "https://allthings.how/the-four-complaints-driving-the-honkai-star-rail-quitting-wave/",
+   "date": "2026-09",
+   "kind": "press"
+  },
+  {
+   "id": 21,
+   "title": "Honkai Star Rail leaks spark debate over paid character equipment",
+   "publisher": "GuruGamer",
+   "url": "https://gurugamer.com/mobile-games/honkai-star-rail-leaks-spark-debate-over-paid-character-equipment-27225",
+   "date": "2026-05",
+   "kind": "press"
+  },
+  {
+   "id": 22,
+   "title": "Honkai: Star Rail 4.6 adds new looks for Evanescia and Hyacine",
+   "publisher": "Dot Esports",
+   "url": "https://dotesports.com/honkai/guides/honkai-star-rail-4-6-adds-cute-new-looks-for-evanescia-and-hyacine",
+   "date": "2026-09",
+   "kind": "press"
+  },
+  {
+   "id": 23,
+   "title": "Anomaly Arbitration overview and rewards",
+   "publisher": "Icy Veins",
+   "url": "https://www.icy-veins.com/honkai-star-rail/anomaly-arbitration",
+   "date": "2026",
+   "kind": "press"
+  },
+  {
+   "id": 24,
+   "title": "Star Rail's crazy power creep has crossed a line the fans will not ignore",
+   "publisher": "GuruGamer",
+   "url": "https://gurugamer.com/mobile-games/star-rail-crazy-powercreep-has-crossed-a-line-the-fans-will-not-ignore-27243",
+   "date": "2026",
+   "kind": "press"
+  },
+  {
+   "id": 25,
+   "title": "Honkai: Star Rail player count and revenue (AppMagic estimates)",
+   "publisher": "Udonis",
+   "url": "https://www.blog.udonis.co/mobile-marketing/mobile-games/honkai-star-rail-player-count",
+   "date": "2026",
+   "kind": "press"
+  },
+  {
+   "id": 26,
+   "title": "Honkai: Star Rail FAQ (Fortnite outfits)",
+   "publisher": "Epic Games Store",
+   "url": "https://store.epicgames.com/p/honkai-star-rail--faq",
+   "date": "2026-02",
+   "kind": "official"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "2025-01-17: FTC settlement with HoYoverse ($20M, loot box limits for minors in the US, odds and exchange-rate disclosure).",
+    "src": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "text": "2026-02-13: Version 4.0 'No Aha At Full Moon' opens Planarcadia and adds the Path of Elation, after a two-week delay that some fans linked to Japan-China political tensions (speculation).",
+    "src": [
+     5,
+     6
+    ]
+   },
+   {
+    "text": "2026-02: Blade and Kafka outfits sold in Fortnite's Item Shop; a Lunar New Year free limited 5-star selector runs in 4.0-4.1.",
+    "src": [
+     26,
+     9
+    ]
+   },
+   {
+    "text": "2026-04-26: Third anniversary inside Version 4.2: free limited 5-star (Golden Companion Spirit), about 20 free Warps and Jade.",
+    "src": [
+     9,
+     10
+    ]
+   },
+   {
+    "text": "2026-05: Leaks about paid 'DLC weapons' that alter kits for Acheron, Jing Yuan and Imbibitor Lunae split the community; unconfirmed by HoYoverse.",
+    "src": [
+     21
+    ]
+   },
+   {
+    "text": "2026-09: A 'quitting wave' of posts revives complaints about power creep, endgame design and story presentation; Gacha Revenue estimates mobile revenue fell from $42.08M (July) to $28.72M (August).",
+    "src": [
+     19,
+     20
+    ]
+   },
+   {
+    "text": "2026-11-11: Version 4.7 'Now, Lay Laughter to All Stars' closes the Planarcadia arc and adds Aeon Aha (Elation) as a playable 5-star.",
+    "src": [
+     7,
+     8
+    ]
+   },
+   {
+    "text": "Revenue (estimates, mobile only): AppMagic via Udonis gives 2024 about $579M and 2025 about $437M; other trackers differ.",
+    "src": [
+     25
+    ]
+   }
+  ]
+ }
+}

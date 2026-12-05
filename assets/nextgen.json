@@ -1,0 +1,4369 @@
+{
+ "_about": "Next-gen reorg (Nero, Nov 2026). Built by tools/nextgen/build.py; frozen into old posts by tools/freeze-archive.mjs --from-data. games[key].note = Nero's \"Then and now\" note; games[key].meter = Freedom meter 2026 reading; posts[slug] = new title, margin notes, afterword.",
+ "risk": "Classic gacha design can make spending hard to keep in check for some of us.",
+ "criteria": [
+  {
+   "id": "F1",
+   "name": "Paid randomness",
+   "weight": 20
+  },
+  {
+   "id": "F2",
+   "name": "Odds and pity, in the open",
+   "weight": 10
+  },
+  {
+   "id": "F3",
+   "name": "Cost of a wanted character",
+   "weight": 15
+  },
+  {
+   "id": "F4",
+   "name": "Free path",
+   "weight": 10
+  },
+  {
+   "id": "F5",
+   "name": "No clock on what you love",
+   "weight": 15
+  },
+  {
+   "id": "F6",
+   "name": "Power creep and meta pressure",
+   "weight": 10
+  },
+  {
+   "id": "F7",
+   "name": "Daily obligation",
+   "weight": 10
+  },
+  {
+   "id": "F8",
+   "name": "Player control and return",
+   "weight": 5
+  },
+  {
+   "id": "F9",
+   "name": "Safeguards",
+   "weight": 5
+  }
+ ],
+ "series": [
+  {
+   "key": "road",
+   "name": "The road to next-gen",
+   "href": "/road-to-next-gen",
+   "posts": [
+    "spend-rationally-the-hidden-costs-of-gacha-game-subscriptions",
+    "just-don-t-play-gacha-games-and-social-relevance",
+    "back-to-gacha-my-mistakes-with-hsr",
+    "why-i-thought-i-d-quit-gacha-games",
+    "how-to-keep-playing-and-avoiding-gacha-addiction-pokémon-unite",
+    "to-play-or-not-to-play-the-gacha-game-dilemma",
+    "quitting-gacha",
+    "our-voyage-s-future",
+    "saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail",
+    "looking-for-tzerø-experiencing-beauty-in-games",
+    "breaking-the-habit",
+    "how-striving-for-beauty-led-me-astray",
+    "the-endless-endgame-paradox",
+    "from-zerø"
+   ]
+  },
+  {
+   "key": "studies",
+   "name": "Design studies",
+   "href": "/design-studies",
+   "posts": [
+    "spend-rationally-the-hidden-costs-of-gacha-game-subscriptions",
+    "spending-rationally-episode-2-battle-passes",
+    "sensor-tower-gacha-revenue-analysis-september-2024",
+    "just-don-t-play-gacha-games-and-social-relevance",
+    "vanguard-dear-days-cost-model",
+    "gacha-changes-2026",
+    "to-play-or-not-to-play-the-gacha-game-dilemma",
+    "lets-talk-about-gacha-rhythm-games"
+   ]
+  }
+ ],
+ "pages": {
+  "nextgen": "/next-gen",
+  "road": "/road-to-next-gen",
+  "studies": "/design-studies",
+  "partners": "/partners",
+  "timeline": "/timeline"
+ },
+ "games": {
+  "genshin-impact": {
+   "name": "Genshin Impact",
+   "noteTitle": "Where it clicked for me",
+   "note": "Genshin is where gacha first clicked for me: Dragonspine at Christmas with my cousin, the music, discovering elemental reactions with a team that wasn't even good, and saving my hard-earned resources for Albedo. I still love those memories, and I share them openly.\n\nWhat I wrote back then also carries the other side: resources I felt I could lose, events on a clock, a 50/50 that decided whether a dream came true. Those are limits of classic gacha design, not of the world Genshin built. A next-gen version would keep Dragonspine and let me choose how hard the clock hits.",
+   "meter": {
+    "score": 37,
+    "confidence": "B",
+    "version": "7.2 'Hour of Ruin', live 2026-11-04 to 2026-12-15",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Genshin keeps its whole story, world and quests permanent, publishes rates and hard pity, carries pity between banners, and has added loss protection (Capturing Radiance) and, from 2026, a free limited 5-star every anniversary.",
+    "gap": "Every 5-star character and weapon is still sold only as a random draw at about $180 on average for one featured unit, and limited units and events run on a clock; a direct-buy path, a visible loss counter and replayable events would close most of the gap.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Every limited and standard 5-star character and 5-star weapon is obtained only through random Wishes bought with Primogems/Genesis Crystals. Direct buys exist only around the edges: outfits, the Welkin Moon ($4.99, 30 days of currency), the Battle Pass (4-star weapon choice). The 2025 FTC order requires a direct real-money purchase option for loot boxes sold for virtual currency in the US; how the shop implements this is unconfirmed. Classic gacha norm: paid randomness is the core of the shop.",
+      "src": [
+       2,
+       3,
+       13,
+       16
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Published rates: 0.6% base 5-star, 1.6% consolidated; hard pity 90 (character) and 80 (weapon); 50/50 with a guarantee after a loss; pity and guarantee carry over between banners of the same type. Capturing Radiance (since 5.0, Aug 2024) adds loss protection: community analyses agree a third consecutive 50/50 loss is impossible (counter-based), giving an effective win rate near 55% (community estimate, C). Soft pity (from about pull 74) is not published as a curve, and the Capturing Radiance counter is not shown in the UI (unconfirmed). Weapon banner: Epitomized Path needs 1 Fate Point since 5.0.",
+      "src": [
+       13,
+       14,
+       2
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 2,
+      "data": "Best regular bulk price: 6,480 + 1,600 bonus Genesis Crystals for $99.99 = 8,080 crystals = 50.5 Wishes at 160 each, so about $1.98 per Wish (first-purchase doubling excluded). One featured limited 5-star: average about 91 Wishes (62.5 average per 5-star x about 1.45 with Capturing Radiance) = about $180; worst case 180 Wishes = about $356. 'Complete' copy (C6 = 7 copies + signature weapon): average about 640 + 90 = 730 Wishes = about $1,450; worst case 7 x 180 + 160 = 1,420 Wishes = about $2,810. Averages are our computation from published pity rules (B).",
+      "src": [
+       15,
+       16,
+       13
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 3,
+      "data": "Free income per 42-day version: about 83-86 limited Wishes for a player who clears content (7.2 estimates: about 12,200-12,700 Primogems + 7 Intertwined Fates), so about 60 a month; this includes some one-off new-area rewards. Average featured 5-star: about 1.5 months of free play; guaranteed (180): about 3 months. Free selectors: a standard 5-star selector each anniversary and, since 7.1 (Sept 2026), a free limited 5-star selector (6 choices in 2026: Baizhu, Varesa, Nilou, Tartaglia, Chiori, Clorinde; reportedly yearly from now on), plus free constellations for standard 5-stars through the 'Temper Thyself' selector event.",
+      "src": [
+       12,
+       8,
+       9,
+       22
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 2,
+      "data": "Limited 5-stars return irregularly; waits of a year or more are common (exact median not measured, C). Chronicled Wish (since 4.5) reruns older limited units in a pooled banner, and the yearly limited selector from 7.1 brings a small, rotating pool back for free. Most limited events and their stories cannot be replayed after they end; limited event weapons and some cosmetics are gone unless rerun. Archon and character stories stay permanently.",
+      "src": [
+       8,
+       10,
+       11
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "Endgame (Spiral Abyss, Imaginarium Theater, Stygian Onslaught since 5.7) refreshes each version and pays Primogems. Lunar reactions from Luna I (Sept 2025) can only be enabled by Nod-Krai 5-stars, and guides describe endgame as increasingly tailored to newer characters, so full clears increasingly reward new units. Older units remain playable in the open world and story; Imaginarium Theater lends trial characters.",
+      "src": [
+       18,
+       5
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 2,
+      "data": "Original Resin caps at 200 (since 4.7, June 2024), 1 per 8 minutes, so a full bar overflows after about 26.7 hours; no reserve pool beyond Condensed Resin (up to 5). Daily Commissions take roughly 10-15 minutes (our estimate, C); no auto-battle, no sweep for open-world bosses. Weekly bosses, Battle Pass weeklies and per-version endgame resets add regular chores.",
+      "src": [
+       17
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Story and Archon Quests are permanent and can be played at any pace; pity and guarantees never expire. No difficulty setting for story combat. Returning-player login bonuses exist (details for 2026 unconfirmed). Missing a 42-day version loses its event rewards and limited events.",
+      "src": [
+       13
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "FTC v. Cognosphere (HoYoverse), announced 2025-01-17: $20M civil penalty; ban on selling loot boxes to under-16s without parental consent; ban on misrepresenting odds and prices; must disclose loot box odds and the real-money exchange rate of multi-tier virtual currency; must offer a direct-purchase option for loot boxes sold for virtual currency; COPPA compliance and deletion of under-13 data. Cognosphere called the allegations 'inaccurate'. Applies to the US. Court entry date of the order: unconfirmed in our search. Other safeguards: minor-protection rules in China; no in-game spending cap found for adults; availability in Belgium and the Netherlands (paid loot box restrictions) unconfirmed.",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/node/87282",
+      "date": "2025-01-17",
+      "kind": "official"
+     },
+     {
+      "id": 2,
+      "title": "United States v. Cognosphere, LLC: Stipulated Order",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/cognosphere_stiporder.pdf",
+      "date": "2025-01-17",
+      "kind": "official"
+     },
+     {
+      "id": 3,
+      "title": "Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse",
+      "publisher": "FTC Business Blog",
+      "url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
+      "date": "2025-01",
+      "kind": "official"
+     },
+     {
+      "id": 4,
+      "title": "Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation",
+      "publisher": "Video Games Chronicle",
+      "url": "https://www.videogameschronicle.com/news/genshin-impact-maker-fined-20m-over-deceptive-loot-boxes-and-child-privacy-violation",
+      "date": "2025-01",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Genshin Impact Version Luna I update 'Song of the Welkin Moon: Segue' launches September 10",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2025/08/genshin-impact-version-luna-i-update-song-of-the-welkin-moon-segue-launches-september-10",
+      "date": "2025-08",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "Genshin Impact 6.2 (Luna III): everything we know",
+      "publisher": "The Escapist",
+      "url": "https://www.escapistmagazine.com/genshin-impact-6-2-everything-we-know/",
+      "date": "2025-11",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Genshin Impact Version 7.0 launches August 12 with Snezhnaya region",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Genshin-Impact-Version-7-0-launches-August-12-with-Snezhnaya-region.1282893.0.html",
+      "date": "2026-04",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Genshin Impact 7.1: how to get the free limited 5-star selector",
+      "publisher": "AllThings.How",
+      "url": "https://allthings.how/genshin-impact-7-1-how-to-get-the-free-limited-5-star-selector/",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Genshin Impact 6th anniversary rewards",
+      "publisher": "Dot Esports",
+      "url": "https://dotesports.com/genshin-impact/guides/6th-anniversary-rewards",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Current and Next Banner Schedule (November 2026)",
+      "publisher": "Game8",
+      "url": "https://game8.co/games/Genshin-Impact/archives/305012",
+      "date": "2026-11",
+      "kind": "press"
+     },
+     {
+      "id": 11,
+      "title": "Genshin 7.2 Banners: Mitya, Valeriy, Reruns & Release Date",
+      "publisher": "U7BUY blog (top-up seller)",
+      "url": "https://www.u7buy.com/blog/genshin-impact-7-2-banners/",
+      "date": "2026-11",
+      "kind": "community"
+     },
+     {
+      "id": 12,
+      "title": "Genshin Impact 7.2: how many free pulls and Primogems to expect",
+      "publisher": "AllThings.How",
+      "url": "https://allthings.how/genshin-impact-7-2-how-many-free-pulls-and-primogems-to-expect/",
+      "date": "2026-10",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "Wish (mechanics, rates, pity)",
+      "publisher": "Genshin Impact Wiki (Fandom)",
+      "url": "https://genshin-impact.fandom.com/wiki/Wish",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 14,
+      "title": "Genshin Impact gives out its first free 5-star character as update 5.0 ... (Capturing Radiance)",
+      "publisher": "GamesRadar+",
+      "url": "https://gamesradar.com/games/open-world/genshin-impact-gives-out-its-first-free-5-star-character-as-update-50-pulls-out-the-big-guns-for-natlan-custom-made-artifacts-and-no-more-5050-odds-on-characters",
+      "date": "2024-08",
+      "kind": "press"
+     },
+     {
+      "id": 15,
+      "title": "Genesis Crystal prices and top-up bonuses",
+      "publisher": "GameWith",
+      "url": "https://gamewith.net/genshin-impact/article/show/22404",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 16,
+      "title": "Crystal shop and first-purchase bonus",
+      "publisher": "Game8",
+      "url": "https://game8.co/games/Genshin-Impact/archives/297595",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 17,
+      "title": "Genshin Impact increases maximum Resin cap for the first time in years",
+      "publisher": "The Escapist",
+      "url": "https://www.escapistmagazine.com/genshin-impact-increases-maximum-resin-cap-for-the-first-time-in-years/",
+      "date": "2024-05",
+      "kind": "press"
+     },
+     {
+      "id": 18,
+      "title": "Stygian Onslaught guide and best characters",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/genshin-impact/stygian-onslaught",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 19,
+      "title": "Genshin Impact players review bomb HoYoverse headquarters over rewards outrage",
+      "publisher": "The Express Tribune",
+      "url": "https://tribune.com.pk/story/2607864/genshin-impact-players-review-bomb-hoyoverse-headquarters-over-rewards-outrage",
+      "date": "2026-05-13",
+      "kind": "press"
+     },
+     {
+      "id": 20,
+      "title": "Genshin Impact monetization (AppMagic revenue estimates)",
+      "publisher": "Udonis",
+      "url": "https://www.blog.udonis.co/mobile-marketing/mobile-games/genshin-impact-monetization",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 21,
+      "title": "The most profitable gacha games of March 2026: Genshin Impact's revenue fell, HSR and ZZZ increased",
+      "publisher": "iXBT Games",
+      "url": "https://ixbt.games/en/news/2026/04/07/nazvany-samye-pribylnye-gaca-igry-marta-2026-u-genshin-impact-upali-doxody-a-u-hsr-i-zzz-vyrosli.html",
+      "date": "2026-04-07",
+      "kind": "press"
+     },
+     {
+      "id": 22,
+      "title": "Genshin Impact 7.0 livestream reveals nine more free 5-star characters for the constellation selector",
+      "publisher": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/open-world/genshin-impact-7-0-livestream-reveals-nine-more-free-5-star-characters-for-the-constellation-selector-and-ive-already-got-my-next-four-picked-out/",
+      "date": "2026-08",
+      "kind": "press"
+     },
+     {
+      "id": 23,
+      "title": "Genshin Impact Snowveil Season: Miliastra Wonderland 6.2 update",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/genshin-impact/news/genshin-impact-snowveil-season-miliastra-wonderland-6-2-update/",
+      "date": "2025-12",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     30,
+     45
+    ]
+   }
+  },
+  "honkai-star-rail": {
+   "name": "Honkai: Star Rail",
+   "noteTitle": "The game I gave the most to",
+   "note": "Star Rail is where I gave the most: two accounts, tier lists, banner plans, and the 1,500 euros on The Herta that made me stop. I don't regret the guides. People found them useful and I learned how this design works from the inside.\n\nReading them now, I see a beautiful game whose power depends more and more on duplicates and new arrivals. That is a solvable problem. Fewer, clearer choices and power that doesn't run away would let everything Star Rail does well breathe.",
+   "meter": {
+    "score": 39,
+    "confidence": "B",
+    "version": "4.7 'Now, Lay Laughter to All Stars', live 2026-11-11 to about 2026-12-23",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Star Rail respects the player's time better than most of its genre (big stamina cap, a 2,400 reserve, auto-battle and sweeps), publishes rates and hard pity, and gave two free limited 5-star selectors in 2026.",
+    "gap": "Every 5-star is still a random paid draw with no loss protection on the 50/50, and endgame rewards are tuned toward the newest units; fixed-price paths and endgame that rewards a broad roster rather than the latest Path would remove the main pressure.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "All 5-star characters and Light Cones come from random Warps bought with Stellar Jade/Oneiric Shards. Direct buys: outfits (e.g. Hyacine outfit 1,680 Oneiric Shards, Evanescia outfit 3,280 Jade in 4.6), Express Supply Pass ($4.99), Nameless Honor battle pass (choice of 4-star Light Cone). A May 2026 leak about paid 'DLC weapons' that change kits is unconfirmed. Classic norm: paid randomness is the core.",
+      "src": [
+       22,
+       21,
+       2
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Published rates: 0.6% base 5-star on character and standard Warps, 0.8% on Light Cone Warps; hard pity 90 (character) and 80 (Light Cone); character 50/50, Light Cone 75/25, guarantee after a loss; pity carries over between banners of the same type; in-game history lets players count pity. Soft pity (about pull 74 for characters) is not published as a curve. No loss-streak protection like Genshin's Capturing Radiance (unconfirmed for 2026).",
+      "src": [
+       11,
+       12
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 2,
+      "data": "Best regular bulk price: 6,480 + 1,600 Oneiric Shards for $99.99 = 8,080 = 50.5 Warps at 160 each, about $1.98 per Warp. One featured limited 5-star: average about 94 Warps (62.5 x 1.5) = about $186; worst case 180 = about $356. Complete copy (E6 = 7 copies + signature Light Cone at 75/25): average about 656 + 67 = 723 Warps = about $1,430; worst case 1,260 + 160 = 1,420 Warps = about $2,810. Averages are our computation (B).",
+      "src": [
+       13,
+       14,
+       11
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 3,
+      "data": "Free income per 42-day version: about 116-123 limited Warps estimated for 4.7 (about 14,660 Jade + 25 Special Passes in GamsGo's model, including one-off and endgame rewards); steady-state without one-offs is lower (dailies and weeklies alone about 23 Warps per version). Roughly 80 a month at full participation, so an average featured 5-star takes a little over a month of free play and a guarantee about 2 months. Free limited 5-star selectors twice in 2026: Lunar New Year (4.0, pool incl. Jing Yuan, Kafka, Imbibitor Lunae, Jingliu, Sparkle, Acheron, Aventurine) and the 3rd anniversary (4.2, Golden Companion Spirit, pool expanded with Robin and Huohuo).",
+      "src": [
+       17,
+       18,
+       9,
+       10
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 2,
+      "data": "Limited 5-stars rerun irregularly, often several at once (4.7 reruns Sparxie, Yao Guang, Acheron, Imbibitor Lunae, Jing Yuan); exact median wait not measured (C). The yearly free limited selectors bring a pool of older units back for free. Limited events end; some outfits are only on time-limited discount, then stay purchasable. Main story stays permanent.",
+      "src": [
+       7,
+       9,
+       22
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 2,
+      "data": "Four rotating endgame modes (Memory of Chaos, Pure Fiction, Apocalyptic Shadow, plus Anomaly Arbitration since 3.x) refresh every version or half-version and pay Stellar Jade; buffs are tuned around current Paths. Press and community describe power creep as the main 2026 complaint, cited in the September 2026 'quitting wave'. Clearing older content stays easy, but top endgame rewards increasingly ask for recent units.",
+      "src": [
+       23,
+       24,
+       19,
+       20
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 4,
+      "data": "Trailblaze Power caps at 300 (raised from 240; 180 at launch), 1 per 6 minutes, so 30 hours to overflow, plus Reserved Trailblaze Power up to 2,400 that stores overflow. Auto-battle, 2x speed and multi-run sweeps of material stages; daily training takes about 5 minutes (our estimate, C). Weekly bosses and Simulated Universe weeklies remain.",
+      "src": [
+       15,
+       16
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Main story permanent; pity never expires; Reserved Trailblaze Power softens short breaks. No story difficulty setting beyond some event modes. Returning-player rewards exist (2026 details unconfirmed). Missing a version loses its events and limited reruns.",
+      "src": [
+       15
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "FTC v. Cognosphere (HoYoverse), announced 2025-01-17: $20M civil penalty; ban on selling loot boxes to under-16s without parental consent; ban on misrepresenting odds and prices; must disclose loot box odds and the real-money exchange rate of multi-tier virtual currency; must offer a direct-purchase option for loot boxes sold for virtual currency; COPPA compliance and deletion of under-13 data. Cognosphere called the allegations 'inaccurate'. Applies to the US. Court entry date of the order: unconfirmed in our search. The FTC case names Genshin Impact, but the order binds Cognosphere's conduct generally (scope across HoYoverse titles: our reading, B). No adult spending cap found; Belgium/Netherlands availability unconfirmed.",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/node/87282",
+      "date": "2025-01-17",
+      "kind": "official"
+     },
+     {
+      "id": 2,
+      "title": "United States v. Cognosphere, LLC: Stipulated Order",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/cognosphere_stiporder.pdf",
+      "date": "2025-01-17",
+      "kind": "official"
+     },
+     {
+      "id": 3,
+      "title": "Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse",
+      "publisher": "FTC Business Blog",
+      "url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
+      "date": "2025-01",
+      "kind": "official"
+     },
+     {
+      "id": 4,
+      "title": "Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation",
+      "publisher": "Video Games Chronicle",
+      "url": "https://www.videogameschronicle.com/news/genshin-impact-maker-fined-20m-over-deceptive-loot-boxes-and-child-privacy-violation",
+      "date": "2025-01",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Honkai: Star Rail version 4.0 update 'No Aha At Full Moon' launches February 13",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2026/02/honkai-star-rail-version-4-0-update-no-aha-at-full-moon-launches-february-13",
+      "date": "2026-02",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "Honkai: Star Rail fans think it got caught up in political tensions between Japan and China",
+      "publisher": "Mobilegamer.biz",
+      "url": "https://mobilegamer.biz/did-honkai-star-rails-big-4-0-update-get-caught-up-in-political-tensions-between-japan-and-china-many-fans-think-so/",
+      "date": "2026-02",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Honkai: Star Rail Special Program Version 4.7 'Now, Lay Laughter to All Stars' overview",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/honkai-star-rail/news/honkai-star-rail-special-program-version-4-7-now-lay-laughter-to-all-stars-overview/",
+      "date": "2026-10",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Honkai: Star Rail news",
+      "publisher": "RPG Site",
+      "url": "https://www.rpgsite.net/games/1762-honkai-star-rail/news",
+      "date": "2026-10-31",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Honkai Star Rail 4.2: how to get free limited 5-star character",
+      "publisher": "Beebom",
+      "url": "https://beebom.com/hsr-4-2-free-limited-5-star-character/amp/",
+      "date": "2026-04",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Version 4.2 of Honkai: Star Rail includes 3rd anniversary events",
+      "publisher": "Siliconera",
+      "url": "https://www.siliconera.com/version-4-2-honkai-star-rail-includes-3rd-anniversary-events/",
+      "date": "2026-04",
+      "kind": "press"
+     },
+     {
+      "id": 11,
+      "title": "Honkai: Star Rail pity system explained",
+      "publisher": "Twinfinite",
+      "url": "https://twinfinite.net/guides/honkai-star-rail-pity-system-explained/",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Gacha system",
+      "publisher": "Prydwen",
+      "url": "https://www.prydwen.gg/star-rail/guides/gacha-system",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 13,
+      "title": "How to get Oneiric Shards (price table)",
+      "publisher": "Push Square",
+      "url": "https://pushsquare.com/guides/honkai-star-rail-how-to-get-oneiric-shards",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 14,
+      "title": "Oneiric Shard prices",
+      "publisher": "StarDB",
+      "url": "https://stardb.gg/articles/oneiric-shard-price",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 15,
+      "title": "Trailblaze Power",
+      "publisher": "Honkai: Star Rail Wiki (Fandom)",
+      "url": "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Power",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 16,
+      "title": "Honkai: Star Rail auto-battle AI and Trailblaze Power limit increasing (1.3)",
+      "publisher": "Siliconera",
+      "url": "https://www.siliconera.com/honkai-star-rail-auto-battle-ai-and-trailblaze-power-limit-increasing/",
+      "date": "2023-08",
+      "kind": "press"
+     },
+     {
+      "id": 17,
+      "title": "HSR 4.7 Stellar Jade count: free pulls and rewards",
+      "publisher": "GamsGo blog",
+      "url": "https://www.gamsgo.com/blog/hsr-4-7-stellar-jade-count",
+      "date": "2026-11",
+      "kind": "community"
+     },
+     {
+      "id": 18,
+      "title": "HSR 4.7 pull count",
+      "publisher": "TopUpLive",
+      "url": "https://www.topuplive.com/news/hsr-4-7-pull-count.html",
+      "date": "2026-11",
+      "kind": "community"
+     },
+     {
+      "id": 19,
+      "title": "Why Honkai: Star Rail players are talking about quitting the game",
+      "publisher": "Kursiv Media",
+      "url": "https://uz.kursiv.media/en/2026-09-11/why-honkai-star-rail-players-are-talking-about-quitting-the-game/",
+      "date": "2026-09-11",
+      "kind": "press"
+     },
+     {
+      "id": 20,
+      "title": "The four complaints driving the Honkai: Star Rail quitting wave",
+      "publisher": "AllThings.How",
+      "url": "https://allthings.how/the-four-complaints-driving-the-honkai-star-rail-quitting-wave/",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 21,
+      "title": "Honkai Star Rail leaks spark debate over paid character equipment",
+      "publisher": "GuruGamer",
+      "url": "https://gurugamer.com/mobile-games/honkai-star-rail-leaks-spark-debate-over-paid-character-equipment-27225",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 22,
+      "title": "Honkai: Star Rail 4.6 adds new looks for Evanescia and Hyacine",
+      "publisher": "Dot Esports",
+      "url": "https://dotesports.com/honkai/guides/honkai-star-rail-4-6-adds-cute-new-looks-for-evanescia-and-hyacine",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 23,
+      "title": "Anomaly Arbitration overview and rewards",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/honkai-star-rail/anomaly-arbitration",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 24,
+      "title": "Star Rail's crazy power creep has crossed a line the fans will not ignore",
+      "publisher": "GuruGamer",
+      "url": "https://gurugamer.com/mobile-games/star-rail-crazy-powercreep-has-crossed-a-line-the-fans-will-not-ignore-27243",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 25,
+      "title": "Honkai: Star Rail player count and revenue (AppMagic estimates)",
+      "publisher": "Udonis",
+      "url": "https://www.blog.udonis.co/mobile-marketing/mobile-games/honkai-star-rail-player-count",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 26,
+      "title": "Honkai: Star Rail FAQ (Fortnite outfits)",
+      "publisher": "Epic Games Store",
+      "url": "https://store.epicgames.com/p/honkai-star-rail--faq",
+      "date": "2026-02",
+      "kind": "official"
+     }
+    ],
+    "draft": true,
+    "band": [
+     30,
+     48
+    ]
+   }
+  },
+  "zenless-zone-zero": {
+   "name": "Zenless Zone Zero",
+   "noteTitle": "Still playing, with intention",
+   "note": "ZZZ is the HoYoverse game I still enjoy, and some of these posts show why: style, music, and real steps like full reruns and free S-Ranks. It also showed me power creep at its sharpest, and my most expensive stretch as a player.\n\nBoth things are true, and that's the point of these notes. ZZZ is proof that a big studio can move the formula. The next move is power that doesn't need the newest character to keep up.",
+   "meter": {
+    "score": 36,
+    "confidence": "C",
+    "version": "3.3 'Journey to the Sky', live 2026-10-21; 3.4 expected 2026-12-02",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "ZZZ publishes rates and pity, and its anniversary selectors are the most generous of HoYoverse's games: in 2026 a free limited S-rank came with its signature W-Engine.",
+    "gap": "Agents and W-Engines are still sold only as random draws, at the same price per featured unit as its siblings; a fixed-price path would change the picture most.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "S-rank Agents and W-Engines come only from random Signal Searches bought with Polychromes/Monochromes; Bangboo channel uses earned currency. Direct buys: outfits, Inter-Knot Membership, battle pass. Classic norm.",
+      "src": [
+       9,
+       10
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "0.6% base S-rank, 1.6% consolidated; hard pity 90 (Agents) and 80 (W-Engines); Agent 50/50 with guarantee; W-Engine featured rate 75% (community, B); pity carries over between banners of the same type.",
+      "src": [
+       9,
+       10,
+       12
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 2,
+      "data": "Assumed same tiers as other HoYoverse games, 6,480 + 1,600 Monochromes for $99.99 (unconfirmed for ZZZ in our search) = 50.5 Searches at 160, about $1.98 each. Featured Agent: average about 94 Searches = about $186, worst 180 = about $356; M6 + signature W-Engine: average about 720 = about $1,430, worst about 1,420 = about $2,810 (C).",
+      "src": [
+       9,
+       10
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 3,
+      "data": "2nd anniversary (3.1, 2026-07-29): free choice of one limited S-rank Agent (Jane, Soldier 0 - Anby, Hugo, Trigger, Lucia) WITH her/his signature W-Engine, plus 1,600 Polychromes and about 20 Searches; a free S-rank was also given at the 2025 anniversary (2.0). Steady-state free Searches per version not measured (C).",
+      "src": [
+       7,
+       8
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 2,
+      "data": "Limited Agents rerun irregularly (median not measured, C); anniversary selector returns a pool of older limited Agents; events are time-limited.",
+      "src": [
+       8
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "Rotating endgame modes (Shiyu Defense, Deadly Assault) pay Polychromes each cycle; power creep not measured for 2026 (C).",
+      "src": [
+       9
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Battery charge stamina with overflow storage, short dailies (a few minutes; estimate, C), no sweep data confirmed.",
+      "src": [
+       10
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Story permanent, pity never expires; no specific 2026 return programme confirmed (C).",
+      "src": [
+       10
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "FTC v. Cognosphere (HoYoverse), announced 2025-01-17: $20M civil penalty; ban on selling loot boxes to under-16s without parental consent; ban on misrepresenting odds and prices; must disclose loot box odds and the real-money exchange rate of multi-tier virtual currency; must offer a direct-purchase option for loot boxes sold for virtual currency; COPPA compliance and deletion of under-13 data. Cognosphere called the allegations 'inaccurate'. Applies to the US. Court entry date of the order: unconfirmed in our search.",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/node/87282",
+      "date": "2025-01-17",
+      "kind": "official"
+     },
+     {
+      "id": 2,
+      "title": "United States v. Cognosphere, LLC: Stipulated Order",
+      "publisher": "U.S. Federal Trade Commission",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/cognosphere_stiporder.pdf",
+      "date": "2025-01-17",
+      "kind": "official"
+     },
+     {
+      "id": 3,
+      "title": "Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse",
+      "publisher": "FTC Business Blog",
+      "url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
+      "date": "2025-01",
+      "kind": "official"
+     },
+     {
+      "id": 4,
+      "title": "Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation",
+      "publisher": "Video Games Chronicle",
+      "url": "https://www.videogameschronicle.com/news/genshin-impact-maker-fined-20m-over-deceptive-loot-boxes-and-child-privacy-violation",
+      "date": "2025-01",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Zenless Zone Zero Version 3.3 arrives October 21",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Zenless-Zone-Zero-Version-3-3-arrives-October-21.1427401.0.html",
+      "date": "2026-10",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "Zenless Zone Zero 3.4: Sunbringer, the HSR collab and a December 2 date",
+      "publisher": "APKPure",
+      "url": "https://apkpure.net/articles/zenless-zone-zero-3-4-release-date",
+      "date": "2026-11",
+      "kind": "community"
+     },
+     {
+      "id": 7,
+      "title": "Zenless Zone Zero version 3.1 launches July 29 with anniversary rewards",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Zenless-Zone-Zero-version-3-1-launches-July-29-with-anniversary-rewards.1347901.0.html",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Zenless Zone Zero 3.1: every second anniversary reward and the free S-rank selector",
+      "publisher": "AllThings.How",
+      "url": "https://allthings.how/zenless-zone-zero-3-1-every-second-anniversary-reward-and-the-free-s-rank-selector/",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Signal Search guides",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/zenless-zone-zero/signal-search",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Gacha system",
+      "publisher": "Prydwen",
+      "url": "https://www.prydwen.gg/zenless/guides/gacha-system",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 11,
+      "title": "Zenless Zone Zero earned over $600 million on smartphones: two years summarised",
+      "publisher": "iXBT Games",
+      "url": "https://ixbt.games/en/news/2026/07/14/zenless-zone-zero-zarabotala-na-smartfonax-bolee-600-mln-analitiki-podveli-itogi-dvuxletiia-igry.html",
+      "date": "2026-07-14",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Zenless Zone Zero hard and soft pity system, explained",
+      "publisher": "VideoGamer",
+      "url": "https://www.videogamer.com/?p=1078786",
+      "date": "",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     29,
+     47
+    ]
+   }
+  },
+  "wuthering-waves": {
+   "name": "Wuthering Waves",
+   "noteTitle": "A sharp game I met at launch",
+   "note": "I covered Wuthering Waves from day one: pull priorities at 1.0, last-minute banner calls, account builds. The combat was, and is, excellent, and Kuro listened fast in its first patches.\n\nLooking back, most of my advice was about choosing under a clock. That clock is the limit worth naming. A game this good would only get better if meeting its characters came before deciding on them.",
+   "meter": {
+    "score": 38,
+    "confidence": "C",
+    "version": "3.8 'Lilies in a Dying Dream', live since 2026-11-12 (Phase II from 2026-12-03)",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "The featured weapon banner never loses a 50/50, the standard weapon banner lets players choose their target, and the main story stays permanent and, since 2026, replayable. Kuro has also answered backlash quickly with extra free pulls and steady quality-of-life work.",
+    "gap": "Characters and their signature weapons are only reachable through paid randomness, with a 160-pull worst case and no fixed rerun calendar, so wanting one specific character still means racing a clock. A visible pity counter, a published rerun schedule and a recurring standard selector would remove most of that pressure without touching the core loop.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Every Resonator (character) and 5-star weapon outside rewards comes from Convenes (gacha), bought with Astrite; paid Lunite converts 1:1 to Astrite, 160 per pull. Direct buys exist only around the edges: Lunite Subscription (USD 4.99, about 3,000 Astrite over 30 days, roughly USD 0.27 per pull equivalent), the paid Pioneer Podcast (battle pass) and outfits. No character or 5-star weapon can be bought outright. Classic gacha norm.",
+      "src": [
+       3,
+       28,
+       6
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Published base rates 0.8% 5-star, 6% 4-star; a 4-star every 10 pulls; hard pity 80. Featured character banner: 50/50, loss guarantees the next 5-star is the featured one (worst case 160 pulls). Featured weapon banner: first 5-star is always the featured weapon (no 50/50), hard pity 80. Standard weapon banner lets the player choose the target. Soft pity start is not stated officially (guides disagree, around pull 50-66); no on-screen pity counter is confirmed in our sources, players use Convene history. Pity carry-over between featured character banners: unconfirmed in our sources (community guides state it carries; one says per-banner).",
+      "src": [
+       4,
+       5,
+       10
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 2,
+      "data": "Best regular bulk price: USD 99.99 for 8,080 Lunite (6,480 + 1,600 bonus, community/retailer table, not confirmed in-game) = 50.5 pulls, USD 1.98 per pull (first-purchase double excluded). Featured character: average about 83 pulls (1.5 x about 55.6 using the 1.8% consolidated rate, estimate) = about USD 165; worst case 160 pulls = USD 317. 'Complete' copy (S6 = 7 copies + signature weapon): average about 7 x 83 + 56 = about 637 pulls = about USD 1,260; worst case 7 x 160 + 80 = 1,200 pulls = USD 2,376.",
+      "src": [
+       3,
+       28,
+       4,
+       5
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 3,
+      "data": "Free income per 42-day version (estimates, include one-off exploration and story rewards): v3.2 about 10,630 Astrite + 12 Radiant Tides (about 78 limited pulls); v3.7 guides range from about 57 (EnjoyGM, conservative) to about 112 limited pulls (allthings.how, everything counted). Steady-state estimate about 40-55 free limited pulls a month. Months of free play to guarantee one featured unit (160 pulls): about 3 to 4; to the average (83): about 1.5 to 2. Free 5-star selector: one-time Voucher of Reciprocal Tides in the first year (standard pool, May 2024 to May 2025); none at the second anniversary (v3.3 gave about 40 extra pulls instead).",
+      "src": [
+       8,
+       6,
+       7,
+       9,
+       23,
+       30
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 2,
+      "data": "Limited Resonators go on hiatus with no announced return date. Observed waits: Changli debut v1.1 (Jul 2024) to rerun v2.1 (2025-03-06), about 8 months; Cantarella v2.2 (Mar 2025) to v2.5 (2025-08-14), about 4.5 months; Mornye v3.0 Phase II (2026-01) to v3.6 Phase II rerun, about 8 months. Median wait about 6 to 8 months (C). Main story is permanent and since v3.6 can be replayed from the Journey Log; v3.7 added redoing quests back to the Huanglong chapter. Time-limited events and their rewards are lost once they end.",
+      "src": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       25,
+       29
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 2,
+      "data": "Endgame: Tower of Adversity (Hazard Zone refreshes every 28 days, other zones permanent) and Whimpering Wastes. Community meta lists in late 2026 centre on units from v2.x and v3.x (e.g. Augusta, Carlotta, Galbrena, Phrolova, Mornye, Chisa, Lynae) with launch-era units largely absent. Endgame rewards are mostly Astrite, so older rosters lose a slice of free income rather than access to story. Data is from guide sites and partly retailer-run (C).",
+      "src": [
+       18,
+       16
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Waveplates: cap 240, 1 per 6 minutes (24 hours to fill), so one log-in a day avoids waste; a reserve pool stores overflow at a slower rate (reported, check client). Double-claim (spend twice the Waveplates for twice the rewards, added v1.4) halves the number of runs. Daily activity: 100 points (some guides say 140) for all daily rewards. Estimated 10 to 15 minutes a day (C). No full sweep of every mode confirmed.",
+      "src": [
+       15,
+       16,
+       17
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Returning players: 'Back to Solaris' invite event in v3.0 (2025-12-25 to 2026-02-04) rewards inviters and returners; story replay (v3.6) and quest redo (v3.7) help catch-up; v3.8 added a Blitz Mode and a lighter 'Basic Resources' PC download. No general difficulty selector for endgame confirmed. Pausing costs only Waveplate overflow and missed events.",
+      "src": [
+       24,
+       13,
+       14,
+       26
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "No game-specific spending limit, parental tool or regulator action found in our sources (unconfirmed). Belgium bans paid loot boxes and PEGI moves paid random items to 16+ from June 2026 per press reports; Wuthering Waves' availability and rating under these rules: unconfirmed. Kuro offered refunds in 2024 to Japanese players after a mistranslated weapon description.",
+      "src": [
+       22,
+       31
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Wuthering Waves version 3.8 update 'Lilies in a Dying Dream' launches November 12",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2026/11/wuthering-waves-version-3-8-update-lilies-in-a-dying-dream-launches-november-12",
+      "date": "2026-11",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Wuthering Waves version 3.0 update 'We Who See the Stars' launches December 25",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2025/12/wuthering-waves-version-3-0-update-we-who-see-the-stars-launches-december-25",
+      "date": "2025-12",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "Wuthering Waves Lunite Top Up: 6 Packs, Pulls & Prices",
+      "publisher": "Buffget (top-up retailer)",
+      "url": "https://buffget.com/news/wuthering-waves-lunite-top-up-6-packs-pulls-and-prices",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 4,
+      "title": "Wuthering Waves gacha system, rates and pity",
+      "publisher": "Mobalytics",
+      "url": "https://mobalytics.gg/blog/wuthering-waves/gacha-system-rates-pity/",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 5,
+      "title": "Wuthering Waves pity explained",
+      "publisher": "The Escapist",
+      "url": "https://www.escapistmagazine.com/wuthering-waves-pity-explained/",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "Wuthering Waves 3.7: how many free Astrites and pulls you can get",
+      "publisher": "allthings.how",
+      "url": "https://allthings.how/wuthering-waves-3-7-how-many-free-astrites-and-pulls-you-can-get/",
+      "date": "2026-09",
+      "kind": "community"
+     },
+     {
+      "id": 7,
+      "title": "Wuthering Waves 3.7 Pulls Count Guide",
+      "publisher": "EnjoyGM",
+      "url": "https://www.enjoygm.com/blog/wuthering-waves/3-7-pull-count-guide",
+      "date": "2026-09",
+      "kind": "community"
+     },
+     {
+      "id": 8,
+      "title": "Wuthering Waves Version 3.2 update: how to get 10,600 Astrites for free",
+      "publisher": "GamingonPhone",
+      "url": "https://gamingonphone.com/guides/wuthering-waves-version-3-2-update-how-to-get-10600-astrites-for-free",
+      "date": "2026-03",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Wuthering Waves Version 3.3 lands on April 30",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Wuthering-Waves-Version-3-3-lands-on-April-30.1277132.0.html",
+      "date": "2026-04",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Featured Resonator Convene",
+      "publisher": "Wuthering Waves Wiki (Fandom)",
+      "url": "https://wutheringwaves.fandom.com/wiki/Featured_Resonator_Convene",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 11,
+      "title": "Time until Changli rerun releases in Wuthering Waves 2.1",
+      "publisher": "Sportskeeda",
+      "url": "https://www.sportskeeda.com/esports/time-changli-rerun-releases-wuthering-waves-2-1",
+      "date": "2025-03",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Time until Cantarella rerun banner in Wuthering Waves 2.5",
+      "publisher": "Sportskeeda",
+      "url": "https://www.sportskeeda.com/esports/time-cantarella-rerun-banner-wuthering-waves-2-5",
+      "date": "2025-08",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "Wuthering Waves 3.6 patch notes: Qingxiao and Jingran",
+      "publisher": "allthings.how",
+      "url": "https://allthings.how/wuthering-waves-3-6-patch-notes-qingxiao-and-jingran/",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 14,
+      "title": "Wuthering Waves 3.7 adds long-awaited features and characters",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Wuthering-Waves-3-7-adds-long-awaited-features-and-characters.1409708.0.html",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 15,
+      "title": "Wuthering Waves Waveplates guide: best uses, regeneration time, and mistakes to avoid",
+      "publisher": "Sportskeeda",
+      "url": "https://sportskeeda.com/esports/wuthering-waves-waveplates-guide-best-uses-regeneration-time-mistakes-avoid",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 16,
+      "title": "Wuthering Waves game systems guide",
+      "publisher": "Prydwen",
+      "url": "https://www.prydwen.gg/wuthering-waves/guides/game-systems",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 17,
+      "title": "Wuthering Waves 1.4 update features: new gameplay, QoL updates, and more",
+      "publisher": "Sportskeeda",
+      "url": "https://sportskeeda.com/esports/wuthering-waves-1-4-update-features-new-gameplay-qol-updates",
+      "date": "2024",
+      "kind": "press"
+     },
+     {
+      "id": 18,
+      "title": "Wuthering Waves Tower of Adversity",
+      "publisher": "Gfinity Esports",
+      "url": "https://www.gfinityesports.com/article/wuthering-waves-tower-of-adversity",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 19,
+      "title": "Wuthering Waves statistics (AppMagic data)",
+      "publisher": "Udonis",
+      "url": "https://www.blog.udonis.co/statistics/wuthering-waves",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 20,
+      "title": "Wuthering Waves hits $34M in June 2026, beats Genshin Impact, Honkai Star Rail and Zenless Zone Zero",
+      "publisher": "OtakuKart",
+      "url": "https://otakukart.com/wuthering-waves-beats-genshin-impact-honkai-star-rail-and-zenless-zone-zero-in-june-2026-gacha-revenue-rankings/",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 21,
+      "title": "Top 10 worldwide mobile games by revenue and downloads in May 2026",
+      "publisher": "Sensor Tower",
+      "url": "https://sensortower.com/blog/top-10-worldwide-mobile-games-by-revenue-and-downloads-in-may-2026",
+      "date": "2026-06",
+      "kind": "press"
+     },
+     {
+      "id": 22,
+      "title": "Kuro Games leaked emails of Wuthering Waves players requesting refunds",
+      "publisher": "Siliconera",
+      "url": "https://www.siliconera.com/kuro-games-leaked-emails-of-wuthering-waves-players-requesting-refunds/",
+      "date": "2024-06",
+      "kind": "press"
+     },
+     {
+      "id": 23,
+      "title": "Wuthering Waves 2nd anniversary guide",
+      "publisher": "Lapak Gaming (top-up retailer)",
+      "url": "https://www.lapakgaming.com/blog/en-my/?p=12796",
+      "date": "2026-04",
+      "kind": "community"
+     },
+     {
+      "id": 24,
+      "title": "Back to Solaris returning player event",
+      "publisher": "Game8",
+      "url": "https://game8.co/games/Wuthering-Waves/archives/546269",
+      "date": "2025-12",
+      "kind": "press"
+     },
+     {
+      "id": 25,
+      "title": "Wuthering Waves adds Mornye and new story in version 3.0 part 2",
+      "publisher": "Massively Overpowered",
+      "url": "https://massivelyop.com/2026/01/19/wuthering-waves-adds-terminally-dour-laser-girl-character-mornye-and-new-story-in-version-3-0-part-2/",
+      "date": "2026-01-19",
+      "kind": "press"
+     },
+     {
+      "id": 26,
+      "title": "Wuthering Waves 3.8 patch notes",
+      "publisher": "GameLeap",
+      "url": "https://www.gameleap.com/articles/wuthering-waves-3-8-patch-notes-all-changes",
+      "date": "2026-11",
+      "kind": "community"
+     },
+     {
+      "id": 27,
+      "title": "We fell short: Wuthering Waves devs apologize and hand out 30 free Tides over 2.3 anniversary rewards",
+      "publisher": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/open-world/we-fell-short-wuthering-waves-devs-apologize-and-hand-out-30-free-tides-as-players-riot-over-update-2-3-anniversary-awards",
+      "date": "2025-04",
+      "kind": "press"
+     },
+     {
+      "id": 28,
+      "title": "Wuthering Waves top up cost per pull, 2026: $0.27 to $2.64",
+      "publisher": "Buffget (top-up retailer)",
+      "url": "https://buffget.com/news/wuthering-waves-top-up-cost-per-pull-2026-dollar027-dollar264",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 29,
+      "title": "Wuthering Waves 3.7 banners: Chisa, Iuno and weapons",
+      "publisher": "GenshinBuilds",
+      "url": "https://genshin-builds.com/en/wuthering-waves/blog/wuthering-waves-3-7-banners-chisa-iuno-and-weapons",
+      "date": "2026-09",
+      "kind": "community"
+     },
+     {
+      "id": 30,
+      "title": "Wuthering Waves reveals free 5-star and other future gameplay improvements",
+      "publisher": "The Escapist",
+      "url": "https://www.escapistmagazine.com/wuthering-waves-reveals-free-5-star-other-future-gameplay-improvements/",
+      "date": "2024",
+      "kind": "press"
+     },
+     {
+      "id": 31,
+      "title": "PEGI ratings for game releases in Europe will be age-restricted if they contain loot boxes",
+      "publisher": "Engadget",
+      "url": "https://www.engadget.com/gaming/pegi-ratings-for-game-releases-in-europe-will-be-age-restricted-if-they-contain-loot-boxes-184325819.html",
+      "date": "",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     33,
+     47
+    ]
+   }
+  },
+  "aether-gazer": {
+   "name": "Aether Gazer",
+   "noteTitle": "Where my guides began",
+   "note": "Some of my very first guides were about Aether Gazer, and I'm fond of them. It was a generous game in many ways: anniversaries full of gifts, free S-Ranks for those who kept up. Its global service is now winding down, which makes these posts a small time capsule.\n\nWhat I'd change in a game like it is the price of that generosity in routine. Free characters that cost a daily habit are still a step forward. The next step is letting the player set the pace of that habit.",
+   "meter": {
+    "score": 51,
+    "confidence": "C",
+    "version": "Global 5.x; Version 5.2, the final content update, due 2026-12-01 (CN 5.2 was 2026-07-23)",
+    "asOf": "2026-11-29",
+    "status": "announced-end (content updates end 2026-12-01; top-ups closed 2026-11-24; servers stay online as a long-term 'Companion Server', planned to September 2031)",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Its wind-down is unusually player-respecting: paid currency is refunded, top-ups stop before the end, and the game stays playable as a long-term Companion Server instead of vanishing. During live service the Anchored banner gave a guaranteed rate-up unit at 90 and free income was generous for its genre.",
+    "gap": "Characters were only reachable through paid randomness with a 140-scan worst case on the standard rate-up path, and the Companion Server's end date is a plan, not a promise. An offline or self-hostable build and a guaranteed date would close the last gap in the right to come back.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Scored on the monetised design as it ran until 2026-11-24. Modifiers (characters) come from Scans (gacha) paid with Shifted Stars; paid Shifting Flowers convert 1:1 or buy Scan packs. Direct buys: outfits, monthly pass (about 2,700 Shifted Stars + 300 Shifting Flowers over 30 days, per a retailer guide). Functors have no limited banners. Since 2026-11-24 no top-ups are possible, so nothing can be bought at all.",
+      "src": [
+       9,
+       13,
+       1
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Base S-rank rate 1.6% (2026 guide). A-rank every 10 scans. Precise Scan: S-rank guaranteed by 70, 50% chance it is the rate-up unit, loss guarantees the next (worst case 140). Anchored Precise Scan: rate-up unit guaranteed at 90. Some newer banners reported at 90 pity with 55/45 odds (single source, conflicts). Pity carry-over and in-game counter: unconfirmed.",
+      "src": [
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 3,
+      "data": "Best regular bulk price: 6,000 Shifting Flowers for USD 89.99 (retailer guide; not confirmed in-game) = USD 0.015 per Flower. Cost per Scan unconfirmed; estimate 150 Shifted Stars, consistent with community reports that about 10,000 free stars a month is about one 70-pity (C) = about USD 2.25 per Scan. Featured via Anchored Scan: average about 48 scans (1.6% with 90 cap, estimate) = about USD 108; worst 90 = about USD 202. Via Precise Scan: average about 63, worst 140 = about USD 142 / 315. 'Complete' copy: dupe cap unconfirmed; assuming 7 copies, about 336 to 630 scans, about USD 760 to 1,420 (C). Top-ups closed 2026-11-24.",
+      "src": [
+       9,
+       12,
+       13,
+       1
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 4,
+      "data": "Community estimate (March 2024): about 10,000 free Shifted Stars a month from casual play, about 66 scans at 150 each, roughly one Precise 70-pity a month; about 1.4 months to guarantee a rate-up unit on an Anchored banner. Farewell gift after 2026-12-01: 90 Precise Scan Vouchers, Shinou-The Unawakened, a Ring of Oath and 168 Outfit Vouchers. Current steady-state figure unconfirmed (C).",
+      "src": [
+       12,
+       4,
+       3
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 3,
+      "data": "Before the content end, limited reruns followed no published calendar (unconfirmed). From 2026-12-01 nothing new is added: the developer says servers stay online and existing content stays playable, with a 'By Your Side' update adjusting event gameplay, Scan rotations and resource income for long-term play; Companion Server planned to September 2031, reassessed around March 2031, not guaranteed.",
+      "src": [
+       1,
+       2,
+       3,
+       8
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "New Modifiers and rebalances shifted the meta each major update; a 2026 guide says most older S-ranks still have a place in early clears or element teams; 2025 tier lists mark some older versions as niche. After 2026-12-01 there is no new power, so creep stops (C).",
+      "src": [
+       9,
+       15
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Stamina-based progression with auto-play; Affinity and Proficiency can be farmed on auto without stamina in Past Grudges 1-1 (community FAQ); a daily shop pack gives 30 stamina. Daily minutes, overflow and sweep: unconfirmed (C). The 'By Your Side' update is set to change resource acquisition for long-term play.",
+      "src": [
+       14,
+       12,
+       1
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "The account and existing content stay playable after updates end (rare in the genre); returning players get the farewell gift and an adjusted resource economy. Difficulty choice: unconfirmed.",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 3,
+      "data": "Top-ups and new registrations disabled on all platforms from 2026-11-24, before the content end. Refund of all unused Shifting Flowers bought since open beta: portal reported 2026-12-14 to 2027-01-14, for balances recorded on 2026-12-08. Spending limits or parental tools during live service: unconfirmed.",
+      "src": [
+       1,
+       3,
+       4
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Aether Gazer Global Version: End of Content Updates Announcement",
+      "publisher": "Aether Gazer (official X account)",
+      "url": "https://x.com/AetherGazerEN/status/2125125060142997553",
+      "date": "2026",
+      "kind": "official"
+     },
+     {
+      "id": 2,
+      "title": "Aether Gazer Global updates end in December, Companion Server planned through 2031",
+      "publisher": "Noisy Pixel",
+      "url": "https://noisypixel.net/aether-gazer-global-end-of-content-companion-server/",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "Aether Gazer Global stops updating December 1: the Companion Server is planned until September 2031, not guaranteed",
+      "publisher": "The Gacha Build",
+      "url": "https://www.thegachabuild.com/news/aether-gazer-end-of-content-companion-server",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 4,
+      "title": "Aether Gazer Global ends content updates on December 1, transitions to long-term service",
+      "publisher": "Enduins",
+      "url": "https://www.enduins.com/news/aether-gazer-global-ends-content-updates-on-december-1-transitions-to-long-term-service",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Aether Gazer announces end of content updates in December 2026, but the game isn't shutting down",
+      "publisher": "GamingonPhone",
+      "url": "https://gamingonphone.com/news/aether-gazer-announces-end-of-content-updates-in-december-2026-but-the-game-isnt-shutting-down/",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "Aether Gazer CN version to stop receiving updates after Version 5.2; companion server planned for September 2026",
+      "publisher": "GamingonPhone",
+      "url": "https://gamingonphone.com/news/aether-gazer-cn-version-to-stop-receiving-updates-after-version-5-2-companion-server-planned-for-september-2026/",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Aether Gazer CN version to stop receiving updates after Version 5.2",
+      "publisher": "GameFAQs",
+      "url": "https://gamefaqs.gamespot.com/news?id=235165",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Developers of live service anime RPG Aether Gazer announce plans to preserve the game in playable state following end of services",
+      "publisher": "AUTOMATON",
+      "url": "https://automaton-media.com/en/news/developers-of-live-service-anime-rpg-aether-gazer-announce-plans-to-preserve-the-game-in-playable-state-following-end-of-services/",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Aether Gazer Beginners Guide (2026): Modifiers, Gacha Math and Team Systems Explained",
+      "publisher": "Driffle (key retailer)",
+      "url": "https://driffle.com/blog/aether-gazer-beginners-guide/",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 10,
+      "title": "Beginners guide 2025, part 1",
+      "publisher": "r/AetherGazer (Reddit)",
+      "url": "https://www.reddit.com/r/AetherGazer/comments/1k9g59m/beginners_guide_2025_part_1",
+      "date": "2025-04-27",
+      "kind": "community"
+     },
+     {
+      "id": 11,
+      "title": "Aether Gazer beginner's guide",
+      "publisher": "Android Police",
+      "url": "https://www.androidpolice.com/aether-gazer-beginners-guide/",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Monthly resources guide thread",
+      "publisher": "r/AetherGazer (Reddit)",
+      "url": "https://www.reddit.com/r/AetherGazer/s/DFPdvUdNJP",
+      "date": "2024-03-10",
+      "kind": "community"
+     },
+     {
+      "id": 13,
+      "title": "Weekly questions megathread (Shifting Flowers conversion advice)",
+      "publisher": "r/AetherGazer (Reddit)",
+      "url": "https://www.reddit.com/r/AetherGazer/comments/1f7504t/weekly_questions_megathread/lmyteve/",
+      "date": "2024-09-02",
+      "kind": "community"
+     },
+     {
+      "id": 14,
+      "title": "Aether Gazer FAQ",
+      "publisher": "Coda (community FAQ)",
+      "url": "https://coda.io/@flux-kairos/aether-gazer-faq",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 15,
+      "title": "Aether Gazer tier list July 2025",
+      "publisher": "GuruGamer",
+      "url": "https://gurugamer.com/mobile-games/aether-gazer-tier-list-july-2025-25157/amp",
+      "date": "2025-07",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     43,
+     55
+    ]
+   }
+  },
+  "neverness-to-everness": {
+   "name": "Neverness to Everness",
+   "noteTitle": "A step in the right direction",
+   "note": "Neverness to Everness gave everyone a free S-Rank of their choice, and I loved helping people pick. Choice instead of luck is exactly the direction I believe in.\n\nThe same patch also reminded me how much the rest of the roster costs. NTE is closer than most to what I call next-gen, and less polished. If it keeps choosing choice, it could lead the way.",
+   "meter": {
+    "score": 45,
+    "confidence": "C",
+    "version": "1.5 'Once Upon a Glitched Call', live since 2026-11-11 (runs to 2026-12-23)",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Removing the 50/50 and carrying pity across limited boards makes the price of a wanted character predictable, and free S-Class gifts at launch gave every player a real choice early. Weekly rather than daily City Stamina is a lighter clock than the genre norm.",
+    "gap": "Paid randomness spreads beyond characters to weapons, skins and licensed cars, and there is no published rerun policy yet. Selling cars and skins directly, publishing the rerun rules and confirming the steady free income would lift it into the next-gen range.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Characters (Scarborough Fair limited and standard boards), S-Class Arcs (weapons, Arc Research Program) and some skins are sold through gacha, paid Riftcrystal converting 1:1 to Annulith at 160 per pull. Collaboration cars (Porsche 918 Spyder, v1.1; dual-car box in v1.4) use a 15-slot box gacha with no duplicates, so the cost is capped at 15 draws, but the car is still a paid random outcome. Free S-Class standard selector at launch. Classic norm, with more paid random categories than most.",
+      "src": [
+       5,
+       9,
+       10,
+       14,
+       15,
+       8
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Limited character boards: no 50/50, every S-Class pulled is the featured one; soft pity 70, hard pity 90; pity carries over between limited boards. Arc board: featured S-Class Arc guaranteed at the Arc pity, no 50/50, pity carries over (community figures differ; Zeroluck lists 3% S / 7% A / 90% B per pull). Skin pity is kept only for that skin's later rerun. Porsche banner odds and pity were not given in the reveal livestream; the box structure was published later. One fan site lists 80 pity and a 50/50, contradicting the rest.",
+      "src": [
+       5,
+       6,
+       7,
+       9,
+       14
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 3,
+      "data": "Official USD tier list not confirmed. Estimate: 6,480 Riftcrystal for USD 99.99 (no bonus) = 40.5 pulls, USD 2.47 per pull; if a Genshin-style bonus (8,080) applies, USD 1.98 (unconfirmed, C). Featured character: average about 60-70 pulls (soft pity 70, estimate) = about USD 120-170; worst case 90 pulls (14,400 Annulith) = USD 178-222. 'Complete' copy: maximum dupe count unconfirmed; assuming 7 copies + signature Arc, about 450-630 pulls for characters plus the Arc, roughly USD 900-1,560 (C). No 50/50 halves the worst case compared with the genre norm.",
+      "src": [
+       10,
+       11,
+       5
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 4,
+      "data": "Free pulls per 42-day version (guide estimates, include one-offs): v1.1 about 75-85 limited pulls; v1.2 about 169 pulls total. Launch gave a free S-Class standard selector (one of six) and a second free S-Class character after launch feedback. Steady state estimated about 50-70 free pulls a month, so about 1.5 to 2 months of free play guarantees one featured character (90 pulls). Steady-state figure unconfirmed (C).",
+      "src": [
+       13,
+       12,
+       8,
+       21
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 2,
+      "data": "Limited boards are short (about 21-day phases). The game is seven months old; no official rerun policy found, and no source says limited characters join the standard pool (unconfirmed). Skin pity is held only for that skin's rerun. Event content is time-limited.",
+      "src": [
+       5,
+       1,
+       7
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "Too early to measure: about seven months and five versions since 2026-04-29 launch. No community evidence of endgame tuned against older units found (unconfirmed, C).",
+      "src": [
+       3,
+       2
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Character Pixels (resource stamina): 1 per 6 minutes, 240 a day; cap raised by buying an Eden apartment and upgrading furniture in-game. City Stamina for Hethereau hobbies recovers fully every Monday (weekly, not daily). Daily, weekly and monthly resets. Daily minutes unconfirmed (C).",
+      "src": [
+       16,
+       17
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Open city with hobbies and driving that do not need new characters; weekly City Stamina means a missed day is not lost. No difficulty settings or returning-player programme confirmed (C).",
+      "src": [
+       17
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "No game-specific spending limits, parental tools or regulator actions found (unconfirmed). Separate AI-asset controversy in May 2026 (not a monetisation safeguard).",
+      "src": [
+       18
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Neverness to Everness Version 1.5 'Once Upon a Glitched Call' releases on November 11",
+      "publisher": "Final Weapon",
+      "url": "https://finalweapon.net/2026/11/10/neverness-to-everness-version-1-5-november-11/",
+      "date": "2026-11-10",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Neverness to Everness Version 1.4 officially live",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Neverness-to-Everness-Version-1-4-officially-live.1413273.0.html",
+      "date": "2026-09-30",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "'Anime GTA' Neverness to Everness to launch on April 29 for PC, PlayStation 5, and mobile",
+      "publisher": "Wccftech",
+      "url": "https://wccftech.com/anime-gta-neverness-to-everness-launch-april-29/",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 4,
+      "title": "Neverness to Everness steers towards $50m in two months on mobile",
+      "publisher": "PocketGamer.biz",
+      "url": "https://www.pocketgamer.biz/neverness-to-everness-steers-towards-50m-in-two-months-on-mobile/",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Neverness to Everness Gacha Guide",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/neverness-to-everness/nte-gacha-system",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 6,
+      "title": "Neverness to Everness gacha & pity system explained",
+      "publisher": "Dexerto",
+      "url": "https://www.dexerto.com/wikis/neverness-to-everness/gacha-system--pity-explained/",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "You will never lose another 50/50: Neverness to Everness promises guaranteed characters",
+      "publisher": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/action-rpg/you-will-never-lose-another-50-50-open-world-rpg-neverness-to-everness-takes-a-sledgehammer-to-genshin-impact-standards-promising-guaranteed-characters-with-better-rates-and-no-weapon-banner",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Neverness to Everness gives out S-Class character selector after launch feedback",
+      "publisher": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/action-rpg/neverness-to-everness-gives-out-s-class-character-selector-after-devs-get-an-incredible-amount-of-feedback-and-suggestions-from-launch-players/",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Neverness to Everness gacha and pull strategy",
+      "publisher": "Zeroluck",
+      "url": "https://zeroluck.gg/nte/guides/gacha/",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 10,
+      "title": "Neverness to Everness Annulith recharge guide 2026",
+      "publisher": "FingerLakes1",
+      "url": "https://www.fingerlakes1.com/2026/05/20/neverness-to-everness-annulith-recharge-guide-how-to-top-up-and-get-the-best-value-in-2026/",
+      "date": "2026-05-20",
+      "kind": "community"
+     },
+     {
+      "id": 11,
+      "title": "Neverness to Everness top-up (SG price list)",
+      "publisher": "Lapak Gaming (top-up retailer)",
+      "url": "https://www.lapakgaming.com/en-sg/neverness-to-everness",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 12,
+      "title": "How many pulls can you get in Neverness to Everness 1.2?",
+      "publisher": "EnjoyGM",
+      "url": "https://www.enjoygm.com/blog/neverness-to-everness/how-many-pulls-can-you-get-nte-1-2",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 13,
+      "title": "Version 1.1 pull count, Neverness to Everness",
+      "publisher": "LootBar",
+      "url": "https://lootbar.gg/blog/en/neverness-to-everness-1-1-pull-count.html",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 14,
+      "title": "Neverness to Everness lets players pull a Porsche 918 Spyder",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/neverness-to-everness/news/neverness-to-everness-lets-players-pull-a-porsche-918-spyder/",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 15,
+      "title": "How to get the Porsche 918 Spyder in Neverness to Everness",
+      "publisher": "allthings.how",
+      "url": "https://allthings.how/how-to-get-the-porsche-918-spyder-in-neverness-to-everness/",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 16,
+      "title": "City Stamina guide: how to use and recover",
+      "publisher": "GameWith",
+      "url": "https://gamewith.net/nte/74104",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 17,
+      "title": "City Stamina in Neverness to Everness",
+      "publisher": "Icy Veins",
+      "url": "https://www.icy-veins.com/neverness-to-everness/items/citystamina",
+      "date": "2026",
+      "kind": "community"
+     },
+     {
+      "id": 18,
+      "title": "Neverness to Everness devs admit using AI-assisted tools, now reworking flagged assets",
+      "publisher": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/open-world/neverness-to-everness-devs-admit-using-ai-assisted-tools-after-deleting-slop-animation-now-reviewing-and-reworking-the-flagged-assets/",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 19,
+      "title": "Ironmouse pulls out of Neverness to Everness sponsorship over AI",
+      "publisher": "Kotaku",
+      "url": "https://kotaku.com/ironmouse-neverness-to-everness-ai-gacha-game-sponsorship-2000693603",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 20,
+      "title": "Neverness to Everness adds a new character, a half-year anniversary and a special event October 21",
+      "publisher": "Massively Overpowered",
+      "url": "https://massivelyop.com/2026/10/15/neverness-to-everness-adds-a-rockin-new-character-a-half-year-anniversary-and-a-special-event-october-21/",
+      "date": "2026-10-15",
+      "kind": "press"
+     },
+     {
+      "id": 21,
+      "title": "Neverness to Everness is giving you a second S-Class character for free",
+      "publisher": "Pocket Tactics",
+      "url": "https://www.pockettactics.com/neverness-to-everness/free-character",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 22,
+      "title": "Neverness to Everness kicks off its 1.1 update with new collabs",
+      "publisher": "Pocket Gamer",
+      "url": "https://www.pocketgamer.com/neverness-to-everness/1-1-update-and-new-collabs-june-2026/",
+      "date": "2026-06",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     39,
+     51
+    ]
+   }
+  },
+  "sword-of-convallaria": {
+   "name": "Sword of Convallaria",
+   "noteTitle": "Tactics I loved, on a classic engine",
+   "note": "Sword of Convallaria hit everything I love: tactics, a Sakimoto soundtrack, characters with real depth. I wrote starter guides, a reroll guide, and one evening I went all in for Edda.\n\nThe game underneath was a classic gacha, with limited units, layered offers and copies that add power. A tactics RPG this thoughtful deserves a shop as clear as its grid. That is the version I'd love to play again.",
+   "meter": {
+    "score": 39,
+    "confidence": "C",
+    "version": "2nd-anniversary cycle, Spiral of Destinies 'Frozen Path of Blood' (live 2026-07-30); current event 'Sagas of Ice and Blood' (Luccian Tundra arc) listed until 2026-12-17. No numbered version found.",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Regular units do not vanish: they join the permanent pool and come back on two-unit Destined banners, the featured guarantee carries over between banners, and returning players get a dedicated reunion summon with a chosen rate-up.",
+    "gap": "Most paid value still turns into random pulls with a 180-pull worst case, and collaboration units are gone for good once their window closes; a direct-buy path for wanted units and a return route for collab units would lift it.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Characters (and Legendary weapons) come from random banners: Debut (new unit), Destined (two returning units), Standard (Fateful Summon), weapon banner. Direct-buy alternatives are limited: duplicates turn into Memory Shards (50 per duplicate) spent in a Memory Crystal shop; a paid SSR selector of about USD 35 covering launch-era units is reported by a community guide; monthly card (USD 5) and passes are fixed purchases. Most of the paid shop still converts into random pulls.",
+      "src": [
+       1,
+       3,
+       12
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Rates shown in game: Legendary character 2%, Legendary weapon 5% (guides). Universal pity: a Legendary by pull 100 on any banner. Featured banner: the featured unit is guaranteed by pull 180; the counter resets only when you get the banner unit and carries over to the next featured banner. Among Legendaries, single rate-up 50%, double rate-up 75% (GameWith). No soft pity documented. Guides disagree on some details (one community post says 150), so B/C.",
+      "src": [
+       1,
+       2,
+       16,
+       18
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 2,
+      "data": "One pull = 150 Hope Luxite. Expected Legendary at flat 2% with 100 pity is about 43 pulls; featured at 50% is about 85 pulls on average; worst case 180. Best regular bulk price found: 6,480 Astral Gems for Rp1,680,000 on an Indonesian official-supply reseller (about USD 100); USD 99.99 for 6,480 is assumed, and the Astral Gem to Hope Luxite rate is unconfirmed (assumed 1:1). Estimate: about USD 2.31 a pull, so about USD 196 average and USD 416 worst case for one featured unit. 'Complete' copy (max star level via shards) not confirmed: unconfirmed, C.",
+      "src": [
+       5,
+       18,
+       1
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 3,
+      "data": "Community estimates of steady free income: 50 to 80 pulls a month (one guide about 80, others 50 to 60); monthly card adds about 7,440 Luxite a month (about 4.9 ten-pulls) per one breakdown. At about 60 to 80 free pulls a month, the 180-pull guarantee takes roughly 2.5 to 3 months of free play. Free units appear in events (Ciri free to every player who logged in during the Witcher 3 collaboration, 2025-11-28 to 2026-01-22). Monthly card: 300 Hope Luxite at once plus 80 a day for 30 days.",
+      "src": [
+       4,
+       3,
+       17,
+       8
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 3,
+      "data": "Debut units are limited at launch but later sit in the permanent Standard pool and return on Destined (two-unit) banners; guides state the Standard banner holds all Legendary units. Collaboration units are the exception: Delicious in Dungeon units 'will not be added to the regular banner'; the Witcher 3 units (Geralt, Yennefer, Triss, Ciri) were available only until 2026-01-22. Median wait for a returning Destined rerun: unconfirmed.",
+      "src": [
+       1,
+       12,
+       8,
+       9
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "Tactics RPG with SP (alternate) versions of units (SP Inanna, Aug 2025) and roguelike / strategy event modes ('Hunt on the Frozen Plains', 'Corridor of Bitter Cold'). No sourced measure of endgame scaling against older units was found: unconfirmed, scored at the genre middle (C).",
+      "src": [
+       10,
+       6,
+       7
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Daily and weekly task lists, stamina-gated material stages with sweep. No sourced minutes-per-day figure: unconfirmed; estimated 10 to 20 minutes a day (C).",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "2nd anniversary (July 2026): players away more than 45 days get a 'Vow of Reunion' summon on first login and pick two heroes to receive a raised rate; growth-support events and rewards for new and returning players were expanded. Story arcs (Spiral of Destinies) stay playable. Difficulty settings: unconfirmed.",
+      "src": [
+       6,
+       7
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "Rates published in game. No regulator action, spending limit tool or loot-box-ban availability information found for this title: unconfirmed, scored at the norm. XD's 2025 annual results only say the game 'continues to operate steadily' with no game-level revenue figure.",
+      "src": [
+       13
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "List of Available Banners - Gacha and Pity System Guide",
+      "publisher": "GameWith",
+      "url": "https://gamewith.net/sword-of-convallaria/68920",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 2,
+      "title": "Reroll/Basic Tips/Tier list/Best in Slot equips/Destiny guide",
+      "publisher": "Steam Community guide",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3300871099",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 3,
+      "title": "Sword of Convallaria spender's guide",
+      "publisher": "Loot and Waifus",
+      "url": "https://lootandwaifus.com/guides/sword-of-convallaria-spenders-guide",
+      "date": "2024-07",
+      "kind": "community"
+     },
+     {
+      "id": 4,
+      "title": "F2P currency income",
+      "publisher": "Loot and Waifus",
+      "url": "https://lootandwaifus.com/guides/f2p-currency-income",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 5,
+      "title": "Sword of Convallaria top-up (6480 Astral Gems)",
+      "publisher": "Lapakgaming",
+      "url": "https://www.lapakgaming.com/id-id/sword-of-convallaria",
+      "date": "2026-08",
+      "kind": "community"
+     },
+     {
+      "id": 6,
+      "title": "'Sword of Convallaria' Marks 2nd Anniversary with 'Frozen Path of Blood' Chapter Update",
+      "publisher": "Inven Global",
+      "url": "https://www.invenglobal.com/articles/24322/sword-of-convallaria-marks-2nd-anniversary-with-frozen-path-of-blood-chapter-update",
+      "date": "2026-07-30",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Sword of Convallaria Reveals 2nd Anniversary Celebration and Teases Next Story Arc",
+      "publisher": "Final Weapon",
+      "url": "https://finalweapon.net/2026/07/24/sword-of-convallaria-reveals-2nd-anniversary-celebration-and-teases-next-story-arc/",
+      "date": "2026-07-24",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Sword of Convallaria X The Witcher 3: Wild Hunt collaboration begins on November 28",
+      "publisher": "RPG Site",
+      "url": "https://www.rpgsite.net/news/18978-sword-of-convallaria-x-the-witcher-3-collaboration-characters-gear-list",
+      "date": "2025-11",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Sword of Convallaria Launches The Witcher 3: Wild Hunt Collaboration on November 28",
+      "publisher": "Final Weapon",
+      "url": "https://finalweapon.net/2025/11/21/sword-of-convallaria-the-witcher-3-wild-hunt-collaboration-november-28/",
+      "date": "2025-11-21",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Sword of Convallaria For This World of Peace expansion revealed, anniversary update detailed",
+      "publisher": "RPG Site",
+      "url": "https://www.rpgsite.net/news/18007-sword-of-convallaria-for-this-world-of-peace-expansion-revealed-anniversary-update-detailed",
+      "date": "2025-07",
+      "kind": "press"
+     },
+     {
+      "id": 11,
+      "title": "Sword of Convallaria x Delicious in Dungeon crossover now live until September 25",
+      "publisher": "GamerBraves",
+      "url": "https://www.gamerbraves.com/sword-of-convallaria-x-delicious-in-dungeon-crossover-now-live-until-september-25/",
+      "date": "2025-08-29",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Delicious in Dungeon (Dungeon Meshi) x SoC Collab Guide",
+      "publisher": "GameWith",
+      "url": "https://gamewith.net/sword-of-convallaria/70098",
+      "date": "2025-08",
+      "kind": "community"
+     },
+     {
+      "id": 13,
+      "title": "XD Inc. annual results / annual report for the year ended 31 December 2025",
+      "publisher": "XD Inc. via HKEXnews",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903788.pdf",
+      "date": "2026-04-29",
+      "kind": "official"
+     },
+     {
+      "id": 14,
+      "title": "List of All Available Events",
+      "publisher": "GameWith",
+      "url": "https://gamewith.net/sword-of-convallaria/68934",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 15,
+      "title": "Sword of Convallaria celebrates its one year anniversary with new features, modes, characters, and more",
+      "publisher": "RPG Site",
+      "url": "https://www.rpgsite.net/news/18064-sword-of-convallaria-delicious-in-dungeon-collaboration-release-date-meshi-anniversary-celebration-pack",
+      "date": "2025-08",
+      "kind": "press"
+     },
+     {
+      "id": 16,
+      "title": "Sword of Convallaria pity explained",
+      "publisher": "The Escapist",
+      "url": "https://escapistmagazine.com/sword-of-convallaria-pity-explained",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 17,
+      "title": "How to Get and Farm Hope Luxites",
+      "publisher": "GameWith",
+      "url": "https://gamewith.net/sword-of-convallaria/69371",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 18,
+      "title": "Sword of Convallaria gacha guide",
+      "publisher": "BlueStacks",
+      "url": "https://www.bluestacks.com/blog/game-guides/sword-of-convallaria/soc-gacha-guide-en.html",
+      "date": "",
+      "kind": "community"
+     }
+    ],
+    "draft": true,
+    "band": [
+     33,
+     48
+    ]
+   }
+  },
+  "ash-echoes": {
+   "name": "Ash Echoes",
+   "noteTitle": "Deep systems, and a community that explained them",
+   "note": "Ash Echoes had some of the deepest systems I've written about, and a community that worked them out together. That part I miss. Its global servers closed in June 2026, so these pages are now a record of a world you can no longer visit.\n\nMy beginner guide also told you that daily logins were crucial. That advice was right for the game, and it is exactly the limit I'd remove: value that's still there on the days you don't show up.",
+   "meter": {
+    "score": 40,
+    "confidence": "C",
+    "version": "Final global build: Main Story Chapter 9 (2026-05-07); global service ended 2026-06-18. Reading describes the game as it was in its last live months.",
+    "asOf": "2026-11-29",
+    "status": "ended",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Featured characters were not truly limited (they joined the permanent pool after about two versions), pity carried over, early free selectors were generous, and the Memory Trace banner let players choose which SSR Trace a guarantee would land on.",
+    "gap": "Two separate paid random systems stacked on each other, and the shutdown under two years after launch erased every global account with no offline mode; a next-gen design would sell nothing random and plan an end-of-service path (offline build or archive) from day one.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Two paid random systems: Echomancer (character) banners and Memory Trace (equipment-like card) banners, both pulled with Resonance Clues bought with X Particles (300 each; X Crystals convert 1:1). Free 6-star selectors at 30 and 300 summons and a free random 6-star for story progress were the main non-random paths; no direct-buy of a chosen character confirmed.",
+      "src": [
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Rates shown in game: 6-star Echomancer 1.2% per pull, rising by 6% a pull after pull 60, guaranteed by pull 77. Targeted banners: 50% that the 6-star is the featured one (v1.1 guide). Pity on Targeted and Standard Echomancer banners carries over to the next banner. Standard Memory Trace banner: pity shared across its five sections (40-pull hard pity in a section) and a chosen SSR Trace guaranteed after a miss. Guaranteed-after-loss rule for Echomancers: unconfirmed.",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 3,
+      "data": "Expected 6-star from the published curve about 45 pulls (own arithmetic); featured about 68 pulls on average with 50% and an assumed guarantee after a loss; worst case 154 pulls (23,100 X Particles per 77-pull guarantee, quoted by a guide). USD per pull unconfirmed: the US App Store snapshot showed a top pack of USD 49.99 ('Ash Pack 13') and pack units could not be matched to X Crystals. At an estimated USD 2.0 to 2.5 a pull, about USD 140 to 170 average and USD 310 to 385 worst case for one featured unit, before any Memory Trace pulls (C). 'Complete' copy cost unconfirmed.",
+      "src": [
+       1,
+       5,
+       7
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 3,
+      "data": "One-off: free 6-star selectors at 30 and 300 summons, a free random 6-star by Chapter 3, an SSR Trace per Main Story chapter, staple Traces free. Press and community called early rewards generous. Steady-state monthly free pulls: unconfirmed (C).",
+      "src": [
+       4,
+       17
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 1,
+      "data": "By design featured 6-stars were non-limited and joined the permanent pool after about two versions, which is strong. But the global service ended on 2026-06-18 under 20 months after the November 2024 launch; there is no offline version and all player data was deleted, so every character, purchase and story save on global is lost. Neocraft offered transfers with compensation into two of its other games (Tree of Saviour: Neo, Tales of Wind: Radiant Rebirth); no cash refund confirmed.",
+      "src": [
+       2,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "Strength depends heavily on Memory Traces, which have their own banner; Prydwen judged this makes the game less F2P friendly, while noting staple Traces are free. CN 1st-anniversary preview extended upgrades to older standard characters (Cen Ying, Scarlett, Baili Tusu), a sign of catch-up for older units. Pace of endgame scaling: unconfirmed.",
+      "src": [
+       4,
+       13
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Standard dailies with stamina and sweep. No sourced minutes-per-day figure: unconfirmed, estimated 10 to 20 minutes (C).",
+      "src": [
+       4
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 1,
+      "data": "Before shutdown: progression-based growth fund (CN anniversary, Global to follow). The right to return no longer exists on global after 2026-06-18; downloads and in-app purchases closed from 2026-05-07. On CN, new characters stopped from 2026-02-26 while reruns continue.",
+      "src": [
+       8,
+       13,
+       14,
+       12
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "Rates published in game. Purchases were stopped about six weeks before closure and a transfer-with-compensation path offered; no specific reason for shutdown given; no cash refund policy found. Regulator actions or spending tools: unconfirmed.",
+      "src": [
+       8,
+       9,
+       11
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "How to Unlock the Gacha in Ash Echoes",
+      "publisher": "GameLeap",
+      "url": "https://gameleap.com/articles/how-to-unlock-the-gacha-in-ash-echoes",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Ash Echoes Version 1.1 Banner Dates and Characters",
+      "publisher": "GameLeap",
+      "url": "https://www.gameleap.com/articles/ash-echoes-version-1-1-banner-dates-and-characters",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "Ash Echoes banners and gacha system guide",
+      "publisher": "Sportskeeda",
+      "url": "https://sportskeeda.com/mobile-games/ash-echoes-banners-gacha-system-guide",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 4,
+      "title": "Ash Echoes beginner guide",
+      "publisher": "Prydwen",
+      "url": "https://prydwen.gg/ash-echoes/guides/beginner-guide",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 5,
+      "title": "Ash Echoes X Particles Guide: How to Get and Use",
+      "publisher": "GameLeap",
+      "url": "https://gameleap.com/articles/ash-echoes-x-particles-guide-how-to-get-and-use",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "How to Get Resonance Clue in Ash Echoes",
+      "publisher": "GameLeap",
+      "url": "https://www.gameleap.com/articles/how-to-get-resonance-clue-in-ash-echoes",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Ash Echoes Global (in-app purchases)",
+      "publisher": "Apple App Store (US)",
+      "url": "https://apps.apple.com/us/app/-/id6484504004",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 8,
+      "title": "Ash Echoes is shutting down less than two years after launch",
+      "publisher": "TechloMedia",
+      "url": "https://techlomedia.in/2026/05/ash-echoes-is-shutting-down-less-than-two-years-after-launch-123442/",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Ash Echoes to cease operations on June 18, 2026",
+      "publisher": "GameHaunt",
+      "url": "https://gamehaunt.com/ash-echoes-to-cease-operations-on-june-18-2026/",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Ash Echoes shuts down June 18",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Ash-Echoes-shuts-down-June-18.1291282.0.html",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 11,
+      "title": "Ash Echoes to sunset on June 18, 2026",
+      "publisher": "GamingonPhone",
+      "url": "https://gamingonphone.com/news/ash-echoes-to-sunset-on-june-18-2026-ending-its-interdimensional-rpg-journey-after-a-short-global-run/",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Ash Echoes closes on 17 June (RU)",
+      "publisher": "GoHa.ru",
+      "url": "https://www.goha.ru/gavcha-ash-echoes-zakroetsya-17-iyunya-4AwMev",
+      "date": "2026-05",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "Ash Echoes CN - 1st Anniversary Preview",
+      "publisher": "Prydwen blog",
+      "url": "https://blog.prydwen.gg/?p=11056",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 14,
+      "title": "Bai Jing Hui Lang (Ash Echoes CN) to stop character updates from 26 Feb 2026 (CN)",
+      "publisher": "17173",
+      "url": "https://news.17173.com/content/01142026/121213859.shtml",
+      "date": "2026-01-14",
+      "kind": "press"
+     },
+     {
+      "id": 15,
+      "title": "Bai Jing Hui Lang event list (CN)",
+      "publisher": "BWIKI (Bilibili)",
+      "url": "https://wiki.biligame.com/bjhl/%E6%B4%BB%E5%8A%A8%E4%B8%80%E8%A7%88",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 16,
+      "title": "Ash Echoes out now on iOS and Android",
+      "publisher": "Pocket Gamer",
+      "url": "https://www.pocketgamer.com/ash-echoes/out-now-on-ios-and-android",
+      "date": "2024-11",
+      "kind": "press"
+     },
+     {
+      "id": 17,
+      "title": "Ash Echoes tier list",
+      "publisher": "Pocket Gamer",
+      "url": "https://www.pocketgamer.com/ash-echoes/tier-list/",
+      "date": "",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     33,
+     47
+    ]
+   }
+  },
+  "girls-frontline-2": {
+   "name": "Girls' Frontline 2: Exilium",
+   "noteTitle": "A careful look at a careful game",
+   "note": "Girls' Frontline 2 impressed me with its tactics and presentation, and I wrote my first impressions and a beginner guide at launch.\n\nI also ranked weapons that came from three different shops: standard, pass and limited. Three doors to the same room is a classic gacha habit. One clear door would make a strong game easier to love.",
+   "meter": {
+    "score": 44,
+    "confidence": "B",
+    "version": "Global 2nd-anniversary major update 'Siege of Ilion' (new Elite Dolls Koleda and Asteria), live 2026-11-19; community tier lists call it version 3.0",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Generous free currency and frequent free or selectable Elite Dolls, pity that carries between limited banners, and one-click zero-time sweeps with stored stamina keep both the wallet and the daily clock fairly light by genre standards.",
+    "gap": "Every Doll and most of its strength still sit behind random pulls (about USD 2,900 worst case for a full copy), ranked endgame rewards favour the newest units, and cosmetics have been sold through random banners; direct-buy skins and non-ranked endgame rewards would close most of the gap.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Dolls and weapons come from random banners (limited Targeted Access, standard, weapon). Fixed purchases exist (battle pass, monthly items). A skin banner sold a costume at about 1.18% per pull with a 100-pull pity (fans estimated about USD 200 for the skin), so some cosmetics are also behind paid randomness. Free Elite selectors appear in events (Chiral Redundancy offered one chosen Elite Doll or Elite Weapon at no cost).",
+      "src": [
+       3,
+       15,
+       12
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Rates shown in game; guides give Elite (SSR) Doll 0.6% on limited banners, SR every 10 pulls, soft pity from pull 58, hard pity 80, 50/50 on the featured Doll with the next Elite guaranteed (worst case 160); pity carries over between limited Doll banners but not across banner types. Weapon banner: soft pity from about 50, Elite weapon by 70, 75% featured. Guides conflict on some details (CN-era write-ups), so B.",
+      "src": [
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 2,
+      "data": "Official App Store: 6,480 Credit Tokens for USD 99.99; Credit Tokens convert 1:1 into Collapse Pieces; one pull = 150 Collapse Pieces. So USD 2.31 a pull at the best regular bulk price (own arithmetic). One featured Doll: about 93 pulls on average with the 50/50 (estimate from the pity curve), so about USD 215; worst case 160 pulls, USD 370. A 'complete' copy (V6 = 7 copies plus signature weapon, worst 7 x 160 + 140 pulls) is up to about 1,260 pulls, about USD 2,900 worst case; about USD 1,700 on average (estimate).",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 4,
+      "data": "Steady-state free income per a community sheet includes about 120 pulls a month from login and further amounts from ranked PvP and guild (Gunsmoke Frontline) rankings; exact per-month total unconfirmed. Event peaks: the 1.5-year anniversary promised 470+ free pulls over time, 720+ including daily tasks, across about four months (dev estimate quoted by press); the 2nd anniversary gives 115+ pulls and 12,000+ Collapse Pieces for logging in (official). Free Elite Dolls in events (Harpsy and Loreley at 1.5 anniversary). Prydwen calls the game very F2P friendly. At over 100 free pulls a month in event windows, one featured unit worst case (160) is within about 1.5 to 2 months.",
+      "src": [
+       8,
+       9,
+       10,
+       14,
+       7
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 3,
+      "data": "New Elite Dolls debut on limited Targeted banners; the community wiki says time-limited Dolls are added to the standard Elite pool over time (one per cycle) and reruns occur; event selectors let players pick an older Elite Doll or weapon. Limited skins and event cosmetics can be time-bound. Median wait to rerun: unconfirmed.",
+      "src": [
+       6,
+       12
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 2,
+      "data": "New Dolls keep arriving each half-patch (OTs-14, Soppo, Koleda, Asteria) and MOD forms of existing Dolls began in 2026 (Nemesis: Gnosis, the first MOD Doll). Ranked weekly boss and guild modes pay free pulls by ranking (community sheet lists hundreds of pulls a patch for top guild tiers), which ties top endgame rewards to holding the newest units. Pace of scaling against older units: not measured, B/C.",
+      "src": [
+       11,
+       8,
+       13
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 4,
+      "data": "Stages with all sub-objectives cleared can be swept in one click at zero time; stamina cap 180 with excess stored in the Dispatch Room so it does not overflow immediately; an auto button spends stamina in seconds. Weekly chores include ranked boss and guild modes. Minutes per day: unconfirmed, estimated 5 to 15 (C).",
+      "src": [
+       7,
+       18
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Large login gifts at anniversaries help returners (115+ pulls at the 2nd anniversary), and press framed Chiral Redundancy (Aug to Sep 2026) as 'the best time to return' thanks to story and selector rewards. A dedicated returner system or difficulty choice: unconfirmed.",
+      "src": [
+       12,
+       14
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "Rates published in game. On the CN server in January 2026, a dispute over story and skin pricing led to an apology, compensation mail for all players created before 2026-01-10, removal of one costume series with refund vouchers, and an official denial of shutdown rumours. Earlier, a skin gacha sent recent Steam reviews to Overwhelmingly Negative. Spending limit tools and loot-box-ban availability: unconfirmed.",
+      "src": [
+       16,
+       17,
+       15
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "GIRLS' FRONTLINE 2: EXILIUM (in-app purchases)",
+      "publisher": "Apple App Store (US)",
+      "url": "https://apps.apple.com/us/app/girls-frontline-2-exilium/id6502505286",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 2,
+      "title": "Girls' Frontline 2: Exilium top-up",
+      "publisher": "BuffHub",
+      "url": "https://buffhub.com/top-up/girls-frontline-2-exilium.html",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 3,
+      "title": "Girls' Frontline 2 Exilium gacha explained",
+      "publisher": "Sportskeeda",
+      "url": "https://www.sportskeeda.com/mobile-games/girls-frontline-2-exilium-gacha-explained",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 4,
+      "title": "What is Pity in Girls' Frontline 2: Exilium? How to get guaranteed SSR characters",
+      "publisher": "Dexerto",
+      "url": "https://dexerto.com/gaming/pity-girls-frontline-2-exilium-2999357",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Gacha System",
+      "publisher": "Prydwen",
+      "url": "https://prydwen.gg/gfl-exilium/guides/gacha-explained",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 6,
+      "title": "Girls' Frontline 2: Exilium",
+      "publisher": "IOP Wiki",
+      "url": "https://iopwiki.com/wiki/Girls'_Frontline_2:_Exilium",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 7,
+      "title": "Beginner guide",
+      "publisher": "Prydwen",
+      "url": "https://prydwen.gg/gfl-exilium/guides/beginner-guide",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 8,
+      "title": "GFL2 free pulls by source (community sheet)",
+      "publisher": "Google Docs (community)",
+      "url": "https://docs.google.com/document/d/1Lw45-3H96lrYUAigMgP5LNRndbB6v9aMMFSvW4klP_I/mobilebasic",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 9,
+      "title": "Girls' Frontline 2: Exilium 1.5 Anniversary celebrates with new Dolls and exciting anime collabs",
+      "publisher": "Shacknews",
+      "url": "https://www.shacknews.com/article/149736/girls-frontline-2-exilium-15-anniversary-celebrates-with-new-dolls-and-exciting-anime-collabs",
+      "date": "2026-06",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Girls' Frontline 2 1.5 year anniversary",
+      "publisher": "PCGamesN",
+      "url": "https://www.pcgamesn.com/girls-frontline-2/1-5-year-anniversary",
+      "date": "2026-06",
+      "kind": "press"
+     },
+     {
+      "id": 11,
+      "title": "Girls' Frontline 2: Exilium 'Chiral Redundancy' update introduces OTs-14, the first MOD Doll Nemesis: Gnosis, and major rewards",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2026/09/girls-frontline-2-exilium-chiral-redundancy-update-introduces-ots-14-the-first-mod-doll-nemesis-gnosis-and-major-rewards",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "New Elite Dolls, story content and rewards make Chiral Redundancy the best time to return to Girls' Frontline 2: Exilium",
+      "publisher": "Siliconera",
+      "url": "https://www.siliconera.com/new-elite-dolls-story-content-and-rewards-make-chiral-redundancy-the-best-time-to-return-to-girls-frontline-2-exilium/",
+      "date": "2026-08",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "Girls' Frontline 2 Celebrates 2nd Anniversary with Koleda, Asteria, and DJMAX Collaboration",
+      "publisher": "Inven Global",
+      "url": "https://www.invenglobal.com/articles/28509/girls-frontline-2-celebrates-2nd-anniversary-with-koleda-asteria-and-djmax-collaboration",
+      "date": "2026-11",
+      "kind": "press"
+     },
+     {
+      "id": 14,
+      "title": "2nd Anniversary Major Update is now available",
+      "publisher": "GIRLS' FRONTLINE 2: EXILIUM EN (official X)",
+      "url": "https://x.com/GFL2EXILIUM_EN/status/2123408456195477775",
+      "date": "2026-11-19",
+      "kind": "official"
+     },
+     {
+      "id": 15,
+      "title": "Girls' Frontline 2: 1% chance skin gacha drama boils over as Steam reviews hit Overwhelmingly Negative",
+      "publisher": "The Escapist",
+      "url": "https://www.escapistmagazine.com/news-girls-frontline-steam-reviews-hit-overwhelmingly-negative/",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 16,
+      "title": "Girls' Frontline 2 controversy report (CN)",
+      "publisher": "17173",
+      "url": "https://news.17173.com/z/sq2026/content/01262026/123951370.shtml",
+      "date": "2026-01-26",
+      "kind": "press"
+     },
+     {
+      "id": 17,
+      "title": "Girls' Frontline 2 costume removal and compensation (CN)",
+      "publisher": "17173",
+      "url": "https://news.17173.com/z/sq2026/content/01292026/155849165.shtml",
+      "date": "2026-01-29",
+      "kind": "press"
+     },
+     {
+      "id": 18,
+      "title": "Girls' Frontline 2 Exilium stamina guide: How to get and where to spend",
+      "publisher": "Sportskeeda",
+      "url": "https://www.sportskeeda.com/mobile-games/girls-frontline-2-exilium-stamina-guide-how-get-spend",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 19,
+      "title": "Girls' Frontline 2: Exilium generates $25 million in revenue on mobile after one month",
+      "publisher": "GamingonPhone",
+      "url": "https://gamingonphone.com/news/girls-frontline-2-exilium-generates-25-million-in-revenue-on-mobile-after-one-month",
+      "date": "2025-01",
+      "kind": "press"
+     },
+     {
+      "id": 20,
+      "title": "Girls Frontline 2: Korea becomes the second largest revenue contributor after Japan",
+      "publisher": "Sensor Tower",
+      "url": "https://sensortower.com/ko/blog/Girls-Frontline-2-Korea-becomes-the-second-largest-revenue-contributor-after-Japan",
+      "date": "2025-03",
+      "kind": "press"
+     },
+     {
+      "id": 21,
+      "title": "Girls' Frontline 2: Exilium news",
+      "publisher": "Game8",
+      "url": "https://game8.co/articles/latest/girls-frontline-2-exilium-news",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 22,
+      "title": "Girls' Frontline 2: Exilium's anniversary bash is all about huge rewards and hot new features",
+      "publisher": "Kotaku",
+      "url": "https://kotaku.com/girls-frontline-2-exiliums-anniversary-bash-is-all-about-huge-rewards-and-hot-new-features-2000646724",
+      "date": "2025-11",
+      "kind": "press"
+     },
+     {
+      "id": 23,
+      "title": "Girls' Frontline 2: Exilium Corposant update",
+      "publisher": "Pocket Tactics",
+      "url": "https://www.pockettactics.com/girls-frontline-2-exilium/corposant-update",
+      "date": "2026-03-23",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     34,
+     50
+    ]
+   }
+  },
+  "pokemon-tcg-pocket": {
+   "name": "Pokémon TCG Pocket",
+   "noteTitle": "Cards I opened with a child's eyes",
+   "note": "TCG Pocket brought back the feeling of opening packs as a kid, and the decks I wrote about were often the cheap, odd ones I loved most, like a Caterpie that wouldn't evolve.\n\nThe packs are the gacha here, wrapped in nostalgia. A next-gen card game would keep the thrill of opening and still let you build the deck you dream of without chasing rare prints.",
+   "meter": {
+    "score": 57,
+    "confidence": "B",
+    "version": "C Series, first set Dual Fusion (C1), live 2026-10-29 (UTC); Ranked Match Season C1 from 2026-11-30",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Pack Points give every card a known, finite ceiling, two free packs a day make a real free path, and old sets never leave the shop, so nothing you love is on a clock. Unlimited rental decks let anyone play the current meta without owning it.",
+    "gap": "Almost everything bought with money is still a random pack, and points stay locked to one set, so the ceiling for a chase card is high (500 packs). The 2-pack stamina cap ties the free path to a daily check-in that a bankable or universal reward would remove.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 2,
+      "data": "Poké Gold (premium currency) is spent mainly on booster packs: 6 Poké Gold per pack, 60 per 10-pack [1][2]; every pack is random. Premium Pass ($9.99/month, reported) adds pack stamina and cosmetics, also tied to random packs [5]. Direct-buy items exist (cosmetic accessory bundles, e.g. a monthly 115 Poké Gold + accessories bundle at $22.99; a shiny Mewtwo card sold inside a ~$23 bundle in 2025) [20][17], but the core paid loop is random. Pack Points (5 per pack) convert randomness into a chosen card, but are earned only by opening packs of that set [3][9]. Read: classic norm, softened by points.",
+      "src": [
+       1,
+       2,
+       3,
+       5,
+       9,
+       17,
+       20
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 4,
+      "data": "Per-slot offering rates are shown in game; community tables (Game8) give 4◆ (ex) at 6.664% in card 5, God Pack 0.05% (1 in 2,000) [4]. Pack Points act as a visible, deterministic ceiling: 4◆ card 500 points (100 packs), 1★ immersive-style tiers up to 1,500, Crown Rare 2,500 points (500 packs) [3]. Points stay tied to each set (no universal points, confirmed again in the Oct 2026 producer letter) [8][9]. No soft pity on the rare slot itself.",
+      "src": [
+       3,
+       4,
+       8,
+       9
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 3,
+      "data": "Conversion: 'featured character' read as a 2-copy playset (the deck limit is 2) of one new meta deck's key 4◆ ex card, plus one chase Crown Rare. Price used: best regular bulk Poké Gold bundle reported at 690 Poké Gold for $99.99 (115 packs), about $0.87 per pack [2][1]; not confirmed in game, B. One key ex, 2 copies: worst case 200 packs (2 x 500 points) = about $174; average estimate about 120-130 packs (about $105-115), assuming about 6 4◆ cards share a pack's 6.664% slot (C). Whole deck core (two ex, 4 copies): worst 400 packs = about $348, average estimate about 200 packs (about $174) (C). Chase Crown Rare: worst 500 packs = about $435 (points ceiling); random pull rate is far lower than the ceiling, so the ceiling is the realistic cost. Trading (Shinedust) and Wonder Pick lower these figures for active players.",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 4,
+      "data": "Pack stamina refills one free pack per 12 hours (2 a day, about 60 a month) [1][5]; missions, events and free pass tiers add Pack Hourglasses (amount varies by month, estimate 20-40 extra packs a month, C). Since Oct 2026 a free weekly First Partners special pack (about 4 a month) and immersive cards from missions [8][10]. Wonder Pick gives extra chances at other players' pulls. Estimate 80-100 free packs a month: the 2-copy worst case for one ex (200 packs) is about 2 to 2.5 months of free play. No free card selector found.",
+      "src": [
+       1,
+       5,
+       8,
+       10
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 4,
+      "data": "Booster sets stay available to open after release (no rotation out of the shop found), and Pack Points for an old set keep their value [3][9]. Event promo cards and some cosmetic bundles are time-limited, but the game ran a PROMO Reissue Event (2026-10-29 to 11-12) returning B Series promos [19]. Time-limited premium-currency cosmetic bundles still exist [11][17].",
+      "src": [
+       3,
+       9,
+       11,
+       17,
+       19
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "New expansions came about every 4 weeks in A and B series; the Oct 2026 producer letter moves the C Series to about 6 weeks [8]. Each set reshapes the meta (Mega ex in 2025-2026, dual-type Mega ex in Dual Fusion) [10]. Ranked Match (since 2025) rewards are emblems and cosmetics, not power [16]. Rental decks with no use limit (Oct 2026) let players try new decks without owning them [8].",
+      "src": [
+       8,
+       10,
+       16
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Daily loop: open 2 packs, daily missions, Wonder Pick: about 5 to 10 minutes. Stamina caps at 2 packs (24 hours), so a player must check in at least once a day, ideally twice, or lose free packs [1][5]. Weekly First Partners pack adds a weekly check [8]. Hourglasses can be banked, which softens the cap.",
+      "src": [
+       1,
+       5,
+       8
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "No difficulty choice (PvE solo battles are fixed tiers), but nothing owned is lost when pausing; old sets and their Pack Points wait for the player [3][9]. Rental decks without limits and a Community Decks browser (Oct 2026) help a returning player play the current meta at once [8]. Lost value while away: the free pack stamina beyond the 2-pack cap. Dedicated returning-player rewards: unconfirmed.",
+      "src": [
+       3,
+       8,
+       9
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 3,
+      "data": "Not released in Belgium or the Netherlands because of their loot box rules [12]. From June 2026, PEGI rates games selling paid random items at 16+ in Europe; Pocket is listed PEGI 16 on Google Play in the UK [13]. A daily limit on Poké Gold spent on pack stamina (720 a day) is reported by guides (unconfirmed against official text). Platform parental controls and Japan's gacha self-regulation apply. No in-game monthly spending cap found.",
+      "src": [
+       12,
+       13
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "What to Get with Poke Gold in Pokemon TCG Pocket",
+      "publisher": "Game Rant",
+      "url": "https://gamerant.com/pokemon-tcg-pocket-poke-gold-best-thing-to-buy-currency-spend-guide/",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Poke Gold Farming Guide (bundle table)",
+      "publisher": "Game8",
+      "url": "https://game8.co/games/Pokemon-TCG-Pocket/archives/481400",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "Pack Points Guide",
+      "publisher": "20cards",
+      "url": "https://20cards.com/guides/pack-points",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 4,
+      "title": "Pull rates and rarity tables",
+      "publisher": "Game8",
+      "url": "https://game8.co/games/Pokemon-TCG-Pocket/archives/474500",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "All Pokemon TCG Pocket currencies, microtransactions and how to get them",
+      "publisher": "GamesRadar+",
+      "url": "https://gamesradar.com/games/pokemon/pokemon-tcg-pocket-currencies-gold-shop-tickets-hourglasses",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "Pokémon TCG Pocket update to remove Trade Tokens following player feedback",
+      "publisher": "Nintendo Life",
+      "url": "https://www.nintendolife.com/news/2025/03/pokemon-tcg-pocket-update-to-remove-trade-tokens-following-player-feedback",
+      "date": "2025-03",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Pokémon TCG Pocket reverses a controversial feature",
+      "publisher": "Pocket Tactics",
+      "url": "https://www.pockettactics.com/pokemon-tcg-pocket/trade-update",
+      "date": "2025",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "Oct 2026 Producer Letter: 6-week release cycle, new mission rewards, new battle events",
+      "publisher": "Bulbagarden forums (relaying the official letter)",
+      "url": "https://bulbagarden.net/threads/pokemon-tcg-pocket-oct-2026-producer-letter-reveals-upcoming-changes-to-the-game-6-week-release-cycle-new-mission-rewards-new-battle-events-more.311793/",
+      "date": "2026-10",
+      "kind": "community"
+     },
+     {
+      "id": 9,
+      "title": "Pokemon TCG Pocket's Wholesale Changes Don't Include Universal Pack Points",
+      "publisher": "TheGamer",
+      "url": "https://www.thegamer.com/pokemon-tcg-pocket-changes-universal-pack-points/",
+      "date": "2026-10",
+      "kind": "press"
+     },
+     {
+      "id": 10,
+      "title": "Dual-type Cards to Debut in Pokémon TCG Pocket with new Dual Fusion Expansion",
+      "publisher": "The Pokémon Company International via Games Press",
+      "url": "https://www.gamespress.com/Dual-type-Cards-to-Debut-in-Pokemon-TCG-Pocket-with-new-Dual-Fusion-Ex",
+      "date": "2026-10",
+      "kind": "official"
+     },
+     {
+      "id": 11,
+      "title": "Poké Gold sale deals November 2026",
+      "publisher": "Pokemon-Zone",
+      "url": "https://www.pokemon-zone.com/events/poke-gold-sale-deals-november-2026/",
+      "date": "2026-11",
+      "kind": "community"
+     },
+     {
+      "id": 12,
+      "title": "Pokémon TCG Pocket, gacha and loot boxes",
+      "publisher": "Kotaku",
+      "url": "https://kotaku.com/pokemon-tcg-pocket-gacha-loot-box-gambling-1851690838",
+      "date": "2024-11",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "Games with loot boxes receive updated PEGI 16 rating for paid random items",
+      "publisher": "PocketGamer.biz",
+      "url": "https://www.pocketgamer.biz/games-with-loot-boxes-receive-updated-pegi-16-rating-for-paid-random-items/",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 14,
+      "title": "Pokémon TCG Pocket surpasses 100 million downloads",
+      "publisher": "Sensor Tower",
+      "url": "https://sensortower.com/blog/pokemon-tcg-pocket-100-million-downloads",
+      "date": "2026-02",
+      "kind": "press"
+     },
+     {
+      "id": 15,
+      "title": "Pokémon Trading Card Game Pocket celebrates second anniversary",
+      "publisher": "PocketGamer.biz (AppMagic data)",
+      "url": "https://www.pocketgamer.biz/pokmon-trading-card-game-pocket-celebrates-second-anniversary/",
+      "date": "2026-10",
+      "kind": "press"
+     },
+     {
+      "id": 16,
+      "title": "Pokémon TCG Pocket is finally getting ranked matches",
+      "publisher": "GamesRadar+",
+      "url": "https://gamesradar.com/games/pokemon/pokemon-tcg-pocket-is-finally-getting-ranked-matches-along-with-a-special-event-and-a-new-set-of-cards-adding-god-itself-to-the-gacha",
+      "date": "2025",
+      "kind": "press"
+     },
+     {
+      "id": 17,
+      "title": "Pokémon TCG Pocket locks a new shiny Mewtwo card behind a $23 premium currency bundle",
+      "publisher": "Video Games Chronicle",
+      "url": "https://www.videogameschronicle.com/news/pokemon-tcg-pocket-locks-a-new-shiny-mewtwo-card-behind-a-23-premium-currency-bundle",
+      "date": "2025",
+      "kind": "press"
+     },
+     {
+      "id": 18,
+      "title": "Pokémon TCG Pocket surpasses Pokémon Go with $1.3B (AppMagic)",
+      "publisher": "Outlook Respawn",
+      "url": "https://respawn.outlookindia.com/gaming/gaming-news/pokémon-digital-card-game-surpasses-pokémon-gos-debut-performance",
+      "date": "2025",
+      "kind": "press"
+     },
+     {
+      "id": 19,
+      "title": "Various events for Pokémon TCG Pocket's second anniversary celebration now underway",
+      "publisher": "Bulbagarden forums",
+      "url": "https://bulbagarden.net/threads/various-events-for-pokemon-tcg-pockets-second-anniversary-celebration-now-underway.311891/",
+      "date": "2026-10",
+      "kind": "community"
+     },
+     {
+      "id": 20,
+      "title": "Shop (TCG Pocket)",
+      "publisher": "Bulbapedia",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Shop_(TCG_Pocket)",
+      "date": "",
+      "kind": "community"
+     }
+    ],
+    "draft": true,
+    "band": [
+     50,
+     64
+    ]
+   }
+  },
+  "shadowverse-worlds-beyond": {
+   "name": "Shadowverse: Worlds Beyond",
+   "noteTitle": "When a launch tells you everything",
+   "note": "I wrote about Shadowverse: Worlds Beyond when its launch went wrong: a pack price five times higher and a crafting system that held your duplicates hostage. The game itself was polished and beautiful.\n\nIt was a clear lesson: players notice when the economy fights them. The fix is simple to say and hard to do: let the cards you own work for you."
+  },
+  "vanguard-dear-days": {
+   "name": "Cardfight!! Vanguard Dear Days",
+   "noteTitle": "A card game simulator and its price tag",
+   "note": "My piece on Vanguard Dear Days looked at what a card game simulator should cost, and why players reacted the way they did.\n\nI still believe a digital card game can be generous and still sustainable. The limit is pricing randomness on top of a game people already paid for. Direct prices would fix most of it.",
+   "meter": {
+    "score": 89,
+    "confidence": "B",
+    "version": "Dear Days 2, released 2025-01-30 (Switch, Steam); latest confirmed patch Ver. 1.6.0 (2026-02-04/05); latest confirmed card DLC Card Unlock Vol. 8 [DZ-SS11] 'Festival Booster 2025' (April 2026). Dear Days 2 is the current game; no Dear Days 3 found.",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Nothing paid is random: you buy the game and fixed card sets, earn packs by playing, craft what you want, and can buy a complete playset outright, so cost is known up front and nothing is on a clock.",
+    "gap": "New sets are paid DLC on top of a full-price game, so keeping up with the card pool costs about $20 to $35 a set; pack odds are not clearly published and the real-world card pool still brings power creep.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 5,
+      "data": "Premium game: $64.99 to $69.99 base price [1][15]. Booster packs are bought in the in-game shop with points earned in story and online fights; duplicates give crafting points to make chosen cards [12][13]. Paid DLC is fixed content: Card Unlock volumes (about $19.99 each) add a set's booster to the in-game shop and make its cards craftable [4][9]; Complete Playset DLC adds 4 copies of each C, R, RR and RRR card of a set ($6.99 to $14.99 on Steam) [7][8]. No premium currency or paid random item found.",
+      "src": [
+       1,
+       4,
+       7,
+       8,
+       9,
+       12,
+       13,
+       15
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 3,
+      "data": "Nothing paid is random, so odds matter less. In-game pack rates: not found published (unconfirmed). Crafting with points gives a deterministic route to any unlocked card [12][4].",
+      "src": [
+       4,
+       12
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 4,
+      "data": "Conversion: 'featured character' read as a full playset (4 copies, the deck limit) of a new set's key cards. Cost: the set's Card Unlock DLC (about $19.99) [9], then packs and crafting with free in-game points; or, to skip the grind, the set's Complete Playset DLC ($6.99 to $14.99 on Steam) for 4 copies of every C/R/RR/RRR card [8][7]. Total for one new set: about $20 to $35 on top of the base game, average and worst case equal (no randomness). The Additional Card Unlock Pass (four volumes) is listed around $64.99 [6][8]. Special high-rarity art versions (beyond RRR) come from packs earned in play.",
+      "src": [
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 4,
+      "data": "All base-game cards (sets from 'Descent of the King of Knights' to 'Banquet of Divas' at launch, over 3,000 Standard cards) can be earned by playing [1][14]. Players report enough points to build a favourite deck in under 5 hours (community claim) [13]. Limit: sets released after launch need a paid Card Unlock volume first [4][6]. No timed free-pull concept applies.",
+      "src": [
+       1,
+       4,
+       6,
+       13,
+       14
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 5,
+      "data": "Offline story and collection; DLC stays on sale and 'only needs to be bought once' [9]. No time-limited banners, events or cosmetics found (unconfirmed for online events).",
+      "src": [
+       9
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 4,
+      "data": "Card pool follows the real Vanguard game, so newer sets carry stronger cards; Ver. 1.6.0 (Feb 2026) updated restricted cards [11]. No endgame rewards that require new cards found; ranked online is optional.",
+      "src": [
+       11
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 5,
+      "data": "No stamina, daily login rewards or daily missions found (unconfirmed for online features). Play at your own pace.",
+      "src": [
+       12
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "Single-player story mode against AI, can be paused at any time without loss [12]. Difficulty settings: unconfirmed. Restricted list updates may change decks after a break [11].",
+      "src": [
+       11,
+       12
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 4,
+      "data": "No paid randomness, so loot box rules and the 2026 PEGI 16 paid-random-item rule do not apply. Purchases are fixed-price through Nintendo eShop and Steam, with their parental controls and spending limits [7][15]. No regulator action found.",
+      "src": [
+       7,
+       15
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Cardfight!! Vanguard Dear Days 2 appears on Switch and PC",
+      "publisher": "Siliconera",
+      "url": "https://www.siliconera.com/cardfight-vanguard-dear-days-2-appears-on-switch-and-pc/",
+      "date": "2025-01",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Cardfight!! Vanguard Dear Days 2 official site",
+      "publisher": "Bushiroad",
+      "url": "https://vgdd2.cf-vanguard.com/en",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 3,
+      "title": "Card Unlock (DLC page)",
+      "publisher": "Bushiroad",
+      "url": "https://vgdd2.cf-vanguard.com/en/dlc/card-unlock/",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 4,
+      "title": "DD 2: Card Unlock Vol.1 [DZ-BT04] 'Destined Showdown'",
+      "publisher": "Steam (Bushiroad listing)",
+      "url": "https://store.steampowered.com/app/3332330/Cardfight_Vanguard_DD_2Card_Unlock_Vol1_DZBT04_Destined_Showdown/",
+      "date": "2025-04-17",
+      "kind": "official"
+     },
+     {
+      "id": 5,
+      "title": "DD 2: Card Unlock Vol. 8 [DZ-SS11] 'Festival Booster 2025'",
+      "publisher": "Steam (Bushiroad listing)",
+      "url": "https://store.steampowered.com/app/4306500/Cardfight_Vanguard_DD_2Card_Unlock_Vol_8DZSS11Festival_Booster_2025/",
+      "date": "2026-04-15",
+      "kind": "official"
+     },
+     {
+      "id": 6,
+      "title": "DD 2: Additional Card Unlock Pass",
+      "publisher": "Steam (Bushiroad listing)",
+      "url": "https://store.steampowered.com/app/3332310/Cardfight_Vanguard_DD_2Additional_Card_Unlock_Pass/",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 7,
+      "title": "DD 2: Complete Playset 07 'DZ-BT2'",
+      "publisher": "Nintendo eShop",
+      "url": "https://nintendo.com/us/store/products/cardfight-vanguard-dd-2-complete-playset-07-dz-bt-70050000054491-switch",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 8,
+      "title": "VGDD2 DLC list and prices",
+      "publisher": "SteamDB",
+      "url": "https://steamdb.info/app/2457540/dlc/",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 9,
+      "title": "DD 2: Card Unlock Vol. 6 [DZ-BT07] 'Moon Fangs & Cerulean Blaze'",
+      "publisher": "Deku Deals",
+      "url": "https://www.dekudeals.com/items/cardfight-vanguard-dd-2-card-unlock-vol6",
+      "date": "2025-12-03",
+      "kind": "community"
+     },
+     {
+      "id": 10,
+      "title": "DD 2: Card Unlock Vol. 8 [DZ-SS11] 'Festival Booster 2025'",
+      "publisher": "Deku Deals",
+      "url": "https://www.dekudeals.com/items/cardfight-vanguard-dd-2-card-unlock-vol-8-dz-ss11-festival-booster-2025",
+      "date": "2026-04",
+      "kind": "community"
+     },
+     {
+      "id": 11,
+      "title": "Cardfight!! Vanguard Dear Days 2 (Switch): all the updates (latest: Ver. 1.6.0)",
+      "publisher": "Perfectly Nintendo",
+      "url": "https://www.perfectly-nintendo.com/?p=649030",
+      "date": "2026-02",
+      "kind": "press"
+     },
+     {
+      "id": 12,
+      "title": "Cardfight Vanguard Dear Days 2 - Review",
+      "publisher": "Sirus Gaming",
+      "url": "https://sirusgaming.com/cardfight-vanguard-dear-days-2-review/",
+      "date": "2025",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "THIS is a $70 game??? (discussion)",
+      "publisher": "Steam Community",
+      "url": "https://steamcommunity.com/app/2457540/discussions/0/800093196998804994/",
+      "date": "2025",
+      "kind": "community"
+     },
+     {
+      "id": 14,
+      "title": "Cardfight!! Vanguard Dear Days 2 announced for Switch, PC",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2024/08/cardfight-vanguard-dear-days-2-announced-for-switch-pc",
+      "date": "2024-08",
+      "kind": "press"
+     },
+     {
+      "id": 15,
+      "title": "Cardfight!! Vanguard Dear Days 2 on Steam",
+      "publisher": "Steam",
+      "url": "https://store.steampowered.com/app/2457540/",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 16,
+      "title": "Card Unlock Vol.8 'Festival Booster 2025' press release",
+      "publisher": "Bushiroad",
+      "url": "https://bushiroad.com/media/a92a431d822e1e54",
+      "date": "2026-04-16",
+      "kind": "official"
+     }
+    ],
+    "draft": true,
+    "band": [
+     82,
+     94
+    ]
+   }
+  },
+  "pokemon-unite": {
+   "name": "Pokémon UNITE",
+   "noteTitle": "A game I loved, and watched end",
+   "note": "Pokémon UNITE is the game I've written about most, from Master rank to the day it announced its end. I loved the matches, the community and my mains.\n\nThe posts here also show the other side: expiring tickets, gem maths, skin gacha, my coins gone after a break. Those were choices, not necessities. A next-gen UNITE would have kept everything I loved and let what I earned stay mine."
+  },
+  "pokemon-champions": {
+   "name": "Pokémon Champions",
+   "noteTitle": "A different kind of collecting",
+   "note": "Pokémon Champions isn't a classic gacha, and I liked it for that. Recruiting on a timer and limited tickets still left me checking in more than I wanted to.\n\nIt's a small thing, and an easy one to change: timers that wait for you instead of the other way around.",
+   "meter": {
+    "score": 82,
+    "confidence": "B",
+    "version": "Ver. 1.2.0 (9 Sep 2026, Regulation M-C); a further Switch update on 6 Oct 2026; ranked season M-7/M-8 in Nov 2026",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "Nothing paid is sealed: you see the Pokémon before you recruit it, VP cannot be bought, and HOME transfers let you bring Pokémon you already earned in the mainline games. Revenue leans on passes, storage and membership, not on draws.",
+    "gap": "The random 22-hour lineup decides which species you can recruit, and its weights are not published. Publishing lineup odds and adding a direct, priced-in-VP path to a chosen species would close the main gap.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 4,
+      "data": "No paid blind draws. The only currency, Victory Points (VP), cannot be bought with money. Roster Ranch shows 10 random Pokémon with preset stats and moves; the player sees them and chooses one (free 7-day trial, or permanent for 2,500 VP or one Teammate Ticket). Money can buy Teammate Tickets (Starter Pack, about $6.99: 30 Teammate Tickets, 50 Training Tickets, +50 box spaces), which are spent on that random lineup, and Teammate Tickets can steer a refresh toward a type or Poké Ball. So money speeds access to a randomised offer, but never buys a sealed random result. Pokémon from mainline games can also be brought in through Pokémon HOME with no recruit cost.",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 2,
+      "data": "No pity is needed because nothing paid is sealed, but the weights of the 10-Pokémon lineup and the shiny rate are not published (\"exact appearance rate is unknown\" per community trackers). No guarantee that a chosen species appears on the next refresh.",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 4,
+      "data": "A specific Pokémon: free by transfer from Pokémon HOME if you own it in a mainline game; otherwise 2,500 VP (or 1 ticket) when it appears in a lineup, plus about 1,000 to 2,000 VP to retrain it (an ability change about 400 VP). VP is earned free (about 300 VP per ranked match, about 500 VP from daily missions). In USD the Starter Pack works out near $0.23 per permanent recruit, but no USD price exists for a guaranteed species, because the lineup is random and refreshes every 22 hours (Quick Coupons or VP skip the wait). No dupes or signature items.",
+      "src": [
+       2,
+       3,
+       5,
+       6
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 4,
+      "data": "New players start with 10,000 VP (4 recruits). Free trial recruit every 22 hours. 24 Quick Coupons a day from daily missions (each cuts 1 hour off the refresh). VP from ranked and missions; free Battle Pass track gives Teammate Tickets; Mega Stones 2,000 VP each in the Frontier Shop and some free from tutorials. Critics note the free VP flow is tight for new players because recruiting, training and Mega Stones share one pool.",
+      "src": [
+       2,
+       3,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 3,
+      "data": "The regular roster rotates but stays permanent. Special rosters are short windows: Global Challenge 2026 Special Roster 24 Apr to 4 May 2026 (31 Pokémon), 2026 Worlds Commemorative Roster 24 Aug to 9 Sep 2026 (10 Pokémon, ticket in mailbox). Battle Pass rewards are seasonal; some Premium Pass Mega Stones can also be bought for VP. Trial recruits expire after 7 days.",
+      "src": [
+       3,
+       8
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 3,
+      "data": "Regulation sets change the legal pool: Ver. 1.2.0 brought Regulation M-C with six new Mega Evolutions and removed moves from some Pokémon. Older recruits are not made weaker by stat inflation, but each regulation shifts which Pokémon are legal and strong.",
+      "src": [
+       9,
+       10
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 3,
+      "data": "Three daily missions (about 500 VP plus Quick Coupons), a 22-hour lineup timer, and membership missions that only run while membership is active. No stamina found.",
+      "src": [
+       5,
+       7
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 3,
+      "data": "Online play needs no Nintendo Switch Online. VP and Pokémon stay when you pause; trial recruits and seasonal pass rewards do not wait. No catch-up system found.",
+      "src": [
+       1,
+       4
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 3,
+      "data": "Platform parental controls (Nintendo, Apple, Google). Nothing random is sold for money, so loot-box laws do not bite. Paid items are a $9.99 season Battle Pass, membership at $4.99 a month or $49.99 a year (box +1,000, 15 teams, membership missions), and the Starter Pack. No regulator action found.",
+      "src": [
+       1,
+       4,
+       7
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Pokémon Champions is free to start, paid digital version coming",
+      "publisher": "GamesRadar",
+      "url": "https://www.gamesradar.com/games/pokemon/pokemon-stadium-like-battling-game-pokemon-champions-is-free-to-start-but-a-paid-digital-version-is-coming-to-switch-2-and-og-switch-too",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "How To Get And Use Teammate Tickets In Pokemon Champions",
+      "publisher": "TheGamer",
+      "url": "https://www.thegamer.com/pokemon-champions-teammate-tickets-free-permanent-recruit-guide/",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "Roster Ranch",
+      "publisher": "Bulbapedia",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Roster_Ranch",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 4,
+      "title": "Nintendo's new free-to-play Pokemon Champions battler has its own $50 yearly subscription",
+      "publisher": "TweakTown",
+      "url": "https://www.tweaktown.com/news/110935/nintendo-new-free-to-play-pokemon-champions-battler-has-its-own-50-yearly-subscription/index.html",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Missions",
+      "publisher": "Serebii",
+      "url": "https://serebii.net/pokemonchampions/missions.shtml",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 6,
+      "title": "Pokemon Champions says it's not pay-to-win, but that might not be entirely accurate",
+      "publisher": "Gamepressure",
+      "url": "https://www.gamepressure.com/newsroom/pokemon-champions-says-its-not-pay-to-win-but-that-might-not-be-e/z5825f",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 7,
+      "title": "Pokémon Champions: in-game purchases, membership and battle pass explained",
+      "publisher": "Nintendo Life",
+      "url": "https://www.nintendolife.com/guides/pokemon-champions-in-game-purchases-membership-and-battle-pass-explained",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 8,
+      "title": "2026 Worlds Commemorative Roster",
+      "publisher": "Bulbapedia",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/2026_Worlds_Commemorative_Roster",
+      "date": "2026-08-24",
+      "kind": "community"
+     },
+     {
+      "id": 9,
+      "title": "Pokémon Champions - Version 1.2 Update",
+      "publisher": "Serebii",
+      "url": "https://serebii.net/news/2026/09-September-2026.shtml",
+      "date": "2026-09-09",
+      "kind": "community"
+     },
+     {
+      "id": 10,
+      "title": "Pokémon Champions: patch 1.2.0 removes three moves",
+      "publisher": "PlayNews",
+      "url": "https://www.playnews.gg/en/guides/pokemon-champions-patch-1-2-0-removes-three-moves-two-pp-drop-to-8",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 11,
+      "title": "Pokémon Champions Launches April 8 on Nintendo Switch",
+      "publisher": "The Pokémon Company press site",
+      "url": "https://press.pokemon.com/en/Pokemon-Champions-Launches-April-8-on-Nintendo-Switch",
+      "date": "2026-03-24",
+      "kind": "official"
+     },
+     {
+      "id": 12,
+      "title": "Pokémon Champions makes $7.2m in first month on mobile",
+      "publisher": "PocketGamer.biz (Sensor Tower data)",
+      "url": "https://www.pocketgamer.biz/pokemon-champions-makes-72m-in-first-month-on-mobile/",
+      "date": "2026-07",
+      "kind": "press"
+     },
+     {
+      "id": 13,
+      "title": "Latest Pokémon Champions update adds new Pokémon and brings the game to mobile",
+      "publisher": "VGC",
+      "url": "https://www.videogameschronicle.com/news/latest-pokemon-champions-update-adds-new-pokemon-and-brings-the-game-to-mobile/",
+      "date": "2026-06-17",
+      "kind": "press"
+     },
+     {
+      "id": 14,
+      "title": "Pokémon Champions Surpasses 20 Million Cumulative Downloads Worldwide",
+      "publisher": "Inven Global",
+      "url": "https://www.invenglobal.com/articles/24414/pok%C3%A9mon-champions-surpasses-20-million-cumulative-downloads-worldwide",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 15,
+      "title": "Pokémon Champions review",
+      "publisher": "Game Informer",
+      "url": "https://gameinformer.com/review/pokemon-champions/it-hurt-itself-in-its-confusion",
+      "date": "2026-04",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     74,
+     84
+    ]
+   }
+  },
+  "beyblade-x": {
+   "name": "Beyblade X (official BEYBLADE X app, Takara Tomy)",
+   "meter": {
+    "score": null,
+    "confidence": "C",
+    "version": "Second app iteration (March 2024) with ongoing prize rotations; Rare Bey Get Battle prize re-opened after maintenance on 5 Nov 2026",
+    "asOf": "2026-11-29",
+    "status": "live",
+    "confidenceText": "Confidence C: from press and community reports; some facts still to confirm.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "The app itself sells nothing directly and has no daily pressure; most parts are bought as fixed physical products, so a player can choose exactly what they get outside Random Boosters and app prizes.",
+    "gap": "App-exclusive and lottery parts make some competitive pieces depend on luck and Japan-only access. Publishing full odds and offering a direct, priced route to every part would remove the random gate.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 1,
+      "data": "The journal treats Beyblade X as the physical game (Random Boosters, App Prizes \"pulling from the Japanese app gacha\"). The app part: scanning a Bey Code gives Bey Points equal to the product's yen price (+50 for repeats); 1,000 points (about ¥1,000 of toy purchases) buys one Rare Bey Get Battle, a random draw for a purchase ticket or a free-exchange ticket for limited beys. Money is the only real source of points, so this is paid randomness tied to physical purchases. Physical Random Boosters (1 of 3 to 6 combos) add a second paid random layer. The Hasbro global app has no such draw (unconfirmed for 2026).",
+      "src": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 1,
+      "data": "No full official odds table found; a fan wiki lists some tiers (0.1%, 0.4%, 0.7% for certain rainbow tickets). No pity. A \"lose\" outcome was removed in the March 2024 iteration.",
+      "src": [
+       2
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 1,
+      "data": "A wanted app-exclusive bey has no guaranteed price: each try is about ¥1,000 of purchases, and a win can be a purchase ticket that still costs money (e.g. UX-00 Scorpio Spear 0-70Z Metal Coat: Magenta at ¥1,800). Worst case unbounded. Redemption is through Takara Tomy Mall in Japan only. Unconfirmed: real average cost.",
+      "src": [
+       2,
+       5
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 1,
+      "data": "Points come almost only from buying products; some from events and store visits. No meaningful free path to app prizes.",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 2,
+      "data": "Prizes \"are subject to change\" and rotate; some return (Scorpio Spear Magenta came back in Nov 2026). Japan-only lottery and store-lottery releases also gate parts.",
+      "src": [
+       1,
+       5,
+       6
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 2,
+      "data": "Physical meta moves with new parts (CX line, Shark Scale era); strong parts get scarce and resold at high prices, as the journal's own article describes. Not an app-only issue.",
+      "src": [
+       7
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 5,
+      "data": "No daily chores found; the app is used when you scan or want to try a draw.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "Points do not appear to expire (unconfirmed); toys and app collection stay yours.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 2,
+      "data": "App rated 4+ and aimed at children; draws are bounded by physical purchases rather than in-app payment. Japan-only redemption. No odds disclosure found, no regulator action found.",
+      "src": [
+       1,
+       3
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "BEYBLADE X - ベイブレードエックス (App Store listing)",
+      "publisher": "Apple App Store / Takara Tomy",
+      "url": "https://apps.apple.com/jp/app/id1670801696",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 2,
+      "title": "Beyblade X (app)",
+      "publisher": "Beyblade Wiki (Fandom)",
+      "url": "https://beyblade.fandom.com/wiki/Beyblade_X_(app)",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 3,
+      "title": "Beyblade X App (Hasbro)",
+      "publisher": "Apple App Store / Hasbro",
+      "url": "https://apps.apple.com/app/id6480068432",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 4,
+      "title": "BEYBLADE X (Google Play listing)",
+      "publisher": "Google Play / Takara Tomy",
+      "url": "https://play.google.com/store/apps/details?id=jp.co.takaratomy.beyblade",
+      "date": "",
+      "kind": "official"
+     },
+     {
+      "id": 5,
+      "title": "Scorpio Spear Magenta returns to Rare Bey Get Battle",
+      "publisher": "Toy People",
+      "url": "https://www.toy-people.com/en/?p=115540",
+      "date": "2026-11",
+      "kind": "press"
+     },
+     {
+      "id": 6,
+      "title": "ベイブレード抽選販売のお知らせ (store lottery sale)",
+      "publisher": "AEON",
+      "url": "https://www.aeon.com/store/%E3%82%A4%E3%82%AA%E3%83%B3/%E3%82%A4%E3%82%AA%E3%83%B3%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E4%BA%AC%E9%83%BD%E6%A1%82%E5%B7%9D/archive/2793646/",
+      "date": "2026",
+      "kind": "official"
+     },
+     {
+      "id": 7,
+      "title": "Introduction to Beyblade X",
+      "publisher": "TZERØ",
+      "url": "https://tzero.live/post/introduction-to-beyblade-x",
+      "date": "2026-06-09",
+      "kind": "official"
+     },
+     {
+      "id": 8,
+      "title": "Beyblade X: EVOBATTLE for PS5 now available",
+      "publisher": "Gematsu",
+      "url": "https://www.gematsu.com/2026/09/beyblade-x-evobattle-for-ps5-now-available",
+      "date": "2026-09",
+      "kind": "press"
+     },
+     {
+      "id": 9,
+      "title": "Beyblade X Xone brings action to mobile via Crunchyroll Games",
+      "publisher": "Gaming on Phone",
+      "url": "https://gamingonphone.com/news/beyblade-x-xone-brings-fourth-generation-beyblade-action-to-mobile-with-a-new-story-coming-soon-via-crunchyroll-games/",
+      "date": "2026",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": null
+   }
+  },
+  "coromon": {
+   "name": "Coromon"
+  },
+  "nier-automata": {
+   "name": "NieR:Automata"
+  },
+  "overwatch": {
+   "name": "Overwatch (formerly Overwatch 2)"
+  },
+  "persona-5": {
+   "name": "Persona 5 Royal (and Persona 5)"
+  },
+  "pokemon-violet": {
+   "name": "Pokémon Violet",
+   "meter": {
+    "score": 92,
+    "confidence": "B",
+    "version": "Ver. 3.0.x with Switch 2 Edition patch (5 June 2025); raid events still running in Oct 2026",
+    "asOf": "2026-11-29",
+    "status": "live (events ongoing)",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "A one-off purchase with everything earned in play, plus free events and gifts long after launch.",
+    "gap": "The only clock is time-limited raid and gift Pokémon; a permanent archive of past event Pokémon would remove it.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 5,
+      "data": "Nothing random is sold. Premium game; paid DLC \"The Hidden Treasure of Area Zero\" is a fixed-content expansion (list price $34.99, not re-checked).",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 5,
+      "data": "No paid odds needed. In-game encounter and shiny rates are not shown in game but are not monetised.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 5,
+      "data": "Any Pokémon is earned by play or trade; full game plus DLC is a one-off price. Online battles and trading need Nintendo Switch Online.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 5,
+      "data": "All content in the base game and DLC; free Mystery Gifts and Tera Raid events add Pokémon at no cost.",
+      "src": [
+       2,
+       3
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 3,
+      "data": "Tera Raid Battle events and Mystery Gifts are time-limited (for example a Hydreigon raid on 30 Oct 2026, 7-star returns from 25 Sep 2026); some event Pokémon only return if Nintendo reruns them. Commentators read late-2026 events as the last ones.",
+      "src": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 4,
+      "data": "Ranked regulations rotate, but stats are fixed by the game; nothing paid adds power.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 5,
+      "data": "No dailies; events are optional.",
+      "src": [
+       2
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "Play at your own pace; no difficulty choice in the main story.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 5,
+      "data": "Rated for all ages, no microtransactions, Nintendo parental controls.",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Pokémon Scarlet and Violet (patch and Switch 2 notes)",
+      "publisher": "Game8",
+      "url": "https://game8.co/games/Pokemon-Scarlet-Violet/archives/395836",
+      "date": "",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Pokémon Scarlet & Violet - Tera Raid Battle Event",
+      "publisher": "Serebii",
+      "url": "https://serebii.net/news/2026/30-October-2026.shtml",
+      "date": "2026-10-30",
+      "kind": "community"
+     },
+     {
+      "id": 3,
+      "title": "Tera Raid Battle events",
+      "publisher": "Bulbapedia",
+      "url": "https://bulbapedia.bulbagarden.net/wiki/Tera_Raid_Battle_events",
+      "date": "",
+      "kind": "community"
+     },
+     {
+      "id": 4,
+      "title": "Pokémon Scarlet & Violet Officially Ends An Era",
+      "publisher": "OpenCritic",
+      "url": "https://opencritic.com/news/33667/pok-mon-scarlet-violet-officially-ends-an-era",
+      "date": "2026",
+      "kind": "press"
+     },
+     {
+      "id": 5,
+      "title": "Serebii news 18 September 2026 (7-star Powerhouse raids return)",
+      "publisher": "Serebii",
+      "url": "https://serebii.net/news/2026/18-September-2026.shtml",
+      "date": "2026-09-18",
+      "kind": "community"
+     }
+    ],
+    "draft": true,
+    "band": [
+     89,
+     95
+    ]
+   }
+  },
+  "ratchet-and-clank": {
+   "name": "Ratchet & Clank (2016)"
+  },
+  "temtem": {
+   "name": "Temtem",
+   "meter": {
+    "score": 94,
+    "confidence": "B",
+    "version": "Patch 1.8 (2024), final feature update; maintenance mode since",
+    "asOf": "2026-11-29",
+    "status": "live (maintenance, no new content)",
+    "confidenceText": "Confidence B: from official notices and reliable press.",
+    "method": "The TZERØ Compass: Freedom measured on thirteen public facts in five dimensions (money, clarity, time, permanence, protection), combined so one very low dimension cannot be bought back, with a likely range. Fun (Nero's stars) and Price sit beside it, never merged.",
+    "methodHref": "/compass",
+    "good": "It removed all monetisation when development ended and kept servers on, a rare way to end live service.",
+    "gap": "Being online-only remains the risk; an offline mode, which the developers said they would provide if servers close, would make it future-proof.",
+    "criteria": [
+     {
+      "id": "F1",
+      "name": "Paid randomness",
+      "weight": 20,
+      "score": 5,
+      "data": "Monetisation removed with patch 1.7 (June 2024): no Tamer Pass or premium shop purchases; previously bought Novas stayed usable. The former shop sold cosmetics directly, never random.",
+      "src": [
+       1,
+       2
+      ]
+     },
+     {
+      "id": "F2",
+      "name": "Odds and pity, in the open",
+      "weight": 10,
+      "score": 5,
+      "data": "No paid odds. Luma (shiny) and breeding odds are in play only.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F3",
+      "name": "Cost of a wanted character",
+      "weight": 15,
+      "score": 5,
+      "data": "Every Temtem is caught or bred by playing; one-off price.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F4",
+      "name": "Free path",
+      "weight": 10,
+      "score": 5,
+      "data": "All content included.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F5",
+      "name": "No clock on what you love",
+      "weight": 15,
+      "score": 4,
+      "data": "No new seasons, so no new time-limited items; past season cosmetics are gone. Servers stay on with no announced shutdown, but an online-only game depends on them.",
+      "src": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "F6",
+      "name": "Power creep and meta pressure",
+      "weight": 10,
+      "score": 5,
+      "data": "No new content after 1.8, so no creep.",
+      "src": [
+       3
+      ]
+     },
+     {
+      "id": "F7",
+      "name": "Daily obligation",
+      "weight": 10,
+      "score": 4,
+      "data": "MMO-lite with optional dailies-like activities; no paid pressure.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F8",
+      "name": "Player control and return",
+      "weight": 5,
+      "score": 4,
+      "data": "Play at your own pace; Nuzlocke-style modes.",
+      "src": [
+       1
+      ]
+     },
+     {
+      "id": "F9",
+      "name": "Safeguards",
+      "weight": 5,
+      "score": 4,
+      "data": "No purchases; online play with other people.",
+      "src": [
+       1
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "id": 1,
+      "title": "Temtem drops monetization as developer confirms no new content after the next update",
+      "publisher": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/mmo/temtem-drops-monetization-as-developer-confirms-that-no-new-content-is-coming-after-the-next-update/",
+      "date": "2024-03",
+      "kind": "press"
+     },
+     {
+      "id": 2,
+      "title": "Temtem is ending seasonal support and removing all microtransactions in June",
+      "publisher": "GamingBolt",
+      "url": "https://gamingbolt.com/temtem-is-ending-seasonal-support-and-removing-all-microtransactions-in-june",
+      "date": "2024-03",
+      "kind": "press"
+     },
+     {
+      "id": 3,
+      "title": "Temtem officially enters maintenance mode as its final major update goes live",
+      "publisher": "MMOs.com",
+      "url": "https://mmos.com/news/temtem-update-1-8-maintenance-mode",
+      "date": "2024",
+      "kind": "press"
+     },
+     {
+      "id": 4,
+      "title": "Crema Games shuts down Temtem Showdown and TemCS esports tournament",
+      "publisher": "MMOs.com",
+      "url": "https://mmos.com/news/temtem-showdown-temcs-shutdown",
+      "date": "",
+      "kind": "press"
+     }
+    ],
+    "draft": true,
+    "band": [
+     91,
+     96
+    ]
+   }
+  },
+  "zelda-ocarina-of-time": {
+   "name": "The Legend of Zelda: Ocarina of Time"
+  },
+  "_classic": {
+   "name": "",
+   "note": {
+    "title": "Written from inside the loop",
+    "body": "I wrote this while I was deep in gacha games, as a player and as a guide maker. I keep it up because it's part of my story, and because the questions in it still matter.\n\nToday I read it as analysis of limits that can be overcome: prices hidden behind luck, clocks on what you love, pressure set by the business instead of the player. That's what I mean by next-gen gacha, and why I keep writing about it."
+   },
+   "hidden": true
+  }
+ },
+ "posts": {
+  "spend-rationally-the-hidden-costs-of-gacha-game-subscriptions": {
+   "game": "_classic",
+   "afterword": {
+    "title": "What the subscription maths missed",
+    "body": "My 2023 plan was careful: three months to judge a game, 6 euros at a time, a 60 euro ceiling. What it couldn't plan for was the daily check-in a subscription quietly asks for.\n\nThe limit isn't the price, it's the obligation. A next-gen subscription would pay out in full whether you logged in every day or once a week."
+   }
+  },
+  "spending-rationally-episode-2-battle-passes": {
+   "game": "_classic",
+   "afterword": {
+    "title": "The two-thirds trap, named",
+    "body": "I caught it myself here: at two thirds of a pass, you feel pushed to finish even on days you don't want to play.\n\nThe fix is simple to describe. Passes that never expire, or that keep your progress for the next season, turn the trap back into a reward."
+   }
+  },
+  "sensor-tower-gacha-revenue-analysis-september-2024": {
+   "game": "_classic",
+   "afterword": {
+    "title": "Reading revenue charts differently",
+    "body": "In 2024 I read revenue tables like league standings. They're still useful: they show which designs make money, and how much of it comes from a few players.\n\nThe question I'd ask of the same chart today is different: how many people played happily, and how many paid less than they feared? That's the number next-gen gacha wants to grow."
+   }
+  },
+  "just-don-t-play-gacha-games-and-social-relevance": {
+   "game": "_classic",
+   "afterword": {
+    "title": "Still not my answer",
+    "body": "‘Just don't play’ wasn't my answer in 2023, and it still isn't. Giving up something you love doesn't change it.\n\nWhat changed is where I stand: inside the genre, building the version I'd want, and inviting others to do the same."
+   }
+  },
+  "to-play-or-not-to-play-the-gacha-game-dilemma": {
+   "game": "_classic",
+   "afterword": {
+    "title": "The dilemma, answered for me",
+    "body": "‘Which game should I still be playing?’ I asked it for years. The honest answer was: the one that leaves me freer after I close it.\n\nThat sentence became the Freedom meter."
+   }
+  },
+  "lets-talk-about-gacha-rhythm-games": {
+   "game": "_classic",
+   "afterword": {
+    "title": "Songs free, ranks paid",
+    "body": "I loved how rhythm gachas give the songs away and still found the pressure in the leaderboards. Skill should be what ranks you. That's an easy principle to write down and a design worth building."
+   }
+  },
+  "how-not-to-play-rhythm-games": {
+   "game": "_classic"
+  },
+  "the-endless-endgame-paradox": {
+   "game": "_classic"
+  },
+  "gacha-changes-2026": {
+   "game": "_classic",
+   "afterword": {
+    "title": "A year that moved the genre",
+    "body": "I wrote this as 2026 began, listing the changes studios were making. Many of them, like free selectors and fuller reruns, are steps toward what I now call next-gen gacha.\n\nThe Freedom meter on each game's page is how we'll keep track of whether that movement continues."
+   }
+  },
+  "all-characters-zzz-vs-hsr": {
+   "game": "_classic"
+  },
+  "introducing-tzero-a-resource-optimal-tiering-team": {
+   "game": "_classic"
+  },
+  "adventurers-guild-featured-content-cycle": {
+   "game": "_classic"
+  },
+  "tickets-expire-pokémon-unite": {
+   "title": "Skin tickets that expire, and what that taught me | Pokémon Unite",
+   "origTitle": "TICKETS EXPIRE!! | Pokémon Unite",
+   "margins": [
+    {
+     "at": "won't transfer to the next banner",
+     "note": "Expiring tickets make spending feel like rescuing what you already paid for. Letting them go is a fine choice, and a next-gen game wouldn't make you choose."
+    }
+   ]
+  },
+  "pulling-for-edda-and-going-all-in-sword-of-convallaria": {
+   "title": "An evening of pulls for Edda | Sword of Convallaria",
+   "origTitle": "Pulling for Edda, and going ALL IN | Sword of Convallaria",
+   "margins": [
+    {
+     "at": "go all out for Edda",
+     "note": "Today I'd say: love a character as much as you like, and set the budget before the pulls, not during them."
+    }
+   ]
+  },
+  "should-you-pull-rappa-honkai-star-rail": {
+   "title": "Rappa: her kit, and my pull session | Honkai Star Rail",
+   "origTitle": "Should You Pull? Rappa | Honkai Star Rail",
+   "margins": [
+    {
+     "at": "gacha pulls",
+     "note": "‘Should you pull?’ can always be answered with ‘not now’."
+    }
+   ]
+  },
+  "last-minute-focus-yinlin-weapon-banners-wuthering-waves": {
+   "title": "Yinlin and her weapon: a look before the banner closed | Wuthering Waves",
+   "origTitle": "Last Minute Focus: Yinlin & Weapon Banners | Wuthering Waves",
+   "margins": [
+    {
+     "at": "last chance for those banners",
+     "note": "‘Last chance’ was the countdown talking. Missing a banner is calmer than chasing one."
+    }
+   ]
+  },
+  "1-0-pull-priorities-jiyan-yinlin-wuthering-waves": {
+   "title": "Jiyan and Yinlin at launch: my first read | Wuthering Waves",
+   "origTitle": "1.0 Pull Priorities: Jiyan & Yinlin | Wuthering Waves"
+  },
+  "zhu-yuan-last-minute-impressions-zenless-zone-zero": {
+   "title": "Zhu Yuan: impressions at the end of her banner | Zenless Zone Zero",
+   "origTitle": "Zhu Yuan - Last Minute Impressions | Zenless Zone Zero",
+   "margins": [
+    {
+     "at": "8 hours and 8 minutes",
+     "note": "A timer this precise turns a question of taste into a question of speed. You can step outside it."
+    }
+   ]
+  },
+  "jinhsi-needs-a-specific-sub-dps-type-wuthering-waves": {
+   "title": "Jinhsi and the sub-DPS she works best with | Wuthering Waves",
+   "origTitle": "Jinhsi NEEDS a specific sub-DPS type | Wuthering Waves"
+  },
+  "5-0-livestream-flash-news-genshin-could-genshin-impact": {
+   "title": "What the 5.0 livestream announced | Genshin Impact",
+   "origTitle": "5.0 Livestream Flash News: GENSHIN COULD!! | Genshin Impact"
+  },
+  "start-with-your-favorite-element-now-nov-2024-anniversary-aether-gazer": {
+   "title": "Starting with your favourite element: the 2024 anniversary | Aether Gazer",
+   "origTitle": "Start With Your Favorite Element Now! (Nov 2024 Anniversary) | Aether Gazer"
+  },
+  "s-verthandi-event-made-easy-get-an-s-rank-character-for-free-aether-gazer": {
+   "title": "The S Verthandi event and its free S-Rank | Aether Gazer",
+   "origTitle": "S Verthandi Event Made Easy! Get an S-Rank Character for Free! | Aether Gazer"
+  },
+  "how-to-best-spend-gems-pokémon-unite": {
+   "title": "Gems, licences and passes: the maths I did | Pokémon Unite",
+   "origTitle": "How to Best Spend Gems | Pokémon Unite",
+   "margins": [
+    {
+     "at": "effectively manage your resources",
+     "note": "The best price is one you can read without a spreadsheet. Skipping a purchase is always a valid result of the maths."
+    }
+   ]
+  },
+  "halloweeen-rewards-f2p-p2w-pokémon-unite": {
+   "title": "Halloween 2024: free and paid rewards side by side | Pokémon Unite",
+   "origTitle": "Halloweeen Rewards! F2P & P2W | Pokémon Unite",
+   "margins": [
+    {
+     "at": "pokeween24",
+     "note": "Free rewards are worth taking if you'd play anyway. The paid track was never part of the deal."
+    }
+   ]
+  },
+  "2-5-banners-tierlist-honkai-star-rail": {
+   "title": "Patch 2.5 and its eight banners | Honkai Star Rail",
+   "origTitle": "2.5 Banners Tierlist | Honkai Star Rail",
+   "margins": [
+    {
+     "at": "8-folded banner",
+     "note": "Start from choosing none, then see which one you actually miss."
+    }
+   ]
+  },
+  "eidolon-1-2-tierlist-honkai-star-rail": {
+   "title": "Eidolons 1 and 2: a ranking from 2024 | Honkai Star Rail",
+   "origTitle": "Eidolon 1 & 2 Tierlist | Honkai Star Rail",
+   "margins": [
+    {
+     "at": "worth the inves",
+     "note": "One copy plays the whole story. Duplicates are a luxury, never a requirement."
+    }
+   ]
+  },
+  "emergency-patch-oct-19-darkrai-buff-pokémon-unite": {
+   "title": "The October 19 Darkrai patch | Pokémon Unite",
+   "origTitle": "Emergency Patch (Oct. 19) - Darkrai Buff | Pokémon Unite"
+  },
+  "1-2-free-s-rank-selector-best-pick-neverness-to-everness": {
+   "title": "The free S-Rank selector in 1.2 | Neverness to Everness",
+   "origTitle": "1.2 FREE S-Rank Selector: Best Pick? | Neverness to Everness"
+  },
+  "new-gacha-rates-ninetales-legendary-skin-pokémon-unite": {
+   "title": "New gacha rates and the Ninetales skin | Pokémon Unite",
+   "origTitle": "New Gacha Rates & Ninetales Legendary Skin | Pokémon Unite"
+  },
+  "july-24-big-team-announcement-zenless-zone-zero": {
+   "title": "The July 2024 team announcement | Zenless Zone Zero",
+   "origTitle": "July, 24 BIG Team Announcement! | Zenless Zone Zero"
+  },
+  "hsr-s-meta-future-talk-part-1-3": {
+   "title": "Herta E2 and where power creep was heading | Honkai Star Rail",
+   "origTitle": "Herta E2 Powercreep: The Future | Honkai Star Rail"
+  },
+  "patch-2-4-to-2-5-best-choices-for-your-account-honkai-star-rail": {
+   "title": "From patch 2.4 to 2.5: the choices I weighed | Honkai Star Rail",
+   "origTitle": "Patch 2.4 to 2.5: Best Choices for Your Account | Honkai Star Rail",
+   "margins": [
+    {
+     "at": "pivotal week",
+     "note": "When every week feels pivotal, skipping one is the best test of what you really enjoy."
+    }
+   ]
+  },
+  "beginner-guide-pulls-shop-ash-echoes": {
+   "margins": [
+    {
+     "at": "logging in daily is crucial",
+     "note": "Right for the game as it was. A next-gen game would keep its value on the days you don't log in."
+    }
+   ]
+  },
+  "10-reasons-why-zzz-is-now-my-favorite-gacha": {
+   "margins": [
+    {
+     "at": "most expensive time to be a ZZZ player",
+     "note": "The kindest changes and the hardest pressure arrived in the same patch. Both deserve to be named."
+    }
+   ]
+  },
+  "vanguard-dear-days-cost-model": {
+   "afterword": {
+    "title": "Cost models, two years on",
+    "body": "This piece compared what card game simulators charge with what players expect to pay.\n\nThe lesson I keep: when a game is already bought, randomness on top feels like a second ticket. Direct prices for the cards you want would make digital card games feel fair again."
+   }
+  }
+ }
+}

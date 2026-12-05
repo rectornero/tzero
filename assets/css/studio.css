@@ -20,7 +20,7 @@
 .eq-op{color:var(--soft);font-weight:300}
 .eq-result{padding:0 14px 4px;border-radius:12px;background:var(--abyss);color:var(--sun)}
 .eq-result i{color:var(--b1)}
-.equation:hover .eq-word i{color:var(--red)}
+.equation:hover .eq-word i{color:#fc5c65} /* the old Wix coral, warmer than the brand red (Nero, 4 Dec 2026) */
 .eq-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin-top:22px;font-size:18px;color:var(--soft);max-width:860px}
 .eq-notes p{margin:0}
 .eq-notes em{font-family:"Caveat",cursive;font-style:normal;font-size:1.45em;color:var(--ink)}
@@ -29,6 +29,8 @@
 
 /* What we make */
 .make{position:relative}
+/* every card gets a picture (Nero, 3 Dec 2026): GPT pictures, LIC-051 */
+.make-pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#16130f}
 .make-ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--b2) 12%,#fff);margin-bottom:4px}
 .make-ico svg{width:34px;height:34px;fill:none;stroke:var(--b3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .make:hover .make-ico svg{transform:rotate(-8deg) scale(1.12);stroke:var(--red)}
@@ -63,7 +65,7 @@ a.make h4::after{content:" →";color:var(--b2)}
 .toolbox{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--soft)}
 .tb-label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--b2)}
 .tb-item{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:#fff;border:1px solid rgba(26,90,166,.12)}
-.tb-item b{color:var(--ink);font-weight:600}
+.tb-item b{color:var(--ink);font-weight:600;white-space:nowrap}
 .tb-item svg{width:20px;height:20px;fill:none;stroke:var(--b3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb-item img{border-radius:50%}
 @media (max-width:760px){.method{grid-template-columns:minmax(0,1fr)}.m-ai,.m-people{min-height:240px}}
@@ -138,3 +140,41 @@ nav a[aria-current=page]{color:var(--red)}
 /* Starchasers + ContraryQuest lead the workbench (Nero, 2026-11-06: "bump both up") */
 .projects.lead{margin:0 0 26px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
 .projects.lead h4{font-size:clamp(22px,2.6vw,30px)}
+/* title on the navy page-title panel (2 Dec 2026) */
+.ptitle .studio-title{display:flex;font-size:clamp(56px,9vw,120px);color:#fff}
+.ptitle .studio-title .ache{color:#ff5a5f} /* warm coral (Nero, 3 Dec: not the blue) */
+.eq-heart{cursor:default}
+/* On the workbench: picture cards in the homepage's language (picture behind, text on a dark band, genre tab),
+   a bento instead of the old mix of white boxes (2 Dec 2026) */
+.wb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(230px,auto);gap:16px}
+.wb{display:flex;min-width:0}
+.wb-lead{grid-column:span 2;grid-row:span 2}
+.wb-wide{grid-row:span 2}
+.wb-wip{grid-column:span 3}
+.wb-wip .wip{flex:1}
+.wbc{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#13224b;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.wbc::before{content:"";position:absolute;inset:0;z-index:3;border:4px solid var(--gc);border-radius:inherit;pointer-events:none}
+.wbc-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.wbc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,52,0) 30%,rgba(13,22,52,.62) 60%,rgba(13,22,52,.94))}
+.wbc:hover,.wbc:focus-visible{transform:translateY(-3px);box-shadow:0 26px 46px -26px rgba(10,14,40,.85)}
+.wbc:hover .wbc-bg,.wbc:focus-visible .wbc-bg{transform:scale(1.04)}
+.wbc:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wbc-in{display:flex;flex-direction:column;gap:4px;padding:18px 20px 20px}
+.wbc-in small{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffd27a}
+.wbc-in b{font:800 clamp(20px,2vw,25px)/1.08 var(--display);letter-spacing:-.02em}
+.wbc-in b .said{font:500 13px var(--body);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.75)}
+.wbc-in>span{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.88);max-width:52ch}
+.wbc-in .go{margin-top:8px;font:700 14px var(--display);color:#fff}
+.wb-lead .wbc-in b{font-size:clamp(28px,3.2vw,42px)}
+.wb-lead .wbc-in>span{font-size:16px}
+.wb-lead .go{display:inline-block;align-self:flex-start;padding:9px 16px;border-radius:99px;background:var(--red)}
+.wtab{position:absolute;top:0;right:0;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:5px 13px 7px 8px;border-radius:0 0 0 14px;background:var(--gc);color:#fff;font:700 13px/1 var(--display);letter-spacing:.06em;white-space:nowrap}
+.wtab img{width:22px;height:22px;flex:none;display:block;border-radius:50%;background:#fff8ec}
+@media (max-width:900px){.wb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-lead{grid-column:span 2;grid-row:auto;min-height:340px}.wb-wide{grid-row:auto}.wb-wip{grid-column:span 2}}
+@media (max-width:560px){.wb-grid{grid-template-columns:minmax(0,1fr)}.wb-lead,.wb-wip{grid-column:auto}.wbc{min-height:260px}}
+@media (prefers-reduced-motion:reduce){.wbc,.wbc-bg{transition:none}}
+.wtab .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:901px){.wb-wip{grid-column:span 2}}
+.wb-wide .wbc-bg{object-position:50% 0%}
+.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 18%,rgba(13,22,52,.8) 48%,rgba(13,22,52,.96))}
+@media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}

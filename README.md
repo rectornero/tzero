@@ -32,10 +32,9 @@ There is no build step and no serverless code.
 ## Links
 
 Header and footer links stay on this site: sections and tags open `posts.html`, the studio `/studio`, Ache `/redache`.
-Links inside articles that point at tzero.live posts or listings open here in the same tab; other old Wix pages
-go to the journal (`WIX.JOURNAL`, journal.tzero.live). "Comments and likes on the original" uses the address Wix
-reports for the post, so it follows the domain switch by itself. Any other path is redirected to the journal by
-the last rule in `_redirects`.
+Links inside articles that point at tzero.live posts or listings open here in the same tab. The old Wix journal
+(journal.tzero.live) is being shut down (2026-12-04), so nothing links or redirects there any more; unknown addresses
+get the host's not-found page.
 
 ## Rules from the design spec
 

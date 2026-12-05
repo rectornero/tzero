@@ -1,8 +1,11 @@
 /* The site desk's server (/admin/site): settings that change the live site without a deploy.
    Public, cached on Netlify's CDN and purged on every change (no polling, no schedule, no database):
    GET  /api/site                       -> what every page applies: notice bar, Ache's news moment, newsletter form,
-                                           homepage pick, takedowns, switches, and Ache's published lines.
+                                           homepage pick, takedowns, switches, Ache's published lines, and posts: the
+                                           old articles edited in /admin since the last deploy (their pages load the edit).
                                            It replaces the old /api/lines request, so a page view costs no extra call.
+   GET  /api/site/<page>                -> the same, plus page: the published edits of that hand-written page (one
+                                           cached request per view, as before; ../lib/pages.mjs)
    GET  /go/<name>                      -> a short link (302 to where Nero pointed it)
    Signed in (Nero and admins; Claude with its key, inside the permissions Nero sets):
    GET  /api/settings                   -> { settings, flags, areas }
@@ -11,6 +14,11 @@
    GET  /api/settings/version/<at>      -> one version
    POST /api/settings/restore/<at>      -> puts an old version back live
    GET  /api/settings/log?limit=50      -> the activity log (everything changed in the admin, by whom)
+   GET  /api/settings/pages             -> the hand-written pages and their edits' state
+   GET  /api/settings/page/<page>       -> { draft, published } edits of one page
+   PUT  /api/settings/page/<page>       -> { edits, publish? } saves the draft (and a version); publish puts it live
+   POST /api/settings/page/<page>/unpublish  -> readers see the deployed page again (the draft stays)
+   GET  /api/settings/page/<page>/versions, /version/<at>
    GET  /api/settings/proposals         -> what Claude asked for and is waiting on Nero
    POST /api/settings/proposals/<id>    -> { action: "approve" | "decline", note? } (Nero and admins)
    Estimated cost: GET /api/site is the one CDN-cached request per page view that /api/lines already was
@@ -20,6 +28,7 @@ import { purgeCache } from '@netlify/functions';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
 import { readSettings, writeSettings, publicView, merge, areas, log, readLog, propose, proposals, CLAUDE_AREAS, KNOWN_FLAGS, LINE_KEY } from '../lib/site.mjs';
 import { handle as content } from './content.mjs';
+import { PAGES, pagePath, checkEdits } from '../lib/pages.mjs';
 
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'site' };
 const defaultPurge = async (tags = ['site']) => { try { await purgeCache({ tags }) } catch (e) { console.log('purge', e.message) } };
@@ -51,8 +60,13 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
 
   // What every page reads
   if (parts[1] === 'site' && req.method === 'GET') {
-    const [s, lines] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' })]);
-    return json(publicView(s, lines && lines.lines), 200, CDN);
+    const page = parts[2];
+    if (page !== undefined && (parts.length > 3 || !pagePath(page))) return json({ error: 'not found' }, 404, CDN);
+    const [s, lines, idx, pub] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null]);
+    // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
+    const out = { ...publicView(s, lines && lines.lines), posts: (idx || []).filter(p => p.imported && !(p.publishAt && Date.parse(p.publishAt) > Date.now())).map(p => p.slug) };
+    if (page) out.page = { key: page, at: (pub && pub.at) || null, edits: (pub && pub.edits) || [] };
+    return json(out, 200, CDN);
   }
 
   if (parts[1] !== 'settings') return json({ error: 'not found' }, 404);
@@ -101,6 +115,53 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
     await purge(['site']);
     await log(store, me, 'restore', 'settings from ' + b);
     return json({ ok: true, settings: res.value });
+  }
+
+  // Hand-written pages, edited in /admin/pages
+  if (a === 'pages' && req.method === 'GET') {
+    const rows = await Promise.all(Object.entries(PAGES).map(async ([key, path]) => {
+      const [d, p] = await Promise.all([store.get('pages/draft/' + key, { type: 'json', consistency: 'strong' }), store.get('pages/pub/' + key, { type: 'json', consistency: 'strong' })]);
+      return { key, path, draftAt: (d && d.savedAt) || null, draftEdits: d ? d.edits.length : 0, pubAt: (p && p.at) || null, pubEdits: p ? p.edits.length : 0 };
+    }));
+    return json({ pages: rows });
+  }
+  if (a === 'page') {
+    if (!pagePath(b)) return json({ error: 'not a page' }, 404);
+    const sub = parts[4];
+    if (req.method === 'GET' && !sub) {
+      const [draft, published] = await Promise.all([store.get('pages/draft/' + b, { type: 'json', consistency: 'strong' }), store.get('pages/pub/' + b, { type: 'json', consistency: 'strong' })]);
+      return json({ page: b, path: pagePath(b), draft, published });
+    }
+    if (req.method === 'GET' && sub === 'versions') {
+      const { blobs } = await store.list({ prefix: 'pages-ver/' + b + '/' });
+      return json({ versions: blobs.map(x => x.key.split('/').pop()).sort().reverse().slice(0, 100) });
+    }
+    if (req.method === 'GET' && sub === 'version' && parts[5]) {
+      const v = await store.get('pages-ver/' + b + '/' + parts[5], { type: 'json', consistency: 'strong' });
+      return v ? json(v) : json({ error: 'not found' }, 404);
+    }
+    if (req.method === 'PUT' && !sub) {
+      const text = await req.text();
+      if (text.length > 600_000) return json({ error: 'too big' }, 413);
+      let body; try { body = JSON.parse(text) } catch (e) { return json({ error: 'body' }, 400) }
+      const err = checkEdits(body && body.edits);
+      if (err) return json({ error: 'invalid', details: [err] }, 400);
+      if (body.publish && me.role === 'claude' && !(await readSettings(store)).claude.publish) return json({ error: 'Claude saves drafts; Nero publishes (or allows it in /admin/site → Claude)' }, 403);
+      const now = new Date().toISOString(), edits = body.edits.map(e => Object.fromEntries(['k', 't', 'hide', 'src', 'alt'].filter(x => e[x] != null).map(x => [x, e[x]])));
+      await store.setJSON('pages/draft/' + b, { edits, savedAt: now, by: me.login || me.name });
+      await store.setJSON('pages-ver/' + b + '/' + now, { edits, savedAt: now, by: me.login || me.name, published: Boolean(body.publish) });
+      if (body.publish) { await store.setJSON('pages/pub/' + b, { edits, at: now }); await purge(['site']) }
+      await log(store, me, body.publish ? 'published' : 'saved draft', 'page ' + pagePath(b) + ' · ' + edits.length + ' edits');
+      return json({ ok: true, savedAt: now, published: Boolean(body.publish) });
+    }
+    if (req.method === 'POST' && sub === 'unpublish') {
+      if (me.role === 'claude') { const c = (await readSettings(store)).claude; if (!c.publish && !c.takedowns) return json({ error: 'Claude may not do that here' }, 403) }
+      await store.delete('pages/pub/' + b);
+      await purge(['site']);
+      await log(store, me, 'unpublished', 'edits of page ' + pagePath(b));
+      return json({ ok: true });
+    }
+    return json({ error: 'not found' }, 404);
   }
 
   if (req.method === 'GET' && a === 'log') {
@@ -152,6 +213,6 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
 export default req => handle(req, { store: getStore('site-content'), auth: getStore('admin-auth') });
 
 export const config = {
-  path: ['/api/site', '/api/settings', '/api/settings/*', '/go/*'],
+  path: ['/api/site', '/api/site/*', '/api/settings', '/api/settings/*', '/go/*'],
   rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };

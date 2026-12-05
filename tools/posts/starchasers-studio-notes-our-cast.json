@@ -1017,7 +1017,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "The new crew stays off the site until it's cleared. Placeholder drawing: TZERØ, no character art.",
+         "text": "The new crew stays off the site until it's cleared.",
          "decorations": []
         }
        }
@@ -1035,8 +1035,8 @@
       "src": {
        "url": "/assets/img/posts/starchasers/new-designs.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "Four plain silhouettes with question marks around a red pencil badge, under the words New designs, drawn from scratch"
     }

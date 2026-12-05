@@ -1,5 +1,16 @@
 # TZERØ main site: rules for every session
 
+## Hosting (since 2026-12-04): Cloudflare Pages, not Netlify
+
+tzero.live runs on Cloudflare Pages (free plan). Every push to `main` deploys through `.github/workflows/cloudflare.yml`
+(`cloudflare/deploy.sh`), which ends with `cloudflare/check.mjs` (pages, all frozen articles, redirects, headers, API).
+Netlify skips every build (`ignore = "exit 0"`). The functions in `netlify/functions/` still hold all server code; on
+Cloudflare they run through `functions/` + `cloudflare/app.mjs`, and "Netlify Blobs" means one D1 table
+(`cloudflare/blobs-d1.mjs`). Keep `_redirects` and the `[[headers]]` in `netlify.toml` as the source of rules:
+`cloudflare/build.mjs` converts them. Free limits: 100,000 function runs and 100,000 D1 row writes a day.
+Details: `docs/cloudflare-move.md`. Where the Netlify notes below talk about credits, deploy costs or Blobs, read them as
+history; the rules about asking Nero before releases still hold (a merge to `main` is now a Cloudflare release).
+
 ## Netlify credits (shared team "overgame-director", Personal plan)
 
 All of Nero's sites (laventina, artache, novaula, ai-ice, tzero) share one credit balance: 1,000 credits a month
@@ -45,12 +56,28 @@ burned almost a whole month.
   article, `edit` for small changes, `do` for batches. Claude saves drafts; what Nero has not switched on in `/admin/site` → Claude
   (publishing, settings areas, Ache's script book) becomes a proposal he approves there. Takedowns are on for Claude
   from the start. Never call it on a schedule or in a loop. Estimated well under 1 credit a month.
+- Reader's choice (Nero, 2026-11-25): a no-code block (`ask` in `blocks.js`, "✉ Reader's choice" in `/admin`, `:::ask` in
+  TZ Markdown) with a question, three choices, a line of the reader's own and Send. Letters go to
+  `netlify/functions/letters.mjs` (one Blobs entry each in store `reader-letters`, rate-limited, no IP or cookie kept) and
+  are read on `/admin/site` → Reader letters (Claude can GET `/api/letters` with its key). Estimated well under 1 credit a
+  month at 1,000 letters. Never poll it.
 - Ache's lines for parts of an article: the "✦ Ache's lines" button in `/admin`, or `:::ache` in TZ Markdown / the
   `ache` command. Stored as a `TZ_BLOCK` of kind `ache` under the part it belongs to (drawn by `blocks.js`).
+- Everything is editable without a deploy (Nero, 2026-11-13, built 2026-11-29): old articles open from "On the site" in
+  `/admin` (first save imports the deployed `/post-data/<slug>.json` into Blobs, keeping byline, dates, tags and Ache's
+  note; `/api/site` lists them in `posts` so their frozen pages load the edit), and hand-written pages are edited at
+  `/admin/pages` (edits keyed by the deployed text, `netlify/lib/pages.mjs`, served in `/api/site/<page>`, still one
+  request per view). Text a page's script draws is not editable there; keep important page text as static HTML. Exception
+  (2026-12-04): pages marked `<html data-drawn="wait">` (/games, every room as page `game-<room>`, /games/single-player)
+  are edited once their script fires `tz:drawn`; those edits follow the drawn text, so they lapse if games.json changes it.
 - An article's game world is its top-level `world` key (a key of `assets/worlds.json`, owned by the redesign);
   the editor's "World" picker and the AI desk's `world` field set it.
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its
   functions locally, Blobs faked). Run the first before pushing changes to `netlify/`.
+- No code-drawn pictures (Nero, 2026-11-29): no SVG, canvas or CSS illustrations as art (icons, the logo, Ache and
+  abstract motion effects are fine). Pictures come from GPT Images. When none is available, leave a picture slot: in an
+  article an IMAGE whose url is `slot:<id>` with the brief as its alt text (`ricos.js` draws a marked box), on a page a
+  `figure.gpt-slot`. Open slots are listed in `/mnt/project-files/worldbuild/gpt-slots-2026-11-29.md`.
 - Scene code (interactive HTML in articles) only ever runs in the scene box: `/embed` in an iframe with
   `sandbox="allow-scripts"` and nothing else (never add `allow-same-origin`), under the no-network policy in
   `netlify.toml`. When handing Nero scene code, also give its fingerprint (`node tools/editor-api.mjs fingerprint f.html`).
@@ -60,6 +87,8 @@ burned almost a whole month.
   `post/<slug>.html`, `post-data/<slug>.json` and `post-data/index.json`. Each go-live is a production deploy,
   so review articles on Deploy Previews and send them live in batches. Older posts on Wix still load from Wix
   in the visitor's browser (no Netlify credits) until the migration is finished.
+- HARD RULE (Nero, 2026-11-29): nothing is released on Netlify (no merge to `main`, no production deploy) unless Nero
+  himself writes "Ok, release to Netlify". Branch Deploy Previews for review are fine.
 - Pushes to `main` deploy to production. Work on a branch and merge once per finished batch.
   Commits that only change Markdown skip the deploy (`ignore` in `netlify.toml`).
 - Calls to the Artache API (artache.netlify.app) can wake its database. Make them only in sessions that produce

@@ -281,7 +281,26 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": ", the game his team had worked on for about a year and a half was suddenly cancelled, so he went public early to look for work and investors. In a Famitsu interview he named a change in the publisher's strategy as one reason, without details.",
+       "text": ", ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "the game his team had worked on for about a year and a half was suddenly cancelled",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": ", so he went public early to look for work and investors. In a Famitsu interview he named a change in the publisher's strategy as one reason, without details.",
        "decorations": []
       }
      }
@@ -321,7 +340,26 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": ", he called his stance on generative AI positive, and said that if his team had been able to use it, things might have turned out differently. His model is simple: people create the design and the story, AI helps bring them to life, and that only works if the AI reproduces the world the creator imagined instead of inventing its own.",
+       "text": ", ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "he called his stance on generative AI positive",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": ", and said that if his team had been able to use it, things might have turned out differently. His model is simple: people create the design and the story, AI helps bring them to life, and that only works if the AI reproduces the world the creator imagined instead of inventing its own.",
        "decorations": []
       }
      }
@@ -542,7 +580,26 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "Both Epic and Uchikoshi want AI in game development, so I asked Nero whether they are saying the same thing. He said no: the difference is who decides. At Epic, the order came from above, in the middle of a project. Uchikoshi is a creator choosing how his own team works, and he puts people's creative work first.",
+       "text": "Both Epic and Uchikoshi want AI in game development, so I asked Nero whether they are saying the same thing. He said no: ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "the difference is who decides",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": ". At Epic, the order came from above, in the middle of a project. Uchikoshi is a creator choosing how his own team works, and he puts people's creative work first.",
        "decorations": []
       }
      }
@@ -714,8 +771,20 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "Note the order: wonderful first, then the condition, then the cost. AI makes a one-person studio possible. It doesn't make it easy.",
+       "text": "Note the order: wonderful first, then the condition, then the cost. ",
        "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "AI makes a one-person studio possible. It doesn't make it easy.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
       }
      }
     ],
@@ -891,7 +960,26 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "). A good thriller teaches you that every detail might matter, and 999 is built on that idea.",
+       "text": "). A good thriller teaches you that ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "every detail might matter",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": ", and 999 is built on that idea.",
        "decorations": []
       }
      }

@@ -37,7 +37,7 @@ section h2 small{font-weight:400}
 .sc-hook .tag{color:#b596ff}
 .sc-hook h3{font-family:var(--display);font-size:clamp(22px,3vw,32px);letter-spacing:-.03em;line-height:1.12;color:#fff6cf;margin:6px 0 8px}
 .sc-hook p{margin:0}
-.sc-machine svg{width:100%;height:auto;overflow:visible}
+.sc-machine .slot-box{padding:8px;border-color:rgba(181,150,255,.6);color:#d9cdf5}.sc-machine .slot-tag{color:#b596ff;font-size:9.5px}
 .m-body{fill:#6a3fb5}.m-globe{fill:rgba(181,150,255,.18);stroke:#b596ff;stroke-width:3}.m-slot{fill:#1f1a3f}.m-knob{fill:#fff6cf}
 .m-ball{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}.b1{fill:#d7182a}.b2{fill:#8cc8f2}.b3{fill:#fff6cf}
 .m-crack{fill:none;stroke:#fff6cf;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
@@ -110,3 +110,50 @@ section h2 small{font-weight:400}
 .sc-soon-box{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -22px rgba(26,90,166,.5)}
 .sc-soon-card .sc-name small{margin-left:auto}
 .sc-crew-soon{grid-template-columns:minmax(0,1fr);max-width:640px}
+/* The page lives in a dark world (light page text): the white cards keep dark ink, or their words vanish (UI polish, 29 Nov) */
+:root[data-dark] :is(.sc-promises li,.sc-reach figure,.sc-summer,.sc-status){color:var(--ink)}
+:root[data-dark] .sc-status .tag{color:#6a3fb5}
+:root[data-dark] .sc-lead{color:var(--page-soft)}
+@media (max-width:640px){.sc-promises li{padding:12px 16px}}
+
+/* 2 Dec 2026 upgrade (thread "Upgrade the neglected site pages"): the new cast's art replaces the "coming soon"
+   emblems (LIC-042: cast key visual + chapter 1 CGs, Nero lifted the crew art ban for the new cast). Picture cards
+   carry their text on a dark band, like the homepage's game cards. */
+.sc-key img{aspect-ratio:16/9}
+.sc-key figcaption em{font-style:italic;color:#fff6cf}
+.sc-cg{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#1f1a3f;box-shadow:0 26px 50px -28px rgba(15,10,40,.75);border:1px solid rgba(255,246,207,.18)}
+.sc-cg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sc-cg:hover img{transform:scale(1.03)}
+.sc-cg figcaption{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:4px;padding:56px clamp(16px,2.4vw,26px) clamp(14px,2vw,22px);background:linear-gradient(180deg,transparent,rgba(16,12,40,.72) 38%,rgba(16,12,40,.92));color:#e6dcff}
+.sc-cg figcaption b{font-family:var(--display);font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;line-height:1.1;color:#fff6cf}
+.sc-cg figcaption span:not(.tag){font-size:15px;max-width:52ch}
+.sc-cg .tag{color:#c9b3ff}
+.sc-cg-wide figcaption b{font-size:clamp(24px,3.2vw,38px)}
+.sc-cgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+@media (max-width:760px){.sc-cgs{grid-template-columns:minmax(0,1fr)}.sc-cg figcaption{position:static;padding:14px 16px 16px;background:#1f1a3f}}
+:root[data-motion="2"] .sc-cg img{transition:none}
+.sc-lead a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+/* the latest build: deep glass cards on the night shore instead of white boxes */
+.sc-shore .sc-feat{background:linear-gradient(160deg,rgba(59,47,122,.55),rgba(26,21,58,.9));color:#e6dcff;border:1px solid rgba(181,150,255,.22);border-top:3px solid #b596ff;box-shadow:0 18px 40px -26px rgba(0,0,0,.7)}
+.sc-shore .sc-feat h4{color:#fff6cf}
+.sc-shore .sc-feat p{color:#cfc4ef}
+.sc-shore .sc-feat .tag{color:#c9b3ff}
+.sc-shore .sc-grid i{background:rgba(181,150,255,.28)}
+/* the promises under the hook: readable on the dark shore */
+.sc-shore .sc-promises li{border-top-color:#b596ff}
+.sc-shore .sc-promises b{color:#fff6cf}
+.sc-shore .sc-promises span{color:#cfc4ef}
+.sc-reach{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc-reach-wide{grid-column:1/-1}
+.sc-reach-wide img{aspect-ratio:21/8}
+.sc-shore .sc-reach figure{background:#1f1a3f;color:#e6dcff;border:1px solid rgba(181,150,255,.2)}
+.sc-shore .sc-status{background:linear-gradient(160deg,#2c2361,#1a153a);color:#e6dcff;border:1px solid rgba(181,150,255,.22)}
+.sc-shore .sc-status h3{color:#fff6cf}
+.sc-shore .sc-status p{color:#cfc4ef}
+.sc-shore .sc-reach figcaption{color:#e6dcff}
+.sc-shore .sc-status{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:24px}
+.sc-shore .sc-status .sc-emblem{width:clamp(72px,10vw,112px);height:auto;border-radius:14px}
+.sc-shore .sc-status .follow-links{grid-column:1/-1;margin-top:8px}
+:root .sc-shore ul.sc-promises > li{background:transparent;box-shadow:none;border-radius:0}
+@media (max-width:640px){:root .sc-shore ul.sc-promises{background:transparent;border:0;box-shadow:none;gap:6px}}
+@media (max-width:640px){:root .sc-shore .grid.sc-features{background:transparent;border:0;box-shadow:none;gap:10px}:root .sc-shore .grid.sc-features>.card{border-radius:12px;border:1px solid rgba(181,150,255,.22);border-top:3px solid #b596ff}}

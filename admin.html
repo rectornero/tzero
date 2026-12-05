@@ -38,9 +38,16 @@
       <button class="ad-item for-admins" id="open-inbox" type="button"><b>Claude inbox</b><span class="ad-chip" id="inbox-count">Material for Claude</span></button>
       <button class="ad-item for-owner" id="open-team" type="button"><b>People</b><span class="ad-chip">Invite and manage</span></button>
       <a class="ad-item for-owner" href="/admin/lines"><b>Ache's lines</b><span class="ad-chip">His script book</span></a>
+      <a class="ad-item for-admins" href="/admin/pages"><b>Site pages</b><span class="ad-chip">Front page, Studio, Starchasers…</span></a>
       <a class="ad-item for-admins" href="/admin/site"><b>Site desk</b><span class="ad-chip" id="desk-chip">Live settings, takedowns, Claude</span></a>
     </div>
     <nav id="items" aria-label="Your articles and pages"></nav>
+    <section class="ad-onsite for-admins" aria-labelledby="onsite-h">
+      <h3 class="ad-h" id="onsite-h">On the site</h3>
+      <p class="ad-empty">Every article already published, old ones too. Open one to edit it; Update live puts the change on the site without a deploy.</p>
+      <input id="onsite-q" type="search" placeholder="Find an article: title, game, year" aria-label="Find an article on the site">
+      <nav id="onsite" aria-label="Articles on the site"></nav>
+    </section>
   </aside>
 
   <main class="ad-main">
@@ -72,6 +79,7 @@
         <button type="button" data-add="compare">⟷ Before/after</button>
         <button type="button" data-add="cards">★ Flip cards</button>
         <button type="button" data-add="slides">▤ Story slides</button>
+        <button type="button" data-add="ask" title="A question with three choices; readers can add a line and send it to us">✉ Reader's choice</button>
         <button type="button" data-add="ache" title="Lines Ache says at this part of the article">✦ Ache's lines</button>
         <button type="button" data-add="scene" class="for-admins">⌘ Scene code</button>
       </span>

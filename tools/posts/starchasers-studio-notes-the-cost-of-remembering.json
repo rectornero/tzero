@@ -374,7 +374,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Where the tokens went. Drawing: TZERØ.",
+         "text": "Where the tokens went.",
          "decorations": []
         }
        }
@@ -392,8 +392,8 @@
       "src": {
        "url": "/assets/img/posts/starchasers/tokens-share.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A long red bar labelled re-reading the conversation, 85 to 90 percent, next to a small grey piece labelled the work"
     }
@@ -488,7 +488,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "The same step, a fresh thread against a long one. Drawing: TZERØ.",
+         "text": "The same step, a fresh thread against a long one.",
          "decorations": []
         }
        }
@@ -506,8 +506,8 @@
       "src": {
        "url": "/assets/img/posts/starchasers/tokens-step.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "Bar chart: one step in a fresh thread costs 1x, the same step in a thread with 350,000 tokens of history about 3x"
     }

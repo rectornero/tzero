@@ -13,17 +13,6 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 4,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/news-2026-11/tools-ai.webp",
-    "width": 2560,
-    "height": 1440
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
  "seoData": {
   "tags": [
    {
@@ -136,7 +125,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Many tries, one pick. Illustration: TZERØ.",
+         "text": "Many tries, one pick.",
          "decorations": []
         }
        }
@@ -154,8 +143,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/tools-ai.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A red star picked out from a cloud of faint sketched stars, with the words: you pick this one, and make it better"
     }
@@ -626,7 +615,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "The same star on a tablet: undo, layers, mirror. Illustration: TZERØ.",
+         "text": "The same star on a tablet: undo, layers, mirror.",
          "decorations": []
         }
        }
@@ -644,8 +633,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/tools-tablet.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A clean star on a drawing tablet, with notes like Ctrl+Z times 14 and Layer 3: colour"
     }
@@ -897,7 +886,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "The same star, by hand. Illustration: TZERØ.",
+         "text": "The same star, by hand.",
          "decorations": []
         }
        }
@@ -915,8 +904,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/tools-paper.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A hand-drawn pencil star on lined paper"
     }
@@ -1048,7 +1037,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Three tools, one hand. Illustration: TZERØ.",
+         "text": "Three tools, one hand.",
          "decorations": []
         }
        }
@@ -1066,8 +1055,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/sakurai-toolset.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "Three panels: a pencil on paper, a star on a tablet and a red circle picked from many on a dark screen, under the words Three tools. One hand."
     }
@@ -1245,7 +1234,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Illustrations and scenes: drawn in code for TZERØ, no third-party art. Video embedded from Masahiro Sakurai on Creating Games on YouTube.",
+       "text": "Illustrations: made with AI (ChatGPT) for TZERØ from text prompts, no third-party art. Video embedded from Masahiro Sakurai on Creating Games on YouTube.",
        "decorations": [
         {
          "type": "COLOR",
@@ -1271,5 +1260,16 @@
     }
    }
   ]
+ },
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/news-2026-11/tools-ai.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
  }
 }

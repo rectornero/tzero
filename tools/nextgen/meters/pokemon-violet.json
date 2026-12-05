@@ -1,0 +1,142 @@
+{
+ "key": "pokemon-violet",
+ "name": "Pokémon Violet",
+ "maker": "Game Freak / The Pokémon Company / Nintendo",
+ "version": "Ver. 3.0.x with Switch 2 Edition patch (5 June 2025); raid events still running in Oct 2026",
+ "status": "live (events ongoing)",
+ "criteria": {
+  "F1": {
+   "score": 5,
+   "data": "Nothing random is sold. Premium game; paid DLC \"The Hidden Treasure of Area Zero\" is a fixed-content expansion (list price $34.99, not re-checked).",
+   "src": [
+    1
+   ]
+  },
+  "F2": {
+   "score": 5,
+   "data": "No paid odds needed. In-game encounter and shiny rates are not shown in game but are not monetised.",
+   "src": [
+    1
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "Any Pokémon is earned by play or trade; full game plus DLC is a one-off price. Online battles and trading need Nintendo Switch Online.",
+   "src": [
+    1
+   ]
+  },
+  "F4": {
+   "score": 5,
+   "data": "All content in the base game and DLC; free Mystery Gifts and Tera Raid events add Pokémon at no cost.",
+   "src": [
+    2,
+    3
+   ]
+  },
+  "F5": {
+   "score": 3,
+   "data": "Tera Raid Battle events and Mystery Gifts are time-limited (for example a Hydreigon raid on 30 Oct 2026, 7-star returns from 25 Sep 2026); some event Pokémon only return if Nintendo reruns them. Commentators read late-2026 events as the last ones.",
+   "src": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "F6": {
+   "score": 4,
+   "data": "Ranked regulations rotate, but stats are fixed by the game; nothing paid adds power.",
+   "src": [
+    1
+   ]
+  },
+  "F7": {
+   "score": 5,
+   "data": "No dailies; events are optional.",
+   "src": [
+    2
+   ]
+  },
+  "F8": {
+   "score": 4,
+   "data": "Play at your own pace; no difficulty choice in the main story.",
+   "src": [
+    1
+   ]
+  },
+  "F9": {
+   "score": 5,
+   "data": "Rated for all ages, no microtransactions, Nintendo parental controls.",
+   "src": [
+    1
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "A one-off purchase with everything earned in play, plus free events and gifts long after launch.",
+ "gap": "The only clock is time-limited raid and gift Pokémon; a permanent archive of past event Pokémon would remove it.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Pokémon Scarlet and Violet (patch and Switch 2 notes)",
+   "publisher": "Game8",
+   "url": "https://game8.co/games/Pokemon-Scarlet-Violet/archives/395836",
+   "date": "",
+   "kind": "press"
+  },
+  {
+   "id": 2,
+   "title": "Pokémon Scarlet & Violet - Tera Raid Battle Event",
+   "publisher": "Serebii",
+   "url": "https://serebii.net/news/2026/30-October-2026.shtml",
+   "date": "2026-10-30",
+   "kind": "community"
+  },
+  {
+   "id": 3,
+   "title": "Tera Raid Battle events",
+   "publisher": "Bulbapedia",
+   "url": "https://bulbapedia.bulbagarden.net/wiki/Tera_Raid_Battle_events",
+   "date": "",
+   "kind": "community"
+  },
+  {
+   "id": 4,
+   "title": "Pokémon Scarlet & Violet Officially Ends An Era",
+   "publisher": "OpenCritic",
+   "url": "https://opencritic.com/news/33667/pok-mon-scarlet-violet-officially-ends-an-era",
+   "date": "2026",
+   "kind": "press"
+  },
+  {
+   "id": 5,
+   "title": "Serebii news 18 September 2026 (7-star Powerhouse raids return)",
+   "publisher": "Serebii",
+   "url": "https://serebii.net/news/2026/18-September-2026.shtml",
+   "date": "2026-09-18",
+   "kind": "community"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "Tera Raid events continued through 2026: Magikarp and water outbreaks in July, 7-star Powerhouse raids from 25 Sep, Hydreigon on 30 Oct 2026.",
+    "src": [
+     2,
+     3,
+     5
+    ]
+   },
+   {
+    "text": "Press read a late-2026 starter-themed raid as possibly the last; no official end of events announced.",
+    "src": [
+     4
+    ]
+   }
+  ]
+ },
+ "reading": "light (premium game)",
+ "asOf": "2026-11-29",
+ "total": 91
+}

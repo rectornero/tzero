@@ -1,0 +1,113 @@
+{
+ "key": "coromon",
+ "name": "Coromon",
+ "maker": "TRAGsoft / indie.io",
+ "version": "Free \"remaster\" update, March 2026",
+ "status": "live",
+ "criteria": {
+  "F1": {
+   "score": 5,
+   "data": "Nothing random is sold. Premium game (PC, Switch, mobile); no microtransactions found.",
+   "src": [
+    1
+   ]
+  },
+  "F2": {
+   "score": 5,
+   "data": "No paid odds. Rare variants (Potent/Perfect) exist in play only.",
+   "src": [
+    1
+   ]
+  },
+  "F3": {
+   "score": 5,
+   "data": "Every Coromon is caught by playing; one-off price.",
+   "src": [
+    1
+   ]
+  },
+  "F4": {
+   "score": 5,
+   "data": "All content included; the March 2026 remaster update was free.",
+   "src": [
+    1
+   ]
+  },
+  "F5": {
+   "score": 5,
+   "data": "Nothing time-limited found.",
+   "src": [
+    1
+   ]
+  },
+  "F6": {
+   "score": 5,
+   "data": "Single-player; no paid power.",
+   "src": [
+    1
+   ]
+  },
+  "F7": {
+   "score": 5,
+   "data": "No dailies.",
+   "src": [
+    1
+   ]
+  },
+  "F8": {
+   "score": 5,
+   "data": "Difficulty settings at the start of a save (TRAGsoft game options; not re-checked in 2026).",
+   "src": [
+    1
+   ]
+  },
+  "F9": {
+   "score": 5,
+   "data": "No microtransactions.",
+   "src": [
+    1
+   ]
+  }
+ },
+ "confidence": "B",
+ "good": "A monster-taming RPG sold once, with a large free update in 2026 and no clocks.",
+ "gap": "Few limits; the spin-off Coromon: Rogue Planet should be read separately when it launches.",
+ "sources": [
+  {
+   "id": 1,
+   "title": "Coromon gets surprise remaster update plus celebratory discount",
+   "publisher": "GameGrin",
+   "url": "https://www.gamegrin.com/news/coromon-gets-surprise-remaster-update-plus-celebratory-discount/",
+   "date": "2026-03",
+   "kind": "press"
+  },
+  {
+   "id": 2,
+   "title": "Coromon: Rogue Planet (Steam page)",
+   "publisher": "Steam",
+   "url": "https://store.steampowered.com/app/3195360",
+   "date": "",
+   "kind": "official"
+  }
+ ],
+ "state2026": {
+  "facts": [
+   {
+    "text": "March 2026: free remaster update for the base game, built on work for the spin-off.",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Coromon: Rogue Planet, announced in Sep 2024 for 2025, was still listed as coming soon in 2026 (release unconfirmed).",
+    "src": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "reading": "light (premium game)",
+ "asOf": "2026-11-29",
+ "total": 100
+}

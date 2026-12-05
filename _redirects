@@ -1,8 +1,10 @@
 /post/contrary-quest-devlog-1  /studio  302!
 # Posts and listings render here (same paths as the Wix blog); the studio and Ache have their own pages.
-# Everything else that used to live on the Wix site goes to the journal.
 /post/*                  /post.html     200
 /p/*                     /post.html     200
+/games                   /games.html    200
+/games/*                 /games.html    200
+/archive                 /posts/categories/archive 301
 /people                  /people.html   200
 /people/*                /people.html   200
 /posts                   /posts.html    200
@@ -18,9 +20,19 @@
 /idealab                 /lab           301
 /idea-lab                /lab           301
 /conduct                 /conduct.html  200
+/next-gen                /next-gen.html 200
+/compass                 /compass.html  200
+/nextgen                 /next-gen      301
+/next-gen-gacha          /next-gen      301
+/partners                /partners.html 200
+/work-with-us            /partners      301
+/timeline                /timeline.html 200
+/road-to-next-gen        /road-to-next-gen.html 200
+/design-studies          /design-studies.html 200
 /statement-of-conduct    /conduct       301
 /code-of-conduct         /conduct       301
-/characters              /characters.html 200
+/characters              /              301
+/characters/*            /              301
 /ache                    /redache       301
 /scrapbook               /scrapbook.html 200
 /stickers                /scrapbook     301
@@ -30,5 +42,5 @@
 /admin                   /admin.html    200
 /admin/lines             /admin-lines.html 200
 /admin/site              /admin-site.html 200
+/admin/pages             /admin-pages.html 200
 /admin/*                 /admin.html    200
-/*                       https://journal.tzero.live/:splat  301

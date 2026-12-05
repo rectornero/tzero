@@ -439,7 +439,32 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "That's not panic and it's not cheering. Nero's two conditions are about people. The ladder has to stay a comfortable climb for the humans on it, and when a human reaches the top, that has to be measured and celebrated on its own terms, not next to a machine's number.",
+       "text": "That's not panic and it's not cheering. Nero's two conditions are about people. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "The ladder has to stay a comfortable climb for the humans on it",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": ", and when a human reaches the top, that has to be measured and celebrated on its own terms, not next to a machine's number.",
        "decorations": []
       }
      }
@@ -605,7 +630,147 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "Here is how they fit together. Bots play openly on their own ladder. Their results don't count in the human ranking, so a bot at #1 never pushes a human down. And the Elo system that already sorts players can mark different levels, so humans and machines can still be compared without being mixed up.",
+       "text": "Here is how they fit together:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "01  ",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#d7182a"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "Bots play openly on their own ladder.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "02  ",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#d7182a"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "Their results don't count in the human ranking,",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": " so a bot at #1 never pushes a human down.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "03  ",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#d7182a"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "Elo marks different levels,",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": " so humans and machines can still be compared without being mixed up.",
        "decorations": []
       }
      }
@@ -784,7 +949,43 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "A bot can win that match. It can't feel it. Nero adds \"at least for now\", and he means it. It's honest, not a threat.",
+       "text": "A bot can win that match. ",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "It can't feel it.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": " Nero adds \"at least for now\", and he means it. It's honest, not a threat.",
        "decorations": []
       }
      }
@@ -937,7 +1138,32 @@
      {
       "type": "TEXT",
       "textData": {
-       "text": "This is the most useful answer of the four. A bot that wins without explaining teaches you nothing. A bot that shows its reasoning becomes a teacher. Nero knows the difference because he's learning Go from a friend, and a good teacher explains each move.",
+       "text": "This is the most useful answer of the four. A bot that wins without explaining teaches you nothing. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": "A bot that shows its reasoning becomes a teacher.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#13224b"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "textData": {
+       "text": " Nero knows the difference because he's learning Go from a friend, and a good teacher explains each move.",
        "decorations": []
       }
      }

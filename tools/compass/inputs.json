@@ -1,0 +1,3702 @@
+{
+ "_about": "TZERØ Compass inputs (method draft 0.1; the study lives in the project files, ratings/STUDY.md). Raw measures per game; ranges mark what we are not sure of (evidence: estimated); measured lists indicators we measured ourselves; fun = Nero's signed stars, added only when he rates a game. Run: python3 tools/compass/build.py",
+ "asOf": "2026-12-03",
+ "games": {
+  "genshin-impact": {
+   "kind": "gacha",
+   "unit": "a wanted 5★ character",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 179,
+    "M3": 1445,
+    "M4": 0.94,
+    "T1": 12,
+    "T2": 45,
+    "P1": 231,
+    "P2": 40,
+    "S1": 33,
+    "S2": 3,
+    "S3": 55
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M4": [
+     0.6,
+     0.95
+    ],
+    "T1": [
+     8,
+     20
+    ],
+    "T2": [
+     30,
+     60
+    ],
+    "P2": [
+     25,
+     55
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     40,
+     70
+    ]
+   },
+   "measured": [
+    "P1"
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "84",
+      "score": 84,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/genshin-impact/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "4.1",
+      "score": 41.0,
+      "kind": "players",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/genshin-impact/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€179",
+    "unit": "per 5★ character"
+   }
+  },
+  "honkai-star-rail": {
+   "kind": "gacha",
+   "unit": "a wanted 5★ character",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 177,
+    "M3": 1430,
+    "M4": 1.1,
+    "T1": 8,
+    "T2": 60,
+    "P1": 300,
+    "P2": 50,
+    "S1": 33,
+    "S2": 3,
+    "S3": 60
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     177,
+     186
+    ],
+    "M4": [
+     0.5,
+     1.3
+    ],
+    "T1": [
+     5,
+     12
+    ],
+    "T2": [
+     45,
+     75
+    ],
+    "P1": [
+     200,
+     450
+    ],
+    "P2": [
+     35,
+     65
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     45,
+     75
+    ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "80",
+      "score": 80,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/honkai-star-rail/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "6.4",
+      "score": 64.0,
+      "kind": "players",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/honkai-star-rail/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€177",
+    "unit": "per 5★ character"
+   }
+  },
+  "zenless-zone-zero": {
+   "kind": "gacha",
+   "unit": "a wanted S-rank Agent",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 185,
+    "M3": 1430,
+    "M4": 0.8,
+    "T1": 8,
+    "T2": 55,
+    "P1": 300,
+    "P2": 40,
+    "S1": 33,
+    "S2": 3,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M4": [
+     0.5,
+     1.1
+    ],
+    "T1": [
+     5,
+     12
+    ],
+    "T2": [
+     40,
+     70
+    ],
+    "P1": [
+     200,
+     450
+    ],
+    "P2": [
+     25,
+     55
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     35,
+     65
+    ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "77",
+      "score": 77,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/zenless-zone-zero/"
+     },
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "75",
+      "score": 75,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/16965/zenless-zone-zero"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€185",
+    "unit": "per S-rank Agent"
+   }
+  },
+  "wuthering-waves": {
+   "kind": "gacha",
+   "unit": "a wanted 5★ Resonator",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 161,
+    "M3": 1232,
+    "M4": 0.8,
+    "T1": 10,
+    "T2": 45,
+    "P1": 210,
+    "P2": 50,
+    "S1": 20,
+    "S2": 3,
+    "S3": 60
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     161,
+     165
+    ],
+    "M4": [
+     0.69,
+     0.95
+    ],
+    "T1": [
+     6,
+     15
+    ],
+    "T2": [
+     30,
+     60
+    ],
+    "P1": [
+     180,
+     245
+    ],
+    "P2": [
+     40,
+     65
+    ],
+    "S1": [
+     10,
+     35
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     45,
+     75
+    ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "71",
+      "score": 71,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/wuthering-waves/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€161",
+    "unit": "per 5★ Resonator"
+   }
+  },
+  "aether-gazer": {
+   "kind": "gacha",
+   "unit": "a wanted S-rank Modifier",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 108,
+    "M3": 800,
+    "M4": 1.9,
+    "T1": 12,
+    "T2": 50,
+    "P1": 270,
+    "P2": 70,
+    "S1": 33,
+    "S2": 3,
+    "S3": 45
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "M3": [
+     600,
+     1100
+    ],
+    "M4": [
+     1.2,
+     2.0
+    ],
+    "T1": [
+     8,
+     18
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     180,
+     450
+    ],
+    "P2": [
+     50,
+     85
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     30,
+     60
+    ]
+   },
+   "ended": "Content updates end in December 2026.",
+   "tag": {
+    "fig": "€108",
+    "unit": "per S-rank Modifier"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.1",
+      "score": 82.0,
+      "kind": "players",
+      "note": "Italy, all devices, 34.9K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.YoStar.AetherGazer"
+     }
+    ]
+   }
+  },
+  "ash-echoes": {
+   "kind": "gacha",
+   "unit": "a wanted 6★ Echomancer",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 153,
+    "M3": 1100,
+    "M4": 1.0,
+    "T1": 15,
+    "T2": 45,
+    "P1": 84,
+    "P2": 40,
+    "S1": 20,
+    "S2": 3,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     120,
+     180
+    ],
+    "M3": [
+     800,
+     1500
+    ],
+    "M4": [
+     0.7,
+     1.3
+    ],
+    "T1": [
+     10,
+     20
+    ],
+    "T2": [
+     30,
+     60
+    ],
+    "P1": [
+     60,
+     120
+    ],
+    "S1": [
+     10,
+     35
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     35,
+     65
+    ],
+    "P2": [
+     0,
+     60
+    ]
+   },
+   "ended": "Global service ended on 18 June 2026; this reading describes the game as it was.",
+   "tag": {
+    "fig": "€153",
+    "unit": "per 6★ Echomancer"
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: free income was among the most generous of its genre: free 6★ selectors (one after the first 30 pulls), event pulls and featured characters joining the standard pool after about two versions. The free route rises from 0.7 to about 1 featured character every six weeks."
+    },
+    {
+     "dim": "permanence",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: while the game ran, story chapters and most event stories stayed replayable, so content that stays is now read at about 40% (was 0%, which counted only the shutdown). The range runs down to 0 because the June 2026 shutdown erased every global account with no offline build."
+    }
+   ]
+  },
+  "beyblade-x": {
+   "kind": "gacha",
+   "unit": "an app-exclusive bey",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": null,
+    "M3": null,
+    "M4": null,
+    "T1": null,
+    "T2": null,
+    "P1": null,
+    "P2": null,
+    "S1": null,
+    "S2": null,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": null,
+    "one_currency_1to1": null,
+    "pity_shown": null,
+    "packs_match": null,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {},
+   "price": {
+    "big": "Toys + app prizes",
+    "small": "an app bey: no fixed price, worst case open-ended"
+   },
+   "tag": {
+    "fig": "€?",
+    "unit": "no fixed price"
+   }
+  },
+  "coromon": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 20,
+    "M3": 20,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": 1,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {},
+   "price": {
+    "big": "€20",
+    "small": "the whole game; no paid DLC"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "73",
+      "score": 73,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/coromon/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Very Positive (85%)",
+      "score": 85,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/1218210/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€20",
+    "unit": "no DLC"
+   },
+   "audience": {
+    "hours": 24,
+    "demand": 3,
+    "why": "About 24 hours of story; a monster tamer with difficulty modes from gentle to punishing."
+   }
+  },
+  "nier-automata": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 40,
+    "M3": 40,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": 1,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {},
+   "price": {
+    "big": "€40",
+    "small": "the Game of the YoRHa edition includes the 3C3C1D119440 DLC"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/nier-automata/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.9",
+      "score": 89.0,
+      "kind": "players",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/nier-automata/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€40",
+    "unit": "DLC included"
+   },
+   "audience": {
+    "hours": 22,
+    "demand": 3,
+    "why": "About 22 hours to the first ending, more for the real ones; action you can tune from auto-play Easy to one-hit Very Hard."
+   }
+  },
+  "persona-5": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 60,
+    "M3": 60,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": 1,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {},
+   "price": {
+    "big": "€60",
+    "small": "Persona 5 Royal on today's platforms includes the old DLC (costumes, music, bonus battles)"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "95",
+      "score": 95,
+      "kind": "critic",
+      "note": "Royal, PS4",
+      "url": "https://www.metacritic.com/game/persona-5-royal/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.5",
+      "score": 85.0,
+      "kind": "players",
+      "note": "Royal, PS4",
+      "url": "https://www.metacritic.com/game/persona-5-royal/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "DLC included"
+   },
+   "audience": {
+    "hours": 100,
+    "demand": 2,
+    "why": "Around 100 hours of calendar-driven story; turn-based, with gentle difficulty options. The time is the commitment."
+   }
+  },
+  "ratchet-and-clank": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 20,
+    "M3": 20,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": 1,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {},
+   "price": {
+    "big": "€20",
+    "small": "the whole game; no paid DLC"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "85",
+      "score": 85,
+      "kind": "critic",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/ratchet-clank/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.4",
+      "score": 84.0,
+      "kind": "players",
+      "note": "PS4",
+      "url": "https://www.metacritic.com/game/ratchet-clank/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€20",
+    "unit": "no DLC"
+   },
+   "audience": {
+    "hours": 11,
+    "demand": 2,
+    "why": "About 11 hours of friendly shooting and platforming, with an easier mode."
+   }
+  },
+  "zelda-ocarina-of-time": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 60,
+    "M3": 60,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": 1,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "M2": [
+     60,
+     70
+    ],
+    "M3": [
+     60,
+     70
+    ]
+   },
+   "price": {
+    "big": "€60",
+    "small": "the 2026 remake for Nintendo Switch 2 on the Nintendo eShop (Italy, €59.99, read 4 Dec 2026); no paid DLC"
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "no DLC"
+   },
+   "audience": {
+    "hours": 26,
+    "demand": 3,
+    "why": "The 2026 remake: about 26 hours of dungeons and puzzles; fair, but it expects you to work things out."
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "95",
+      "score": 95,
+      "kind": "critic",
+      "note": "Nintendo Switch 2, the 2026 remake, 143 critic reviews",
+      "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "9.1",
+      "score": 91.0,
+      "kind": "players",
+      "note": "Nintendo Switch 2, the 2026 remake, 39,031 ratings",
+      "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+     }
+    ]
+   }
+  },
+  "pokemon-violet": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 60,
+    "M3": 95,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 85,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     75,
+     95
+    ]
+   },
+   "price": {
+    "big": "€60",
+    "small": "+ €35 for the DLC, never random"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "71",
+      "score": 71,
+      "kind": "critic",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-violet/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "4",
+      "score": 40.0,
+      "kind": "players",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-violet/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€60",
+    "unit": "+ €35 DLC"
+   }
+  },
+  "temtem": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 45,
+    "M3": 45,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 80,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     65,
+     90
+    ]
+   },
+   "price": {
+    "big": "€45",
+    "small": "shop closed in 2024: nothing more to buy"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "79",
+      "score": 79,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/temtem/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Very Positive (81%)",
+      "score": 81,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/745920/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€45",
+    "unit": "all in"
+   }
+  },
+  "vanguard-dear-days": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 90,
+    "M3": 150,
+    "M4": 1.5,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "M2": [
+     85,
+     100
+    ],
+    "M3": [
+     100,
+     250
+    ],
+    "M4": [
+     1,
+     2
+    ]
+   },
+   "price": {
+    "big": "€65",
+    "small": "+ about €25 per new card set, never random"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mixed",
+      "score": 69,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/2457540/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€65",
+    "unit": "+ card sets"
+   }
+  },
+  "pokemon-champions": {
+   "kind": "free",
+   "inputs": {
+    "M1": 10,
+    "M2": 0,
+    "M3": 15,
+    "M4": 2,
+    "T1": 10,
+    "T2": 50,
+    "T3": 100,
+    "P1": 30,
+    "P2": 80,
+    "S1": 67,
+    "S2": 4,
+    "S3": 45
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 0.5,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M1": [
+     0,
+     25
+    ],
+    "M2": [
+     0,
+     10
+    ],
+    "M3": [
+     7,
+     25
+    ],
+    "M4": [
+     1.5,
+     2
+    ],
+    "T1": [
+     5,
+     15
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     0,
+     90
+    ],
+    "P2": [
+     65,
+     90
+    ],
+    "S1": [
+     50,
+     80
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     30,
+     60
+    ]
+   },
+   "price": {
+    "big": "€0 per Pokémon",
+    "small": "recruited with free Victory Points, Teammate Tickets or a free daily trial, or moved over from HOME; passes, membership and storage are the paid extras"
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "66",
+      "score": 66,
+      "kind": "critic",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-champions/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "5.1",
+      "score": 51.0,
+      "kind": "players",
+      "note": "Switch",
+      "url": "https://www.metacritic.com/game/pokemon-champions/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€0",
+    "unit": "per Pokémon, earned in play"
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: Victory Points cannot be bought. Pokémon are recruited with VP from ranked battles, missions and the pass, with Teammate Tickets from missions, or on a free daily trial, and HOME brings in Pokémon you already have (Bulbapedia, Victory Road). Money buys passes, membership and storage, so paid randomness is read at about 10% (was 30%) and the price of a wanted Pokémon at €0 (was €7)."
+    },
+    {
+     "dim": "clarity",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: no paid purchase in the game is a random draw, so \"odds on the purchase screen\" no longer applies; the random 22-hour lineup is free, and its unpublished weights stay noted as the main gap."
+    }
+   ]
+  },
+  "pokemon-tcg-pocket": {
+   "kind": "gacha",
+   "unit": "the key cards for a wanted deck",
+   "inputs": {
+    "M1": 90,
+    "T3": 100,
+    "M2": 109,
+    "M3": 360,
+    "M4": 1.0,
+    "T1": 7,
+    "T2": 30,
+    "P1": 0,
+    "P2": 85,
+    "S1": 67,
+    "S2": 4,
+    "S3": 60
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 1,
+    "packs_match": 0.5,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M1": [
+     80,
+     100
+    ],
+    "M3": [
+     250,
+     450
+    ],
+    "M4": [
+     0.8,
+     1.2
+    ],
+    "T1": [
+     5,
+     10
+    ],
+    "T2": [
+     25,
+     40
+    ],
+    "P1": [
+     0,
+     30
+    ],
+    "P2": [
+     75,
+     95
+    ],
+    "S1": [
+     50,
+     80
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     45,
+     75
+    ]
+   },
+   "unitShort": "a wanted deck's key cards",
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "75",
+      "score": 75,
+      "kind": "critic",
+      "note": "iOS",
+      "url": "https://www.metacritic.com/game/pokemon-tcg-pocket/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€109",
+    "unit": "per top deck"
+   }
+  },
+  "sword-of-convallaria": {
+   "kind": "gacha",
+   "unit": "a wanted SSR character",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 196,
+    "M3": 1375,
+    "M4": 1.15,
+    "T1": 15,
+    "T2": 45,
+    "P1": 150,
+    "P2": 50,
+    "S1": 20,
+    "S2": 3,
+    "S3": 45
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     160,
+     230
+    ],
+    "M3": [
+     1000,
+     1800
+    ],
+    "M4": [
+     0.9,
+     1.3
+    ],
+    "T1": [
+     10,
+     20
+    ],
+    "T2": [
+     30,
+     60
+    ],
+    "P1": [
+     90,
+     240
+    ],
+    "P2": [
+     35,
+     65
+    ],
+    "S1": [
+     10,
+     35
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     30,
+     60
+    ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "70",
+      "score": 70,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/sword-of-convallaria/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mostly Positive (74%)",
+      "score": 74,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/2526380/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€196",
+    "unit": "per SSR character"
+   }
+  },
+  "girls-frontline-2": {
+   "kind": "gacha",
+   "unit": "a wanted Elite Doll",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 215,
+    "M3": 1666,
+    "M4": 1.8,
+    "T1": 8,
+    "T2": 65,
+    "P1": 240,
+    "P2": 50,
+    "S1": 33,
+    "S2": 4,
+    "S3": 60
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M3": [
+     1400,
+     2000
+    ],
+    "M4": [
+     1.0,
+     1.8
+    ],
+    "T1": [
+     5,
+     12
+    ],
+    "T2": [
+     50,
+     80
+    ],
+    "P1": [
+     150,
+     360
+    ],
+    "P2": [
+     35,
+     65
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     45,
+     75
+    ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Mixed",
+      "score": 55,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/3308670/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€215",
+    "unit": "per Elite Doll"
+   }
+  },
+  "neverness-to-everness": {
+   "kind": "gacha",
+   "unit": "a wanted S-rank character",
+   "inputs": {
+    "M1": 100,
+    "T3": 100,
+    "M2": 120,
+    "M3": 1000,
+    "M4": 1.55,
+    "T1": 12,
+    "T2": 50,
+    "P1": 300,
+    "P2": 40,
+    "S1": 20,
+    "S2": 3,
+    "S3": 40
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     105,
+     140
+    ],
+    "M3": [
+     800,
+     1300
+    ],
+    "M4": [
+     1.2,
+     1.8
+    ],
+    "T1": [
+     8,
+     18
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     180,
+     500
+    ],
+    "P2": [
+     25,
+     55
+    ],
+    "S1": [
+     10,
+     35
+    ],
+    "S2": [
+     1,
+     6
+    ],
+    "S3": [
+     25,
+     55
+    ]
+   },
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "71",
+      "score": 71,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/20186/nte-neverness-to-everness"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Very Positive",
+      "score": 87,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/4508340/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€120",
+    "unit": "per S-rank"
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's calibration note, 3 Dec 2026: there is no 50/50 on limited character boards: every S-Class pull is the featured character, soft pity starts at 70, hard pity is 90 and carries over between limited boards (PC Gamer, Prydwen, GamesRadar+). That is about 62 pulls per featured character on average, so the price of a wanted character drops to about €120 (was €145, which priced in a 50/50). The weapon board keeps a 50/50. The same free income now reaches a featured character more often: about 1.5 every six weeks (was 1.3)."
+    }
+   ]
+  },
+  "007-first-light": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 70,
+    "M3": 80,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "M3": [
+     70,
+     90
+    ]
+   },
+   "price": {
+    "big": "€70 + €10",
+    "small": "the game is €70; the Deluxe upgrade (outfits and gadget skins) is about €10 more, never random"
+   },
+   "version": "Launch version (26-27 May 2026; PC, PS5, Xbox)",
+   "asOf": "2026-12-03",
+   "good": "A full-price game: the whole adventure is in the box, and nothing sold is random.",
+   "gap": "The store rating lists in-game purchases; we have not yet checked what the shop sells after launch.",
+   "facts": {
+    "money": [
+     {
+      "text": "Standard Edition $69.99 / £69.99 at launch; Deluxe Edition about $79.99 adds outfits, gadget skins and a weapon skin. The rating lists \"In-Game Purchases\"; no paid random items found.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "007 First Light - Standard Edition",
+     "publisher": "Xbox Store",
+     "url": "https://www.xbox.com/en-US/games/store/007-first-light-standard-edition/9NPF9F0DCVKS"
+    },
+    {
+     "id": 2,
+     "title": "007 First Light (editions and rating)",
+     "publisher": "Epic Games Store",
+     "url": "https://store.epicgames.com/p/007-first-light-deluxe-edition-2e45e0"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "note": "PS5",
+      "url": "https://www.metacritic.com/game/007-first-light/"
+     },
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "89",
+      "score": 89,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/19224/007-first-light"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€80",
+    "unit": "with Deluxe extras"
+   },
+   "audience": {
+    "hours": 14,
+    "demand": 3,
+    "why": "About 14 hours of stealth and action (our estimate), with difficulty options."
+   }
+  },
+  "omori": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 20,
+    "M3": 20,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 100,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {},
+   "price": {
+    "big": "€20",
+    "small": "the whole game; no paid DLC"
+   },
+   "version": "Steam / Switch / Xbox / PlayStation release, no live updates",
+   "asOf": "2026-12-03",
+   "good": "A one-off price, everything included; the only add-on is the soundtrack.",
+   "gap": "",
+   "facts": {
+    "money": [
+     {
+      "text": "Steam $19.99 (Switch digital $29.99); the only paid add-on found is the soundtrack ($12.99). No in-game purchases.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "OMORI (app 1150690)",
+     "publisher": "SteamDB",
+     "url": "https://steamdb.info/app/1150690"
+    },
+    {
+     "id": 2,
+     "title": "OMORI",
+     "publisher": "Deku Deals",
+     "url": "https://www.dekudeals.com/items/omori"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/omori/"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "9.2",
+      "score": 92.0,
+      "kind": "players",
+      "note": "PC",
+      "url": "https://www.metacritic.com/game/omori/"
+     },
+     {
+      "src": "Steam",
+      "what": "User reviews",
+      "text": "Overwhelmingly Positive (97%)",
+      "score": 97,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/1150690/"
+     }
+    ]
+   },
+   "tag": {
+    "fig": "€20",
+    "unit": "no DLC"
+   },
+   "audience": {
+    "hours": 20,
+    "demand": 2,
+    "why": "About 20 hours; the turn-based fights are gentle, but its themes (depression, anxiety, self-harm) are heavy, and it opens with a content warning."
+   }
+  },
+  "bang-dream-our-notes": {
+   "kind": "gacha",
+   "unit": "a wanted SSR member",
+   "inputs": {
+    "M1": 100,
+    "M2": 280,
+    "M3": 900,
+    "M4": 0.4,
+    "T1": 15,
+    "T2": 45,
+    "T3": 100,
+    "P1": 365,
+    "P2": 70,
+    "S1": 33,
+    "S2": 4,
+    "S3": 40
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 1,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     180,
+     400
+    ],
+    "M3": [
+     500,
+     1500
+    ],
+    "M4": [
+     0.25,
+     0.7
+    ],
+    "T1": [
+     10,
+     25
+    ],
+    "T2": [
+     30,
+     60
+    ],
+    "P1": [
+     180,
+     730
+    ],
+    "P2": [
+     50,
+     90
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     25,
+     60
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted SSR member: about €280 (our estimate) or about 15 weeks of free play"
+   },
+   "version": "Global launch 24 September 2026 (iOS, Android)",
+   "asOf": "2026-12-03",
+   "good": "Each pick-up banner has a 200-pull exchange: points from every pull can be traded for the member you want, and leftover points turn into Star Stickers instead of vanishing.",
+   "gap": "Members are sold only as random draws (0.5% for each pick-up SSR), and we have not yet confirmed the real-money price of a pull; this first reading leans on estimates.",
+   "facts": {
+    "money": [
+     {
+      "text": "Pick-up banners: each of five pick-up SSR members 0.5%; SSR members and snapshots 9% together. 200 Gacha Pt exchange per banner (one point per pull); a specific SSR takes about 127 pulls on average without the exchange. Star price per pull not confirmed in our search (estimate).",
+      "src": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "clarity": [
+     {
+      "text": "Rates and rules are shown on each gacha page in game; unused Gacha Pt convert to Star Stickers at 100 per point after the exchange period.",
+      "src": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Launch Celebration Pick Up Gacha",
+     "publisher": "BanG Dream! Our Notes (official, X)",
+     "url": "https://x.com/bangdreamon_EN/status/2103084536456163544"
+    },
+    {
+     "id": 2,
+     "title": "Our Notes Pass Gacha",
+     "publisher": "spica.wiki",
+     "url": "https://spica.wiki/ournotes/en/gacha/8"
+    },
+    {
+     "id": 3,
+     "title": "BanG Dream! Our Notes banners",
+     "publisher": "gacha.gg",
+     "url": "https://www.gacha.gg/bang-dream-our-notes/banners"
+    },
+    {
+     "id": 4,
+     "title": "BanG Dream! Our Notes releases globally September 24",
+     "publisher": "Game8",
+     "url": "https://game8.co/articles/latest/bang-dream-our-notes-releases-globally-september-24-with-25-characters-and-free-gacha-rewards"
+    }
+   ],
+   "tag": {
+    "fig": "~€280",
+    "unit": "per SSR member"
+   },
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "3.8",
+      "score": 76.0,
+      "kind": "players",
+      "note": "Italy, all devices, 3.07K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.bilibili.sirius"
+     }
+    ]
+   }
+  },
+  "project-sekai": {
+   "kind": "gacha",
+   "unit": "a wanted featured 4★ card",
+   "inputs": {
+    "M1": 100,
+    "M2": 250,
+    "M3": 900,
+    "M4": 0.5,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 365,
+    "P2": 85,
+    "S1": 33,
+    "S2": 4,
+    "S3": 30
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 1,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     150,
+     400
+    ],
+    "M3": [
+     500,
+     1600
+    ],
+    "M4": [
+     0.3,
+     0.9
+    ],
+    "T1": [
+     8,
+     25
+    ],
+    "T2": [
+     30,
+     65
+    ],
+    "P1": [
+     180,
+     900
+    ],
+    "P2": [
+     70,
+     95
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     20,
+     45
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted featured 4★ card: about €250 (our estimate) or about 12 weeks of free play"
+   },
+   "tag": {
+    "fig": "~€250",
+    "unit": "per featured 4★"
+   },
+   "version": "Global server, December 2026",
+   "asOf": "2026-12-03",
+   "good": "A 300-pull exchange lets you pick the card you want, and story events stay readable after they end.",
+   "gap": "Cards are sold only as random draws (about 0.4% for each featured 4★), and our price is an estimate until we confirm what crystals cost.",
+   "facts": {
+    "money": [
+     {
+      "text": "4★ rate 3% (6% on festival banners); each featured 4★ about 0.4%. A pull costs 300 crystals; 300 seals can be traded for a chosen card. Euro price of crystals not confirmed (estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Gachas",
+     "publisher": "Project SEKAI Wiki (Miraheze)",
+     "url": "https://projectsekai.miraheze.org/wiki/Gachas"
+    },
+    {
+     "id": 2,
+     "title": "Project Sekai gacha schedule 2026",
+     "publisher": "GamsGo",
+     "url": "https://www.gamsgo.com/blog/project-sekai-gacha-schedule"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.5",
+      "score": 90.0,
+      "kind": "players",
+      "note": "Italy, all devices, 167K ratings, English version",
+      "url": "https://play.google.com/store/apps/details?id=com.sega.ColorfulStage.en"
+     }
+    ]
+   }
+  },
+  "bang-dream-girls-band-party": {
+   "kind": "gacha",
+   "unit": "a wanted featured 4★ member",
+   "inputs": {
+    "M1": 100,
+    "M2": 220,
+    "M3": 700,
+    "M4": 0.5,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 365,
+    "P2": 85,
+    "S1": 33,
+    "S2": 4,
+    "S3": 30
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     120,
+     400
+    ],
+    "M3": [
+     400,
+     1300
+    ],
+    "M4": [
+     0.3,
+     0.9
+    ],
+    "T1": [
+     8,
+     25
+    ],
+    "T2": [
+     30,
+     65
+    ],
+    "P1": [
+     180,
+     900
+    ],
+    "P2": [
+     70,
+     95
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     20,
+     45
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted featured 4★ member: about €220 (our estimate) or about 12 weeks of free play"
+   },
+   "tag": {
+    "fig": "~€220",
+    "unit": "per featured 4★"
+   },
+   "version": "Global server, December 2026 (9.5th anniversary)",
+   "asOf": "2026-12-03",
+   "good": "Unused gacha seals turn into Star Seals that can be traded for past 4★ members, so pulls are never fully lost.",
+   "gap": "Members are sold only as random draws; we have not confirmed the euro price of stars, so this first reading leans on estimates.",
+   "facts": {
+    "money": [
+     {
+      "text": "Members come from random draws bought with stars; anniversary campaigns double 4★ and 5★ rates. Leftover gacha seals convert into Star Seals for past 4★ members. Pull price in euros not confirmed (estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "BanG Dream! Girls Band Party! 5th anniversary",
+     "publisher": "QooApp News",
+     "url": "https://news.qoo-app.com/en/post/85406"
+    },
+    {
+     "id": 2,
+     "title": "FAQ",
+     "publisher": "Bushiroad (official)",
+     "url": "https://bang-dream-gbp-en.bushiroad.com/faq/"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "App Store",
+      "what": "Player rating",
+      "text": "4.8 of 5",
+      "score": 96,
+      "kind": "players",
+      "url": "https://apps.apple.com/de/app/id1335529760",
+      "note": "Germany store, 914 ratings"
+     }
+    ]
+   }
+  },
+  "ensemble-stars-music": {
+   "kind": "gacha",
+   "unit": "a wanted 5★ card",
+   "inputs": {
+    "M1": 100,
+    "M2": 250,
+    "M3": 800,
+    "M4": 0.5,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 365,
+    "P2": 85,
+    "S1": 33,
+    "S2": 4,
+    "S3": 30
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     150,
+     450
+    ],
+    "M3": [
+     450,
+     1500
+    ],
+    "M4": [
+     0.3,
+     0.9
+    ],
+    "T1": [
+     8,
+     25
+    ],
+    "T2": [
+     30,
+     65
+    ],
+    "P1": [
+     180,
+     900
+    ],
+    "P2": [
+     70,
+     95
+    ],
+    "S1": [
+     20,
+     50
+    ],
+    "S2": [
+     2,
+     8
+    ],
+    "S3": [
+     20,
+     45
+    ]
+   },
+   "price": {
+    "big": "Free to start",
+    "small": "wanted 5★ card: about €250 (our estimate) or about 12 weeks of free play"
+   },
+   "tag": {
+    "fig": "~€250",
+    "unit": "per 5★ card"
+   },
+   "version": "English server, December 2026",
+   "asOf": "2026-12-03",
+   "good": "Events often add a scout that guarantees a 5★, and a 10-pull without a 4★ guarantees one on the next.",
+   "gap": "Cards are sold only as random draws and we could not confirm the 5★ odds or the euro price of diamonds; this first reading leans on estimates.",
+   "facts": {
+    "money": [
+     {
+      "text": "A pull costs 350 diamonds (3,500 for ten). A 10-pull that misses a 4★ guarantees one on the next; events have run guaranteed 5★ scouts. 5★ odds and diamond prices not confirmed (estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "How scouting works in Ensemble Stars Music",
+     "publisher": "Gamepur",
+     "url": "https://www.gamepur.com/guides/how-scouting-works-in-ensemble-stars-music"
+    },
+    {
+     "id": 2,
+     "title": "Getting diamonds in Ensemble Stars Music",
+     "publisher": "otome.com",
+     "url": "https://otome.com/2025/07/17/getting-diamonds-in-ensemble-stars-music/"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.0",
+      "score": 80.0,
+      "kind": "players",
+      "note": "Italy, all devices, 21K ratings, English version",
+      "url": "https://play.google.com/store/apps/details?id=com.happyelements.es2.en.gp"
+     }
+    ]
+   }
+  },
+  "petit-planet": {
+   "kind": "free",
+   "unit": "a wanted neighbour",
+   "provisional": "read on 3 December 2026, the day before launch, from what HoYoverse and the press have said. Nero reviews it once it is out, and the reading is redone on the launch build.",
+   "inputs": {
+    "M1": 0,
+    "M2": 0,
+    "M3": 60,
+    "M4": 2,
+    "T1": 15,
+    "T2": 60,
+    "T3": 100,
+    "P1": 0,
+    "P2": 80,
+    "S1": 67,
+    "S2": 3,
+    "S3": 20
+   },
+   "clarity": {
+    "odds_on_purchase": 1,
+    "real_money_price": 0,
+    "one_currency_1to1": 0,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M1": [
+     0,
+     20
+    ],
+    "M2": [
+     0,
+     30
+    ],
+    "M3": [
+     0,
+     300
+    ],
+    "M4": [
+     1.5,
+     2
+    ],
+    "T1": [
+     5,
+     30
+    ],
+    "T2": [
+     40,
+     80
+    ],
+    "P2": [
+     50,
+     95
+    ],
+    "S1": [
+     33,
+     100
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     20,
+     40
+    ]
+   },
+   "price": {
+    "big": "€0 per neighbour",
+    "small": "every neighbour and their story is free, by the studio's word; draws sell outfits and decorations, and their price is read on the launch build"
+   },
+   "tag": {
+    "fig": "€0",
+    "unit": "per neighbour · outfits by draw"
+   },
+   "version": "Pre-launch (global launch 4 December 2026, PC, iOS, Android; Switch 2 in 2027)",
+   "asOf": "2026-12-03",
+   "good": "HoYoverse says nothing that changes play is sold: every neighbour (NPC) and their story is open to everyone, and the draws are for cosmetics only. If the launch build keeps that promise, this is the first HoYoverse game without characters behind a draw.",
+   "gap": "Outfits and decorations are still sold through draws, and the price of a wanted outfit, the odds and the daily routine of a life sim are unknown until launch.",
+   "facts": {
+    "money": [
+     {
+      "text": "Lead designer: monetisation is cosmetics only; core interaction, including every NPC, is open to everyone. Draws use a gacha system like HoYoverse's other games, for cosmetics and customisation.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ],
+    "time": [
+     {
+      "text": "A cosy life sim; daily routines and timers are not documented before launch (our estimate: about 15 minutes a day).",
+      "src": [
+       3
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Petit Planet moves away from HoYoverse's traditional microtransaction model",
+     "publisher": "Prima Games",
+     "url": "https://primagames.com/news/petit-planet-moves-away-from-hoyoverses-traditional-microtransaction-model"
+    },
+    {
+     "id": 2,
+     "title": "Petit Planet is out in just a couple of weeks",
+     "publisher": "Respec",
+     "url": "https://www.respec.net/interview/310-petit-planet-out-in-just-couple-weeks-this-hoyoverses-first-truly-family-friendly-game"
+    },
+    {
+     "id": 3,
+     "title": "Petit Planet Preview: Creature Comforts",
+     "publisher": "Game Informer",
+     "url": "https://gameinformer.com/preview/2026/11/09/creature-comforts"
+    }
+   ]
+  },
+  "arknights-endfield": {
+   "kind": "gacha",
+   "unit": "a wanted 6★ Operator",
+   "inputs": {
+    "M1": 100,
+    "M2": 153,
+    "M3": 1080,
+    "M4": 0.8,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 300,
+    "P2": 45,
+    "S1": 33,
+    "S2": 4,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     130,
+     185
+    ],
+    "M3": [
+     800,
+     1400
+    ],
+    "M4": [
+     0.5,
+     1.1
+    ],
+    "T1": [
+     6,
+     20
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     180,
+     540
+    ],
+    "P2": [
+     25,
+     65
+    ],
+    "S1": [
+     18,
+     53
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     35,
+     65
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Global launch 22 January 2026 (PC, PS5, iOS, Android)",
+   "tag": {
+    "fig": "€153",
+    "unit": "per 6★ Operator"
+   },
+   "good": "Pity toward a 6★ carries over between limited banners, and a one-time 120-pull guarantee caps the price of the featured Operator; the factory-building half of the game asks for planning, not spending.",
+   "gap": "Operators and weapons are sold only as random draws with a 50/50, and the 120-pull guarantee resets with each banner. Selling a chosen Operator directly, or carrying the 120 count over, would lift it most.",
+   "facts": {
+    "money": [
+     {
+      "text": "Limited (Chartered) banner: a 6★ is guaranteed by 80 pulls (carries over), the featured one is a 50/50, and the featured Operator is guaranteed once at 120 pulls (does not carry over). Worked out: about 76 pulls per featured Operator on average. Pull price: about €2 at the best regular pack (the genre's usual €99.99 for about 50 pulls), our estimate until we read the game's own shop.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Arknights: Endfield gacha explained",
+     "publisher": "Icy Veins",
+     "url": "https://www.icy-veins.com/arknights-endfield/news/arknights-endfield-gacha-explained-how-pulls-pity-and-banners-work/"
+    },
+    {
+     "id": 2,
+     "title": "Arknights: Endfield banners and pity system explained",
+     "publisher": "Destructoid",
+     "url": "https://www.destructoid.com/arknights-endfield-banners-and-pity-system-explained/"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "78",
+      "score": 78,
+      "kind": "critic",
+      "url": "https://www.metacritic.com/game/arknights-endfield/",
+      "note": "PC"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "6.3",
+      "score": 63,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/arknights-endfield/",
+      "note": "253 ratings"
+     },
+     {
+      "src": "OpenCritic",
+      "what": "Top Critic average",
+      "text": "79",
+      "score": 79,
+      "kind": "critic",
+      "url": "https://opencritic.com/game/19963/arknights-endfield"
+     }
+    ]
+   }
+  },
+  "stella-sora": {
+   "kind": "gacha",
+   "unit": "a wanted 5★ Trekker",
+   "inputs": {
+    "M1": 100,
+    "M2": 145,
+    "M3": 1120,
+    "M4": 0.9,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 300,
+    "P2": 45,
+    "S1": 33,
+    "S2": 4,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     125,
+     175
+    ],
+    "M3": [
+     800,
+     1450
+    ],
+    "M4": [
+     0.6,
+     1.2
+    ],
+    "T1": [
+     6,
+     20
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     180,
+     540
+    ],
+    "P2": [
+     25,
+     65
+    ],
+    "S1": [
+     18,
+     53
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     35,
+     65
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Global launch 19 October 2025 (iOS, Android, PC)",
+   "tag": {
+    "fig": "€145",
+    "unit": "per 5★ Trekker"
+   },
+   "good": "Each limited banner lets you redeem the featured Trekker after 120 pulls, and a hidden 160-pull guarantee carries over, so the worst case is bounded.",
+   "gap": "Free income is thin (players and press called it stingy at launch: about 100 premium currency a day against 300 a pull), so the free route is slow. More free pulls, or a carried-over 120 count, would change the reading most.",
+   "facts": {
+    "money": [
+     {
+      "text": "Limited banners: the featured Trekker can be redeemed after 120 pulls (count resets each banner); a hidden 160-pull guarantee carries over. About 63 pulls per featured Trekker on average. A pull costs 300 premium currency; daily missions give about 100. Pull price about €2.3 (our estimate).",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Why is Stella Sora being review bombed?",
+     "publisher": "Game8",
+     "url": "https://game8.co/articles/latest/why-is-stella-sora-being-review-bombed-players-blame-stingy-gacha"
+    },
+    {
+     "id": 2,
+     "title": "Stella Sora Eleanor banner: 120-pull guarantee",
+     "publisher": "Kaiden",
+     "url": "https://www.kaiden.gg/blog/stella-sora-eleanor-limited-recruitment/"
+    },
+    {
+     "id": 3,
+     "title": "Stella Sora celebrates 1st anniversary with Firstlight Noya and 100 free recruits",
+     "publisher": "Inven Global",
+     "url": "https://www.invenglobal.com/articles/27424/stella-sora-celebrates-1st-anniversary-with-firstlight-noya-and-100-free-recruits"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "App Store",
+      "what": "Player rating",
+      "text": "3.4 of 5",
+      "score": 68,
+      "kind": "players",
+      "url": "https://apps.apple.com/us/app/id6738407069",
+      "note": "US store, 787 ratings"
+     }
+    ]
+   },
+   "recheck": [
+    {
+     "dim": "money",
+     "text": "Recheck after Nero's question, 3 Dec 2026: the launch complaints about thin free income (about 100 premium currency a day against 300 a pull) no longer tell the whole story. Patches now hand out about 20 free pulls at login and the first anniversary gave 100 limited tickets, so the free route is read at about 0.9 featured Trekkers every six weeks (was 0.5). Everything else holds: Trekkers are sold only as random draws and a wanted one costs about €145 on average.",
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  "reverse-1999": {
+   "kind": "gacha",
+   "unit": "a wanted 6✦ Arcanist",
+   "inputs": {
+    "M1": 100,
+    "M2": 126,
+    "M3": 760,
+    "M4": 1.0,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 540,
+    "P2": 55,
+    "S1": 33,
+    "S2": 4,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     105,
+     150
+    ],
+    "M3": [
+     600,
+     950
+    ],
+    "M4": [
+     0.7,
+     1.3
+    ],
+    "T1": [
+     6,
+     20
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     300,
+     900
+    ],
+    "P2": [
+     35,
+     75
+    ],
+    "S1": [
+     18,
+     53
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     35,
+     65
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Version 3.x, live (global launch October 2023; Steam since 2024)",
+   "tag": {
+    "fig": "€126",
+    "unit": "per 6✦ Arcanist"
+   },
+   "good": "Pity is shared and carries over between banners, a lost 50/50 guarantees the next one, and there is no weapon banner: Psychubes come from play. The story chapters stay.",
+   "gap": "Arcanists are sold only as random draws, and limited ones rarely come back. Reruns on a published schedule, or a direct way to buy a chosen Arcanist, would lift it most.",
+   "facts": {
+    "money": [
+     {
+      "text": "Limited banners: hard pity at 70 pulls, soft pity from 60, 50/50 with a guarantee after a loss, pity shared and carried over. About 63 pulls per featured Arcanist on average. Pull price: about €2 at the best regular pack (the genre's usual €99.99 for about 50 pulls), our estimate until we read the game's own shop.",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Reverse: 1999 pity system and banners explained",
+     "publisher": "Prima Games",
+     "url": "https://primagames.com/tips/reverse-1999-pity-system-and-banners-explained"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews, all languages",
+      "text": "Very Positive (93%)",
+      "score": 93,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/3092660/",
+      "note": "5,612 reviews"
+     }
+    ]
+   }
+  },
+  "snowbreak": {
+   "kind": "gacha",
+   "unit": "a wanted limited Operative",
+   "inputs": {
+    "M1": 100,
+    "M2": 138,
+    "M3": 950,
+    "M4": 1.1,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 300,
+    "P2": 45,
+    "S1": 33,
+    "S2": 5,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     115,
+     165
+    ],
+    "M3": [
+     700,
+     1250
+    ],
+    "M4": [
+     0.8,
+     1.4
+    ],
+    "T1": [
+     6,
+     20
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     180,
+     540
+    ],
+    "P2": [
+     25,
+     65
+    ],
+    "S1": [
+     18,
+     53
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     35,
+     65
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Version 3.x, live (global launch July 2023)",
+   "tag": {
+    "fig": "€138",
+    "unit": "per limited Operative"
+   },
+   "good": "Anniversaries and events hand out free Operatives and pulls, and pity is shared between Operative banners that run at the same time.",
+   "gap": "Operatives and weapons are sold only as random draws with a 50/50 at hard pity 80. A guarantee carried after a loss on every banner, or direct sales of a chosen Operative, would lift it most.",
+   "facts": {
+    "money": [
+     {
+      "text": "Limited Operative banners: a 5★ by 80 pulls, a 50/50 for the featured one, pity shared between simultaneous Operative banners. About 69 pulls per featured Operative on average (our model). Pull price: about €2 at the best regular pack (the genre's usual €99.99 for about 50 pulls), our estimate until we read the game's own shop.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Snowbreak: Containment Zone reroll guide",
+     "publisher": "The Game Slayer",
+     "url": "https://thegameslayer.com/guides/snowbreak-containment-zone-complete-reroll-guide/"
+    },
+    {
+     "id": 2,
+     "title": "Snowbreak's first anniversary brings free operative and pulls",
+     "publisher": "Sports Illustrated Videogames",
+     "url": "https://videogames.si.com/news/snowbreak-first-anniversary-event"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews, all languages",
+      "text": "Mixed (63%)",
+      "score": 63,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/2668080/",
+      "note": "10,880 reviews"
+     }
+    ]
+   }
+  },
+  "chaos-zero-nightmare": {
+   "kind": "gacha",
+   "unit": "a wanted limited Combatant",
+   "inputs": {
+    "M1": 100,
+    "M2": 140,
+    "M3": 960,
+    "M4": 0.9,
+    "T1": 12,
+    "T2": 50,
+    "T3": 100,
+    "P1": 300,
+    "P2": 45,
+    "S1": 33,
+    "S2": 4,
+    "S3": 50
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     115,
+     170
+    ],
+    "M3": [
+     700,
+     1300
+    ],
+    "M4": [
+     0.6,
+     1.2
+    ],
+    "T1": [
+     6,
+     20
+    ],
+    "T2": [
+     35,
+     65
+    ],
+    "P1": [
+     180,
+     540
+    ],
+    "P2": [
+     25,
+     65
+    ],
+    "S1": [
+     18,
+     53
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     35,
+     65
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Live (global launch October 2025)",
+   "tag": {
+    "fig": "€140",
+    "unit": "per limited Combatant"
+   },
+   "good": "Pity carries over between banners of the same kind, and the deckbuilding runs reward planning over spending.",
+   "gap": "Combatants and Partners are sold only as random draws with a 50/50. A carried guarantee after a loss and direct sales of a chosen Combatant would lift it most.",
+   "facts": {
+    "money": [
+     {
+      "text": "Limited Combatant banner: hard pity at 70, soft pity from 58, 50/50 for the featured Combatant, pity carried over within the same banner type. About 70 pulls per featured Combatant on average. Pull price: about €2 at the best regular pack (the genre's usual €99.99 for about 50 pulls), our estimate until we read the game's own shop.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Chaos Zero Nightmare gacha system",
+     "publisher": "Prydwen",
+     "url": "https://www.prydwen.gg/chaos-zero-nightmare/guides/gacha-system"
+    },
+    {
+     "id": 2,
+     "title": "Chaos Zero Nightmare banners and pity",
+     "publisher": "Game8",
+     "url": "https://game8.co/games/Chaos-Zero-Nightmare/archives/559641"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.4",
+      "score": 88.0,
+      "kind": "players",
+      "note": "Italy, all devices, 159K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.smilegate.chaoszero.stove.google"
+     }
+    ]
+   }
+  },
+  "blue-protocol-star-resonance": {
+   "kind": "gacha",
+   "unit": "a wanted top Battle Imagine",
+   "inputs": {
+    "M1": 50,
+    "M2": 90,
+    "M3": 600,
+    "M4": 1.0,
+    "T1": 25,
+    "T2": 40,
+    "T3": 100,
+    "P1": 0,
+    "P2": 85,
+    "S1": 33,
+    "S2": 6,
+    "S3": 55
+   },
+   "clarity": {
+    "odds_on_purchase": 0.5,
+    "real_money_price": 0,
+    "one_currency_1to1": 0.5,
+    "pity_shown": 0.5,
+    "packs_match": 0,
+    "odds_changes_announced": null,
+    "history_90d": 1,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M2": [
+     50,
+     150
+    ],
+    "M3": [
+     300,
+     1000
+    ],
+    "M4": [
+     0.6,
+     1.5
+    ],
+    "T1": [
+     19,
+     33
+    ],
+    "T2": [
+     25,
+     55
+    ],
+    "P1": [
+     0,
+     180
+    ],
+    "P2": [
+     65,
+     100
+    ],
+    "S1": [
+     18,
+     53
+    ],
+    "S2": [
+     1,
+     8
+    ],
+    "S3": [
+     40,
+     70
+    ],
+    "M1": [
+     30,
+     70
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Live (global launch 9 October 2025, PC, iOS, Android)",
+   "tag": {
+    "fig": "~€90",
+    "unit": "per top Battle Imagine"
+   },
+   "good": "Cosmetics give no power, the battle pass carries most of the monetisation, and weekly timegates limit how far spending can run ahead; a dedicated free player can craft top gear over time.",
+   "gap": "Battle Imagines, which add power, sit in a paid random banner, and an MMO's daily routine asks a lot of time. Selling Imagines directly, or earning them only through play, would lift it most.",
+   "facts": {
+    "money": [
+     {
+      "text": "Two gachas: one for cosmetics (no power) and one for Battle Imagines (power); a premium currency is bought only with money. Price of a top Imagine is our estimate, with a wide range.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ],
+    "time": [
+     {
+      "text": "An MMO with weekly timegates and daily activities; our estimate is about 25 minutes a day to keep up.",
+      "src": [
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Blue Protocol: Star Resonance gacha system",
+     "publisher": "Prydwen",
+     "url": "https://www.prydwen.gg/blue-protocol/guides/gacha-guide"
+    },
+    {
+     "id": 2,
+     "title": "Is Blue Protocol: Star Resonance pay to win?",
+     "publisher": "GamesFuze",
+     "url": "https://gamesfuze.com/game-news/is-blue-protocol-star-resonance-pay-to-win/"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Steam",
+      "what": "User reviews, all languages",
+      "text": "Mixed (50%)",
+      "score": 50,
+      "kind": "players",
+      "url": "https://store.steampowered.com/app/3681810/",
+      "note": "18,955 reviews"
+     }
+    ]
+   }
+  },
+  "nexus-anima": {
+   "kind": "gacha",
+   "unit": "a wanted Animaster",
+   "provisional": "HoYoverse has not announced how the game is sold or when it launches; this sheet lists what is known and fills in once the monetisation is public.",
+   "inputs": {
+    "T3": 100,
+    "P2": null,
+    "S1": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": null,
+    "one_currency_1to1": null,
+    "pity_shown": null,
+    "packs_match": null,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {},
+   "price": {
+    "big": "not announced",
+    "small": "HoYoverse has not said how the game is sold; guides expect character banners"
+   },
+   "tag": {
+    "fig": "€?",
+    "unit": "not announced yet"
+   },
+   "version": "In testing (Evolution Test from 9 July 2026); no global launch date",
+   "asOf": "2026-12-03",
+   "good": "A creature-collecting game set in the Honkai universe; the tests show a customisation menu with outfits.",
+   "gap": "Everything that decides the reading (what is sold, how, and at what price) is still unannounced.",
+   "facts": {
+    "money": [
+     {
+      "text": "HoYoverse has not detailed the monetisation; guides expect Animasters and their Anima on banners, and the tests showed outfits and customisation.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Honkai: Nexus Anima reveals gameplay, shared lore and a possible gacha twist",
+     "publisher": "Icy Veins",
+     "url": "https://www.icy-veins.com/honkai-nexus-anima/news/honkai-nexus-anima-reveals-gameplay-shared-lore-and-possible-gacha-twist/"
+    },
+    {
+     "id": 2,
+     "title": "Honkai: Nexus Anima release date",
+     "publisher": "Game8",
+     "url": "https://game8.co/articles/release-dates/honkai-nexus-anima-release-date-and-time"
+    }
+   ]
+  },
+  "pokemon-tcg-live": {
+   "kind": "free",
+   "unit": "a wanted deck",
+   "inputs": {
+    "M1": 5,
+    "M2": 0,
+    "M3": 40,
+    "M4": 2,
+    "T1": 10,
+    "T2": 60,
+    "T3": 100,
+    "P1": 0,
+    "P2": 90,
+    "S1": 67,
+    "S2": 0,
+    "S3": 60
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 0.5,
+    "pity_shown": null,
+    "packs_match": null,
+    "odds_changes_announced": null,
+    "history_90d": null,
+    "unused_refund": null
+   },
+   "ranges": {
+    "M1": [
+     0,
+     20
+    ],
+    "M3": [
+     0,
+     120
+    ],
+    "T1": [
+     5,
+     20
+    ],
+    "T2": [
+     40,
+     80
+    ],
+    "S1": [
+     50,
+     80
+    ],
+    "S3": [
+     45,
+     75
+    ]
+   },
+   "price": {
+    "big": "€0 per deck",
+    "small": "nothing in the app is sold for real money: cards come from play, crafting and the battle pass, plus code cards from physical products"
+   },
+   "tag": {
+    "fig": "€0",
+    "unit": "per deck, earned in play"
+   },
+   "version": "Live (2026 sets)",
+   "asOf": "2026-12-03",
+   "good": "No real-money purchases in the app: any card can be crafted with Credits earned in play, and every battle pass comes with a ready-to-play deck.",
+   "gap": "Code cards from physical booster products still feed digital packs, so buying real packs speeds up a collection, and rotation keeps decks moving.",
+   "facts": {
+    "money": [
+     {
+      "text": "Free to play with no in-app purchases for real money (developer letter, July 2025); Coins, Credits and Crystals all come from play; code cards in physical products unlock packs and decks.",
+      "src": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Pokémon Trading Card Game Live",
+     "publisher": "Bulbapedia",
+     "url": "https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trading_Card_Game_Live"
+    },
+    {
+     "id": 2,
+     "title": "Pokémon TCG Live currency explained",
+     "publisher": "Dot Esports",
+     "url": "https://dotesports.com/pokemon/news/all-pokemon-tcg-live-currency-explained-coins-credits-and-crystals"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.4",
+      "score": 88.0,
+      "kind": "players",
+      "note": "Italy, all devices, 108K ratings",
+      "url": "https://play.google.com/store/apps/details?id=com.pokemon.pokemontcgl"
+     }
+    ]
+   }
+  },
+  "pokemon-legends-z-a": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 70,
+    "M3": 100,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 90,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     75,
+     100
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Switch 2 Edition, with the Mega Dimension expansion",
+   "tag": {
+    "fig": "€70",
+    "unit": "+ €30 expansion"
+   },
+   "price": {
+    "big": "€70",
+    "small": "+ about €30 for the Mega Dimension expansion, never random"
+   },
+   "good": "One price, everything in the box, and ranked online battles with no paid power.",
+   "gap": "The expansion is sold separately; everything else is in the game.",
+   "facts": {
+    "money": [
+     {
+      "text": "Full-price Nintendo game; one paid expansion. No paid randomness.",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Pokémon Legends: Z-A review roundup",
+     "publisher": "The Shortcut",
+     "url": "https://www.theshortcut.com/p/pokemon-legends-z-a-review-roundup"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "78",
+      "score": 78,
+      "kind": "critic",
+      "url": "https://www.metacritic.com/game/pokemon-legends-z-a/",
+      "note": "main score, 107 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "4.9",
+      "score": 49,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/pokemon-legends-z-a/",
+      "note": "4,494 ratings"
+     }
+    ]
+   }
+  },
+  "monster-hunter-world": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 30,
+    "M3": 110,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 90,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     75,
+     100
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Iceborne Master Edition (final update 2020)",
+   "tag": {
+    "fig": "€30",
+    "unit": "+ €40 Iceborne"
+   },
+   "price": {
+    "big": "€30",
+    "small": "+ about €40 for the Iceborne expansion; layered armour and gestures are optional paid cosmetics"
+   },
+   "good": "All monsters, weapons and updates are free once you own the game and Iceborne; online hunts carry no paid power.",
+   "gap": "Paid cosmetic packs sit beside the game, never random.",
+   "facts": {
+    "money": [
+     {
+      "text": "Base game plus the Iceborne expansion; optional cosmetic DLC (layered armour, gestures, stickers) bought directly.",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Monster Hunter: World on PlayStation Store",
+     "publisher": "PlayStation Store",
+     "url": "https://store.playstation.com/concept/228785"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "90",
+      "score": 90,
+      "kind": "critic",
+      "url": "https://www.metacritic.com/game/monster-hunter-world/",
+      "note": "main score, 93 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "7.8",
+      "score": 78,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/monster-hunter-world/",
+      "note": "2,847 ratings"
+     }
+    ]
+   }
+  },
+  "monster-hunter-rise": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 40,
+    "M3": 120,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 90,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     75,
+     100
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Sunbreak (final title update 2023)",
+   "tag": {
+    "fig": "€40",
+    "unit": "+ €40 Sunbreak"
+   },
+   "price": {
+    "big": "€40",
+    "small": "+ about €40 for the Sunbreak expansion; layered armour and pets' outfits are optional paid cosmetics"
+   },
+   "good": "All monsters and updates are free once you own the game and Sunbreak; online hunts carry no paid power.",
+   "gap": "Many small paid cosmetic packs sit beside the game, never random.",
+   "facts": {
+    "money": [
+     {
+      "text": "Base game plus the Sunbreak expansion; optional cosmetic DLC bought directly.",
+      "src": [
+       1
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "id": 1,
+     "title": "Monster Hunter Rise on Steam",
+     "publisher": "Steam",
+     "url": "https://store.steampowered.com/app/1446780/"
+    }
+   ],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "88",
+      "score": 88,
+      "kind": "critic",
+      "url": "https://www.metacritic.com/game/monster-hunter-rise/",
+      "note": "main score, 122 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.3",
+      "score": 83,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/monster-hunter-rise/",
+      "note": "1,393 ratings"
+     }
+    ]
+   }
+  },
+  "persona-3-reload": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 70,
+    "M3": 105,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 90,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     75,
+     100
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "With Episode Aigis: The Answer",
+   "tag": {
+    "fig": "€105",
+    "unit": "with Expansion Pass"
+   },
+   "price": {
+    "big": "€70 + €35",
+    "small": "the game is €70; the Expansion Pass (Episode Aigis epilogue, costumes, music) is about €35"
+   },
+   "audience": {
+    "hours": 60,
+    "demand": 2,
+    "why": "About 60 hours on a school calendar; turn-based, with a Peaceful difficulty for the story."
+   },
+   "good": "One price, the whole game.",
+   "gap": "",
+   "facts": {},
+   "sources": [],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "87",
+      "score": 87,
+      "kind": "critic",
+      "url": "https://www.metacritic.com/game/persona-3-reload/",
+      "note": "main score, 68 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.7",
+      "score": 87,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/persona-3-reload/",
+      "note": "2,507 ratings"
+     }
+    ]
+   }
+  },
+  "metaphor-refantazio": {
+   "kind": "premium",
+   "inputs": {
+    "M1": 0,
+    "M2": 70,
+    "M3": 110,
+    "M4": 2,
+    "T1": 0,
+    "T2": 100,
+    "T3": 100,
+    "P1": 0,
+    "P2": 90,
+    "S1": 100,
+    "S2": 0,
+    "S3": null
+   },
+   "clarity": {
+    "odds_on_purchase": null,
+    "real_money_price": 1,
+    "one_currency_1to1": 1,
+    "pity_shown": null,
+    "packs_match": 1,
+    "odds_changes_announced": 1,
+    "history_90d": 1,
+    "unused_refund": 1
+   },
+   "ranges": {
+    "P2": [
+     75,
+     100
+    ]
+   },
+   "asOf": "2026-12-03",
+   "version": "Release version (October 2024)",
+   "tag": {
+    "fig": "€110",
+    "unit": "with all DLC"
+   },
+   "price": {
+    "big": "€70 + €40",
+    "small": "the game is €70; eight costume and music sets at about €5 each add about €40, never random"
+   },
+   "audience": {
+    "hours": 65,
+    "demand": 3,
+    "why": "About 65 hours of calendar-driven fantasy; turn-based, with tough bosses and a Story mode for a gentler run."
+   },
+   "good": "One price, the whole game.",
+   "gap": "",
+   "facts": {},
+   "sources": [],
+   "reception": {
+    "asOf": "2026-12",
+    "items": [
+     {
+      "src": "Metacritic",
+      "what": "Metascore",
+      "text": "94",
+      "score": 94,
+      "kind": "critic",
+      "url": "https://www.metacritic.com/game/metaphor-refantazio/",
+      "note": "main score, 54 critics"
+     },
+     {
+      "src": "Metacritic",
+      "what": "User score",
+      "text": "8.5",
+      "score": 85,
+      "kind": "players",
+      "url": "https://www.metacritic.com/game/metaphor-refantazio/",
+      "note": "3,192 ratings"
+     }
+    ]
+   }
+  }
+ }
+}

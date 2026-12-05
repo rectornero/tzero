@@ -4,8 +4,9 @@
 [build]
   publish = "."
   command = ""
-  # Skip the deploy when a push only changes Markdown (README, CLAUDE.md): a production deploy costs 15 credits
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)*.md'"
+  # tzero.live moved to Cloudflare Pages on 2026-12-04 (.github/workflows/cloudflare.yml). Netlify never builds again:
+  # this skips every build, so no credits are spent. The headers rules below are still read by cloudflare/build.mjs.
+  ignore = "exit 0"
 
 # Scripts, styles and lines.json revalidate on every visit (a cheap 304), so a deploy never leaves
 # a visitor with new HTML and an old script. Images change rarely and may be cached for an hour.
@@ -77,6 +78,13 @@
     Cache-Control = "no-store"
 [[headers]]
   for = "/admin-site.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"
+    Cache-Control = "no-store"
+[[headers]]
+  for = "/admin-pages.html"
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
     X-Robots-Tag = "noindex, nofollow"

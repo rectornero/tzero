@@ -13,17 +13,6 @@
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
  "minutesToRead": 4,
- "media": {
-  "wixMedia": {
-   "image": {
-    "url": "/assets/img/posts/news-2026-11/noise-full.webp",
-    "width": 2560,
-    "height": 1440
-   }
-  },
-  "displayed": true,
-  "custom": true
- },
  "seoData": {
   "tags": [
    {
@@ -136,7 +125,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Twenty-four copies and one original. Illustration: TZERØ.",
+         "text": "Twenty-four copies and one original.",
          "decorations": []
         }
        }
@@ -154,8 +143,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/noise-full.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A glowing card that says Our game, made with friends, below two rows of grey copies with names like Our Gaem and Our Game DX"
     }
@@ -508,7 +497,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "The five-minute rule, drawn. Illustration: TZERØ.",
+         "text": "The five-minute rule.",
          "decorations": []
         }
        }
@@ -526,8 +515,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/steam-timer.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A play button on a screen next to a clock reading 5:00, with the words Run it. Keep it running. Then submit."
     }
@@ -1037,7 +1026,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Lazy, by his own admission. Obsessed with quality, also by his own admission. Illustration: TZERØ.",
+         "text": "Lazy, by his own admission. Obsessed with quality, also by his own admission.",
          "decorations": []
         }
        }
@@ -1055,8 +1044,8 @@
       "src": {
        "url": "/assets/img/posts/news-2026-11/steam-hammock.webp"
       },
-      "width": 2560,
-      "height": 1440
+      "width": 1672,
+      "height": 941
      },
      "altText": "A small figure asleep in a red hammock under the stars, with two tags: laziness: genius, quality: obsessed"
     }
@@ -1129,7 +1118,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Illustrations and scenes: drawn in code for TZERØ, no third-party art. Video embedded from SiriusGaming's YouTube channel. Steam is a trademark of Valve.",
+       "text": "Illustrations: made with AI (ChatGPT) for TZERØ from text prompts, no third-party art. Video embedded from SiriusGaming's YouTube channel. Steam is a trademark of Valve.",
        "decorations": [
         {
          "type": "COLOR",
@@ -1155,5 +1144,16 @@
     }
    }
   ]
+ },
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/news-2026-11/noise-full.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
  }
 }

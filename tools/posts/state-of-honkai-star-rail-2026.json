@@ -1,0 +1,1872 @@
+{
+ "id": "ng-state-honkai-star-rail",
+ "slug": "state-of-honkai-star-rail-2026",
+ "title": "The state of the game in 2026 | Honkai: Star Rail",
+ "excerpt": "Honkai: Star Rail turned three in April 2026 and spent the year on a new world, Planarcadia. If you left during the Penacony or Amphoreus arcs, you will find a game that is still easy on your time, that gave away more free limited characters than ever,…",
+ "firstPublishedDate": "2026-11-29T12:00:00Z",
+ "lastPublishedDate": "2026-11-29T12:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 6,
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/posts/state-2026/honkai-star-rail.webp",
+    "width": 1672,
+    "height": 941
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "The state of Honkai: Star Rail in 2026 | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Honkai: Star Rail turned three in April 2026 and spent the year on a new world, Planarcadia. If you left during the Penacony or Amphoreus arcs, you will find a game that is still easy on your time, that gave away more free limited characters than ever,…"
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STATE OF THE GAME · 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, under Nero's commission. It's built from public sources, listed at the end, and checked against the state of Honkai: Star Rail in November 2026. Compass Freedom index: 39/100 (likely 30–48), a draft reading Nero reviews. ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "How we read games",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/compass",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " · ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Honkai: Star Rail on TZERØ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/games/honkai-star-rail",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/posts/state-2026/honkai-star-rail.webp"
+      },
+      "width": 1672,
+      "height": 941
+     },
+     "altText": "A sleek train crossing a starry sky between planets"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Honkai: Star Rail turned three in April 2026 and spent the year on a new world, Planarcadia. If you left during the Penacony or Amphoreus arcs, you will find a game that is still easy on your time, that gave away more free limited characters than ever, and whose community spent much of 2026 arguing about power creep. This piece covers what changed, what the game does well and where it still limits players, using the TZERØ Compass, which measures freedom in five dimensions. Its reading for Star Rail is 39 out of 100, likely between 30 and 48.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.top{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}\n.idx{min-width:112px;text-align:center;border-radius:12px;padding:8px 10px;background:var(--navy);color:#fff}\n.idx b{display:block;font-size:38px;line-height:1}.idx span{font-size:11px;opacity:.8}\n.idx.low{background:#7a2232}.idx.mid{background:#8a5a12}.idx.high{background:#1f6b4a}\n.range{flex:1;min-width:200px}.scale{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#f3d4d8,#f6ebcf 50%,#d5efe2)}\n.band{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(19,34,75,.22);border:1.5px solid var(--navy)}\n.pin{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--red)}\n.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}\n.rl{font-size:12.5px;color:var(--mute);margin-top:4px}\n.dim{display:grid;grid-template-columns:96px 1fr 34px;gap:10px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:5px 6px;cursor:pointer;text-align:left;color:var(--ink)}\n.dim:hover,.dim.on{background:var(--soft)}.dim.on .dn{color:var(--red);font-weight:700}\n.dim b{text-align:right;color:var(--navy)}\n.track{height:10px;border-radius:5px;background:#e6eaf3;overflow:hidden}.fill{display:block;height:100%;width:0;background:var(--navy);border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}\n.go .fill{width:var(--v)}\n.say{min-height:3.2em;margin-top:8px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:13.5px}\n.tag{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;background:#fff8e6;border:1px solid #ecd9a6;font-size:12.5px}\n@media (max-width:420px){.dim{grid-template-columns:82px 1fr 28px}.idx b{font-size:32px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The Compass reading for Honkai: Star Rail\"><h3>The Compass at a glance</h3><p class=\"sub\">Honkai: Star Rail: how much freedom the game leaves you, in five dimensions. Tap one to see what it measures.</p>\n<div class=\"top\"><div class=\"idx low\"><b>39</b><span>Freedom / 100</span></div>\n<div class=\"range\"><div class=\"scale\"><span class=\"band\" style=\"left:30%;width:18%\"></span><span class=\"pin\" style=\"left:39%\"></span></div>\n<div class=\"ticks\"><span>0</span><span>50</span><span>100</span></div><div class=\"rl\">Likely between <b>30</b> and <b>48</b>: the shaded band is how sure we are.</div></div></div>\n<div id=\"dims\"><button class=\"dim on\" data-i=\"0\" aria-pressed=\"true\"><span class=\"dn\">Money</span><span class=\"track\"><span class=\"fill\" style=\"--v:24%\"></span></span><b>24</b></button><button class=\"dim\" data-i=\"1\" aria-pressed=\"false\"><span class=\"dn\">Clarity</span><span class=\"track\"><span class=\"fill\" style=\"--v:32%\"></span></span><b>32</b></button><button class=\"dim\" data-i=\"2\" aria-pressed=\"false\"><span class=\"dn\">Time</span><span class=\"track\"><span class=\"fill\" style=\"--v:81%\"></span></span><b>81</b></button><button class=\"dim\" data-i=\"3\" aria-pressed=\"false\"><span class=\"dn\">Permanence</span><span class=\"track\"><span class=\"fill\" style=\"--v:44%\"></span></span><b>44</b></button><button class=\"dim\" data-i=\"4\" aria-pressed=\"false\"><span class=\"dn\">Protection</span><span class=\"track\"><span class=\"fill\" style=\"--v:48%\"></span></span><b>48</b></button></div><div class=\"say\" id=\"say\" aria-live=\"polite\"></div>\n<span class=\"tag\"><b>Price</b> · Free to start · wanted 5★ character: €177 or about 5 weeks of free play</span>\n<p class=\"note\">A draft reading Nero reviews. Weights and sources: tzero.live/compass.</p></div><script>const B=[\"<b>Money</b> · 35% of the index. What it costs to get what you want, and whether chance decides it.\",\"<b>Clarity</b> · 15% of the index. Whether prices and odds are shown plainly, in real money.\",\"<b>Time</b> · 20% of the index. How much the game asks of your days, and what skipping costs.\",\"<b>Permanence</b> · 15% of the index. Whether what you missed comes back, and whether content stays.\",\"<b>Protection</b> · 15% of the index. Care for minors, a quiet shop and no pressure to keep buying the newest.\"],say=document.getElementById('say'),ds=[...document.querySelectorAll('.dim')];\nfunction pick(i){ds.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-pressed',k===i)});say.innerHTML=B[i]}\nds.forEach((d,i)=>d.addEventListener('click',()=>pick(i)));pick(0);requestAnimationFrame(()=>setTimeout(()=>document.getElementById('dims').classList.add('go'),60));</script></body></html>"
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What changed since 2024",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Version 4.0, \"No Aha At Full Moon\", launched on 13 February 2026 after a two-week delay. It opened Planarcadia and added ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "a new Path, Elation",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " [5]. Some fans linked the delay to political tensions between Japan and China, but that remains speculation [6]. The current version, 4.7 \"Now, Lay Laughter to All Stars\", started on 11 November 2026 and closes the Planarcadia arc. It makes ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Aeon Aha a playable 5-star character",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " [7][8].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}\nol:before{content:\"\";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}\nli{position:relative;padding:4px 8px 8px 30px;border-radius:8px;transition:background .25s}\nli:before{content:\"\";position:absolute;left:5px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:all .25s}\nli.on{background:var(--soft)}li.on:before{background:var(--red);border-color:var(--red);transform:scale(1.25)}\n.w{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}\n.t{font-size:14px}.t b{color:var(--navy)}\n.row{display:flex;gap:8px;margin-top:6px;align-items:center}\n.row button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}\n.row button.p{background:var(--navy);color:#fff}.row span{font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"Star Rail in 2026\"><h3>Star Rail in 2026</h3><p class=\"sub\">The Planarcadia year, stop by stop.</p><ol><li><span class=\"w\">13 February 2026 · 4.0</span><span class=\"t\">\"No Aha At Full Moon\" opens <b>Planarcadia</b> and the Elation Path, after a two-week delay.</span></li><li><span class=\"w\">February 2026</span><span class=\"t\">Lunar New Year: <b>a free limited 5-star</b> of your choice. Blade and Kafka outfits arrive in Fortnite.</span></li><li><span class=\"w\">April 2026 · 4.2</span><span class=\"t\">Third anniversary: <b>a second free limited 5-star</b>.</span></li><li><span class=\"w\">May 2026</span><span class=\"t\">Leaks about paid \"DLC weapons\" spark debate. <b>Not confirmed</b>.</span></li><li><span class=\"w\">September 2026</span><span class=\"t\">A <b>\"quitting wave\"</b> of posts on power creep and endgame.</span></li><li><span class=\"w\">11 November 2026 · 4.7</span><span class=\"t\">The Planarcadia arc closes; <b>Aeon Aha</b> becomes playable.</span></li></ol>\n<div class=\"row\"><button id=\"b\" aria-label=\"Previous stop\">◀</button><button class=\"p\" id=\"n\">Walk the road ▶</button><span id=\"c\" aria-live=\"polite\"></span></div></div><script>const L=[...document.querySelectorAll('li')],c=document.getElementById('c');let i=-1;\nfunction go(k){i=(k+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===i));c.textContent=(i+1)+' of '+L.length;document.getElementById('n').textContent=i===L.length-1?'Back to the start ▶':'Next stop ▶'}\ndocument.getElementById('n').onclick=()=>go(i+1);document.getElementById('b').onclick=()=>go(i<0?L.length-1:i-1);</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Free limited characters became a regular event.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " During Lunar New Year in 4.0, players could pick one limited 5-star from a pool that included Jing Yuan, Kafka, Imbibitor Lunae, Jingliu, Sparkle, Acheron and Aventurine. At the third anniversary in 4.2, a second free limited 5-star came through the Golden Companion Spirit, with Robin and Huohuo added to the pool [9][10].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The game also moved outside itself. Blade and Kafka outfits were sold in Fortnite in February 2026 [26]. Inside the game, outfits are sold directly, for example Hyacine's at 1,680 Oneiric Shards [22]. In May 2026, leaks about paid \"DLC weapons\" that would change the kits of Acheron, Jing Yuan and Imbibitor Lunae caused debate. HoYoverse has not confirmed any such system [21].",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "In September 2026 a \"quitting wave\" of Reddit posts and videos brought back long-standing complaints about power creep, endgame design and story presentation [19]. One analysis noted that much of it reacted to beta leaks rather than released content [20]. Revenue estimates fell too. Gacha Revenue estimated mobile revenue at 42.08 million dollars in July and 28.72 million in August [19]. AppMagic gives about 579 million dollars for 2024 and about 437 million for 2025, mobile only [25]. Trackers disagree on exact figures.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What Star Rail does well",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Star Rail is the most respectful of the player's time among HoYoverse's big games (Daily obligation). Trailblaze Power caps at 300 and refills one point every six minutes, so it ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "takes 30 hours to overflow",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". Overflow goes into a reserve of up to 2,400 points instead of being lost [15][16]. Auto-battle, double speed and multi-run sweeps make the daily routine short.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Star Rail is the most respectful of the player's time among HoYoverse's big games.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Rates and pity are published: 0.6 percent base on character Warps, 90 Warps to a guaranteed 5-star, 80 on the Light Cone banner with a 75/25 split [11][12]. Pity carries over between banners and never expires (Odds and pity, in the open). The main story is permanent, and the reserve softens short breaks (Player control and return).",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The free path is generous by genre standards. Estimates for 4.7 put full participation at around 116 to 123 limited Warps over the six-week version [17][18]. Part of that comes from one-time rewards, so a calmer version gives fewer. Add two free limited 5-stars in a single year and patience is clearly worth something (Free path).",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Where it still limits players",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Paid randomness.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Every 5-star character and Light Cone is sold only as a random Warp. Outfits, the Express Supply Pass and the battle pass are the only direct buys (Paid randomness).",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Cost.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " At the best regular price, 99.99 dollars for 8,080 Oneiric Shards, one Warp costs about 1.98 dollars [13][14]. One featured limited character costs about 186 dollars on average and up to about 356 dollars at worst. A complete copy with all Eidolons and the signature Light Cone averages around 1,430 dollars (Cost of a wanted character). These are our calculations from the published pity rules. Unlike Genshin, Star Rail has no loss protection on the 50/50 that we could confirm.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}\n.bar i{display:block;height:16px;border-radius:5px;background:var(--line)}.bar.w i{background:var(--red)}.bar b{text-align:right;color:var(--navy)}\n.calc{margin-top:12px;padding:10px;border-radius:10px;background:var(--soft)}\n.calc label{font-size:13px;display:flex;justify-content:space-between}\ninput[type=range]{width:100%;accent-color:#13224b;margin:8px 0 4px}\n.out{font-size:15px}.out b{color:var(--red);font-size:20px}\n@media (max-width:420px){.bar{grid-template-columns:104px 1fr 46px;font-size:12.5px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"What one 5★ character costs in Honkai: Star Rail\"><h3>What one character costs</h3><p class=\"sub\">Honkai: Star Rail: one wanted 5★ character at average luck, next to a full premium game.</p>\n<div class=\"bar w\"><span>One wanted 5★ character</span><i style=\"width:100%\"></i><b>€177</b></div>\n<div class=\"bar\"><span>A full premium game</span><i style=\"width:40%\"></i><b>€70</b></div>\n<div class=\"bar\"><span>Or, playing for free</span><i style=\"width:0;background:none\"></i><b style=\"grid-column:2/4;text-align:left\">about 5 weeks</b></div>\n<div class=\"calc\"><label for=\"r\"><span>If you set aside a monthly budget of</span><b id=\"v\">€20</b></label><input id=\"r\" type=\"range\" min=\"5\" max=\"100\" step=\"5\" value=\"20\">\n<div class=\"out\" id=\"o\" aria-live=\"polite\"></div></div>\n<p class=\"note\">Our estimate from the published odds and the best regular price, averaged over many players. Some players pay less, some much more.</p></div><script>const r=document.getElementById('r'),v=document.getElementById('v'),o=document.getElementById('o'),F=177;\nfunction up(){const b=+r.value,m=F/b;v.textContent='€'+b;o.innerHTML='one wanted 5★ character takes about <b>'+(m<1.5?m.toFixed(1):Math.round(m))+' month'+(m>=1.5||m.toFixed(1)!=='1.0'?'s':'')+'</b>, or <b>'+(F/70).toFixed(1)+'</b> full games of money.'}\nr.oninput=up;up();</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The clock.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Limited characters rerun irregularly, sometimes several at once, as in 4.7 with Sparxie, Yao Guang, Acheron, Imbibitor Lunae and Jing Yuan [7]. Events and their rewards still end (No clock on what you love).",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Meta pressure.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " This is Star Rail's weakest point in 2026 (Power creep and meta pressure). Its four rotating endgame modes, including Anomaly Arbitration, refresh each cycle and pay Stellar Jade [23]. Their buffs are tuned around current Paths, and press and community both describe power creep as the main complaint of the year [24][19]. Older characters clear the story easily, but full endgame rewards lean toward recent units.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Safeguards.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " HoYoverse's January 2025 settlement with the US Federal Trade Commission sets a 20 million dollar penalty, bans loot box sales to under-16s without parental consent and requires odds and currency exchange rates to be disclosed [1][2][4]. The case is framed around Genshin Impact, and our reading is that the order covers the company's conduct more broadly. We found no in-game spending limit for adults (Safeguards).",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Star Rail shows how far a gacha can go in respecting time, and how much weight a fixed-price path and a roster-friendly endgame would still add.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What a returning player should know",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Your pity, guarantee and story progress are intact, and the reserve may already hold a large stock of Trailblaze Power. Since 2024 the game has kept its time-friendly design, published its rates, and handed out two free limited 5-stars in 2026 alone. The open questions are about pressure, not access. Endgame rewards favour the newest Paths, every 5-star is still a random paid draw, and an unconfirmed paid-equipment system is being discussed. Star Rail shows how far a gacha can go in respecting time, and how much weight a fixed-price path and a roster-friendly endgame would still add.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.ftc.gov/node/87282",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", U.S. Federal Trade Commission, 2025-01-17",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "United States v. Cognosphere, LLC: Stipulated Order",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/cognosphere_stiporder.pdf",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", U.S. Federal Trade Commission, 2025-01-17",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://ftc.gov/business-guidance/blog/2025/01/level-tips-businesses-ftcs-settlement-genshin-impact-developer-hoyoverse",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", FTC Business Blog, 2025-01",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.videogameschronicle.com/news/genshin-impact-maker-fined-20m-over-deceptive-loot-boxes-and-child-privacy-violation",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Video Games Chronicle, 2025-01",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail version 4.0 update 'No Aha At Full Moon' launches February 13",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.gematsu.com/2026/02/honkai-star-rail-version-4-0-update-no-aha-at-full-moon-launches-february-13",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Gematsu, 2026-02",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail fans think it got caught up in political tensions between Japan and China",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://mobilegamer.biz/did-honkai-star-rails-big-4-0-update-get-caught-up-in-political-tensions-between-japan-and-china-many-fans-think-so/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Mobilegamer.biz, 2026-02",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail Special Program Version 4.7 'Now, Lay Laughter to All Stars' overview",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.icy-veins.com/honkai-star-rail/news/honkai-star-rail-special-program-version-4-7-now-lay-laughter-to-all-stars-overview/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Icy Veins, 2026-10",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail news",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.rpgsite.net/games/1762-honkai-star-rail/news",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", RPG Site, 2026-10-31",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai Star Rail 4.2: how to get free limited 5-star character",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://beebom.com/hsr-4-2-free-limited-5-star-character/amp/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Beebom, 2026-04",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Version 4.2 of Honkai: Star Rail includes 3rd anniversary events",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.siliconera.com/version-4-2-honkai-star-rail-includes-3rd-anniversary-events/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Siliconera, 2026-04",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail pity system explained",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://twinfinite.net/guides/honkai-star-rail-pity-system-explained/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Twinfinite",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Gacha system",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.prydwen.gg/star-rail/guides/gacha-system",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Prydwen",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "How to get Oneiric Shards (price table)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://pushsquare.com/guides/honkai-star-rail-how-to-get-oneiric-shards",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Push Square",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Oneiric Shard prices",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://stardb.gg/articles/oneiric-shard-price",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", StarDB",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Trailblaze Power",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://honkai-star-rail.fandom.com/wiki/Trailblaze_Power",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Honkai: Star Rail Wiki (Fandom)",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail auto-battle AI and Trailblaze Power limit increasing (1.3)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.siliconera.com/honkai-star-rail-auto-battle-ai-and-trailblaze-power-limit-increasing/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Siliconera, 2023-08",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "HSR 4.7 Stellar Jade count: free pulls and rewards",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.gamsgo.com/blog/hsr-4-7-stellar-jade-count",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GamsGo blog, 2026-11",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "HSR 4.7 pull count",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.topuplive.com/news/hsr-4-7-pull-count.html",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", TopUpLive, 2026-11",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Why Honkai: Star Rail players are talking about quitting the game",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://uz.kursiv.media/en/2026-09-11/why-honkai-star-rail-players-are-talking-about-quitting-the-game/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Kursiv Media, 2026-09-11",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "The four complaints driving the Honkai: Star Rail quitting wave",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://allthings.how/the-four-complaints-driving-the-honkai-star-rail-quitting-wave/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", AllThings.How, 2026-09",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai Star Rail leaks spark debate over paid character equipment",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gurugamer.com/mobile-games/honkai-star-rail-leaks-spark-debate-over-paid-character-equipment-27225",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GuruGamer, 2026-05",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail 4.6 adds new looks for Evanescia and Hyacine",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://dotesports.com/honkai/guides/honkai-star-rail-4-6-adds-cute-new-looks-for-evanescia-and-hyacine",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Dot Esports, 2026-09",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Anomaly Arbitration overview and rewards",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.icy-veins.com/honkai-star-rail/anomaly-arbitration",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Icy Veins, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Star Rail's crazy power creep has crossed a line the fans will not ignore",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://gurugamer.com/mobile-games/star-rail-crazy-powercreep-has-crossed-a-line-the-fans-will-not-ignore-27243",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", GuruGamer, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail player count and revenue (AppMagic estimates)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.blog.udonis.co/mobile-marketing/mobile-games/honkai-star-rail-player-count",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Udonis, 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Honkai: Star Rail FAQ (Fortnite outfits)",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://store.epicgames.com/p/honkai-star-rail--faq",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Epic Games Store, 2026-02",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Spotted a fact that has changed? Studios and readers can write to us on ",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Work with us",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        },
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/partners",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "; we correct readings in the open.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ }
+}
