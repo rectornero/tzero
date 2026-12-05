@@ -143,13 +143,20 @@ const worldAttr = post => {
 };
 // Share previews (chat apps, social): an absolute picture URL, and the journal picture when the post has no cover
 const shareImage = cover => !cover ? SITE + '/assets/img/share/tzero.jpg' : /^https?:/.test(cover.url) ? cover.url : SITE + cover.url;
+// the version stamp of an old post ("Written in March 2024. The game has changed since…") is not its description
+const p0 = t => /^Written in \w+ \d{4}\b/.test(t);
 const frozen = [];
 for (const post of posts) {
   if (!post.own && (post.categoryIds || []).some(id => LIVE.has(id))) continue;
   const { html, cat, author, cover } = await render(post);
   const meta = seo(post), url = SITE + '/post/' + post.slug;
+  // posts with neither an SEO description nor an excerpt: the opening words of the article (search engines and
+  // share previews would otherwise show nothing or guess); long ones are cut near 160 characters, at a word
+  if (!meta.desc) { const d = new JSDOM('<body>' + html).window.document; meta.desc = ['.post-body p', '.then-now p:not(.tn-sign):not(.tn-risk)', '.ache-main p', 'p:not(.ng-orig)'].flatMap(q => [...d.querySelectorAll(q)]).map(p => p.textContent.trim()).find(t => t.length > 40 && !p0(t)) || '' }
+  meta.desc = meta.desc.replace(/\s+/g, ' ').trim();
+  if (meta.desc.length > 160) meta.desc = meta.desc.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.!?]$/, '') + '…';
   const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.firstPublishedDate, dateModified: post.lastPublishedDate, author: { '@type': 'Person', name: author }, publisher: { '@type': 'Organization', name: 'Artache Creative Studio' }, mainEntityOfPage: url, articleSection: cat.label };
-  if (cover) ld.image = cover.url;
+  if (cover) ld.image = shareImage(cover); // absolute, like og:image
   let page = template.replace(/\n?<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*">/g, '')
     .replace('<html lang="en">', '<html lang="en" data-frozen' + (post.live ? ' data-live' : '') + worldAttr(post) + '>')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(post.title) + ' · TZERØ</title>')
@@ -177,6 +184,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
   frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
 }
 const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass'];
+// and the game rooms (drawn by games.js from assets/games.json, one address each)
+try { const G = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/games.json'), 'utf8')); pages.push('/games/single-player', ...Object.keys(G.rooms || {}).sort().map(k => '/games/' + encodeURIComponent(k))) } catch (e) {}
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + pages.map(p => '  <url><loc>' + SITE + p + '</loc></url>').join('\n') + '\n'
   + frozen.map(f => '  <url><loc>' + esc(SITE + '/post/' + encodeURI(f.slug)) + '</loc><lastmod>' + f.lastmod + '</lastmod></url>').join('\n')

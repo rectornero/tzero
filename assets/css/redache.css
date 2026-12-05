@@ -60,7 +60,7 @@
 
 /* terminal */
 .ide-term{border-top:1px solid var(--line);background:rgba(0,0,0,.28)}
-.term-head{display:flex;justify-content:space-between;gap:12px;padding:8px 20px;font-size:11px;letter-spacing:.12em;color:var(--dim);border-bottom:1px solid var(--line)}
+.term-head{display:flex;justify-content:space-between;gap:12px;padding:8px 20px;font-size:12px;letter-spacing:.12em;color:var(--dim);border-bottom:1px solid var(--line)}
 .term-head span:last-child{letter-spacing:0}
 .term-out{height:200px;overflow-y:auto;padding:12px 20px;font-size:13px;color:#cfe3ff;white-space:pre-wrap;overflow-wrap:anywhere}
 .term-out .cmd{color:#8ff0d0;margin-top:8px}
