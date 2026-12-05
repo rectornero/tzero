@@ -1,6 +1,8 @@
 // "Not only text" check (Nero, 3 Dec 2026: "it needs more infographics, interactables, or anything to break the text.
 // It also needs bold and other formatting. Make it a check we always do"). Run before every article PR:
 //   node tools/press/not-only-text.mjs [slug ...]      (no slug: every own article in tools/posts/)
+//   node tools/press/not-only-text.mjs --archive       (the older articles in post-data/ that are 400+ words;
+//                                                        the short video posts below that are left as they are)
 // For each article it measures, from the Ricos JSON:
 //   - the longest run of plain words with nothing but paragraphs and headings in between (a "wall")
 //   - how many breakers it has: pictures, scenes, no-code blocks, quotes, lists, tables, videos, galleries
@@ -40,11 +42,15 @@ export function check(post) {
   return { total, wall, breakers, bold, fails };
 }
 if (import.meta.url === 'file://' + process.argv[1]) {
-  const want = process.argv.slice(2);
-  const files = fs.readdirSync(DIR).filter(f => f.endsWith('.json') && (!want.length || want.includes(f.replace(/\.json$/, ''))));
+  const archive = process.argv.includes('--archive');
+  const want = process.argv.slice(2).filter(a => a !== '--archive');
+  const dir = archive ? path.join(ROOT, 'post-data') : DIR;
+  const own = new Set(fs.readdirSync(DIR));
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'index.json' && (!archive || !own.has(f)) && (!want.length || want.includes(f.replace(/\.json$/, ''))))
+    .filter(f => !archive || want.length || check(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).total >= 400);
   let bad = 0;
   for (const f of files.sort()) {
-    const r = check(JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')));
+    const r = check(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
     if (r.fails.length) bad++;
     console.log((r.fails.length ? 'FAIL ' : 'ok   ') + f.replace(/\.json$/, '').padEnd(58) + ` ${r.total}w wall ${r.wall} breakers ${r.breakers} bold ${r.bold}` + (r.fails.length ? '  · ' + r.fails.join('; ') : ''));
   }
