@@ -83,6 +83,24 @@ window.WIX = (() => {
     return (small && ext !== 'gif' ? '/assets/img/wix/t/' : '/assets/img/wix/') + m[1] + '.webp';
   }
   function mediaUrl(id) { return localPic(id) }
+  // Search and share tags for a page drawn by script (game rooms, people): its own address as canonical, and its
+  // own description, so 50 rooms don't all read as /games to search engines
+  function seo(pathname, desc) {
+    let l = document.querySelector('link[rel=canonical]');
+    if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l) }
+    l.href = 'https://tzero.live' + pathname;
+    const set = (sel, v) => { const m = document.querySelector(sel); if (m && v) m.setAttribute('content', v) };
+    const d = desc && String(desc).replace(/\s+/g, ' ').trim();
+    const clip = d && d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d;
+    set('meta[name="description"]', clip); set('meta[property="og:description"]', clip);
+    set('meta[property="og:title"]', document.title.replace(/\s*[|·]\s*TZERØ$/, ''));
+    set('meta[property="og:url"]', l.href);
+  }
+  // The smaller twin of one of the site's own pictures: 800px in /assets/img/t/ (tools/thumbs.py; share/ and worlds/ have none)
+  const OWN_PIC = /^\/assets\/img\/(?!wix\/|t\/|share\/|worlds\/)([^?#]+)\.(?:webp|jpe?g|png)$/i;
+  // (old Wix pictures have theirs in wix/t/; for the animated ones it is a still of the first frame)
+  const WIX_FULL = /^\/assets\/img\/wix\/([^/]+\.webp)$/i;
+  function thumb(u) { const m = OWN_PIC.exec(u || ''), w = WIX_FULL.exec(u || ''); return m ? '/assets/img/t/' + m[1] + '.webp' : w ? '/assets/img/wix/t/' + w[1] : u }
 
   const LIST_FIELDS = '&fieldsets=URL';
   const byDate = (a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || '');
@@ -176,6 +194,8 @@ window.WIX = (() => {
     cover,
     mediaUrl,
     localPic,
+    thumb,
+    seo,
     author: post => post.authorName || AUTHORS[post.memberId] || 'TZERØ',
     // The author's profile page (people who write here since the editor; Nero and Claude too)
     authorUrl: post => post.authorSlug ? '/people/' + encodeURIComponent(post.authorSlug) : null,
@@ -189,7 +209,7 @@ window.WIX = (() => {
       a.href = '/post/' + post.slug;
       a.dataset.say = this.lineKey(post);
       const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = category(post).label;
-      const h = document.createElement('h4'); h.textContent = post.title;
+      const h = document.createElement('h3'); h.textContent = post.title;
       const p = document.createElement('p'); p.textContent = (post.excerpt || '').split(/(?<=[.!?])\s/)[0];
       const meta = document.createElement('span'); meta.className = 'meta';
       meta.textContent = this.date(post.firstPublishedDate) + ' · by ' + this.author(post);
@@ -201,9 +221,11 @@ window.WIX = (() => {
         const img = document.createElement('img');
         img.className = 'card-pic';
         // Old Wix pictures load as their 640px thumbnail, so the card only downloads about what it shows
-        img.src = localPic(url, true);
+        // and the site's own pictures as their 800px twin in /assets/img/t/ (tools/thumbs.py), the original if it has none
+        const full = localPic(url, true), small = thumb(full);
+        img.src = small;
         img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-        img.onerror = () => { img.remove(); a.classList.remove('has-pic') };
+        img.onerror = () => { if (img.src !== new URL(full, location.href).href && small !== full) { img.src = full; return } img.remove(); a.classList.remove('has-pic') };
         // YouTube answers a removed video with a 120px grey stand-in instead of an error
         img.onload = () => img.naturalWidth <= 120 && img.onerror();
         a.prepend(img);

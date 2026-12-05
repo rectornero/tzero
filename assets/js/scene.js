@@ -360,7 +360,7 @@ function tsize(){tc.width=innerWidth*dpr;tc.height=innerHeight*dpr;if(!pts.lengt
 addEventListener('resize',tsize);tsize();addEventListener('pointermove',e=>{hx=e.clientX;hy=e.clientY});
 
 /* the thread's tail is curious: it goes to things it likes and says little things */
-const say=document.createElement('div');say.className='say';document.body.appendChild(say);
+const say=document.createElement('div');say.className='say';say.setAttribute('role','complementary');say.setAttribute('aria-label','Ache says');document.body.appendChild(say);
 /* everything Ache says goes through speak(): a line stays up long enough to read, and a lower priority never cuts off a higher one.
    4 scene and fight, 3 something you did to Ache (stake, sleep, wake), 2 dodging the cursor, 1 a line about what it visits, 0 idle chatter */
 let sayPrio=-1,sayEnd=0;const readMs=t=>Math.min(9000,Math.max(3000,1200+t.length*60));
@@ -633,7 +633,7 @@ let unT=null;dim.addEventListener('click',e=>{e.stopPropagation();e.preventDefau
 ['wheel','touchmove'].forEach(ev=>addEventListener(ev,e=>{if(scene)e.preventDefault()},{passive:false}));
 addEventListener('keydown',e=>{if(scene&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End','Tab'].includes(e.key))e.preventDefault()});
 const ERRS=['ache.exe has stopped feeling','SADNESS_OVERFLOW at line 27','UNITE.dll not found','lights.sys: 0%','thread_tension: CRITICAL','tears.buffer full (3 drops)','cannot pat card: card is sobbing','studio_pride.cfg corrupted (still the best studio)','mouse.drv unplugged by site manager','press F to pay respects'];
-function scrambleAll(on){const els=[...document.querySelectorAll('h2,h4,.sub,nav a,.kicker,.cassette p,.card p,.cassette .lbl b,.coverlink')];
+function scrambleAll(on){const els=[...document.querySelectorAll('h2,h4,.card h3,.sub,nav a,.kicker,.cassette p,.card p,.cassette .lbl b,.coverlink')];
   if(on){els.forEach(el=>{if(el.dataset.orig==null)el.dataset.orig=el.textContent});const gl='▓▒░#@!?Ø%&*<>/\\';let k=.05;scrambleT=setInterval(()=>{k=Math.min(.6,k+.02);els.forEach(el=>{const o=el.dataset.orig;el.textContent=o.split('').map(c=>c!==' '&&Math.random()<k?gl[Math.floor(Math.random()*gl.length)]:c).join('')})},80)}
   else{clearInterval(scrambleT);els.forEach(el=>{if(el.dataset.orig!=null){el.textContent=el.dataset.orig;delete el.dataset.orig}})}}
 function collapse(on){document.querySelectorAll('.card,.cassette,.polaroid,.motto,.coverlink,h2,.kicker,.sub').forEach((el,i)=>{
