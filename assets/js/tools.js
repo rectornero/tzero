@@ -140,7 +140,7 @@
     ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
     ['Statement of Conduct', '/conduct', 'How Artache makes games'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
-    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['All posts', '/posts', 'Everything, newest first'],
+    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'], ['Channel', '/channel', 'Nero on YouTube: the games now, and then'],
   ];
   function load() {
     if (index) return index;
