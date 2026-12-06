@@ -1,0 +1,24 @@
+## title
+Jade: meta in Pure Fiction? Il miglior supporto follow-up? | Honkai: Star Rail
+## excerpt
+Ciao a tutti! Qui commento il programma HoYoverse “Keeping Up With Star Rail” appena uscito, dedicato a Jade! Dico la mia sul suo valore nelle composizioni meta, con un occhio particolare a Pure Fiction. Faccio anche ipotesi sul suo valore nelle squadre di attacchi follow-up. Fatemi sapere cosa ne pensate del personaggio, sia per il gameplay sia per l'estetica! Reazione a: https://www.youtube.com/watch?v=KzlTqWOAri8
+## ache.title
+Indovinare il valore meta di Jade prima che arrivi
+## ache.note
+Nero reagisce al programma HoYoverse “Keeping Up With Star Rail” e prova a indovinare il valore di Jade in Pure Fiction e nelle squadre follow-up. Quei programmi sono pubblicità, e un video reazione allunga la pubblicità. Fare ipotesi sembra ricerca, ma soprattutto fa crescere il desiderio per un personaggio che nessuno ha ancora giocato.
+## ache.watch.0
+una promo ufficiale, guardata due volte
+## ache.watch.1
+ipotesi sul meta prima dell'uscita
+## ache.watch.2
+Pure Fiction come motivo per volerla
+## ache.tip
+Lascia che i programmi ufficiali vadano avanti senza di te. Decidi su un personaggio dopo che la gente l'ha usato davvero, oppure mai.
+## ache.lines.0
+una reazione a una pubblicità. molto meta
+## ache.lines.1
+le ipotesi sono solo desiderio con i grafici
+## ache.lines.2
+è carina. carina non è un bisogno
+## b3
+<1>Ciao a tutti! Qui commento il programma HoYoverse “Keeping Up With Star Rail” appena uscito, dedicato a Jade! Dico la mia sul suo valore nelle composizioni meta, con un occhio particolare a Pure Fiction. Faccio anche ipotesi sul suo valore nelle squadre di attacchi follow-up. Fatemi sapere cosa ne pensate del personaggio, sia per il gameplay sia per l'estetica! Reazione a: </1><2>https://www.youtube.com/watch?v=KzlTqWOAri8</2>

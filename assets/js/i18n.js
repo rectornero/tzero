@@ -120,7 +120,7 @@
   const titles = fetch('/post-data/it/index.json?v=' + V).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   Promise.all([dict, ready, titles]).then(([d, , ti]) => {
     T = new Map(Object.entries((d && d.t) || {}));
-    for (const x of Object.values(ti || {})) { if (x && x.en && x.title && !T.has(norm(x.en))) T.set(norm(x.en), x.title); if (x && x.enx && x.excerpt && !T.has(norm(x.enx))) T.set(norm(x.enx), x.excerpt) }
+    for (const x of Object.values(ti || {})) { if (x && x.en && x.title && !T.has(norm(x.en))) T.set(norm(x.en), x.title); if (x && x.enx && x.excerpt && !T.has(norm(x.enx))) { T.set(norm(x.enx), x.excerpt); const one = t => norm(t).split(/(?<=[.!?…])\s/)[0]; T.set(one(x.enx), one(x.excerpt)) } }
     if (d && Array.isArray(d.skip) && d.skip.length) SKIPX = SKIP + ',' + d.skip.join(',');
     RE = ((d && d.re) || []).map(([a, b]) => { try { return [new RegExp(a), b] } catch (e) { return null } }).filter(Boolean);
     window.TZI18N.t = k => lookup(norm(k), true) ?? k;

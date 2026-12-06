@@ -44,7 +44,7 @@ function collect(extra) {
     if (el.matches(SKIP)) return;
     attrs(el);
     const kids = [...el.children];
-    if ((!kids.length || kids.every(k => INLINE.test(k.tagName))) && word(norm(el.textContent))) {
+    if ((!kids.length || kids.every(k => INLINE.test(k.tagName) && k.children.length < 2)) && word(norm(el.textContent))) {
       for (const k of el.querySelectorAll('*')) attrs(k);
       add(norm(el.textContent), kids.length ? tpl(el) : null, 'block'); return;
     }

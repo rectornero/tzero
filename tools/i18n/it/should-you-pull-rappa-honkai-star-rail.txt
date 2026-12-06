@@ -1,0 +1,26 @@
+## title
+Rappa: il suo kit, e la mia sessione di pull | Honkai Star Rail
+## excerpt
+In questo episodio ci tuffiamo nel mondo dei pull gacha, partendo da una recensione e un'analisi approfondite del nuovo, discusso personaggio: Rappa. Analizzo le sue abilità, mostro le animazioni ed esploro il suo potenziale in varie composizioni di squadra, confrontandola con altri personaggi e suggerendo le reliquie e i Coni di Luce migliori. Inoltre condivido la mia...
+## ache.title
+“Conviene pullare?” La risposta può essere un pisolino
+## ache.note
+Il kit di Rappa, poi una sessione di pull piena di alti, bassi e “consigli per gestire la frustrazione”. Onesto da parte sua includerli. Se una funzione ha bisogno di consigli contro la frustrazione, è un segnale da leggere, e una bella cosa da eliminare col design in un gioco futuro.
+## ache.watch.0
+una sessione di pull piena di alti e bassi
+## ache.watch.1
+la frustrazione presentata come normale
+## ache.watch.2
+un “conviene” che vuol dire solo “come”
+## ache.tip
+La risposta a “conviene pullare?” può essere semplicemente “non adesso”. È una risposta completa.
+## ache.lines.0
+no è una risposta completa
+## ache.lines.1
+consigli contro la frustrazione? è un campanello d'allarme
+## ache.lines.2
+si è frustrato lui così non devi farlo tu
+## ng.margins.0.note
+A “conviene pullare?” si può sempre rispondere “non adesso”.
+## b3
+<1>In questo episodio ci tuffiamo nel mondo dei pull gacha, partendo da una recensione e un'analisi approfondite del nuovo, discusso personaggio: Rappa. Analizzo le sue abilità, mostro le animazioni ed esploro il suo potenziale in varie composizioni di squadra, confrontandola con altri personaggi e suggerendo le reliquie e i Coni di Luce migliori. Inoltre condivido la mia esperienza con un'imprevedibile sessione di pull su Nero Atlas, parlando degli alti e bassi, dell'importanza dei personaggi rispetto ai Coni di Luce e di qualche consiglio per gestire la frustrazione. Seguitemi nell'emozionante, a volte frustrante, mondo gacha di Nero Atlas, con spunti per aiutarvi a decidere se pullare Rappa. Restate sintonizzati per i prossimi aggiornamenti e consigli di gameplay!</1>

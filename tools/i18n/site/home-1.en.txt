@@ -1,0 +1,384 @@
+## 1
+TZER<1>Ø</1>
+## 2
+<1>Latest</1><2>Devlog</2><3>Studio</3><4>Games</4><5>Story</5><6>Artache</6>
+## 3
+Search everything
+## 4
+Search articles, worlds and tools (/)
+## 5
+Open the atlas: every game world in the journal
+## 6
+Travel
+## 7
+Ache is docked. Click to switch on Ache and his red thread
+## 8
+Page settings
+## 9
+Season and motion
+## 10
+Look: Thread
+## 11
+Look of the page
+## 12
+Look
+## 13
+Thread
+## 14
+Background animation: Auto
+## 15
+Motion: Auto
+## 16
+Switch on Ache, the red star that follows your arrow
+## 17
+Ache: Off
+## 18
+Short interface sounds: clicks, menus, travel. No music
+## 19
+Sound: Off
+## 20
+Looks show in the TZERØ hub. Game worlds bring their own weather.
+## 21
+Ø: open the atlas of game worlds
+## 22
+<1>With AI. For People.</1> The journal of <2>Artache Creative Studio</2>: the games we make, the games we play, and how both get made.
+## 23
+Search the journal
+## 24
+The three ways in
+## 25
+Choose where to start
+## 26
+What we're making
+## 27
+On the workbench →
+## 28
+The Starchasers crew walking through Weary Reach at dusk
+## 29
+Tactics RPG
+## 30
+<1/><2>TRPG</2><3>Tactics RPG</3>
+## 31
+<1>Explore, fight, befriend · in the works</1><2>Contrary Quest: Starchasers</2><3>Our space-fantasy RPG, where every boss you befriend breaks one gacha mechanic for good.</3><4>Board the Contrary →</4>
+## 32
+Miriam on the terrace of a white block of flats by the sea
+## 33
+Visual novel
+## 34
+<1/><2>VN</2><3>Visual novel</3>
+## 35
+<1>Read and choose · mystery</1><2>Liminal Outliers</2><3>A white block of flats by the sea. Nine storeys. Probably.</3>
+## 36
+Vesper Kade with a lantern in a night market
+## 37
+Strategy sim
+## 38
+<1/><2>SIM</2><3>Strategy sim</3>
+## 39
+<1>Make deals, keep secrets</1><2>Overgame</2><3>Everyone sees your Zone, no one sees your deals.</3>
+## 40
+Aqua Beat drumming under the sea
+## 41
+Living card game
+## 42
+<1/><2>LCG</2><3>Living card game</3>
+## 43
+<1>Head to head · two players</1><2>AI◆ICE</2><3>A two-player card game of deep-space nostalgia.</3>
+## 44
+Elise outside a café at night
+## 45
+On our shelf
+## 46
+Playing now
+## 47
+Action RPG
+## 48
+<1/><2>ARPG</2><3>Action RPG</3>
+## 49
+Zenless Zone Zero key art · © HoYoverse · Steam store key art
+## 50
+Neverness to Everness key art · © Hotta Studio / Perfect World Games · Steam store key art
+## 51
+Rhythm
+## 52
+<1/><2>RHY</2><3>Rhythm</3>
+## 53
+BanG Dream! Our Notes key art · © BanG Dream! Project © FROMTOKYO © Bushiroad · official site key visual
+## 54
+<1>playing</1><2>BanG Dream! Our Notes</2><3>first article soon</3>
+## 55
+BanG Dream! Girls Band Party! key art · © BanG Dream! Project © Craft Egg Inc. © bushiroad All Rights Reserved. · official site key visual
+## 56
+<1>playing</1><2>BanG Dream! Girls Band Party!</2><3>first article soon</3>
+## 57
+Hatsune Miku: Colorful Stage! key art · © SEGA / © Colorful Palette Inc. / © Crypton Future Media, INC. www.piapro.net · official site key visual
+## 58
+<1>playing</1><2>Hatsune Miku: Colorful Stage!</2><3>first article soon</3>
+## 59
+Ensemble Stars!! Music key art · © Happy Elements · official site art
+## 60
+<1>playing</1><2>Ensemble Stars!! Music</2><3>first article soon</3>
+## 61
+Collectible card game
+## 62
+<1/><2>CCG</2><3>Collectible card game</3>
+## 63
+Pokémon TCG Live key art · © Pokémon / Nintendo / Creatures / GAME FREAK · official site art
+## 64
+<1>playing</1><2>Pokémon TCG Live</2><3>first article soon</3>
+## 65
+Deckbuilder
+## 66
+<1/><2>DBG</2><3>Deckbuilder</3>
+## 67
+Chaos Zero Nightmare key art · © Smilegate · Google Play store art
+## 68
+<1>playing</1><2>Chaos Zero Nightmare</2><3>first article soon</3>
+## 69
+Played and written about
+## 70
+Honkai: Star Rail key art · © HoYoverse · Epic Games Store key art
+## 71
+Sword of Convallaria key art · © XD · Steam store key art
+## 72
+Pokémon TCG Pocket key art · © Pokémon / Nintendo / Creatures / GAME FREAK / DeNA · official site art
+## 73
+Wuthering Waves key art · © Kuro Games · Steam store key art
+## 74
+Aether Gazer key art · © Yostar · official site key art
+## 75
+Ash Echoes key art · © Neocraft · launch key visual from Neocraft's press release
+## 76
+Genshin Impact key art · © HoYoverse · Epic Games Store key art
+## 77
+Single-player games we picked
+## 78
+<1>Bought once, played through</1><2>Single-player games we picked</2>
+## 79
+playing
+## 80
+OMORI key art · © OMOCAT · Steam store key art
+## 81
+<1>OMORI</1><2>OMOCAT</2>
+## 82
+Metaphor: ReFantazio key art · © ATLUS / SEGA · Steam store key art
+## 83
+<1>Metaphor: ReFantazio</1><2>Atlus</2>
+## 84
+Coromon key art · © TRAGsoft / indie.io · Steam store key art
+## 85
+<1>Coromon</1><2>TRAGsoft</2>
+## 86
+Key art: © HoYoverse · © Hotta Studio / Perfect World Games · © BanG Dream! Project © FROMTOKYO © Bushiroad · © BanG Dream! Project © Craft Egg Inc. © bushiroad All Rights Reserved. · © SEGA / © Colorful Palette Inc. / © Crypton Future Media, INC. www.piapro.net · © Happy Elements · © Pokémon / Nintendo / Creatures / GAME FREAK · © Smilegate · © XD · © Pokémon / Nintendo / Creatures / GAME FREAK / DeNA · © Kuro Games · © Yostar · © Neocraft · © Sunborn · © TRAGsoft / indie.io · © ATLUS / SEGA · © Square Enix · © Sony Interactive Entertainment / Insomniac Games · © Nintendo · © IO Interactive · © OMOCAT. It belongs to each game's publisher; every game's room credits it and links the source.
+## 87
+<1/>Latest
+## 88
+All posts <1>→</1>
+## 89
+Artache Creative Studio
+## 90
+Stories you can play, simple to build and built to last. One person, many drafts, from a seaside town in Italy.
+## 91
+<1>Meet the studio <2>→</2></1><3>Read our story</3>
+## 92
+More to explore
+## 93
+<1>Play</1><2>Idea Lab</2><3>One small toy for each of our games.</3>
+## 94
+<1>Earn</1><2>Ache's stickers</2><3>Earned by reading and exploring.</3><4><5/></4>
+## 95
+<1>Read</1><2>Next-gen games</2><3>Fair games from inside the genre: our pledge.</3>
+## 96
+Letters from the shore
+## 97
+New stories, straight to your inbox.
+## 98
+Fresh articles, devlogs and what the studio is making. About once a month, never more than once a week. No spam, no tracking games, leave in one click.
+## 99
+Your email
+## 100
+you@example.com
+## 101
+Opening soon
+## 102
+The first letter is being written. Sign-ups open very soon.
+## 103
+<1><2>Published by Artache Creative Studio</2></1><3/>With AI. For People. AI opens paths. We thread the best.
+## 104
+REDACHE
+## 105
+MOUSE
+## 106
+Flee (Esc)
+## 107
+Rematch
+## 108
+Leave
+## 109
+⏻ unplugged
+## 110
+the first save file
+## 111
+TZERØ: a journal by Artache Creative Studio
+## 112
+TZERØ is the journal of Artache Creative Studio: devlogs, studio notes and essays on games that respect your time. With AI. For People.
+## 113
+Atlas of game worlds
+## 114
+<1>TZERØ</1><2>the journal's home port</2>
+## 115
+<1>Starchasers</1><2>space-fantasy RPG</2>
+## 116
+Not visited yet
+## 117
+LMO
+## 118
+<1>Liminal Outliers</1><2>psychological mystery visual novel</2>
+## 119
+DED
+## 120
+OVG
+## 121
+<1>Overgame</1><2>social strategy game</2>
+## 122
+ICE
+## 123
+<1>AI-ICE</1><2>two-player card game</2>
+## 124
+ARC
+## 125
+Every article lives in a game world. Read one and the page travels there.
+## 126
+Search TZERØ
+## 127
+Search
+## 128
+Search articles, worlds, pages and tools…
+## 129
+esc
+## 130
+Starchasers
+## 131
+Liminal Outliers
+## 132
+DeadenD
+## 133
+Overgame
+## 134
+AI-ICE
+## 135
+The Archive
+## 136
+Studio
+## 137
+Tool
+## 138
+<1>Surprise me: a random article</1><2>from anywhere in the journal</2>
+## 139
+<1>Open the atlas</1><2>every game world, with your passport</2>
+## 140
+<1>Change the motion</1><2>auto, light or still background</2>
+## 141
+↑↓ to move · enter to open · in a world? its articles come first
+## 142
+Search <1>#</1> articles
+## 143
+<1># · Our games</1><2>Five stories in the works</2><3>Contrary Quest: Starchasers and four more</3>
+## 144
+<1># · Games we play</1><2>What we're playing</2><3>Zenless Zone Zero, NTE, Our Notes, Colorful Stage and more</3>
+## 145
+<1># · The studio</1><2>Artache</2><3>Who we are and how we work</3>
+## 146
+# · Our games
+## 147
+<1>Read and choose · noir, since #</1><2>DeadenD</2><3>Nero's first visual novel, where the thrillers started.</3>
+## 148
+# · Games we play
+## 149
+All # games →
+## 150
+<1>playing</1><2>Zenless Zone Zero</2><3># articles</3>
+## 151
+<1>playing</1><2>Neverness to Everness</2><3># articles</3>
+## 152
+<1>Honkai: Star Rail<2>NEW</2></1><3># articles</3>
+## 153
+<1>Sword of Convallaria<2>NEW</2></1><3># articles</3>
+## 154
+<1>Pokémon TCG Pocket<2>NEW</2></1><3># articles</3>
+## 155
+<1>Wuthering Waves<2>NEW</2></1><3># articles</3>
+## 156
+<1>Aether Gazer<2>NEW</2></1><3># articles</3>
+## 157
+<1>Ash Echoes<2>NEW</2></1><3># articles</3>
+## 158
+<1>Genshin Impact<2>NEW</2></1><3># articles</3>
+## 159
+Girls' Frontline #: Exilium key art · © Sunborn · Steam store key art
+## 160
+<1>Girls' Frontline #: Exilium<2>NEW</2></1><3># articles</3>
+## 161
+See all # →
+## 162
+The Legend of Zelda: Ocarina of Time (# remake) key art · © Nintendo · Nintendo eShop art
+## 163
+<1>The Legend of Zelda: Ocarina of Time (# remake)</1><2>Nintendo · Switch # remake</2>
+## 164
+# First Light key art · © IO Interactive · # and related James Bond trademarks © Danjaq / MGM · Steam store key art
+## 165
+<1># First Light</1><2>IO Interactive</2>
+## 166
+Persona # Reload key art · © ATLUS / SEGA · Steam store key art
+## 167
+<1>Persona # Reload</1><2>Atlus</2>
+## 168
+<1>TZ#</1><2>Petit Planet’s banners: every neighbour is free, so what does an outfit cost?</2><3># dic</3>
+## 169
+<1>TZ#</1><2>Beyond, not against: an open letter on next-gen gacha</2><3># nov</3>
+## 170
+<1>SC#</1><2>Five hundred decisions: how Starchasers gets decided</2><3># nov</3>
+## 171
+<1>TZ#</1><2>The state of the game in # | Aether Gazer</2><3># nov</3>
+## 172
+<1>TZ#</1><2>The state of the game in # | Ash Echoes</2><3># nov</3>
+## 173
+<1>TZ#</1><2>The state of the game in # | Genshin Impact</2><3># nov</3>
+## 174
+<1>TZ#</1><2>The state of the game in # | Girls' Frontline #: Exilium</2><3># nov</3>
+## 175
+<1>TZ#</1><2>The state of the game in # | Honkai: Star Rail</2><3># nov</3>
+## 176
+<1>#</1> games in the works
+## 177
+<1>#</1> articles since #
+## 178
+The TZERO logo, #
+## 179
+<1/><2>Start here</2><3>The story so far</3><4>RectorNews in #, a tiering team called TZERO, the gacha years, the way out, and a studio. Eleven save points.</4><5>Load the first save →</5>
+## 180
+<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Where Ache lives</5> · <6>All posts</6> · <7>Games</7> · <8>Next-gen</8> · <9>Work with us</9> · <10>Timeline</10> · <11>Archive</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ is a publication of Artache Creative Studio, #
+## 181
+<1>Atlas</1><2>Passport: # of # worlds stamped</2>
+## 182
+TZ#
+## 183
+Stamped #-#-#
+## 184
+SC#
+## 185
+<1>DeadenD</1><2>noir visual novel, since #</2>
+## 186
+<1>The Archive</1><2>TZERØ's early issues, # to #</2>
+## 187
+<1>Petit Planet’s banners: every neighbour is free, so what does an outfit cost?</1><2>Studio · # dic # · # min</2>
+## 188
+<1>Beyond, not against: an open letter on next-gen gacha</1><2>Studio · # nov # · # min</2>
+## 189
+<1>Five hundred decisions: how Starchasers gets decided</1><2>Studio · # nov # · # min</2>
+## 190
+<1>The state of the game in # | Aether Gazer</1><2>Studio · # nov # · # min</2>
+## 191
+<1>The state of the game in # | Ash Echoes</1><2>Studio · # nov # · # min</2>
+## 192
+<1>The state of the game in # | Genshin Impact</1><2>Studio · # nov # · # min</2>

@@ -1,0 +1,75 @@
+{
+ "skip": [
+  ".gm-sources ol"
+ ],
+ "re": [
+  [
+   "^(\\d+) min read$",
+   "$1 min di lettura"
+  ],
+  [
+   "^(\\d+) min$",
+   "$1 min"
+  ],
+  [
+   "^by$",
+   "di"
+  ],
+  [
+   "^Written by (.+?) · (.+?) · (.+)$",
+   "Scritto da $1 · $2 · $3"
+  ],
+  [
+   "^First published as “(.*)”$",
+   "Pubblicato in origine come “$1”"
+  ],
+  [
+   "^Studio · (.+)$",
+   "Studio · $1"
+  ],
+  [
+   "^(\\d+)% read$",
+   "$1% letto"
+  ],
+  [
+   "^Next stop in (.+)$",
+   "Prossima fermata: $1"
+  ],
+  [
+   "^Next stop$",
+   "Prossima fermata"
+  ],
+  [
+   "^Keep travelling →$",
+   "Continua il viaggio →"
+  ],
+  [
+   "^More from this world →$",
+   "Altro da questo mondo →"
+  ],
+  [
+   "^(\\d+) min left$",
+   "$1 min alla fine"
+  ],
+  [
+   "^Written by (.+?) · (.+)$",
+   "Scritto da $1 · $2"
+  ],
+  [
+   "^(\\d+) articles$",
+   "$1 articoli"
+  ],
+  [
+   "^1 article$",
+   "1 articolo"
+  ],
+  [
+   "^(.+) · by (.+)$",
+   "$1 · di $2"
+  ],
+  [
+   "^Load more \\((\\d+) left\\)$",
+   "Carica altri (ne restano $1)"
+  ]
+ ]
+}

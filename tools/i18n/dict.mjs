@@ -16,8 +16,15 @@ fs.mkdirSync(SITE, { recursive: true });
 const cmd = process.argv[2];
 if (cmd === 'todo') {
   const miss = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/i18n/missing.json'), 'utf8'));
+  // Article titles and excerpts come from the articles' Italian copies (articles.mjs), not from here
+  const NUM = /\d+(?:[.,]\d+)*/g, arts = new Set();
+  for (const f of fs.readdirSync(path.join(ROOT, 'post-data')).filter(f => f.endsWith('.json') && f !== 'index.json')) {
+    const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
+    for (const t of [p.title, p.excerpt]) if (t) { arts.add(norm(t)); arts.add(norm(t).replace(NUM, '#')) }
+  }
   const groups = new Map();
   for (const x of miss) {
+    if (arts.has(x.key)) continue;
     const p = x.pages[0], g = p === '/' ? 'home' : /^\/games\/(?!single-player)/.test(p) ? 'rooms' : /^\/post\//.test(p) ? 'post' : p.slice(1).replace(/\//g, '-');
     if (!groups.has(g)) groups.set(g, []); groups.get(g).push(x);
   }
@@ -33,8 +40,8 @@ if (cmd === 'todo') {
     const en = parse(fs.readFileSync(path.join(SITE, f), 'utf8')), it = parse(fs.readFileSync(itf, 'utf8'));
     for (const [id, e] of en) {
       const v = it.get(id); if (v == null || v === '') continue;
-      if (tags(v) !== tags(e)) { console.error('✗ ' + f + ' #' + id + ': tags ' + tags(e) + ' vs ' + tags(v)); bad++; continue }
-      if ((e.match(/#/g) || []).length !== (v.match(/#/g) || []).length) { console.error('✗ ' + f + ' #' + id + ': numbers (#) differ'); bad++; continue }
+      if (v !== '=' && tags(v) !== tags(e)) { console.error('✗ ' + f + ' #' + id + ': tags ' + tags(e) + ' vs ' + tags(v)); bad++; continue }
+      if (v !== '=' && (e.match(/#/g) || []).length !== (v.match(/#/g) || []).length) { console.error('✗ ' + f + ' #' + id + ': numbers (#) differ'); bad++; continue }
       const key = norm(unesc(strip(e)));
       if (v !== '=' && v !== e) t[key] = v; n++;
     }

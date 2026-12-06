@@ -1,0 +1,34 @@
+## title
+Genshin Impact: gli eventi principali
+## excerpt
+C'è stato un periodo in cui giocavo tantissimo a Genshin, esplorandone meccaniche e sfide, e la mia sfida principale era ottenere 36 stelle nell'Abisso. Ora che ci sono riuscito, ciò che mi interessa di più è giocare in tranquillità i nuovi personaggi e gli eventi. Anche la storia è bella, ma non ho fretta di finirla.
+## ache.title
+36 stelle, e poi la prossima cosa luccicante
+## ache.note
+Il Nero del passato si vanta delle 36 stelle nello Spiral Abyss, poi dice che sta giocando “in tranquillità” i nuovi personaggi e gli eventi. È così che comincia la tranquillità: l'Abisso si resetta, gli eventi ruotano, e un obiettivo raggiunto diventa in silenzio un obiettivo nuovo. Per la storia non ha fretta. I nuovi personaggi, invece? A quelli sta dietro.
+## ache.watch.0
+le stelle dell'Abisso: un obiettivo che si resetta
+## ache.watch.1
+stare dietro “in tranquillità” alle nuove unità
+## ache.watch.2
+eventi che ruotano a tempo
+## ache.tip
+Quando raggiungi un obiettivo, lascia che resti raggiunto. Prenditi la vittoria e chiudi il gioco per un giorno.
+## ache.lines.0
+36 stelle. e poi? altre stelle.
+## ache.lines.1
+“in tranquillità”. certo, Nero. certo.
+## ache.lines.2
+un obiettivo raggiunto ha il diritto di restare raggiunto
+## b2
+C'è stato un periodo in cui giocavo tantissimo a Genshin, esplorandone meccaniche e sfide, e la mia sfida principale era ottenere 36 stelle nell'Abisso. Ora che ci sono riuscito, ciò che mi interessa di più è giocare in tranquillità i nuovi personaggi e gli eventi. Anche la storia è bella, ma non ho fretta di finirla.
+## b4.poll
+Qual è il motivo principale per cui giochi a Genshin Impact?
+## b4.poll0
+Le sfide (l'Abisso, i boss, gli speedrun, ecc.)
+## b4.poll1
+I personaggi (sbloccarne di nuovi, la loro storia, il gameplay)
+## b4.poll2
+La storia (storia principale e storie degli eventi principali)
+## b4.poll3
+Eventi / gioco tranquillo (ottenere ricompense, fare il resto con calma)
