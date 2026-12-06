@@ -116,6 +116,18 @@ My position matches the second model. The film takes the first one and presents 
 
 ::space
 
+## A hit, and what that says
+
+Suzume was a huge success. It earned more than **$300 million** worldwide, and in 2023 it competed for the Golden Bear at the Berlin film festival, the first Japanese anime in competition there since *Spirited Away*. Millions of people watched it, and most of them left moved.
+
+That is exactly why insight and analysis matter. A film this beautiful carries its values past us while we're busy looking at the sky. Many viewers may simply have missed what Suzume argues. Worse, for some it may have felt right because it matched what they already believe: that people who are gone, and creatures who love us, can be put down once they stop being useful.
+
+> A famished cat on screen, and an audience that didn't notice he was starving. That's what malnourished values look like.
+
+Criticism isn't a way to spoil something people love. **It's how we notice what a story is feeding us.**
+
+::space
+
 ## What a film about grief owes the people it lost
 
 Suzume says goodbye beautifully, and that's the problem: it makes goodbye the only answer. A film about grief could just as well let its heroine keep what she loved. Daijin could stay hers. The mother could be named in the last scene. The chair could stay in her arms when she walks into her future.
@@ -138,9 +150,11 @@ When someone you love is gone, what happens to the bond?
 ## Sources
 
 1. [Suzume](https://suzume-tojimari-movie.jp/), official Japanese site (Makoto Shinkai, CoMix Wave Films, 2022)
-2. [Daijin's farewell in the English subtitles](https://clip.cafe/suzume-2022/couldnt-become-cat-suzume/), clip.cafe
-3. Sigmund Freud, *Mourning and Melancholia* (*Trauer und Melancholie*), 1917
-4. Dennis Klass, Phyllis R. Silverman and Steven L. Nickman (eds.), *Continuing Bonds: New Understandings of Grief*, Taylor & Francis, 1996
+2. [Japan's Suzume stars at Berlinale after 20-year anime hiatus](https://www.malaymail.com/amp/news/showbiz/2023/02/24/japans-suzume-stars-at-berlinale-after-20-year-anime-hiatus/56499), Malay Mail (AFP), 24 February 2023
+3. [Suzume box office](https://www.the-numbers.com/movie/Suzume-(2022-Japan)), The Numbers
+4. [Daijin's farewell in the English subtitles](https://clip.cafe/suzume-2022/couldnt-become-cat-suzume/), clip.cafe
+5. Sigmund Freud, *Mourning and Melancholia* (*Trauer und Melancholie*), 1917
+6. Dennis Klass, Phyllis R. Silverman and Steven L. Nickman (eds.), *Continuing Bonds: New Understandings of Grief*, Taylor & Francis, 1996
 
 ===
 
