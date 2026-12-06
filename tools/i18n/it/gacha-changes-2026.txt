@@ -1,0 +1,182 @@
+## title
+I cambiamenti del gacha nel 2026, spiegati
+## excerpt
+Un’analisi personale dei sistemi gacha moderni, da Genshin Impact a oggi.\nLe garanzie e l’equipaggiamento di Arknights: Endfield segnano un vero cambio di design?
+## ache.title
+Un gacha più equo è comunque un gacha
+## ache.note
+Nero confronta i sistemi di pity, dal 50/50 a 90 pull di Genshin ai 120 di hard pity di Endfield con le armi riunite in un solo banner. Distribuire il rischio in modo diverso è più gentile, ma non lo elimina. La sua stessa frase lo dice meglio: inseguire i duplicati è diventato completare un sistema. Bravo lui ad accorgersene.
+## ache.watch.0
+un pity “più equo” che ti chiede comunque di pullare
+## ache.watch.1
+una probabilità base dello 0,6% dietro a tutto
+## ache.watch.2
+il completamento che diventa l’obiettivo
+## ache.tip
+Quando un gioco dice che il suo gacha è più equo, leggilo come “meno peggio”, non come “sicuro”. Il tuo limite resta lo stesso.
+## ache.lines.0
+meno rischioso non vuol dire senza rischio
+## ache.lines.1
+il pity è un numero, non una gentilezza
+## ache.lines.2
+ci è arrivato. lo sapevo
+## ng.afterword.title
+Un anno che ha mosso il genere
+## ng.afterword.body
+Ho scritto questo all’inizio del 2026, elencando i cambiamenti che gli studi stavano facendo. Molti, come i selettori gratuiti e i rerun più completi, sono passi verso ciò che ora chiamo gacha next-gen.\n\nIl misuratore di Libertà sulla pagina di ogni gioco è il modo in cui terremo traccia del fatto che quel movimento continui.
+## b0
+Arknights: Endfield e il primo vero cambiamento nei GdR gacha
+## b1
+<1>Dal 2021 in poi</1>, in Italia, in Europa e in Nord America, soprattutto con e attraverso <2>Genshin Impact</2>, i GdR gacha di origine cinese hanno assunto un peso enorme nell’industria del gioco, influenzando non solo il mercato ma anche le scelte artistiche e di design.
+## b2
+Negli ultimi mesi, però, un titolo in particolare ha iniziato a far discutere non tanto per l’estetica o l’ambientazione, quanto per <1>come tratta il sistema gacha in sé</1>: <2>Arknights: Endfield</2>.
+## b3
+Per capire perché Endfield è interessante, conviene fare un passo indietro e guardare <1>come funzionano i modelli gacha attuali</1>, mettendoli uno accanto all’altro.
+## b4
+I modelli a confronto
+## b5.0.0.0
+Gioco
+## b5.0.1.0
+Personaggi
+## b5.0.2.0
+Armi
+## b5.0.3.0
+Note rilevanti
+## b5.1.0.0
+Genshin Impact
+## b5.1.1.0
+Pity a 90, 50/50 + garanzia
+## b5.1.2.0
+Banner separato, rischio alto
+## b5.1.3.0
+Modello fondativo
+## b5.2.0.0
+Honkai: Star Rail
+## b5.2.1.0
+Pity a 90, 50/50 + garanzia
+## b5.2.2.0
+Banner separato
+## b5.2.3.0
+Forte pressione del meta
+## b5.3.0.0
+Zenless Zone Zero
+## b5.3.1.0
+Pity a 90, 50/50 + garanzia, <1>rerun al 100%</1>
+## b5.3.2.0
+Banner separato
+## b5.3.3.0
+Prima correzione di Hoyoverse
+## b5.4.0.0
+Wuthering Waves
+## b5.4.1.0
+<1>Pity a 80</1>, 50/50 + garanzia
+## b5.4.2.0
+<1>Garantite al 100%</1>
+## b5.4.3.0
+Orientato all’ottimizzazione
+## b5.5.0.0
+Stella Sora
+## b5.5.1.0
+<1>Pity fisso a 120</1>
+## b5.5.2.0
+In parte gratuite
+## b5.5.3.0
+Alta accessibilità
+## b5.6.0.0
+Arknights: Endfield
+## b5.6.1.0
+<1>Pity a 80</1>, 50/50 con rerun in caso di sconfitta
+## b5.6.2.0
+<1>Hard pity a 120 (senza riporto)</1>
+## b5.6.3.0
+<1>Modello integrato</1>
+## b6
+Guardando la tabella, Endfield spicca non per generosità, ma per <1>come ridistribuisce il rischio</1>.
+## b7
+Cosa fa davvero Endfield
+## b8.cap
+Doppio pity come in Stella Sora e… un banner armi accessorio legato al banner personaggi?
+## b8.0
+Doppio pity come in Stella Sora e… un banner armi accessorio legato al banner personaggi?
+## b9
+Endfield usa un sistema 50/50 <1>non binario</1>. Perdere il personaggio in evidenza non porta automaticamente a un risultato di poco valore: il sistema può comunque restituire <2>operatori limitati recenti dei banner precedenti</2>, invece che solo personaggi del pool standard.
+## b10.cap
+Non mi aspettavo per niente questa funzione, ma aumenta le possibilità di restare soddisfatti.
+## b10.0
+Non mi aspettavo per niente questa funzione, ma aumenta le possibilità di restare soddisfatti.
+## b11
+La garanzia definitiva arriva a <1>120 pull</1>, ma è <2>specifica del banner</2>. Questo rende l’investimento esplicito e circoscritto, invece che rimandato in modo astratto.
+## b12
+Il cambiamento più significativo, però, riguarda l’equipaggiamento.
+## b13
+Le armi si ottengono tramite una <1>risorsa generata pullando sul banner personaggi</1>. Le probabilità delle armi di livello più alto sono relativamente alte, e <2>non esiste un banner armi premium separato</2>. L’ottimizzazione resta impegnativa in termini di tempo e risorse, ma non è più chiusa dietro un secondo sistema gacha indipendente.
+## b14
+Guardando indietro: quando desiderare era semplice
+## b15.cap
+Il primissimo banner personaggi che abbia mai visto in vita mia è stato questo.
+## b15.0
+Il primissimo banner personaggi che abbia mai visto in vita mia è stato questo.
+## b16
+Il primo <1>Genshin Impact</1> inquadrava il desiderio attorno a <2>identità e cambiamento del gameplay</2>, non all’efficienza. Un banner a 90 pull con il 50% di probabilità sembrava un’opportunità più che un obbligo.
+## b17
+Solo più tardi il soft pity e le vere curve di probabilità sono diventati noti a tutti, e la <1>probabilità base dello 0,6%</1> ha cominciato a sembrare opprimente, soprattutto quando i personaggi standard hanno perso rilevanza.
+## b18
+Dai personaggi all’equipaggiamento
+## b19.cap
+Uno dei banner più famigerati della storia del gacha… per motivi tutt’altro che piacevoli.
+## b19.0
+Uno dei banner più famigerati della storia del gacha… per motivi tutt’altro che piacevoli.
+## b20
+Col tempo, il desiderio si è spostato dai personaggi all’<1>ottimizzazione numerica</1>.
+## b21
+Banner di armi come Staff of Homa hanno segnato una svolta: l’attenzione si è spostata dallo stile di gioco all’efficienza. Anche dopo le correzioni successive di Hoyoverse, l’equipaggiamento è rimasto il vero collo di bottiglia.
+## b22
+La sete di completezza
+## b23.cap
+Per l’incredibile potenza del talento sbloccato dal secondo Eidolon di The Herta, ho preso la decisione avventata di puntare a sette copie…
+## b23.0
+Per l’incredibile potenza del talento sbloccato dal secondo Eidolon di The Herta, ho preso la decisione avventata di puntare a sette copie…
+## b24
+<1>Honkai: Star Rail</1> ha amplificato questa dinamica con <2>Coni di luce, Eidolon e una potenza che cresce con le copie</2>.
+## b25
+A quel punto, inseguire i duplicati ha smesso di riguardare la scoperta ed è diventato <1>completare un sistema</1>. Quello è stato il punto di rottura.
+## b26
+Le prime correzioni
+## b27.cap
+Apparentemente generoso… ma lo è davvero?
+## b27.0
+Apparentemente generoso… ma lo è davvero?
+## b28
+Alcuni titoli hanno tentato correzioni parziali:
+## b29.0.0
+<1>Wuthering Waves</1> ha ridotto la frustrazione garantendo le armi, ma ha comunque legato l’ottimizzazione a risorse premium.
+## b29.1.0
+<1>Stella Sora</1> ha alzato le probabilità base, ma senza abbastanza pressione di gameplay da rendere i pull significativi.
+## b29.2.0
+<1>Duet Night Abyss</1> ha eliminato del tutto il gacha dei personaggi, sostituendolo con sistemi di acquisizione che sembrano strutturalmente più deboli.
+## b30
+Un segnale da Hoyoverse
+## b31.cap
+Una delle notizie più clamorose della versione 2.5: la prima garanzia al 100% in assoluto di Hoyoverse.
+## b31.0
+Una delle notizie più clamorose della versione 2.5: la prima garanzia al 100% in assoluto di Hoyoverse.
+## b32
+Con la versione 2.5, <1>Zenless Zone Zero</1> ha introdotto <2>rerun garantiti al 100%</2> entro un numero limitato di pull.
+## b33
+Non cambia il modello di base, ma riconosce una differenza tra <1>nuova acquisizione</1> e <2>mantenimento del roster</2>. Non è una rivoluzione, ma è un aggiustamento chiaro.
+## b34
+Perché Endfield è diverso
+## b35.cap
+Il banner armi, con la possibilità di comprare armi specifiche con i punti, oltre a pullare.
+## b35.0
+Il banner armi, con la possibilità di <1>comprare</1> armi specifiche con i punti, oltre a pullare.
+## b36
+Endfield non elimina il rischio. <1>Cambia dove il rischio conta</1>.
+## b37
+I personaggi restano decisioni costose, ma la potenza non è più chiusa dietro un secondo pedaggio. Il fallimento produce comunque risultati utilizzabili, e l’ottimizzazione emerge come conseguenza del gioco invece che come sistema parallelo.
+## b38
+Conclusione
+## b39
+Il problema centrale del gacha non è mai stata la casualità in sé, ma <1>come il rischio è stato stratificato e accumulato</1> nel tempo.
+## b40
+Endfield rappresenta un tentativo, ancora imperfetto ma deliberato, di sciogliere quell’accumulo.
