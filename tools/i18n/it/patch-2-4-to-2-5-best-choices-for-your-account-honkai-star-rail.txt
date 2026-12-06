@@ -1,0 +1,28 @@
+## title
+Dalla patch 2.4 alla 2.5: le scelte che ho valutato | Honkai Star Rail
+## excerpt
+Benvenuti in una settimana cruciale, in cui decisioni fondamentali daranno forma al futuro del vostro account. La parte 1 della patch 2.5 introduce uno scenario senza precedenti con quattro unità cinque stelle sui banner. In questo video vi guido tra le opzioni e propongo strategie per costruire archetipi forti, dalla scelta di supporti essenziali come Jiaoqiu, Sparkle e Robin alla decisione su DPS cruciali come Feixiao e Kafka. Scoprite l’importanza dei Coni di luce e di come possono migliorare le vostre squadre....
+## ache.title
+“Una settimana cruciale per il tuo account.” Anche per Ache è stata cruciale: ha fatto un pisolino
+## ache.note
+Quattro 5 stelle sui banner insieme, e un piano attento per scegliere. La pianificazione attenta è un’abilità che i lettori di Nero apprezzavano. Quando però ogni settimana sembra cruciale, il gioco ti chiede un colloquio di lavoro, non una serata. Quel ritmo è un limite, e può cambiare.
+## ache.watch.0
+quattro 5 stelle sui banner insieme
+## ache.watch.1
+urgenza da “decisioni fondamentali”
+## ache.watch.2
+i Coni di luce come un altro must
+## ache.tip
+Se ogni opzione sembra essenziale, nessuna lo è. Salta una patch e guarda se il tuo divertimento cambia.
+## ache.lines.0
+settimana cruciale? è solo una settimana
+## ache.lines.1
+quattro banner, un solo te. nessuna gara
+## ache.lines.2
+ha fatto sembrare un gioco una dichiarazione dei redditi. ops
+## ng.stamp.label
+Scritto per la versione 2.4
+## ng.margins.0.note
+Quando ogni settimana sembra cruciale, saltarne una è il miglior test di ciò che ti piace davvero.
+## b2
+<1>Benvenuti in una settimana cruciale, in cui decisioni fondamentali daranno forma al futuro del vostro account. La parte 1 della patch 2.5 introduce uno scenario senza precedenti con quattro unità cinque stelle sui banner. In questo video vi guido tra le opzioni e propongo strategie per costruire archetipi forti, dalla scelta di supporti essenziali come Jiaoqiu, Sparkle e Robin alla decisione su DPS cruciali come Feixiao e Kafka. Scoprite l’importanza dei Coni di luce e di come possono migliorare le vostre squadre. Che giochiate gratis o spendiate, ho consigli su misura per ottimizzare le vostre estrazioni. Affrontiamo insieme le complessità della patch 2.5 e mettiamoci sulla strada del successo! </1>
