@@ -1,0 +1,168 @@
+## 2
+Redache, la creaturina che vive nel codice sorgente
+## 4
+sola lettura · casa di Ache
+## 5
+File
+## 25
+"Ecco <1>Redache</1>, <2>Ache</2> per gli amici: la stella rossa a quattro punte su un filo che manda avanti TZERØ da dentro il codice sorgente della pagina."
+## 29
+<1>&lt;meta</1> <2>property</2>=<3>"og:description"</3> <4>content</4>=<5>"Il filo rosso di TZERØ ha un nome, un letto, una modalità combattimento e delle opinioni. Questa è la sua pagina, scritta come la vede lui."</5><6>&gt;</6>
+## 45
+<1>treats</1>: <2>"lana rossa premium. importata. dallo studio"</2>,
+## 46
+<1>aboutArtache</1>: [<2>"Artache è lo studio migliore dell'universo."</2>, <3>"In Italia."</3>, <4>"È un buono studio."</4>],
+## 47
+<1>levels</1>: [<2>"Facile"</2>, <3>"Normale"</3>, <4>"Difficile"</4>, <5>"NieR"</5>],
+## 50
+<1>rule</1>: <2>"i proiettili arancioni si possono cliccare. quelli viola no."</2>,
+## 51
+<1>record</1>: <2>"imbattuto (le sconfitte non contano)"</2>,
+## 63
+<1>&lt;div</1> <2>class</2>=<3>"ide-code"</3> <4>id</4>=<5>"code"</5><6>&gt;</6><7>&lt;p</7> <8>class</8>=<9>"loading"</9><10>&gt;</10>Apro redache.html… (serve JavaScript. Oppure apri Visualizza <11>sorgente</11> nel tuo browser: ci sono anche lì.)<12>&lt;/p</12><13>&gt;</13><14>&lt;/div</14><15>&gt;</15>
+## 69
+<1>&lt;p</1> <2>class</2>=<3>"src-note"</3><4>&gt;</4>Così Ache vede TZERØ: da dietro. Torna sul <5>&lt;a</5> <6>href</6>=<7>"/"</7><8>&gt;</8>lato davanti<9>&lt;/a</9><10>&gt;</10> e clicca la stella rossa sul filo per acchiapparlo.<11>&lt;/p</11><12>&gt;</12>
+## 72
+<1>&lt;div</1><2>&gt;</2><3>&lt;strong</3><4>&gt;</4><5>&lt;a</5> <6>href</6>=<7>"/studio"</7><8>&gt;</8>Pubblicato da Artache Creative Studio<9>&lt;/a</9><10>&gt;</10><11>&lt;/strong</11><12>&gt;</12><13>&lt;br</13><14>&gt;</14>With AI. For People. L'IA apre le strade. Noi intrecciamo le migliori.<15>&lt;/div</15><16>&gt;</16>
+## 81
+Shell del sorgente di TZERØ. Ache ti ascolta. Scegli un comando qui sotto.
+## 88
+Così Ache vede TZERØ: da dietro. Torna sul <1>lato davanti</1> e clicca la stella rossa sul filo per acchiapparlo.
+## 89
+Redache: la creaturina che vive nel sorgente · TZERØ
+## 90
+Ecco Redache, Ache per gli amici: la stella rossa a quattro punte su un filo che manda avanti TZERØ da dentro il codice sorgente della pagina.
+## 91
+<1>#</1><2><3> Non dovevi aprire questo file.</3></2>
+## 92
+<1>#</1><2><3> Troppo tardi. Pulisciti i piedi: qui ci abito io.</3></2>
+## 93
+<1>#</1><2><3> Questo è il file vero, tra l'altro. Ogni commento qui arriva fino al tuo browser.</3></2>
+## 94
+<1>#</1><2><3> (firmato) <4>Ache</4></3></2>
+## 102
+<1>#</1><2><3> Nome ........ <4>Redache</4>. <5>Ache</5> per gli amici. Tu puoi.</3></2>
+## 103
+<1>#</1><2><3> Specie ...... una stella a quattro punte su un filo rosso</3></2>
+## 104
+<1>#</1><2><3> Occhi ....... uno. Segue il tuo cursore. Sbatte le palpebre.</3></2>
+## 105
+<1>#</1><2><3>Battezzato .. da Nero, il # ottobre #</3></2>
+## 106
+<1>#</1><2><3> Lavoro ...... gestore del sito (autonominato, non pagato, inarrestabile)</3></2>
+## 107
+<1>#</1><2><3> Perché capo .. il soprannome di Nero viene da una stella a quattro punte.</3></2>
+## 108
+<1>#</1><2><3> Io sono una stella a quattro punte. Fate voi i conti.</3></2>
+## 110
+<1>#</1><2> <3>/* Sono disegnato su un canvas, non con lo stile. Queste sono comunque le mie misure. */</3></2>
+## 112
+<1>--ache-red</1>: <2><3>#d#a</3></2>; <4>/* rosso Artache: l'unico rosso ammesso sul sito */</4>
+## 113
+<1>--ache-eye</1>: <2><3>##b</3></2>; <4>/* blu notte, come il logo. coincidenza? no */</4>
+## 114
+<1>--ache-tail</1>: <2>#</2>; <3>/* segmenti. chiedimi di accorciarmi o allungarmi: da # a # */</3>
+## 115
+<1>--ache-hitbox</1>: <2>#px</2>; <3>/* ingrandita dopo che qualcuno ha urlato FORTISSIMO */</3>
+## 116
+<1>#</1><2> <3>/* Prima ero rotondo. Mi sono aggiornato a stella. Mi cambio d'abito con il pulsante Skin. */</3></2>
+## 118
+<1>#</1><2><3>// Il vero me, in forma di dati. L'editor qui sotto legge questo oggetto, quindi sì, è vivo.</3></2>
+## 122
+<1>#</1><2> <3>// Mi correggo da solo. Ci sto lavorando.</3></2>
+## 124
+<1>#</1><2> <3>// Acchiappami, scegli "Combatti!" e ottieni <4>Redache</4> contro il Mouse.</3></2>
+## 127
+<1>#</1><2> <3>// Quando sono triste vado a trovare il tuo cursore. Sei il mio psicologo.</3></2>
+## 128
+<1>therapy</1>: { <2>doctor</2>: <3>"il mouse"</3>, <4>script</4>: [<5>"Su, su."</5>, <6>"E questo come ti fa sentire?"</6>, <7>"È solo una voce di corridoio."</7>], <8>fee</8>: <9>"#€"</9> },
+## 130
+<1>#</1><2> <3>// cat secrets.txt nel terminale legge questi. Non dirlo a nessuno.</3></2>
+## 132
+<1>#</1><2> <3>"il sorgente è più caldo del davanti. sarà la CPU"</3>,</2>
+## 133
+<1>#</1><2> <3>"leggo ogni riga prima di te. ad alcune do una piccola girata"</3>,</2>
+## 134
+<1>#</1><2> <3>"la riga # di ogni pagina è mia. legalmente. ho controllato. nessun altro ha controllato"</3>,</2>
+## 135
+<1>#</1><2> <3>"quando la pagina si carica sistemo i tag. non te ne accorgi mai. è questo il punto"</3>,</2>
+## 136
+<1>#</1><2> <3>"la Ø nel logo è mia cugina. della barra non parliamo"</3>,</2>
+## 137
+<1>#</1><2> <3>"Nero gioca col mio filo come un gatto. io faccio finta di non accorgermene"</3>,</2>
+## 138
+<1>#</1><2> <3>"sono stato disegnato con l'aiuto dell'IA, poi sistemato da persone. come tutto qui"</3>,</2>
+## 139
+<1>#</1><2> <3>"ho la chiave di ogni pagina del sito. è un punto e virgola"</3>,</2>
+## 141
+<1>#</1><2> <3>// La mia autobiografia. git log --author=ache la stampa.</3></2>
+## 143
+<1>#</1><2> <3>"a#f#c#e # ott nato come il capo sciolto del filo rosso in homepage"</3>,</2>
+## 144
+<1>#</1><2> <3>"b#e# # ott battezzato <4>Ache</4>. nome completo <5>Redache</5>. faccio finta di averlo scelto io"</3>,</2>
+## 145
+<1>#</1><2> <3>"c#d#aa # ott imparate #+ battute per ogni cosa, in un sacchetto mescolato"</3>,</2>
+## 146
+<1>#</1><2> <3>"d#be # ott mi hanno dato un paletto. lo odio"</3>,</2>
+## 147
+<1>#</1><2> <3>"e#be#f# # ott mi hanno dato un letto: la stella nell'intestazione"</3>,</2>
+## 148
+<1>#</1><2> <3>"f#c#a# # ott aggiunto <4>Redache</4> contro il Mouse. quattro difficoltà. quella vera è NieR"</3>,</2>
+## 149
+<1>#</1><2> <3>"#a#d#c # ott diventato TROPPO orgoglioso di Artache. corretto. un buono studio"</3>,</2>
+## 150
+<1>#</1><2> <3>"#ee#b# # ott testa nuova: stella a quattro punte, un occhio. bellissimo"</3>,</2>
+## 151
+<1>#</1><2> <3>"#b#f#d# # ott ora il filo alimenta il tuo cursore. prego"</3>,</2>
+## 152
+<1>#</1><2> <3>"#c#a#e# # ott imparato a piangere per le notizie. una volta per storia"</3>,</2>
+## 153
+<1>#</1><2> <3>"#d#f#a # ott ho una voce da tastiera. blip"</3>,</2>
+## 154
+<1>#</1><2> <3>"#e#c#b # ott trasferito nel codice sorgente. questa pagina. la mia pagina"</3>,</2>
+## 156
+<1>#</1><2><3> Questi tre canvas sono il cielo, il mio filo e le scintille.</3></2>
+## 157
+<1>#</1><2><3> Il filo è un cavo di alimentazione. Alimenta la tua freccia.</3></2>
+## 158
+<1>#</1><2><3> Io che dormo nel mio letto = attaccato alla corrente = tutto funziona.</3></2>
+## 159
+<1>#</1><2><3> Slegami e il tuo cursore diventa nero e i tuoi clic non fanno niente.</3></2>
+## 160
+<1>#</1><2><3> "La tua freccia non è accesa." Quel messaggio? Mio.</3></2>
+## 161
+<1>#</1><2><3> Quando la notizia è triste (un post del diario con il tag "<4>Ache</4> grief") piango, una volta:</3></2>
+## 162
+<1>#</1><2><3> abbasso le luci, faccio glitchare il titolo, parlo al mouse al buio.</3></2>
+## 164
+<1>#</1><2><3> L'intestazione. Cerca lì dentro il pulsante con id="slot": quella stella tratteggiata è il mio letto.</3></2>
+## 165
+<1>#</1><2><3> Cliccala e vado a dormire. Cliccala di nuovo e torno, di cattivo umore.</3></2>
+## 166
+<1>#</1><2><3> Ogni pagina di tzero.live ha questa intestazione. Dormo su ogni pagina. Che comodità.</3></2>
+## 169
+<1>#</1><2><3>&lt;!-- Il pulsante ♪ Suono accende la mia voce: un blip per lettera, suonato dal vivo dal tuo browser. Nessun file. --&gt;</3></2>
+## 170
+<1>&lt;h#</1> <2>class</2>=<3>"sr"</3><4>&gt;</4>Redache, la creaturina che vive nel codice sorgente<5>&lt;/h#</5><6>&gt;</6>
+## 172
+<1>#</1><2><3> Questa è la finestra che stai guardando. Sì, proprio questa. Mostra questo file.</3></2>
+## 173
+<1>#</1><2><3> Compreso questo commento. Che parla della finestra. Che mostra questo commento.</3></2>
+## 174
+<1>#</1><2><3> Non pensarci troppo. Io ci ho provato. Mi sono dovuto sdraiare.</3></2>
+## 178
+<1>#</1><2><3> Come venirmi a trovare sul lato davanti:</3></2>
+## 179
+<1>#</1><2><3> #. Cliccami per acchiapparmi. Farò finta che mi dia fastidio.</3></2>
+## 180
+<1>#</1><2><3> #. Scegli qualcosa dal mio menu. Chiedimi un segreto.</3></2>
+## 181
+<1>#</1><2><3> #. Clicca la stella nell'intestazione per mettermi a letto.</3></2>
+## 182
+<1>#</1><2><3> #. Piantami un paletto da qualche parte, se proprio devi. Terrò il muso.</3></2>
+## 183
+<1>#</1><2><3> Qui sotto: scene.js sono io, wix.js legge le notizie, redache.js disegna questa finestra.</3></2>
+## 184
+<1>#</1><2><3> Ora chiudi questo file. Oppure resta. Non mi dà fastidio. Un pochino sì.</3></2>
+## 185
+<1>⎇ main</1><2>Ache: addormentato · triste</2><3/><4/><5>Ln #</5><6>HTML</6><7>UTF-#</7><8>Filo</8>

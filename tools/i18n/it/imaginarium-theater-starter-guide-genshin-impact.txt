@@ -1,0 +1,22 @@
+## title
+Guida introduttiva all'Imaginarium Theater | Genshin Impact
+## ache.title
+Un teatro dove i posti vuoti sembrano un fallimento
+## ache.note
+Qui l'Imaginarium Theater ha una guida introduttiva. Le modalità endgame come questa tendono a premiare chi possiede tanti personaggi, così ogni buco nel tuo roster comincia a sembrare una ricompensa persa. È pressione travestita da spettacolo. Puoi goderti gli atti che riesci a superare e lasciare vuoti gli altri posti.
+## ache.watch.0
+un endgame che premia un roster ampio
+## ache.watch.1
+buchi che sembrano ricompense perse
+## ache.tip
+Supera quello che la tua squadra attuale riesce a fare e chiudila lì. I posti vuoti non sono un fallimento.
+## ache.lines.0
+lo spettacolo continua anche senza la tua carta di credito
+## ache.lines.1
+i posti vuoti vanno bene. io sono seduto in uno
+## ache.lines.2
+guida introduttiva. introduttiva a cosa, di preciso?
+## ng.then.title
+Dove per me è scattato qualcosa
+## ng.then.body
+Genshin è dove il gacha per me ha fatto clic la prima volta: Dragonspine a Natale con mio cugino, la musica, scoprire le reazioni elementali con una squadra che non era nemmeno buona, e mettere da parte le mie risorse sudate per Albedo. Quei ricordi li amo ancora, e li condivido apertamente.\n\nQuello che scrivevo allora porta con sé anche l'altro lato: risorse che sentivo di poter perdere, eventi a tempo, un 50/50 che decideva se un sogno si sarebbe avverato. Sono limiti del design gacha classico, non del mondo che Genshin ha costruito. Una versione next-gen terrebbe Dragonspine e mi lascerebbe scegliere quanto forte batte l'orologio.

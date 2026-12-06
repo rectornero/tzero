@@ -1,0 +1,167 @@
+{
+ "skip": [
+  ".gm-sources ol"
+ ],
+ "re": [
+  [
+   "^(\\d+) min read$",
+   "$1 min di lettura"
+  ],
+  [
+   "^(\\d+) min$",
+   "$1 min"
+  ],
+  [
+   "^by$",
+   "di"
+  ],
+  [
+   "^Written by (.+?) · (.+?) · (.+)$",
+   "Scritto da $1 · $2 · $3"
+  ],
+  [
+   "^First published as “(.*)”$",
+   "Pubblicato in origine come “$1”"
+  ],
+  [
+   "^Studio · (.+)$",
+   "Studio · $1"
+  ],
+  [
+   "^(\\d+)% read$",
+   "$1% letto"
+  ],
+  [
+   "^Next stop in (.+)$",
+   "Prossima fermata: $1"
+  ],
+  [
+   "^Next stop$",
+   "Prossima fermata"
+  ],
+  [
+   "^Keep travelling →$",
+   "Continua il viaggio →"
+  ],
+  [
+   "^More from this world →$",
+   "Altro da questo mondo →"
+  ],
+  [
+   "^(\\d+) min left$",
+   "$1 min alla fine"
+  ],
+  [
+   "^Written by (.+?) · (.+)$",
+   "Scritto da $1 · $2"
+  ],
+  [
+   "^(\\d+) articles$",
+   "$1 articoli"
+  ],
+  [
+   "^1 article$",
+   "1 articolo"
+  ],
+  [
+   "^(.+) · by (.+)$",
+   "$1 · di $2"
+  ],
+  [
+   "^Load more \\((\\d+) left\\)$",
+   "Carica altri (ne restano $1)"
+  ],
+  [
+   "^(\\d+)\\. No timed mechanics, ever$",
+   "$1. Nessuna meccanica a tempo, mai"
+  ],
+  [
+   "^(\\d+)\\. Dates you can unchain$",
+   "$1. Date che puoi sciogliere"
+  ],
+  [
+   "^(\\d+)\\. No money on chance$",
+   "$1. Niente soldi sul caso"
+  ],
+  [
+   "^(\\d+)\\. Everything reachable by play$",
+   "$1. Tutto raggiungibile giocando"
+  ],
+  [
+   "^(\\d+)\\. Rewards from play$",
+   "$1. Ricompense dal gioco"
+  ],
+  [
+   "^(\\d+)\\. Released stays released$",
+   "$1. Ciò che esce resta"
+  ],
+  [
+   "^Empty slot\\. How to earn it: (.+)$",
+   "Spazio vuoto. Come ottenerlo: ⟦$1⟧"
+  ],
+  [
+   "^Anime · (\\d+)$",
+   "Anime · $1"
+  ],
+  [
+   "^Game · (\\d+)$",
+   "Gioco · $1"
+  ],
+  [
+   "^Design · (\\d+)$",
+   "Design · $1"
+  ],
+  [
+   "^Tidbit · (\\d+)$",
+   "Curiosità · $1"
+  ],
+  [
+   "^Devlog · (.+)$",
+   "Devlog · $1"
+  ],
+  [
+   "^You are in (.+)\\. Open the atlas$",
+   "Sei in $1. Apri l’atlante"
+  ],
+  [
+   "^How (.+) treats your money, time and attention$",
+   "Come $1 tratta i tuoi soldi, il tuo tempo e la tua attenzione"
+  ],
+  [
+   "^(©.+) · (.+) key art$",
+   "$1 · key art, ⟦$2⟧"
+  ],
+  [
+   "^(©.+) · (.+) screenshots?$",
+   "$1 · screenshot, ⟦$2⟧"
+  ],
+  [
+   "^(.+), key art$",
+   "$1, key art"
+  ],
+  [
+   "^(.+), official screenshot$",
+   "$1, screenshot ufficiale"
+  ],
+  [
+   "^Written in (.+)$",
+   "Scritto a ⟦$1⟧"
+  ],
+  [
+   "^Written for version (.+?) · (.+)$",
+   "Scritto per la versione $1 · ⟦$2⟧"
+  ],
+  [
+   "^(.+) · (\\d+) min read$",
+   "⟦$1⟧ · $2 min di lettura"
+  ],
+  [
+   "^Sources \\((\\d+)\\)$",
+   "Fonti ($1)"
+  ],
+  [
+   "^(\\d+) of (\\d+)$",
+   "$1 su $2"
+  ]
+ ]
+}

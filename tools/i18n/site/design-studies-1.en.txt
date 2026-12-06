@@ -1,0 +1,30 @@
+## 1
+a tidy desk by a sunny window with a notebook of hand-drawn charts and a single capsule toy used as a paperweight
+## 2
+TZERØ · analyses from the gacha years
+## 3
+Design <1>studies</1>
+## 4
+I wrote these to understand the systems I was playing. They still hold up as studies of a design, and each now ends with what I see differently today. — Nero
+## 5
+Design studies | TZERØ
+## 6
+Analyses of how gacha games are built, each with a short afterword written in #.
+## 7
+<1>May #</1><2>"Spend Rationally": The Hidden Costs of Gacha Game Subscriptions</2><3>With the release of Honkai: Star Rail, I've been thinking about "spending rationally", as they say in the game. So, I came up with a strategy. A gacha game is, first, a game. Hence, I want to support it and spend about t…</3><4># afterword: What the subscription maths missed</4>
+## 8
+<1>May #</1><2>"Spending Rationally", Episode #: Battle Passes</2><3>Focusing on completing a Battle Pass can create a sense of FOMO and reinforce harmful spending habits. Consider setting a one-time budget.</3><4># afterword: The two-thirds trap, named</4>
+## 9
+<1>October #</1><2>Sensor Tower Gacha Revenue Analysis: September #</2><3>In this video, I explore the latest Sensor Tower market analysis for gacha games comparing September and August # earnings. Honkai: Star Rail tops the list with significant gains, while Love and Deep Space surprises b…</3><4># afterword: Reading revenue charts differently</4>
+## 10
+<1>August #</1><2>"Just Don't Play": TCGs, Gacha Games and Social Relevance</2><3>Being friends doesn't require being the very best in a game: it's about having the very best out of it together.</3><4># afterword: Still not my answer</4>
+## 11
+<1>February #</1><2>Cost Models in Card Game Simulators &amp; Vanguard Dear Days Controversy</2><3>The Dear Days Controversy Cardfight!! Vanguard Dear Days Cost Model seems insane, but... Today we talk about videogames' cost models, and...</3><4># afterword: Cost models, two years on</4>
+## 12
+<1>December #</1><2>Changes in # Gacha Explained</2><3>A personal analysis of modern gacha systems, from Genshin Impact to today. Do Arknights: Endfield’s guarantees and gear signal a real shift in design?</3><4># afterword: A year that moved the genre</4>
+## 13
+<1>January #</1><2>"To Play or Not To Play": the Gacha Game Dilemma</2><3>I've been playing gacha games since Genshin Impact's launch, and there's always have been a question about them, that kept haunting me all the time, regardless of which gacha I was focused on at the time. Which game shou…</3><4># afterword: The dilemma, answered for me</4>
+## 14
+<1>December #</1><2>Let's Talk About Gacha Rhythm Games</2><3>Tap to the beat, collect idols, and unlock songs! Play for fun or tier for glory—your journey, your pace. 🎵</3><4># afterword: Songs free, ranks paid</4>
+## 15
+Analyses of how gacha games are built, from subscriptions to battle passes to cost models, each with a # afterword by Nero.

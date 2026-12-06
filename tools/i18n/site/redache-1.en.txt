@@ -1,0 +1,370 @@
+## 1
+<1>TZERØ</1><2>/</2><3>view-source</3><4>/</4><5>redache.html</5>
+## 2
+Redache, the critter who lives in the source code
+## 3
+view-source:<1>tzero.live/redache</1>
+## 4
+read-only · Ache's house
+## 5
+Files
+## 6
+<1/>redache.html
+## 7
+<1/>lines.json
+## 8
+<1>&lt;!doctype</1> html<2>&gt;</2>
+## 9
+<1>&lt;html</1> <2>lang</2>=<3>"en"</3> <4>data-resident</4>=<5>"redache"</5><6>&gt;</6><7>&lt;head</7><8>&gt;</8>
+## 10
+<1>&lt;script</1> <2>src</2>=<3>"/assets/js/lang.js"</3><4>&gt;</4><5>&lt;/script</5><6>&gt;</6>
+## 11
+<1>&lt;link</1> <2>rel</2>=<3>"icon"</3> <4>href</4>=<5>"/assets/img/star.svg"</5> <6>type</6>=<7>"image/svg+xml"</7><8>&gt;</8>
+## 12
+<1>&lt;link</1> <2>rel</2>=<3>"apple-touch-icon"</3> <4>href</4>=<5>"/apple-touch-icon.png"</5><6>&gt;</6>
+## 13
+<1>&lt;link</1> <2>rel</2>=<3>"preconnect"</3> <4>href</4>=<5>"https://fonts.googleapis.com"</5><6>&gt;</6>
+## 14
+<1>&lt;link</1> <2>rel</2>=<3>"preconnect"</3> <4>href</4>=<5>"https://fonts.gstatic.com"</5> crossorigin<6>&gt;</6>
+## 15
+<1>&lt;link</1> <2>rel</2>=<3>"preconnect"</3> <4>href</4>=<5>"https://www.wixapis.com"</5> crossorigin<6>&gt;</6>
+## 16
+<1>&lt;link</1> <2>rel</2>=<3>"stylesheet"</3> <4>href</4>=<5>"/assets/css/site.css"</5><6>&gt;</6>
+## 17
+<1>&lt;link</1> <2>rel</2>=<3>"stylesheet"</3> <4>href</4>=<5>"/assets/css/pages.css"</5><6>&gt;</6>
+## 18
+<1>&lt;link</1> <2>rel</2>=<3>"stylesheet"</3> <4>href</4>=<5>"/assets/css/worlds.css"</5><6>&gt;</6>
+## 19
+<1>&lt;link</1> <2>rel</2>=<3>"stylesheet"</3> <4>href</4>=<5>"/assets/css/redache.css"</5><6>&gt;</6>
+## 20
+<1>&lt;title</1><2>&gt;</2><3>Redache</3>: the critter who lives in the source · TZERØ<4>&lt;/title</4><5>&gt;</5>
+## 21
+<meta
+## 22
+name
+## 23
+"description"
+## 24
+content
+## 25
+"Meet <1>Redache</1>, <2>Ache</2> for short: the red four-point star on a string who runs TZERØ from inside the page's source code."
+## 26
+<1>&lt;meta</1> <2>property</2>=<3>"og:site_name"</3> <4>content</4>=<5>"TZERØ"</5><6>&gt;</6>
+## 27
+<1>&lt;meta</1> <2>property</2>=<3>"og:type"</3> <4>content</4>=<5>"website"</5><6>&gt;</6>
+## 28
+<1>&lt;meta</1> <2>property</2>=<3>"og:title"</3> <4>content</4>=<5>"<6>Redache</6> lives in the source"</5><7>&gt;</7>
+## 29
+<1>&lt;meta</1> <2>property</2>=<3>"og:description"</3> <4>content</4>=<5>"The red thread on TZERØ has a name, a bed, a fight mode and opinions. This is his page, written the way he sees it."</5><6>&gt;</6>
+## 30
+<1>&lt;meta</1> <2>property</2>=<3>"og:url"</3> <4>content</4>=<5>"https://tzero.live/redache"</5><6>&gt;</6>
+## 31
+<1>&lt;meta</1> <2>property</2>=<3>"og:image"</3> <4>content</4>=<5>"https://tzero.live/assets/img/share/tzero.jpg"</5><6>&gt;</6>
+## 32
+<1>&lt;meta</1> <2>property</2>=<3>"og:image:alt"</3> <4>content</4>=<5>"A cosy attic archive of games, cassettes and notebooks at sunset, by the sea"</5><6>&gt;</6>
+## 33
+<1>&lt;meta</1> <2>name</2>=<3>"twitter:card"</3> <4>content</4>=<5>"summary_large_image"</5><6>&gt;</6>
+## 34
+<1>&lt;link</1> <2>rel</2>=<3>"canonical"</3> <4>href</4>=<5>"https://tzero.live/redache"</5><6>&gt;</6>
+## 35
+<1>&lt;style</1><2>&gt;</2>
+## 36
+<1>&lt;/style</1><2>&gt;</2>
+## 37
+<1>&lt;script</1><2>&gt;</2>
+## 38
+<1>name</1>: <2>"<3>Redache</3>"</2>,
+## 39
+<1>nickname</1>: <2>"<3>Ache</3>"</2>,
+## 40
+<1>awake</1>: <2><3>false</3></2>, <4>// ● live</4>
+## 41
+<1>skin</1>: <2><3>"Thread"</3></2>, <4>// ● live</4>
+## 42
+<1>sound</1>: <2><3>"off"</3></2>, <4>// ● live</4>
+## 43
+<1>mood</1>: <2><3>"grief"</3></2>, <4>// ● live</4>
+## 44
+<1>ego</1>: <2>Infinity</2>,
+## 45
+<1>treats</1>: <2>"premium red yarn. imported. from the studio"</2>,
+## 46
+<1>aboutArtache</1>: [<2>"Artache is the best studio in the universe."</2>, <3>"In Italy."</3>, <4>"It's a good studio."</4>],
+## 47
+<1>levels</1>: [<2>"Easy"</2>, <3>"Normal"</3>, <4>"Hard"</4>, <5>"NieR"</5>],
+## 48
+<1>attacks</1>: [<2>"Dark Blast"</2>, <3>"Spiral"</3>, <4>"Volley"</4>, <5>"Lances"</5>, <6>"Wall of Pages"</6>, <7>"Red Thread Lash"</7>],
+## 49
+<1>drops</1>: [<2>"Pod"</2>, <3>"Shield"</3>, <4>"Heart"</4>, <5>"Laser"</5>, <6>"Purge"</6>],
+## 50
+<1>rule</1>: <2>"orange bullets can be clicked. purple ones cannot."</2>,
+## 51
+<1>record</1>: <2>"undefeated (losses do not count)"</2>,
+## 52
+<1>&lt;/script</1><2>&gt;</2>
+## 53
+<1>&lt;/head</1><2>&gt;</2><3>&lt;body</3> <4>class</4>=<5>"reading source"</5><6>&gt;</6>
+## 54
+<1>&lt;canvas</1> <2>id</2>=<3>"bg"</3> <4>aria-hidden</4>=<5>"true"</5><6>&gt;</6><7>&lt;/canvas</7><8>&gt;</8><9>&lt;canvas</9> <10>id</10>=<11>"thread"</11> <12>aria-hidden</12>=<13>"true"</13><14>&gt;</14><15>&lt;/canvas</15><16>&gt;</16><17>&lt;canvas</17> <18>id</18>=<19>"fx"</19> <20>aria-hidden</20>=<21>"true"</21><22>&gt;</22><23>&lt;/canvas</23><24>&gt;</24>
+## 55
+<1>&lt;header</1><2>&gt;</2><3>&lt;div</3> <4>class</4>=<5>"wrap"</5><6>&gt;</6>
+## 56
+<1>&lt;/div</1><2>&gt;</2><3>&lt;/header</3><4>&gt;</4>
+## 57
+<1>&lt;div</1> <2>class</2>=<3>"sea post-sea"</3> <4>aria-hidden</4>=<5>"true"</5><6>&gt;</6><7>&lt;div</7> <8>class</8>=<9>"sunball"</9><10>&gt;</10><11>&lt;/div</11><12>&gt;</12><13>&lt;canvas</13> <14>id</14>=<15>"waves"</15><16>&gt;</16><17>&lt;/canvas</17><18>&gt;</18><19>&lt;/div</19><20>&gt;</20>
+## 58
+<1>&lt;main</1> <2>class</2>=<3>"wrap"</3><4>&gt;</4>
+## 59
+<1>&lt;nav</1> <2>class</2>=<3>"crumbs"</3> <4>aria-label</4>=<5>"Breadcrumb"</5><6>&gt;</6><7>&lt;a</7> <8>href</8>=<9>"/"</9><10>&gt;</10>TZERØ<11>&lt;/a</11><12>&gt;</12><13>&lt;span</13><14>&gt;</14>/<15>&lt;/span</15><16>&gt;</16><17>&lt;span</17><18>&gt;</18>view-source<19>&lt;/span</19><20>&gt;</20><21>&lt;span</21><22>&gt;</22>/<23>&lt;/span</23><24>&gt;</24><25>&lt;span</25><26>&gt;</26>redache.html<27>&lt;/span</27><28>&gt;</28><29>&lt;/nav</29><30>&gt;</30>
+## 60
+<1>&lt;div</1> <2>class</2>=<3>"ide"</3> <4>id</4>=<5>"ide"</5><6>&gt;</6>
+## 61
+<1>&lt;div</1> <2>class</2>=<3>"ide-bar"</3><4>&gt;</4><5>&lt;span</5> <6>class</6>=<7>"dots"</7> <8>aria-hidden</8>=<9>"true"</9><10>&gt;</10><11>&lt;i</11><12>&gt;</12><13>&lt;/i</13><14>&gt;</14><15>&lt;i</15><16>&gt;</16><17>&lt;/i</17><18>&gt;</18><19>&lt;i</19><20>&gt;</20><21>&lt;/i</21><22>&gt;</22><23>&lt;/span</23><24>&gt;</24><25>&lt;span</25> <26>class</26>=<27>"addr"</27><28>&gt;</28><29>view-source</29>:<30>&lt;b</30><31>&gt;</31>tzero.live/redache<32>&lt;/b</32><33>&gt;</33><34>&lt;/span</34><35>&gt;</35><36>&lt;span</36> <37>class</37>=<38>"ro"</38><39>&gt;</39>read-only · Ache's house<40>&lt;/span</40><41>&gt;</41><42>&lt;/div</42><43>&gt;</43>
+## 62
+<1>&lt;div</1> <2>class</2>=<3>"ide-tabs"</3> <4>role</4>=<5>"tablist"</5> <6>aria-label</6>=<7>"Files"</7><8>&gt;</8><9>&lt;button</9> <10>type</10>=<11>"button"</11> <12>role</12>=<13>"tab"</13> <14>aria-selected</14>=<15>"true"</15> <16>data-tab</16>=<17>"html"</17><18>&gt;</18><19>&lt;i</19> <20>class</20>=<21>"fi h"</21><22>&gt;</22><23>&lt;/i</23><24>&gt;</24>redache.html<25>&lt;/button</25><26>&gt;</26><27>&lt;button</27> <28>type</28>=<29>"button"</29> <30>role</30>=<31>"tab"</31> <32>aria-selected</32>=<33>"false"</33> <34>data-tab</34>=<35>"json"</35><36>&gt;</36><37>&lt;i</37> <38>class</38>=<39>"fi j"</39><40>&gt;</40><41>&lt;/i</41><42>&gt;</42>lines.json<43>&lt;/button</43><44>&gt;</44><45>&lt;/div</45><46>&gt;</46>
+## 63
+<1>&lt;div</1> <2>class</2>=<3>"ide-code"</3> <4>id</4>=<5>"code"</5><6>&gt;</6><7>&lt;p</7> <8>class</8>=<9>"loading"</9><10>&gt;</10>Opening redache.html… (needs JavaScript. Or open your browser's View <11>source</11>: I am in there too.)<12>&lt;/p</12><13>&gt;</13><14>&lt;/div</14><15>&gt;</15>
+## 64
+<1>&lt;div</1> <2>class</2>=<3>"ide-term"</3> <4>data-say</4>=<5>"src-term"</5><6>&gt;</6>
+## 65
+<1>&lt;div</1> <2>class</2>=<3>"term-head"</3><4>&gt;</4><5>&lt;span</5><6>&gt;</6>TERMINAL<7>&lt;/span</7><8>&gt;</8><9>&lt;span</9><10>&gt;</10>ache@<11>tzero</11>:~/source<12>&lt;/span</12><13>&gt;</13><14>&lt;/div</14><15>&gt;</15>
+## 66
+<1>&lt;div</1> <2>class</2>=<3>"term-out"</3> <4>id</4>=<5>"term-out"</5> <6>aria-live</6>=<7>"polite"</7><8>&gt;</8><9>&lt;/div</9><10>&gt;</10>
+## 67
+<1>&lt;div</1> <2>class</2>=<3>"term-cmds"</3><4>&gt;</4><5>&lt;button</5> <6>type</6>=<7>"button"</7> <8>data-cmd</8>=<9>"status"</9><10>&gt;</10>ache --status<11>&lt;/button</11><12>&gt;</12><13>&lt;button</13> <14>type</14>=<15>"button"</15> <16>data-cmd</16>=<17>"log"</17><18>&gt;</18>git log <19>--author</19>=ache<20>&lt;/button</20><21>&gt;</21><22>&lt;button</22> <23>type</23>=<24>"button"</24> <25>data-cmd</25>=<26>"secret"</26><27>&gt;</27>cat secrets.txt<28>&lt;/button</28><29>&gt;</29><30>&lt;button</30> <31>type</31>=<32>"button"</32> <33>data-cmd</33>=<34>"bed"</34> <35>id</35>=<36>"cmd-bed"</36><37>&gt;</37>ache --sleep<38>&lt;/button</38><39>&gt;</39><40>&lt;button</40> <41>type</41>=<42>"button"</42> <43>data-cmd</43>=<44>"rm"</44><45>&gt;</45>sudo rm -rf ache<46>&lt;/button</46><47>&gt;</47><48>&lt;button</48> <49>type</49>=<50>"button"</50> <51>data-cmd</51>=<52>"clear"</52><53>&gt;</53>clear<54>&lt;/button</54><55>&gt;</55><56>&lt;/div</56><57>&gt;</57>
+## 68
+<1>&lt;/div</1><2>&gt;</2>
+## 69
+<1>&lt;p</1> <2>class</2>=<3>"src-note"</3><4>&gt;</4>This is how Ache sees TZERØ: from behind. Go back to the <5>&lt;a</5> <6>href</6>=<7>"/"</7><8>&gt;</8>front side<9>&lt;/a</9><10>&gt;</10> and click the red star on a string to catch him.<11>&lt;/p</11><12>&gt;</12>
+## 70
+<1>&lt;/main</1><2>&gt;</2>
+## 71
+<1>&lt;footer</1> <2>id</2>=<3>"publisher"</3><4>&gt;</4><5>&lt;div</5> <6>class</6>=<7>"wrap"</7><8>&gt;</8>
+## 72
+<1>&lt;div</1><2>&gt;</2><3>&lt;strong</3><4>&gt;</4><5>&lt;a</5> <6>href</6>=<7>"/studio"</7><8>&gt;</8>Published by Artache Creative Studio<9>&lt;/a</9><10>&gt;</10><11>&lt;/strong</11><12>&gt;</12><13>&lt;br</13><14>&gt;</14>With AI. For People. AI opens paths. We thread the best.<15>&lt;/div</15><16>&gt;</16>
+## 73
+<1>&lt;/div</1><2>&gt;</2><3>&lt;/footer</3><4>&gt;</4>
+## 74
+<1>&lt;script</1> <2>src</2>=<3>"/assets/js/worlds.js"</3> defer<4>&gt;</4><5>&lt;/script</5><6>&gt;</6>
+## 75
+<1>&lt;script</1> <2>src</2>=<3>"/assets/js/tools.js"</3> defer<4>&gt;</4><5>&lt;/script</5><6>&gt;</6>
+## 76
+<1>&lt;script</1> <2>src</2>=<3>"/assets/js/scene.js"</3> defer<4>&gt;</4><5>&lt;/script</5><6>&gt;</6>
+## 77
+<1>&lt;script</1> <2>src</2>=<3>"/assets/js/wix.js"</3> defer<4>&gt;</4><5>&lt;/script</5><6>&gt;</6>
+## 78
+<1>&lt;script</1> <2>src</2>=<3>"/assets/js/redache.js"</3> defer<4>&gt;</4><5>&lt;/script</5><6>&gt;</6>
+## 79
+<1>&lt;/body</1><2>&gt;</2><3>&lt;/html</3><4>&gt;</4>
+## 80
+<1>TERMINAL</1><2>ache@tzero:~/source</2>
+## 81
+TZERØ source shell. Ache is listening. Pick a command below.
+## 82
+ache --status
+## 83
+git log --author=ache
+## 84
+cat secrets.txt
+## 85
+ache --wake
+## 86
+sudo rm -rf ache
+## 87
+clear
+## 88
+This is how Ache sees TZERØ: from behind. Go back to the <1>front side</1> and click the red star on a string to catch him.
+## 89
+Redache: the critter who lives in the source · TZERØ
+## 90
+Meet Redache, Ache for short: the red four-point star on a string who runs TZERØ from inside the page's source code.
+## 91
+<1>#</1><2><3> You were not supposed to open this file.</3></2>
+## 92
+<1>#</1><2><3> Too late. Wipe your feet: this is where I live.</3></2>
+## 93
+<1>#</1><2><3> This is the real file, by the way. Every comment here ships to your browser.</3></2>
+## 94
+<1>#</1><2><3> (signed) <4>Ache</4></3></2>
+## 95
+<1>&lt;meta</1> <2>charset</2>=<3>"utf-#"</3><4>&gt;</4>
+## 96
+<1>&lt;meta</1> <2>name</2>=<3>"viewport"</3> <4>content</4>=<5>"width=device-width,initial-scale=#,viewport-fit=cover"</5><6>&gt;</6>
+## 97
+<1>&lt;link</1> <2>rel</2>=<3>"icon"</3> <4>href</4>=<5>"/assets/img/favicon-#.png"</5> <6>sizes</6>=<7>"#x#"</7> <8>type</8>=<9>"image/png"</9><10>&gt;</10>
+## 98
+<1>&lt;link</1> <2>rel</2>=<3>"stylesheet"</3> <4>href</4>=<5>"https://fonts.googleapis.com/css#?family=Caveat:wght@#;#&amp;family=Geist:wght@#;#;#;#&amp;family=Geist+Mono:wght@#;#&amp;display=swap"</5><6>&gt;</6>
+## 99
+<1>&lt;meta</1> <2>property</2>=<3>"og:image:width"</3> <4>content</4>=<5>"#"</5><6>&gt;</6>
+## 100
+<1>&lt;meta</1> <2>property</2>=<3>"og:image:height"</3> <4>content</4>=<5>"#"</5><6>&gt;</6>
+## 101
+<1>#</1><2><3>&lt;!-- ── # · who ──────────────────────────────────────────── --&gt;</3></2>
+## 102
+<1>#</1><2><3> Name ........ <4>Redache</4>. <5>Ache</5> for short. Friends only. You may.</3></2>
+## 103
+<1>#</1><2><3> Species ..... a four-point star on a red string</3></2>
+## 104
+<1>#</1><2><3> Eyes ........ one. It follows your cursor. It blinks.</3></2>
+## 105
+<1>#</1><2><3>Named by .... Nero, on # ottobre #</3></2>
+## 106
+<1>#</1><2><3> Job ......... site manager (self-appointed, unpaid, unstoppable)</3></2>
+## 107
+<1>#</1><2><3> Why boss .... Nero's nickname comes from a four-point star.</3></2>
+## 108
+<1>#</1><2><3> I am a four-point star. Do the maths.</3></2>
+## 109
+<1>#</1><2><3>&lt;!-- ── # · body ─────────────────────────────────────────── --&gt;</3></2>
+## 110
+<1>#</1><2> <3>/* I am drawn on a canvas, not styled. These are my measurements anyway. */</3></2>
+## 111
+<1>#</1><2> :root {</2>
+## 112
+<1>--ache-red</1>: <2><3>#d#a</3></2>; <4>/* Artache red: the only red allowed on the site */</4>
+## 113
+<1>--ache-eye</1>: <2><3>##b</3></2>; <4>/* navy, like the wordmark. coincidence? no */</4>
+## 114
+<1>--ache-tail</1>: <2>#</2>; <3>/* segments. ask me to get shorter or longer: # to # */</3>
+## 115
+<1>--ache-hitbox</1>: <2>#px</2>; <3>/* made bigger after someone screamed SO HARD */</3>
+## 116
+<1>#</1><2> <3>/* I used to be round. I upgraded to a star. I change clothes with the Skin button. */</3></2>
+## 117
+<1>#</1><2><3>&lt;!-- ── # · mind ─────────────────────────────────────────── --&gt;</3></2>
+## 118
+<1>#</1><2><3>// The real me, as data. The editor below reads this object, so yes, it is alive.</3></2>
+## 119
+<1>#</1><2><3>const</3> ache = window.ACHE = {</2>
+## 120
+<1>linesKnown</1>: <2><3>#</3></2>, <4>// ● live</4>
+## 121
+<1>#</1><2> <3>// ── # · studio ─────────────────────────────────────────</3></2>
+## 122
+<1>#</1><2> <3>// I correct myself. I'm working on it.</3></2>
+## 123
+<1>#</1><2> <3>// ── # · fight ──────────────────────────────────────────</3></2>
+## 124
+<1>#</1><2> <3>// Catch me, pick "Fight me!" and you get <4>Redache</4> vs Mouse.</3></2>
+## 125
+<1>#</1><2> <3>fight</3>: {</2>
+## 126
+<1>#</1><2> <3>// ── # · therapy ────────────────────────────────────────</3></2>
+## 127
+<1>#</1><2> <3>// When I'm sad I visit your cursor. You are my psychologist.</3></2>
+## 128
+<1>therapy</1>: { <2>doctor</2>: <3>"the mouse"</3>, <4>script</4>: [<5>"There, there."</5>, <6>"How does that make you feel?"</6>, <7>"It's just a rumour."</7>], <8>fee</8>: <9>"#€"</9> },
+## 129
+<1>#</1><2> <3>// ── # · secrets ────────────────────────────────────────</3></2>
+## 130
+<1>#</1><2> <3>// cat secrets.txt in the terminal reads these. Do not tell anyone.</3></2>
+## 131
+<1>#</1><2> <3>secrets</3>: [</2>
+## 132
+<1>#</1><2> <3>"the source is warmer than the front. the CPU, probably"</3>,</2>
+## 133
+<1>#</1><2> <3>"I read every line before you do. I give some of them a little spin"</3>,</2>
+## 134
+<1>#</1><2> <3>"line # of every page is mine. legally. I checked. nobody else checked"</3>,</2>
+## 135
+<1>#</1><2> <3>"when the page loads I tidy the tags. you never notice. that is the point"</3>,</2>
+## 136
+<1>#</1><2> <3>"the Ø in the logo is my cousin. we do not talk about the slash"</3>,</2>
+## 137
+<1>#</1><2> <3>"Nero plays with my thread like a cat. I pretend not to notice"</3>,</2>
+## 138
+<1>#</1><2> <3>"I was drawn with AI help, then fixed by people. like everything here"</3>,</2>
+## 139
+<1>#</1><2> <3>"I have a key to every page on the site. it is a semicolon"</3>,</2>
+## 140
+<1>#</1><2> <3>// ── # · history ────────────────────────────────────────</3></2>
+## 141
+<1>#</1><2> <3>// My autobiography. git log --author=ache prints it.</3></2>
+## 142
+<1>#</1><2> <3>log</3>: [</2>
+## 143
+<1>#</1><2> <3>"a#f#c#e # ott born as the loose end of the red thread on the homepage"</3>,</2>
+## 144
+<1>#</1><2> <3>"b#e# # ott named <4>Ache</4>. full name <5>Redache</5>. I pretend I picked it"</3>,</2>
+## 145
+<1>#</1><2> <3>"c#d#aa # ott learned #+ lines per thing, in a shuffled bag"</3>,</2>
+## 146
+<1>#</1><2> <3>"d#be # ott got a stake. hate it"</3>,</2>
+## 147
+<1>#</1><2> <3>"e#be#f# # ott got a bed: the star in the header"</3>,</2>
+## 148
+<1>#</1><2> <3>"f#c#a# # ott added <4>Redache</4> vs Mouse. four difficulties. NieR is the real one"</3>,</2>
+## 149
+<1>#</1><2> <3>"#a#d#c # ott became TOO proud of Artache. corrected. a good studio"</3>,</2>
+## 150
+<1>#</1><2> <3>"#ee#b# # ott new head: four-point star, one eye. very handsome"</3>,</2>
+## 151
+<1>#</1><2> <3>"#b#f#d# # ott thread now powers your cursor. you are welcome"</3>,</2>
+## 152
+<1>#</1><2> <3>"#c#a#e# # ott learned to cry about the news. once per story"</3>,</2>
+## 153
+<1>#</1><2> <3>"#d#f#a # ott got a keyboard voice. blip"</3>,</2>
+## 154
+<1>#</1><2> <3>"#e#c#b # ott moved into the source code. this page. my page"</3>,</2>
+## 155
+<1>#</1><2><3>&lt;!-- ── # · power ────────────────────────────────────────── --&gt;</3></2>
+## 156
+<1>#</1><2><3> These three canvases are the sky, my string and the sparkles.</3></2>
+## 157
+<1>#</1><2><3> The string is a power cable. It powers your arrow.</3></2>
+## 158
+<1>#</1><2><3> Me asleep in my bed = plugged in = everything works.</3></2>
+## 159
+<1>#</1><2><3> Untie me and your cursor goes black and your clicks do nothing.</3></2>
+## 160
+<1>#</1><2><3> "Your arrow is not powered on." That message? Mine.</3></2>
+## 161
+<1>#</1><2><3> When the news is sad (a journal post tagged "<4>Ache</4> grief") I cry, once:</3></2>
+## 162
+<1>#</1><2><3> I dim the lights, I glitch the title, I talk to the mouse in the dark.</3></2>
+## 163
+<1>#</1><2><3>&lt;!-- ── # · home ─────────────────────────────────────────── --&gt;</3></2>
+## 164
+<1>#</1><2><3> The header. Find the button with id="slot" in there: that dashed star is my bed.</3></2>
+## 165
+<1>#</1><2><3> Click it and I go to sleep. Click it again and I come back, grumpy.</3></2>
+## 166
+<1>#</1><2><3> Every page on tzero.live has this header. I sleep on every page. Cosy.</3></2>
+## 167
+<1>&lt;a</1> <2>class</2>=<3>"brand"</3> <4>href</4>=<5>"/"</5><6>&gt;</6><7>&lt;svg</7> <8>class</8>=<9>"star"</9> <10>viewBox</10>=<11>"# # # #"</11> <12>aria-hidden</12>=<13>"true"</13><14>&gt;</14><15>&lt;path</15> <16>d</16>=<17>"M# #l# #L# #l-# #L# #l-#-#L# #l#-#z"</17><18>/&gt;</18><19>&lt;/svg</19><20>&gt;</20><21>&lt;span</21><22>&gt;</22>TZER<23>&lt;b</23><24>&gt;</24>Ø<25>&lt;/b</25><26>&gt;</26><27>&lt;/span</27><28>&gt;</28><29>&lt;/a</29><30>&gt;</30>
+## 168
+<1>&lt;nav</1> <2>class</2>=<3>"main-nav"</3><4>&gt;</4><5>&lt;a</5> <6>href</6>=<7>"/#latest"</7><8>&gt;</8>Latest<9>&lt;/a</9><10>&gt;</10><11>&lt;a</11> <12>href</12>=<13>"/posts/categories/devlog"</13><14>&gt;</14>Devlog<15>&lt;/a</15><16>&gt;</16><17>&lt;a</17> <18>href</18>=<19>"/posts/categories/studio"</19><20>&gt;</20>Studio<21>&lt;/a</21><22>&gt;</22><23>&lt;a</23> <24>href</24>=<25>"/games"</25><26>&gt;</26>Games<27>&lt;/a</27><28>&gt;</28><29>&lt;a</29> <30>href</30>=<31>"/story"</31><32>&gt;</32>Story<33>&lt;/a</33><34>&gt;</34><35>&lt;a</35> <36>href</36>=<37>"/studio"</37><38>&gt;</38>Artache<39>&lt;/a</39><40>&gt;</40><41>&lt;/nav</41><42>&gt;</42><43>&lt;div</43> <44>class</44>=<45>"hud"</45><46>&gt;</46><47>&lt;button</47> <48>class</48>=<49>"hud-btn"</49> <50>id</50>=<51>"search-btn"</51> <52>type</52>=<53>"button"</53> <54>aria-label</54>=<55>"Search everything"</55> <56>title</56>=<57>"Search articles, worlds and tools (/)"</57><58>&gt;</58><59>&lt;svg</59> <60>viewBox</60>=<61>"# # # #"</61> <62>aria-hidden</62>=<63>"true"</63> <64>fill</64>=<65>"none"</65> <66>stroke</66>=<67>"currentColor"</67> <68>stroke-width</68>=<69>"#"</69> <70>stroke-linecap</70>=<71>"round"</71><72>&gt;</72><73>&lt;circle</73> <74>cx</74>=<75>"#"</75> <76>cy</76>=<77>"#"</77> <78>r</78>=<79>"#"</79><80>/&gt;</80><81>&lt;path</81> <82>d</82>=<83>"M# #l-#-#"</83><84>/&gt;</84><85>&lt;/svg</85><86>&gt;</86><87>&lt;kbd</87><88>&gt;</88>/<89>&lt;/kbd</89><90>&gt;</90><91>&lt;/button</91><92>&gt;</92><93>&lt;button</93> <94>class</94>=<95>"world-chip"</95> <96>id</96>=<97>"world-chip"</97> <98>type</98>=<99>"button"</99> <100>aria-haspopup</100>=<101>"dialog"</101> <102>aria-expanded</102>=<103>"false"</103><104>&gt;</104><105>&lt;svg</105> <106>class</106>=<107>"wc-globe wc-rose"</107> <108>viewBox</108>=<109>"# # # #"</109> <110>aria-hidden</110>=<111>"true"</111><112>&gt;</112><113>&lt;circle</113> <114>cx</114>=<115>"#"</115> <116>cy</116>=<117>"#"</117> <118>r</118>=<119>"#"</119> <120>fill</120>=<121>"none"</121> <122>stroke</122>=<123>"currentColor"</123> <124>stroke-width</124>=<125>"#"</125> <126>opacity</126>=<127>".#"</127><128>/&gt;</128><129>&lt;path</129> <130>d</130>=<131>"M# #l# # # #-# #-# #-#-#-#-# #-#z"</131> <132>fill</132>=<133>"currentColor"</133> <134>opacity</134>=<135>".#"</135> <136>transform</136>=<137>"rotate(# # #)"</137><138>/&gt;</138><139>&lt;g</139> <140>class</140>=<141>"needle"</141><142>&gt;</142><143>&lt;path</143> <144>d</144>=<145>"M# #l# # # #-# #-# #-#-#-#-# #-#z"</145> <146>fill</146>=<147>"currentColor"</147><148>/&gt;</148><149>&lt;path</149> <150>d</150>=<151>"M# #l# #L# #l-#-#z"</151> <152>fill</152>=<153>"#d#a"</153><154>/&gt;</154><155>&lt;/g</155><156>&gt;</156><157>&lt;circle</157> <158>cx</158>=<159>"#"</159> <160>cy</160>=<161>"#"</161> <162>r</162>=<163>"#"</163> <164>fill</164>=<165>"#fffaf#"</165><166>/&gt;</166><167>&lt;/svg</167><168>&gt;</168><169>&lt;span</169> <170>class</170>=<171>"wc-name"</171><172>&gt;</172>Travel<173>&lt;/span</173><174>&gt;</174><175>&lt;/button</175><176>&gt;</176><177>&lt;button</177> <178>class</178>=<179>"slot"</179> <180>id</180>=<181>"slot"</181> <182>type</182>=<183>"button"</183> <184>aria-label</184>=<185>"Put <186>Ache</186> to sleep"</185> <187>title</187>=<188>"<189>Ache</189>'s bed"</188><190>&gt;</190><191>&lt;svg</191> <192>viewBox</192>=<193>"# # # #"</193> <194>aria-hidden</194>=<195>"true"</195><196>&gt;</196><197>&lt;path</197> <198>d</198>=<199>"M# #l# #L# #l-# #L# #l-#-#L# #l#-#z"</199><200>/&gt;</200><201>&lt;path</201> <202>class</202>=<203>"lid"</203> <204>d</204>=<205>"M# #q# # # #"</205><206>/&gt;</206><207>&lt;/svg</207><208>&gt;</208><209>&lt;span</209> <210>class</210>=<211>"zz"</211><212>&gt;</212>z<213>&lt;/span</213><214>&gt;</214><215>&lt;/button</215><216>&gt;</216><217>&lt;details</217> <218>class</218>=<219>"tweaks"</219><220>&gt;</220><221>&lt;summary</221> <222>aria-label</222>=<223>"Page settings"</223> <224>title</224>=<225>"Season and motion"</225><226>&gt;</226><227>&lt;svg</227> <228>viewBox</228>=<229>"# # # #"</229> <230>aria-hidden</230>=<231>"true"</231> <232>fill</232>=<233>"none"</233> <234>stroke</234>=<235>"currentColor"</235> <236>stroke-width</236>=<237>"#"</237> <238>stroke-linecap</238>=<239>"round"</239><240>&gt;</240><241>&lt;path</241> <242>d</242>=<243>"M# #h#M# #h#M# #h#M# #h#"</243><244>/&gt;</244><245>&lt;circle</245> <246>cx</246>=<247>"#"</247> <248>cy</248>=<249>"#"</249> <250>r</250>=<251>"#"</251><252>/&gt;</252><253>&lt;circle</253> <254>cx</254>=<255>"#"</255> <256>cy</256>=<257>"#"</257> <258>r</258>=<259>"#"</259><260>/&gt;</260><261>&lt;/svg</261><262>&gt;</262><263>&lt;/summary</263><264>&gt;</264><265>&lt;div</265> <266>class</266>=<267>"tweaks-pop"</267><268>&gt;</268><269>&lt;button</269> <270>class</270>=<271>"skin"</271> <272>id</272>=<273>"skin"</273> <274>type</274>=<275>"button"</275><276>&gt;</276>Skin<277>&lt;/button</277><278>&gt;</278><279>&lt;button</279> <280>class</280>=<281>"skin"</281> <282>id</282>=<283>"motion"</283> <284>type</284>=<285>"button"</285><286>&gt;</286><287>Motion</287>: Auto<288>&lt;/button</288><289>&gt;</289><290>&lt;small</290><291>&gt;</291>Looks show in the TZERØ hub. Game worlds bring their own weather.<292>&lt;/small</292><293>&gt;</293><294>&lt;/div</294><295>&gt;</295><296>&lt;/details</296><297>&gt;</297><298>&lt;/div</298><299>&gt;</299>
+## 169
+<1>#</1><2><3>&lt;!-- The ♪ Sound button turns on my voice: one blip per letter, played live by your browser. No files. --&gt;</3></2>
+## 170
+<1>&lt;h#</1> <2>class</2>=<3>"sr"</3><4>&gt;</4>Redache, the critter who lives in the source code<5>&lt;/h#</5><6>&gt;</6>
+## 171
+<1>#</1><2> <3>&lt;!-- ── # · window ─────────────────────────────────────── --&gt;</3></2>
+## 172
+<1>#</1><2><3> This is the window you are looking at. Yes, this one. It shows this file.</3></2>
+## 173
+<1>#</1><2><3> Including this comment. Which is about the window. Which shows this comment.</3></2>
+## 174
+<1>#</1><2><3> Do not think about it too long. I tried. I had to lie down.</3></2>
+## 175
+<1>&lt;div</1> <2>class</2>=<3>"ide-status"</3><4>&gt;</4><5>&lt;span</5> <6>class</6>=<7>"br"</7><8>&gt;</8>⎇ main<9>&lt;/span</9><10>&gt;</10><11>&lt;span</11> <12>id</12>=<13>"st-ache"</13><14>&gt;</14><15>Ache</15>: awake<16>&lt;/span</16><17>&gt;</17><18>&lt;span</18> <19>id</19>=<20>"st-blame"</20> <21>class</21>=<22>"blame"</22><23>&gt;</23><24>&lt;/span</24><25>&gt;</25><26>&lt;span</26> <27>class</27>=<28>"sp"</28><29>&gt;</29><30>&lt;/span</30><31>&gt;</31><32>&lt;span</32> <33>id</33>=<34>"st-ln"</34><35>&gt;</35>Ln <36>#</36><37>&lt;/span</37><38>&gt;</38><39>&lt;span</39> <40>id</40>=<41>"st-lang"</41><42>&gt;</42>HTML<43>&lt;/span</43><44>&gt;</44><45>&lt;span</45><46>&gt;</46>UTF-<47>#</47><48>&lt;/span</48><49>&gt;</49><50>&lt;span</50> <51>id</51>=<52>"st-skin"</52><53>&gt;</53>Summer<54>&lt;/span</54><55>&gt;</55><56>&lt;/div</56><57>&gt;</57>
+## 176
+<1>&lt;div</1><2>&gt;</2><3>&lt;a</3> <4>href</4>=<5>"/story"</5><6>&gt;</6>Our story<7>&lt;/a</7><8>&gt;</8> · <9>&lt;a</9> <10>href</10>=<11>"/studio"</11><12>&gt;</12>Meet the studio<13>&lt;/a</13><14>&gt;</14> · <15>&lt;a</15> <16>href</16>=<17>"/redache"</17><18>&gt;</18>Where Ache lives<19>&lt;/a</19><20>&gt;</20> · <21>&lt;a</21> <22>href</22>=<23>"/posts"</23><24>&gt;</24>All posts<25>&lt;/a</25><26>&gt;</26> · <27>&lt;a</27> <28>href</28>=<29>"/games"</29><30>&gt;</30>Games<31>&lt;/a</31><32>&gt;</32> · <33>&lt;a</33> <34>href</34>=<35>"/next-gen"</35><36>&gt;</36>Next-gen<37>&lt;/a</37><38>&gt;</38> · <39>&lt;a</39> <40>href</40>=<41>"/partners"</41><42>&gt;</42>Work with us<43>&lt;/a</43><44>&gt;</44> · <45>&lt;a</45> <46>href</46>=<47>"/timeline"</47><48>&gt;</48>Timeline<49>&lt;/a</49><50>&gt;</50> · <51>&lt;a</51> <52>href</52>=<53>"/posts/categories/archive"</53><54>&gt;</54>Archive<55>&lt;/a</55><56>&gt;</56><57>&lt;br</57><58>&gt;</58><59>&lt;a</59> <60>href</60>=<61>"https://www.youtube.com/channel/UCbpaVOsE#ORCj_NWuNYx#mg"</61> <62>target</62>=<63>"_blank"</63> <64>rel</64>=<65>"noopener"</65><66>&gt;</66>YouTube<67>&lt;/a</67><68>&gt;</68> · <69>&lt;a</69> <70>href</70>=<71>"https://ko-fi.com/neroatlas"</71> <72>target</72>=<73>"_blank"</73> <74>rel</74>=<75>"noopener"</75><76>&gt;</76>Ko-fi<77>&lt;/a</77><78>&gt;</78><79>&lt;br</79><80>&gt;</80>TZERØ is a publication of Artache Creative Studio, <81>#</81><82>&lt;/div</82><83>&gt;</83>
+## 177
+<1>#</1><2><3>&lt;!-- ── # · visit ────────────────────────────────────────── --&gt;</3></2>
+## 178
+<1>#</1><2><3> How to visit me on the front side:</3></2>
+## 179
+<1>#</1><2><3> #. Click me to catch me. I will pretend to mind.</3></2>
+## 180
+<1>#</1><2><3> #. Pick something from my menu. Ask for a secret.</3></2>
+## 181
+<1>#</1><2><3> #. Click the star in the header to put me to bed.</3></2>
+## 182
+<1>#</1><2><3> #. Stake me somewhere if you must. I will sulk.</3></2>
+## 183
+<1>#</1><2><3> Below: scene.js is me, wix.js reads the news, redache.js draws this window.</3></2>
+## 184
+<1>#</1><2><3> Now close this file. Or stay. I don't mind. I mind a little.</3></2>
+## 185
+<1>⎇ main</1><2>Ache: asleep · sad</2><3/><4/><5>Ln #</5><6>HTML</6><7>UTF-#</7><8>Thread</8>

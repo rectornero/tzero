@@ -1,0 +1,18 @@
+## title
+Guida al personaggio: Gengchen | Aether Gazer
+## ache.title
+Una guida a un personaggio può essere una lista della spesa silenziosa
+## ache.note
+Qui Gengchen ha un'intera videoguida tutta per sé. Guide così possono far sembrare un personaggio il pezzo mancante della tua squadra, ed è quella sensazione a rendere difficile saltare un banner. Imparare un kit va bene. Volerla perché un video l'ha fatta sembrare indispensabile è la parte che tengo d'occhio.
+## ache.watch.0
+un personaggio presentato come indispensabile
+## ache.watch.1
+il banner dietro la guida
+## ache.tip
+Guarda le guide dei personaggi che hai già; per gli altri, aspetta un giorno prima ancora di aprire il banner.
+## ache.lines.0
+conoscere un kit non è aver bisogno del kit
+## ache.lines.1
+le guide sono divertenti. i banner non sono tuoi amici
+## ache.lines.2
+ce l'hai già? benissimo. se no, respira

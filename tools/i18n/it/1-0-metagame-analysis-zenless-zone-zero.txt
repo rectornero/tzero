@@ -1,0 +1,28 @@
+## title
+Analisi del metagame della 1.0 | Zenless Zone Zero
+## excerpt
+Questa guida ti aiuterà a costruire il tuo account qualunque sia la tua fortuna al gacha, per goderti il meglio di questo gioco da qualunque situazione tu parta!
+## ache.title
+“Qualunque sia la tua fortuna” vuol dire che comanda ancora la fortuna
+## ache.note
+Primo giorno di Zenless Zone Zero, e Nero promette già di aiutarti a costruire l'account “qualunque sia la tua fortuna al gacha”. È gentile, e ammette anche il problema di fondo: il gioco gira sulla fortuna, e al lancio c'è già un meta da rincorrere. Iniziare un gioco nuovo non dovrebbe farti sentire indietro.
+## ache.watch.0
+un meta il giorno del lancio
+## ache.watch.1
+la fortuna come fondamenta
+## ache.watch.2
+“costruisci il tuo account” come compito
+## ache.tip
+In un gioco nuovo, prima gioca e poi leggi il meta. Essere nuovi non vuol dire essere in ritardo.
+## ache.lines.0
+primo giorno e ci sono già i compiti
+## ache.lines.1
+la sfortuna è il gioco che funziona come progettato
+## ache.lines.2
+puoi anche solo… giocarci
+## ng.stamp.label
+Scritto per la versione 1.0
+## ng.stamp.text
+(luglio 2024). Il gioco da allora è cambiato: leggilo come una fotografia del suo tempo.
+## b3
+<1>Questa guida ti aiuterà a costruire il tuo account qualunque sia la tua fortuna al gacha, per goderti il meglio di questo gioco da qualunque situazione tu parta!</1>

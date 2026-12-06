@@ -99,7 +99,7 @@ window.WIX = (() => {
       const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
       const seen = new Set(fresh.map(p => p.slug));
       return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).sort(byDate);
-    });
+    }).then(list => window.TZI18N ? TZI18N.cards(list) : list);
     return ownCards;
   }
 

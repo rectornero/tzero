@@ -1,0 +1,124 @@
+## 1
+L'album di Ache
+## 2
+Adesivi che <1>ti guadagni</1>
+## 3
+L'album
+## 4
+Lettura
+## 6
+<1>?</1><2>Leggi un articolo fino alla fine. Uno qualsiasi.</2>
+## 10
+<1>?</1><2>Leggi un Devlog fino alla fine. È lì che nascono i giochi.</2>
+## 12
+<1>?</1><2>Leggi fino alla fine uno dei vecchi articoli degli anni dei gacha. Hanno una nota in cima.</2>
+## 13
+Esplorare il diario
+## 18
+<1>?</1><2>Segui la storia fino all'ultimo punto di salvataggio.</2>
+## 20
+<1>?</1><2>Leggi la pagina dello studio fino alla fine. È lì che si spiega il nome.</2>
+## 22
+<1>?</1><2>Leggi la Dichiarazione di condotta fino in fondo. Nessuno legge fino in fondo.</2>
+## 24
+<1>?</1><2>Leggi il nostro impegno next-gen fino alla fine.</2>
+## 25
+I dispetti di Ache
+## 27
+<1>?</1><2>Fammi uscire, poi acchiappami. Se ci riesci. Clicca la mia stella.</2>
+## 29
+<1>?</1><2>Il mio letto è la stella nell'intestazione. Rimboccami le coperte.</2>
+## 31
+<1>?</1><2>Acchiappami e chiedimi di restare da qualche parte. Lo odierò.</2>
+## 33
+<1>?</1><2>Acchiappami e offrimi qualcosa di carino. Mi piacciono le cose carine.</2>
+## 35
+<1>?</1><2>Acchiappami e chiedimi un segreto.</2>
+## 37
+<1>?</1><2>Acchiappami e sfidami. Poi vinci.</2>
+## 39
+<1>?</1><2>Battimi alla difficoltà più alta. Quella con il libro.</2>
+## 41
+<1>?</1><2>Perdi uno scontro contro di me. Con orgoglio.</2>
+## 42
+Angoli strani
+## 44
+<1>?</1><2>Dove abito c'è un terminale. Chiedigli un segreto.</2>
+## 46
+<1>?</1><2>Dove abito, prova a cancellarmi. Dai. Provaci.</2>
+## 48
+<1>?</1><2>Cambio vestiti con le stagioni. Fammeli cambiare. Il pulsante Skin.</2>
+## 50
+<1>?</1><2>Un vecchio codice da sala giochi funziona ancora qui. Su, su…</2>
+## 51
+L'ultima pagina
+## 52
+<1>Ogni spazio vuoto dice come ottenerlo. Clicca un adesivo e Ache te ne parla.</1>
+## 53
+Regole della casa
+## 54
+Qui dentro non c'è nessun orologio
+## 55
+Ogni adesivo si ottiene leggendo, esplorando o giocando. Niente da cercare nelle pagine.
+## 56
+Niente timer, niente dailies, niente serie, niente premi di login. Niente scade.
+## 57
+Niente drop casuali e niente doppioni: sai sempre cosa fa ottenere cosa.
+## 58
+Ogni spazio vuoto ti dice come ottenerlo, e a che punto sei.
+## 59
+È così che Artache vuole che funzionino i giochi: ricompense dal gioco, un tempo che resta tuo.
+## 60
+Il tuo salvataggio
+## 61
+Cosa ricorda questo browser
+## 62
+Nessun account. Il tuo salvataggio vive solo in questo browser e non viene mai inviato da nessuna parte. Ricorda gli articoli che hai finito, dove ti sei fermato e i tuoi adesivi, così Ache può salutarti quando torni.
+## 63
+Salvataggio iniziato
+## 64
+Visite
+## 65
+Articoli finiti
+## 66
+Pagine viste
+## 67
+Adesivi
+## 68
+Articoli che hai finito
+## 69
+Ancora nessuno. Leggine uno fino alla fine e comparirà qui (e Ache avrà un adesivo per te).
+## 70
+Codice di salvataggio
+## 71
+Porta il tuo salvataggio in un altro browser: copia il codice qui, incollalo là.
+## 72
+Copia il mio codice di salvataggio
+## 73
+Carica questo codice
+## 74
+Ricomincia da capo
+## 75
+Cancella il salvataggio in questo browser: articoli, adesivi, tutto. Ache farà finta di non conoscerti.
+## 76
+Cancella il mio salvataggio
+## 77
+L'album di Ache · TZERØ
+## 78
+# adesivi, e nessuno è nascosto in una pagina. Li ottieni leggendo gli articoli fino alla fine, girando per le stanze del diario e giocando con me. Ognuno resta attaccato qui per sempre. Li commenterò uno per uno. Ovviamente.
+## 79
+su # ottenuti
+## 80
+<1>?</1><2>Leggi cinque articoli fino alla fine. Nessuna fretta. Non scadono.</2><3><4># / #</4></3>
+## 81
+<1>?</1><2>Leggi dieci articoli fino alla fine. Farò una foto.</2><3><4># / #</4></3>
+## 82
+<1>?</1><2>Passa per tutte le stanze del menu: Giochi, Storia, lo studio e tutti gli articoli.</2><3><4># / #</4></3>
+## 83
+<1>?</1><2>Apri le stanze di tre giochi diversi nella pagina Giochi.</2><3><4># / #</4></3>
+## 84
+<1>?</1><2>Apri gli elenchi Devlog, Studio e Archivio. Tutti e tre.</2><3><4># / #</4></3>
+## 85
+C'è un altro adesivo. Compare qui quando hai trovato gli altri #. Ne mancano #. Nessuna fretta. Davvero.
+## 87
+L'album di adesivi di Ache: # adesivi che ottieni leggendo ed esplorando TZERØ. Niente timer, niente dailies, niente drop casuali. Il tuo salvataggio resta nel tuo browser.

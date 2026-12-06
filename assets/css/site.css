@@ -232,3 +232,9 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
 .gpt-slot .slot-id{font:11px "Geist Mono",ui-monospace,monospace;opacity:.6}
 /* a filled slot: the GPT picture takes the slot's place and shape (1 Dec 2026) */
 .gpt-filled{margin:0}.gpt-filled img{display:block;width:100%;height:auto;aspect-ratio:var(--slot-ratio,auto);object-fit:cover;border-radius:14px}
+
+/* Italian mode (lang.js, i18n.js): the page waits a moment for its Italian text, never more than 1.5 s */
+html.tz-it-wait body{opacity:0;animation:tz-it-show 0s 1.5s forwards}
+@keyframes tz-it-show{to{opacity:1}}
+.lang-btn{font-weight:600;letter-spacing:.06em;min-width:34px;justify-content:center}
+.i18n-note{margin:0 0 18px;padding:10px 14px;border-radius:10px;background:#fff4d6;color:#3b2a00;font-size:15px;line-height:1.5}

@@ -1,0 +1,28 @@
+## title
+Analisi della patch Freezing Rush! | Pokémon Unite
+## excerpt
+Seguitemi mentre analizzo le ultime note della patch Freezing Rush di Pokémon Unite! Parleremo del discusso arrivo di Darkrai, dei buff a Ninetales e Machamp, dei nerf a Charizard e di come cambiano Armarouge e altri Pokémon. Scoprite quali Pokémon hanno avuto i cambiamenti migliori e peggiori con questo aggiornamento. Restate sintonizzati per i prossimi video di gameplay!
+## ache.title
+I nerf ti fanno venire voglia della prossima novità luccicante
+## ache.note
+Qui si analizza la patch Freezing Rush: un discusso arrivo di Darkrai, buff a Ninetales e Machamp, e nerf a Charizard. Patch così ti dicono in silenzio che il tuo preferito è peggiorato e che il nuovo arrivato è la soluzione. Quel prurito è proprio lo scopo di una nuova uscita.
+## ache.watch.0
+un nerf al tuo preferito
+## ache.watch.1
+una nuova uscita come rimedio
+## ache.tip
+Se il tuo main è stato nerfato, continua a giocarlo per una settimana prima di cambiare. La maggior parte dei nerf sembra peggio di quello che è.
+## ache.lines.0
+nerfato non vuol dire inutile
+## ache.lines.1
+nuovo Pokémon, stesso te. vai benissimo
+## ache.lines.2
+Darkrai può aspettare
+## ng.then.title
+Un gioco che ho amato, e che ho visto finire
+## ng.then.body
+Pokémon UNITE è il gioco di cui ho scritto di più, dal rango Master al giorno in cui ha annunciato la sua fine. Ho amato le partite, la community e i miei main.\n\nI post qui mostrano anche l'altro lato: biglietti che scadono, conti con le gemme, gacha delle skin, le mie monete sparite dopo una pausa. Erano scelte, non necessità. Un UNITE next-gen avrebbe tenuto tutto ciò che amavo e lasciato che ciò che avevo guadagnato restasse mio.
+## ng.stamp.label
+Scritto a ottobre 2024
+## b2
+<1>Seguitemi mentre analizzo le ultime note della patch Freezing Rush di Pokémon Unite! Parleremo del discusso arrivo di Darkrai, dei buff a Ninetales e Machamp, dei nerf a Charizard e di come cambiano Armarouge e altri Pokémon. Scoprite quali Pokémon hanno avuto i cambiamenti migliori e peggiori con questo aggiornamento. Restate sintonizzati per i prossimi video di gameplay! </1>

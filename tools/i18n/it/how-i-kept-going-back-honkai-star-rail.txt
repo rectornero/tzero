@@ -1,0 +1,24 @@
+## title
+Come continuavo a tornarci | Honkai: Star Rail
+## excerpt
+La mia esperienza con Star Rail finora, e cosa penso del gioco! La storia di Satoshi Tajiri:
+## ache.title
+Continuavi a tornarci? Dice molto del gioco. In tutti e due i sensi
+## ache.note
+Il titolo dice tutto: continuava a tornare su Star Rail. Quel richiamo non è mancanza di forza di volontà. È esattamente ciò per cui sono costruiti dailies, eventi e nuovi banner. Accorgersene, come fa questo titolo senza volerlo, è il primo passo per uscirne.
+## ache.watch.0
+la voglia di tornare dopo una pausa
+## ache.watch.1
+nuovi banner a tempo per farti tornare
+## ache.tip
+Se continui a tornare su qualcosa che volevi lasciare, parlane con qualcuno di cui ti fidi. Aiuta più di quanto pensi.
+## ache.lines.0
+“continuavo a tornarci.” l'ha detto lui, non io
+## ache.lines.1
+tornare non è debolezza. è l'amo
+## ache.lines.2
+...alla fine ha smesso di tornarci. che orgoglio
+## b2
+<1>La mia esperienza con Star Rail finora, e cosa penso del gioco!</1>
+## b4
+<1>La storia di Satoshi Tajiri:</1>

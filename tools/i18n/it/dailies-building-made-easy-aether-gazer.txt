@@ -1,0 +1,26 @@
+## title
+Dailies e build facili | Aether Gazer
+## excerpt
+Seguitemi mentre vi spiego come ottimizzare la vostra routine quotidiana in Aether Gazer. Istruzioni passo passo per riscattare i pacchetti di stamina, completare Sigil Spirit Capture e le supply run, e affrontare il Joint Defense Agreement. Consigli su formazioni efficienti e sui compiti giornalieri essenziali per massimizzare le ricompense e migliorare le build dei personaggi. Dal far salire di livello i personaggi alla gestione di sigilli e functor, questa guida copre tutto ciò che serve per giocare ad Aether Gazer in modo efficiente in...
+## ache.title
+Cinque minuti al giorno, tutti i giorni, per sempre
+## ache.note
+Una routine di cinque minuti su Aether Gazer: pacchetti di stamina, Sigil Spirit Capture, supply run, il Joint Defense Agreement. Cinque minuti sembrano pochi, ed è proprio questo il punto. Le dailies sono un obbligo fatto sembrare minuscolo perché diventi un'abitudine, e l'abitudine è ciò che ti riporta ai banner. Saltare un giorno è permesso.
+## ache.watch.0
+dailies vendute come “solo cinque minuti”
+## ache.watch.1
+pacchetti di stamina che ti assillano per essere usati
+## ache.watch.2
+una routine che ti fa continuare a tornare
+## ache.tip
+Salta apposta le dailies un giorno a settimana. Se senza di esse il gioco sembra un obbligo, prendine nota.
+## ache.lines.0
+cinque minuti al giorno sono un'abitudine, non un hobby
+## ache.lines.1
+salta un giorno. il gioco non piangerà. io forse sì
+## ache.lines.2
+le faccende sono per il bucato
+## ng.stamp.label
+Scritto a dicembre 2024
+## b1
+\n<1>Seguitemi mentre vi spiego come ottimizzare la vostra routine quotidiana in Aether Gazer. Istruzioni passo passo per riscattare i pacchetti di stamina, completare Sigil Spirit Capture e le supply run, e affrontare il Joint Defense Agreement. Consigli su formazioni efficienti e sui compiti giornalieri essenziali per massimizzare le ricompense e migliorare le build dei personaggi. Dal far salire di livello i personaggi alla gestione di sigilli e functor, questa guida copre tutto ciò che serve per giocare ad Aether Gazer in modo efficiente in soli cinque minuti al giorno.</1>
