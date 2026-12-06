@@ -1,0 +1,24 @@
+## title
+Guida definitiva: Memory Traces | Ash Echoes
+## excerpt
+Nel secondo episodio della guida definitiva ad Ash Echoes approfondisco le meccaniche delle Memory Traces e delle Team Tactical Engraving. Scopri come usare le Memory Traces come strumenti per creare potenti equipaggiamenti di squadra chiamati Team Tactical Engravings, che definiscono l’efficacia della tua squadra sul campo.
+## ache.title
+Un sistema di equipaggiamento così profondo da diventare un secondo lavoro
+## ache.note
+L’episodio due spiega le Memory Traces e come creano le Team Tactical Engravings, con rarità, statistiche e abilità impilate sopra. Nero lo definisce ‘complesso ma intrigante’, ed è proprio quello l’amo: la complessità sembra profondità, così il grind sembra apprendimento. L’equipaggiamento non è mai davvero finito.
+## ache.watch.0
+rarità sopra la rarità
+## ache.watch.1
+complessità che sembra profondità
+## ache.watch.2
+crafting mai ‘finito’
+## ache.tip
+Impara abbastanza per superare ciò che ti diverte, poi fermati. Un equipaggiamento ‘abbastanza buono’ è un finale perfettamente valido.
+## ache.lines.0
+memory traces? io traccio i miei pisolini
+## ache.lines.1
+complesso non vuol dire divertente
+## ache.lines.2
+abbastanza buono è un tier vero
+## b2
+<1>Nel secondo episodio della guida definitiva ad Ash Echoes approfondisco le meccaniche delle Memory Traces e delle Team Tactical Engraving. Scopri come usare le Memory Traces come strumenti per creare potenti equipaggiamenti di squadra chiamati Team Tactical Engravings, che definiscono l’efficacia della tua squadra sul campo. Scopri le diverse rarità, statistiche e abilità legate alle Memory Traces e come migliorano il processo di creazione. Questo episodio offre una spiegazione dettagliata per aiutarti a padroneggiare questo sistema di equipaggiamento complesso ma intrigante. Lascia le tue domande nei commenti e sarò felice di rispondere. Restate sintonizzati per altri approfondimenti nel prossimo episodio!</1>
