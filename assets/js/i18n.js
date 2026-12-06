@@ -36,9 +36,9 @@
     if (!key) return null;
     let v = T.get(key);
     if (v == null && /\d/.test(key)) { const nums = key.match(NUM); const g = T.get(key.replace(NUM, '#')); if (g != null) { let i = 0; v = g.replace(/#/g, () => nums[i++] ?? '#') } }
-    if (v == null && plain) v = regexed(key);
+    if (v == null && plain) { v = regexed(key); if (v != null) { DATE.lastIndex = 0; v = v.replace(DATE, (m, d, mo) => d + ' ' + MONTHS[mo]) } } // dates inside a rule's text ("Studio · 6 Dec 2026 · 5 min")
+    if (v == null && plain) v = cut(key); // before dates: a cut excerpt with a date in it is still the excerpt
     if (v == null && plain && (DATE.test(key) || MY.test(key))) { DATE.lastIndex = 0; v = dated(key) }
-    if (v == null && plain) v = cut(key);
     DATE.lastIndex = 0;
     return v;
   }
@@ -46,7 +46,7 @@
   // Rebuild a block from its Italian, reusing its own inline elements for <n>…</n>
   function put(el, v) {
     const old = [...el.querySelectorAll('*')];
-    if (!old.length) { if (el.textContent !== v) el.textContent = unesc(v); return }
+    if (!old.length) { v = unesc(String(v).replace(/<\/?\d+\/?>/g, '')); if (el.textContent !== v) el.textContent = v; return }
     const frag = document.createDocumentFragment(), stack = [frag];
     const parts = String(v).split(/(<\/?\d+\/?>)/);
     for (const p of parts) {

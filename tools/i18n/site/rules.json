@@ -1,6 +1,7 @@
 {
  "skip": [
-  ".gm-sources ol"
+  ".gm-sources ol",
+  ".ide-code"
  ],
  "re": [
   [
@@ -144,6 +145,10 @@
    "$1, screenshot ufficiale"
   ],
   [
+   "^Written in (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (\\d{4})$",
+   "Scritto: ⟦$1 $2⟧"
+  ],
+  [
    "^Written in (.+)$",
    "Scritto a ⟦$1⟧"
   ],
@@ -162,6 +167,22 @@
   [
    "^(\\d+) of (\\d+)$",
    "$1 su $2"
+  ],
+  [
+   "^Ache: awake$",
+   "Ache: sveglio"
+  ],
+  [
+   "^Ache: asleep$",
+   "Ache: dorme"
+  ],
+  [
+   "^Ache: awake · sad$",
+   "Ache: sveglio · triste"
+  ],
+  [
+   "^Ache: asleep · sad$",
+   "Ache: dorme · triste"
   ]
  ]
 }
