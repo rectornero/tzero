@@ -492,3 +492,155 @@ Personaggi e armi distintive si raggiungono solo con la casualità a pagamento, 
 <1>Adesivo ottenuto · # su #</1><2>Tre stanze di giochi</2><3>Apri l’album →</3>
 ## 640
 Recensioni <1>#</1>
+## 650
+Letta sulla versione # 'Journey to the Sky', attiva dal #-#-#; la # è prevista per il #-#-# · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 651
+<1>OpenCritic · Media dei Top Critic</1><2>#</2>
+## 652
+<1/><2>€#</2><3>per Agente S-rank</3>
+## 653
+Gratis per iniziare. Agente S-rank desiderato: € # o circa # settimane di gioco gratuito.
+## 654
+Agenti S-rank e W-Engine arrivano solo da Signal Search casuali comprate con Polychrome/Monochrome; il canale Bangboo usa valuta guadagnata. Acquisti diretti: abiti, Inter-Knot Membership, battle pass. Norma classica. [#, #]
+## 655
+Ipotizzate le stesse fasce degli altri giochi HoYoverse, # + # Monochrome per $ # (non confermato per ZZZ nella nostra ricerca) = # Search da #, circa $ # l’una. Agente in evidenza: in media circa # Search = circa $ #, caso peggiore # = circa $ #; M# + W-Engine distintivo: in media circa # = circa $ #, caso peggiore circa # = circa $ # (C). [#, #]
+## 656
+#° anniversario (#, #-#-#): scelta gratuita di un Agente S-rank limitato (Jane, Soldier # - Anby, Hugo, Trigger, Lucia) CON il suo W-Engine distintivo, più # Polychrome e circa # Search; un S-rank gratuito era stato dato anche all’anniversario # (#). Search gratuite a regime per versione non misurate (C). [#, #]
+## 657
+#% base S-rank, #% consolidato; pity massima # (Agenti) e # (W-Engine); Agenti #/# con garanzia; tasso del W-Engine in evidenza #% (community, B); la pity passa tra banner dello stesso tipo. [#, #, #]
+## 658
+Storia permanente, la pity non scade mai; nessun programma di ritorno specifico per il # confermato (C). [#]
+## 659
+Stamina a carica di batteria con riserva per l’eccesso, giornaliere brevi (pochi minuti; stima, C), nessun dato confermato sugli sweep. [#]
+## 660
+Gli Agenti limitati tornano in modo irregolare (mediana non misurata, C); il selettore d’anniversario riporta un pool di vecchi Agenti limitati; gli eventi sono a tempo. [#]
+## 661
+Le modalità endgame a rotazione (Shiyu Defense, Deadly Assault) pagano Polychrome a ogni ciclo; power creep non misurato per il # (C). [#]
+## 662
+FTC contro Cognosphere (HoYoverse), annunciato il #-#-#: sanzione civile di $ #M; divieto di vendere loot box ai minori di # anni senza consenso dei genitori; divieto di travisare probabilità e prezzi; obbligo di mostrare le probabilità delle loot box e il cambio in soldi veri della valuta virtuale a più livelli; obbligo di offrire un acquisto diretto per le loot box vendute con valuta virtuale; rispetto del COPPA e cancellazione dei dati dei minori di #. Cognosphere ha definito le accuse 'inesatte'. Vale per gli USA. Data di registrazione dell’ordinanza in tribunale: non confermata nella nostra ricerca. [#, #, #, #]
+## 663
+ZZZ pubblica tassi e pity, e i suoi selettori d’anniversario sono i più generosi tra i giochi HoYoverse: nel # un S-rank limitato gratuito è arrivato con il suo W-Engine distintivo.
+## 664
+Gli aggiornamenti dei contenuti finiscono a dicembre #: questo è uno sguardo d’addio.
+## 669
+Letta sulla versione Global #.x; Versione #, l’ultimo aggiornamento dei contenuti, prevista per il #-#-# (in Cina la # è uscita il #-#-#) · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 670
+Gli aggiornamenti dei contenuti finiscono a dicembre #.
+## 671
+Finché Nero non lo valuta di persona, questa è la nostra stima da una sola fonte (Google Play): ogni punteggio portato su una scala da # a #, critica e giocatori come metà uguali, letti a mano a dic #. Non è il punteggio di nessun sito.
+## 672
+<1>Google Play · Voto degli utenti</1><2>#</2><3>Italia, tutti i dispositivi, #K valutazioni</3>
+## 673
+<1/><2>€#</2><3>per Modifier S-rank</3>
+## 674
+Gratis per iniziare. Modifier S-rank desiderato: € # o circa # settimane di gioco gratuito.
+## 675
+<1>Prezzo medio di un’unità completa</1><2>€#</2><3>intervallo da € # a € #</3>
+## 676
+<1>Prezzo di un’unità completa</1><2/><3>#</3><4>stima</4>
+## 677
+Valutato sul design monetizzato com’era fino al #-#-#. I Modifier (personaggi) arrivano dagli Scan (gacha) pagati con Shifted Stars; gli Shifting Flowers a pagamento si convertono #:# o comprano pacchetti di Scan. Acquisti diretti: abiti, pass mensile (circa # Shifted Stars + # Shifting Flowers in # giorni, secondo una guida di un rivenditore). I Functor non hanno banner limitati. Dal #-#-# non si può più ricaricare, quindi non si può comprare più nulla. [#, #, #]
+## 678
+Miglior prezzo normale all’ingrosso: # Shifting Flowers per USD # (guida di un rivenditore; non confermato nel gioco) = USD # per Flower. Costo per Scan non confermato; stima # Shifted Stars, coerente con le segnalazioni della community secondo cui circa # stelle gratuite al mese sono circa una pity da # (C) = circa USD # per Scan. In evidenza con Anchored Scan: in media circa # scan (#% con tetto a #, stima) = circa USD #; caso peggiore # = circa USD #. Con Precise Scan: in media circa #, caso peggiore # = circa USD # / #. Copia “completa”: limite dei doppioni non confermato; ipotizzando # copie, circa da # a # scan, circa da USD # a # (C). Ricariche chiuse il #-#-#. [#, #, #, #]
+## 679
+Stima della community (marzo #): circa # Shifted Stars gratuite al mese giocando in modo casual, circa # scan da # ciascuno, all’incirca una pity Precise da # al mese; circa # mesi per avere garantita un’unità in rate-up su un banner Anchored. Regalo d’addio dopo il #-#-#: # Precise Scan Voucher, Shinou-The Unawakened, un Ring of Oath e # Outfit Voucher. Cifra attuale a regime non confermata (C). [#, #, #]
+## 680
+<1>✓</1>Rimborso della valuta non usata (peso #)
+## 681
+Tasso base S-rank #% (guida #). Un A-rank ogni # scan. Precise Scan: S-rank garantito entro #, #% di probabilità che sia l’unità in rate-up, la sconfitta garantisce la successiva (caso peggiore #). Anchored Precise Scan: unità in rate-up garantita a #. Alcuni banner più recenti risultano con pity # e probabilità #/# (una sola fonte, in contrasto). Passaggio della pity e contatore nel gioco: non confermati. [#, #, #]
+## 682
+L’account e i contenuti esistenti restano giocabili dopo la fine degli aggiornamenti (raro nel genere); chi torna riceve il regalo d’addio e un’economia delle risorse adattata. Scelta della difficoltà: non confermata. [#, #, #]
+## 683
+Progressione basata sulla stamina con gioco automatico; Affinity e Proficiency si possono farmare in automatico senza stamina in Past Grudges #-# (FAQ della community); un pacchetto giornaliero dello shop dà # stamina. Minuti al giorno, eccesso e sweep: non confermati (C). L’aggiornamento 'By Your Side' cambierà l’acquisizione delle risorse per il gioco a lungo termine. [#, #, #]
+## 684
+Prima della fine dei contenuti, i rerun limitati non seguivano un calendario pubblicato (non confermato). Dal #-#-# non si aggiunge nulla di nuovo: lo sviluppatore dice che i server restano online e i contenuti esistenti restano giocabili, con un aggiornamento 'By Your Side' che adatta il gameplay degli eventi, le rotazioni degli Scan e le entrate di risorse per il gioco a lungo termine; Companion Server previsto fino a settembre #, da rivalutare intorno a marzo #, non garantito. [#, #, #, #]
+## 685
+Nuovi Modifier e ribilanciamenti hanno spostato il meta a ogni aggiornamento importante; una guida del # dice che la maggior parte dei vecchi S-rank ha ancora un posto nei primi completamenti o nelle squadre elementali; le tier list del # segnano alcune versioni vecchie come di nicchia. Dopo il #-#-# non c’è nuova potenza, quindi il creep si ferma (C). [#, #]
+## 686
+Ricariche e nuove registrazioni disattivate su tutte le piattaforme dal #-#-#, prima della fine dei contenuti. Rimborso di tutti gli Shifting Flowers non usati comprati dalla open beta: portale segnalato dal #-#-# al #-#-#, per i saldi registrati il #-#-#. Limiti di spesa o strumenti per i genitori durante il servizio live: non confermati. [#, #, #]
+## 687
+La sua chiusura rispetta i giocatori in modo insolito: la valuta pagata viene rimborsata, le ricariche si fermano prima della fine, e il gioco resta giocabile come Companion Server a lungo termine invece di sparire. Durante il servizio live il banner Anchored dava un’unità in rate-up garantita a # e le entrate gratuite erano generose per il genere.
+## 688
+I personaggi si raggiungevano solo con la casualità a pagamento, con un caso peggiore di # scan sulla via standard di rate-up, e la data di fine del Companion Server è un piano, non una promessa. Una versione offline o ospitabile in proprio e una data garantita chiuderebbero l’ultima lacuna nel diritto di tornare.
+## 689
+<1># articoli</1><2>#</2>
+## 692
+Letta sulla versione # 'Once Upon a Glitched Call', attiva dal #-#-# (fino al #-#-#) · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 693
+<1/><2>€#</2><3>per S-rank</3>
+## 694
+Gratis per iniziare. Personaggio S-rank desiderato: € # o circa # settimane di gioco gratuito.
+## 695
+Personaggi (board limitate e standard di Scarborough Fair), S-Class Arc (armi, Arc Research Program) e alcune skin si vendono tramite gacha, con il Riftcrystal a pagamento che si converte #:# in Annulith a # per estrazione. Le auto delle collaborazioni (Porsche # Spyder, v#; box con due auto nella v#) usano un box gacha da # caselle senza doppioni, quindi il costo ha un tetto di # estrazioni, ma l’auto resta un esito casuale a pagamento. Selettore S-Class standard gratuito al lancio. Norma classica, con più categorie casuali a pagamento della maggior parte dei giochi. [#, #, #, #, #, #]
+## 696
+Fasce ufficiali in USD non confermate. Stima: # Riftcrystal per USD # (senza bonus) = # estrazioni, USD # per estrazione; se vale un bonus come in Genshin (#), USD # (non confermato, C). Personaggio in evidenza: in media circa #-# estrazioni (soft pity #, stima) = circa USD #-#; caso peggiore # estrazioni (# Annulith) = USD #-#. Copia “completa”: numero massimo di doppioni non confermato; ipotizzando # copie + Arc distintivo, circa #-# estrazioni per i personaggi più l’Arc, all’incirca USD #-# (C). L’assenza del #/# dimezza il caso peggiore rispetto alla norma del genere. [#, #, #]
+## 697
+Estrazioni gratuite per versione di # giorni (stime delle guide, includono una tantum): v# circa #-# estrazioni limitate; v# circa # estrazioni in totale. Il lancio ha dato un selettore S-Class standard gratuito (uno su sei) e un secondo personaggio S-Class gratuito dopo i commenti al lancio. A regime circa #-# estrazioni gratuite al mese, quindi circa da # a # mesi di gioco gratuito garantiscono un personaggio in evidenza (# estrazioni). Cifra a regime non confermata (C). [#, #, #, #]
+## 699
+Board di personaggi limitate: niente #/#, ogni S-Class ottenuto è quello in evidenza; soft pity #, pity massima #; la pity passa tra le board limitate. Board degli Arc: S-Class Arc in evidenza garantito alla pity degli Arc, niente #/#, la pity passa (le cifre della community differiscono; Zeroluck indica #% S / #% A / #% B per estrazione). La pity delle skin si conserva solo per il rerun successivo di quella skin. Probabilità e pity del banner Porsche non sono state date nella diretta di presentazione; la struttura del box è stata pubblicata dopo. Un sito di fan indica pity # e un #/#, in contrasto con il resto. [#, #, #, #, #]
+## 700
+Città aperta con hobby e guida che non richiedono personaggi nuovi; la City Stamina settimanale fa sì che un giorno saltato non vada perso. Nessuna impostazione di difficoltà né programma per chi torna confermati (C). [#]
+## 701
+Character Pixels (stamina delle risorse): # ogni # minuti, # al giorno; il tetto si alza comprando un appartamento a Eden e migliorando i mobili nel gioco. La City Stamina per gli hobby di Hethereau si ricarica del tutto ogni lunedì (settimanale, non giornaliera). Reset giornalieri, settimanali e mensili. Minuti al giorno non confermati (C). [#, #]
+## 702
+Le board limitate sono brevi (fasi di circa # giorni). Il gioco ha sette mesi; nessuna politica ufficiale di rerun trovata, e nessuna fonte dice che i personaggi limitati entrino nel pool standard (non confermato). La pity delle skin si conserva solo per il rerun di quella skin. I contenuti degli eventi sono a tempo. [#, #, #]
+## 703
+Troppo presto per misurare: circa sette mesi e cinque versioni dal lancio del #-#-#. Nessuna prova dalla community di un endgame tarato contro le unità più vecchie (non confermato, C). [#, #]
+## 704
+Nessun limite di spesa specifico del gioco, strumento per i genitori o azione di un regolatore trovati (non confermato). Polemica separata sulle risorse fatte con IA a maggio # (non è una tutela sulla monetizzazione). [#]
+## 705
+Togliere il #/# e conservare la pity tra le board limitate rende prevedibile il prezzo di un personaggio desiderato, e i regali S-Class gratuiti al lancio hanno dato presto a ogni giocatore una vera scelta. La City Stamina settimanale invece che giornaliera è un orologio più leggero della norma del genere.
+## 706
+Star Rail è dove ho dato di più: due account, tier list, piani sui banner, e i # euro su The Herta che mi hanno fatto smettere. Non rimpiango le guide. Le persone le hanno trovate utili e io ho imparato come funziona questo design dall’interno.
+## 731
+Letta sulla versione # 'Now, Lay Laughter to All Stars', attiva dal #-#-# fino a circa il #-#-# · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 732
+Tutti i personaggi e i Coni di luce #-stelle arrivano da Warp casuali comprati con Giada Stellare/Frammenti Onirici. Acquisti diretti: abiti (es. abito di Hyacine # Frammenti Onirici, abito di Evanescia # Giada nel #), Express Supply Pass ($ #), battle pass Nameless Honor (Cono di luce #-stelle a scelta). Una fuga di notizie di maggio # su 'armi DLC' a pagamento che cambiano i kit non è confermata. Norma classica: la casualità a pagamento è il cuore. [#, #, #]
+## 733
+Miglior prezzo normale all’ingrosso: # + # Frammenti Onirici per $ # = # = # Warp da # ciascuno, circa $ # per Warp. Un #-stelle limitato in evidenza: in media circa # Warp (# x #) = circa $ #; caso peggiore # = circa $ #. Copia completa (E# = # copie + Cono di luce distintivo a #/#): in media circa # + # = # Warp = circa $ #; caso peggiore # + # = # Warp = circa $ #. Le medie sono un nostro calcolo (B). [#, #, #]
+## 734
+Entrate gratuite per versione di # giorni: circa #-# Warp limitati stimati per la # (circa # Giada + # Pass speciali nel modello di GamsGo, comprese ricompense una tantum e di endgame); a regime senza le una tantum è meno (giornaliere e settimanali da sole circa # Warp per versione). All’incirca # al mese partecipando a tutto, quindi un #-stelle in evidenza medio richiede poco più di un mese di gioco gratuito e una garanzia circa # mesi. Selettori #-stelle limitati gratuiti due volte nel #: Capodanno lunare (#, pool con Jing Yuan, Kafka, Imbibitor Lunae, Jingliu, Sparkle, Acheron, Aventurine) e il #° anniversario (#, Golden Companion Spirit, pool ampliato con Robin e Huohuo). [#, #, #, #]
+## 735
+Tassi pubblicati: #% base #-stelle sui Warp di personaggi e standard, #% sui Warp dei Coni di luce; pity massima # (personaggi) e # (Coni di luce); personaggi #/#, Coni di luce #/#, garanzia dopo una sconfitta; la pity passa tra banner dello stesso tipo; la cronologia nel gioco permette di contare la pity. La soft pity (circa all’estrazione # per i personaggi) non è pubblicata come curva. Nessuna protezione dalle sconfitte consecutive come il Capturing Radiance di Genshin (non confermato per il #). [#, #]
+## 736
+Storia principale permanente; la pity non scade mai; il Trailblaze Power di riserva ammorbidisce le pause brevi. Nessuna impostazione di difficoltà per la storia oltre ad alcune modalità evento. Esistono ricompense per chi torna (dettagli del # non confermati). Saltare una versione fa perdere i suoi eventi e i rerun limitati. [#]
+## 737
+Il Trailblaze Power arriva al massimo a # (alzato da #; # al lancio), # ogni # minuti, quindi # ore prima di traboccare, più un Trailblaze Power di riserva fino a # che conserva l’eccesso. Combattimento automatico, velocità #x e sweep multipli delle fasi dei materiali; l’allenamento giornaliero richiede circa # minuti (nostra stima, C). Restano i boss settimanali e le settimanali del Simulated Universe. [#, #]
+## 738
+I #-stelle limitati tornano in modo irregolare, spesso diversi insieme (rerun del #: Sparxie, Yao Guang, Acheron, Imbibitor Lunae, Jing Yuan); attesa mediana esatta non misurata (C). I selettori limitati gratuiti annuali riportano gratis un pool di unità più vecchie. Gli eventi limitati finiscono; alcuni abiti sono scontati solo a tempo, poi restano acquistabili. La storia principale resta permanente. [#, #, #]
+## 739
+Quattro modalità endgame a rotazione (Memory of Chaos, Pure Fiction, Apocalyptic Shadow, più Anomaly Arbitration dalla #.x) si rinnovano a ogni versione o mezza versione e pagano Giada Stellare; i bonus sono tarati sui Sentieri attuali. Stampa e community descrivono il power creep come la principale lamentela del #, citata nell’“ondata di abbandoni” di settembre #. Completare i contenuti vecchi resta facile, ma le ricompense migliori dell’endgame chiedono sempre più unità recenti. [#, #, #, #]
+## 740
+FTC contro Cognosphere (HoYoverse), annunciato il #-#-#: sanzione civile di $ #M; divieto di vendere loot box ai minori di # anni senza consenso dei genitori; divieto di travisare probabilità e prezzi; obbligo di mostrare le probabilità delle loot box e il cambio in soldi veri della valuta virtuale a più livelli; obbligo di offrire un acquisto diretto per le loot box vendute con valuta virtuale; rispetto del COPPA e cancellazione dei dati dei minori di #. Cognosphere ha definito le accuse 'inesatte'. Vale per gli USA. Data di registrazione dell’ordinanza in tribunale: non confermata nella nostra ricerca. Il caso FTC nomina Genshin Impact, ma l’ordinanza vincola la condotta di Cognosphere in generale (estensione ai titoli HoYoverse: nostra lettura, B). Nessun tetto di spesa per adulti trovato; disponibilità in Belgio/Paesi Bassi non confermata. [#, #, #, #]
+## 741
+Star Rail rispetta il tempo del giocatore meglio della maggior parte del suo genere (tetto di stamina alto, una riserva di #, combattimento automatico e sweep), pubblica tassi e pity massima, e ha dato due selettori #-stelle limitati gratuiti nel #.
+## 742
+Ogni #-stelle è ancora un’estrazione casuale a pagamento senza protezione dalle sconfitte sul #/#, e le ricompense dell’endgame sono tarate sulle unità più nuove; vie a prezzo fisso e un endgame che premi un roster ampio invece dell’ultimo Sentiero toglierebbero la pressione principale.
+## 747
+Letta sul ciclo del #° anniversario, Spiral of Destinies 'Frozen Path of Blood' (attivo dal #-#-#); evento attuale 'Sagas of Ice and Blood' (arco della Luccian Tundra) in calendario fino al #-#-#. Nessuna versione numerata trovata. · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 748
+<1>Steam · Recensioni degli utenti</1><2>Per lo più positive (#%)</2>
+## 749
+<1/><2>€#</2><3>per personaggio SSR</3>
+## 750
+Gratis per iniziare. Personaggio SSR desiderato: € # o circa # settimane di gioco gratuito.
+## 751
+I personaggi (e le armi Leggendarie) arrivano da banner casuali: Debut (unità nuova), Destined (due unità che tornano), Standard (Fateful Summon), banner delle armi. Le alternative ad acquisto diretto sono limitate: i doppioni diventano Memory Shard (# per doppione) da spendere in un negozio di Memory Crystal; una guida della community segnala un selettore SSR a pagamento da circa USD # con le unità del lancio; la carta mensile (USD #) e i pass sono acquisti fissi. Gran parte dello shop a pagamento si converte comunque in estrazioni casuali. [#, #, #]
+## 752
+Un’estrazione = # Hope Luxite. Leggendario atteso al #% fisso con pity # in circa # estrazioni; quello in evidenza al #% in media circa # estrazioni; caso peggiore #. Miglior prezzo normale all’ingrosso trovato: # Astral Gems per Rp# su un rivenditore indonesiano di forniture ufficiali (circa USD #); si ipotizza USD # per #, e il cambio da Astral Gem a Hope Luxite non è confermato (ipotizzato #:#). Stima: circa USD # a estrazione, quindi circa USD # in media e USD # nel caso peggiore per un’unità in evidenza. Copia “completa” (livello stelle massimo tramite frammenti) non confermata: non confermato, C. [#, #, #]
+## 753
+Stime della community sulle entrate gratuite a regime: da # a # estrazioni al mese (una guida circa #, altre da # a #); la carta mensile aggiunge circa # Luxite al mese (circa # multi da dieci) secondo un’analisi. Con circa # a # estrazioni gratuite al mese, la garanzia a # estrazioni richiede all’incirca da # a # mesi di gioco gratuito. Unità gratuite compaiono negli eventi (Ciri gratis per ogni giocatore che ha fatto l’accesso durante la collaborazione con The Witcher #, dal #-#-# al #-#-#). Carta mensile: # Hope Luxite subito più # al giorno per # giorni. [#, #, #, #]
+## 754
+Tassi mostrati nel gioco: personaggio Leggendario #%, arma Leggendaria #% (guide). Pity universale: un Leggendario entro l’estrazione # su qualsiasi banner. Banner in evidenza: l’unità in evidenza è garantita entro l’estrazione #; il contatore si azzera solo quando ottieni l’unità del banner e passa al banner in evidenza successivo. Tra i Leggendari, rate-up singolo #%, rate-up doppio #% (GameWith). Nessuna soft pity documentata. Le guide non concordano su alcuni dettagli (un post della community dice #), quindi B/C. [#, #, #, #]
+## 755
+#° anniversario (luglio #): chi è assente da più di # giorni riceve un’evocazione 'Vow of Reunion' al primo accesso e sceglie due eroi con un tasso aumentato; sono stati ampliati gli eventi di supporto alla crescita e le ricompense per nuovi giocatori e per chi torna. Gli archi narrativi (Spiral of Destinies) restano giocabili. Impostazioni di difficoltà: non confermate. [#, #]
+## 756
+Liste di compiti giornalieri e settimanali, fasi dei materiali limitate dalla stamina con sweep. Nessuna cifra di minuti al giorno con fonte: non confermato; stimati da # a # minuti al giorno (C). [#]
+## 757
+Le unità Debut sono limitate al lancio ma poi entrano nel pool Standard permanente e tornano nei banner Destined (a due unità); le guide dicono che il banner Standard contiene tutte le unità Leggendarie. Le unità delle collaborazioni sono l’eccezione: le unità di Delicious in Dungeon 'non saranno aggiunte al banner normale'; le unità di The Witcher # (Geralt, Yennefer, Triss, Ciri) erano disponibili solo fino al #-#-#. Attesa mediana per il rerun Destined di un’unità: non confermata. [#, #, #, #]
+## 758
+GdR tattico con versioni SP (alternative) delle unità (SP Inanna, ago #) e modalità evento roguelike / strategiche ('Hunt on the Frozen Plains', 'Corridor of Bitter Cold'). Nessuna misura con fonte su come l’endgame scala rispetto alle unità vecchie: non confermato, valutato a metà del genere (C). [#, #, #]
+## 759
+Tassi pubblicati nel gioco. Nessuna azione di regolatori, strumento di limite di spesa o informazione sulla disponibilità dove le loot box sono vietate trovati per questo titolo: non confermato, valutato alla norma. I risultati annuali # di XD dicono solo che il gioco 'continua a operare stabilmente', senza cifre di ricavo per il singolo gioco. [#]
+## 760
+Gran parte del valore pagato si trasforma ancora in estrazioni casuali con un caso peggiore di # estrazioni, e le unità delle collaborazioni spariscono per sempre quando la loro finestra si chiude; una via ad acquisto diretto per le unità desiderate e un percorso di ritorno per le unità collab lo migliorerebbero.
