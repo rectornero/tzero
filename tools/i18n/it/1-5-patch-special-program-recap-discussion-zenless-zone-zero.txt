@@ -1,0 +1,294 @@
+## title
+Riepilogo e discussione dello Special Program della patch 1.5 | Zenless Zone Zero
+## excerpt
+Discussione sulla patch! Guardatela prima o dopo l'articolo, come preferite! Ciao! Sono qui per riassumere tutto ciò che arriva nella patch 1.5 di Zenless Zone Zero! Queste informazioni non sono nel video, quindi leggetele prima di passare alla discussione, che includo qui sotto! Banner personaggio: Astra Yao Astra Yao: personaggio Support Ether della fazione "Stars of Lyra" Altri 4 stelle nel banner: Anby e Corin Informazioni sul meta Elemento: Ether Ruolo: Support...
+## ache.title
+"T0, a lungo termine": Astra Yao e le previsioni sui pull
+## ache.note
+Nero etichetta Astra Yao 'T0, a lungo termine' ed Evelyn 'T1 o T0, a medio termine', dice che Evelyn sostituisce Soldier 11, e stima Soldier a circa un terzo dei danni del nuovo DPS. Questo è il power creep messo nero su bianco: l'unità che hai costruito viene retrocessa sulla carta appena ne arriva una nuova. La tua Soldier 11 non è peggiorata. È la classifica che si è spostata.
+## ache.watch.0
+etichette 'T0' che decidono le tue priorità
+## ache.watch.1
+vecchie unità retrocesse da quelle nuove
+## ache.watch.2
+Mindscape e W-Engine come vendite aggiuntive
+## ache.tip
+I personaggi che hai costruito colpiscono forte come ieri. Se superano ciò che ti diverte, il nuovo banner è facoltativo.
+## ache.lines.0
+Soldier 11 sta bene. diteglielo da parte mia
+## ache.lines.1
+T0 oggi, T-qualcosa l'anno prossimo
+## ache.lines.2
+la classifica si è spostata. la tua squadra no
+## ng.stamp.label
+Scritto per la versione 1.5
+## ng.stamp.text
+(gennaio 2025). Il gioco da allora è cambiato; leggilo come un'istantanea del suo tempo.
+## b1.0
+Discussione sulla patch! Guardatela prima o dopo l'articolo, come preferite!
+## b3
+Ciao! Sono qui per riassumere tutto ciò che arriva nella patch 1.5 di Zenless Zone Zero! Queste informazioni non sono nel video, quindi leggetele prima di passare alla discussione, che includo qui sotto!
+## b5
+Banner personaggio: Astra Yao
+## b6.cap
+Astra Yao: personaggio Support Ether della fazione "Stars of Lyra"
+## b6.0
+Astra Yao: personaggio Support Ether della fazione "Stars of Lyra"
+## b7
+Altri 4 stelle nel banner: Anby e Corin
+## b9
+Informazioni sul meta
+## b10
+<1>Elemento:</1> Ether
+## b11
+<1>Ruolo:</1> Support
+## b12
+<1>Fazione:</1> Stars of Lyra
+## b13
+<1>Rilevanza prevista:</1> T0, a lungo termine
+## b16
+<1>Lyra sarà il support più generico del gioco</1>, inaugurando una nuova fazione che per ora include solo lei ed Evelyn. La fazione però non sarà così rilevante, perché Astra darà tutto ciò che una squadra può volere da un support.
+## b18
+Informazioni sul design
+## b19
+Se vi interessa solo l'efficacia della squadra, potete saltare questo capitolo! Se invece vi piace costruire squadre a tema, questo sottocapitolo fa per voi!
+## b21
+<1>Squadra Fuoco di Evelyn</1>: si inserisce perfettamente nel nuovo meta Fuoco con Evelyn, appena esce. Il problema di quella squadra è che Lighter è troppo caotico per lo stile della squadra, e rompe l'immersione. Tra le altre unità stun, Qingyi è probabilmente la migliore, perché ha una storia elegante, centrata sull'eleganza, e la sua arma si abbina bene a quella insolita che usa Evelyn.\n\n<2>Squadra Ice Anomaly di Miyabi / Squadra Ice di Harumasa</2>: si adatta alle squadre eleganti. Non vedo proprio questo personaggio nella squadra di Miyabi, quanto a design, che è più una fazione a tema giapponese centrata sull'eroe. Soukaku resta la più adatta al ruolo per lei, visto il background in comune.
+## b23
+<1>Squadra Victoria Housekeeping di Ellen</1>: sorprendentemente, Astra si adatta discretamente al portamento formale ed elegante del design di Victoria Housekeeping. Entrambe le fazioni curano l'estetica della propria attività come elemento centrale del loro ruolo in questo mondo: una riguarda il "servire", l'altra l'"esibirsi", ma ci sono molti collegamenti. Si adatta 
+## b25
+<1>Squadra di Zhu Yuan</1>: nella lore Zhu Yuan si abbina perfettamente a Qingyi. Astra non fa un buon lavoro, perché una cantante e una coppia del dipartimento di polizia non hanno nulla in comune quanto a tema. Non che Nicole si abbini molto meglio, però...
+## b27
+<1>Squadra di Jane Doe</1>: Jane ha l'atmosfera opposta quanto a eleganza e al modo di esprimerla, quindi, a livello di design, Astra non aiuta.
+## b28.cap
+Le stelle scintillanti di Astra brillano sul palco
+## b28.0
+Le stelle scintillanti di Astra brillano sul palco
+## b29
+Curiosamente, Astra potrebbe abbinarsi al meglio con il trio di giovani idol anticipato da Hoyoverse tempo fa, anche se il trio ha un'atmosfera molto più "street fantasy giapponese" rispetto ad Astra ed Evelyn, che sembrano venire dal mondo reale.
+## b31
+Banner personaggio: Evelyn Chevalier
+## b33
+Informazioni sul meta
+## b34.cap
+Evelyn: Attacker Fuoco delle Stars of Lyra
+## b34.0
+Evelyn: Attacker Fuoco delle Stars of Lyra
+## b35
+<1>Elemento:</1> Fuoco
+## b36
+<1>Ruolo:</1> Attacker
+## b37
+<1>Fazione:</1> Stars of Lyra
+## b38
+<1>Rilevanza prevista:</1> T1 o T0, a medio termine\n<2>Altri 4 stelle nel banner:</2> Anby e Corin
+## b40
+<1>Evelyn sostituirà Soldier 11 nel ruolo di DPS attacker per l'elemento fuoco</1>, abbinandosi bene alle stesse unità: Lighter e un buon support, come Astra o Lucy. Manterrà il ruolo finché non uscirà un nuovo Attacker Fuoco, il che succederà tra un bel po', se conosco abbastanza Hoyoverse!
+## b41
+Non è una priorità assoluta se hai già una Soldier 11 costruita, soprattutto se Soldier ha Mindscape o il W-Engine firma.
+## b42
+Va considerato che i danni di Soldier sono piuttosto bassi rispetto ai nuovi DPS del meta come Miyabi e perfino Jane: circa 1/3 secondo vecchi calcoli su Prydwen. Lighter probabilmente la migliora molto, ma mi aspetto che Evelyn M0 la superi nei danni di parecchio.
+## b43
+Puntare su un elemento del tutto nuovo in cui non hai lacune potrebbe comunque essere un investimento migliore per le future run di Shiyu Defense. Va detto che potresti passare dischi e squadra a Evelyn come facile miglioramento. Non è una decisione facile!
+## b45
+Informazioni sul design
+## b46.cap
+Evelyn combatte con eleganza con filo e lama.
+## b46.0
+Evelyn combatte con eleganza con filo e lama.
+## b47
+Come DPS principale, Evelyn "definisce" la sua squadra, quindi dobbiamo considerare i suoi possibili compagni. È un personaggio elegante del mondo dello spettacolo. Si abbina meglio con:
+## b48.0.0
+<1>Astra Yao</1>: la sua partner nella lore. Lavorano insieme, e sono pensate per stare nella stessa squadra. Se hai Astra, Evelyn ne trae moltissimo beneficio... dal punto di vista del design!
+## b48.1.0
+<1>Qingyi</1>: la sua lore è più elegante del suo lavoro attuale, e le sue arti marziali si abbinano abbastanza bene allo stile di Evelyn. La stunner da scegliere dal punto di vista del design.
+## b48.2.0
+<1>Lighter e Lucy</1>: in generale non consiglierei i Sons of Calydon: sono così lontani come tema che sarebbe strano giocarli insieme, pensando a una squadra a tema.
+## b49
+Riproposta banner personaggio: Ellen Joe
+## b50.cap
+Ellen: Attacker Acqua di Victoria Housekeeping
+## b50.0
+Ellen: Attacker Acqua di Victoria Housekeeping
+## b51
+Informazioni sul meta
+## b53
+<1>Elemento:</1> Acqua
+## b54
+<1>Ruolo:</1> Attacker
+## b55
+<1>Fazione:</1> Victoria Housekeeping
+## b56
+<1>Rilevanza prevista:</1> T1, a medio termine
+## b57
+<1>Altri personaggi nel banner:</1> Anton e Nicole
+## b59
+Essendo la prima unità del gioco, non c'è un motivo cruciale per fare pull per Ellen, ora che è uscita Miyabi, una DPS di un elemento migliore che include il ghiaccio. Il motivo per prendere Ellen sarebbe, appunto, non avere Miyabi. Resta comunque un investimento poco solido per il futuro.
+## b61
+Informazioni sul design
+## b62.cap
+Il kit di animazioni e il gameplay di Ellen sono fantastici.
+## b62.0
+Il kit di animazioni e il gameplay di Ellen sono fantastici.
+## b63
+Ellen ha un design molto particolare, che nasce dallo street fantasy e dagli incroci tra umano e creatura. Direi che è il più creativo che Zenless Zone Zero abbia finora. Come DPS principale, vediamo con chi si abbina bene!
+## b64.0.0
+<1>Lycaon</1>: più simile a una creatura di Ellen, ma viene dalla stessa fazione, e si adatta a una squadra a tema creature
+## b64.1.0
+<1>Miyabi</1>: ha elementi da creatura e, anche se lo stile è più giapponese tradizionale che street fantasy, come tema funzionano comunque bene
+## b64.2.0
+<1>Soukaku</1>: Soukaku è un oni, quindi la si può considerare un personaggio-creatura, di un altro stile ancora
+## b64.3.0
+<1>Rina</1>: della stessa fazione, e lavorano entrambe come cameriere
+## b66
+Anche se fuori dal meta, Ellen apre molte possibilità quanto a design della squadra. Anche il gameplay è piuttosto unico, e non va sottovalutato.
+## b68
+Banner personaggio: Qing Yi
+## b69.cap
+Qingyi: Stunner Elettro della NEPS
+## b69.0
+Qingyi: Stunner Elettro della NEPS
+## b70
+Informazioni sul meta
+## b71
+<1>Elemento:</1> Elettro
+## b72
+<1>Ruolo:</1> Attacker
+## b73
+<1>Fazione:</1> Victoria Housekeeping
+## b74
+<1>Rilevanza prevista:</1> T0, a medio termine
+## b75
+<1>Altri personaggi nel banner:</1> Anton e Nicole
+## b77
+Qingyi è un'incredibile unità stun generica. Rende al meglio con la sua partner, Zhu Yuan, e funziona bene con qualsiasi altro attacker, perfino con Miyabi, per danni extra. Aiuta anche Harumasa in modo eccezionale.
+## b78
+Probabilmente verrà superata da stunner più specializzati, forse anche nella squadra di Zhu Yuan ma, per ora, aiuta parecchio il tuo account se finora non hai preso stunner S-Rank. Se ne hai già uno o due, Qingyi è meno prioritaria per te.
+## b80
+Informazioni sul design
+## b82
+Qingyi ha un background splendido che non emerge affatto dalla storia principale, e che potete vedere qui:
+## b83.0
+Molto più di una poliziotta androide!
+## b84
+Spero che ci diano delle skin per lei. In ogni caso, questo apre molte possibilità per Qingyi. Vediamo quali, con un'attenzione speciale alle unità DPS!
+## b85.0.0
+<1>Zhu Yuan</1>: la sua attuale partner nella lore della storia principale! Coppia facile.
+## b85.1.0
+<1>Miyabi</1>: entrambe hanno un background tradizionalista.
+## b85.2.0
+<1>Harumasa</1>: entrambi personaggi eleganti concentrati su una disciplina marziale.
+## b85.3.0
+<1>Soldier 11</1>: sul versante delle operazioni militari. È un buon duo.
+## b87
+E finalmente abbiamo finito con i personaggi! È ora di passare agli altri annunci.
+## b89
+Outfit dei personaggi
+## b90
+Arrivano le skin nel gioco! È una notizia pazzesca per chi ama il character design, perché dà molta più varietà ai personaggi che già abbiamo o vogliamo.
+## b91.cap
+Il costume di Astra è quello che mi piace di più! E a voi?
+## b91.0
+Il costume di Astra è quello che mi piace di più! E a voi?
+## b93
+Nuovi outfit: Astra (Chandelier), Ellen (On Campus), Nicole (Cunning Cutie)
+## b95
+Se c'è qualcosa che posso criticare, è che non hanno effetti, quindi spero che non finiscano per costare troppo.
+## b97
+Mi piace che gli outfit S-Rank diano la sensazione di "non essere al lavoro".
+## b99
+Quello gyaru per Nicole sarà gratuito quindi, anche se non è il mio preferito, sono contento che riceviamo qualcosa in più.
+## b101
+Gameplay permanente aggiunto
+## b102
+Tutto questo resterà anche dopo la fine della patch o della fase di patch. Gioite!
+## b104
+Endless Tower: Last Stand
+## b105.cap
+Endless Tower: Last Stand
+## b105.0
+Endless Tower: Last Stand
+## b106
+Non è chiaro se sia un evento ricorrente o no. È rilevante, visto che potrebbe dare Polychrome extra costanti! Nuovi piani della Torre sono comunque un'ottima aggiunta!
+## b108
+Hollow Zero: Cleanse Calamity
+## b109.cap
+Hollow Zero: Cleanse Calamity
+## b109.0
+Hollow Zero: Cleanse Calamity
+## b110
+Cleanse Calamity è un boss rush in cui devi giocare personaggi specifici. Questo <1>è</1> ricorrente (si spera non a tempo limitato) e dà 160 polychrome in totale, come possiamo dedurre da questo fotogramma della diretta:
+## b112
+Giochi arcade
+## b113.cap
+Mach 25
+## b113.0
+Mach 25
+## b114
+Il minigioco di corsa, che sembra uno stage di Sonic o qualcosa uscito da F-Zero, sembra molto divertente!
+## b115.cap
+Bizarre Brigade: Shared Dream
+## b115.0
+Bizarre Brigade: Shared Dream
+## b116
+Ora il minigioco ha il multigiocatore! Mi sorprende quanta interazione arrivi dall'arcade, mentre ancora non c'è interazione per prendere in prestito un personaggio dagli amici.
+## b118
+Ottimizzazioni
+## b119.0.0
+<1>Aggiornamento degli sfondi dinamici</1>
+## b119.0.1
+<1>Aggiunge le schede Partner Archive e Ridu Snapshots. Aggiunge una modalità di riproduzione casuale a selezione multipla.</1>
+## b119.1.0
+<1>Ottimizzazioni della visualizzazione di titoli e badge</1>
+## b119.1.1
+<1>Ottimizza i metodi per ottenere badge e titoli e aggiunge opzioni di visualizzazione personalizzate.</1>
+## b119.2.0
+<1>Livelli di Notorious Hunt semplificati</1>
+## b119.2.1
+<1>Rimuove le ondate di nemici élite, semplificando i livelli e permettendoti di affrontare il boss direttamente!</1>
+## b119.3.0
+<1>Piano di addestramento speciale personalizzato</1>
+## b119.3.1
+<1>Oltre ai piani consigliati, potrai impostare un piano di addestramento personalizzato!</1>
+## b119.4.0
+<1>Ottimizzazioni del sistema dei Drive Disc</1>
+## b119.4.1
+<1>I livelli Routine Cleanup mostreranno direttamente le ricompense in Drive Disc. Le regole di ordinamento dei Drive Disc saranno ottimizzate. Potrai vedere i dettagli dei Drive Disc e contrassegnarli nella schermata dei risultati della ripetizione rapida.</1>
+## b121
+Sono tutte benvenute! Mi aspettavo la modalità automatica, ma pare che non ci sia. Forse in futuro!
+## b123
+Nuovi eventi legati alla patch
+## b126
+Per questa patch sono previsti <1>tantissimi</1> eventi, che regalano un ottimo afflusso di polychrome e un po' di stamina extra con quelli a ricompense doppie! Niente da ridire, un calendario molto bello.
+## b128
+La patch ha anche quattro eventi a ricompensa. Ognuno dà:
+## b129.0.0
+<1>10 encrypted tape</1>
+## b129.1.0
+<1>altri 10 encrypted tape</1> (!!)
+## b129.2.0
+480 polychrome (pari a <1>3 encrypted tape</1>)
+## b129.3.0
+10 Boopon
+## b131
+23 encrypted tape solo dagli accessi è ottimo, perfino per gli standard di Star Rail! Considerando quanto poco si ottiene dai pacchetti del negozio nei giochi Hoyoverse, è un'ottima notizia per chi punta ad avere più personaggi possibile, o W-Engine/Mindscape.
+## b133
+Altre cose minori
+## b134.cap
+Che bambino adorabile!
+## b134.0
+Che bambino adorabile!
+## b135
+Nuovi partner archive (dating sim) per i nuovi personaggi, un W-Engine firma ciascuno, un nuovo Bangboo, un episodio speciale per Astra e una storia agente per Ellen.
+## b137
+Ed è tutto! Da quali banner farete pull?
+## b139.poll
+Da quale banner farai pull? (più risposte consentite!)
+## b139.poll0
+Astra Yao
+## b139.poll1
+Evelyn Chevalier
+## b139.poll2
+Ellen Joe
+## b139.poll3
+Qinyi
