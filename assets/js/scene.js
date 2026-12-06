@@ -364,7 +364,7 @@ const say=document.createElement('div');say.className='say';document.body.append
 /* everything Ache says goes through speak(): a line stays up long enough to read, and a lower priority never cuts off a higher one.
    4 scene and fight, 3 something you did to Ache (stake, sleep, wake), 2 dodging the cursor, 1 a line about what it visits, 0 idle chatter */
 let sayPrio=-1,sayEnd=0;const readMs=t=>Math.min(9000,Math.max(3000,1200+t.length*60));
-function speak(t,prio,ms){if(!t)return 0;const now=performance.now();if(now<sayEnd&&prio<sayPrio)return 0;ms=ms||readMs(t);say.textContent=t;say.classList.add('on');sayPrio=prio;sayEnd=now+ms;clearTimeout(say._t);say._t=setTimeout(()=>{say.classList.remove('on');sayPrio=-1},ms);return ms}
+function speak(t,prio,ms){if(!t)return 0;if(window.TZI18N&&TZI18N.t)t=TZI18N.t(t);/* Italian mode: Ache speaks Italian (assets/i18n/it.json) */const now=performance.now();if(now<sayEnd&&prio<sayPrio)return 0;ms=ms||readMs(t);say.textContent=t;say.classList.add('on');sayPrio=prio;sayEnd=now+ms;clearTimeout(say._t);say._t=setTimeout(()=>{say.classList.remove('on');sayPrio=-1},ms);return ms}
 /* keep the bubble on screen: slide it sideways near the edges (the tail stays on Ache) and flip it below him near the top */
 function placeSay(x,y,gap){const w=say.offsetWidth,h=say.offsetHeight,m=8,cx=Math.min(Math.max(x,w/2+m),innerWidth-w/2-m),below=y-gap-h<m;
   say.style.left=cx+'px';say.style.top=(below?y+gap:y-gap)+'px';say.classList.toggle('below',below);say.style.setProperty('--tail',(x-cx)+'px')}
