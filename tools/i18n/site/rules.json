@@ -70,6 +70,50 @@
   [
    "^Load more \\((\\d+) left\\)$",
    "Carica altri (ne restano $1)"
+  ],
+  [
+   "^(\\d+)\\. No timed mechanics, ever$",
+   "$1. Nessuna meccanica a tempo, mai"
+  ],
+  [
+   "^(\\d+)\\. Dates you can unchain$",
+   "$1. Date che puoi sciogliere"
+  ],
+  [
+   "^(\\d+)\\. No money on chance$",
+   "$1. Niente soldi sul caso"
+  ],
+  [
+   "^(\\d+)\\. Everything reachable by play$",
+   "$1. Tutto raggiungibile giocando"
+  ],
+  [
+   "^(\\d+)\\. Rewards from play$",
+   "$1. Ricompense dal gioco"
+  ],
+  [
+   "^(\\d+)\\. Released stays released$",
+   "$1. Ciò che esce resta"
+  ],
+  [
+   "^Empty slot\\. How to earn it: (.+)$",
+   "Spazio vuoto. Come ottenerlo: ⟦$1⟧"
+  ],
+  [
+   "^Anime · (\\d+)$",
+   "Anime · $1"
+  ],
+  [
+   "^Game · (\\d+)$",
+   "Gioco · $1"
+  ],
+  [
+   "^Design · (\\d+)$",
+   "Design · $1"
+  ],
+  [
+   "^Tidbit · (\\d+)$",
+   "Curiosità · $1"
   ]
  ]
 }

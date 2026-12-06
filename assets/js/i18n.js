@@ -23,7 +23,8 @@
   const NUM = /\d+(?:[.,]\d+)*/g;
   let T = new Map(), RE = [], SKIPX = SKIP;
 
-  const regexed = key => { for (const [re, rep] of RE) if (re.test(key)) return key.replace(re, rep); return null };
+  // A rule's replacement may hold ⟦$1⟧: that captured piece is looked up too (the hints in "Empty slot. How to earn it: …")
+  const regexed = key => { for (const [re, rep] of RE) if (re.test(key)) return key.replace(re, rep).replace(/⟦([^⟧]*)⟧/g, (m, x) => lookup(norm(x), true) ?? x); return null };
   const dated = s => s.replace(DATE, (m, d, mo) => d + ' ' + MONTHS[mo]);
   // The Italian for a piece of text, or null
   function lookup(key, plain) {
