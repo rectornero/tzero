@@ -1,0 +1,36 @@
+## title
+Consigli di reclutamento e costruzione del roster | Pokémon Champions
+## excerpt
+Spiego come costruire squadre forti in Pokémon Champions indipendentemente da quanto spendi, concentrandomi sulle risorse di reclutamento e sui ruoli in squadra.
+## ache.title
+Un timer di 22 ore è un motivo per tornare
+## ache.note
+Il reclutamento di Champions, spiegato: un timer di reclutamento di 22 ore, coupon rapidi, 2.500 VP per tenere un Pokémon, missioni giornaliere e settimanali, biglietti limitati dedicati a un tipo. Timer e missioni ti fanno continuare a controllare, e ‘pianifica almeno tre squadre’ triplica quello che insegui. Costruire ‘indipendentemente da quanto spendi’ è bello. Non spendere niente è più bello.
+## ache.watch.0
+un timer di 22 ore da controllare
+## ache.watch.1
+biglietti limitati dedicati a un tipo
+## ache.watch.2
+‘pianifica tre squadre’ prima di averne una
+## ache.tip
+Lascia che il timer di reclutamento scorra senza di te. Entra quando hai voglia di giocare, non quando lo dice l’orologio.
+## ache.lines.0
+un timer di 22 ore è un guinzaglio con l’orologio
+## ache.lines.1
+una squadra che ami batte tre che insegui
+## ache.lines.2
+biglietti limitati: la solita canzone
+## ng.then.title
+Un modo diverso di collezionare
+## ng.then.body
+Pokémon Champions non è un gacha classico, e mi è piaciuto per questo. Il reclutamento a tempo e i biglietti limitati mi facevano comunque controllare il gioco più spesso di quanto volessi.\n\nÈ una piccola cosa, e facile da cambiare: timer che aspettano te invece del contrario.
+## ng.stamp.label
+Scritto a giugno 2026
+## b2
+Spiego come costruire squadre forti in Pokémon Champions indipendentemente da quanto spendi, concentrandomi sulle risorse di reclutamento e sui ruoli in squadra.
+## b3
+Comincio dal sistema di reclutamento del gioco: il timer di reclutamento di 22 ore, l’uso dei coupon rapidi e dei VP, il costo di 2.500 VP per tenere e modificare per sempre un Pokémon, e come funziona il reclutamento di prova. Mostro anche come missioni giornaliere e settimanali, tutorial, eventi, lotte classificate e ricompense per lo spazio nel box forniscano le risorse per ampliare con costanza il roster. Lungo la strada parlo dei biglietti limitati dedicati a un tipo e condivido il codice dono segreto <1>haj1mar1g1ft</1>, che dà 100 coupon di reclutamento.
+## b4
+Da lì consiglio di pianificare almeno tre squadre diverse invece di investire tutto in una sola composizione. Poi spiego i principali ruoli in squadra: i supporti, compresi chi imposta meteo e campo e chi controlla la velocità; i DPS o carry principali; i sub-DPS; e i counter.
+## b5
+Per finire, passo in rassegna il mio box di Pokémon e diverse scelte di reclutamento, usando Pokebase e i dati delle lotte classificate per spiegare il mio ragionamento e mostrare come pianifico le squadre future.

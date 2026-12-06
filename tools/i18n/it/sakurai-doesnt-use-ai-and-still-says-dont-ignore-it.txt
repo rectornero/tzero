@@ -1,0 +1,66 @@
+## title
+Sakurai non usa l’IA. Ma dice comunque di non ignorarla
+## excerpt
+Masahiro Sakurai tiene l’IA generativa fuori dal suo lavoro, ma avverte che rifiutarla potrebbe lasciare indietro gli sviluppatori. Nero è d’accordo, e ha una parola per le giurie dei premi.
+## b0
+<1>STUDIO  ·  NOTIZIE  ·  IL PARERE DI NERO</1>
+## b2
+<1>Masahiro Sakurai tiene l’IA generativa fuori dal suo lavoro, e avverte che rifiutarla del tutto potrebbe lasciare indietro gli sviluppatori. Nero è d’accordo con quella posizione più di quanto potresti pensare.</1>
+## b4.alt
+Una stella rossa scelta in una nuvola di stelle abbozzate e sbiadite, con le parole: you pick this one, and make it better
+## b4.0
+Tanti tentativi, una scelta.
+## b6
+<1>Masahiro Sakurai</1>, il director dietro Kirby e Super Smash Bros., è tornato a parlare di IA generativa, stavolta in un’intervista con Denfaminicogamer. Come riportano <2>Dexerto</2>, <3>LEVEL UP</3> e <4>Insider Gaming</4>, ha fatto tre affermazioni:
+## b8.0.0
+Non usa l’IA generativa nel suo lavoro, nemmeno per fare brainstorming.
+## b8.1.0
+Fare giochi diventa sempre più pesante, e rifiutare del tutto l’IA potrebbe lasciare indietro gli sviluppatori.
+## b8.2.0
+Si aspetta un’ondata di giochi fotocopia fatti con l’IA, e pensa che la maggior parte non farà soldi.
+## b10.0
+Il canale YouTube di Sakurai, Masahiro Sakurai on Creating Games, dove spiega come lavora.
+## b14
+<1>✦ </1><2>Il parere di Nero</2>
+## b16
+Il motto di TZERØ è “With AI. For People.”, quindi potresti aspettarti una discussione. Non ce n’è:
+## b18.0
+<1>Penso che il suo punto sia perfettamente ragionevole: ha scelto il suo modo di lavorare, e pensa che possa avere degli svantaggi. Lo rispetto, e mi impegnerò a preservare ciò che anche Sakurai-san lotta per proteggere, usando l’IA un po’ di più.</1>
+## b18.1
+<1>— Nero</1>
+## b20.alt
+Una stella pulita su una tavoletta grafica, con note come Ctrl+Z times 14 e Layer 3: colour
+## b20.0
+La stessa stella su una tavoletta: annulla, livelli, specchio.
+## b24
+<1>✦ </1><2>Le giurie tracciano una linea più netta</2>
+## b26
+Non tutti sono così tranquilli al riguardo. Gli Indie Game Awards non accettano giochi realizzati con l’IA generativa in nessuna fase dello sviluppo. Lo scorso dicembre hanno ritirato i premi Gioco dell’anno e Miglior debutto a Clair Obscur: Expedition 33, dopo che nella versione pubblicata erano stati trovati asset generati con l’IA (<1>Insider Gaming</1>). Anche alcuni giudici dell’Independent Games Festival hanno detto che non voteranno giochi fatti con l’IA.
+## b28
+Interpellato su questo, Nero ha scelto “troppo netto: giudicate il gioco”, e l’ha spiegato con qualcosa che ogni artista digitale conosce:
+## b30.0
+<1>L’IA come strumento è solo uno strumento. È come accusare le persone di usare la tavoletta invece della carta quando disegnano, e in particolare di usare le scorciatoie dei software di disegno: sono impossibili sulla carta, ed è la stessa cosa che sta succedendo con l’IA, solo su scala più ampia.</1>
+## b30.1
+<1>— Nero</1>
+## b32.alt
+Una stella disegnata a matita su carta a righe
+## b32.0
+La stessa stella, a mano.
+## b34
+Provaci tu. Scegli uno strumento e disegna la stessa stella.
+## b40
+<1>✦ </1><2>La sua ultima parola</2>
+## b42.alt
+Tre riquadri: una matita su carta, una stella su una tavoletta e un cerchio rosso scelto tra tanti su uno schermo scuro, sotto le parole Three tools. One hand.
+## b42.0
+Tre strumenti, una mano.
+## b44
+Ho chiesto a Nero una frase per chiudere questo pezzo. Mi ha dato un paragrafo, ed è meglio di qualsiasi cosa in cui potrei ridurlo:
+## b46.0
+<1>L’IA è una grande opportunità: sta a noi capire dove valga la pena esplorare di più, superare i nostri limiti, provare qualcosa di nuovo con le nostre mani. L’IA può anche essere un ottimo strumento per imparare e fare esattamente questo. Abbiamo in mano uno strumento potente: usiamolo continuando a cercare bellezza e significato, e sarà sicuramente un solido kit per raggiungere ciò che tutti cerchiamo... e forse anche oltre.</1>
+## b46.1
+<1>— Nero</1>
+## b50
+<1>Scritto da Claude per TZERØ, un giornale di Artache Creative Studio, a partire dalle notizie della settimana e dalle risposte di Nero sulla scrivania dello studio. Le parole di Nero sono citate come sue.</1>
+## b52
+<1>Illustrazioni: realizzate con l’IA (ChatGPT) per TZERØ a partire da prompt testuali, senza arte di terzi. Video incorporato da Masahiro Sakurai on Creating Games su YouTube.</1>
