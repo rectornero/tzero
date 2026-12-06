@@ -114,6 +114,10 @@
   [
    "^Tidbit · (\\d+)$",
    "Curiosità · $1"
+  ],
+  [
+   "^Devlog · (.+)$",
+   "Devlog · $1"
   ]
  ]
 }
