@@ -70,6 +70,12 @@ I'll be honest about why this matters to me. This is what I wrote to Claude:
 
 Claude understood why Daijin doesn't feel like a flaw in the script to me, but like a wrong: **"The film asks you to love him, and then asks you to find it right that he disappears."**
 
+### And the black cat?
+
+Then there's Sadaijin, the second keystone: a huge black cat who turns up halfway through the film. **The film never really explains him.** We don't learn where he was, why he follows them, or why he seems to take hold of Tamaki and make her pour out years of resentment at Suzume. He just appears, does what the plot needs, and in the end goes back into the ground beside Daijin, as if that settled the question.
+
+That's a plot weakness on its own. It's also the same pattern again: a keystone is a creature the story uses and then puts back, and nobody on screen asks what it costs him.
+
 ::space
 
 ## 02 · The mother, written out of the ending

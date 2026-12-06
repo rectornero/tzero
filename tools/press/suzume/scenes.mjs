@@ -27,25 +27,26 @@ export const road = () => timeline("Daijin's road", 'From stone to cat and back 
 export function ledger() {
   const rows = [
     { who: 'Souta', tag: 'Saved', tone: 'g', asked: 'The rule makes him the keystone in Tokyo.', did: 'Suzume refuses. She crosses into the Ever-After and pulls him out of the ground.', frame: 'Love that fights the rule: the heroic choice.' },
-    { who: 'Daijin', tag: 'Back in the ground', tone: 'r', asked: 'He was the keystone before the film began. He wanted to be hers.', did: 'Suzume accepts. She puts him back with her own hands.', frame: 'A gentle, grateful goodbye.' },
+    { who: 'Daijin', tag: 'Stone again', tone: 'r', asked: 'He was the keystone before the film began. He wanted to be hers.', did: 'Suzume accepts. She puts him back with her own hands.', frame: 'A gentle, grateful goodbye.' },
+    { who: 'Sadaijin', tag: 'Stone again', tone: 'r', asked: 'The second keystone, a black cat the film never really explains.', did: 'Nobody asks. He goes back into the ground beside Daijin.', frame: 'Hardly framed at all: he is there, then he is stone.' },
   ];
-  const css = `.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  const css = `.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .g button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;color:var(--navy);font-weight:700;text-align:center;transition:all .2s}
-.g button small{display:block;margin-top:4px;font-weight:600;font-size:12.5px;border-radius:999px;padding:2px 8px}
+.g button small{display:block;margin-top:4px;font-weight:600;font-size:12.5px;border-radius:10px;padding:2px 6px}
 .g .g-g small{background:#dff1e7;color:#17573a}.g .g-r small{background:#fbe3e6;color:#8f1020}
 .g button[aria-pressed=true]{border-color:var(--red);background:#fff4f5;transform:translateY(-2px)}
 dl{margin:12px 0 0;display:grid;grid-template-columns:132px 1fr;gap:6px 10px;font-size:14px}
 dt{font-weight:700;color:var(--navy)}dd{margin:0}
 .rule{margin-top:12px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:14px}
 @media (max-width:420px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}`;
-  const body = `<h3>The keystone ledger</h3><p class="sub">Two candidates, one rule nobody questions. Tap a name.</p>
+  const body = `<h3>The keystone ledger</h3><p class="sub">Three candidates, one rule nobody questions. Tap a name.</p>
 <div class="g">${rows.map((r, i) => `<button class="g-${r.tone}" data-i="${i}" aria-pressed="false">${esc(r.who)}<small>${esc(r.tag)}</small></button>`).join('')}</div>
 <dl id="d" aria-live="polite"><dt>The rule</dt><dd id="a"></dd><dt>What Suzume does</dt><dd id="b"></dd><dt>How the film frames it</dt><dd id="c"></dd></dl>
-<p class="rule">Same rule, two answers. <b>The difference is how much she loves each of them.</b></p>`;
+<p class="rule">Same rule, different answers. <b>The difference is how much she loves each of them.</b></p>`;
   const js = `const R=${JSON.stringify(rows)},bs=[...document.querySelectorAll('.g button')];
 function pick(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));document.getElementById('a').textContent=R[i].asked;document.getElementById('b').textContent=R[i].did;document.getElementById('c').textContent=R[i].frame}
 bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);`;
-  return page('The keystone ledger: Souta and Daijin', css, body, js);
+  return page('The keystone ledger: Souta, Daijin and Sadaijin', css, body, js);
 }
 
 // Two ways to read a goodbye: the film's closure (Freud, 1917) against continuing bonds (Klass and others, 1996)

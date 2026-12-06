@@ -12,7 +12,7 @@
   "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
  ],
  "memberId": "38ba494c-02f6-400e-9e2d-5cb850448e7a",
- "minutesToRead": 11,
+ "minutesToRead": 12,
  "media": {
   "wixMedia": {
    "image": {
@@ -437,7 +437,7 @@
        "size": "CONTENT"
       },
       "height": {
-       "custom": "330"
+       "custom": "auto"
       },
       "alignment": "CENTER"
      },
@@ -586,7 +586,7 @@
        "size": "CONTENT"
       },
       "height": {
-       "custom": "480"
+       "custom": "auto"
       },
       "alignment": "CENTER"
      },
@@ -814,11 +814,11 @@
        "size": "CONTENT"
       },
       "height": {
-       "custom": "360"
+       "custom": "auto"
       },
       "alignment": "CENTER"
      },
-     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:12px;color:var(--mute);margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.g button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;color:var(--navy);font-weight:700;text-align:center;transition:all .2s}\n.g button small{display:block;margin-top:4px;font-weight:600;font-size:12.5px;border-radius:999px;padding:2px 8px}\n.g .g-g small{background:#dff1e7;color:#17573a}.g .g-r small{background:#fbe3e6;color:#8f1020}\n.g button[aria-pressed=true]{border-color:var(--red);background:#fff4f5;transform:translateY(-2px)}\ndl{margin:12px 0 0;display:grid;grid-template-columns:132px 1fr;gap:6px 10px;font-size:14px}\ndt{font-weight:700;color:var(--navy)}dd{margin:0}\n.rule{margin-top:12px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:14px}\n@media (max-width:420px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The keystone ledger: Souta and Daijin\"><h3>The keystone ledger</h3><p class=\"sub\">Two candidates, one rule nobody questions. Tap a name.</p>\n<div class=\"g\"><button class=\"g-g\" data-i=\"0\" aria-pressed=\"false\">Souta<small>Saved</small></button><button class=\"g-r\" data-i=\"1\" aria-pressed=\"false\">Daijin<small>Back in the ground</small></button></div>\n<dl id=\"d\" aria-live=\"polite\"><dt>The rule</dt><dd id=\"a\"></dd><dt>What Suzume does</dt><dd id=\"b\"></dd><dt>How the film frames it</dt><dd id=\"c\"></dd></dl>\n<p class=\"rule\">Same rule, two answers. <b>The difference is how much she loves each of them.</b></p></div><script>const R=[{\"who\":\"Souta\",\"tag\":\"Saved\",\"tone\":\"g\",\"asked\":\"The rule makes him the keystone in Tokyo.\",\"did\":\"Suzume refuses. She crosses into the Ever-After and pulls him out of the ground.\",\"frame\":\"Love that fights the rule: the heroic choice.\"},{\"who\":\"Daijin\",\"tag\":\"Back in the ground\",\"tone\":\"r\",\"asked\":\"He was the keystone before the film began. He wanted to be hers.\",\"did\":\"Suzume accepts. She puts him back with her own hands.\",\"frame\":\"A gentle, grateful goodbye.\"}],bs=[...document.querySelectorAll('.g button')];\nfunction pick(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));document.getElementById('a').textContent=R[i].asked;document.getElementById('b').textContent=R[i].did;document.getElementById('c').textContent=R[i].frame}\nbs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);</script></body></html>"
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:12px;color:var(--mute);margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}\n.g button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;color:var(--navy);font-weight:700;text-align:center;transition:all .2s}\n.g button small{display:block;margin-top:4px;font-weight:600;font-size:12.5px;border-radius:10px;padding:2px 6px}\n.g .g-g small{background:#dff1e7;color:#17573a}.g .g-r small{background:#fbe3e6;color:#8f1020}\n.g button[aria-pressed=true]{border-color:var(--red);background:#fff4f5;transform:translateY(-2px)}\ndl{margin:12px 0 0;display:grid;grid-template-columns:132px 1fr;gap:6px 10px;font-size:14px}\ndt{font-weight:700;color:var(--navy)}dd{margin:0}\n.rule{margin-top:12px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:14px}\n@media (max-width:420px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The keystone ledger: Souta, Daijin and Sadaijin\"><h3>The keystone ledger</h3><p class=\"sub\">Three candidates, one rule nobody questions. Tap a name.</p>\n<div class=\"g\"><button class=\"g-g\" data-i=\"0\" aria-pressed=\"false\">Souta<small>Saved</small></button><button class=\"g-r\" data-i=\"1\" aria-pressed=\"false\">Daijin<small>Stone again</small></button><button class=\"g-r\" data-i=\"2\" aria-pressed=\"false\">Sadaijin<small>Stone again</small></button></div>\n<dl id=\"d\" aria-live=\"polite\"><dt>The rule</dt><dd id=\"a\"></dd><dt>What Suzume does</dt><dd id=\"b\"></dd><dt>How the film frames it</dt><dd id=\"c\"></dd></dl>\n<p class=\"rule\">Same rule, different answers. <b>The difference is how much she loves each of them.</b></p></div><script>const R=[{\"who\":\"Souta\",\"tag\":\"Saved\",\"tone\":\"g\",\"asked\":\"The rule makes him the keystone in Tokyo.\",\"did\":\"Suzume refuses. She crosses into the Ever-After and pulls him out of the ground.\",\"frame\":\"Love that fights the rule: the heroic choice.\"},{\"who\":\"Daijin\",\"tag\":\"Stone again\",\"tone\":\"r\",\"asked\":\"He was the keystone before the film began. He wanted to be hers.\",\"did\":\"Suzume accepts. She puts him back with her own hands.\",\"frame\":\"A gentle, grateful goodbye.\"},{\"who\":\"Sadaijin\",\"tag\":\"Stone again\",\"tone\":\"r\",\"asked\":\"The second keystone, a black cat the film never really explains.\",\"did\":\"Nobody asks. He goes back into the ground beside Daijin.\",\"frame\":\"Hardly framed at all: he is there, then he is stone.\"}],bs=[...document.querySelectorAll('.g button')];\nfunction pick(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));document.getElementById('a').textContent=R[i].asked;document.getElementById('b').textContent=R[i].did;document.getElementById('c').textContent=R[i].frame}\nbs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);</script></body></html>"
     }
    },
    {
@@ -903,6 +903,79 @@
          "fontWeightValue": 700
         }
        ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "And the black cat?",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 3
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Then there's Sadaijin, the second keystone: a huge black cat who turns up halfway through the film. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The film never really explains him.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " We don't learn where he was, why he follows them, or why he seems to take hold of Tamaki and make her pour out years of resentment at Suzume. He just appears, does what the plot needs, and in the end goes back into the ground beside Daijin, as if that settled the question.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "That's a plot weakness on its own. It's also the same pattern again: a keystone is a creature the story uses and then puts back, and nobody on screen asks what it costs him.",
+       "decorations": []
       }
      }
     ],
@@ -1066,7 +1139,7 @@
        "size": "CONTENT"
       },
       "height": {
-       "custom": "540"
+       "custom": "auto"
       },
       "alignment": "CENTER"
      },
@@ -1403,7 +1476,7 @@
        "size": "CONTENT"
       },
       "height": {
-       "custom": "460"
+       "custom": "auto"
       },
       "alignment": "CENTER"
      },
