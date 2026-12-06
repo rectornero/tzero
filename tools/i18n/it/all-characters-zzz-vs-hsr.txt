@@ -1,0 +1,130 @@
+## title
+Tutti i personaggi sbloccati? ZZZ contro HSR
+## excerpt
+Tornando ai gacha dopo aver rotto le vecchie abitudini, ho trovato un gioco che offre libertà attraverso l'accesso, e un altro ancora costruito sull'inseguire numeri e scarsità.
+## ache.title
+Una rosa gratuita è un ottimo zerbino di bentornato
+## ache.note
+Nero è tornato perché la maggior parte dei personaggi è diventata gratuita nel Lost Void di Zenless e nella modalità roguelite di Star Rail. Una rosa gratuita è davvero carina, ed è anche il miglior 'bonus di ritorno' che un gioco possa offrire. Sta già pensando di 'costruire questa squadra in futuro'. Ricorda perché se n'era andato: un tema dell'interfaccia limitato, chiuso dietro una spesa importante.
+## ache.watch.0
+'bonus di ritorno' dopo che hai smesso
+## ache.watch.1
+unità di prova che seminano pull futuri
+## ache.watch.2
+un S-Rank gratuito per la storia
+## ache.tip
+Se torni a un gioco che avevi lasciato, prima scrivi perché te n'eri andato. Rileggilo ogni volta che un banner ti tenta.
+## ache.lines.0
+bentornato! ecco un assaggio gratuito
+## ache.lines.1
+prova oggi, banner domani. attento
+## ache.lines.2
+ti tengo d'occhio, Nero. con affetto
+## b0
+<1>Nota della redazione, ottobre 2026: questo è un numero dei primi tempi, scritto prima della linea attuale di TZERØ. Resta nell'Archivio come parte del percorso.</1>
+## b2
+Un mondo parallelo in cui i personaggi sono gratis?
+## b4
+È il 2026, e Hoyoverse ha fatto una mossa che non mi sarei mai aspettato: ha reso la maggior parte dei personaggi di due dei suoi tre giochi principali <1>utilizzabili gratuitamente per sempre </1>nelle rispettive modalità roguelite.
+## b6
+È stato uno dei "bonus di ritorno" più sorprendenti che abbia mai avuto tornando ai gacha, e non era per me in particolare né per un periodo limitato, ma per tutta la base di giocatori, e per sempre.
+## b8
+Mi ha fatto pensare che forse era davvero il momento migliore per tornare: avendo superato i cicli di dipendenza che mi tenevano attaccato ai giochi senza godermeli come volevo, e con il bel bonus di potermi divertire con tutti i personaggi insieme.
+## b10
+Parliamo prima di Zenless Zone Zero.
+## b12
+Zenless Zone Zero: Lost Void, sostanza ritrovata
+## b14.cap
+Sembra davvero di essere ricompensati con tutto quello che hai sempre voluto.
+## b14.0
+Sembra davvero di essere ricompensati con tutto quello che hai sempre voluto.
+## b15
+Quando ho aperto la nuova modalità Lost Void e mi sono trovato davanti questa schermata, quasi non ci credevo: è l'intera rosa del gioco, utilizzabile gratis. Quanto alla modalità roguelite di Zenless e ai personaggi di prova, ci sono due limiti chiave da tenere a mente:
+## b16.0.0
+<1>La build dei personaggi di prova non si può modificare</1>: è un peccato per chi ama personalizzare e ottimizzare, ma le build che ti danno sono perfettamente valide. Lo trovo un piccolo ostacolo, considerando che puoi concentrarti sui personaggi che hai per costruire qualsiasi cosa al di fuori di questa modalità.
+## b16.1.0
+<1>La difficoltà effettiva</1> dei combattimenti roguelite non è la più alta del gioco: di solito non è una sfida completare la run con S Rank. Probabilmente è questo il vero limite che vedo in questa modalità. Allo stesso tempo, credo che affrontare le altre modalità endgame con più leggerezza, a volte arrivando in fondo, a volte lasciando perdere perché non hai gli elementi chiave giusti, possa essere molto meglio.
+## b18
+Chiarito questo, parliamo dei lati positivi!
+## b20.cap
+Adoro la versione S-Rank di Billy. È stupenda. E sembra che a Hoyo piacciano davvero i personaggi che combattono in moto.
+## b20.0
+Adoro la versione S-Rank di Billy. È stupenda. E sembra che a Hoyo piacciano davvero i personaggi che combattono in moto.
+## b21
+Quando è uscita la versione alternativa S-Rank di Billy, non stavo giocando. Allo stesso tempo, per risparmiare risorse, non ho mai preso Dialyn. Ed eccoli lì, accanto alla mia Lucia molto ben costruita, per una run che mi ha fatto sorridere un paio di volte per l'animazione divertente e ispirata che hanno inventato per Billy.
+## b23
+Non vedo l'ora di costruire questa squadra in futuro per le altre modalità, magari con Ju Fufu al posto di Dialyn per un po' (anche se spammare le Ultimate è molto divertente): è una cosa a cui mi piace pensare, con molta meno fomo.
+## b25
+Ho notato che Zenless Zone Zero regala anche uno splendido S-Rank per giocare la nuova parte della storia, cosa che intendo fare comunque. Nel complesso questo ritorno è stato piuttosto piacevole.
+## b27.cap
+Brutti ricordi, con nuove soluzioni.
+## b27.0
+Brutti ricordi, con nuove soluzioni.
+## b28
+Ricordo di aver smesso di giocare quando ho capito che il tema dell'interfaccia a tempo limitato che offrivano era chiuso dietro una spesa importante. Sono crollato, e lì è iniziato il periodo "Nero sta lontano dai gacha". La sensazione di essere sotto pressione era la cosa peggiore: non era nemmeno per i soldi, ma per l'idea di essere costretto a fare qualcosa entro una finestra di tempo precisa.
+## b30.cap
+Il tema base dell'interfaccia va bene, per un menu che comunque apro di rado.
+## b30.0
+Il tema base dell'interfaccia va bene, per un menu che comunque apro di rado.
+## b31
+Fomo a parte, mi piace davvero usare ciò che ho già nel gioco e godermi l'esperienza complessiva. Mi sento pronto a rimettere Zenless Zone Zero tra i giochi che mi piace giocare spesso.
+## b33
+Con questo in mente ho aperto Star Rail, pensando che avrei potuto dire qualcosa di simile. Eppure...
+## b35
+Star Rail: universo simulato, sentimenti simulati
+## b37
+Quali differenze ho notato tra i due giochi, davanti a una notizia così simile? Vediamo.
+## b38.cap
+L'interfaccia di selezione è incredibilmente familiare, ma qui manca qualcosa.
+## b38.0
+L'interfaccia di selezione è incredibilmente familiare, ma qui manca qualcosa.
+## b39
+La prima differenza che ho notato è che HSR introduce i personaggi di prova restando qualche banner indietro. Non ho potuto provare, per esempio, Silver Wolf Lv. 999 e Mortenax Blade, che erano due dei personaggi per cui ero tornato al gioco. Detto questo, arrivano in questa modalità dopo un po', quindi è solo questione di aspettare, anche se resta un po' fastidioso e inutile.
+## b41.0
+Per me, in [Star Rail] la caccia è stata solo ai numeri [...]: un'abitudine che voglio rompere
+## b43.cap
+È piuttosto facile notare gli elementi da casinò, quando ci fai caso.
+## b43.0
+È piuttosto facile notare gli elementi da casinò, quando ci fai caso.
+## b44
+Così ho iniziato un Simulated Universe scegliendo l'altra versione di Silver Wolf, insieme a una squadra Elation centrata su Sparxie. Anche se era esattamente quello che avrei voluto avendo i soldi da investire nei personaggi... è stato davvero strano, e diverso da quello che mi sarei aspettato mesi fa. Forse ora la mia percezione delle meccaniche di gioco è più chiara, o forse è un insieme di cose diverse.
+## b46.cap
+Beh, qui è più facile, no?
+## b46.0
+Beh, qui è più facile, no?
+## b47
+Quindi, i punti principali sono:
+## b48.0.0
+<1>I combattimenti sono un simulatore infinito di luci scintillanti</1>, proprio come in un casinò: li rende più allettanti, ma mi preoccupa molto per il coinvolgimento vero. Cercare la bellezza artistica è diverso dall'essere attirati da lampi, luci e movimento. Sembra molto più artificiale e vuoto.
+## b48.0.1.0.0
+Anche in Zenless Zone Zero ci sono luci e lampi, ma sono molto più coerenti con lo stile artistico e i combattimenti che fai.
+## b48.1.0
+<1>Nessuna mia scelta aveva peso</1>: i combattimenti erano incredibilmente facili, anche giocando con una squadra fatta quasi solo di personaggi di prova. Ogni scelta rendeva la squadra più forte, ma i combattimenti non sono mai stati una minaccia.
+## b48.1.1.0.0
+Anche i combattimenti di Zenless Zone Zero erano piuttosto facili, ma in un paio di occasioni ho notato che i danni in arrivo erano pericolosi, ho subito un paio di KO, e questo mi ha fatto pensare che la run avesse qualche rischio.
+## b48.1.1.1.0
+Nelle altre modalità è tutto diverso al 100% ma, essendo un RPG, questa modalità sembra molto più vuota di quella di Zenless, perché i giochi di ruolo sono definiti dalle scelte, mentre i giochi d'azione in arena permettono al giocatore di intervenire nel flusso con i comandi.
+## b50
+La mia scelta per il nuovo orizzonte
+## b51
+\nCredo che la mia nuova percezione di Star Rail, insieme alla mia storia personale con il gioco, mi porti a pensare che questo gioco non faccia decisamente per me. La "patch di Aha" l'ha reso chiarissimo: kit di animazioni esagerati, luci lampeggianti e numeri che crescono sono ciò che manda avanti il gioco. Non sono riuscito a provare un senso di "meraviglia" in nessun momento. Per me, in questo gioco la caccia è stata solo ai numeri e al superare ostacoli artificiali: una caccia a vuoto, di sicuro, un'abitudine che voglio rompere.
+## b53
+Con Zenless Zone Zero le cose sono molto diverse: il gioco non è perfetto, e ha i suoi pericolosi cicli di dipendenza, ma nel complesso sembra un <1>gioco</1>. Star Rail ha perso quella sensazione. L'unico motivo per cui ci giocherei è la storia principale... ma non ne sento il bisogno.
+## b55.cap
+Ci sono state comunque grandi sorprese altrove, però!
+## b55.0
+Ci sono state comunque grandi sorprese altrove, però!
+## b56
+Un gioco che invece mi ha decisamente sorpreso, in positivo, è stato Neverness to Everness: mi sono piaciuti davvero tutti gli elementi di gioco, dallo stile di combattimento agli spostamenti sulla mappa in moto e in auto, dalla storia, che sembra matura e coinvolgente, al doppiaggio, che ti tiene dentro i dialoghi anche se le espressioni facciali non lo seguono ancora granché.
+## b58
+Ma questo è per un altro articolo! È ora di trarre le conclusioni:
+## b60.0.0
+Tornerò a giocare a Zenless Zone Zero: ora la pressione di avere nuovi personaggi è molto leggera, e il gioco è molto più piacevole potendo giocare con tutto il cast.
+## b60.1.0
+Non tornerò a giocare a Honkai Star Rail: resterà un gioco della mia collezione, ma non credo che tornerò mai per il suo ciclo di gioco principale. Sembra un reperto del passato.
+## b60.2.0
+Il canale potrebbe concentrarsi, per caso, sui giochi street fantasy, quanto a quelli in stile gacha: potrebbe esservi utile, se è un argomento che vi interessa!
+## b60.2.1.0.0
+A proposito, mi chiedo cosa faranno con Ananta, e se riuscirà a reggere le grandi aspettative di molti.
+## b62
+Ed è tutto! Il vostro host, Nero Atlas, vi saluta!
