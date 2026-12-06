@@ -1,0 +1,26 @@
+## title
+Biglietti skin che scadono, e cosa mi hanno insegnato | Pokémon Unite
+## excerpt
+In questo aggiornamento urgente su Pokémon Unite parlo di un’informazione importante per chi raccoglie biglietti per le skin. Contro ogni aspettativa, questi biglietti non passeranno al banner successivo e scadranno presto. Con costi così alti, consiglio ai giocatori di controllare i propri progressi ed evitare spese impulsive...
+## ache.title
+Biglietti in scadenza: l’orologio colpisce ancora
+## ache.note
+Un avviso urgente: i biglietti skin che hai raccolto non passeranno al banner successivo e scadranno presto. A suo merito, il Nero di allora mette anche in guardia dalle spese impulsive. La scadenza è una scelta di design, non una legge di natura: un gioco next-gen lascia tuo ciò che hai guadagnato.
+## ache.watch.0
+biglietti che scadono con il banner
+## ache.watch.1
+costo affondato: “non voglio sprecare i biglietti”
+## ache.watch.2
+future skin leggendarie, stesso modello
+## ache.tip
+Quando i biglietti stanno per scadere, va bene lasciarli andare. Perdi un po’; tieni la calma.
+## ache.lines.0
+biglietti in scadenza: panico in un bel font
+## ache.lines.1
+lasciali scadere. va bene. davvero
+## ache.lines.2
+un buon consiglio dal Nero di allora, per una volta
+## ng.margins.0.note
+I biglietti in scadenza fanno sembrare la spesa un salvataggio di ciò che hai già pagato. Lasciarli andare è una buona scelta, e un gioco next-gen non ti farebbe scegliere.
+## b3
+<1>In questo aggiornamento urgente su Pokémon Unite parlo di un’informazione importante per chi raccoglie biglietti per le skin. Contro ogni aspettativa, questi biglietti non passeranno al banner successivo e scadranno presto. Con costi così alti, consiglio ai giocatori di controllare i propri progressi ed evitare spese impulsive dettate dalla paura di perdersi qualcosa. Le future skin leggendarie potrebbero seguire lo stesso modello, quindi serve ancora più prudenza. Impara da giocatori come ChrisHeroes e chiedi consiglio per evitare trappole economiche.</1>

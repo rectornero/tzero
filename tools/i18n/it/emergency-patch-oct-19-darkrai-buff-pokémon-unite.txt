@@ -1,0 +1,24 @@
+## title
+La patch di Darkrai del 19 ottobre | Pokémon Unite
+## excerpt
+Ho notizie importanti su Darkrai da Pokémon Unite Japan. Dal 19 ottobre Darkrai ha ricevuto potenziamenti enormi, tra cui più PS, difesa e difesa speciale dal livello 1 al 15. Abilità chiave come l’attacco potenziato, Psichico, Neropulsar, Congiura e Lacerombra hanno ricevuto riduzioni dei tempi di ricarica e aumenti dei danni significativi. Queste modifiche puntano a rendere Darkrai più resistente e potente in battaglia. Gli aggiornamenti recenti risolvono anche i problemi di prestazioni di Darkrai, rendendolo un...
+## ache.title
+Patch “d’emergenza”? Darkrai sta bene. Tu stai bene
+## ache.note
+19 ottobre, e Darkrai riceve grandi potenziamenti: più PS e difese, tempi di ricarica più brevi, più danni, definito da provare assolutamente. “Emergenza” e “da provare assolutamente” trasformano una patch di bilanciamento in un allarme, e un Pokémon appena potenziato è una spinta a prenderlo finché è forte. Niente in una patch note è un’emergenza.
+## ache.watch.0
+una patch presentata come “emergenza”
+## ache.watch.1
+“da provare assolutamente” dopo un grosso potenziamento
+## ache.watch.2
+potenziamenti che ti fanno venire voglia di comprare
+## ache.tip
+Un personaggio potenziato ci sarà ancora la settimana prossima. Provalo quando vuoi tu, non quando lo dice la patch.
+## ache.lines.0
+emergenza? l’unica emergenza è il tuo sonno
+## ache.lines.1
+da provare assolutamente. o assolutamente no. decidi tu
+## ache.lines.2
+arrivano i potenziamenti, seguono i depotenziamenti. vedrai
+## b2
+<1>Ho notizie importanti su Darkrai da Pokémon Unite Japan. Dal 19 ottobre Darkrai ha ricevuto potenziamenti enormi, tra cui più PS, difesa e difesa speciale dal livello 1 al 15. Abilità chiave come l’attacco potenziato, Psichico, Neropulsar, Congiura e Lacerombra hanno ricevuto riduzioni dei tempi di ricarica e aumenti dei danni significativi. Queste modifiche puntano a rendere Darkrai più resistente e potente in battaglia. Gli aggiornamenti recenti risolvono anche i problemi di prestazioni di Darkrai, rendendolo da provare assolutamente. Restate sintonizzati per altre discussioni su Darkrai, e condividete con noi le vostre partite!</1>
