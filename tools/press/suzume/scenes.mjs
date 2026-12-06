@@ -90,3 +90,23 @@ td:last-child{border-radius:0 10px 10px 0;background:#fbe9ec;color:#5e0c17}
 <table><thead><tr><th scope="col">Where</th><th scope="col">The film says</th><th scope="col">The film does</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>`;
   return page('What the film says against what it does', css, body, '');
 }
+
+// The turning point of the conversation between Nero and Claude (translated from Italian), as a chat log: all of it
+// visible and readable in order; nothing to unlock.
+export function chat() {
+  const lines = [
+    ['Nero', 'When Suzume talks to her child self, it looks like she’s helping her get over the trauma. But the point is that she doesn’t stress her mum’s love and importance, which would still stay with her for good even though she’s gone. In fact, she removes her from the equation, and talks to her about all the people she’ll get to meet in the future.'],
+    ['Nero', 'It sounds good, but the mother is forgotten and replaced too, just like Daijin.'],
+    ['Claude', 'You’re right, and I take back what I said. […] “You’ll meet lots of people who will love you” turns the gaze to the future and takes the mother off the stage at exactly the moment she’d be needed most.'],
+    ['Claude', 'Keeping a loss inside and replacing it are two opposite things, and I had confused them.'],
+  ];
+  const css = `ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14.5px}
+li b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.n{background:var(--navy);color:#fff;border-bottom-left-radius:4px}.n b{color:#ffd4d9}
+.c{justify-self:end;background:var(--soft);color:var(--ink);border-bottom-right-radius:4px}.c b{color:var(--red)}`;
+  const body = `<h3>Where the conversation turned</h3><p class="sub">Claude had first read the ending more kindly. Nero pushed back.</p>
+<ol>${lines.map(([w, t]) => `<li class="${w === 'Nero' ? 'n' : 'c'}"><b>${esc(w)}</b>${esc(t)}</li>`).join('')}</ol>
+<p class="note">From their conversation of 6 December 2026, translated from Italian. […] marks a cut.</p>`;
+  return page('Where the conversation between Nero and Claude turned', css, body, '');
+}

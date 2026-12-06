@@ -16,7 +16,13 @@ This essay discusses Daijin's fate, the last scene in the Ever-After and the fin
 
 Suzume is beautiful to look at. The art design is amazing, and the soundtrack by RADWIMPS and Kazuma Jinnouchi is solid: not as good as RADWIMPS' score for *Your Name*, but still good. And still, to me, this film is an incredible low. A girl who lost her mother in the 2011 Tōhoku disaster travels across Japan with a young man trapped in a child's chair, closing the doors that let disaster into the world. It ends with her comforting her four-year-old self. On paper, everything about it sounds like a story about healing.
 
-I don't think it is. **Suzume pretends to have values, but the morality it argues for is empty, cold and cruel.** Its real logic isn't healing. It's **substitution**: the bonds with those who are gone get closed, replaced or rewritten with nicer things, and the film calls that growing up.
+My conversation with Claude started with one line of mine, and I still stand by it:
+
+> I saw Suzume. It's a film that pretends to have values, but argues for a morality that is empty, cold, meaningless and cruel.
+>
+> — Nero, opening our conversation
+
+Claude agreed with half of it. It didn't think the film was meaningless: it called it **hypocritical**, and that turned out to be the better word. Over the conversation I sharpened the rest. **Suzume pretends to have values, but the morality it argues for is empty, cold and cruel.** Its real logic isn't healing. It's **substitution**: the bonds with those who are gone get closed, replaced or rewritten with nicer things, and the film calls that growing up.
 
 I think poor values should be opposed openly, especially when they come wrapped in beautiful animation. So first I'll give the film its best case. Then I'll set what it says against what it does, in three places: a cat, a mother and a door. Then I'll answer the defences I expect.
 
@@ -48,15 +54,21 @@ And nobody in the film says a word about it. Suzume doesn't, and neither does So
 
 Talking it through, Claude named the rule behind my discomfort. The world of Suzume needs someone to be the keystone, and the film never questions that rule. It only decides who. **Suzume refuses Souta's sacrifice, but she accepts Daijin's.** She crosses into the Ever-After to pull Souta out of the ground, and she pushes Daijin back into it. What separates them isn't fairness. It's how much she loves each of them.
 
-> Affection decides who pays, not justice.
+> It's not justice that decides, it's affection. The boy she likes gets saved, while the child-creature goes back under the ground. It's exactly the logic of "someone has to pay, preferably someone who doesn't count", and the film passes it off as tenderness.
 >
 > — Claude, in our conversation
 
-Claude also caught a contradiction. Suzume's job is to remember the forgotten: before she locks each door, she hears the voices of the people who used to live in that place. The whole film is a lesson about not forgetting what we abandon. Then it abandons Daijin, and forgets him.
+Claude also caught a contradiction. Suzume's job is to remember the forgotten: before she locks each door, she hears the voices of the people who used to live in that place. The whole film is a lesson about not forgetting what we abandon. Then it abandons Daijin, and forgets him. As Claude put it: the film has values, **"but it applies them only to those it finds likeable."**
 
 <<SCENE:ledger>>
 
-I'll be honest about why this matters to me. **I loved Daijin the way I loved my cat.** Maybe that's why I can't watch his ending as tenderness. When a small creature chooses you, you don't get to hand the choice back once it gets inconvenient.
+I'll be honest about why this matters to me. This is what I wrote to Claude:
+
+> I loved Daijin from the start, just as I loved my little cat, and I think bonds with those who are gone shouldn't be rewritten with nice things.
+>
+> — Nero
+
+Claude understood why Daijin doesn't feel like a flaw in the script to me, but like a wrong: **"The film asks you to love him, and then asks you to find it right that he disappears."**
 
 ::space
 
@@ -70,15 +82,17 @@ In the last scene, teenage Suzume finds her four-year-old self and comforts her.
 
 What she doesn't do is stress the mother's love, or tell the child that this love stays with her. **She takes the mother out of the picture** and talks only about the people the girl will meet in the future. It doesn't strictly deny the grief. But it's hypocritical: it sounds good, while the mother is forgotten and replaced, just like Daijin.
 
-> It sounds good, and the mother is forgotten anyway.
+<<SCENE:chat>>
 
-Claude pushed the point further. The little yellow chair is the mother's last gift: she made it for Suzume's birthday. In this scene it is the perfect chance to name her: *your mother made this, and she loved you*. The film doesn't use it. **Every explicit word goes to the future, and the mother gets only an implication.** That imbalance is a choice about what matters, not just a matter of style.
+Claude pushed the point further. The little yellow chair is the mother's last gift: she made it for Suzume's birthday. In this scene it is the perfect chance to name her. In Claude's words: **"The film has the right object in its hands and doesn't use it. Suzume doesn't say 'your mum made this for you'."** **Every explicit word goes to the future, and the mother gets only an implication.** That imbalance is a choice about what matters, not just a matter of style.
 
 And look where the chair goes. It is handed to the child as a support for now, while the grown-up Suzume walks away without it. **The mother's comfort becomes a phase of childhood**, something you lean on until you're old enough to stop.
 
-I disapprove.
+I disapprove, and I told Claude so:
 
-> True family love is eternal. It transcends death, and it doesn't bind.
+> True family love is eternal. It transcends death, and it doesn't bind anyway.
+>
+> — Nero
 
 ::space
 
@@ -102,9 +116,12 @@ Claude brought the research into our conversation. Suzume's view of grief has a 
 
 Grief research has moved on. In 1996, Dennis Klass, Phyllis Silverman and Steven Nickman published *Continuing Bonds: New Understandings of Grief*. Their finding: **the bond with the dead is not cut.** It changes, it stays active for life, and keeping it is healthy, not a failure to let go. Since then, that view has become widely accepted among grief researchers.
 
-Reading it, I recognised my own position in the second model. The film takes the first one and presents it as wisdom.
+Reading it, I recognised my own position in the second model. Claude's verdict on the film was blunt:
 
-> Freud: take the love back, so it's free for someone new. Continuing bonds: keep it, and let it change with you.
+> The film arrives thirty years late, and presents it as wisdom.
+>
+> — Claude
+
 
 ::space
 
@@ -164,4 +181,4 @@ When someone you love is gone, what happens to the bond?
 
 — Nero
 
-*Written by Nero for TZERØ, a journal by Artache Creative Studio. The essay comes from a conversation between Nero and Claude (Anthropic's AI): the thesis and the positions are Nero's, the arguments marked as Claude's are Claude's, and Claude drafted the text from Nero's brief. Japanese lines are from the original release, translated by us. Poster: © 2022 「すずめの戸締まり」製作委員会 (Suzume Film Partners), shown for review. Suzume is a film by Makoto Shinkai, produced by CoMix Wave Films and STORY inc., released by TOHO and, outside Asia, by Crunchyroll.*
+*Written by Nero for TZERØ, a journal by Artache Creative Studio. The essay comes from a conversation between Nero and Claude (Anthropic's AI): the thesis and the positions are Nero's, the arguments marked as Claude's are Claude's. Quotes from the conversation (6 December 2026, held in Italian) are our translations; Claude drafted the text from it and from Nero's brief. Japanese lines are from the original release, translated by us. Poster: © 2022 「すずめの戸締まり」製作委員会 (Suzume Film Partners), shown for review. Suzume is a film by Makoto Shinkai, produced by CoMix Wave Films and STORY inc., released by TOHO and, outside Asia, by Crunchyroll.*
