@@ -1,0 +1,24 @@
+## title
+Guida iniziale al personaggio: Faycal | Sword of Convallaria
+## excerpt
+In questo episodio scopriamo il personaggio leggendario Faycal di Sword of Convallaria. Scopri come ottenere Faycal, il suo ruolo da Seeker contro i distruttori, ed esplora a fondo tratti, abilità e capacità. Ti mostrerò anche una demo del suo potenziale in battaglia, insieme ad alcune strategie avanzate. Non perderti come padroneggiare le abilità critiche di Faycal e massimizzare il suo impatto sul campo di battaglia. Restate sintonizzati per altre guide e consigli!
+## ache.title
+Lezione uno: Faycal è leggendario. Anche Ache è leggendario
+## ache.note
+Questa guida iniziale si apre con come ottenere Faycal, l’unità “leggendaria”, prima ancora di arrivare alle sue abilità. Etichette come “leggendario” vendono tantissimo, e una demo di battaglia lo mostra al suo meglio perché tu te lo immagini nella tua squadra. Il “non perderti” finale è la spintarella.
+## ache.watch.0
+“leggendario” come cartellino del prezzo
+## ache.watch.1
+una demo che lo mostra al suo apice
+## ache.watch.2
+“non perderti”
+## ache.tip
+Prima di imparare come ottenere un’unità, chiediti cosa faresti di diverso con lei. Se la risposta è “non molto”, lasciala perdere.
+## ache.lines.0
+leggendario è solo un’etichetta di rarità
+## ache.lines.1
+le immagini della demo sono il trailer, non il film
+## ache.lines.2
+perdersi qualcosa è permesso. è riposante
+## b2
+<1>In questo episodio scopriamo il personaggio leggendario Faycal di Sword of Convallaria. Scopri come ottenere Faycal, il suo ruolo da Seeker contro i distruttori, ed esplora a fondo tratti, abilità e capacità. Ti mostrerò anche una demo del suo potenziale in battaglia, insieme ad alcune strategie avanzate. Non perderti come padroneggiare le abilità critiche di Faycal e massimizzare il suo impatto sul campo di battaglia. Restate sintonizzati per altre guide e consigli!</1>
