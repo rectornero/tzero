@@ -17,9 +17,9 @@ Ancora sull’ottimizzazione delle risorse
 ## b13
 Uno degli obiettivi principali di TZERO è ottimizzare le risorse, cioè sia il tempo sia il denaro spesi nel gioco. Sappiamo che i giochi ritmici possono essere costosi, e vogliamo sostenere i giocatori della community nel raggiungere i loro obiettivi spendendo il minimo possibile. Il nostro scopo è aiutare i giocatori a sfruttare al massimo le loro stelle limitate, la valuta di gioco e il denaro reale, senza rinunciare al divertimento.
 ## b15
-<1>Ottimizzazione del gacha</1>: una delle spese più significative nei giochi ritmici è il gacha
+<1>Ottimizzazione del gacha</1>: una delle spese più significative nei giochi ritmici è il sistema
 ## b17
-. I giocatori devono spendere valuta di gioco o denaro reale per ottenere le carte migliori con cui competere negli eventi. Per ottimizzare la spesa nel gacha, TZERO offrirà queste strategie:
+gacha. I giocatori devono spendere valuta di gioco o denaro reale per ottenere le carte migliori con cui competere negli eventi. Per ottimizzare la spesa nel gacha, TZERO offrirà queste strategie:
 ## b18.0.0
 Scegliere il momento giusto: a volte le probabilità del gacha sono migliori in certi giorni della settimana o durante eventi specifici. TZERO terrà traccia delle probabilità e consiglierà il momento migliore per spendere la tua valuta.
 ## b18.1.0
