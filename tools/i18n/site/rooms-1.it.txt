@@ -830,3 +830,321 @@ I nuovi giocatori partono con # PV (# reclutamenti). Reclutamento di prova gratu
 Non serve una pity perché nulla di pagato è al buio, ma i pesi della formazione di # Pokémon e il tasso dei cromatici non sono pubblicati (“il tasso esatto di apparizione è sconosciuto” secondo i tracker della community). Nessuna garanzia che una specie scelta compaia al prossimo aggiornamento. [#, #]
 ## 879
 Il gioco online non richiede Nintendo Switch Online. PV e Pokémon restano quando fai una pausa; i reclutamenti di prova e le ricompense stagionali del pass non aspettano. Nessun sistema di recupero trovato. [#, #]
+## 881
+Tre missioni giornaliere (circa # PV più Quick Coupon), un timer della formazione di # ore, e missioni dell’abbonamento attive solo mentre l’abbonamento è attivo. Nessuna stamina trovata. [#, #]
+## 883
+I regolamenti cambiano il pool legale: la Ver. # ha portato il Regolamento M-C con sei nuove Megaevoluzioni e ha tolto mosse ad alcuni Pokémon. I vecchi reclutamenti non diventano più deboli per inflazione delle statistiche, ma ogni regolamento sposta quali Pokémon sono legali e forti. [#, #]
+## 884
+Controlli parentali delle piattaforme (Nintendo, Apple, Google). Nulla di casuale si vende per soldi, quindi le leggi sulle loot box non mordono. Gli oggetti a pagamento sono un Battle Pass stagionale da $ #, l’abbonamento a $ # al mese o $ # all’anno (box +#, # squadre, missioni dell’abbonamento), e lo Starter Pack. Nessuna azione di regolatori trovata. [#, #, #]
+## 885
+La formazione casuale ogni # ore decide quali specie puoi reclutare, e i suoi pesi non sono pubblicati. Pubblicare le probabilità della formazione e aggiungere una via diretta, a prezzo in PV, verso una specie scelta colmerebbe la lacuna principale.
+## 886
+<1># articolo</1><2>#</2>
+## 888
+<1/><2>€#</2><3>+ € # DLC</3>
+## 889
+€ #. + € # per il DLC, mai a caso.
+## 890
+<1>Prezzo di ciò che vuoi</1><2>€#</2>
+## 891
+<1>Tutto, tutto incluso</1><2>€#</2>
+## 892
+<1>Prezzo di un’unità desiderata</1><2/><3>#</3><4>editore</4>
+## 893
+<1>Prezzo di un’unità completa</1><2/><3>#</3><4>editore</4>
+## 894
+<1>Via gratuita</1><2/><3>#</3><4>editore</4>
+## 895
+Non si vende nulla di casuale. Gioco premium; il DLC a pagamento “Il tesoro dell’Area Zero” è un’espansione a contenuto fisso (prezzo di listino $ #, non ricontrollato). [#]
+## 896
+Ogni Pokémon si ottiene giocando o scambiando; gioco completo più DLC hanno un prezzo unico. Lotte online e scambi richiedono Nintendo Switch Online. [#]
+## 897
+Tutti i contenuti nel gioco base e nel DLC; i Dono Segreto gratuiti e gli eventi Raid Teracristal aggiungono Pokémon senza costi. [#, #]
+## 898
+Non servono probabilità a pagamento. I tassi di incontro e dei cromatici non sono mostrati nel gioco ma non sono monetizzati. [#]
+## 899
+Giochi al tuo ritmo; nessuna scelta della difficoltà nella storia principale. [#]
+## 900
+Nessuna giornaliera; gli eventi sono facoltativi. [#]
+## 902
+I regolamenti delle classificate ruotano, ma le statistiche sono fissate dal gioco; nulla di pagato aggiunge potenza. [#]
+## 903
+Adatto a tutte le età, nessuna microtransazione, controlli parentali Nintendo. [#]
+## 904
+Divertimento su # · Impegno in ore, colorato per livello dal verde acqua (Leggero) al prugna (Hardcore), mai buono o cattivo (un gioco per giocatore singolo comprato una volta non ha scala di Libertà) · Prezzo come cifra reale.
+## 905
+Letta sulla versione Aggiornamento “remaster” gratuito, marzo # · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 906
+<1>Steam · Recensioni degli utenti</1><2>Molto positive (#%)</2>
+## 907
+<1/><2>€#</2><3>nessun DLC</3>
+## 908
+€ #. Il gioco completo; nessun DLC a pagamento.
+## 909
+Circa # ore di storia; un domatore di mostri con modalità di difficoltà da gentile a punitiva.
+## 910
+Un gioco per giocatore singolo che compri una volta non ha scala di Libertà: nulla al suo interno si vende a caso o a tempo, quindi il cartellino dice cosa chiede al tuo portafoglio. L’Impegno è quanto il gioco chiede alle tue giornate: le ore per la storia principale, e una parola da Leggero (si adatta facilmente) a Hardcore (chiede di più). È una nostra stima da due cose: quanto dura la storia principale (circa # ore qui) e quanta abilità e pazienza chiede il gioco, contando le sue opzioni di difficoltà.
+## 911
+Un GdR di mostri da addomesticare venduto una volta, con un grande aggiornamento gratuito nel # e nessun orologio.
+## 912
+Letta sulla versione Patch # (#), ultimo aggiornamento di funzioni; in modalità manutenzione da allora · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 913
+<1/><2>€#</2><3>tutto incluso</3>
+## 914
+€ #. Shop chiuso nel #: non c’è più niente da comprare.
+## 915
+Monetizzazione rimossa con la patch # (giugno #): niente Tamer Pass né acquisti nello shop premium; le Nova già comprate restano utilizzabili. Lo shop di prima vendeva estetici direttamente, mai a caso. [#, #]
+## 916
+Ogni Temtem si cattura o si alleva giocando; prezzo unico. [#]
+## 917
+Tutti i contenuti inclusi. [#]
+## 918
+Nessuna probabilità a pagamento. Le probabilità di Luma (cromatici) e dell’allevamento valgono solo nel gioco. [#]
+## 919
+Giochi al tuo ritmo; modalità in stile Nuzlocke. [#]
+## 920
+MMO leggero con attività facoltative simili a giornaliere; nessuna pressione a pagare. [#]
+## 921
+Nessuna nuova stagione, quindi nessun nuovo oggetto a tempo; gli estetici delle stagioni passate non ci sono più. I server restano accesi senza chiusura annunciata, ma un gioco solo online dipende da loro. [#, #]
+## 922
+Nessun contenuto nuovo dopo il #, quindi nessun creep. [#]
+## 923
+Nessun acquisto; gioco online con altre persone. [#]
+## 930
+Letta sulla versione Persona # Royal su PS#, PS#, Switch, Xbox, PC; nessuna nuova patch nel # · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 931
+<1>Metacritic · Metascore</1><2>#</2><3>Royal, PS#</3>
+## 932
+<1>Metacritic · Voto degli utenti</1><2>#</2><3>Royal, PS#</3>
+## 933
+<1/><2>€#</2><3>DLC inclusi</3>
+## 934
+€ #. Persona # Royal sulle piattaforme di oggi include i vecchi DLC (costumi, musiche, battaglie bonus).
+## 935
+Circa # ore di storia scandita dal calendario; a turni, con opzioni di difficoltà gentili. Il tempo è l’impegno.
+## 936
+Nessuna vera lacuna; lo spin-off gacha Persona #: The Phantom X (#) è un prodotto separato e richiederebbe una lettura a sé.
+## 939
+Letta sulla versione Game of the YoRHa Edition (PS#, PC, Xbox); The End of YoRHa Edition (Switch) · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 940
+<1>Metacritic · Metascore</1><2>#</2><3>PS#</3>
+## 941
+<1>Metacritic · Voto degli utenti</1><2>#</2><3>PS#</3>
+## 942
+€ #. L’edizione Game of the YoRHa include il DLC #C#C#D#.
+## 943
+Circa # ore fino al primo finale, di più per quelli veri; azione regolabile dal gioco automatico in Facile fino al Molto difficile in cui muori con un colpo.
+## 947
+Letta sulla versione Uscita su PS# (#), giocabile su PS# tramite retrocompatibilità · nov # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 948
+Circa # ore di sparatorie e piattaforme amichevoli, con una modalità più facile.
+## 949
+Nessuna vera lacuna; solo PS#, giocabile su PS# tramite retrocompatibilità.
+## 955
+<1>Metacritic · Metascore</1><2>#</2><3>Nintendo Switch #, il remake del #, # recensioni della critica</3>
+## 956
+<1>Metacritic · Voto degli utenti</1><2>#</2><3>Nintendo Switch #, il remake del #, # valutazioni</3>
+## 958
+Il remake del #: circa # ore di dungeon e enigmi; giusto, ma si aspetta che tu capisca le cose da solo.
+## 959
+Un classico ad acquisto unico, ora rifatto per Switch #, con l’originale ancora nella libreria di Switch Online.
+## 960
+Il remake è solo per Switch # e l’originale richiede un abbonamento; un acquisto a sé dell’originale darebbe un modo permanente di possederlo.
+## 967
+<1/><2>€#</2><3>con extra Deluxe</3>
+## 968
+€ # + € #. Il gioco costa € #; l’upgrade Deluxe (abiti e skin dei gadget) costa circa € # in più, mai a caso.
+## 969
+Circa # ore di furtività e azione (nostra stima), con opzioni di difficoltà.
+## 971
+Letta sulla versione Uscita su Steam / Switch / Xbox / PlayStation, nessun aggiornamento live · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 972
+<1>Steam · Recensioni degli utenti</1><2>Estremamente positive (#%)</2>
+## 973
+Circa # ore; i combattimenti a turni sono gentili, ma i suoi temi (depressione, ansia, autolesionismo) sono pesanti, e si apre con un avviso sui contenuti.
+## 975
+<1/><2>~€#</2><3>per membro SSR</3>
+## 976
+Gratis per iniziare. Membro SSR desiderato: circa € # (nostra stima) o circa # settimane di gioco gratuito.
+## 977
+Banner pick-up: ciascuno dei cinque membri SSR in pick-up #%; membri SSR e snapshot #% insieme. Scambio da # Gacha Pt per banner (un punto per estrazione); un SSR specifico richiede in media circa # estrazioni senza lo scambio. Prezzo in stelle per estrazione non confermato nella nostra ricerca (stima). [#, #, #]
+## 978
+Tassi e regole sono mostrati su ogni pagina gacha nel gioco; i Gacha Pt non usati si convertono in Star Sticker a # per punto dopo il periodo di scambio. [#, #]
+## 979
+Ogni banner pick-up ha uno scambio a # estrazioni: i punti di ogni estrazione si scambiano con il membro che vuoi, e i punti avanzati diventano Star Sticker invece di sparire.
+## 980
+I membri sono venduti solo come estrazioni casuali (#% per ogni SSR in pick-up), e non abbiamo ancora confermato il prezzo in soldi veri di un’estrazione; questa prima lettura si basa su stime.
+## 981
+Letta sulla versione Server globale, dicembre # (#° anniversario) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 982
+Finché Nero non lo valuta di persona, questa è la nostra stima da una sola fonte (App Store): ogni punteggio portato su una scala da # a #, critica e giocatori come metà uguali, letti a mano a dic #. Non è il punteggio di nessun sito.
+## 983
+<1>App Store · Voto dei giocatori</1><2># su #</2><3>store tedesco, # valutazioni</3>
+## 984
+<1/><2>~€#</2><3>per #★ in evidenza</3>
+## 985
+Gratis per iniziare. Membro #★ in evidenza desiderato: circa € # (nostra stima) o circa # settimane di gioco gratuito.
+## 986
+I membri arrivano da estrazioni casuali comprate con le stelle; le campagne d’anniversario raddoppiano i tassi #★ e #★. I sigilli gacha avanzati si convertono in Star Seal per i membri #★ passati. Prezzo di un’estrazione in euro non confermato (stima). [#, #]
+## 987
+I sigilli gacha non usati diventano Star Seal da scambiare con membri #★ passati, quindi le estrazioni non vanno mai perse del tutto.
+## 988
+Letta sulla versione Server globale, dicembre # · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 989
+<1>Google Play · Voto degli utenti</1><2>#</2><3>Italia, tutti i dispositivi, #K valutazioni, versione inglese</3>
+## 990
+Gratis per iniziare. Carta #★ in evidenza desiderata: circa € # (nostra stima) o circa # settimane di gioco gratuito.
+## 991
+Tasso #★ #% (#% sui banner festival); ogni #★ in evidenza circa #%. Un’estrazione costa # cristalli; # sigilli si scambiano con una carta scelta. Prezzo in euro dei cristalli non confermato (stima). [#, #]
+## 992
+Uno scambio a # estrazioni ti fa scegliere la carta che vuoi, e gli eventi di storia restano leggibili dopo la fine.
+## 993
+Le carte sono vendute solo come estrazioni casuali (circa #% per ogni #★ in evidenza), e il nostro prezzo è una stima finché non confermiamo quanto costano i cristalli.
+## 994
+Letta sulla versione Server inglese, dicembre # · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 995
+<1/><2>~€#</2><3>per carta #★</3>
+## 996
+Gratis per iniziare. Carta #★ desiderata: circa € # (nostra stima) o circa # settimane di gioco gratuito.
+## 997
+Un’estrazione costa # diamanti (# per dieci). Una multi da # senza #★ ne garantisce uno nella successiva; gli eventi hanno proposto scout con #★ garantito. Probabilità #★ e prezzi dei diamanti non confermati (stima). [#, #]
+## 998
+Gli eventi aggiungono spesso uno scout che garantisce un #★, e una multi da # senza #★ ne garantisce uno nella successiva.
+## 999
+Le carte sono vendute solo come estrazioni casuali e non abbiamo potuto confermare le probabilità #★ né il prezzo in euro dei diamanti; questa prima lettura si basa su stime.
+## 1000
+Letta sulla versione Live (# set) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1001
+<1/><2>€#</2><3>per mazzo, guadagnato giocando</3>
+## 1002
+€ # per mazzo. Nell’app nulla è venduto per soldi veri: le carte arrivano dal gioco, dal crafting e dal battle pass, più le carte codice dei prodotti fisici.
+## 1003
+<1>Prezzo di un’unità desiderata</1><2/><3>#</3><4>riportato</4>
+## 1004
+<1>Via gratuita</1><2/><3>#</3><4>riportato</4>
+## 1005
+Gratuito senza acquisti in-app in soldi veri (lettera degli sviluppatori, luglio #); Monete, Crediti e Cristalli arrivano tutti dal gioco; le carte codice dei prodotti fisici sbloccano bustine e mazzi. [#, #]
+## 1006
+<1>?</1>Pacchetti allineati al costo di un’estrazione (peso #)
+## 1007
+<1>Attesa per un’unità persa</1><2/><3>#</3><4>riportato</4>
+## 1008
+<1>Contenuti che restano</1><2/><3>#</3><4>riportato</4>
+## 1009
+<1>Shop tranquillo</1><2/><3>#</3><4>riportato</4>
+## 1010
+Letta sulla versione Live (lancio globale ottobre #) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1011
+<1/><2>€#</2><3>per Combattente limitato</3>
+## 1012
+Gratis per iniziare. Combattente limitato desiderato: € # o circa # settimane di gioco gratuito.
+## 1013
+Banner del Combattente limitato: pity massima a #, soft pity da #, #/# per il Combattente in evidenza, pity conservata nello stesso tipo di banner. In media circa # estrazioni per Combattente in evidenza. Prezzo di un’estrazione: circa € # al miglior pacchetto normale (i soliti € # del genere per circa # estrazioni), una nostra stima finché non leggiamo lo shop del gioco. [#, #]
+## 1014
+Combattenti e Partner sono venduti solo come estrazioni casuali con un #/#. Una garanzia conservata dopo una sconfitta e la vendita diretta di un Combattente scelto lo migliorerebbero di più.
+## 1015
+Letta sulla versione Switch # Edition, con l’espansione Mega Dimension · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1016
+<1>Metacritic · Metascore</1><2>#</2><3>punteggio principale, # critici</3>
+## 1017
+<1>Metacritic · Voto degli utenti</1><2>#</2><3># valutazioni</3>
+## 1018
+<1/><2>€#</2><3>+ € # espansione</3>
+## 1019
+€ #. + circa € # per l’espansione Mega Dimension, mai a caso.
+## 1020
+Gioco Nintendo a prezzo pieno; un’espansione a pagamento. Nessuna casualità a pagamento. [#]
+## 1023
+<1>App Store · Voto dei giocatori</1><2># su #</2><3>store USA, # valutazioni</3>
+## 1024
+<1/><2>€#</2><3>per Trekker #★</3>
+## 1025
+Gratis per iniziare. Trekker #★ desiderato: € # o circa # settimane di gioco gratuito.
+## 1026
+Banner limitati: il Trekker in evidenza si può riscattare dopo # estrazioni (il conteggio si azzera a ogni banner); una garanzia nascosta a # estrazioni passa al successivo. In media circa # estrazioni per Trekker in evidenza. Un’estrazione costa # di valuta premium; le missioni giornaliere ne danno circa #. Prezzo di un’estrazione circa € # (nostra stima). [#, #]
+## 1028
+Ogni banner limitato ti fa riscattare il Trekker in evidenza dopo # estrazioni, e una garanzia nascosta a # estrazioni passa al successivo, quindi il caso peggiore ha un limite.
+## 1029
+Le entrate gratuite sono scarse (giocatori e stampa le hanno definite avare al lancio: circa # di valuta premium al giorno contro # per estrazione), quindi la via gratuita è lenta. Più estrazioni gratuite, o un conteggio da # conservato, cambierebbero di più la lettura.
+## 1031
+<1/><2>€#</2><3>per Operatore #★</3>
+## 1032
+Gratis per iniziare. Operatore #★ desiderato: € # o circa # settimane di gioco gratuito.
+## 1033
+Banner limitato (Chartered): un #★ è garantito entro # estrazioni (si conserva), quello in evidenza è un #/#, e l’Operatore in evidenza è garantito una volta a # estrazioni (non si conserva). Calcolo: in media circa # estrazioni per Operatore in evidenza. Prezzo di un’estrazione: circa € # al miglior pacchetto normale (i soliti € # del genere per circa # estrazioni), una nostra stima finché non leggiamo lo shop del gioco. [#, #]
+## 1034
+La pity verso un #★ passa tra i banner limitati, e una garanzia una tantum a # estrazioni mette un tetto al prezzo dell’Operatore in evidenza; la metà del gioco dedicata a costruire la fabbrica chiede pianificazione, non spesa.
+## 1035
+Operatori e armi sono venduti solo come estrazioni casuali con un #/#, e la garanzia a # estrazioni si azzera a ogni banner. Vendere direttamente un Operatore scelto, o conservare il conteggio da #, lo migliorerebbe di più.
+## 1036
+Letta sulla versione Iceborne Master Edition (aggiornamento finale #) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1037
+<1/><2>€#</2><3>+ € # Iceborne</3>
+## 1038
+€ #. + circa € # per l’espansione Iceborne; armature stratificate e gesti sono estetici a pagamento facoltativi.
+## 1039
+Gioco base più l’espansione Iceborne; DLC estetici facoltativi (armature stratificate, gesti, adesivi) comprati direttamente. [#]
+## 1040
+Letta sulla versione Sunbreak (aggiornamento finale #) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1041
+<1/><2>€#</2><3>+ € # Sunbreak</3>
+## 1042
+€ #. + circa € # per l’espansione Sunbreak; armature stratificate e abiti dei compagni sono estetici a pagamento facoltativi.
+## 1043
+Gioco base più l’espansione Sunbreak; DLC estetici facoltativi comprati direttamente. [#]
+## 1045
+<1>Steam · Recensioni degli utenti, tutte le lingue</1><2>Contrastanti (#%)</2><3># recensioni</3>
+## 1046
+<1/><2>~€#</2><3>per Battle Imagine top</3>
+## 1047
+Gratis per iniziare. Battle Imagine top desiderata: € # o circa # settimane di gioco gratuito.
+## 1048
+Due gacha: uno per gli estetici (nessuna potenza) e uno per le Battle Imagine (potenza); una valuta premium si compra solo con i soldi. Il prezzo di una Imagine top è una nostra stima, con un intervallo ampio. [#, #]
+## 1049
+Un MMO con limiti settimanali e attività giornaliere; la nostra stima è circa # minuti al giorno per stare al passo. [#]
+## 1050
+Letta sulla versione Versione #.x, live (lancio globale luglio #) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1051
+<1/><2>€#</2><3>per Operativo limitato</3>
+## 1052
+Gratis per iniziare. Operativo limitato desiderato: € # o circa # settimane di gioco gratuito.
+## 1053
+Banner degli Operativi limitati: un #★ entro # estrazioni, un #/# per quello in evidenza, pity condivisa tra i banner di Operativi attivi insieme. In media circa # estrazioni per Operativo in evidenza (nostro modello). Prezzo di un’estrazione: circa € # al miglior pacchetto normale (i soliti € # del genere per circa # estrazioni), una nostra stima finché non leggiamo lo shop del gioco. [#, #]
+## 1054
+Operativi e armi sono venduti solo come estrazioni casuali con un #/# alla pity massima #. Una garanzia conservata dopo una sconfitta su ogni banner, o la vendita diretta di un Operativo scelto, lo migliorerebbe di più.
+## 1058
+Letta sulla versione Versione #.x, live (lancio globale ottobre #; su Steam dal #) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1059
+<1>Steam · Recensioni degli utenti, tutte le lingue</1><2>Molto positive (#%)</2><3># recensioni</3>
+## 1060
+<1/><2>€#</2><3>per Arcanista #✦</3>
+## 1061
+Gratis per iniziare. Arcanista #✦ desiderato: € # o circa # settimane di gioco gratuito.
+## 1062
+Banner limitati: pity massima a # estrazioni, soft pity da #, #/# con garanzia dopo una sconfitta, pity condivisa e conservata. In media circa # estrazioni per Arcanista in evidenza. Prezzo di un’estrazione: circa € # al miglior pacchetto normale (i soliti € # del genere per circa # estrazioni), una nostra stima finché non leggiamo lo shop del gioco. [#]
+## 1063
+La pity è condivisa e passa tra i banner, un #/# perso garantisce il successivo, e non c’è un banner delle armi: i Psychube arrivano dal gioco. I capitoli della storia restano.
+## 1068
+Letta sulla versione Con Episode Aigis: The Answer · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1069
+<1/><2>€#</2><3>con Expansion Pass</3>
+## 1070
+€ # + € #. Il gioco costa € #; l’Expansion Pass (epilogo Episode Aigis, costumi, musiche) costa circa € #.
+## 1071
+Circa # ore su un calendario scolastico; a turni, con una difficoltà Pacifica per la storia.
+## 1073
+Letta sulla versione Versione d’uscita (ottobre #) · dic # · metodo # (bozza) · bozza: Nero la rivede prima che conti
+## 1074
+<1/><2>€#</2><3>con tutti i DLC</3>
+## 1075
+€ # + € #. Il gioco costa € #; otto set di costumi e musiche a circa € # l’uno aggiungono circa € #, mai a caso.
+## 1076
+Circa # ore di fantasy scandito dal calendario; a turni, con boss tosti e una modalità Storia per una partita più gentile.
+## 1080
+<1/><2>€#</2><3>per vicino · abiti a estrazione</3>
+## 1081
+€ # per vicino. Ogni vicino e la sua storia sono gratis, parola dello studio; le estrazioni vendono abiti e decorazioni, e il loro prezzo si legge sulla versione di lancio.
+## 1082
+Lead designer: la monetizzazione è solo estetica; l’interazione di base, compresi tutti i PNG, è aperta a tutti. Le estrazioni usano un sistema gacha come gli altri giochi HoYoverse, per estetici e personalizzazione. [#, #]
+## 1083
+Un simulatore di vita accogliente; routine giornaliere e timer non sono documentati prima del lancio (nostra stima: circa # minuti al giorno). [#]
