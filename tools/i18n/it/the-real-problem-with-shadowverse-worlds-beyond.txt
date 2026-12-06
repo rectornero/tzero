@@ -1,0 +1,150 @@
+## title
+Il vero problema di Shadowverse: Worlds Beyond
+## excerpt
+Il lancio di Worlds Beyond è stato una delle polemiche più d'impatto che abbia mai visto nell'industria dei videogiochi (non che siano rare, oggigiorno: perfino Mario Kart sembra scatenare un putiferio), ma questa ha catturato in fretta il mio interesse. Il gioco è presto diventato il secondo peggio recensito su Steam, un'impresa niente male, se me lo chiedete, considerando che estetica, doppiaggio e gameplay del gioco di carte sono curati sotto ogni aspetto. Il problema stava nel sistema di monetizzazione, dicono,...
+## ng.then.title
+Quando un lancio ti dice tutto
+## ng.then.body
+Ho scritto di Shadowverse: Worlds Beyond quando il suo lancio è andato storto: un prezzo dei pacchetti cinque volte più alto e un sistema di creazione che teneva in ostaggio i tuoi doppioni. Il gioco in sé era curato e bellissimo.\n\nÈ stata una lezione chiara: i giocatori se ne accorgono quando l'economia gioca contro di loro. La soluzione è semplice da dire e difficile da fare: lascia che le carte che possiedi lavorino per te.
+## b0
+Il lancio di Worlds Beyond è stato una delle polemiche più d'impatto che abbia mai visto nell'industria dei videogiochi (non che siano rare, oggigiorno: perfino Mario Kart sembra scatenare un putiferio), ma questa ha catturato in fretta il mio interesse.
+## b2
+Il gioco è presto diventato il secondo peggio recensito su Steam, un'impresa niente male, se me lo chiedete, considerando che estetica, doppiaggio e gameplay del gioco di carte sono curati sotto ogni aspetto.
+## b4
+Il problema stava nel sistema di monetizzazione, dicono, ma soprattutto hanno quintuplicato le rupie necessarie per comprare un singolo pacchetto, e passare da 100 a 500 non fa una bella impressione a nessuno, purché sappia leggere i numeri.
+## b6
+Un altro punto finito nel mirino delle recensioni è stato il nuovo sistema di creazione, che non permette di "smontare" i doppioni per ottenere risorse a meno di averne già 3 copie, cosa che ovviamente non è facile da ottenere per le carte più rare che magari non ti interessano nemmeno.
+## b7.cap
+3 non è meno di 3, comunque..! Ma ancora non basta per liquefare, su questo siamo d'accordo.
+## b7.0
+3 non è meno di 3, comunque..! Ma ancora non basta per liquefare, su questo siamo d'accordo.
+## b8
+Dopo 27,6 ore di gioco registrate su Steam sono arrivato alla conclusione che il problema non sta né nel costo in rupie né nel nuovo sistema di creazione: entrambi sono più fastidiosi, ma ora il sistema dei pacchetti ha un pity che garantisce una carta leggendaria ogni 10, e il sistema di creazione può ancora contare sui pacchetti completati per generare solo polvere, se vuoi.
+## b10
+<1>Il vero problema di Shadowverse: Worlds Beyond è che è un gioco play-to-play, win-to-win.</1> Sì, avete capito bene: non è un pay-to-win, o almeno non direttamente.
+## b12
+Play-to-play, win-to-win: perché è una seccatura
+## b13
+La principale offerta a pagamento del gioco è il battle pass, e per completarlo servono i soliti 50 livelli. Il problema dei livelli è che le missioni che aumentano i punti riguardano <1>tutte</1> vincere partite. E il problema del vincere partite è che servono le carte. Anche se al lancio hai tutto quello che ti serve, considerando la gran quantità di pacchetti gratuiti ricevuti, in futuro non è detto, soprattutto se ti prendi una pausa dal gioco.
+## b14.cap
+Puoi ottenere fino a 10 livelli se vinci 100 volte... ma non è un'impresa da poco!
+## b14.0
+Puoi ottenere fino a 10 livelli se vinci 100 volte... ma non è un'impresa da poco!
+## b15
+In più, le vittorie danno 1/4 di livello, mentre le sconfitte solo 1/10, rallentando parecchio la progressione. Nella terribile ipotesi di perdere tutte le partite, ti serviranno 500 partite per completare il battle pass, che sembrano parecchie!
+## b17
+Ci sono anche missioni a tempo limitato, che danno qualche livello extra del BP, ma anche quelle richiedono vittorie. Quella che ho avuto io riguardava ottenere le ricompense dei forzieri, che ricevi solo nelle partite vinte.
+## b18.cap
+Alcune giornaliere sono facili da completare, altre invece...
+## b18.0
+Alcune giornaliere sono facili da completare, altre invece...
+## b19
+Perfino le missioni giornaliere, che danno circa mezzo pacchetto, valgono ricompense decenti quando sono basate sulle vittorie.
+## b21.0
+Il vero problema di Shadowverse: Worlds Beyond è che è un gioco play-to-play, win-to-win.
+## b23
+Il problema è questo: se non hai un mazzo solido e una strategia decente, la progressione di base del gioco andrà molto a rilento. Quindi la domanda diventa: c'è un modo per aggirarlo?
+## b25
+Quanto alle giornaliere, puoi cambiare quelle basate sulle vittorie se non hai tempo, ma di solito non sono troppo impegnative. <1>Il vero problema delle giornaliere è il meccanismo di formazione dell'abitudine che ti chiede di tornare a giocare: per quello non ho ancora una risposta.</1>
+## b27
+Parliamo del Battle Pass: per completarlo devi macinare partite. C'è un altro problema nel fatto che non puoi avere più di 10.000 punti a settimana (10 livelli), il che lo lega ancora di più a un investimento di tempo costante.
+## b29
+<1>La vera soluzione per il battle pass è il pacchetto BP + punti, che costa il doppio di quello base ma non ti obbliga a correre altrettanto</1>, e permette a qualsiasi giocatore di arrivare al livello 30 senza troppa fatica. Dopotutto <2>puoi</2> comprarlo dopo esserci arrivato, o anche quando il periodo sta per finire.
+## b31
+Inoltre le nuove espansioni avranno il doppio del tempo che abbiamo ora, rendendo le cose due volte più facili. Non so però se due volte più facile basterà per fare 50 livelli in tutto in due mesi: 60 giorni sono meglio di 30, comunque, soprattutto se avremo ancora missioni a tempo come questa volta. Trovo strano che questa settimana non ce ne siano, però, e non ci farei affidamento.
+## b33
+<1>Il costo "sano" del battle pass, tutto considerato, è di circa 25€</1>, essendo l'unico modo sano per evitare che il meccanismo play-to-play prenda il sopravvento sul giocatore.
+## b35
+<1>Con quello ottieni:</1>
+## b36.0.0
+<1>20 pacchetti</1>
+## b36.1.0
+<1>1 pacchetto leggendario</1>
+## b36.2.0
+<1>1 carta leggendaria creabile</1>
+## b36.3.0
+<1>1 leader</1>
+## b36.4.0
+<1>Qualche oggetto estetico in più</1>
+## b38
+Se vogliamo semplificare tutto, possiamo immaginare di <1>comprare pacchetti di carte digitali a 1€ l'uno, e una carta leggendaria a circa 2€, con un leader gratis in omaggio</1>. Non è granché, considerando che parliamo di pacchetti digitali.
+## b40
+Se consideri il battle pass base, super ripetitivo, la metà del costo non sarà <1>molto</1> meglio, a meno che il gioco non ti piaccia così tanto che giocare così tante partite non sia un problema. Per me lo è, soprattutto perché non hai le risorse per giocare <2>molti</2> mazzi, e devono essere almeno decenti per essere abbastanza divertenti.
+## b43
+Il problema di Shadowverse: Worlds Beyond non sta nella monetizzazione dei pacchetti (<1>è</1> un problema, solo non il principale), ma nel sistema di ricompense, basato sul giocare tante partite per arrivare alla fonte di ricompense più facile, il battle pass, con lo svantaggio aggiuntivo di dover vincere per progredire molto meglio, il che rende la discesa ancora più scivolosa se giochi in modo casual.
+## b45
+Mi sorprende che nessuno abbia mai usato le espressioni "play-to-play" o "win-to-win" per descrivere questi problemi, che possono essere una vera seccatura in moltissimi giochi.
+## b47
+Riepilogo MVQ di TZER<1>Ø</1>
+## b50.0.0.0
+<1>Play-to-Play</1>
+## b50.0.1.0
+<1>Male</1>
+## b50.0.2.0
+Il gioco richiede al giocatore di passare tantissimo tempo a macinare
+## b50.1.0.0
+<1>Win-to-Win</1>
+## b50.1.1.0
+<1>Male</1>
+## b50.1.2.0
+Il gioco premia le vittorie molto più delle sconfitte, dando una progressione lentissima a chi gioca in modo casual.
+## b50.2.0.0
+<1>Pay-to-Win</1>
+## b50.2.1.0
+<1>Male</1>
+## b50.2.2.0
+Le uniche risorse accessibili da F2P sono legate all'entrare ogni giorno, giocare parecchio e con regolarità, e avere un mazzo forte per vincere le partite, il che può essere impraticabile.
+## b50.3.0.0
+<1>Creazione di abitudini</1>
+## b50.3.1.0
+<1>Male</1>
+## b50.3.2.0
+Il gioco richiede al giocatore di entrare e aprire un pacchetto al giorno, più quello a pagamento se sceglie di prenderlo, e in più bisogna completare le giornaliere per le risorse extra necessarie al gameplay di base.
+## b50.4.0.0
+<1>Cicli di gioco</1>
+## b50.4.1.0
+Ok
+## b50.4.2.0
+Il ciclo di gioco è il gameplay di base. Sei però costretto a usare i mazzi che hai costruito, quindi la varietà rallenta. Comunque ok!
+## b51
+Se vuoi giocare senza spendere, nel complesso il gioco è davvero pessimo. <1>Il gioco non è affatto buono per i giocatori F2P</1> su tre dei quattro assi di qualità.
+## b53
+<1>Voto complessivo: 4/10 - inaccettabile</1>
+## b55
+A pagamento (soluzione BP + punti)
+## b56.0.0.0
+<1>Play-to-Play</1>
+## b56.0.1.0
+Accettabile
+## b56.0.2.0
+Comprare il BP + punti alleggerisce il problema, ma raddoppia il costo base della fascia di spesa che TZER<1>Ø</1> consiglia. Dovrebbe anche migliorare con uscite più lunghe.
+## b56.1.0.0
+<1>Win-to-Win</1>
+## b56.1.1.0
+Accettabile
+## b56.1.2.0
+Come sopra: la soluzione alleggerisce un po' il problema. Dovrebbe anche migliorare con uscite più lunghe.
+## b56.2.0.0
+<1>Pay-to-Win</1>
+## b56.2.1.0
+Discreto
+## b56.2.2.0
+Anche con il BP Premium + punti i costi possono essere accettabili, anche se peggiorano.
+## b56.3.0.0
+<1>Creazione di abitudini</1>
+## b56.3.1.0
+<1>Male</1>
+## b56.3.2.0
+Resta male: tutte le risorse gratuite principali sono giornaliere, non c'è modo di aggirarlo.
+## b56.4.0.0
+<1>Cicli di gioco</1>
+## b56.4.1.0
+Ok
+## b56.4.2.0
+Il ciclo di gioco è il gameplay di base. Sei però costretto a usare i mazzi che hai costruito, quindi la varietà rallenta. Comunque ok!
+## b57
+<1>Voto complessivo: 5/10 - appena decente</1>
+## b59
+Anche spendendo e seguendo la soluzione (costosa) per evitare troppe meccaniche play-to-play e win-to-win, non c'è comunque modo di rendere questo gioco buono su tutti e quattro gli assi MVQ, perché resta la creazione di abitudini per risorse chiave che non puoi ignorare.
+## b61
+<1>Se vuoi comunque giocarci, leggi le linee guida sugli assi che accetti come "Male" per sapere quali conseguenze rischi giocando!</1>
