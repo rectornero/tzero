@@ -1,0 +1,60 @@
+## title
+Ocarina of Time è tornato, e “sicuro” va bene
+## excerpt
+Il classico di Zelda del 1998 esce di nuovo su Switch 2, e le recensioni lo definiscono sicuro. Nero, che non è mai andato oltre l’inizio, pensa che sia proprio lo scopo di un remake.
+## b2
+<1>Il classico di Zelda del 1998 esce di nuovo, ricostruito per Switch 2. Le recensioni lo definiscono sicuro. Nero, che non è mai andato oltre l’inizio, pensa che sia esattamente questo il punto.</1>
+## b4.alt
+Un campo al mattino con dolci colline verdi, un sentiero di terra e una piccola figura al suo inizio
+## b4.0
+Mattina sulla piana.
+## b6
+<1>The Legend of Zelda: Ocarina of Time</1> è di nuovo disponibile. Il classico del 1998 è stato ricostruito per Nintendo Switch 2 ed è uscito il 5 novembre. Nintendo lo ha mostrato per la prima volta a giugno, ha fissato la data al Direct di settembre per i 40 anni di Zelda (<2>Gematsu</2>) e ha mostrato il resto in un trailer panoramico a ottobre (<3>Nintendo Life</3>).
+## b10
+<1>✦ </1><2>Cosa c’è di nuovo</2>
+## b12.0.0
+Un ciclo giorno e notte che continua a scorrere ovunque tu sia, città comprese.
+## b12.1.0
+Puoi suonare le canzoni dell’ocarina nel microfono di Switch 2, o semplicemente canticchiarle.
+## b12.2.0
+Salto manuale, scatto, telecamera libera, doppiaggio e un diario delle missioni (<1>80.lv</1>).
+## b14.0
+Il trailer panoramico ufficiale, da Nintendo of America.
+## b16
+Le recensioni sono state calorose, e una parola continua a comparire: <1>sicuro</1>. È un remake fedele, non una reinvenzione. È un problema? L’ho chiesto a qualcuno con un punto di vista insolito.
+## b20
+<1>✦ </1><2>Nero non l’ha mai finito</2>
+## b22
+Una confessione per un articolo su Zelda: Nero ha giocato solo l’inizio di Ocarina of Time. Lo conosce attraverso cari amici che lo adoravano. Il suo Zelda è stato un altro, e c’è una storia dietro.
+## b24
+Quando da bambino ha ricevuto il suo primo GameCube, insieme c’era un gioco: The Wind Waker. Non lo voleva, così ha chiesto al negoziante di “togliere il gioco dalla console”. Il negoziante era confuso. Toglierlo gli avrebbe fatto risparmiare solo una decina di euro. Così, a malincuore, a casa è arrivato anche il gioco.
+## b26.alt
+Un bambino al bancone di un negozio che indica una scatola viola legata con un nastro rosso e la custodia di un gioco con una barca a vela, mentre un negoziante perplesso guarda
+## b26.0
+“Può togliere il gioco dalla console?”
+## b28.0
+<1>È stata una delle mie più grandi scoperte videoludiche, probabilmente una delle prime. Insegna l’importanza di esplorare cose nuove e, in questo caso, nuovi generi di gioco.</1>
+## b32
+<1>✦ </1><2>“Sicuro” è una parolaccia?</2>
+## b34.alt
+Due portoni di legno della città chiusi, di notte
+## b34.0
+Il portone, ancora chiuso.
+## b36
+Nero ha scelto “dipende”. Ecco la differenza che traccia:
+## b38.0
+<1>“Sicuro” e “solido” piace a tutti. “Sicuro” e “ripetitivo” è un’altra cosa. Se n’è parlato molto così riguardo ai titoli Pokémon.</1>
+## b40
+Un remake, però, è un caso speciale. La parola è proprio lì, nella descrizione del lavoro:
+## b42.0
+<1>Penso che un remake possa essere sicuro, perché è fatto per salvaguardare qualcosa e renderlo accessibile a persone nuove, abituate ai nuovi progressi tecnologici.</1>
+## b44
+Lui si conta tra le persone a cui è rivolto. Il remake, dice, sta aiutando molti, “me compreso”, a vivere una storia che altrimenti continuerebbe a rimandare. Tanti giovani giocatori non hanno mai nemmeno sentito parlare del Nintendo 64, e ora possono trovare questa storia sulla loro console, “qualcosa per cui possono entusiasmarsi davvero”. Il suo verdetto: “In questo caso, dal mio punto di vista, ‘sicuro’ va bene.”
+## b48
+<1>✦ </1><2>Il momento che aspetta</2>
+## b50
+Se lo gioca adesso, c’è una scena che Nero non vede l’ora di vedere. Apri il portone.
+## b54
+Lo colpirà forte quanto spera? “Da quello che sento, sembra di sì.” Vi faremo sapere.
+## b60
+<1>Illustrazioni: realizzate con l’IA (ChatGPT) per TZERØ a partire da prompt testuali, senza arte di terzi. Trailer incorporato dal canale YouTube di Nintendo of America. The Legend of Zelda, Ocarina of Time, The Wind Waker, GameCube e Nintendo Switch 2 sono marchi di Nintendo.</1>

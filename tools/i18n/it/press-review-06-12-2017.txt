@@ -1,0 +1,58 @@
+## title
+Rassegna stampa – 06/12/2017
+## excerpt
+Eccoci con la nostra rassegna stampa settimanale! Come potete immaginare, troverete tre sezioni: anime/manga, giochi e game design/sviluppo. Se volete notizie da altre fonti, chiedete nei commenti! È molto apprezzato.
+## b0
+Eccoci con la nostra rassegna stampa settimanale! Come potete immaginare, troverete tre sezioni: anime/manga, giochi e game design/sviluppo.
+## b1
+Se volete notizie da altre fonti, chiedete nei commenti! È molto apprezzato.
+## b3
+Il “Lootgate”
+## b4
+EA è sotto attacco, o meglio sotto assedio, da parte dei media, perché il suo Battlefront 2 ha meccaniche pay-to-win veicolate dalle loot box.
+## b5
+<1>Lo Stato delle Hawaii si è rivolto direttamente allo Star Wars di EA:</1>
+## b8
+È stato, ovviamente, un colpo pesante.
+## b9
+Il loro direttore finanziario, Blake Jorgensen, spiega che hanno scelto di includere oggetti che potenziano come bottino, e non solo oggetti estetici, perché <1>“se facessi un mucchio di cose estetiche, potresti cominciare a violare il canone, giusto?”</1>. Comunque, EA ha deciso di disattivare la possibilità di comprare loot box con denaro reale.
+## b10
+Poi sono state introdotte altre modifiche. Potete leggere i dettagli su <1>Eurogamer</1>, <2>Kotaku</2>. e <3>Polygon</3>.
+## b11
+La discussione però non era finita. Proprio ieri lo stesso Blake Jorgensen ha parlato alla 37ª Nasdaq Investor Conference dicendo <1>“È stata un’ottima esperienza di apprendimento per noi”</1>.
+## b12
+Una questione simile è quella delle loot box come meccanica d’azzardo. Ne hanno discusso in precedenza istituzioni importanti come <1>l’ESRB, che non le ha considerate gioco d’azzardo</1>, mentre le <2>Hawaii</2> si oppongono fermamente a questa pratica, come visto sopra, e la commissione sul gioco del <3>Belgio</3> ne sta indagando i rischi. Trovate altre informazioni anche su <4>Kotaku</4>. Il legame tra questa questione e la “guerra mediatica” attorno a Battlefront 2 di EA è stato <5>discusso anche su Forbes</5>.
+## b13
+Mentre c’è chi <1>costruisce un robot per farmare le loot box</1> fuori dal gioco, altri la prendono <2>con ironia</2>. Le cose però non sono sempre da prendere col sorriso, come <3>ha documentato Kotaku</3> e <4>ha discusso Rolling Stone</4>.
+## b14
+Battlefront 2 non è però l’unico gioco non mobile con queste meccaniche. Company of Heroes 2, per esempio, ha meccaniche piuttosto simili.
+## b15
+Analizzeremo l’argomento tra qualche giorno nella nostra rubrica “Analisi di game design”.
+## b16
+Annunciati Mega Man 11, Legacy e la serie X
+## b19
+I riflettori sono sull’<1>annuncio di Megaman 11 da parte di Capcom</1>, <2>in arrivo su PS4, Switch, XBox One e PC a fine 2018</2>. Potete vedere un breve filmato di Gamespot <3>qui</3>, e una serie di immagini commentate da Business Insider <4>qui</4>.
+## b20
+Le buone notizie per i fan di Megaman, arrivate in occasione del suo 30° anniversario, non sono finite: Capcom ha anche annunciato che:
+## b21.0.0
+Megaman Legacy Collection 1 e 2 arrivano su Nintendo Switch, e che
+## b21.1.0
+tutti gli otto giochi di Megaman X arrivano su Switch, PS4, Xbox One e PC!
+## b22
+Potete seguire tutte le ultime notizie su Megaman anche sul <1>suo account Twitter</1>.
+## b23
+Novità sugli eSport di Overwatch
+## b24
+<1>La Germania ha fondato la prima federazione di eSport</1>: si chiama <2>eSports-Bund Deutschland</2>. È un nuovo traguardo per la causa degli eSport come sport. C’è ancora <3>[testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco]</3>
+## b25
+Inoltre, <1>Wired parla di eSport</1> dichiarando: “<2>La Overwatch League punta a diventare la nuova NFL</2>”: è un titolo forte, ma non ci sorprende!
+## b26
+Terremo sempre gli occhi aperti per voi sulle notizie degli eSport. Blizzard ha da poco pubblicato un video su come diventare un eroe di Overwatch, mentre aggiorna le sue regole in merito. <1>Dateci un’occhiata</1>!
+## b28
+Finisce la pausa di Hunter x Hunter
+## b31
+Buone notizie fresche per la <1>serie Hunter x Hunter: </1><2>la sua ultima pausa finirà a gennaio</2>. I fan di HxH sono abituati ai ritmi di Yoshihiro Togashi, che dipendono, almeno in parte, dai suoi problemi di salute: la pausa più lunga è durata 80 numeri, quindi quest’ultima è di sicuro molto breve.
+## b32
+Le candidature di IGN al miglior anime
+## b33
+Il 20 dicembre 2017 <1>IGN assegnerà il premio “Miglior serie anime del 2017”</1>. <2>Qui potete vedere la lista delle candidature</2>. Ovviamente parleremo del vincitore con una recensione quando sarà annunciato.
