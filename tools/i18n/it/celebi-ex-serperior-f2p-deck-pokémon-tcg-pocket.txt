@@ -1,0 +1,26 @@
+## title
+Mazzo F2P Celebi Ex + Serperior | Pokémon TCG Pocket
+## excerpt
+Unisciti a me mentre esploriamo i mazzi dell’Isola Misteriosa, l’ultima espansione, partendo dal mio classico mazzo Caterpie a linea singola. In questo episodio scompongo il mazzo, ne spiego le strategie e mostro come se la cava in una vera lotta.
+## ache.title
+Un “mazzo F2P” è comunque un mazzo per cui aprire bustine
+## ache.note
+Nero costruisce un mazzo Erba attorno a Celebi EX, Serperior e la sua linea di Caterpie dall’espansione Isola Misteriosa. Chiamarlo F2P è gentile, ma una nuova espansione ti spinge comunque ad aprire bustine per collezionare i pezzi. I mazzi gratuiti sono una bella idea. Basta non lasciare che diventino un motivo per inseguire carte.
+## ache.watch.0
+una nuova espansione che ti richiama
+## ache.watch.1
+un “F2P” che ha comunque bisogno di bustine fortunate
+## ache.tip
+Costruisci con le carte che hai già. Se per finire un mazzo serve fortuna, non è davvero gratis.
+## ache.lines.0
+Caterpie crede in te
+## ache.lines.1
+F2P vuol dire gratis. tienili a quella parola
+## ache.lines.2
+nuova espansione, stessa slot machine di bustine
+## ng.then.title
+Carte che ho aperto con gli occhi di un bambino
+## ng.then.body
+TCG Pocket mi ha ridato la sensazione di aprire bustine da bambino, e i mazzi di cui ho scritto erano spesso quelli economici e strani che amavo di più, come un Caterpie che non voleva evolversi.\n\nQui le bustine sono il gacha, avvolto nella nostalgia. Un gioco di carte next-gen manterrebbe il brivido dell’apertura e ti lascerebbe comunque costruire il mazzo dei tuoi sogni senza inseguire stampe rare.
+## b2
+<1>Unisciti a me mentre esploriamo i mazzi dell’Isola Misteriosa, l’ultima espansione, partendo dal mio classico mazzo Caterpie a linea singola. In questo episodio scompongo il mazzo, ne spiego le strategie e mostro come se la cava in una vera lotta. Scopri i ruoli di Caterpie, Snivy, Servine, Serperior e del potente Celebi EX. Guarda come superiamo le difficoltà, gestiamo gli avversari e perché questo mazzo Erba va provato. Non perderti la nostra partita commentata e i consigli per ottimizzare il tuo gioco. Cominciamo!</1>

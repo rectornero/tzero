@@ -1,0 +1,26 @@
+## title
+Guida definitiva: i personaggi | Ash Echoes
+## excerpt
+In questa guida definitiva ad Ash Echoes spiego in modo approfondito i personaggi del gioco e le loro classi: Bulwark, Vanguard, Striker, Skirmisher, Ranger, Support e Tactician. Scopri i ruoli unici, le abilità speciali e le strategie di ogni classe.
+## ache.title
+Sette classi, un te stanco
+## ache.note
+Questa guida attraversa le sette classi di Ash Echoes, le reazioni elementali come Electro Conduct e Melt, e le statistiche delle incisioni. I sistemi grandi danno la sensazione di padronanza, ma ogni nuovo strato è un’altra cosa da ottimizzare e un altro motivo per collezionare più personaggi e coprire ogni ruolo. Non ti serve uno di tutto.
+## ache.watch.0
+sette classi da riempire
+## ache.watch.1
+strati che ti spingono a collezionare
+## ache.tip
+Scegli una piccola squadra che ti piace e imparala bene. Un roster completo è un desiderio, non un requisito.
+## ache.lines.0
+non ti serve un roster completo
+## ache.lines.1
+una piccola squadra che ami &gt; una grande che farmi
+## ache.lines.2
+sciogli il grind, non il portafoglio
+## ng.then.title
+Sistemi profondi, e una community che li ha spiegati
+## ng.then.body
+Ash Echoes aveva alcuni dei sistemi più profondi di cui abbia scritto, e una community che li ha decifrati insieme. Quella parte mi manca. I suoi server globali hanno chiuso a giugno 2026, quindi queste pagine ora sono il ricordo di un mondo che non puoi più visitare.\n\nLa mia guida per principianti diceva anche che i login giornalieri erano fondamentali. Era il consiglio giusto per quel gioco, ed è esattamente il limite che toglierei: un valore che resta lì anche nei giorni in cui non ti fai vedere.
+## b2
+<1>In questa guida definitiva ad Ash Echoes spiego in modo approfondito i personaggi del gioco e le loro classi: Bulwark, Vanguard, Striker, Skirmisher, Ranger, Support e Tactician. Scopri i ruoli unici, le abilità speciali e le strategie di ogni classe. Scopri inoltre il sistema elementale e come influenza il gameplay attraverso reazioni come Electro Conduct, Vaporization e Melt. Capisci le statistiche delle incisioni, le statistiche dei personaggi e come ottimizzare la squadra per avere successo. Questo episodio è imperdibile per chiunque voglia padroneggiare Ash Echoes.</1>

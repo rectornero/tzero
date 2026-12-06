@@ -1,0 +1,32 @@
+## title
+Pokémon Violetto - Partita alla cieca
+## excerpt
+Ora che è uscita la nona generazione, per un po’ sarà il mio contenuto principale! Unisciti a me e viviamo insieme questa nuova avventura! Kissara è divertentissima, ed è una delle mie capopalestra preferite... questo gioco riserva sorprese incredibili con i personaggi, e lei non è l’unica!
+## b0
+Ora che è uscita la nona generazione, per un po’ sarà il mio contenuto principale! Unisciti a me e viviamo insieme questa nuova avventura!
+## b1.alt
+Kissara - Capopalestra di Pokémon Scarlatto/Violetto
+## b1.cap
+Kissara è divertentissima, ed è una delle mie capopalestra preferite... questo gioco riserva sorprese incredibili con i personaggi, e lei non è l’unica!
+## b1.0
+Kissara è divertentissima, ed è una delle mie capopalestra preferite... questo gioco riserva sorprese incredibili con i personaggi, e lei non è l’unica!
+## b2
+Giocherò prima la storia principale, per poi concentrarmi sul Pokédex e sulle lotte competitive dopo aver finito il gioco.
+## b3
+\n<1>Partecipa alla live per entrare nel giveaway e avere la possibilità di vincere una copia del gioco! </1>Ti basta entrare nella live ed esserci. Durante le live farò anche dei sondaggi per punti extra.
+## b4
+<1>L’oggetto è disponibile anche nell’Atlas Atelier per 6.000§! Unisciti alla community e riscattalo con i punti!</1>
+## b6
+La storia principale di Pokémon Violetto si sta rivelando davvero solida, con personaggi ben costruiti, sfide flessibili e un’esplorazione snella, e per me come giocatore è un’esperienza davvero notevole, nonostante gli evidenti limiti tecnici.
+## b7
+Il gioco supporta anche la condivisione del mondo online fino a 4 giocatori: se la mia stanza è libera, sei invitato a unirti e giocare insieme a me!
+## b10.poll
+Come sta andando la tua esperienza con Scarlatto/Violetto?
+## b10.poll0
+Mi diverto un sacco! ;D
+## b10.poll1
+Sta andando bene! La trovo una generazione interessante!
+## b10.poll2
+I limiti tecnici mi stanno frenando parecchio...
+## b10.poll3
+Non mi piacciono molto il tema/la storia, o il gioco in generale
