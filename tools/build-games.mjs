@@ -83,7 +83,7 @@ const GAMES = [
 // Shelves for posts that aren't about one game (Nero: keep the hard-to-file ones together)
 const SHELVES = [
   { key: 'across', name: 'Across games', blurb: 'Pieces about gacha and games as a whole: spending, design, the industry.' },
-  { key: 'anime', name: 'Anime', blurb: 'Reviews from the journal\'s first years.' },
+  { key: 'anime', name: 'Anime', blurb: 'Anime reviews and essays, from the journal\'s first years to today.' },
   { key: 'journal', name: 'The Videogame Journal', blurb: 'Where TZERØ comes from: schedules, backstories, turning points.', cover: '/assets/img/pages/story-archive.webp' },
   // Nero, 3 Dec 2026: Overwatch, Shadowverse: Worlds Beyond and Pokémon UNITE no longer get a room; their articles stay here
   { key: 'more', name: 'More games', blurb: 'Games that no longer have a room of their own: Pokémon UNITE, Shadowverse: Worlds Beyond, Overwatch.' },
@@ -104,7 +104,7 @@ const SLUG = {
   'mawaru-penguindrum-review': 'anime', 'no-game-no-life-review': 'anime', 'terror-in-resonance-review': 'anime', 're-zero-review': 'anime',
   'angel-beats-review': 'anime', 'spice-and-wolf-review': 'anime', 'spice-and-wolf-s2-review': 'anime', 'new-game-review': 'anime', 'psycho-pass-review': 'anime',
   'mp4s-mawaru-penguindrum-analysis': 'anime', 'mp4s-01-the-bell-of-fate-tolls': 'anime', 'mp4s-02-risky-survival-strategy': 'anime',
-  'nier-automata-review': 'nier-automata',
+  'nier-automata-review': 'nier-automata', 'suzume-closes-every-door': 'anime',
 };
 // games whose rooms were removed (Nero, 3 Dec 2026): their articles go to the More games shelf
 const GONE = [/overwatch/i, /shadowverse/i, /pokémon unite|pokemon unite|\bunite\b/i];
