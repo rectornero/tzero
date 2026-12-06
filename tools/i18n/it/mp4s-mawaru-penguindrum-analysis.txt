@@ -1,0 +1,20 @@
+## title
+MP4S: analisi di Mawaru Penguindrum
+## excerpt
+Mawaru Penguindrum è un labirinto di simboli, e ogni episodio ha più livelli di interpretazione. Molte persone restano confuse da questo flusso traboccante di stili estetici e significati nascosti. Siamo qui per dimostrare che ogni cosa c'è perché *deve* esserci, e che tutte le trame e gli elementi della storia si intrecciano con eleganza. La nostra analisi procederà episodio per episodio, svelando questi elementi e illustrando le varie interpretazioni di ciascuno. Puoi...
+## b0
+Mawaru Penguindrum è un labirinto di <1>simboli</1>, e ogni episodio ha più <2>livelli di interpretazione</2>. Molte persone restano confuse da questo flusso traboccante di <3>stili estetici</3> e significati nascosti. Siamo qui per dimostrare che ogni cosa c'è perché *deve* esserci, e che tutte le trame e gli elementi della storia si intrecciano con eleganza.
+## b1
+La nostra analisi procederà <1>episodio per episodio</1>, svelando questi elementi e illustrando le varie interpretazioni di ciascuno.
+## b2
+Puoi esplorare la nostra analisi da questa pagina, oppure dal tag “mp4s”.
+## b3
+<1>L'analisi di ogni episodio contiene spoiler.</1>
+## b4
+Episodi
+## b5
+<1>Episodio 1 – La campana del destino suona</1>
+## b6
+Episodio 2 – Strategia di sopravvivenza rischiosa (in arrivo oggi!)
+## b7
+#mp4s

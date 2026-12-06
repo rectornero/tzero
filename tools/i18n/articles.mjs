@@ -13,7 +13,7 @@ const DATA = path.join(ROOT, 'post-data'), EN = path.join(ROOT, 'tools/i18n/en')
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '\\n');
 const unesc = s => String(s).replace(/\\n/g, '\n').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const SKIPKEY = /^(url|src|href|id|kind|type|key|color|colour|at|slug|level|world|tone|icon|img|image|pic|w|h|width|height|score|band|meter)$/i;
+const SKIPKEY = /^(url|src|href|id|kind|type|key|color|colour|at|slug|level|world|tone|icon|img|image|pic|w|h|width|height|score|band|meter|game)$/i;
 const words = s => typeof s === 'string' && /[A-Za-z]{2}/.test(s) && !/^(https?:|\/|#|slot:)/.test(s);
 
 // Every translatable piece of a post: [{ id, en, set(it) }] (set writes into a deep copy)
@@ -68,19 +68,31 @@ const parse = txt => { const m = new Map(); let id = null; for (const l of txt.s
 const tags = s => (s.match(/<\/?\d+>/g) || []).sort().join('');
 const slugs = () => fs.readdirSync(DATA).filter(f => f.endsWith('.json') && f !== 'index.json').map(f => f.slice(0, -5));
 
+// Pieces already translated in another article (the next-gen notes repeat per game): English -> Italian
+function memory() {
+  const m = new Map();
+  for (const f of fs.existsSync(IT) ? fs.readdirSync(IT).filter(f => f.endsWith('.txt')) : []) {
+    const file = path.join(DATA, f.slice(0, -4) + '.json'); if (!fs.existsSync(file)) continue;
+    const it = parse(fs.readFileSync(path.join(IT, f), 'utf8'));
+    for (const p of pieces(read(file))) if (it.get(p.id) != null && tags(it.get(p.id)) === tags(p.en)) m.set(p.en, it.get(p.id));
+  }
+  return m;
+}
 const [cmd, ...rest] = process.argv.slice(2);
 if (cmd === 'export') {
   fs.mkdirSync(EN, { recursive: true });
-  for (const s of rest[0] === '--all' ? slugs() : rest) { const ps = pieces(read(path.join(DATA, s + '.json'))); fs.writeFileSync(path.join(EN, s + '.txt'), dump(ps)); console.log(s, ps.length + ' pieces', ps.reduce((a, p) => a + p.en.split(/\s+/).length, 0) + ' words') }
+  const mem = memory(); // pieces translated before are left out: build fills them in
+  for (const s of rest[0] === '--all' ? slugs() : rest) { const ps = pieces(read(path.join(DATA, s + '.json'))).filter(p => !mem.has(p.en)); fs.writeFileSync(path.join(EN, s + '.txt'), dump(ps)); console.log(s, ps.length + ' pieces', ps.reduce((a, p) => a + p.en.split(/\s+/).length, 0) + ' words') }
 } else if (cmd === 'build') {
   fs.mkdirSync(OUT, { recursive: true });
-  const index = {}; let bad = 0, n = 0;
+  const index = {}, mem = memory(); let bad = 0, n = 0;
   for (const f of fs.existsSync(IT) ? fs.readdirSync(IT).filter(f => f.endsWith('.txt')) : []) {
     const s = f.slice(0, -4), file = path.join(DATA, s + '.json');
     if (!fs.existsSync(file)) { console.error('✗ ' + s + ': no such article'); bad++; continue }
     const post = structuredClone(read(file)), it = parse(fs.readFileSync(path.join(IT, f), 'utf8')), ps = pieces(post);
     const errs = [];
     for (const p of ps) {
+      if (it.get(p.id) == null && mem.has(p.en)) it.set(p.id, mem.get(p.en));
       const v = it.get(p.id);
       if (v == null) { errs.push('missing ' + p.id); continue }
       if (tags(v) !== tags(p.en)) errs.push('tags differ in ' + p.id + ': ' + tags(p.en) + ' vs ' + tags(v));
@@ -91,7 +103,7 @@ if (cmd === 'export') {
     const copy = { from: post.lastPublishedDate || '', title: post.title, excerpt: post.excerpt, richContent: post.richContent };
     if (post.ache) copy.ache = post.ache; if (post.ng) copy.ng = post.ng;
     fs.writeFileSync(path.join(OUT, s + '.json'), JSON.stringify(copy));
-    index[s] = { title: post.title, excerpt: post.excerpt, en: read(file).title }; n++;
+    { const src = read(file); index[s] = { title: post.title, excerpt: post.excerpt, en: src.title, enx: src.excerpt } } n++;
   }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index));
   console.log(n + ' Italian articles built' + (bad ? ', ' + bad + ' with problems' : ''));

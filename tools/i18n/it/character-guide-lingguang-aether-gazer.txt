@@ -1,0 +1,22 @@
+## title
+Guida al personaggio: Lingguang | Aether Gazer
+## ache.title
+Una guida a Lingguang: bella da guardare, attenzione dopo
+## ache.note
+Questa è una videoguida a un personaggio di Aether Gazer, Lingguang. Guide così fanno sembrare un personaggio perfetto per la tua squadra, ed è lì che nasce il desiderio. Goderti la vetrina va benissimo. Fai solo caso a quando “è fighissima” diventa in silenzio “mi serve”.
+## ache.watch.0
+una vetrina che fa crescere il desiderio
+## ache.watch.1
+la sensazione “perfetta per la tua squadra”
+## ache.tip
+Goditi la guida come un trailer. Se senti la voglia di pullare, aspetta un giorno e vedi se c'è ancora.
+## ache.lines.0
+guardare è gratis. teniamolo così
+## ache.lines.1
+personaggio figo, portafoglio tranquillo
+## ache.lines.2
+volere non è la stessa cosa di aver bisogno
+## ng.then.title
+Dove sono nate le mie guide
+## ng.then.body
+Alcune delle mie primissime guide erano su Aether Gazer, e ci sono affezionato. Era un gioco generoso in tanti modi: anniversari pieni di regali, S-Rank gratuiti per chi teneva il passo. Il suo servizio globale ora sta chiudendo, e questo rende questi post una piccola capsula del tempo.\n\nQuello che cambierei in un gioco così è il prezzo di quella generosità in termini di routine. Personaggi gratuiti che costano un'abitudine quotidiana sono comunque un passo avanti. Il passo successivo è lasciare che sia il giocatore a decidere il ritmo di quell'abitudine.

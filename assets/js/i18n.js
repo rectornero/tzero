@@ -72,7 +72,9 @@
     if (el.nodeType !== 1 || el.matches(SKIPX)) return;
     attrs(el);
     const kids = el.children;
-    if (kids.length && [...kids].every(k => INLINE.test(k.tagName)) || !kids.length) {
+    // One piece: a block of text whose children are inline (a paragraph with links and bold). A card made of inline
+    // tags (a link holding a picture, a tag and a title) is not one piece: its parts are looked up one by one.
+    if (!kids.length || [...kids].every(k => INLINE.test(k.tagName) && k.children.length < 2)) {
       const key = norm(el.textContent);
       if (key && /[A-Za-z]/.test(key)) {
         const v = lookup(key, !kids.length);
@@ -102,7 +104,7 @@
         if (r.type === 'attributes') { if (!r.target.closest(SKIPX)) attrs(r.target); continue }
         if (r.target.closest && r.target.closest(SKIPX)) continue;
         // A block whose text a script replaced as a whole ("Sound: On") gets looked up again as one piece
-        if (r.addedNodes.length && r.target.nodeType === 1 && r.target !== document.body && [...r.target.children].every(k => INLINE.test(k.tagName))) { tr(r.target); continue }
+        if (r.addedNodes.length && r.target.nodeType === 1 && r.target !== document.body && [...r.target.children].every(k => INLINE.test(k.tagName) && k.children.length < 2)) { tr(r.target); continue }
         for (const n of r.addedNodes) n.nodeType === 3 ? text(n) : n.nodeType === 1 && tr(n);
       }
       obs.takeRecords(); // our own changes
@@ -114,8 +116,11 @@
 
   const dict = fetch('/assets/i18n/it.json?v=' + V).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const ready = new Promise(r => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', r) : r());
-  Promise.all([dict, ready]).then(([d]) => {
+  // Article titles wherever they show (cards, lists, search): from the Italian copies' index
+  const titles = fetch('/post-data/it/index.json?v=' + V).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  Promise.all([dict, ready, titles]).then(([d, , ti]) => {
     T = new Map(Object.entries((d && d.t) || {}));
+    for (const x of Object.values(ti || {})) { if (x && x.en && x.title && !T.has(norm(x.en))) T.set(norm(x.en), x.title); if (x && x.enx && x.excerpt && !T.has(norm(x.enx))) T.set(norm(x.enx), x.excerpt) }
     if (d && Array.isArray(d.skip) && d.skip.length) SKIPX = SKIP + ',' + d.skip.join(',');
     RE = ((d && d.re) || []).map(([a, b]) => { try { return [new RegExp(a), b] } catch (e) { return null } }).filter(Boolean);
     window.TZI18N.t = k => lookup(norm(k), true) ?? k;

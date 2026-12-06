@@ -1,0 +1,28 @@
+## title
+Guida alla build dell'account, versione 1.1 | Wuthering Waves
+## excerpt
+Prendi i tuoi personaggi e crea squadre perfette per sfruttarli al massimo, e preparati ai contenuti endgame!
+## ache.title
+Le “squadre perfette” sono un bersaglio mobile
+## ache.note
+La promessa qui è creare squadre perfette in Wuthering Waves 1.1 e prepararsi all'endgame. “Perfette” è la trappola: l'endgame continua a spostarsi, e ogni nuova versione mette in mostra una squadra che sembra più perfetta della tua. Nero ha continuato a inseguirla. Abbastanza buona, e divertente, è un posto vero in cui fermarsi.
+## ache.watch.0
+la promessa delle “squadre perfette”
+## ache.watch.1
+la preparazione all'endgame come compito senza fine
+## ache.watch.2
+nuova versione, nuovo perfetto
+## ache.tip
+Costruisci una squadra che ti piace e supera quello che puoi. I contenuti lasciati indietro non sono un debito.
+## ache.lines.0
+perfetto è una parola che i gacha adorano
+## ache.lines.1
+l'endgame non va da nessuna parte. tu invece puoi
+## ache.lines.2
+abbastanza buono è una vittoria piena
+## ng.stamp.label
+Scritto per la versione 1.1
+## ng.stamp.text
+(giugno 2024). Il gioco da allora è cambiato: leggilo come una fotografia del suo tempo.
+## b3
+<1>Prendi i tuoi personaggi e crea squadre perfette per sfruttarli al massimo, e preparati ai contenuti endgame! </1>

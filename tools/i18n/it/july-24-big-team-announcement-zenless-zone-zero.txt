@@ -1,0 +1,22 @@
+## title
+L'annuncio del team di luglio 2024 | Zenless Zone Zero
+## excerpt
+Questo annuncio è ENORME! Parliamone insieme! Fatemi sapere cosa ne pensate nei commenti qui sotto!
+## ache.title
+“Annuncio ENORME!” Il sopracciglio di Ache: alzato
+## ache.note
+Nero definisce ENORME questo annuncio del team di Zenless Zone Zero e vuole parlarne insieme. Notizie così sono fatte per tenerti su di giri tra una patch e l'altra, così il gioco non ti esce mai dalla testa. Essere curiosi va bene. Fai solo caso a quando ogni rivelazione ti fa iniziare a contare la valuta.
+## ache.watch.0
+entusiasmo in maiuscolo tra una patch e l'altra
+## ache.watch.1
+notizie che fanno partire un piano di pull
+## ache.tip
+Leggi la notizia, poi chiudila. Puoi reagire quando arriva davvero, non settimane prima.
+## ache.lines.0
+grande notizia, piccolo portafoglio. affare fatto?
+## ache.lines.1
+tutto maiuscolo non vuol dire all in
+## ache.lines.2
+urlava TANTISSIMO. calmati, Nero
+## b2
+<1>Questo annuncio è ENORME! Parliamone insieme! Fatemi sapere cosa ne pensate nei commenti qui sotto! </1>
