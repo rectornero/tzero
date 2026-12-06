@@ -118,6 +118,50 @@
   [
    "^Devlog · (.+)$",
    "Devlog · $1"
+  ],
+  [
+   "^You are in (.+)\\. Open the atlas$",
+   "Sei in $1. Apri l’atlante"
+  ],
+  [
+   "^How (.+) treats your money, time and attention$",
+   "Come $1 tratta i tuoi soldi, il tuo tempo e la tua attenzione"
+  ],
+  [
+   "^(©.+) · (.+) key art$",
+   "$1 · key art, ⟦$2⟧"
+  ],
+  [
+   "^(©.+) · (.+) screenshots?$",
+   "$1 · screenshot, ⟦$2⟧"
+  ],
+  [
+   "^(.+), key art$",
+   "$1, key art"
+  ],
+  [
+   "^(.+), official screenshot$",
+   "$1, screenshot ufficiale"
+  ],
+  [
+   "^Written in (.+)$",
+   "Scritto a ⟦$1⟧"
+  ],
+  [
+   "^Written for version (.+?) · (.+)$",
+   "Scritto per la versione $1 · ⟦$2⟧"
+  ],
+  [
+   "^(.+) · (\\d+) min read$",
+   "⟦$1⟧ · $2 min di lettura"
+  ],
+  [
+   "^Sources \\((\\d+)\\)$",
+   "Fonti ($1)"
+  ],
+  [
+   "^(\\d+) of (\\d+)$",
+   "$1 su $2"
   ]
  ]
 }

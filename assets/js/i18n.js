@@ -26,8 +26,8 @@
   // A rule's replacement may hold ⟦$1⟧: that captured piece is looked up too (the hints in "Empty slot. How to earn it: …")
   const regexed = key => { for (const [re, rep] of RE) if (re.test(key)) return key.replace(re, rep).replace(/⟦([^⟧]*)⟧/g, (m, x) => lookup(norm(x), true) ?? x); return null };
   const FULL = { January: 'gennaio', February: 'febbraio', March: 'marzo', April: 'aprile', May: 'maggio', June: 'giugno', July: 'luglio', August: 'agosto', September: 'settembre', October: 'ottobre', November: 'novembre', December: 'dicembre' };
-  const MY = /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/;
-  const dated = s => MY.test(s) ? s.replace(MY, (m, mo, y) => FULL[mo] + ' ' + y) : s.replace(DATE, (m, d, mo) => d + ' ' + MONTHS[mo]);
+  const MY = /^(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\d{4})$/;
+  const dated = s => MY.test(s) ? s.replace(MY, (m, mo, y) => (FULL[mo] || MONTHS[mo]) + ' ' + y) : s.replace(DATE, (m, d, mo) => d + ' ' + MONTHS[mo]);
   // Excerpts cut short by a list ("…and how it …"): the Italian excerpt, cut at about the same length
   let CUT = [];
   const cut = key => { if (!/…$/.test(key) || key.length < 40) return null; const k = key.slice(0, -1).trim(); for (const [en, it] of CUT) if (en.startsWith(k)) { const n = Math.round(it.length * k.length / en.length); return n >= it.length ? it : it.slice(0, n).replace(/\s+\S*$/, '') + '…' } return null };
@@ -127,7 +127,7 @@
   const titles = fetch('/post-data/it/index.json?v=' + V).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   Promise.all([dict, ready, titles]).then(([d, , ti]) => {
     T = new Map(Object.entries((d && d.t) || {}));
-    for (const x of Object.values(ti || {})) { if (x && x.en && x.title && !T.has(norm(x.en))) T.set(norm(x.en), x.title); if (x && x.enx && x.excerpt && !T.has(norm(x.enx))) { T.set(norm(x.enx), x.excerpt); const one = t => norm(t).split(/(?<=[.!?…])\s/)[0]; T.set(one(x.enx), one(x.excerpt)); CUT.push([norm(x.enx), norm(x.excerpt)]) } }
+    for (const x of Object.values(ti || {})) { if (x && x.en && x.title && !T.has(norm(x.en))) { T.set(norm(x.en), x.title); const h = s => norm(s.split(' | ')[0]); if (/ \| /.test(x.en) && !T.has(h(x.en))) T.set(h(x.en), h(x.title)) } if (x && x.enx && x.excerpt && !T.has(norm(x.enx))) { T.set(norm(x.enx), x.excerpt); const one = t => norm(t).split(/(?<=[.!?…])\s/)[0]; T.set(one(x.enx), one(x.excerpt)); CUT.push([norm(x.enx), norm(x.excerpt)]) } }
     if (d && Array.isArray(d.skip) && d.skip.length) SKIPX = SKIP + ',' + d.skip.join(',');
     RE = ((d && d.re) || []).map(([a, b]) => { try { return [new RegExp(a), b] } catch (e) { return null } }).filter(Boolean);
     window.TZI18N.t = k => lookup(norm(k), true) ?? k;
