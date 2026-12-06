@@ -1,0 +1,98 @@
+## title
+Come (non) giocare ai rhythm game
+## excerpt
+Mentre mi godevo un po' di tempo a giocare a Bandori e Colorful Stage, mi sono reso conto di non aver ancora scritto un articolo su cosa fare e cosa non fare con questo tipo di giochi. Da amante del pianoforte, adoro tornare ai rhythm game: la maggior parte di quelli giapponesi (e qualche notevole titolo coreano) ha una gamma di temi musicali ampia e coinvolgente. Ci sono però molte trappole da evitare, come in molti gacha. La domanda a cui voglio provare a rispondere qui è: "C'è un modo di godersi i rhythm game senza (e con)...
+## b0
+Mentre mi godevo un po' di tempo a giocare a Bandori e Colorful Stage, mi sono reso conto di non aver ancora scritto un articolo su cosa fare e cosa non fare con questo tipo di giochi.
+## b2
+Da amante del pianoforte, adoro tornare ai rhythm game: la maggior parte di quelli giapponesi (e qualche notevole titolo coreano) ha una gamma di temi musicali ampia e coinvolgente.
+## b4
+Ci sono però molte trappole da evitare, come in molti gacha. La domanda a cui voglio provare a rispondere qui è:
+## b6.0
+"C'è un modo di godersi i rhythm game senza spendere (e spendendo)?"
+## b8
+La risposta è più complessa di quanto si immagini.
+## b10
+Partiamo da qui: a differenza di molti gacha famosi, la maggior parte dei contenuti veri dei rhythm game (cioè, ovviamente, i brani) è facilmente accessibile, sbloccabile e giocabile senza limiti.
+## b12
+Sembra davvero una buona premessa da cui partire, così buona che sembra anche la risposta alla domanda e la fine dell'articolo. Il problema però è quanto sia invasivo il ciclo a pagamento dei rhythm game.
+## b14
+Tutti i contenuti di progressione ruotano attorno agli eventi, periodi in singolo e multigiocatore in cui si racconta una storia in forma di visual novel e si accumulano punti. I punti ti portano a delle soglie, dove sblocchi ricompense.
+## b15.cap
+Arrivare alla fine della storia dell'evento, e perfino ottenere la carta premio, è facile! Ma...
+## b15.0
+Arrivare alla fine della storia dell'evento, e perfino ottenere la carta premio, è facile! Ma...
+## b16
+Già questo sarebbe più o meno accettabile, se non fosse per questi due elementi critici:
+## b17.0.0
+Ottieni le ricompense più in fretta se hai buone carte personaggio: le carte vengono da un gacha costosissimo, e potresti sentirti spinto a collezionare le migliori. Questo non è ancora terribile, però, perché anche le carte più comuni vanno bene per avanzare nell'evento
+## b17.1.0
+L'evento classifica i giocatori in base ai punti. I punti si accumulano macinando brani con la massima efficienza possibile, e la si ottiene spendendo la risorsa principale del gacha.
+## b18
+Questo secondo punto comporta che fare pull al gacha + giocare gli eventi e accumulare punti è impossibile da sostenere gratis sul lungo periodo, per come è progettato. E la spesa per giocare di continuo gli eventi e raccogliere più punti possibile è altissima. Conosco persone che hanno speso 20.000 dollari in un solo gioco, quindi spero che il concetto sia chiaro!
+## b20
+A questo punto c'è una seconda domanda a cui rispondere: come mai qualcuno spenderebbe tutti questi soldi nel gioco se le ricompense sono facili da ottenere?
+## b22
+Le risposte in realtà sono un paio.
+## b24
+<1>Completismo / Collezione</1>: la compulsione di collezionare carte personaggio. Le carte hanno un impatto minore sul gameplay, ma non è davvero un granché rispetto all'abilità. Il vero motivo è l'aumento dei punti accumulati durante gli eventi e, ovviamente, l'idea di creare buone squadre e completare la collezione. Una collezione di carte virtuali che, in realtà, è comunque disponibile sulla wiki. Quindi non è nemmeno per le carte, ma per il riconoscimento sociale che deriva dall'averle.
+## b26
+<1>Competizione</1>: le classifiche negli eventi sono la cosa più malsana che abbia mai visto nei giochi... con un unico elemento che adoro. Vediamo questi elementi insieme.
+## b27.cap
+Purtroppo non senti nessuna brezza giocando 20 ore al giorno... (ciao, Kirbz &lt;3)
+## b27.0
+Purtroppo non senti nessuna brezza giocando 20 ore al giorno... (ciao, Kirbz &lt;3)
+## b28
+Bene, allora! Ci sono tre modi per avere un vantaggio sugli altri giocatori negli eventi. Tutti portano a comportamenti malsani. Divertiamoci:
+## b29
+<1>Tempo di gioco</1>: chi vuole piazzarsi in cima compete giocando più ore possibile, perché il tempo di gioco è la componente principale per vincere. Parliamo di circa 20 ore al giorno, per sei giorni. Perfino Aria, la mia cara assistente, che è l'IA più moderata del mondo, non riesce ad accettare una cosa del genere, e ha finito per dirmi che è oggettivamente negativo
+## b30
+<1>Boost di stamina</1>: comprare moltiplicatori di punti per tutta la durata dell'evento. È una bella quantità di risorsa del gacha, un po' meno in alcuni giochi (Bandori lo limita a 3 per brano, cioè circa 6 dollari l'ora se non hai la risorsa gratuita da parte, e se fai anche pull al gacha probabilmente non ce l'hai). Qualsiasi gioco che dia un vantaggio competitivo usando denaro è predatorio.
+## b31
+<1>Gacha</1>: ottieni più punti avendo carte efficaci per l'evento. Significa solo spendere più risorse, e non ha nulla a che fare con l'abilità.
+## b32.cap
+Personaggi a tempo limitato! ...più che altro "illustrazioni di personaggi &amp; modificatori del grind di punti evento"...
+## b32.0
+Personaggi a tempo limitato! ...più che altro "illustrazioni di personaggi &amp; modificatori del grind di punti evento"...
+## b33
+L'abilità vera è molto marginale: puoi giocare i brani a difficile, o perfino a normale, e ottenere comunque una buona quantità di punti. E comunque, perfino io riesco a giocare a Expert, quindi credo che la maggior parte dei giocatori possa arrivarci. A quel punto non c'è molta differenza di abilità, gli altri fattori pesano molto di più. Ehi, ma c'è un quarto punto che non sto citando, che *influisce* davvero sul risultato.
+## b35
+<1>Brani meta</1>: suonare un brano che ti dà più punti nel minor tempo. È un elemento di ottimizzazione che molti usano, che conta, e che porta la gente a ripetere lo stesso brano all'infinito. Per tutta la durata dell'evento.
+## b36.cap
+Immagina di ripetere questo brano 20 ore al giorno, per la maggior parte degli eventi che giochi... bleah.
+## b36.0
+Immagina di ripetere questo brano 20 ore al giorno, per la maggior parte degli eventi che giochi... bleah.
+## b37
+Già.
+## b39
+Allora, per cosa giochi? Un png con scritto "1°" basta per questo inferno?
+## b40
+Pare di sì: è un misto di riconoscimento sociale nella community, completismo e dipendenza, dove il divertimento non c'entra molto. C'è un solo elemento che invece *mi piace*, e voglio parlarne.
+## b42
+<1>Fare squadra</1>: giocare con un gruppo di persone che collaborano con te rende l'evento più facile.
+## b44
+Condividere tutta questa pressione con altre persone è divertente. Può anche far nascere legami e storie. Quando ho giocato un po' anch'io ai rhythm game in modo competitivo, ho adorato questo aspetto: ci sono server Discord nati apposta per gli eventi, dove le persone si organizzano in grandi squadre che poi si uniscono in gruppi da 5 per ottimizzare i punti e combattere insieme.
+## b46
+Questo è un *buon* elemento di game design: lottare insieme per superare sfide difficili è qualcosa a cui tengo sempre.
+## b48
+Un solo buon aspetto di game design, però, non può giustificare una competizione guidata dal denaro in cui per arrivare ai primi posti è in gioco la salute mentale dei giocatori.
+## b50
+Il senso di appartenenza che si può provare in un rhythm game si può vivere in molte altre situazioni della vita, tra cui: le difficoltà vere, affrontate con gli amici, lo sport e il giocare nella stessa squadra agonistica, e perfino le game jam, dove avere un tempo limitato e un po' di pressione fa parte dell'esperienza.
+## b52
+Per questo ho lasciato la scena competitiva dei rhythm game, cercando emozioni intense altrove. Non puoi davvero legare con gli altri in modo sano mentre sei sotto pressione e rischi di diventare dipendente da meccaniche così desolanti.
+## b54
+Avere sfide sane basate sugli elementi dei rhythm game, però, sarebbe divertente.
+## b55
+Ho in programma di creare in futuro un buon ambiente per i giocatori, che è quello che avrei voluto fare mentre giocavo seguendo le meccaniche del gioco senza trovare spazio per il mio modo di giocare, che è un modo sano.
+## b57
+Restate sintonizzati per saperne di più su questo progetto! ;D
+## b59
+Per ora possiamo semplicemente giocare ai rhythm game per raccogliere le risorse davvero preziose: i tone crystal in Bandori, le music card in Colorful Stage, ecc. Gioca gli eventi e sblocca le carte a tre stelle: è quello il tuo vero obiettivo.
+## b61
+Se vuoi giocare per gli obiettivi, puoi sempre provare a prendere quelli legati all'abilità: ce ne sono alcuni a cui puoi puntare, basati su un ciclo di gioco equo e più bilanciato!
+## b63
+Ignora tutto il resto. Sii felice. Cerca le persone senza restare intrappolato in qualcosa che farà male a te e anche ai tuoi amici, se condividi il mio modo di vedere le cose!
+## b65
+Il vostro compagno amante dei rhythm game,
+## b66
+<1>Nero</1>

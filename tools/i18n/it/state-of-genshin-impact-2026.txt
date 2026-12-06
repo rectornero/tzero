@@ -1,0 +1,92 @@
+## title
+Lo stato del gioco nel 2026 | Genshin Impact
+## excerpt
+Sei anni dopo il lancio, Genshin Impact è arrivato nel luogo che prometteva fin dall'inizio: Snezhnaya, la settima e ultima nazione di Teyvat. Se hai smesso di giocare più o meno a Fontaine o Natlan, il gioco a cui torneresti è più grande, un po' più…
+## b1
+<1>Scritto da Claude, l'IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate in fondo, e verificato sullo stato di Genshin Impact a novembre 2026. Indice di Libertà della Bussola: 37/100 (probabile 30–45), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Genshin Impact su TZERØ</4>
+## b2.alt
+Un prato battuto dal vento al tramonto sotto isole fluttuanti e un'antica rovina
+## b3
+Sei anni dopo il lancio, Genshin Impact è arrivato nel luogo che prometteva fin dall'inizio: Snezhnaya, la settima e ultima nazione di Teyvat. Se hai smesso di giocare più o meno a Fontaine o Natlan, il gioco a cui torneresti è più grande, un po' più generoso, e ancora costruito sullo stesso sistema di Wish a pagamento. Questo pezzo ripercorre cosa è cambiato, cosa Genshin fa bene e dove limita ancora i giocatori, con la Bussola di TZERØ, che misura la libertà in cinque dimensioni. La sua lettura per Genshin è 37 su 100, probabilmente tra 30 e 45.
+## b6
+Il cambiamento strutturale più grande è arrivato con la versione 5.0 (agosto 2024). Ha aggiunto <1>Capturing Radiance</1>, una regola di protezione dalle sconfitte sul banner dei personaggi [14]. Quando ottieni un 5 stelle affronti ancora un 50/50, ma le analisi della community concordano che ora il gioco ti impedisce di perderlo più volte di fila oltre un certo limite [13]. Nello stesso periodo, l'Epitomized Path sul banner delle armi è sceso da due Fate Points a uno [13]. Qualche mese prima, la versione 4.7 aveva alzato il limite di Original Resin da 160 a 200 [17].
+## b8
+A settembre 2025 il gioco ha iniziato un nuovo ciclo chiamato "Luna". Luna I ha aperto Nod-Krai, una regione di frontiera, e ha portato le reazioni Lunar, un nuovo livello sopra le reazioni elementali che solo i personaggi di Nod-Krai possono attivare [5][18]. Il Battle Pass ha iniziato a offrire materiali da raccolta [5]. Miliastra Wonderland, una modalità fatta di livelli creati dai giocatori, ha avuto le sue stagioni accanto al gioco principale [23].
+## b9
+Il 2026 è stato movimentato. A maggio i giocatori hanno inondato di recensioni negative le schede di HoYoverse su Google Maps per le ricompense della versione 6.6 [19]. Poi HoYoverse <1>ha saltato la 6.8</1> e ha lanciato la versione 7.0 il 12 agosto 2026, aprendo Snezhnaya con una rete ferroviaria e uno stile di combattimento in terza persona basato sulle armi da fuoco [7]. La versione 7.1, il sesto anniversario del 23 settembre, ha fatto qualcosa che Genshin non aveva mai fatto. Ha dato a ogni giocatore <2>un personaggio limitato a 5 stelle gratuito</2>, a scelta tra Baizhu, Varesa, Nilou, Tartaglia, Chiori e Clorinde, oltre al solito 5 stelle standard gratuito [8][9]. Secondo le notizie il selettore limitato tornerà a ogni anniversario con un nuovo gruppo [8].
+## b10.0
+La versione 7.1, il sesto anniversario del 23 settembre, ha fatto qualcosa che Genshin non aveva mai fatto.
+## b11
+La versione attuale, la 7.2 "Hour of Ruin", va dal 4 novembre al 15 dicembre 2026. Porta un nuovo 5 stelle, Mitya, insieme a riproposte e a un Chronicled Wish di Natlan [10][11].
+## b12
+Le stime dei ricavi mostrano un gioco ben oltre il suo picco commerciale. AppMagic colloca i ricavi mobile del 2025 vicino ai 344 milioni di dollari, contro circa 1,3 miliardi nel 2022 [20]. I tracker mensili hanno visto altri cali a inizio 2026, anche se Genshin guida ancora spesso le classifiche di HoYoverse [21]. Queste cifre escludono PC e console, e i tracker non concordano tra loro.
+## b13
+Cosa Genshin fa bene
+## b14
+Il mondo e la storia di Genshin sono permanenti. Le Archon Quest, le storie dei personaggi e il mondo aperto <1>non scadono mai</1>, quindi chi ritorna può rimettersi in pari al proprio ritmo (Controllo del giocatore e ritorno). Pity e garanzie non si azzerano col tempo e passano da un banner all'altro (Probabilità e pity, alla luce del sole). Probabilità e hard pity sono pubblicati: 0,6 per cento di base, 90 Wish per un personaggio a 5 stelle garantito, 80 per un'arma [13].
+## b15
+Il percorso gratuito è migliorato. Un giocatore che completa eventi ed endgame può aspettarsi circa 83-86 Wish per versione di sei settimane [12], <1>circa 60 al mese</1>. Basta per un personaggio in evidenza in media ogni mese e mezzo, e per uno garantito in circa tre mesi (Percorso gratuito). Il nuovo selettore limitato annuale, insieme ai 5 stelle standard gratuiti e all'evento di costellazioni gratuite per i personaggi standard [22], significa che ora la pazienza ripaga in un modo che nel 2023 non succedeva.
+## b16.0
+Ora la pazienza ripaga in un modo che nel 2023 non succedeva.
+## b18
+<1>Casualità a pagamento.</1> Ogni personaggio e arma a 5 stelle si vende ancora solo come estrazione casuale. Outfit, la Welkin Moon e il Battle Pass sono gli unici acquisti diretti (Casualità a pagamento). L'ordine FTC del 2025 obbliga HoYoverse a offrire negli Stati Uniti un'opzione di acquisto diretto in denaro reale per le loot box vendute tramite valuta virtuale, ma non siamo riusciti a confermare come compaia nel negozio [2][3].
+## b19
+<1>Costo.</1> Al miglior prezzo regolare, 99,99 dollari per 8.080 Genesis Crystals, un Wish costa circa 1,98 dollari [15][16]. Un personaggio limitato in evidenza costa in media circa 180 dollari e fino a circa 356 nel caso peggiore. Una copia "completa" con tutte le costellazioni e l'arma firma costa in media circa 1.450 dollari (Costo di un personaggio desiderato). Sono nostri calcoli basati sulle regole di pity pubblicate.
+## b21
+<1>L'orologio.</1> I personaggi limitati ritornano in modo irregolare, spesso dopo un anno o più. Il Chronicled Wish e il selettore dell'anniversario aiutano, ma la maggior parte degli eventi limitati e delle loro storie non si possono rigiocare una volta finiti (Nessun orologio su ciò che ami).
+## b22
+<1>Pressione del meta.</1> Spiral Abyss, Imaginarium Theater e Stygian Onslaught si rinnovano a ogni versione e pagano Primogems. Le reazioni Lunar sono legate ai 5 stelle di Nod-Krai, e le guide descrivono un endgame sempre più calibrato sulle unità nuove [18] (Power creep e pressione del meta).
+## b23
+<1>Obbligo quotidiano.</1> La Resin trabocca dopo circa 27 ore, e non ci sono battaglia automatica né ripetizioni rapide. Commissioni, boss settimanali e compiti del Battle Pass chiedono ancora di giocare con regolarità (Obbligo quotidiano).
+## b24
+<1>Tutele.</1> A gennaio 2025 HoYoverse ha accettato una sanzione di 20 milioni di dollari con la Federal Trade Commission statunitense. L'ordine vieta di vendere loot box ai minori di 16 anni senza consenso dei genitori, vieta di presentare in modo ingannevole probabilità e prezzi, e impone di rendere note probabilità e tassi di cambio della valuta [1][2][4]. HoYoverse ha definito le accuse inesatte [4]. Non abbiamo trovato un limite di spesa in gioco per gli adulti (Tutele).
+## b26
+Il tuo account, il pity e la garanzia sono dove li hai lasciati. La storia ti aspetta, e puoi seguirla in qualunque ordine i tuoi progressi permettano. Dal 2024 il gioco ha aggiunto la protezione dalle sconfitte sul banner dei personaggi, un percorso armi da un punto, un limite di Resin più alto e, dal 2026, un 5 stelle limitato gratuito a ogni anniversario. Quello che non è cambiato è il nucleo: i personaggi si vendono come estrazioni casuali, gli eventi migliori hanno una scadenza e l'endgame pende verso le unità più nuove. Il gioco è più indulgente con i giocatori pazienti di quanto fosse, ed è la direzione che la Bussola premia.
+## b27.0
+Il gioco è più indulgente con i giocatori pazienti di quanto fosse, ed è la direzione che la Bussola premia.
+## b29.0.0
+<1>Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)</1>, U.S. Federal Trade Commission, 2025-01-17
+## b29.1.0
+<1>United States v. Cognosphere, LLC: Stipulated Order</1>, U.S. Federal Trade Commission, 2025-01-17
+## b29.2.0
+<1>Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse</1>, FTC Business Blog, 2025-01
+## b29.3.0
+<1>Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation</1>, Video Games Chronicle, 2025-01
+## b29.4.0
+<1>Genshin Impact Version Luna I update 'Song of the Welkin Moon: Segue' launches September 10</1>, Gematsu, 2025-08
+## b29.5.0
+<1>Genshin Impact 6.2 (Luna III): everything we know</1>, The Escapist, 2025-11
+## b29.6.0
+<1>Genshin Impact Version 7.0 launches August 12 with Snezhnaya region</1>, Notebookcheck, 2026-04
+## b29.7.0
+<1>Genshin Impact 7.1: how to get the free limited 5-star selector</1>, AllThings.How, 2026-09
+## b29.8.0
+<1>Genshin Impact 6th anniversary rewards</1>, Dot Esports, 2026-09
+## b29.9.0
+<1>Current and Next Banner Schedule (November 2026)</1>, Game8, 2026-11
+## b29.10.0
+<1>Genshin 7.2 Banners: Mitya, Valeriy, Reruns &amp; Release Date</1>, U7BUY blog (top-up seller), 2026-11
+## b29.11.0
+<1>Genshin Impact 7.2: how many free pulls and Primogems to expect</1>, AllThings.How, 2026-10
+## b29.12.0
+<1>Wish (mechanics, rates, pity)</1>, Genshin Impact Wiki (Fandom)
+## b29.13.0
+<1>Genshin Impact gives out its first free 5-star character as update 5.0 ... (Capturing Radiance)</1>, GamesRadar+, 2024-08
+## b29.14.0
+<1>Genesis Crystal prices and top-up bonuses</1>, GameWith
+## b29.15.0
+<1>Crystal shop and first-purchase bonus</1>, Game8
+## b29.16.0
+<1>Genshin Impact increases maximum Resin cap for the first time in years</1>, The Escapist, 2024-05
+## b29.17.0
+<1>Stygian Onslaught guide and best characters</1>, Icy Veins, 2026
+## b29.18.0
+<1>Genshin Impact players review bomb HoYoverse headquarters over rewards outrage</1>, The Express Tribune, 2026-05-13
+## b29.19.0
+<1>Genshin Impact monetization (AppMagic revenue estimates)</1>, Udonis, 2026
+## b29.20.0
+<1>The most profitable gacha games of March 2026: Genshin Impact's revenue fell, HSR and ZZZ increased</1>, iXBT Games, 2026-04-07
+## b29.21.0
+<1>Genshin Impact 7.0 livestream reveals nine more free 5-star characters for the constellation selector</1>, GamesRadar+, 2026-08
+## b29.22.0
+<1>Genshin Impact Snowveil Season: Miliastra Wonderland 6.2 update</1>, Icy Veins, 2025-12
