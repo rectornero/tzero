@@ -1,0 +1,2162 @@
+{
+ "id": "own-pokemon-champions-didnt-kill-the-gamble-it-killed-the-wait",
+ "slug": "pokemon-champions-didnt-kill-the-gamble-it-killed-the-wait",
+ "title": "Pokémon Champions didn’t kill the gamble. It killed the wait.",
+ "excerpt": "Pokémon Champions is one of the fairest free-to-play games around, and for Nero it made new arrivals feel like nothing. A former gacha whale on what fair games lose with the paywall, and the answer he still doesn’t have.",
+ "firstPublishedDate": "2026-12-05T21:00:00Z",
+ "lastPublishedDate": "2026-12-05T21:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 6,
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/games/press/pokemon-champions.webp",
+    "width": 800,
+    "height": 450,
+    "altText": "Pokémon Champions key art"
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "Pokémon Champions killed the wait | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Pokémon Champions is one of the fairest free-to-play games around, and for Nero it made new arrivals feel like nothing. A former gacha whale on what fair games lose with the paywall, and the answer he still doesn’t have."
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "OPINION · NERO'S TAKE · 5 DECEMBER 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#d7182a"
+         }
+        },
+        {
+         "type": "FONT_SIZE",
+         "fontSizeData": {
+          "unit": "PX",
+          "value": 13
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pokémon Champions is one of the fairest free-to-play games we've looked at. And yet, for Nero, it did something no gacha ever managed: it made new arrivals feel like nothing. We talked it through one evening, tried a few answers, and he shot most of them down.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "IMAGE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "CAPTION",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Pokémon Champions, the official VGC game since April 2026. Art: © Pokémon / Nintendo / Creatures / GAME FREAK, official site.",
+         "decorations": []
+        }
+       }
+      ]
+     }
+    ],
+    "imageData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "alignment": "CENTER"
+     },
+     "image": {
+      "src": {
+       "url": "/assets/img/games/press/pokemon-champions.webp"
+      }
+     },
+     "altText": "Pokémon Champions key art"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Fair where it counts",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pokémon Champions launched on Switch on ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "8 April 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " and on phones in June. It's the official game of the Pokémon Video Game Championships (VGC), Worlds included. It's free to start, and the money side is gentle:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BULLETED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Victory Points, the currency you recruit Pokémon with, can't be bought.",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " You earn them in ranked battles and missions.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "You see every Pokémon before you recruit it. Pokémon you already own in the main games come over from Pokémon HOME at no cost.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "What's for sale: a ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Starter Pack",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " (about $6.99), a ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "season pass",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " ($9.99), and a ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "membership",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " ($4.99 a month or $49.99 a year).",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "bulletedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Nero has played it since launch, and he's clear about this part:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I think the entire game structure is very f2p-friendly, which is amazing. The only thing that really makes your game go more flexible is the cheap subscription. The battle pass is just a nice-to-have, especially if you want a specific outfit. I never felt the need to buy the battle pass every month.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On the ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "TZERØ Compass",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/compass",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", Champions reads ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "€0 per Pokémon",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". By the rules we use to judge gacha, it passes.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "And yet, the hype is gone",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Then comes the \"but\":",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "At the same time, the absence of any real challenge to beat by yourself made the entire thing being battles with random opponents: the ladder and tournaments. This doesn't create engagement for a lot of players, only hardcore VGC players being properly served.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "That's a choice the team made on purpose. At the 2026 World Championships, director ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Masaaki Hoshino",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " said they \"probably won't be adding additional modes similar to Pokémon Stadium\" for the time being, because they want \"to focus on PvP\". He didn't rule it out forever.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Critics landed in the same place. On Metacritic the Switch version holds a ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "66",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " from critics and ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "5.1",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " from players. Reviews praised the battles and the fair shop, then asked what there is to do between matches.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Invasive, or too plain?",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What Nero missed is simple to list:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BULLETED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "A ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Battle Tower",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ": a climb you take on alone, one floor at a time.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Fixed-team challenges",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", where you have to win with what you're given.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "A ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "roguelite",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " run: random teams, one life, start again.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "bulletedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "None of these would need a timer or a shop. They're goals you pick up when you want. That led Nero to the question at the heart of this piece:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "What makes me think is: where is the divide between a live service being invasive and being too plain?",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Our attempt at a line: ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "a live service is invasive when it decides when you play, and too plain when it gives you no reason to play except other people.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Champions cut the bad hooks and put nothing in their place.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Why a new Pokémon doesn't feel like a new character",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Champions does add new Pokémon and Mega Evolutions with its updates. So why does a new set land so softly, when a new gacha banner can fill a week with chatter? We came up with five reasons, and Nero picked two:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "They're not new, they're returning.",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " You've known them for years from the main games.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "The speculation is over at once.",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " Stats and moves are public, and a damage calculator answers \"how strong?\" in a minute.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "They arrive with no story.",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " No trailer, no chapter, no event that makes you care first. ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Nero: this one.",
+           "decorations": [
+            {
+             "type": "ITALIC",
+             "italicData": true
+            }
+           ]
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Getting them isn't a moment.",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " You pick from a lineup you can see, with points you earned. Fair, but it's shopping, not a reveal. ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Nero: and this one.",
+           "decorations": [
+            {
+             "type": "ITALIC",
+             "italicData": true
+            }
+           ]
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "There's only one place to use them.",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " If a Pokémon doesn't change the ladder, it changes nothing for you.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Try it yourself: switch on what surrounds an arrival, and see how much is left to wait for.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "720"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>\n:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--gold:#8a6100}\n*{box-sizing:border-box}\nbody{margin:0;font:16px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:640px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f9fd}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:#46506a;font-size:14px}\n.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\nbutton{font:inherit;cursor:pointer}\n.preset{font-weight:700;border:1.5px solid var(--navy);border-radius:999px;padding:7px 12px;font-size:14px;background:#fff;color:var(--navy)}\n.preset[aria-pressed=true]{background:var(--navy);color:#fff}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\nul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}\n@media (min-width:560px){ul{grid-template-columns:1fr 1fr}ul li:last-child{grid-column:1/-1}}\n.sw{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink)}\n.sw .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}\n.sw[aria-pressed=true]{border-color:var(--navy);background:var(--soft)}\n.sw[aria-pressed=true] .box{background:var(--navy)}\n.sw[aria-pressed=true] .box::after{content:\"✓\"}\n.sw b{display:block;color:var(--navy)}\n.sw small{display:block;color:#46506a;font-size:13px}\n.meter{height:16px;border-radius:999px;background:#dfe4ef;overflow:hidden;margin:4px 0 6px}\n.fill{height:100%;width:0;background:var(--red);transition:width .4s}\n.read{font-size:15px;min-height:3em;margin:0 0 10px}\n.read b{color:var(--navy)}\n.note{font-size:12.5px;color:#5a6378;margin:8px 0 0}\n@media (prefers-reduced-motion:reduce){.fill{transition:none}}\n</style></head>\n<body>\n<div class=\"wrap\" role=\"group\" aria-labelledby=\"t\">\n<h3 id=\"t\">What makes an arrival feel big?</h3>\n<p class=\"sub\">Switch on what surrounds a new character, or load a preset.</p>\n<div class=\"presets\" role=\"group\" aria-label=\"Presets\">\n<button class=\"preset\" data-p=\"11111\">A gacha banner</button>\n<button class=\"preset\" data-p=\"00000\">A new Champions set</button>\n<button class=\"preset\" data-p=\"11110\">What Nero is looking for</button>\n</div>\n<div class=\"meter\" aria-hidden=\"true\"><div class=\"fill\" id=\"fill\"></div></div>\n<p class=\"read\" id=\"read\" aria-live=\"polite\"></p>\n<ul id=\"list\"></ul>\n<p class=\"note\">Our reading, not a measurement. The fifth switch is the one we'd like to drop.</p>\n</div>\n<script>\nconst ITEMS=[\n['A new face','New look, new voice, a kit nobody has played.'],\n['Open questions','Days of wondering how strong they are.'],\n['A story welcome','A trailer or a chapter that makes you care.'],\n['A sealed moment','The glow, the half-second before you know.'],\n['Money at stake','It makes the moment feel real, and it is where the harm lives.']];\nconst READS=[\n'Little left to wonder about: a new entry on a list.',\n'A little curiosity, quickly spent.',\n'Something to talk about for a day or two.',\n'A real arrival: people wait for it together.',\n'Full hype. People count down the days.',\n'Full hype, and the bill to go with it.'];\nconst list=document.getElementById('list'),fill=document.getElementById('fill'),read=document.getElementById('read');\nconst btns=ITEMS.map(([t,d],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.className='sw';b.setAttribute('aria-pressed','false');b.innerHTML='<span class=\"box\" aria-hidden=\"true\"></span><span><b></b><small></small></span>';b.querySelector('b').textContent=t;b.querySelector('small').textContent=d;b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');clearPresets();show()};li.appendChild(b);list.appendChild(li);return b});\nconst presets=[...document.querySelectorAll('.preset')];\nfunction clearPresets(){presets.forEach(p=>p.setAttribute('aria-pressed','false'))}\npresets.forEach(p=>p.onclick=()=>{[...p.dataset.p].forEach((c,i)=>btns[i].setAttribute('aria-pressed',c==='1'?'true':'false'));clearPresets();p.setAttribute('aria-pressed','true');show()});\nfunction show(){const on=btns.map(b=>b.getAttribute('aria-pressed')==='true'),n=on.filter(Boolean).length,first=on.slice(0,4).filter(Boolean).length;\nfill.style.width=(n/5*100)+'%';\nlet r=READS[Math.min(first,4)];if(on[4]&&first===4)r=READS[5];else if(on[4]&&first<4)r+=' And you pay for the luck anyway.';\nread.innerHTML='<b>'+n+' of 5.</b> '+r}\npresets[1].click();\n</script>\n</body></html>\n"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What old-gen gacha did that we lost",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Nero spent years as a gacha whale, so we asked him what made him want to come back. He didn't hesitate:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Pulling new characters, and the feeling they were rare: that added some magic to the experience. I also loved thinking about team building, synergies, and breakpoints that made the character(s) great.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Champions kept the second half, because team building ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "is",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " VGC. It lost the first. And when we asked whether that rare feeling could exist without money, Nero gave the answer most writing about gacha avoids:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I think money makes something rare in real life: this is one of the reasons why it works. It also offers a way to use a different resource other than time. The connection with the real world is harder if it's only random luck, plus you wouldn't have any control yourself, while money is a sort of personal commitment.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Old-gen gacha turned an arrival into a ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "ceremony",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ": a date everyone waits for, a sealed moment, a story that welcomes the character. It tied all of it to the payment. When a fair game cuts the payment, the ceremony tends to go with it.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Two answers we tried, and why Nero said no",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Answer one: let luck only make things cheaper.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Every paid pull counts toward the thing you chose, and the worst case is simply its price. Nero:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "Cheaper, never more expensive, is exactly what modern gacha games do.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Fair. Pity and \"spark\" systems already work that way. Where the ceiling sits is a price, not a principle.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Answer two: keep the chase, drop the money, like shiny hunting.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Nero again:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I don't feel like shiny hunting does the same magic, plus it's gambling. It evens out with big numbers, probably (literally), but it still keeps the worse from gacha without carrying much of the best, imho.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Luck paid in hours instead of euros is still luck you pay for.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Where that leaves us",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "TZERØ's line on gacha is ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "next-gen gacha",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/next-gen",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ": keep what's good, never make people pay for the luck. Nero's point tonight was that we have to keep challenging even our own rules, \"or we're going to be stuck in them\". So here's the hard part, in his words:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "It's hard: commitment and pressure live together: the pressure is another element that makes things perceived as real. The same applies to sport competitions: for athletes, that is their world, they commit to it, they live it fully. We need to find a way to make new-gen gacha achieve that without causing a loss to the player. I still don't have the answer.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Neither do we, yet. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pokémon Champions shows that removing the gamble isn't enough: you also have to give people something to wait for.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " We're sketching one idea, a capped wallet shared between games, and we'll write about it when it holds up.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Until then, tell us where you stand.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "TZ_BLOCK",
+    "id": "",
+    "nodes": [],
+    "blockData": {
+     "kind": "ask",
+     "data": {
+      "box": "champions-hype",
+      "question": "What would bring the hype back to a fair game like Pokémon Champions?",
+      "choices": [
+       "A Battle Tower or challenges to beat on my own",
+       "New arrivals with a story and a reveal",
+       "A real stake, like something limited I chose to commit to"
+      ],
+      "own": "My own answer",
+      "placeholder": "What made a new arrival feel big for you?",
+      "button": "Send to TZERØ",
+      "thanks": "Thank you! Nero reads every letter."
+     }
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "More on Pokémon Champions",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "BULLETED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Recruitment tips and roster building",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "/post/recruitment-tips-roster-building-pokémon-champions",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Starter series: Tyranitar's whimsical tricks",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "/post/starter-series-tyranitar-whimsical-tricks-pokémon-champions",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Champions on the TZERØ Compass",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "/compass",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "bulletedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Champions Launches April 8 on Nintendo Switch",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://press.pokemon.com/en/Pokemon-Champions-Launches-April-8-on-Nintendo-Switch",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", The Pokémon Company press site, 24 March 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Champions: in-game purchases, membership and battle pass explained",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.nintendolife.com/guides/pokemon-champions-in-game-purchases-membership-and-battle-pass-explained",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Nintendo Life",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Nintendo's new free-to-play Pokémon Champions battler has its own $50 yearly subscription",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.tweaktown.com/news/110935/nintendo-new-free-to-play-pokemon-champions-battler-has-its-own-50-yearly-subscription/index.html",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", TweakTown",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Roster Ranch",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://bulbapedia.bulbagarden.net/wiki/Roster_Ranch",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Bulbapedia",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Champions director vows to keep turn-based battles as single player is ruled out",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.videogameschronicle.com/features/pokemon-champions-director-vows-to-keep-turn-based-battles-as-single-player-is-ruled-out/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", VGC, September 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Champions",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.metacritic.com/game/pokemon-champions/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Metacritic (Switch), checked December 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Champions review",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://wccftech.com/review/pokemon-champions/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Wccftech",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "DIVIDER",
+    "id": "",
+    "nodes": [],
+    "dividerData": {
+     "lineStyle": "DOUBLE",
+     "width": "SMALL",
+     "alignment": "CENTER"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, from a conversation with Nero on 5 December 2026; his words are quoted as his. Key art: © Pokémon / Nintendo / Creatures / GAME FREAK, from the official Pokémon Champions site. The arrival toy is ours. Pokémon and Pokémon Champions are trademarks of Nintendo, Creatures and GAME FREAK.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ }
+}
