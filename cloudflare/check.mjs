@@ -14,9 +14,14 @@ for (const [p, want] of [['/', 'The Videogame Journal'], ['/studio', 'Artache Cr
 }
 { const r = await get('/games/abc'); ok(r.status === 404, `/games/abc should be 404, got ${r.status}`) }
 const one = fs.readdirSync('post').find(f => f.endsWith('.html')).slice(0, -5);
-for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio'],
-  ['/post/' + encodeURIComponent(one) + '.html', '/post/' + encodeURIComponent(one)], ['/post/' + encodeURIComponent(one) + '/', '/post/' + encodeURIComponent(one)]]) {
+for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio']]) {
   const r = await get(p); ok([301, 302, 308].includes(r.status) && (r.headers.get('location') || '').endsWith(to), `${p} -> ${r.headers.get('location')}`);
+}
+// /post/<slug>.html and /post/<slug>/ answer 200 (the reader shell, or the article); no rule
+// for them: a ':slug.html' placeholder made Cloudflare drop every later rule (7 Dec)
+for (const p of ['/post/' + encodeURIComponent(one) + '.html', '/post/' + encodeURIComponent(one) + '/']) {
+  const r = await get(p);
+  ok([200, 301, 308].includes(r.status), `${p} ${r.status}`);
 }
 { const r = await get('/some-old-wix-page'), t = await r.text(); ok(r.status === 404 && t.includes("This page isn't here"), '/some-old-wix-page shows the not-here page') }
 { const r = await get('/embed'); ok((r.headers.get('content-security-policy') || '').includes("connect-src 'none'"), '/embed has the no-network policy') }
@@ -41,6 +46,6 @@ ok(same === posts.length, `frozen articles identical: ${same} of ${posts.length}
 { const r = await get('/api/_import', { method: 'POST', body: '{}' }); ok(r.status === 403, `/api/_import closed (${r.status})`) }
 { const r = await get('/api/ai/guide'); ok(r.status === 401, `/api/ai without a key: ${r.status}`) }
 { const r = await get('/favicon.ico'); ok(r.status === 200 && /icon/.test(r.headers.get('content-type') || ''), `/favicon.ico ${r.status} ${r.headers.get('content-type')}`) }
-{ const r = await get('/'), t = await r.text(); ok(/property="og:image" content="https:\/\/tzero\.live\/assets\/img\/share\//.test(t), 'homepage share picture is the TZERØ one') }
+{ const r = await get('/'), t = await r.text(); ok(/cloudflareinsights/.test(t), 'Web Analytics beacon on the homepage'); ok(/property="og:image" content="https:\/\/tzero\.live\/assets\/img\/share\//.test(t), 'homepage share picture is the TZERØ one') }
 console.log(bad ? `${bad} checks failed` : 'all checks passed');
 process.exit(bad ? 1 : 0);
