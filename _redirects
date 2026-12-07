@@ -1,4 +1,7 @@
 /post/contrary-quest-devlog-1  /studio  302!
+# Old forms of an article's address go to the one real address (no second copy for search engines)
+/post/:slug.html         /post/:slug    301
+/post/:slug/             /post/:slug    301
 # Posts and listings render here (same paths as the Wix blog); the studio and Ache have their own pages.
 /post/*                  /post.html     200
 /p/*                     /post.html     200
