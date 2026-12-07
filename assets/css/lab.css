@@ -143,3 +143,4 @@
 @media (min-width:860px){.from-game img{height:170px}}
 @media (prefers-reduced-motion:reduce){.heart[aria-pressed=true] .h,.t-rewind .dead h4{animation:none}}
 .from-game a{color:inherit}
+@media (pointer:coarse){.heart{min-height:44px}}

@@ -104,3 +104,14 @@
   .ng-item a{padding-left:50px}
   .ng-bar{width:64px}
 }
+/* phones (7 Dec 2026): the readings table fits the screen, so the price tags are no longer cut off at the right edge */
+@media (max-width:560px){
+  .ng-readings{min-width:0;font-size:14px}
+  .ng-readings th,.ng-readings td{padding:10px 6px}
+  .ng-readings th:first-child,.ng-readings td:first-child{padding-left:10px}
+  .ng-readings td:nth-child(2){white-space:normal}
+  .ng-readings .ng-bar{display:block;width:44px;margin:0 0 5px}
+  .ng-readings td:nth-child(3){white-space:nowrap}
+  .ng-readings td:last-child{font:13px/1.35 var(--body);hyphens:auto;padding-right:10px}
+  .ng-readings tbody th a{display:inline-block;padding-block:4px}
+}

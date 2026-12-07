@@ -1,6 +1,7 @@
 /* Homepage, round 3 of Nero's review (2 Dec 2026): the games are the core, the studio comes after them. Top to bottom:
    the masthead with the title-menu doors (01 our games, 02 games we play, 03 the studio), our games with a genre on
-   every card, the shelf, the moving Latest stripe, the studio badge, continue reading and three extras. No countdown,
+   every card, the shelf, the studio badge, continue reading and three extras. The moving Latest stripe sits right under
+   the opening since 7 Dec 2026 (it was below the shelf, out of sight on the first screens). No countdown,
    no sound, and nothing on the page changes the page's look when you hover it. Older versions are archived in
    /mnt/project-files/main-site-design/drafts/.
    Everything animated here is transform/opacity only, and stops for reduced motion and Motion: Still. */
@@ -26,6 +27,8 @@
 .portal:focus-visible{outline:3px solid var(--red);outline-offset:6px;border-radius:12px}
 
 .mast-side{display:flex;flex-direction:column;gap:10px;max-width:470px;padding-bottom:.4em}
+/* what the journal is, in three words, before the motto (the name on the link preview, Nero 7 Dec 2026) */
+.mast-kick{margin:0;font:800 clamp(21px,2.1vw,27px)/1.1 var(--display);letter-spacing:-.02em;color:var(--page-ink)}
 .mast-line{margin:0;font-size:16px;line-height:1.5;color:var(--page-ink);text-wrap:pretty}
 .mast-line b{color:var(--red);font-weight:700}.mast-line a{text-decoration:underline;text-underline-offset:3px}
 :root[data-dark] .mast-line b{color:var(--w-accent)}
@@ -157,6 +160,8 @@
 @keyframes tkblink{50%{opacity:.25}}
 .tk-view{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .tk-track{display:flex;width:max-content;animation:tkroll var(--tk-dur,60s) linear infinite}
+/* the stripe sits right under the opening, so what's new is in view from the first screen (7 Dec 2026) */
+.home-main > .ticker:first-child{margin-top:clamp(4px,1vw,12px)}
 .ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
 @keyframes tkroll{to{transform:translateX(-50%)}}
 .tk-item{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;white-space:nowrap;font-size:16px;color:#fbf8f1;border-right:1px solid rgba(251,248,241,.14)}
@@ -186,9 +191,10 @@
 .pc-stickers{background:radial-gradient(circle at 70% 30%,#ffe1e4,#fbe9c9 60%,#f6d2a8)}
 .pc-stickers::after{background:linear-gradient(180deg,rgba(13,22,52,0) 30%,rgba(13,22,52,.55) 52%,rgba(13,22,52,.92))}
 .stk-pile{position:absolute;inset:0;z-index:-2}
-.stk-pile img{position:absolute;width:22%;max-width:78px;filter:drop-shadow(0 6px 10px rgba(19,34,75,.25))}
-.stk-pile img:nth-child(1){left:8%;top:8%;transform:rotate(-10deg)}.stk-pile img:nth-child(2){left:36%;top:4%;transform:rotate(6deg)}
-.stk-pile img:nth-child(3){right:24%;top:20%;transform:rotate(-4deg)}.stk-pile img:nth-child(4){right:4%;top:2%;transform:rotate(12deg)}
+/* the stickers keep to the top of the card, so none of them sits under the words (7 Dec 2026) */
+.stk-pile img{position:absolute;width:18%;max-width:64px;filter:drop-shadow(0 6px 10px rgba(19,34,75,.25))}
+.stk-pile img:nth-child(1){left:8%;top:6%;transform:rotate(-10deg)}.stk-pile img:nth-child(2){left:34%;top:3%;transform:rotate(6deg)}
+.stk-pile img:nth-child(3){right:26%;top:9%;transform:rotate(-4deg)}.stk-pile img:nth-child(4){right:5%;top:2%;transform:rotate(12deg)}
 .bar{display:block;max-width:180px;height:6px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
 .bar i{display:block;height:100%;width:var(--got,0%);background:#ffd27a}
 .pic-slot{display:grid;place-items:center;border:1.5px dashed color-mix(in srgb,var(--red) 70%,transparent);color:var(--red);font:600 9px/1 var(--mono)}
@@ -215,7 +221,7 @@
   .badge{grid-template-columns:minmax(0,1fr);border-radius:24px}
   .badge-logo img{max-width:320px}
   .extras{grid-template-columns:minmax(0,1fr)}
-  .extras .pc{min-height:150px}
+  .extras .pc{min-height:150px}.extras .pc-stickers{min-height:210px}.stk-pile img{max-width:54px}
   .story-strip{grid-template-columns:72px minmax(0,1fr);border-radius:16px;padding:14px 16px 14px 14px}
   .ss-pic{grid-row:1/5;width:72px;height:72px;border-radius:12px}
   .story-strip .tk,.story-strip b,.story-strip .ss-txt,.story-strip .go{grid-column:2;grid-row:auto}
@@ -224,7 +230,7 @@
   .mast{align-items:flex-start;flex-direction:column;gap:8px}
   .mast .mark{font-size:clamp(48px,15vw,68px)}
   .mast-side{padding-bottom:0}
-  .mast-line{font-size:14.5px}
+  .mast-line{font-size:14.5px}.mast-kick{font-size:20px}
   .mast .open-search{display:none}
   .og-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .og .pc{min-height:200px}.og .pc-in>span{display:none}.og-lead .pc-in>span{display:block}
@@ -258,7 +264,7 @@
 .ss-box{position:relative;display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;
   box-shadow:0 14px 18px -10px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12);transform-origin:50% 100%;transition:transform .25s,box-shadow .25s}
 .ss-box:hover,.ss-box:focus-visible{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 22px 26px -12px rgba(0,0,0,.8),0 0 0 2px var(--acc,#f5d48a)}
-.ss-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ss-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ss-box::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,12,24,.88));pointer-events:none}
 .ss-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:2px;padding:10px 10px 11px}
 .ss-cap b{font:800 15px/1.12 "Bricolage Grotesque",var(--display);text-shadow:0 1px 8px rgba(0,0,0,.5)}
