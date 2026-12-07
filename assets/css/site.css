@@ -79,7 +79,7 @@ h2 small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--soft
 .card.has-pic{overflow:hidden}
 .card.has-pic:hover .card-pic{transform:scale(1.03)}
 .meta{font-family:var(--mono);font-size:12px;color:var(--soft);margin-top:auto}
-.note{font-family:var(--mono);font-size:12px;color:var(--soft);margin-top:14px}
+.note{font-family:var(--body);font-size:14.5px;line-height:1.5;color:var(--soft);margin-top:14px}
 .sec{border-radius:12px;padding:30px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:#fff}
 .sec h3{font-family:var(--display);font-size:32px;margin:0}
 .sec p{margin:0}

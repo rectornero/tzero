@@ -572,3 +572,10 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-label,.gm-stat3 dt,.cp-ev,.gm-kind{font-size:12px}
 .cp-obj>small.cp-aud-l,.cp-key-aud small.cp-aud-l,.cp-tag small,.cp-plist li small,.cp-dim summary small,.cp-goal,.cp-axes small,.gm-art-body small,.gm-shot-credit{font-size:12px}
 .gm-foot a{text-decoration:underline;text-underline-offset:3px}
+
+/* Readability round 2 (7 Dec 2026): explanations on the cards' legend and in each room's analysis are prose, so they read at
+   prose size (15 px), not caption size. Captions, sources and goalposts stay small. */
+.cp-what,.cp-raw,.cp-facts p{font-size:15px!important;line-height:1.5}
+.cp-how-read p,.cp-key-i p,.cp-key-more,.gm-mfoot,.gm-hint{font-size:15px;line-height:1.5}
+.cp-goal{font-size:13px}
+@media (max-width:560px){.cp-dim summary{grid-template-columns:118px minmax(0,1fr) 30px}}
