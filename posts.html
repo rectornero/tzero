@@ -11,31 +11,32 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/pages.css">
 <link rel="stylesheet" href="/assets/css/worlds.css">
-<title>Posts · TZERØ</title>
-<meta name="description" content="Every post in TZERØ, the journal of Artache Creative Studio: devlogs, studio notes and the archive.">
+<link rel="stylesheet" href="/assets/css/compact.css">
+<title>Articles · TZERØ</title>
+<meta name="description" content="Every article in TZERØ, the journal of Artache Creative Studio: devlogs, studio notes and the archive.">
 <meta property="og:site_name" content="TZERØ">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Posts · TZERØ">
-<meta property="og:description" content="Every post in TZERØ, the journal of Artache Creative Studio: devlogs, studio notes and the archive.">
+<meta property="og:title" content="Articles · TZERØ">
+<meta property="og:description" content="Every article in TZERØ, the journal of Artache Creative Studio: devlogs, studio notes and the archive.">
 <meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A cosy attic archive of games, cassettes and notebooks at sunset, by the sea">
 <meta name="twitter:card" content="summary_large_image">
-</head><body class="reading">
+</head><body class="reading shelf-page">
 <canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
-  <nav class="main-nav"><a href="/#latest">Latest</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/games">Games</a><a href="/story">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/games">Games</a><a href="/posts" aria-current="page">Articles</a><a href="/channel">Channel</a><a href="/story">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
 </div></header>
 
 <div class="sea post-sea" aria-hidden="true"><div class="sunball"></div><canvas id="waves"></canvas></div>
 <main class="wrap">
-  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="/">TZERØ</a><span>/</span><a href="/posts">Posts</a></nav>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><a href="/">TZERØ</a><span>/</span><a href="/posts">Articles</a></nav>
   <section class="shelf">
     <div class="shelf-head">
       <span class="tag" id="shelf-kicker">The journal</span>
-      <h1 id="shelf-title">All posts</h1>
+      <h1 id="shelf-title">Articles</h1>
       <p id="shelf-sub">Everything in TZERØ, newest first.</p>
       <nav class="shelf-tabs" aria-label="Sections"><a href="/posts">All</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/games">Games</a></nav>
     </div>
@@ -47,7 +48,7 @@
 
 <footer id="publisher"><div class="wrap">
   <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
-  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">All posts</a> · <a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg" target="_blank" rel="noopener">YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg" target="_blank" rel="noopener">YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
 </div></footer>
 <script src="/assets/js/worlds.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>

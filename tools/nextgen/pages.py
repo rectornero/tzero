@@ -283,7 +283,7 @@ def timeline():
         b += ('<li class="ng-step"><span class="ng-when">' + E(when) + '</span><div><h2>' + E(t) + '</h2><p>' + E(d) + '</p>'
               + ('<ul class="ng-reads">' + items + '</ul>' if items else '') + '</div></li>\n')
     b += '</ol>' + slot('ng-timeline-road', 'Picture for /timeline: a long coastal road at golden hour with small signposts marked only by stars, a journal resting on a milestone; nostalgic, warm, TZERØ palette, no text.', '21/9')
-    b += '<p class="ng-more"><a href="/story">Our story →</a> · <a href="/road-to-next-gen">The road to next-gen →</a> · <a href="/posts">All posts →</a></p></div></div>'
+    b += '<p class="ng-more"><a href="/story">Our story →</a> · <a href="/road-to-next-gen">The road to next-gen →</a> · <a href="/posts">All articles →</a></p></div></div>'
     page('timeline', 'Timeline', 'The history of the journal, from The Videogame Journal in 2017 to TZERØ and next-gen gacha in 2026, with the piece that marks each turn.', b, 'ng-timeline')
 
 # ---------- series pages ----------

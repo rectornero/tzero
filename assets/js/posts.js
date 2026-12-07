@@ -83,7 +83,7 @@
     if (kind === 'categories') { filter = { category: found.id }; show(found.label, 'Section', BLURBS[slug] || 'Posts in ' + found.label + '.', '/posts/categories/' + slug) }
     else if (kind === 'worlds') { TZW.enter(slug); show(found.label, 'World · ' + found.world.code, found.world.tagline, '') }
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }
-    else show('All posts', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
+    else show('Articles', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
     return page();
   }).catch(() => fail(kind ? "This shelf didn't load from the nightly build." : "The nightly build didn't answer."));
 })();
