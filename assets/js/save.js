@@ -170,7 +170,12 @@
         h1.after(st);
       }
       const check = () => {
-        const r = sheet.getBoundingClientRect(), total = r.height - innerHeight * .6;
+        // post.js can draw the article again (an edit from /admin arrives, a frozen page re-renders): measure the sheet
+        // on the page now, never a detached one, whose empty box read as "scrolled to the end" (bug fixed 7 Dec 2026)
+        const cur = (art.isConnected && art.querySelector('.post-sheet')) || document.querySelector('#article .post-sheet');
+        if (!cur || !cur.isConnected) return;
+        const r = cur.getBoundingClientRect(), total = r.height - innerHeight * .6;
+        if (!r.height) return;  // not drawn yet
         const v = Math.max(0, Math.min(1, (innerHeight * .4 - r.top) / Math.max(1, total)));
         if (done) return;
         if (v >= .97 || r.bottom < innerHeight * .9) {
@@ -179,11 +184,11 @@
           if (S.open && S.open.slug === slug) S.open = null;
           write(); emit('read', { slug, title, section });
           const n = Object.keys(S.read).length;
-          award('first-read', sheet);
-          if (n >= 5) award('bookworm', sheet);
-          if (n >= 10) award('polaroid', sheet);
-          if (/archive/i.test(section) || document.querySelector('.ache-note')) award('loop', sheet);
-          if (/devlog/i.test(section)) award('devlog', sheet);
+          award('first-read', cur);
+          if (n >= 5) award('bookworm', cur);
+          if (n >= 10) award('polaroid', cur);
+          if (/archive/i.test(section) || document.querySelector('.ache-note')) award('loop', cur);
+          if (/devlog/i.test(section)) award('devlog', cur);
         } else if (v > .08 && performance.now() - tick > 1500) {
           // remember the unfinished article so Ache can offer it next time
           tick = performance.now(); S = load(); S.open = { slug, t: title, p: Math.round(v * 100), at: Date.now() }; write();
