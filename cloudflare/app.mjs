@@ -9,6 +9,7 @@ import { handle as auth } from '../netlify/functions/auth.mjs';
 import { handle as letters } from '../netlify/functions/letters.mjs';
 import { handle as people } from '../netlify/functions/people.mjs';
 import { handle as votes } from '../netlify/functions/votes.mjs';
+import { handle as channel } from '../netlify/functions/channel.mjs';
 
 const ENV_KEYS = ['TZ_ADMIN_GITHUB_ID', 'TZ_CLAUDE_KEY', 'TZ_GITHUB_CLIENT_ID', 'TZ_GITHUB_CLIENT_SECRET', 'TZ_SESSION_SECRET'];
 const noPurge = async () => {};
@@ -20,6 +21,7 @@ function route(p) {
   if (/^\/api\/auth\//.test(p)) return (r, d) => auth(r, d.auth);
   if (/^\/api\/(people|me|team)(\/|$)/.test(p)) return (r, d) => people(r, d);
   if (p === '/api/votes') return (r, d) => votes(r, d.votes);
+  if (p === '/api/channel') return (r, d) => channel(r, d.channel);
   if (/^\/api\/(content|media|lines|admin)(\/|$)/.test(p)) return (r, d) => content(r, d);
   return null;
 }
@@ -72,7 +74,7 @@ export async function onRequest({ request, env }) {
   const fn = route(path);
   if (!fn) return new Response(JSON.stringify({ error: 'not found' }), { status: 404, headers: { 'Content-Type': 'application/json' } });
   const s = n => d1Store(env.DB, n);
-  const d = { store: s('site-content'), media: s('site-media'), auth: s('admin-auth'), letters: s('reader-letters'), votes: s('idea-votes'), purge: noPurge };
+  const d = { store: s('site-content'), media: s('site-media'), auth: s('admin-auth'), letters: s('reader-letters'), votes: s('idea-votes'), channel: s('youtube-channel'), purge: noPurge };
   d.contentDeps = d;
   const res = await fn(request, d);
   // Netlify-only cache headers mean nothing here; drop them so they don't confuse anyone reading responses.

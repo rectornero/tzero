@@ -3,91 +3,113 @@
  "playlists": [
   {
    "name": "Neverness to Everness",
-   "updated": "22 Jul 2026"
+   "updated": "22 Jul 2026",
+   "id": "PLVD01IZgrP1Y"
   },
   {
    "name": "From ZERØ",
-   "updated": "28 Jun 2026"
+   "updated": "28 Jun 2026",
+   "id": "PLNz92VeikI1k"
   },
   {
    "name": "Pokémon Champions",
-   "updated": "26 Jun 2026"
+   "updated": "26 Jun 2026",
+   "id": "PLjN3tmhKrpBR7dEK0W7PsSdhbpoD6HdUZ"
   },
   {
    "name": "Game Reviews",
-   "updated": "16 Feb 2026"
+   "updated": "16 Feb 2026",
+   "id": "PLjN3tmhKrpBSpmOfZIijbyQy8QAyypZTQ"
   },
   {
    "name": "Arknights Endfield",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBS7wpF5xFeRxctO92rYUIP0"
   },
   {
    "name": "Stella Sora",
-   "updated": "15 Mar 2026"
+   "updated": "15 Mar 2026",
+   "id": "PLjN3tmhKrpBQQ7iHt00z-xzQT98WJcVSs"
   },
   {
    "name": "Monetization Reviews",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBRlp1s_smVm7aRleAevNm7b"
   },
   {
    "name": "Shadowverse: Worlds Beyond",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBQVgMdXTJXaM0WS_AGA-6_B"
   },
   {
    "name": "TVJ Podcast",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBSBf2MGpM216dvIT4ANg6WW"
   },
   {
    "name": "Genshin Impact",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBSx-a3eDAciRj9w_Dvy-rxX"
   },
   {
    "name": "Videogame Reviews",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBRwnoe8kGFP5pCSFNoQRaKM"
   },
   {
    "name": "Wuthering Waves",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBRS3Q1fMcuiwsWUcye2VGog"
   },
   {
    "name": "Daily Talk",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBRmXIV600MytfPjHeA6NzTO"
   },
   {
    "name": "Girls' Frontline 2: Exilium",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBTH777q7ZB_-5VT6CEfdIAU"
   },
   {
    "name": "Sword of Convallaria",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBQP0HKu696BBhxaoBI5O4I4"
   },
   {
    "name": "Zenless Zone Zero",
-   "updated": "3 Jul 2026"
+   "updated": "3 Jul 2026",
+   "id": "PLjN3tmhKrpBTJ1B6vBTueBSZjGO1ZXzGu"
   },
   {
    "name": "Aether Gazer",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBTZJ1HvaMscPACCsbHhD3IE"
   },
   {
    "name": "Ash Echoes",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBSpkfwKLIxULRhUxzGUg-gW"
   },
   {
    "name": "Channel News",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBQW2C8I_2fgCKfjxtTiVfgU"
   },
   {
    "name": "Pokémon TCG Pocket",
-   "updated": "1 Feb 2026"
+   "updated": "1 Feb 2026",
+   "id": "PLjN3tmhKrpBT-1NPU9kPC_07vrl0Ne0QF"
   },
   {
    "name": "Pokémon Unite",
-   "updated": "26 Dec 2024"
+   "updated": "26 Dec 2024",
+   "id": "PLjN3tmhKrpBQW94AfD3enQHq5kxlh1nha"
   },
   {
    "name": "Honkai: Star Rail",
-   "updated": "3 Jul 2026"
+   "updated": "3 Jul 2026",
+   "id": "PLjN3tmhKrpBTvJhQ9ad-30ogC_UYc9bUt"
   }
  ],
  "videos": [
@@ -1337,5 +1359,6 @@
     "Honkai: Star Rail"
    ]
   }
- ]
+ ],
+ "channel": "UCbpaVOsE4ORCj_NWuNYx7mg"
 }

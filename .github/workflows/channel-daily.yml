@@ -1,0 +1,30 @@
+# The daily check of Nero's YouTube channel (Nero, 7 Dec 2026: "Automatic daily check").
+# Reads the playlist feeds (tools/channel/refresh.mjs) and stores them in the site's D1 table; /channel shows the new videos.
+# Cost: about 1 minute of GitHub Actions and 1 D1 row write a day. Nothing is deployed; the site is not rebuilt.
+name: Channel daily check
+on:
+  schedule:
+    - cron: '17 5 * * *'   # 06:17 Rome in winter
+  workflow_dispatch:
+  push:                     # while the proposal is on its branch: one run per change of the check itself
+    branches: [claude/project-thread-faoy73]
+    paths: ['tools/channel/refresh.mjs', '.github/workflows/channel-daily.yml']
+concurrency: channel-daily
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/channel/refresh.mjs /tmp/channel.sql
+      - run: |
+          W="npx --yes wrangler@4"
+          ID=$($W d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0));process.stdout.write((l.find(x=>x.name==="tzero")||{}).uuid||"")')
+          sed -i "s/REPLACE_WITH_D1_DATABASE_ID/$ID/" wrangler.toml
+          $W d1 execute tzero --remote --file /tmp/channel.sql
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

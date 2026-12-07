@@ -78,6 +78,7 @@
       if (v.a) a.href = '/post/' + encodeURIComponent(v.a); else { a.href = 'https://www.youtube.com/watch?v=' + v.id; a.rel = 'noopener'; a.target = '_blank' }
       const fig = el('span', 'ch-thumb'), img = el('img'); img.src = thumbUrl(v.id); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; fig.append(img);
       const b = el('span', 'ch-body');
+      if (v.fresh) b.append(el('span', 'ch-new', 'New'));
       if (p.mixed) b.append(el('span', 'ch-pl', v.list));
       b.append(el('span', 'ch-name', v.t), el('span', 'ch-maker', (v.d ? fmt(v.d) : v.about ? 'around ' + fmtMonth(v.about) : '') + (v.a ? ' · article' : ' · on YouTube ↗')));
       if (!v.a) a.setAttribute('aria-label', v.t + ' (opens YouTube in a new tab)');
@@ -159,8 +160,25 @@
   if (location.hash === '#past') set('past', false);
 
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([get('/assets/games.json'), get('/assets/channel.json')]).then(([G, C]) => {
-    if (G && G.rooms) return draw(G, C);
+  // the daily check (/api/channel): videos newer than the last build join their playlists, and a playlist that got a new
+  // video moves up (it is sorted by its newest video's date); a new video has no article yet, so it opens on YouTube
+  function merge(C, F) {
+    if (!C || !F || !Array.isArray(F.playlists)) return C;
+    F.playlists.forEach(f => {
+      const p = C.playlists.find(x => x.id === f.id || x.name === f.name); if (!p) return;
+      const have = new Set(p.videos.map(v => v.id));
+      const add = f.videos.filter(v => !have.has(v.id)).map(v => ({ id: v.id, t: v.t, d: v.d, about: null, a: null, fresh: true }));
+      // dates from the feed are exact: they replace the build's month guesses
+      p.videos.forEach(v => { const x = f.videos.find(y => y.id === v.id); if (x && !v.d) { v.d = x.d; v.about = null } });
+      p.videos = add.concat(p.videos).sort((a, b) => (b.d || b.about || '').localeCompare(a.d || a.about || ''));
+      if (add.length) { const newest = add.map(v => v.d).sort().pop(); if (newest > p.updated) p.updated = newest }
+    });
+    C.playlists.sort((a, b) => b.updated.localeCompare(a.updated));
+    C.checked = F.checked;
+    return C;
+  }
+  Promise.all([get('/assets/games.json'), get('/assets/channel.json'), get('/api/channel')]).then(([G, C, F]) => {
+    if (G && G.rooms) return draw(G, merge(C, F));
     $('ch-now-grid').replaceChildren(el('p', 'post-status', "The game rooms didn't load. Try again in a moment, or open "));
     const p = $('ch-now-grid').firstChild, l = el('a', '', 'Games'); l.href = '/games'; p.append(l, '.');
   });

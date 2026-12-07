@@ -21,7 +21,7 @@ const playlists = YT.playlists.map(p => {
     .sort((a, b) => (b.d || b.about || '').localeCompare(a.d || a.about || ''));
   // a game's playlist belongs to "now" while its room is playing or coming soon; format playlists (reviews, podcast) always
   const era = !room ? (/unite/i.test(p.name) ? 'past' : 'now') : status === 'playing' || status === 'upcoming' ? 'now' : 'past';
-  return { name: p.name, updated: month(p.updated), room, era, videos };
+  return { name: p.name, id: p.id, updated: month(p.updated), room, era, videos };
 }).filter(p => p.videos.length).sort((a, b) => b.updated.localeCompare(a.updated));
 const last = r => Math.max(0, ...G.rooms[r].posts.map(p => +new Date(p.d)), ...playlists.filter(p => p.room === r).map(p => +new Date(p.updated)));
 const hero = PICKS.hero && G.rooms[PICKS.hero.room] ? PICKS.hero : { room: playlists.find(p => p.room && p.era === 'now').room, line: '' };
