@@ -28,7 +28,7 @@
 /* shelves */
 .ar-shelf{min-width:0;margin:0}
 .ar-shelf-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px}
-.ar-shelf-h h3{font:700 21px var(--display);margin:0;color:var(--ink)}
+.ar-shelf-h h2{font:700 21px var(--display);margin:0;color:var(--ink)}
 .ar-shelf-sub{font-size:14px;color:#3f5272}
 .ar-more{font-size:14px;font-weight:600;color:#a3121f}
 .ar-arrows{margin-left:auto;display:flex;gap:6px}

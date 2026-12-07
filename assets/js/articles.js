@@ -33,7 +33,7 @@ window.TZArticles = (() => {
   function shelf(title, sub, items, more) {
     const sec = el('section', 'ar-shelf'), id = 'ar-' + title.toLowerCase().replace(/\W+/g, '-');
     sec.setAttribute('aria-labelledby', id);
-    const h = el('div', 'ar-shelf-h'), h3 = el('h3', '', title); h3.id = id;
+    const h = el('div', 'ar-shelf-h'), h3 = el('h2', '', title); h3.id = id;
     h.append(h3, el('span', 'ar-shelf-sub', sub));
     if (more) { const l = el('a', 'ar-more', more[0]); l.href = more[1]; h.append(l) }
     const row = el('ul', 'ar-row');
