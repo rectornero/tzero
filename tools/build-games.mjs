@@ -272,3 +272,5 @@ for (const r of Object.values(out.rooms)) {
 fs.writeFileSync(path.join(ROOT, 'assets/game-of.json'), JSON.stringify(gameOf));
 const n = Object.values(out.rooms).reduce((a, r) => a + r.count, 0);
 console.log('games.json:', Object.keys(out.rooms).length, 'rooms,', n, 'posts' + (loose.length ? '; filed under Across games by default: ' + loose.join(', ') : ''));
+// one static page per room, games/<key>.html, with the room's own title, share tags and summary (7 Dec 2026 review)
+await import('./build-game-pages.mjs');
