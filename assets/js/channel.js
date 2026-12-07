@@ -44,23 +44,27 @@
   function slice(G, C) {
     const box = $('ch-slice'), r = G.rooms[C.hero.room]; if (!r) { box.hidden = true; return }
     const pl = C.playlists.find(p => p.room === r.key);
-    const h = el('a', 'ch-hero'); h.href = '/games/' + encodeURIComponent(r.key); if (r.accent) h.style.setProperty('--acc', r.accent);
+    // one card: the game on its art, and under it (same card) the question we are asking this season
+    const card = el('div', 'ch-hero-card'); if (r.accent) card.style.setProperty('--acc', r.accent);
+    const h = el('div', 'ch-hero');
     const bg = el('img', 'ch-hero-bg'); bg.src = r.art.src; bg.alt = ''; bg.decoding = 'async';
-    const tx = el('span', 'ch-hero-in');
-    tx.append(el('span', 'ch-kick', 'Game of the season'), el('span', 'ch-hero-name', r.name), el('span', 'ch-hero-line', C.hero.line || r.take || ''));
+    const tx = el('div', 'ch-hero-in');
+    const name = el('a', 'ch-hero-name', r.name); name.href = '/games/' + encodeURIComponent(r.key);
+    tx.append(el('span', 'ch-kick', 'Game of the season'), name, el('span', 'ch-hero-line', C.hero.line || r.take || ''));
     const meta = el('span', 'ch-hero-meta'); if (r.maker) meta.append(el('span', '', r.maker));
     if (pl) meta.append(el('span', '', pl.videos.length + (pl.videos.length === 1 ? ' video' : ' videos') + ' · playlist updated ' + fmtLong(pl.updated)));
-    tx.append(meta, el('span', 'ch-go', 'Open its room →'));
-    h.append(bg, tx); box.append(h);
-    if (C.theme && C.theme.article) {
-      const [p] = postPic(G, C.theme.article), t = el('a', 'ch-theme'); t.href = '/post/' + encodeURIComponent(C.theme.article);
-      const pic = el('span', 'ch-theme-pic'), im = el('img'); im.src = (p && p.i) || r.art.src; im.alt = ''; im.loading = 'lazy'; pic.append(im);
-      const body = el('span', 'ch-theme-in');
-      body.append(el('span', 'ch-kick', C.theme.label || 'On the table'), el('span', 'ch-theme-q', C.theme.question || (p && p.t) || ''));
-      if (p) body.append(el('span', 'ch-theme-meta', fmt(p.d)));
-      body.append(el('span', 'ch-go', 'Read our take →'));
-      t.append(pic, body); box.append(t);
-    } else box.classList.add('solo');
+    const go = el('a', 'ch-go', 'Open its room →'); go.href = name.href; go.setAttribute('aria-label', 'Open the ' + r.name + ' room');
+    tx.append(meta, go);
+    h.append(bg, tx); card.append(h);
+    if (C.theme && (C.theme.question || C.theme.article)) {
+      const [p] = C.theme.article ? postPic(G, C.theme.article) : [];
+      const ask = el('div', 'ch-ask');
+      const q = el('p', 'ch-ask-q'); q.append(el('span', 'ch-ask-k', 'This season we ask '), document.createTextNode(C.theme.question || (p && p.t) || ''));
+      ask.append(q);
+      if (C.theme.article) { const l = el('a', 'ch-ask-go', 'Read our take →'); l.href = '/post/' + encodeURIComponent(C.theme.article); ask.append(l) }
+      card.append(ask);
+    }
+    box.append(card); box.classList.add('solo');
   }
 
   // one playlist as a shelf that scrolls sideways; arrow buttons for those who don't swipe
