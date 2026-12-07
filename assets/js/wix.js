@@ -1,5 +1,7 @@
-/* Reads the TZERØ blog on Wix (the "nightly build") from the visitor's browser.
-   Wix Headless, anonymous visitor token: read-only, no secret, no server. */
+/* The journal's posts, as cards and listings. Since 7 Dec 2026 every listing (/posts, its sections, the homepage's
+   Latest, "Fresh from the journal") reads the site's own data: /post-data/index.json, /assets/search.json,
+   /assets/games.json and the cards in /api/site. Wix (Wix Headless, anonymous visitor token: read-only, no secret)
+   is only asked for what the site doesn't keep: tag pages, Ache's news tag, and a post that was never saved here. */
 window.WIX = (() => {
   const CLIENT_ID = 'f30f6412-8c39-4ba3-8544-cb9a9b81ec70';
   const API = 'https://www.wixapis.com';
@@ -83,24 +85,96 @@ window.WIX = (() => {
     return (small && ext !== 'gif' ? '/assets/img/wix/t/' : '/assets/img/wix/') + m[1] + '.webp';
   }
   function mediaUrl(id) { return localPic(id) }
+  // Search and share tags for a page drawn by script (game rooms, people): its own address as canonical, and its
+  // own description, so 50 rooms don't all read as /games to search engines
+  function seo(pathname, desc) {
+    let l = document.querySelector('link[rel=canonical]');
+    if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l) }
+    l.href = 'https://tzero.live' + pathname;
+    const set = (sel, v) => { const m = document.querySelector(sel); if (m && v) m.setAttribute('content', v) };
+    const d = desc && String(desc).replace(/\s+/g, ' ').trim();
+    const clip = d && d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d;
+    set('meta[name="description"]', clip); set('meta[property="og:description"]', clip);
+    set('meta[property="og:title"]', document.title.replace(/\s*[|·]\s*TZERØ$/, ''));
+    set('meta[property="og:url"]', l.href);
+  }
+  // The smaller twin of one of the site's own pictures: 800px in /assets/img/t/ (tools/thumbs.py; share/ and worlds/ have none)
+  const OWN_PIC = /^\/assets\/img\/(?!wix\/|t\/|share\/|worlds\/)([^?#]+)\.(?:webp|jpe?g|png)$/i;
+  // (old Wix pictures have theirs in wix/t/; for the animated ones it is a still of the first frame)
+  const WIX_FULL = /^\/assets\/img\/wix\/([^/]+\.webp)$/i;
+  function thumb(u) { const m = OWN_PIC.exec(u || ''), w = WIX_FULL.exec(u || ''); return m ? '/assets/img/t/' + m[1] + '.webp' : w ? '/assets/img/wix/t/' + w[1] : u }
+  // Pictures in an article or on its cover: let the browser choose the twin (800px own / 640px Wix) or the original
+  // by the width it shows (srcset + sizes). Animated Wix pictures keep the original: their twin is a still.
+  // ANIMATED = the 38ba49_ ids whose webp is animated (re-list them if animated pictures are added).
+  const ANIMATED = new Set('035918f332384bebb9ad96e63517ea5d 03b45ca36e8a4b15883127cfb275361b 080bad75b0a1495fa19ac323cf884489 1334130989664e49a72cd552a53d6ada 1db7e75ab8794c7f9b7eeb8a77e65f45 481d2d7ebf634de999a9c6bdb6f1d045 4d4502f6a2b14ff3a0302b7da2b51e2f 528ba15dcf154db5b3a67b2c802cdccd 75e987a0d37a42aa98f0cdea63abf1e6 80b753dbef7d4465af2c85a32d5bbdad 9c3b303bd6824a49b0db04b91b4bdf11 a433e1b7d33b419f9a5231c04534e37f b25e3e2a86c542a4b88b71e6dbb2f0a4 b7d561a2641d457ea1d8d28c0ddddecb d4728b8e9daa43a3bf199855c69953d8 e1b4a4f3157b4bc4bc05db940abc0c77 e323002012524e0ebdadd9f291d739ed ebf625e4896446c684d9a104432a2f07 ffc391abc68b4a96b6e0d12c46c9df81'.split(' '));
+  function fit(img, u, w, sizes) {
+    const t = thumb(u); if (!t || t === u) return;
+    const wix = WIX_FULL.exec(u), tw = wix ? 640 : 800;
+    if (wix && ANIMATED.has(wix[1].replace(/^38ba49_|\.webp$/g, ''))) return;
+    if (w && w <= tw * 1.2) return; // the original is barely bigger than the twin
+    img.srcset = t + ' ' + tw + 'w, ' + u + ' ' + (w || 1600) + 'w';
+    img.sizes = sizes || '(max-width: 640px) calc(100vw - 72px), (max-width: 1100px) 66vw, 730px';
+    // a missing twin: fall back to the original
+    img.addEventListener('error', () => { if (img.srcset) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = u } }, { once: true });
+  }
 
   const LIST_FIELDS = '&fieldsets=URL';
   const byDate = (a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || '');
 
   // Posts written here since the move away from Wix: their cards, newest first. Frozen ones are in the site
-  // (/post-data/index.json); ones published from /admin since the last deploy come from /api/content (cached on
-  // Netlify's CDN). The live copy wins when a post is in both. Pages (kind "page") aren't journal posts.
+  // (/post-data/index.json); ones published from /admin since the last deploy are listed in /api/site (cards), the
+  // one function call every page view already makes. The live copy wins when a post is in both. Pages (kind "page")
+  // aren't journal posts.
+  const getJSON = (u, empty) => fetch(u).then(r => r.ok ? r.json() : empty).catch(() => empty);
+  const site = () => window.TZSITE || (window.TZSITE = fetch('/api/site' + (window.TZPAGEKEY ? '/' + window.TZPAGEKEY : '')).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const liveCards = () => Promise.resolve(site()).then(s => s && Array.isArray(s.cards) ? s.cards : null).catch(() => null);
   let ownCards;
   function own() {
-    const get = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
-    ownCards = ownCards || Promise.all([get('/post-data/index.json'), get('/api/content')]).then(([frozen, live]) => {
+    ownCards = ownCards || Promise.all([getJSON('/post-data/index.json', []), liveCards()]).then(([frozen, live]) => {
       // An old article edited in /admin replaces its own card only: archive posts edited here aren't listed as new
       const ours = new Set((frozen || []).map(p => p.slug));
-      const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
+      const fresh = (live || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
       const seen = new Set(fresh.map(p => p.slug));
       return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).sort(byDate);
     });
     return ownCards;
+  }
+
+  // Every article on the site, newest first, from the site's own data (no Wix): the own posts above, and the archive
+  // from /assets/search.json (title, excerpt, section, date of all 181+ saved posts) with the cover pictures of
+  // /assets/games.json (both static files the homepage and articles already load). A post without a cover there
+  // gets its card picture from /assets/card-pics.json, as before. Archive articles edited in /admin show the edit.
+  const CAT_ID = {}; for (const id in CATEGORIES) CAT_ID[CATEGORIES[id].label] = id;
+  const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a';
+  let allCards;
+  function all() {
+    allCards = allCards || Promise.all([own(), getJSON('/assets/search.json', []), getJSON('/assets/games.json', null), cardPics(), liveCards()]).then(([mine, rows, G, pics, live]) => {
+      const banner = {};
+      if (G) for (const list of [...Object.values(G.rooms || {}), ...Object.values(G.shelves || {})]) for (const p of (list && list.posts) || []) if (p.i && !banner[p.s]) banner[p.s] = p.i;
+      const edited = {}; for (const p of live || []) if (p.imported && (p.kind || 'article') === 'article') edited[p.slug] = p;
+      const by = new Map();
+      for (const r of rows || []) {
+        if (!r || !r.s || !r.t) continue;
+        const e = (r.e || '').length >= 180 ? r.e.replace(/\s+\S*$/, '') + '…' : (r.e || '');
+        const card = { id: 'site-' + r.s, slug: r.s, title: r.t, excerpt: e, firstPublishedDate: (r.d || '1970-01-01') + 'T12:00:00Z',
+          categoryIds: [CAT_ID[r.c] || CAT_ID.Archive], tagIds: [], memberId: NERO, minutesToRead: r.m };
+        // the cover, unless card-pics.json chose the post's video thumbnail for it (as the Wix listing did)
+        if (banner[r.s] && !pics[r.s]) card.media = { wixMedia: { image: { url: banner[r.s] } } };
+        by.set(r.s, edited[r.s] ? { ...card, ...edited[r.s], live: true } : card);
+      }
+      for (const p of mine) by.set(p.slug, p);
+      return [...by.values()].filter(shown).sort(byDate);
+    });
+    return allCards;
+  }
+
+  // A frozen archive post: the same post object, saved in the site at /post-data/<slug>.json (asked once per page)
+  const frozenP = {};
+  function frozen(slug) {
+    return frozenP[slug] || (frozenP[slug] = fetch('/post-data/' + encodeURIComponent(slug) + '.json').then(r => {
+      if (!r.ok) throw new Error('frozen ' + r.status);
+      return r.json();
+    }).catch(e => { delete frozenP[slug]; throw e }));
   }
 
   let picsP;
@@ -111,21 +185,23 @@ window.WIX = (() => {
   return {
     CATEGORIES,
     ownPosts: own,
-    // Own posts and the newest TZERØ-tagged posts on Wix, merged by date
+    allPosts: all,
+    // The newest TZERØ-tagged posts (every one is saved in the site: no Wix call)
     async latest(n = 3) {
-      const [mine, wix] = await Promise.allSettled([own(), get('/blog/v3/posts?tagIds=' + TAG_TZERO + '&paging.limit=' + n + '&fieldsets=URL')]);
-      const posts = (mine.value || []).filter(p => (p.tagIds || []).includes(TAG_TZERO)).concat(wix.status === 'fulfilled' ? (wix.value.posts || []).filter(shown) : []);
-      if (!posts.length && wix.status === 'rejected') throw wix.reason;
-      return posts.sort(byDate).slice(0, n);
+      return (await own()).filter(p => (p.tagIds || []).includes(TAG_TZERO)).filter(shown).slice(0, n);
     },
-    // A frozen archive post: the same post object, saved in the site at /post-data/<slug>.json
-    async frozen(slug) {
-      const r = await fetch('/post-data/' + encodeURIComponent(slug) + '.json');
-      if (!r.ok) throw new Error('frozen ' + r.status);
-      return r.json();
-    },
-    // A post or page published from /admin (Netlify Blobs): resolves null when there is none
+    frozen,
+    // A post or page published from /admin: resolves null when there is none. /api/site (cards) already says which
+    // are live, so the function is only asked when the post is there and newer than the copy saved in the site.
     async live(slug) {
+      const cards = await liveCards();
+      if (cards) {
+        const c = cards.find(p => p.slug === slug);
+        if (!c) return null;
+        const root = document.documentElement;
+        const saved = root.hasAttribute('data-frozen') || root.hasAttribute('data-live') ? await frozen(slug).catch(() => null) : null;
+        if (saved && c.lastPublishedDate && saved.lastPublishedDate && saved.lastPublishedDate >= c.lastPublishedDate) return null;
+      }
       const r = await fetch('/api/content/' + encodeURIComponent(slug));
       return r.ok ? r.json() : null;
     },
@@ -134,21 +210,23 @@ window.WIX = (() => {
       return j.post;
     },
     // One page of a listing: all posts, a category or a tag. Resolves { posts, total }.
-    // The own posts that match come first (they're the newest), then the pages from Wix.
+    // All posts and the sections come from the site's own data (all() above). A tag page still asks Wix for the
+    // archive posts with that tag (search.json doesn't carry tags); the own posts with it come first.
     async list({ category, tag, offset = 0, limit = 24 } = {}) {
-      const mine = (await own()).filter(p => (!category || (p.categoryIds || []).includes(category)) && (!tag || (p.tagIds || []).includes(tag)));
+      if (!tag) {
+        const posts = (await all()).filter(p => !category || (p.categoryIds || []).includes(category));
+        return { posts: posts.slice(offset, offset + limit), total: posts.length };
+      }
+      const mine = (await own()).filter(p => (p.tagIds || []).includes(tag));
       const skip = Math.max(0, offset - mine.length);
-      let q = '/blog/v3/posts?paging.limit=' + limit + '&paging.offset=' + skip + LIST_FIELDS;
-      if (category) q += '&categoryIds=' + category;
-      if (tag) q += '&tagIds=' + tag;
       let j;
-      try { j = await get(q) } catch (e) { if (offset || !mine.length) throw e; j = {} }
+      try { j = await get('/blog/v3/posts?paging.limit=' + limit + '&paging.offset=' + skip + LIST_FIELDS + '&tagIds=' + tag) } catch (e) { if (offset || !mine.length) throw e; j = {} }
       return { posts: (offset ? [] : mine).concat((j.posts || []).filter(shown)), total: mine.length + ((j.metaData && j.metaData.total) || 0) };
     },
+    // The three sections are known here; any other address is not a section of this site (null)
     async categoryBySlug(slug) {
       for (const id in CATEGORIES) if (CATEGORIES[id].key === slug) return { id, label: CATEGORIES[id].label };
-      const j = await get('/blog/v3/categories/slugs/' + encodeURIComponent(slug));
-      return j.category ? { id: j.category.id, label: j.category.label } : null;
+      return null;
     },
     async tagBySlug(slug) {
       const j = await get('/blog/v3/tags/slugs/' + encodeURIComponent(slug));
@@ -176,6 +254,9 @@ window.WIX = (() => {
     cover,
     mediaUrl,
     localPic,
+    thumb,
+    fit,
+    seo,
     author: post => post.authorName || AUTHORS[post.memberId] || 'TZERØ',
     // The author's profile page (people who write here since the editor; Nero and Claude too)
     authorUrl: post => post.authorSlug ? '/people/' + encodeURIComponent(post.authorSlug) : null,
@@ -189,7 +270,7 @@ window.WIX = (() => {
       a.href = '/post/' + post.slug;
       a.dataset.say = this.lineKey(post);
       const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = category(post).label;
-      const h = document.createElement('h4'); h.textContent = post.title;
+      const h = document.createElement('h3'); h.textContent = post.title;
       const p = document.createElement('p'); p.textContent = (post.excerpt || '').split(/(?<=[.!?])\s/)[0];
       const meta = document.createElement('span'); meta.className = 'meta';
       meta.textContent = this.date(post.firstPublishedDate) + ' · by ' + this.author(post);
@@ -201,9 +282,11 @@ window.WIX = (() => {
         const img = document.createElement('img');
         img.className = 'card-pic';
         // Old Wix pictures load as their 640px thumbnail, so the card only downloads about what it shows
-        img.src = localPic(url, true);
+        // and the site's own pictures as their 800px twin in /assets/img/t/ (tools/thumbs.py), the original if it has none
+        const full = localPic(url, true), small = thumb(full);
+        img.src = small;
         img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-        img.onerror = () => { img.remove(); a.classList.remove('has-pic') };
+        img.onerror = () => { if (img.src !== new URL(full, location.href).href && small !== full) { img.src = full; return } img.remove(); a.classList.remove('has-pic') };
         // YouTube answers a removed video with a 120px grey stand-in instead of an error
         img.onload = () => img.naturalWidth <= 120 && img.onerror();
         a.prepend(img);

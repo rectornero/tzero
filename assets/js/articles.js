@@ -77,6 +77,7 @@ window.TZArticles = (() => {
     });
     box.replaceChildren(...parts); box.hidden = false;
     document.getElementById('ar-all-h').hidden = false;
+    const sr = document.getElementById('shelf-list'); if (sr) sr.remove();
   }
   return { draw };
 })();

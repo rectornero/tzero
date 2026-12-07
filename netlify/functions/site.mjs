@@ -2,7 +2,9 @@
    Public, cached on Netlify's CDN and purged on every change (no polling, no schedule, no database):
    GET  /api/site                       -> what every page applies: notice bar, Ache's news moment, newsletter form,
                                            homepage pick, takedowns, switches, Ache's published lines, and posts: the
-                                           old articles edited in /admin since the last deploy (their pages load the edit).
+                                           old articles edited in /admin since the last deploy (their pages load the edit),
+                                           and cards: every item published from /admin, newest first (the list GET
+                                           /api/content gives, folded in here so a page view makes one function call).
                                            It replaces the old /api/lines request, so a page view costs no extra call.
    GET  /api/site/<page>                -> the same, plus page: the published edits of that hand-written page (one
                                            cached request per view, as before; ../lib/pages.mjs)
@@ -21,8 +23,9 @@
    GET  /api/settings/page/<page>/versions, /version/<at>
    GET  /api/settings/proposals         -> what Claude asked for and is waiting on Nero
    POST /api/settings/proposals/<id>    -> { action: "approve" | "decline", note? } (Nero and admins)
-   Estimated cost: GET /api/site is the one CDN-cached request per page view that /api/lines already was
-   (about 2 credits per 10,000 views); writes and short links are a handful of calls a day, well under 1 credit. */
+   Cost: GET /api/site (or /api/site/<page>) is the one function call a page view makes. On Cloudflare it is kept in
+   the edge cache for 60 s (cloudflare/app.mjs), and every publish here or in the editor starts a fresh copy; on
+   Netlify it was CDN-cached and purged by tag. Writes and short links are a handful of calls a day. */
 import { getStore } from '@netlify/blobs';
 import { purgeCache } from '@netlify/functions';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
@@ -64,7 +67,9 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
     if (page !== undefined && (parts.length > 3 || !pagePath(page))) return json({ error: 'not found' }, 404, CDN);
     const [s, lines, idx, pub] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null]);
     // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
-    const out = { ...publicView(s, lines && lines.lines), posts: (idx || []).filter(p => p.imported && !(p.publishAt && Date.parse(p.publishAt) > Date.now())).map(p => p.slug) };
+    // cards: every item published from /admin (the list GET /api/content gives), so a page view needs no second call
+    const live = (idx || []).filter(p => !(p.publishAt && Date.parse(p.publishAt) > Date.now()));
+    const out = { ...publicView(s, lines && lines.lines), posts: live.filter(p => p.imported).map(p => p.slug), cards: live };
     if (page) out.page = { key: page, at: (pub && pub.at) || null, edits: (pub && pub.edits) || [] };
     return json(out, 200, CDN);
   }

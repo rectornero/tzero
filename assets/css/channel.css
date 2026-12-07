@@ -6,12 +6,15 @@
 .ch-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px;row-gap:12px;margin:0 0 18px}
 .ch-head h1{font:800 clamp(30px,3.4vw,40px)/1 var(--display);letter-spacing:-.03em;margin:0;color:var(--ink)}
 .ch-sub{flex:1 1 420px;margin:0;font-size:15px;line-height:1.45;color:var(--soft);max-width:70ch}
-.ch-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ch-actions{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
+/* the one main ask (Nero, 7 Dec 2026): Subscribe, in the dark primary style, with why next to it; the era switch is secondary */
+.ch-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;flex:1 1 420px}
+.ch-why-line{margin:0;flex:1 1 260px;max-width:52ch;font-size:15px;line-height:1.45;color:var(--ink)}
 .ch-yt,.ch-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--body);text-decoration:none;cursor:pointer}
-.ch-long{margin-right:-4px}
-.ch-yt{background:#fff;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
-.ch-yt::before{content:"";width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
-.ch-switch{border:0;background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(19,34,75,.22)}
+.ch-yt{border:0;background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(19,34,75,.22);white-space:nowrap}
+.ch-yt::before{content:"";width:0;height:0;border-left:9px solid #ff6b76;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ch-yt:hover{background:color-mix(in srgb,var(--ink) 85%,#000)}
+.ch-switch{background:#fff;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 .ch-switch-ico{font-size:20px;line-height:1;display:inline-block;transition:transform .5s}
 .ch-switch:hover .ch-switch-ico{transform:rotate(-180deg)}
 .ch-switch:focus-visible,.ch-yt:focus-visible,.ch-card:focus-visible,.ch-vid:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -42,7 +45,7 @@
 .ch[data-era=past] .ch-art img{filter:sepia(.35) saturate(.85)}
 .ch[data-era=past] .ch-card:hover .ch-art img{filter:none}
 .ch[data-era=past] .ch-card{border-color:#e2c99c}
-.ch[data-era=past] .ch-switch{background:#8a4b12}
+.ch[data-era=past] .ch-switch{color:#8a4b12;border-color:#c9a06a}
 .ch-why{margin:28px 0 0;background:#fff;border:1px solid #ead8b8;border-left:5px solid #8a4b12;border-radius:16px;padding:18px 20px}
 .ch-why h3{font:700 21px var(--display);margin:0 0 10px;color:var(--ink)}
 .ch-why-list{margin:0;padding:0 0 0 20px;display:grid;gap:12px}
@@ -64,9 +67,9 @@
 @keyframes ch-blur{0%{filter:blur(0)}40%{filter:blur(3px)}100%{filter:blur(0)}}
 @media (max-width:640px){
   .ch{padding-top:10px}.ch-sub{font-size:14px}
-  .ch-actions{flex-wrap:nowrap;gap:8px}.ch-yt,.ch-switch{padding:0 13px;font-size:14px;gap:6px}
+  .ch-actions{gap:10px}.ch-cta{flex-basis:100%}.ch-why-line{flex-basis:100%;font-size:15px}.ch-switch{padding:0 14px;font-size:15px;gap:6px}
   .ch-era-head h2{font-size:21px}
-  .ch-long{display:none}.ch-yt,.ch-switch{white-space:nowrap}
+  .ch-yt,.ch-switch{white-space:nowrap}
   .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ch-name{font-size:16px}.ch-maker{font-size:12.5px}
   .ch-vids{grid-template-columns:1fr 1fr;gap:10px}
@@ -150,3 +153,4 @@ a.ch-hero-name{text-decoration:none}a.ch-hero-name:hover{text-decoration:underli
 .ch-ask-sm .ch-ask-k{font-size:12px;letter-spacing:.1em}
 .ch-ask-sm .ch-ask-go{font-size:13.5px;white-space:normal}
 .ch-cell .ch-card:hover{transform:none;box-shadow:none}.ch-cell:has(.ch-card:hover){box-shadow:0 10px 24px rgba(19,34,75,.16)}
+.ch-hero-links{display:flex;flex-wrap:wrap;gap:4px 18px}

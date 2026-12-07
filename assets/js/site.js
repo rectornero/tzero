@@ -17,7 +17,13 @@
 
   function css(s) {
     const rules = ['.tz-hid{display:none!important}', 'figure.slot-filled{margin-inline:0}figure.slot-filled img{display:block;width:100%;height:auto;border-radius:inherit}'];
-    for (const m of (s.hide && s.hide.images) || []) if (!/["\\<>{}]/.test(m)) rules.push('img[src*="' + m + '"],source[srcset*="' + m + '"],image[href*="' + m + '"]{display:none!important}');
+    for (const m of (s.hide && s.hide.images) || []) if (!/["\\<>{}]/.test(m)) {
+      rules.push('img[src*="' + m + '"],source[srcset*="' + m + '"],image[href*="' + m + '"]{display:none!important}');
+      // its 800px twin too (tools/thumbs.py), which cards and tiles load instead of the original
+      const t = m.replace(/^(\/assets\/img\/)(?!t\/|wix\/)(.+)\.(?:webp|jpe?g|png)$/i, '$1t/$2.webp');
+      if (t !== m) rules.push('img[src*="' + t + '"]{display:none!important}');
+      else if (/\.(?:jpe?g|png)$/i.test(m)) rules.push('img[src*="/assets/img/t/"][src*="' + m.replace(/\.\w+$/, '.webp') + '"]{display:none!important}');
+    }
     for (const [k, sel] of Object.entries(OFF)) if (s.flags && s.flags[k] === false) rules.push(sel + '{display:none!important}');
     style.textContent = rules.join('\n');
   }
@@ -74,7 +80,7 @@
     if (!p || !pol || pol.dataset.set) return;
     pol.dataset.set = '1';
     const img = pol.querySelector('.pol-front img'), a = pol.querySelector('.pol-open'), href = p.href && safeHref(p.href), src = p.img && safeHref(p.img);
-    if (src) { img.src = src; img.alt = p.alt || p.cap || '' }
+    if (src) { img.removeAttribute('srcset'); img.src = src; img.alt = p.alt || p.cap || '' }
     if (p.cap) pol.querySelector('.cap').textContent = p.cap;
     if (p.kick) pol.querySelector('.pol-kick').textContent = p.kick;
     if (p.note) pol.querySelector('.pol-note').textContent = p.note;

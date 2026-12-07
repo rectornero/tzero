@@ -8,7 +8,9 @@ import fs from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/search.json'), 'utf8'));
 
-// status: playing | paused | left | ended (a service that closed) | upcoming (announced, not out) | making (our own games, in the works).
+// status: playing | paused | left | ended (a service that closed) | upcoming (announced, not out) | out (just released, Nero hasn't
+// said yet where he stands: a plain fact, 7 Dec 2026) | making (our own games, in the works).
+// A room without a status (Monster Hunter) shows none: Nero hasn't said, and we don't guess.
 // solo (Nero, 3 Dec 2026): bought once, played alone. Those get their own section on /games, apart from the games we keep playing.
 // take and status are drafts from the posts themselves until Nero confirms them (draft: true).
 // tag + color (Nero, 2 Dec 2026): each genre's short label and colour, on tags and stripes across the site.
@@ -78,7 +80,7 @@ const GAMES = [
   G('reverse-1999', 'Reverse: 1999', 'tactics', { art: { src: '/assets/img/games/press/reverse-1999.webp', credit: "© Bluepoch · Steam store key art", href: 'https://store.steampowered.com/app/3092660/' }, maker: 'Bluepoch', status: 'playing', accent: '#b8865a', match: /reverse:? ?1999/i, take: 'Turn-based time travel through the twentieth century.' }),
   G('persona-3-reload', 'Persona 3 Reload', 'story', { art: { src: '/assets/img/games/press/persona-3-reload.webp', credit: "© ATLUS / SEGA · Steam store key art", href: 'https://store.steampowered.com/app/2161700/' }, solo: true, tag: 'JRPG', maker: 'Atlus', status: 'playing', accent: '#2f7fd8', match: /persona 3/i, take: 'The 2024 remake of Persona 3.' }),
   G('metaphor-refantazio', 'Metaphor: ReFantazio', 'story', { art: { src: '/assets/img/games/press/metaphor-refantazio.webp', credit: "© ATLUS / SEGA · Steam store key art", href: 'https://store.steampowered.com/app/2679460/' }, solo: true, tag: 'JRPG', maker: 'Atlus', status: 'playing', accent: '#c9a44c', match: /metaphor/i, take: 'Atlus\'s fantasy RPG about a race for the throne.' }),
-  G('petit-planet', 'Petit Planet', 'story', { art: { src: '/assets/img/games/press/petit-planet.webp', credit: "© HoYoverse · official site key visual", href: 'https://planet.hoyoverse.com/en-us/' }, tag: 'LIFE', maker: 'HoYoverse', status: 'upcoming', accent: '#f0a0b8', match: /petit planet/i, take: 'HoYoverse\'s cosy life sim on a small planet, out on 4 December 2026.' }),
+  G('petit-planet', 'Petit Planet', 'story', { art: { src: '/assets/img/games/press/petit-planet.webp', credit: "© HoYoverse · official site key visual", href: 'https://planet.hoyoverse.com/en-us/' }, tag: 'LIFE', maker: 'HoYoverse', status: 'out', accent: '#f0a0b8', match: /petit planet/i, take: 'HoYoverse\'s cosy life sim on a small planet, out since 4 December 2026.' }),
 ];
 // Shelves for posts that aren't about one game (Nero: keep the hard-to-file ones together)
 const SHELVES = [
@@ -138,11 +140,14 @@ for (const r of rows) {
 // and pictures shown at 640px or less use the webp thumbnail in /assets/img/wix/t/
 const WIX = '/assets/img/wix/';
 const wixPic = id => WIX + id.replace(/^https?:\/\/static\.wixstatic\.com\/media\//, '').split('/')[0].replace(/(~mv2)?\.\w+$/, '.webp');
+// since PR #91 (4 Dec 2026) every saved post already points at its picture in this site (/assets/...): keep that path as it is.
+// (Before this, a local path went through wixPic and came out as "/assets/img/wix/", a broken address on 63 article cards.)
+const pic = u => !u ? '' : /^\/(?!\/)/.test(u) ? u : wixPic(u);
 const sized = (u, w, h) => u.startsWith(WIX) && w <= 640 && h <= 640 && !/\.gif$/i.test(u) && fs.existsSync(path.join(ROOT, u.replace(/^\/assets\/img\/wix\//, 'assets/img/wix/t/'))) ? u.replace(/^\/assets\/img\/wix\/([^/]+)\.\w+$/, WIX + 't/$1.webp') : u;
 // one post's own picture: its cover, else its first large picture (never a video thumbnail)
 const ok = (img, min = 640) => {
   if (!img) return null;
-  const src = img.src || img, url = typeof src === 'string' ? src : (src.url || src.id) ? wixPic(src.url || src.id) : '';
+  const src = img.src || img, url = typeof src === 'string' ? src : pic(src.url || src.id);
   const w = img.width || 0;
   if (!url || /^slot:/.test(url) || !(url.startsWith(WIX) || url.startsWith('/assets/'))) return null;
   return w && w < min ? null : url;
@@ -154,7 +159,7 @@ function postPicture(p, min) {
   if (NO_PICTURE.has(p.s)) return null;
   let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
   const cover = d.media && d.media.wixMedia && d.media.wixMedia.image;
-  const url = cover && ok({ src: (cover.url || cover.id) ? wixPic(cover.url || cover.id) : '', width: cover.width }, min);
+  const url = cover && ok({ src: pic(cover.url || cover.id), width: cover.width }, min);
   if (url) return url;
   const walk = ns => { for (const n of ns || []) { if (n.type === 'IMAGE' && n.imageData && n.imageData.image) { const u = ok(n.imageData.image, min); if (u) return u } const r = walk(n.nodes); if (r) return r } return null };
   return walk(d.richContent && d.richContent.nodes);
@@ -197,12 +202,60 @@ function videoThumb(p) {
 }
 const banner = p => { if (!banners.has(p.s)) { const v = videoThumb(p), u = !v && postPicture(p, 400); banners.set(p.s, v || (u ? sized(u, 640, 360) : null)) } return banners.get(p.s) };
 
+// ---- Nero's videos for each room (7 Dec 2026): his YouTube playlist for the game, and the videos that have no article on the
+// site yet (videos with an article are already in the room as article cards). Read from tools/channel/youtube.json when the
+// Channel work is on main, else from tools/games/youtube-snapshot.json (the same read, 7 Dec 2026). Nero's own channel: its
+// thumbnails are fine on video cards (Licensing LIC-052), never as a room's picture.
+const YT = (() => { for (const f of ['tools/channel/youtube.json', 'tools/games/youtube-snapshot.json']) { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) } catch (e) {} } return { playlists: [], videos: [] } })();
+const LIST_ROOM = { 'Arknights Endfield': 'arknights-endfield', "Girls' Frontline 2: Exilium": 'girls-frontline-2' };
+const roomOfList = name => LIST_ROOM[name] || (GAMES.find(g => g.name.toLowerCase() === String(name).toLowerCase()) || {}).key || null;
+// a real playlist id is PL + 16 or 32 characters; two ids in the read came out cut short, so those rooms link the videos only
+const goodList = id => /^PL[\w-]{16}$|^PL[\w-]{32}$/.test(id || '');
+const posted = new Set(rows.map(r => r.s));
+const channelOf = {};
+for (const pl of YT.playlists || []) { const k = roomOfList(pl.name); if (k && goodList(pl.id)) (channelOf[k] = channelOf[k] || { list: null, videos: [] }).list = { id: pl.id, name: pl.name } }
+for (const v of YT.videos || []) {
+  if (!/^[\w-]{11}$/.test(v.id) || (v.article && posted.has(v.article))) continue;
+  const t = String(v.t || '');
+  // the game named in the title wins (a ZZZ-vs-HSR video sits in both playlists), else every game playlist it is in
+  const named = GAMES.filter(g => !g.ours && g.match && g.match.test(t)).map(g => g.key);
+  const keys = named.length ? named : (v.lists || []).map(roomOfList).filter(Boolean);
+  for (const k of new Set(keys)) { const c = channelOf[k] = channelOf[k] || { list: null, videos: [] }; if (c.videos.length < 8) c.videos.push({ id: v.id, t: t.replace(/\s*\|\s*(?:Honkai:? Star Rail|Zenless Zone Zero|Genshin Impact|Stella Sora|Arknights Endfield|Neverness to Everness|Shadowverse: Worlds Beyond|Monetization Reviews|TVJ Podcast|Channel News|Pokémon Unite|TZERØ Reviews)\s*$/i, '').trim(), ...(v.date ? { d: v.date } : v.ago ? { ago: v.ago } : {}) }) }
+}
+
+// ---- Also in the journal (7 Dec 2026): articles filed elsewhere that talk about this game, so a room with few or no
+// articles of its own still leads somewhere. Counted on the article's own words (title, summary and body text).
+// A few names are common words or phrases, so they get a stricter pattern here than the one that files posts.
+const MENTION = {
+  'metaphor-refantazio': /metaphor:? ?refantazio/gi, 'vanguard-dear-days': /vanguard dear days|cardfight!* ?vanguard/gi, 'bang-dream-our-notes': /bang dream!? our notes/gi,
+  'honkai-star-rail': [/honkai:? star rail|\bstar rail\b/gi, /\bHSR\b/g], 'zenless-zone-zero': [/zenless zone zero/gi, /\bZZZ\b/g], 'pokemon-champions': /pok[eé]mon champions/gi,
+  'pokemon-tcg-pocket': [/tcg pocket/gi, /\bPTCGP\b/g], 'nier-automata': /nier:? ?automata/gi, 'omori': /\bomori\b/gi, 'ratchet-and-clank': /ratchet (?:&|and) clank/gi, 'persona-5': /persona 5/gi, 'persona-3-reload': /persona 3/gi,
+  'zelda-ocarina-of-time': /ocarina of time/gi, 'monster-hunter-world': /monster hunter:? world/gi, 'monster-hunter-rise': /monster hunter rise/gi,
+  'pokemon-violet': /pok[eé]mon (?:scarlet and )?violet/gi, 'neverness-to-everness': [/neverness to everness/gi, /\bNTE\b/g], 'nexus-anima': /nexus anima/gi,
+};
+const flags = re => re.flags.includes('g') ? re.flags : re.flags + 'g';
+// a name is matched in any case; a short form (ZZZ, HSR) only in capitals, so "zzz" in a sentence doesn't count
+const mentionRe = g => { const m = MENTION[g.key] || (g.match ? new RegExp(g.match.source, flags(g.match)) : null); return m ? [].concat(m) : null };
+const hits = (res, t) => res.reduce((n, re) => n + (String(t).match(re) || []).length, 0);
+const bodyText = s => { let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', s + '.json'), 'utf8')) } catch (e) { return '' } const walk = ns => (ns || []).map(n => (n.textData ? n.textData.text : '') + ' ' + walk(n.nodes)).join(' '); return walk(d.richContent && d.richContent.nodes) };
+const texts = new Map(rows.map(r => [r.s, r.t + ' \n ' + (r.e || '') + ' \n ' + bodyText(r.s)]));
+const relOf = {};
+for (const g of GAMES) {
+  const re = mentionRe(g); if (!re || g.ours) continue;
+  const own = new Set(rooms[g.key].posts.map(p => p.s));
+  relOf[g.key] = rows.filter(r => !own.has(r.s) && !NO_PICTURE.has(r.s)).map(r => ({ r, n: hits(re, texts.get(r.s)), inTitle: hits(re, r.t) > 0 }))
+    .filter(x => x.inTitle || x.n >= 2).sort((a, b) => (b.inTitle - a.inTitle) || (b.n - a.n) || b.r.d.localeCompare(a.r.d)).slice(0, 6)
+    .map(({ r, n }) => ({ s: r.s, t: r.t.replace(/\s*\|\s*[^|]+$/, '').trim() || r.t, d: r.d, n }));
+}
+
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), rooms: {} };
 for (const room of Object.values(rooms)) {
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
   const { match, slugs, posts: _, ...meta } = room;
   if (!meta.art) { const pic = picture(posts); if (pic) meta.art = pic }
+  if (relOf[room.key] && relOf[room.key].length) meta.rel = relOf[room.key];
+  if (channelOf[room.key]) meta.yt = channelOf[room.key];
   out.rooms[room.key] = { ...meta, draft: !room.ours && !SHELVES.includes(room), count: posts.length,
     years: years.length ? [Math.min(...years), Math.max(...years)] : null, posts };
 }
@@ -219,3 +272,5 @@ for (const r of Object.values(out.rooms)) {
 fs.writeFileSync(path.join(ROOT, 'assets/game-of.json'), JSON.stringify(gameOf));
 const n = Object.values(out.rooms).reduce((a, r) => a + r.count, 0);
 console.log('games.json:', Object.keys(out.rooms).length, 'rooms,', n, 'posts' + (loose.length ? '; filed under Across games by default: ' + loose.join(', ') : ''));
+// one static page per room, games/<key>.html, with the room's own title, share tags and summary (7 Dec 2026 review)
+await import('./build-game-pages.mjs');

@@ -3,7 +3,8 @@
    which is purged on every publish, so few of them run this function. No schedule, no polling, no database.
 
    Public, cached:
-   GET /api/content               -> { posts: [card...] } published items, newest first (scheduled ones hidden)
+   GET /api/content               -> { posts: [card...] } published items, newest first (scheduled ones hidden).
+                                     Pages read the same list inside /api/site (cards), so they don't call this.
    GET /api/content/<slug>        -> the published post object (same Ricos format as tools/posts/<slug>.json)
    GET /api/media/<id>            -> an uploaded picture
    GET /api/lines                 -> { lines: { key: [line...] }, at } the sets of Ache's lines Nero changed and published

@@ -66,7 +66,9 @@
     const meta = el('span', 'ch-hero-meta'); if (r.maker) meta.append(el('span', '', r.maker));
     if (pl) meta.append(el('span', '', pl.videos.length + (pl.videos.length === 1 ? ' video' : ' videos') + ' · playlist updated ' + fmtLong(pl.updated)));
     const go = el('a', 'ch-go', 'Open its room →'); go.href = name.href; go.setAttribute('aria-label', 'Open the ' + r.name + ' room');
-    tx.append(meta, go);
+    const links = el('span', 'ch-hero-links'); links.append(go);
+    if (pl && pl.id) { const y = el('a', 'ch-go', 'Watch the playlist ↗'); y.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(pl.id); y.target = '_blank'; y.rel = 'noopener'; y.setAttribute('aria-label', 'Watch the ' + r.name + ' playlist on YouTube (opens a new tab)'); links.append(y) }
+    tx.append(meta, links);
     h.append(bg, tx); card.append(h);
     if (ASKS[r.key]) card.append(ask(ASKS[r.key], 'ch-ask'));
     box.append(card); box.classList.add('solo');
@@ -81,6 +83,7 @@
     if (first) head.append(el('span', 'ch-fresh', 'Just updated'));
     head.append(el('span', 'ch-shelf-meta', p.videos.length + (p.videos.length === 1 ? ' video' : ' videos') + ' · updated ' + fmtLong(p.updated)));
     if (p.room && G.rooms[p.room]) { const l = el('a', 'ch-shelf-room', 'Game room →'); l.href = '/games/' + encodeURIComponent(p.room); head.append(l) }
+    if (p.id || p.uploads) { const y = el('a', 'ch-shelf-room', (p.id ? 'Playlist' : 'All videos') + ' on YouTube ↗'); y.href = p.id ? 'https://www.youtube.com/playlist?list=' + encodeURIComponent(p.id) : 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg/videos'; y.target = '_blank'; y.rel = 'noopener'; y.setAttribute('aria-label', p.name + (p.id ? ' playlist' : '') + ' on YouTube (opens a new tab)'); head.append(y) }
     const row = el('ul', 'ch-row');
     p.videos.forEach(v => {
       const li = el('li'), a = el('a', 'ch-vid');
@@ -109,7 +112,7 @@
     list.forEach(p => {
       const vids = p.videos.filter(v => !seen.has(v.id)); if (!vids.length) return;
       vids.forEach(v => seen.add(v.id));
-      if (vids.length >= 3) out.push(shelf({ ...p, videos: vids }, G, fresh && !out.length));
+      if (vids.length >= 3 || p.uploads) out.push(shelf({ ...p, videos: vids }, G, fresh && !out.length));
       else vids.forEach(v => small.push({ ...v, list: p.name }));
     });
     if (small.length) out.push(shelf({ name: 'More playlists', updated: list.map(p => p.updated).sort().pop(), videos: small, mixed: true }, G, false));
@@ -183,6 +186,12 @@
       p.videos = add.concat(p.videos).sort((a, b) => (b.d || b.about || '').localeCompare(a.d || a.about || ''));
       if (add.length) { const newest = add.map(v => v.d).sort().pop(); if (newest > p.updated) p.updated = newest }
     });
+    // uploads that sit in no playlist get their own shelf, so no new video is missed
+    if (Array.isArray(F.uploads)) {
+      const inAny = new Set(C.playlists.flatMap(p => p.videos.map(v => v.id)));
+      const loose = F.uploads.filter(v => v && v.id && !inAny.has(v.id)).map(v => ({ id: v.id, t: v.t, d: v.d, about: null, a: null, fresh: true }));
+      if (loose.length) C.playlists.push({ name: 'New on the channel', id: null, room: null, era: 'now', updated: loose.map(v => v.d).sort().pop(), videos: loose, uploads: true });
+    }
     C.playlists.sort((a, b) => b.updated.localeCompare(a.updated));
     C.checked = F.checked;
     return C;
