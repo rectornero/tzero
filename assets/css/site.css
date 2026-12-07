@@ -124,6 +124,11 @@ footer strong{color:var(--sun);font-family:var(--display)}
 .say::after{content:"";position:absolute;left:clamp(14px,calc(50% + var(--tail,0px)),calc(100% - 14px));bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 .say.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
 .say.below{transform:translate(-50%,0) scale(.6)}.say.below.on{transform:translate(-50%,0) scale(1)}.say.below::after{bottom:auto;top:-6px}
+/* Ache's first-visit greeting (save.js greetSpot, 7 Dec 2026): it stays clear of the pinned bar and the page's heading,
+   at the right edge, below them; no tail, since it isn't pinned to where Ache is */
+.say.greet{top:var(--greet-top,72px)!important;left:auto!important;right:max(12px,env(safe-area-inset-right,0px));transform:scale(.6)!important;transform-origin:100% 0}
+.say.greet.on{transform:none!important}
+.say.greet::after{display:none}
 .chat{position:fixed;z-index:27;width:min(290px,calc(100vw - 32px));background:#fff;border-radius:14px;padding:14px;box-shadow:0 20px 40px -18px rgba(19,34,75,.55);border:1px solid rgba(26,90,166,.15);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
 .chat p{margin:0 0 10px;font-family:"Caveat",cursive;font-size:22px;line-height:1.15;color:var(--ink)}
 .chat .opts{display:flex;flex-wrap:wrap;gap:6px}
