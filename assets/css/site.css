@@ -232,3 +232,53 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
 .gpt-slot .slot-id{font:11px "Geist Mono",ui-monospace,monospace;opacity:.6}
 /* a filled slot: the GPT picture takes the slot's place and shape (1 Dec 2026) */
 .gpt-filled{margin:0}.gpt-filled img{display:block;width:100%;height:auto;aspect-ratio:var(--slot-ratio,auto);object-fit:cover;border-radius:14px}
+
+/* ---------- Phones and tablets (7 Dec 2026, thread "Make the site great on phones") ----------
+   Accessibility first: every menu link visible without sideways scrolling, 44 px touch targets, the sticky bar
+   no taller than the menu row (tools.js sets --hdr-hide when the menu wraps onto its own row), footer links as buttons. */
+body{margin:0}
+html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
+@media (max-width:1060px){html{scroll-padding-top:56px}}
+.main-nav a[aria-current=page]{color:var(--red);font-weight:600;text-decoration:underline 2px;text-underline-offset:6px}
+:root[data-dark] header .main-nav a[aria-current=page]{color:var(--page-ink);text-decoration-color:var(--w-accent,var(--red))}
+@media (min-width:641px) and (max-width:1060px){
+  html body>header .main-nav{justify-content:center;-webkit-mask:none;mask:none}
+}
+@media (max-width:640px){
+  html body>header .wrap{padding-block:6px 0;row-gap:2px;gap:8px}
+  /* the six sections share the row: Home Games Articles Channel Story Artache */
+  html body>header .main-nav{display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;gap:0;
+    overflow-x:auto;-webkit-mask:none;mask:none;margin-inline:-6px;padding:0}
+  html body>header .main-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 3px;border-radius:10px;font-size:13px;letter-spacing:-.01em;white-space:nowrap}
+  .hud{gap:2px}
+}
+@media (min-width:400px) and (max-width:640px){html body>header .main-nav a{font-size:14px;padding:0 5px;letter-spacing:0}}
+@media (max-width:349px){html body>header .main-nav a{font-size:12px;padding:0 2px}}
+/* touch screens: header buttons and menu links at 44 px */
+@media (pointer:coarse){
+  html body>header .main-nav a{display:inline-flex;align-items:center;min-height:44px}
+  .hud .hud-btn,.hud .world-chip{min-height:44px;min-width:44px;justify-content:center}
+  .hud .slot,.hud .tweaks summary{width:44px;height:44px}
+  .tweaks-pop .skin,.tweaks-pop .skin-opt{min-height:44px}
+}
+/* footer: on phones the links become a two-column list of finger-sized rows */
+@media (max-width:640px){
+  footer#publisher{padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+  footer#publisher .wrap{flex-direction:column;gap:22px}
+  footer#publisher strong a{display:inline-block;padding-block:10px}
+  footer .flinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;line-height:1.35}
+  footer .flinks .fdot,footer .flinks br{display:none}
+  html body footer .flinks a{display:flex;align-items:center;min-height:44px;padding-block:6px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:15px}
+  footer .flinks .fnote{grid-column:1/-1;margin-top:14px;font-size:13px;opacity:.85}
+}
+/* short inline links in page heads get a taller hit area without moving the layout */
+@media (pointer:coarse){
+  .pt-cta .pt-link,.coverlink{display:inline-block;padding-block:12px;margin-block:-12px}
+}
+/* phones: a 12 px floor for the small labels on Story, Artache, Next-gen, Conduct, Lab and Starchasers */
+@media (max-width:640px){
+  html body .pt-h,html body .pt-draft,html body .card .tag,html body .loop-grid .tag,html body .idea .tag,html body .toy .tag,
+  html body .pile-bars b,html body .rc-row small,html body .rc-foot,html body .slot-state,html body .wip-tape span,html body .wip-turn,
+  html body .draft,html body .wbc-in small,html body .ng-reads small,html body .hero-links span,html body .pack .pk-name,
+  html body .c-shelf span,html body .from-game figcaption b,html body .dcard small{font-size:12px}
+}
