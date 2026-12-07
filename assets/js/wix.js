@@ -1,5 +1,7 @@
-/* Reads the TZERØ blog on Wix (the "nightly build") from the visitor's browser.
-   Wix Headless, anonymous visitor token: read-only, no secret, no server. */
+/* The journal's posts, as cards and listings. Since 7 Dec 2026 every listing (/posts, its sections, the homepage's
+   Latest, "Fresh from the journal") reads the site's own data: /post-data/index.json, /assets/search.json,
+   /assets/games.json and the cards in /api/site. Wix (Wix Headless, anonymous visitor token: read-only, no secret)
+   is only asked for what the site doesn't keep: tag pages, Ache's news tag, and a post that was never saved here. */
 window.WIX = (() => {
   const CLIENT_ID = 'f30f6412-8c39-4ba3-8544-cb9a9b81ec70';
   const API = 'https://www.wixapis.com';
@@ -120,19 +122,59 @@ window.WIX = (() => {
   const byDate = (a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || '');
 
   // Posts written here since the move away from Wix: their cards, newest first. Frozen ones are in the site
-  // (/post-data/index.json); ones published from /admin since the last deploy come from /api/content (cached on
-  // Netlify's CDN). The live copy wins when a post is in both. Pages (kind "page") aren't journal posts.
+  // (/post-data/index.json); ones published from /admin since the last deploy are listed in /api/site (cards), the
+  // one function call every page view already makes. The live copy wins when a post is in both. Pages (kind "page")
+  // aren't journal posts.
+  const getJSON = (u, empty) => fetch(u).then(r => r.ok ? r.json() : empty).catch(() => empty);
+  const site = () => window.TZSITE || (window.TZSITE = fetch('/api/site' + (window.TZPAGEKEY ? '/' + window.TZPAGEKEY : '')).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const liveCards = () => Promise.resolve(site()).then(s => s && Array.isArray(s.cards) ? s.cards : null).catch(() => null);
   let ownCards;
   function own() {
-    const get = u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
-    ownCards = ownCards || Promise.all([get('/post-data/index.json'), get('/api/content')]).then(([frozen, live]) => {
+    ownCards = ownCards || Promise.all([getJSON('/post-data/index.json', []), liveCards()]).then(([frozen, live]) => {
       // An old article edited in /admin replaces its own card only: archive posts edited here aren't listed as new
       const ours = new Set((frozen || []).map(p => p.slug));
-      const fresh = ((live && live.posts) || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
+      const fresh = (live || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
       const seen = new Set(fresh.map(p => p.slug));
       return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).sort(byDate);
     });
     return ownCards;
+  }
+
+  // Every article on the site, newest first, from the site's own data (no Wix): the own posts above, and the archive
+  // from /assets/search.json (title, excerpt, section, date of all 181+ saved posts) with the cover pictures of
+  // /assets/games.json (both static files the homepage and articles already load). A post without a cover there
+  // gets its card picture from /assets/card-pics.json, as before. Archive articles edited in /admin show the edit.
+  const CAT_ID = {}; for (const id in CATEGORIES) CAT_ID[CATEGORIES[id].label] = id;
+  const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a';
+  let allCards;
+  function all() {
+    allCards = allCards || Promise.all([own(), getJSON('/assets/search.json', []), getJSON('/assets/games.json', null), cardPics(), liveCards()]).then(([mine, rows, G, pics, live]) => {
+      const banner = {};
+      if (G) for (const list of [...Object.values(G.rooms || {}), ...Object.values(G.shelves || {})]) for (const p of (list && list.posts) || []) if (p.i && !banner[p.s]) banner[p.s] = p.i;
+      const edited = {}; for (const p of live || []) if (p.imported && (p.kind || 'article') === 'article') edited[p.slug] = p;
+      const by = new Map();
+      for (const r of rows || []) {
+        if (!r || !r.s || !r.t) continue;
+        const e = (r.e || '').length >= 180 ? r.e.replace(/\s+\S*$/, '') + '…' : (r.e || '');
+        const card = { id: 'site-' + r.s, slug: r.s, title: r.t, excerpt: e, firstPublishedDate: (r.d || '1970-01-01') + 'T12:00:00Z',
+          categoryIds: [CAT_ID[r.c] || CAT_ID.Archive], tagIds: [], memberId: NERO, minutesToRead: r.m };
+        // the cover, unless card-pics.json chose the post's video thumbnail for it (as the Wix listing did)
+        if (banner[r.s] && !pics[r.s]) card.media = { wixMedia: { image: { url: banner[r.s] } } };
+        by.set(r.s, edited[r.s] ? { ...card, ...edited[r.s], live: true } : card);
+      }
+      for (const p of mine) by.set(p.slug, p);
+      return [...by.values()].filter(shown).sort(byDate);
+    });
+    return allCards;
+  }
+
+  // A frozen archive post: the same post object, saved in the site at /post-data/<slug>.json (asked once per page)
+  const frozenP = {};
+  function frozen(slug) {
+    return frozenP[slug] || (frozenP[slug] = fetch('/post-data/' + encodeURIComponent(slug) + '.json').then(r => {
+      if (!r.ok) throw new Error('frozen ' + r.status);
+      return r.json();
+    }).catch(e => { delete frozenP[slug]; throw e }));
   }
 
   let picsP;
@@ -143,21 +185,23 @@ window.WIX = (() => {
   return {
     CATEGORIES,
     ownPosts: own,
-    // Own posts and the newest TZERØ-tagged posts on Wix, merged by date
+    allPosts: all,
+    // The newest TZERØ-tagged posts (every one is saved in the site: no Wix call)
     async latest(n = 3) {
-      const [mine, wix] = await Promise.allSettled([own(), get('/blog/v3/posts?tagIds=' + TAG_TZERO + '&paging.limit=' + n + '&fieldsets=URL')]);
-      const posts = (mine.value || []).filter(p => (p.tagIds || []).includes(TAG_TZERO)).concat(wix.status === 'fulfilled' ? (wix.value.posts || []).filter(shown) : []);
-      if (!posts.length && wix.status === 'rejected') throw wix.reason;
-      return posts.sort(byDate).slice(0, n);
+      return (await own()).filter(p => (p.tagIds || []).includes(TAG_TZERO)).filter(shown).slice(0, n);
     },
-    // A frozen archive post: the same post object, saved in the site at /post-data/<slug>.json
-    async frozen(slug) {
-      const r = await fetch('/post-data/' + encodeURIComponent(slug) + '.json');
-      if (!r.ok) throw new Error('frozen ' + r.status);
-      return r.json();
-    },
-    // A post or page published from /admin (Netlify Blobs): resolves null when there is none
+    frozen,
+    // A post or page published from /admin: resolves null when there is none. /api/site (cards) already says which
+    // are live, so the function is only asked when the post is there and newer than the copy saved in the site.
     async live(slug) {
+      const cards = await liveCards();
+      if (cards) {
+        const c = cards.find(p => p.slug === slug);
+        if (!c) return null;
+        const root = document.documentElement;
+        const saved = root.hasAttribute('data-frozen') || root.hasAttribute('data-live') ? await frozen(slug).catch(() => null) : null;
+        if (saved && c.lastPublishedDate && saved.lastPublishedDate && saved.lastPublishedDate >= c.lastPublishedDate) return null;
+      }
       const r = await fetch('/api/content/' + encodeURIComponent(slug));
       return r.ok ? r.json() : null;
     },
@@ -166,21 +210,23 @@ window.WIX = (() => {
       return j.post;
     },
     // One page of a listing: all posts, a category or a tag. Resolves { posts, total }.
-    // The own posts that match come first (they're the newest), then the pages from Wix.
+    // All posts and the sections come from the site's own data (all() above). A tag page still asks Wix for the
+    // archive posts with that tag (search.json doesn't carry tags); the own posts with it come first.
     async list({ category, tag, offset = 0, limit = 24 } = {}) {
-      const mine = (await own()).filter(p => (!category || (p.categoryIds || []).includes(category)) && (!tag || (p.tagIds || []).includes(tag)));
+      if (!tag) {
+        const posts = (await all()).filter(p => !category || (p.categoryIds || []).includes(category));
+        return { posts: posts.slice(offset, offset + limit), total: posts.length };
+      }
+      const mine = (await own()).filter(p => (p.tagIds || []).includes(tag));
       const skip = Math.max(0, offset - mine.length);
-      let q = '/blog/v3/posts?paging.limit=' + limit + '&paging.offset=' + skip + LIST_FIELDS;
-      if (category) q += '&categoryIds=' + category;
-      if (tag) q += '&tagIds=' + tag;
       let j;
-      try { j = await get(q) } catch (e) { if (offset || !mine.length) throw e; j = {} }
+      try { j = await get('/blog/v3/posts?paging.limit=' + limit + '&paging.offset=' + skip + LIST_FIELDS + '&tagIds=' + tag) } catch (e) { if (offset || !mine.length) throw e; j = {} }
       return { posts: (offset ? [] : mine).concat((j.posts || []).filter(shown)), total: mine.length + ((j.metaData && j.metaData.total) || 0) };
     },
+    // The three sections are known here; any other address is not a section of this site (null)
     async categoryBySlug(slug) {
       for (const id in CATEGORIES) if (CATEGORIES[id].key === slug) return { id, label: CATEGORIES[id].label };
-      const j = await get('/blog/v3/categories/slugs/' + encodeURIComponent(slug));
-      return j.category ? { id: j.category.id, label: j.category.label } : null;
+      return null;
     },
     async tagBySlug(slug) {
       const j = await get('/blog/v3/tags/slugs/' + encodeURIComponent(slug));

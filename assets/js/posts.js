@@ -1,5 +1,6 @@
 /* Post listings: /posts, /posts/categories/<slug> and /posts/tags/<slug> are served by posts.html
-   (same paths as the Wix blog, so old links keep working). Posts load live from Wix. */
+   (same paths as the Wix blog, so old links keep working). The lists come from the site's own data (WIX.list in
+   wix.js: post-data, search.json, games.json); only tag pages still ask Wix for their archive posts. */
 (() => {
   const m = /^\/posts(?:\/(categories|tags|worlds)\/([^/]+))?\/?$/.exec(location.pathname) || [];
   const kind = m[1], slug = m[2] && decodeURIComponent(m[2]);
@@ -18,6 +19,11 @@
   const PAGE = 24;
   let filter = {}, offset = 0, total = 0;
 
+  // An address with no shelf behind it is not a page for search engines
+  function noindex() {
+    if (document.querySelector('meta[name="robots"]')) return;
+    const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+  }
   function fail(msg) {
     grid.removeAttribute('aria-busy');
     status.hidden = false;
@@ -85,5 +91,8 @@
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }
     else show('Articles', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
     return page();
-  }).catch(() => fail(kind ? "This shelf didn't load from the nightly build." : "The nightly build didn't answer."));
+  }).catch(e => {
+    if (e && e.message === 'missing') { noindex(); document.title = 'Not here · TZERØ'; return fail('There is no shelf by that name.') }
+    fail(kind ? "This shelf didn't load. Try again in a minute." : "The articles didn't load. Try again in a minute.");
+  });
 })();
