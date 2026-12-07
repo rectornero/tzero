@@ -312,7 +312,7 @@
   }) : post;
   source.then(withWorld).then(post => {
     if (!post) throw new Error('missing');
-    document.title = post.title + ' · TZERØ';
+    if (!document.documentElement.hasAttribute('data-frozen') && !document.querySelector('[data-frozen]')) document.title = post.title + ' · TZERØ';
     if (!document.querySelector('link[rel=canonical]')) {
       const canon = document.createElement('link'); canon.rel = 'canonical'; canon.href = 'https://tzero.live/' + (post.kind === 'page' ? 'p/' : 'post/') + post.slug;
       document.head.appendChild(canon);
