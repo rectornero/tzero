@@ -17,7 +17,7 @@ sec.innerHTML=`<div class="wrap"><div class="letter">
   <div class="copy">
     <p class="kicker">Letters from the shore</p>
     <h2 id="letters-h">New stories, straight to your inbox.</h2>
-    <p>Fresh articles, devlogs and what the studio is making. About once a month, never more than once a week. No spam, no tracking games, leave in one click.</p>
+    <p>One letter a month: new Compass readings (Fun, Freedom, the real price) of the games you collect, Starchasers devlogs, and what readers chose. About once a month, never more than once a week. No spam, no tracking games, leave in one click.</p>
   </div>
   <form class="sign" method="post" target="letters-sink" novalidate>
     <label for="letters-mail" class="sr">Your email</label>
