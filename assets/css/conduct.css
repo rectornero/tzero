@@ -176,3 +176,5 @@ ul.hud{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:rep
 
 @media (prefers-reduced-motion:reduce){.chest-stage.hype{animation:none}.lantern,.chip,.pack{animation:none!important}}
 [data-motion="2"] .chest-stage.hype,[data-motion="2"] .lantern,[data-motion="2"] .chip,[data-motion="2"] .pack{animation:none!important}
+/* touch screens (7 Dec 2026): the evil/ours switch at a finger's size */
+@media (pointer:coarse){.mode button{min-height:44px}}

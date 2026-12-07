@@ -266,5 +266,30 @@
     setTimeout(() => clearInterval(go), 15000);
   }
 
+  /* ---------- phones and tablets (7 Dec 2026) ----------
+     Header: when the menu sits on its own row (narrow screens), only that row stays pinned while scrolling; the brand
+     and the HUD row scroll away, so the sticky bar takes ~46 px of a phone screen instead of ~100.
+     Footer: the " · " between links become hidden separators, so phones can lay the links out as big buttons (site.css). */
+  const hdr = document.querySelector('body > header'), mnav = hdr && hdr.querySelector('.main-nav');
+  if (mnav) {
+    const pin = () => {
+      const off = mnav.getBoundingClientRect().top - hdr.getBoundingClientRect().top;
+      const own = off > 20 && mnav.offsetWidth > hdr.offsetWidth * .8; // the menu wrapped onto its own row
+      hdr.style.setProperty('--hdr-hide', own ? Math.max(0, Math.round(off - 2)) + 'px' : '0px');
+      hdr.classList.toggle('nav-row', own);
+    };
+    pin(); addEventListener('resize', pin, { passive: true }); addEventListener('load', pin);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
+  }
+  const flinks = document.querySelector('footer#publisher .wrap > div:last-child');
+  if (flinks && flinks.querySelector('a')) {
+    flinks.classList.add('flinks');
+    [...flinks.childNodes].forEach(n => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      if (/^\s*·\s*$/.test(n.textContent)) { const s = el('span', 'fdot', '·'); s.setAttribute('aria-hidden', 'true'); n.replaceWith(' ', s, ' ') }
+      else n.replaceWith(el('span', 'fnote', n.textContent.trim()));
+    });
+  }
+
   window.TZTOOLS = { palette, toast, listen };
 })();
