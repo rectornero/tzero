@@ -3,7 +3,7 @@
 /post/*                  /post.html     200
 /p/*                     /post.html     200
 /games                   /games.html    200
-/games/*                 /games.html    200
+# Every game room is a real page, games/<key>.html (tools/build-game-pages.mjs): an unknown room gets the 404 page
 /archive                 /posts/categories/archive 301
 /people                  /people.html   200
 /people/*                /people.html   200
