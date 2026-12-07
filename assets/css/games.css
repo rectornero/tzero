@@ -276,6 +276,7 @@
 .cp-facts{margin:10px 0 0;padding:8px 12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:8px}
 .cp-facts p{font-size:13px!important;margin:4px 0 0!important}
 .cp-weights{margin:14px 0 0}.cp-weights summary{cursor:pointer;font-weight:600;color:var(--ink)}
+@media (max-width:760px),(pointer:coarse){.cp-weights summary{min-height:44px;display:flex;align-items:center}}
 .cp-w{max-width:520px;display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px;margin:6px 0 0}
 .cp-w input{width:100%;accent-color:var(--cp-free)}.cp-w b{font:600 13px var(--mono);text-align:right}
 .cp-mine{font:700 15px var(--mono)!important;color:var(--cp-free)}
@@ -579,3 +580,56 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-how-read p,.cp-key-i p,.cp-key-more,.gm-mfoot,.gm-hint{font-size:15px;line-height:1.5}
 .cp-goal{font-size:13px}
 @media (max-width:560px){.cp-dim summary{grid-template-columns:118px minmax(0,1fr) 30px}}
+
+/* 7 Dec 2026 site review (games slice) */
+/* Loading: hold the space so the letters band and footer don't show first and then jump away (CLS was 0.6 to 0.8) */
+#games[aria-busy=true]{min-height:150vh}
+.cp-analysis[aria-busy=true]{min-height:100vh}
+/* the static summary of a room (games/<key>.html), shown until games.js draws the room */
+.gm-static h1{font:800 clamp(34px,5vw,60px)/1 var(--display);letter-spacing:-.03em;margin:.2em 0 .2em;color:var(--ink)}
+.gm-static p{font-size:16px;line-height:1.5;color:var(--ink);max-width:62ch}.gm-static a{color:var(--red);font-weight:600}
+.games-page .gm-head .gm-cp-line{flex-basis:100%;margin:0}.gm-cp-line a{color:var(--red);font-weight:600}
+/* Fun from one source only: a hollow, outlined chip, and the words "one source" (never colour alone) */
+.cp-score.low{border:2px dashed currentColor;border-radius:10px;padding:3px 7px;background:transparent;align-items:center}
+.cp-score.low b{color:var(--cp-free,var(--ink))}
+.cp-score .cp-low{font:600 12px var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
+.gm-card.hl .cp-score .cp-low{color:#dfe6f5}
+.cp-key-scores .cp-score.low{grid-column:1/-1;justify-self:start}
+/* Made by Artache, pinned at the top of /games */
+.gm-made-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 12px}
+.gm-made-h h2{margin:0;font:800 clamp(24px,3vw,32px)/1.1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.gm-made-h p{margin:0;font-size:16px;line-height:1.45;color:var(--soft);flex:1 1 320px}
+/* channel line and letter line in rooms */
+.gm-ytline,.gm-letter{margin:12px 0 0;font:600 15px/1.5 var(--body);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.gm-ytline a,.gm-letter a{color:var(--red)}
+.gm-ytline .gm-sub{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none}
+.gm-ytline .gm-sub:hover{background:#b01222}
+.gm-ytline a:focus-visible,.gm-letter a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cp-panel .gm-ytline{flex-basis:100%;grid-column:1/-1}
+/* Starchasers: what the Compass will check at launch */
+.cp-launch{display:block!important}.cp-launch-b{font-family:var(--body)}
+.cp-launch-b h2{margin:6px 0 0;font:700 22px/1.2 var(--display);color:var(--ink)}
+.cp-launch-b p,.cp-launch-l li{font-size:16px;line-height:1.5;color:var(--ink)}
+.cp-launch-l{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.cp-launch-go a{color:var(--red);font-weight:600}
+/* Next in <genre> */
+.gm-next{margin-top:34px}
+.gm-next .gm-grid{margin-top:12px}
+@media (max-width:760px){.gm-next .gm-grid{grid-template-columns:1fr}}
+/* Compass controls on phones and touch screens: 44 px targets, a 28 px slider thumb, 16 px explanations */
+@media (max-width:760px),(pointer:coarse){
+  .cp-dim summary,.gm-sources summary{min-height:44px}
+  .gm-sources summary{display:flex;align-items:center}
+  .cp-plist a{display:inline-flex;align-items:center;min-height:44px}
+  .cp-w input{-webkit-appearance:none;appearance:none;height:44px;background:transparent;margin:0}
+  .cp-w input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+  .cp-w input::-moz-range-track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+  .cp-w input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--cp-free,var(--ink));border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+  .cp-w input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--cp-free,var(--ink));border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+  .cp-w input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .cp-reset{min-height:44px}
+  .gm-ytline a,.gm-letter a,.cp-launch-go a{display:inline-flex;align-items:center;min-height:44px}
+  .cp-what,.cp-facts p,.gm-note p{font-size:16px!important}
+}
+.gm-made .gm-card h3{font-size:19px}.gm-made .gm-take{font-size:15px}
+@media (max-width:1020px){.gm-made .gm-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}

@@ -76,6 +76,10 @@ section h2 small{font-weight:400}
 .sc-status p{margin:0;color:var(--soft);max-width:46ch}
 .follow-links{display:flex;flex-wrap:wrap;gap:10px}
 .follow-links .btn{margin-top:0}
+/* YouTube and Ko-fi: small text links under the one main ask (the letters) */
+.follow-small{flex-basis:100%;margin:2px 0 0;font-size:15px;color:var(--soft)}
+.follow-small a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.follow-small a:hover{color:var(--red)}
 
 /* The crew: tap a card to swap the cosy ship banner for the exploring art */
 .sc-lead{margin:0 0 18px;color:var(--soft);max-width:60ch}
@@ -157,3 +161,9 @@ section h2 small{font-weight:400}
 :root .sc-shore ul.sc-promises > li{background:transparent;box-shadow:none;border-radius:0}
 @media (max-width:640px){:root .sc-shore ul.sc-promises{background:transparent;border:0;box-shadow:none;gap:6px}}
 @media (max-width:640px){:root .sc-shore .grid.sc-features{background:transparent;border:0;box-shadow:none;gap:10px}:root .sc-shore .grid.sc-features>.card{border-radius:12px;border:1px solid rgba(181,150,255,.22);border-top:3px solid #b596ff}}
+/* the letters are the one main ask; the other buttons stay outlined on the night card, YouTube and Ko-fi are small links */
+.sc-shore .sc-status .btn.ghost{background:transparent;color:#fff6cf;border:1px solid rgba(255,246,207,.55)}
+.sc-shore .sc-status .btn.ghost:hover{border-color:#ffd27a;color:#ffd27a}
+.sc-shore .sc-status .follow-small{color:#cfc4ef}
+.sc-shore .sc-status .follow-small a{color:#fff6cf}
+.sc-shore .sc-status .follow-small a:hover{color:#ffd27a}
