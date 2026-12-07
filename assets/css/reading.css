@@ -107,3 +107,6 @@
 .toc-k{color:var(--ink)}
 .post-meta .tag{color:var(--ink)}
 .post-sheet .tn-meter{color:var(--ink)}
+/* world chips on the related cards, darkened as in the quality round (PR 95) so white text on them passes */
+#more .card-world{color:color-mix(in srgb,var(--wc) 78%,#000)}
+#more .card-world i{background:color-mix(in srgb,var(--wc) 78%,#000)}
