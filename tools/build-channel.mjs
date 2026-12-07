@@ -27,6 +27,6 @@ const last = r => Math.max(0, ...G.rooms[r].posts.map(p => +new Date(p.d)), ...p
 const hero = PICKS.hero && G.rooms[PICKS.hero.room] ? PICKS.hero : { room: playlists.find(p => p.room && p.era === 'now').room, line: '' };
 const featured = (PICKS.featured || []).length ? PICKS.featured : Object.values(G.rooms)
   .filter(r => r.genre && !r.ours && r.key !== hero.room && (r.status === 'playing' || r.status === 'upcoming')).map(r => r.key).sort((a, b) => last(b) - last(a)).slice(0, 6);
-const out = { built: new Date().toISOString().slice(0, 10), read: YT.read, hero, theme: PICKS.theme || null, featured, playlists };
+const out = { built: new Date().toISOString().slice(0, 10), read: YT.read, hero, asks: PICKS.asks || {}, featured, playlists };
 fs.writeFileSync(path.join(ROOT, 'assets/channel.json'), JSON.stringify(out));
 console.log('channel.json:', playlists.length, 'playlists,', playlists.reduce((n, p) => n + p.videos.length, 0), 'entries; hero', hero.room, '; featured', featured.join(', '));

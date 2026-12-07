@@ -32,7 +32,19 @@
     if (era === 'past' && ys.length) { const lo = Math.min(...ys), hi = Math.max(...ys); meta.append(el('span', 'ch-count', lo === hi ? String(lo) : lo + '–' + hi)) }
     body.append(meta);
     a.append(fig, body);
-    return a;
+    const q = era === 'now' && ASKS[r.key];
+    if (!q) return a;
+    const cell = el('div', 'ch-cell'); cell.append(a, ask(q, 'ch-ask ch-ask-sm'));
+    return cell;
+  }
+
+  // an add-on question for one game (Nero, 7 Dec 2026: questions per game, not one per season)
+  let ASKS = {};
+  function ask(q, cls) {
+    const box = el('div', cls), t = el('p', 'ch-ask-q');
+    t.append(el('span', 'ch-ask-k', 'We ask'), document.createTextNode(q.q)); box.append(t);
+    if (q.article) { const l = el('a', 'ch-ask-go', 'Read our take →'); l.href = '/post/' + encodeURIComponent(q.article); l.setAttribute('aria-label', 'Read our take: ' + q.q); box.append(l) }
+    return box;
   }
 
   const fmtLong = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) } catch (e) { return d } };
@@ -40,7 +52,7 @@
   const thumbUrl = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
   const postPic = (G, slug) => { for (const r of Object.values(G.rooms)) { const p = r.posts.find(x => x.s === slug); if (p) return [p, r] } return [null, null] };
 
-  // the slice on top: the game of the season, and beside it the question we're on (Nero, 7 Dec 2026)
+  // the slice on top: the game in focus, with its add-on question when it has one (Nero, 7 Dec 2026)
   function slice(G, C) {
     const box = $('ch-slice'), r = G.rooms[C.hero.room]; if (!r) { box.hidden = true; return }
     const pl = C.playlists.find(p => p.room === r.key);
@@ -50,20 +62,13 @@
     const bg = el('img', 'ch-hero-bg'); bg.src = r.art.src; bg.alt = ''; bg.decoding = 'async';
     const tx = el('div', 'ch-hero-in');
     const name = el('a', 'ch-hero-name', r.name); name.href = '/games/' + encodeURIComponent(r.key);
-    tx.append(el('span', 'ch-kick', 'Game of the season'), name, el('span', 'ch-hero-line', C.hero.line || r.take || ''));
+    tx.append(el('span', 'ch-kick', 'Our focus right now'), name, el('span', 'ch-hero-line', C.hero.line || r.take || ''));
     const meta = el('span', 'ch-hero-meta'); if (r.maker) meta.append(el('span', '', r.maker));
     if (pl) meta.append(el('span', '', pl.videos.length + (pl.videos.length === 1 ? ' video' : ' videos') + ' · playlist updated ' + fmtLong(pl.updated)));
     const go = el('a', 'ch-go', 'Open its room →'); go.href = name.href; go.setAttribute('aria-label', 'Open the ' + r.name + ' room');
     tx.append(meta, go);
     h.append(bg, tx); card.append(h);
-    if (C.theme && (C.theme.question || C.theme.article)) {
-      const [p] = C.theme.article ? postPic(G, C.theme.article) : [];
-      const ask = el('div', 'ch-ask');
-      const q = el('p', 'ch-ask-q'); q.append(el('span', 'ch-ask-k', 'This season we ask '), document.createTextNode(C.theme.question || (p && p.t) || ''));
-      ask.append(q);
-      if (C.theme.article) { const l = el('a', 'ch-ask-go', 'Read our take →'); l.href = '/post/' + encodeURIComponent(C.theme.article); ask.append(l) }
-      card.append(ask);
-    }
+    if (ASKS[r.key]) card.append(ask(ASKS[r.key], 'ch-ask'));
     box.append(card); box.classList.add('solo');
   }
 
@@ -112,6 +117,7 @@
   }
 
   function draw(G, C) {
+    ASKS = (C && C.asks) || {};
     const rooms = Object.values(G.rooms).filter(r => !r.ours && r.genre && r.art && r.art.src);
     const vidsOf = r => r.posts.filter(isVideo).length;
     const past = rooms.filter(r => r.status === 'left').sort((a, b) => vidsOf(b) - vidsOf(a) || b.count - a.count || a.name.localeCompare(b.name));
