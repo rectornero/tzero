@@ -10,7 +10,7 @@
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const month = d => d ? MONTHS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : '';
-  const STATUS = { playing: 'Playing', paused: 'Paused', left: 'Left', ended: 'Service ended', upcoming: 'Coming soon', making: 'In the works' };
+  const STATUS = { playing: 'Playing', paused: 'Paused', left: 'Left', ended: 'Service ended', upcoming: 'Coming soon', out: 'Out now', making: 'In the works' };
   const KINDS = [['review', 'Reviews'], ['essay', 'Essays'], ['news', 'News'], ['guide', 'Guides']];
   const years = y => !y ? 'No articles yet' : y[0] === y[1] ? String(y[0]) : y[0] + '–' + y[1];
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -24,17 +24,20 @@
     const key = decodeURIComponent((location.pathname.match(/^\/games\/([^/]+)/) || [])[1] || '');
     const room = key && G.rooms[key];
     root.removeAttribute('aria-busy');
-    G0 = G;
+    G0 = G; ROAD = (N.pages && N.pages.road) || '';
     if (room) drawRoom(G, room, NG[key] || {}, post, N); else if (key === 'single-player') drawSolo(G, NG); else drawIndex(G, NG, key);
   }).finally(drawn);
   // The page is drawn: its pieces can now be edited in /admin/pages and get their published edits (site.js waits for this)
   function drawn() { document.documentElement.dataset.drawn = 'done'; dispatchEvent(new Event('tz:drawn')) }
 
+  // A picture shown small loads its smaller twin (tools/thumbs.py), falling back to the original if there is none
+  const T = u => (window.WIX && WIX.thumb ? WIX.thumb(u) : u);
+  function small(img, u) { const t = T(u); img.src = t; if (t !== u) img.addEventListener('error', () => { if (/\/assets\/img\/(wix\/)?t\//.test(img.src)) img.src = u }, { once: true }) }
   // a picture: our own art, the publisher's official key art (credited, linked to its source), or a cover from our own articles
   function art(r, big) {
     const f = el('figure', 'gm-art' + (big ? ' big' : ''));
     if (r.art && r.art.src) {
-      const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.pos) i.style.objectPosition = r.art.pos; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
+      const i = el('img'); if (big) i.src = r.art.src; else small(i, r.art.src); i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.pos) i.style.objectPosition = r.art.pos; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
       if (big && r.art.credit) { const c = el('figcaption', '', 'Art: '); if (r.art.href) { const l = a(r.art.href, '', r.art.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l) } else c.append(r.art.credit); f.append(c) }
       else if (big && r.art.from) { const c = el('figcaption', '', 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
@@ -65,6 +68,7 @@
   };
   let C = { dims: [], games: {} };
   let G0 = { genres: [] }; // games.json, once loaded
+  let ROAD = ''; // the road-to-next-gen page, from nextgen.json
   const pubWeights = () => Object.fromEntries(C.dims.map(d => [d.key, d.weight]));
   // the reading a reader sees: the published one, or theirs when they set their own weights
   const freedom = cg => {
@@ -78,6 +82,18 @@
   // four steps (Nero, 4 Dec 2026: "red yellow blue green"): under 40 red, 40-59 yellow, 60-79 blue, 80 and up green
   const tint = v => v == null ? 'none' : v >= 80 ? 'hi' : v >= 60 ? 'good' : v >= 40 ? 'mid' : 'lo';
   const TINT = { hi: 'a lot of room', good: 'good room', mid: 'some room', lo: 'little room', none: '' };
+  // The colour key as four chips (7 Dec 2026, Nero: "explain how to read it on the page"): the same four steps for Fun (out of 10)
+  // and Freedom (0 to 100), so a reader can match a card's colour without opening the explanation
+  const STEPS = [['lo', 'red', 'under 4', 'under 40'], ['mid', 'yellow', '4 to 5.9', '40 to 59'], ['good', 'blue', '6 to 7.9', '60 to 79'], ['hi', 'green', '8 and up', '80 and up']];
+  function scale(which, label) {
+    const row = el('span', 'cp-scale'); if (label) row.append(el('span', 'cp-scale-k', label));
+    const SHORT = { lo: '<4 / <40', mid: '4–5.9 / 40–59', good: '6–7.9 / 60–79', hi: '8+ / 80+' };
+    STEPS.forEach(([t, word, fun, free]) => {
+      const text = which === 'fun' ? fun : which === 'free' ? free : SHORT[t];
+      const c = el('span', 'cp-chip t-' + t, text); c.title = word + ': Fun ' + fun + ', Freedom ' + free; row.append(c);
+    });
+    return row;
+  }
   function seal(v, big) {
     const s = svg('svg', { viewBox: '0 0 100 100', class: 'cp-seal cp-gauge t-' + tint(v) + (big ? ' big' : ''), 'aria-hidden': 'true' });
     const R = 40, cy = 64, pt = f => { const a = Math.PI * (1 - f); return (50 + R * Math.cos(a)).toFixed(2) + ' ' + (cy - R * Math.sin(a)).toFixed(2) };
@@ -180,7 +196,7 @@
     const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
-    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', cg.price.unit || '')); pr.title = cg.price.big + ' · ' + cg.price.small }
+    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
     else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
     row.append(fun, fr, pr);
     return row;
@@ -205,6 +221,15 @@
     // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
     body.append(three(r, C.games[r.key]));
     if (r.take) body.append(el('p', 'gm-take', r.take));
+    // what the room holds (7 Dec 2026), so a reader can tell a full room from one that only has its Compass reading
+    if (!r.ours) {
+      const v = (r.yt && r.yt.videos.length) || 0, bits = [];
+      if (r.count) bits.push(plural(r.count, 'article'));
+      if (v) bits.push(plural(v, 'video'));
+      if (!r.count && r.rel && r.rel.length) bits.push('mentioned in ' + plural(r.rel.length, 'article'));
+      if (!bits.length) bits.push('Compass reading only');
+      body.append(el('p', 'gm-inside', bits.join(' · ')));
+    }
     c.append(body);
     return c;
   }
@@ -213,8 +238,18 @@
   function compassPanel(r, cg) {
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     box.append(el('span', 'gm-label', 'The Compass' + (C.method && C.method.asOf ? ' · ' + month(C.method.asOf) : '')), three(r, cg, true));
-    box.append(el('p', 'cp-how-read', (r.solo || (cg && cg.solo)) ? 'Fun out of 10 · Commitment in hours, coloured by level from teal (Casual) to plum (Hardcore), never good or bad (a single-player game bought once has no Freedom scale) · Price as a real figure.' : 'Fun out of 10 · Freedom from 0 to 100: the gauge fills further the freer the game (green 80+, blue 60–79, yellow 40–59, red under 40) · Price as a real figure.'));
-    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →')); box.append(f);
+    // how to read it, as chips in the card colours plus one plain line each (7 Dec 2026: the old one-line key was a wall of text)
+    const solo = r.solo || (cg && cg.solo), how = el('div', 'cp-how-read');
+    how.append(scale('fun', 'Fun'));
+    if (solo) { const au = el('span', 'cp-scale'); au.append(el('span', 'cp-scale-k', 'Commitment')); AUD.forEach((w, i) => { const x = el('span', 'cp-chip cp-aud-chip l' + (i + 1), w); au.append(x) }); how.append(au) }
+    else how.append(scale('free', 'Freedom'));
+    how.append(el('p', '', solo ? 'Fun is out of 10. Commitment is the hours for the main story; its colour tells the level apart and is never good or bad. Price is the whole game. A game you buy once has no Freedom scale.'
+      : 'Fun is out of 10. Freedom is how much room the game leaves your money, time and attention, from 0 to 100: more is freer. Price is what you pay for what you want.'));
+    box.append(how);
+    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
+    // Nero's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
+    if (cg && cg.kind === 'gacha' && ROAD) f.append(' · ', a(ROAD, '', 'Nero\'s road to next-gen gacha →'));
+    box.append(f);
     return box;
   }
   const EV = { measured: 'measured', publisher: 'publisher', computed: 'worked out', reported: 'reported', estimated: 'estimate' };
@@ -358,7 +393,7 @@
   // one genre: its stripe (colour, emblem, key art) and its cards; with "to", only the stripe, as a link there
   // room order (Nero, 3 Dec 2026): the studio's own games, then the ones he's playing, then the ones he left; then Fun
   // (his stars, else the reception estimate), then how much we wrote, then the name
-  const STAGE = r => r.ours ? 0 : r.status === 'playing' ? 1 : r.status === 'upcoming' ? 2 : r.status === 'left' ? 3 : 4;
+  const STAGE = r => r.ours ? 0 : r.status === 'playing' ? 1 : r.status === 'upcoming' || r.status === 'out' ? 2 : r.status === 'left' ? 3 : 4;
   const funOf = r => { const c = C.games[r.key] || {}; return (c.fun && c.fun.stars * 2) || (c.reception && (c.reception.score != null ? c.reception.score : c.reception.stars * 2)) || 0 };
   const byOrder = (x, y) => (STAGE(x) - STAGE(y)) || (funOf(y) - funOf(x)) || (y.count - x.count) || x.name.localeCompare(y.name);
   function genreSection(g, rooms, NG, to) {
@@ -367,7 +402,7 @@
     // round 6: the stripe carries the genre's own key art behind a tinted veil (flat bands read bland or loud in the style check)
     const fit = r => r.art && r.art.src && r.art.fit !== 'contain' && r.art.strip !== false, pick = (g.pick || []).map(k => rooms.find(r => r.key === k)).filter(r => r && fit(r));
     const pics = [...new Set([...pick, ...rooms.filter(fit)])].slice(0, 3); // strip:false = art with a big logo block
-    if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
+    if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); small(i, r.art.src); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
     tx.prepend(el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game')));
     if (to) tx.append(el('span', 'gm-go', 'See all ' + rooms.length + ' →'));
     h.append(...(g === SOLO ? [] : [emblem(g)]), tx); // no emblem drawn for the single-player group yet
@@ -384,6 +419,7 @@
   }
   function drawSolo(G, NG) {
     document.title = 'Single-player games | Games | TZERØ';
+    window.WIX && WIX.seo('/games/single-player', 'Single-player games TZERØ has written about, bought once: Fun, Freedom, price and the hours each one asks of you.');
     const top = document.querySelector('.gm-intro'); if (top) top.hidden = true;
     const wrap = el('div', 'gm-solo');
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
@@ -391,6 +427,7 @@
     const rooms = Object.values(G.rooms).filter(r => r.solo).sort(byOrder);
     const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (Nero\'s own score, or our estimate from critics, players and the stores until he rates it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more). No Freedom reading: a game you buy once leaves you free by design.');
     const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
+    sec.querySelectorAll('h3.gm-title').forEach(h => { const n = el('h2', 'gm-title', h.textContent); h.replaceWith(n) }); // one level under the page title
     wrap.append(crumbs, sec, lg);
     const owners = [...new Set(rooms.map(owner).filter(Boolean))];
     if (owners.length) { const f = el('p', 'gm-credits'); f.append(el('b', '', 'Art credits. '), owners.join(' · ') + '. Key art belongs to each game\'s publisher; every game\'s room names its source.'); wrap.append(f) }
@@ -400,6 +437,7 @@
 
   function drawIndex(G, NG, missing) {
     document.title = 'Games | TZERØ';
+    window.WIX && WIX.seo('/games');
     // The heading is in games.html (so it can be edited in /admin/pages); the genre chips join it here
     const head = document.getElementById('gm-head');
     head.parentNode.hidden = false;
@@ -409,11 +447,13 @@
     jump.append(a('#solo', 'gm-more', 'Single-player'), a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
-    // a key that shows the three objects themselves, each with one plain line, open on the first visit
+    // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
+    // top of the page (Nero, 5 Dec 2026: "the Games page has a top part that is not content"); one click opens it.
     head.querySelectorAll('.cp-key').forEach(x => x.remove());
-    const key = el('details', 'cp-key'); let seen = false; try { seen = localStorage.getItem('tz-compass-key') === 'seen' } catch (e) {}
-    key.open = !seen; key.addEventListener('toggle', () => { try { localStorage.setItem('tz-compass-key', 'seen') } catch (e) {} });
-    key.append(el('summary', '', 'How to read a card: Fun, Freedom or Commitment, and Price'));
+    const key = el('details', 'cp-key'); key.open = false;
+    const ks = el('summary', '', 'How to read a card: Fun, Freedom or Commitment, and Price');
+    ks.append(scale('both', 'Colours, Fun / Freedom'));
+    key.append(ks);
     const krow = el('div', 'cp-key-row');
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
     const fs = el('div', 'cp-key-scores'); [3.5, 5.2, 7.5, 8.8].forEach(v => fs.append(scoreMark(v)));
@@ -471,10 +511,22 @@
       const fromRoom = () => {
         const i = r._n = (r._n || 0) + 1;
         if (shots.length) { img.src = shots[(i - 1) % shots.length]; img.alt = r.name + ', official screenshot'; return }
-        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.src = room; img.alt = r.cover ? '' : r.name + ', key art';
+        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.alt = r.cover ? '' : r.name + ', key art';
+        if (big) img.src = room; else small(img, room);
       };
-      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture
-      if (p.i) { img.src = p.i; img.onerror = () => { if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return } img.onerror = null; room || shots.length ? fromRoom() : img.remove() } } else if (room || shots.length) fromRoom();
+      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture.
+      // Big cards offer the 800px twin and the original (srcset), so a phone or a 1x screen loads about what it shows.
+      if (p.i) {
+        const t = T(p.i);
+        img.src = big ? p.i : t;
+        if (big && t !== p.i) { img.srcset = t + ' 800w, ' + p.i + ' 1600w'; img.sizes = '(max-width: 640px) 94vw, 560px' }
+        img.onerror = () => {
+          if (img.srcset) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = p.i; return }
+          if (/\/assets\/img\/(wix\/)?t\//.test(img.src)) { img.src = p.i; return }
+          if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return }
+          img.onerror = null; room || shots.length ? fromRoom() : img.remove();
+        };
+      } else if (room || shots.length) fromRoom();
       if (img.src) fig.append(img);
       fig.append(el('span', 'gm-kind', p.k === 'patch' && p.v ? 'v' + p.v : KIND[p.k] || 'Article'));
       const body = el('div', 'gm-art-body');
@@ -482,14 +534,40 @@
       if (p.o && p.o !== p.t) body.append(el('span', 'gm-orig', 'First published as “' + p.o + '”'));
       body.append(el('p', 'gm-desc', p.e || 'A video ' + (KIND[p.k] || 'piece').toLowerCase() + ', with notes from the journal.'));
       body.append(el('small', '', stamp ? (p.v ? 'Written for version ' + p.v + ' · ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min read' : '')));
-      if (big) { const set = () => img.src && c.style.setProperty('--ban', 'url("' + img.src.replace(/["\\]/g, '') + '")'); set(); img.addEventListener('load', set) }
+      // the blurred backdrop reuses the file the picture chose (after it loads), so the card never downloads both sizes
+      if (big) { const set = () => { const u = img.currentSrc || (!img.srcset && img.src); if (u) c.style.setProperty('--ban', 'url("' + u.replace(/["\\]/g, '') + '")') }; if (!img.srcset) set(); img.addEventListener('load', set) }
       c.append(fig, body); li.append(c); ul.append(li);
     });
     return ul;
   }
 
+  // Nero's videos on this game that have no article yet, and its playlist (games.json "yt", from his channel; 7 Dec 2026).
+  // Same card shape as the articles; the thumbnail is the video's own (his channel, Licensing LIC-052).
+  function videos(r) {
+    const s = el('section', 'gm-sec gm-yt'); s.id = 'channel';
+    const vs = r.yt.videos || [];
+    s.append(el('h2', '', 'On the channel '), el('p', 'gm-hint', vs.length ? 'Nero\'s videos on ' + r.name + ' that have no article here yet. They open on YouTube.' : 'Nero\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
+    if (vs.length) s.firstChild.append(el('small', '', String(vs.length)));
+    if (vs.length) {
+      const ul = el('ul', 'gm-arts');
+      vs.forEach(v => {
+        const li = el('li'), c = a('https://www.youtube.com/watch?v=' + encodeURIComponent(v.id), 'gm-art-card'); c.target = '_blank'; c.rel = 'noopener';
+        const fig = el('figure', 'gm-ban'), img = el('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg'; img.onerror = () => img.remove();
+        fig.append(img, el('span', 'gm-kind', '▶ Video'));
+        const body = el('div', 'gm-art-body'); body.append(el('h3', '', v.t), el('small', '', 'YouTube ↗' + (v.d ? ' · ' + month(v.d) : v.ago ? ' · ' + v.ago : '')));
+        body.append(el('span', 'sr-only', '(opens in a new tab)')); // named by its visible words (title, ▶ Video, YouTube)
+        c.append(fig, body); li.append(c); ul.append(li);
+      });
+      s.append(ul);
+    }
+    if (r.yt.list) { const p = el('p', 'gm-yt-list'); const l = a('https://www.youtube.com/playlist?list=' + encodeURIComponent(r.yt.list.id), 'gm-yt-btn', 'The whole ' + r.name + ' playlist ↗'); l.target = '_blank'; l.rel = 'noopener'; p.append(l); s.append(p) }
+    return s;
+  }
+
   function drawRoom(G, r, ng, post, N) {
     document.title = r.name + ' | Games | TZERØ';
+    window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
     const gmTop = document.querySelector('.gm-intro'); if (gmTop) gmTop.hidden = true;
     const posts = r.posts.map(post);
     const g = G.genres.find(x => x.key === r.genre);
@@ -505,7 +583,8 @@
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));
-    const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')])); info.append(st);
+    const nv = (r.yt && r.yt.videos.length) || 0;
+    const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     if (r.take) info.append(el('p', 'gm-take big', r.take));
     if (r.home) info.append(a(r.home, 'btn gm-enter', 'Enter the world →'));
     // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
@@ -516,18 +595,29 @@
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
       side.append(compassPanel(r, C.games[r.key]));
-      if (ng.note) { const n = el('aside', 'gm-note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
-      if (N.pages && N.pages.road) { const p = el('p', 'gm-road'); p.append(a(N.pages.road, '', 'Nero\'s road to next-gen gacha →')); side.append(p) }
+      if (ng.note) { const n = el('aside', 'gm-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
       wrap.append(side);
     }
     if (!posts.length) {
-      wrap.append(el('p', 'post-status', r.ours ? 'No articles about this one yet. The first is on its way.' : 'No articles yet.'));
+      if (r.ours) wrap.append(el('p', 'post-status', 'No articles about this one yet. The first is on its way.'));
+      else {
+        // an empty room says what it does hold (7 Dec 2026: it used to say "No articles yet" twice over an empty band)
+        const e = el('section', 'gm-empty'), what = [];
+        if (r.yt && r.yt.videos.length) what.push('Nero\'s ' + (r.yt.videos.length === 1 ? 'video' : 'videos') + ' on it');
+        if (r.rel && r.rel.length) what.push(r.rel.length === 1 ? 'an article where it comes up' : 'the articles where it comes up');
+        what.push('the full Compass reading');
+        e.append(el('h2', '', 'No article of its own yet'));
+        const tx = el('p'); tx.append(r.status === 'upcoming' ? r.name + ' isn\'t out yet. ' : 'Nero hasn\'t written a piece on ' + r.name + ' yet. ', 'Until then this room holds ' + (what.length > 1 ? what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] : what[0]) + '.');
+        e.append(tx);
+        const go = el('p', 'gm-empty-go'); if (r.yt && r.yt.videos.length) go.append(a('#channel', '', 'Videos ↓'), ' · '); if (r.rel && r.rel.length) go.append(a('#related', '', 'In other articles ↓'), ' · '); go.append(a('#analysis', '', 'The analysis ↓')); e.append(go);
+        wrap.append(e);
+      }
     } else {
       // Start here: the room's chosen piece; when everything else is older than 2025, the 2026 state-of-the-game piece
       const state = posts.find(p => /^state-of-/.test(p.s) || /^The state of the game in 2026/i.test(p.t));
       const older = posts.filter(p => p !== state).every(p => (p.d || '') < '2025');
       const start = (state && older ? state : null) || posts.find(p => p.s === r.start) || posts.find(p => p.k === 'review' || p.k === 'essay') || posts[0];
-      const st = el('section', 'gm-start'); st.append(el('span', 'gm-label', 'Start here'));
+      const st = el('section', 'gm-start'); st.append(el('h2', 'gm-label', 'Start here'));
       st.append(list([start], false, r, true)); wrap.append(st);
       const rest = posts.filter(p => p !== start);
       KINDS.forEach(([k, name]) => {
@@ -543,6 +633,14 @@
     }
     // the screenshots on the article cards are the publisher's: credited once, here (Licensing, LIC-047)
     if (posts.length && r.shots && r.shots.credit) { const c = el('p', 'gm-shot-credit', 'Card pictures: '); const l = a(r.shots.href || '#', '', r.shots.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l); wrap.append(c) }
+    if (r.yt && (r.yt.videos.length || r.yt.list)) wrap.append(videos(r));
+    if (r.rel && r.rel.length) {
+      const s = el('section', 'gm-sec gm-rel'); s.id = 'related';
+      s.append(el('h2', '', 'Also in the journal '), el('p', 'gm-hint', 'Articles filed elsewhere where ' + r.name + ' comes up.'));
+      s.firstChild.append(el('small', '', String(r.rel.length)));
+      const ul = el('ul'); r.rel.forEach(p => { const li = el('li'); li.append(a('/post/' + p.s, '', p.t), el('small', '', month(p.d))); ul.append(li) });
+      s.append(ul); wrap.append(s);
+    }
     if (!G.shelves.includes(r.key)) { const an = el('section', 'cp-analysis'); an.id = 'analysis'; wrap.append(an); fillAnalysis(an, r) }
     const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games'), ' · ', a('/posts/categories/archive', '', 'The full archive'));
     wrap.append(back);

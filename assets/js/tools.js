@@ -14,6 +14,16 @@
   };
   const WNAME = k => (window.TZW && TZW.info(k).name) || k;
 
+  /* ---------- skip link: the first Tab on any page offers a jump past the header to the page's own content ---------- */
+  (function skip() {
+    const main = document.querySelector('main') || document.querySelector('article'); if (!main || document.querySelector('.tz-skip')) return;
+    if (!main.id) main.id = 'main';
+    if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    const a = el('a', 'tz-skip', 'Skip to content'); a.href = '#' + main.id;
+    a.addEventListener('click', e => { e.preventDefault(); main.focus({ preventScroll: true }); main.scrollIntoView() });
+    document.body.prepend(a);
+  })();
+
   /* ---------- reading preferences: text size and focus, remembered ---------- */
   const SIZES = [.9, 1, 1.12, 1.25, 1.4];
   let size = ls.get('tz-size', 1);
@@ -24,7 +34,7 @@
 
   /* ---------- bookmarks and continue reading ---------- */
   const marks = () => ls.get('tz-marks', []);
-  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
+  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, '').replace(/\.html$/, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
   function toggleMark() {
     const h = here(), m = marks(), i = m.findIndex(x => x.slug === h.slug);
     if (i >= 0) m.splice(i, 1); else m.unshift({ ...h, at: Date.now() });
@@ -91,7 +101,9 @@
     const sm = el('button', 'dk-btn dk-a', 'A−'); sm.type = 'button'; sm.title = 'Smaller text  (-)'; sm.onclick = () => resize(-1);
     const lg = el('button', 'dk-btn dk-a dk-a2', 'A+'); lg.type = 'button'; lg.title = 'Larger text  (+)'; lg.onclick = () => resize(1);
     dock.append(left, el('i', 'dk-sep'), btn('listen', 'Read aloud', listen, 'L'), btn('focus', 'Focus mode', () => setFocus(!root.hasAttribute('data-focus')), 'F'), sm, lg, btn('mark', 'Bookmark', toggleMark, 'B'), el('i', 'dk-sep'), btn('search', 'Search everything', () => palette(), '/'), btn('up', 'Back to top', () => scrollTo({ top: 0, behavior: 'smooth' })));
-    document.body.appendChild(dock);
+    // inside its own landmark, so screen-reader users find it and nothing on the page sits outside a landmark
+    const land = document.querySelector('aside.read-tools') || el('aside', 'dock-land'); land.setAttribute('aria-label', 'Reading tools'); land.appendChild(dock);
+    if (!land.isConnected) document.body.appendChild(land);
     document.body.appendChild(el('div', 'read-bar'));
     const tick = () => {
       const p = progress(), body = document.querySelector('.post-body');
@@ -124,7 +136,7 @@
       if (!pick) return;
       const a = el('a', 'next-stop'); a.href = '/post/' + pick.s; if (w) a.dataset.world = w;
       a.append(el('span', 'ns-kick', w ? 'Next stop in ' + WNAME(w) : 'Next stop'), el('b', '', pick.t), el('span', 'ns-sub', (pick.e || '').split(/(?<=[.!?])\s/)[0]), el('span', 'ns-go', 'Keep travelling →'));
-      foot.before(a);
+      const end = document.querySelector('.post-sheet .post-end'); if (end) end.after(a); else foot.before(a);
     }));
   }
   if (isPost) {
@@ -140,7 +152,7 @@
     ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
     ['Statement of Conduct', '/conduct', 'How Artache makes games'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
-    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['All posts', '/posts', 'Everything, newest first'],
+    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'], ['Channel', '/channel', 'Nero on YouTube: the games now, and then'],
   ];
   function load() {
     if (index) return index;
@@ -243,7 +255,7 @@
 
   /* ---------- keys ---------- */
   function help() {
-    toast('/ search · F focus · L listen · + − text size · B bookmark · Esc close');
+    toast('/ search · F focus · L listen · + − text size · B bookmark' + (isPost ? ' · C contents · Q copy the words you selected' : '') + ' · Esc close');
   }
   addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
@@ -264,6 +276,31 @@
     const r = ls.get('tz-resume');
     const go = setInterval(() => { if (document.querySelector('.post-sheet .post-body')) { clearInterval(go); if (r && r.slug === here().slug) { const s = document.querySelector('.post-sheet').getBoundingClientRect(); scrollTo({ top: scrollY + s.top + (s.height - innerHeight * .6) * r.p - innerHeight * .4 }); toast('Welcome back. Picking up at ' + Math.round(r.p * 100) + '%.') } history.replaceState(null, '', location.pathname) } }, 300);
     setTimeout(() => clearInterval(go), 15000);
+  }
+
+  /* ---------- phones and tablets (7 Dec 2026) ----------
+     Header: when the menu sits on its own row (narrow screens), only that row stays pinned while scrolling; the brand
+     and the HUD row scroll away, so the sticky bar takes ~46 px of a phone screen instead of ~100.
+     Footer: the " · " between links become hidden separators, so phones can lay the links out as big buttons (site.css). */
+  const hdr = document.querySelector('body > header'), mnav = hdr && hdr.querySelector('.main-nav');
+  if (mnav) {
+    const pin = () => {
+      const off = mnav.getBoundingClientRect().top - hdr.getBoundingClientRect().top;
+      const own = off > 20 && mnav.offsetWidth > hdr.offsetWidth * .8; // the menu wrapped onto its own row
+      hdr.style.setProperty('--hdr-hide', own ? Math.max(0, Math.round(off - 2)) + 'px' : '0px');
+      hdr.classList.toggle('nav-row', own);
+    };
+    pin(); addEventListener('resize', pin, { passive: true }); addEventListener('load', pin);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
+  }
+  const flinks = document.querySelector('footer#publisher .wrap > div:last-child');
+  if (flinks && flinks.querySelector('a')) {
+    flinks.classList.add('flinks');
+    [...flinks.childNodes].forEach(n => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      if (/^\s*·\s*$/.test(n.textContent)) { const s = el('span', 'fdot', '·'); s.setAttribute('aria-hidden', 'true'); n.replaceWith(' ', s, ' ') }
+      else n.replaceWith(el('span', 'fnote', n.textContent.trim()));
+    });
   }
 
   window.TZTOOLS = { palette, toast, listen };

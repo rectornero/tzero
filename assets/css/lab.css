@@ -28,7 +28,7 @@
 .idea h3{font-family:var(--display);font-size:24px;line-height:1.15;margin:0 20px;text-wrap:balance}
 .idea .pitch{margin:0 20px;color:var(--soft);font-size:16px;max-width:52ch}
 .idea.lead{outline:2px solid var(--red);outline-offset:-2px}
-.idea.lead::after{content:"Most loved";position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:99px;background:var(--red);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.idea.lead::after{content:"Most loved";position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:99px;background:var(--red);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 @media (min-width:860px){
   .idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"pic toy" "tag toy" "h3 toy" "pitch toy" "foot toy" "game game";column-gap:4px;row-gap:10px;padding-bottom:20px}
@@ -57,10 +57,10 @@
 .toy .start span{color:#8ea3c4}
 .toy .start i{width:46px;height:46px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--ink);font-style:normal;font-size:18px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .toy .start:hover i{transform:scale(1.12)}
-.toy .hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8ea3c4;z-index:2;pointer-events:none}
+.toy .hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8ea3c4;z-index:2;pointer-events:none}
 .toy .hud b{color:var(--red)}
 .toy .msg{position:absolute;left:12px;right:12px;bottom:12px;font-size:13px;line-height:1.45;color:#e8ecf4;z-index:2;pointer-events:none;text-shadow:0 1px 6px #000}
-.toy .again{position:absolute;right:10px;bottom:10px;z-index:4;background:none;border:1px solid #2f3b57;border-radius:99px;color:#e8ecf4;font:inherit;font-size:11px;padding:6px 12px;cursor:pointer}
+.toy .again{position:absolute;right:10px;bottom:10px;z-index:4;background:none;border:1px solid #2f3b57;border-radius:99px;color:#e8ecf4;font:inherit;font-size:12px;padding:6px 12px;cursor:pointer}
 .toy .again:hover{border-color:var(--red)}
 
 /* Toy: warm light */
@@ -68,7 +68,7 @@
 /* Toy: say no (ContraryQuest), storybook paper */
 .t-no{min-height:250px;padding:38px 14px 14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#f4ead2,#e6d5ae);color:#2a2116;font-family:Georgia,serif}
 .t-no .hud{color:#7a6545}
-.t-no .who{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7a6545}
+.t-no .who{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7a6545}
 .t-no .ask{font-size:17px;line-height:1.4}
 .t-no .out{font-style:italic;font-size:15px;line-height:1.4;color:#5a4528;min-height:1.4em}
 .t-no .ch{display:flex;flex-direction:column;gap:6px;margin-top:auto}
@@ -81,7 +81,7 @@
 .t-ice .orb{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#fff,#ffcf9a 40%,rgba(255,207,154,0) 72%);animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-4px)}}
 .t-ice .meter{flex:1;display:flex;flex-direction:column;gap:4px}
-.t-ice .meter span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a9c4e0}
+.t-ice .meter span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a9c4e0}
 .t-ice .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .t-ice .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf9a,#fff3e2);border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
 .t-ice .hint{font-family:var(--body);font-size:14px;font-style:italic;color:#ffe2c2;min-height:2.6em;line-height:1.35}
@@ -89,12 +89,12 @@
 .t-ice .hand button{border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(10,20,45,.6);color:#eef4ff;font:inherit;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .2s,border-color .2s}
 .t-ice .hand button:hover{transform:translateY(-3px);border-color:#ffcf9a}
 .t-ice .hand button b{font-family:var(--display);font-size:22px;color:#ffcf9a}
-.t-ice .hand button span{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.t-ice .hand button span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .t-ice .hand button i{font-style:normal;font-size:18px}
 /* Toy: a solo night (Overgame) */
 .t-ovg{min-height:280px;padding:36px 12px 12px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#0c0a18,#1d1430);color:#efe8ff}
 .t-ovg .zones{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.t-ovg .pl{border-radius:8px;padding:7px 6px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:11px;transition:background .4s,border-color .4s}
+.t-ovg .pl{border-radius:8px;padding:7px 6px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:12px;transition:background .4s,border-color .4s}
 .t-ovg .pl b{display:block;font-family:var(--display);font-size:13px;letter-spacing:.01em;margin-bottom:2px}
 .t-ovg .pl.z-green{border-color:#3d8f5a}.t-ovg .pl.z-amber{border-color:#d9a33b}.t-ovg .pl.z-red{border-color:#c0283a;background:rgba(122,20,32,.45)}
 .t-ovg .pl.me{box-shadow:0 0 0 1px #efe8ff inset}
@@ -114,11 +114,11 @@
 .t-rewind .ch button::before{content:"› ";color:var(--red)}
 .t-rewind .ch button:hover{border-color:var(--red)}
 .t-rewind .ch button.known{border-color:#7a2a35}
-.t-rewind .ch button.known::after{content:" · you remember";color:#8a6b72;font-size:11px}
+.t-rewind .ch button.known::after{content:" · you remember";color:#8a6b72;font-size:12px}
 .t-rewind .dead{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#07070a;text-align:center;padding:16px;z-index:3}
 .t-rewind .dead h4{margin:0;font:700 52px/1 Georgia,serif;color:var(--red);transform:skewX(-6deg);animation:jolt .45s steps(3) 1}
 .t-rewind .dead p{margin:0;font-family:Georgia,serif;font-style:italic;color:#c9cfdb;max-width:28em}
-.t-rewind .dead button{background:none;border:1px solid var(--red);color:#fff;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+.t-rewind .dead button{background:none;border:1px solid var(--red);color:#fff;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
 @keyframes jolt{0%{transform:translateX(-12px) skewX(-6deg)}50%{transform:translateX(8px) skewX(-10deg)}100%{transform:translateX(0) skewX(-6deg)}}
 /* Heart */
 .idea-foot{display:flex;align-items:center;gap:12px;margin:6px 20px 0}
@@ -137,9 +137,10 @@
 /* From the game: cleared screenshots and art from each project's pack */
 .from-game{margin:14px 20px 0;padding-top:12px;border-top:1px dashed rgba(19,34,75,.18)}
 .from-game figcaption{font-size:12px;line-height:1.45;color:var(--soft);margin-bottom:8px}
-.from-game figcaption b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--abyss);margin-bottom:2px}
+.from-game figcaption b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--abyss);margin-bottom:2px}
 .from-game .shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .from-game img{height:150px;width:auto;flex:none;border-radius:8px;scroll-snap-align:start;background:rgba(19,34,75,.06)}
 @media (min-width:860px){.from-game img{height:170px}}
 @media (prefers-reduced-motion:reduce){.heart[aria-pressed=true] .h,.t-rewind .dead h4{animation:none}}
 .from-game a{color:inherit}
+@media (pointer:coarse){.heart{min-height:44px}}

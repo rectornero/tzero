@@ -3,6 +3,15 @@
 window.RICOS = (() => {
   // Wix colors from the Artache house style map to the site's tokens, so they follow the skin
   const COLORS = { '#0a1f44': 'var(--ink)', '#13224b': 'var(--ink)', '#d0021b': 'var(--red)', '#d7182a': 'var(--red)', '#6b7280': 'var(--soft)' };
+  // Other text colours are kept, darkened just enough to read on the white paper (WCAG AA, 4.5:1)
+  function readable(c) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(c).trim()), q = /^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/i.exec(String(c).trim());
+    if (!m && !q) return c;
+    let [r, g, b] = m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : [q[1], q[2], q[3]].map(Number);
+    const lum = (r, g, b) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b) };
+    for (let i = 0; i < 40 && 1.05 / (lum(r, g, b) + .05) < 4.6; i++) [r, g, b] = [r, g, b].map(v => Math.round(v * .94));
+    return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
   const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e };
 
   function safeHref(url) {
@@ -35,7 +44,7 @@ window.RICOS = (() => {
         }
         case 'COLOR': {
           const c = dec.colorData && dec.colorData.foreground;
-          if (c) { wrap = el('span'); wrap.style.color = COLORS[c.toLowerCase()] || c }
+          if (c) { wrap = el('span'); wrap.style.color = COLORS[c.toLowerCase()] || readable(c) }
           break;
         }
         case 'FONT_SIZE': {
@@ -109,7 +118,7 @@ window.RICOS = (() => {
       case 'BULLETED_LIST': return kids(el('ul'), n.nodes);
       case 'ORDERED_LIST': return kids(el('ol'), n.nodes);
       case 'LIST_ITEM': return kids(el('li'), n.nodes);
-      case 'CODE_BLOCK': return kids(el('pre'), n.nodes);
+      case 'CODE_BLOCK': { const pre = kids(el('pre'), n.nodes); pre.tabIndex = 0; return pre } // keyboard users can scroll it
       case 'IMAGE': {
         const d = n.imageData || {}, img = d.image || {}, src = img.src || {};
         const url = (src.url || src.id) && window.WIX.mediaUrl(src.url || src.id);
@@ -130,6 +139,7 @@ window.RICOS = (() => {
         }
         const i = el('img'); i.src = url; i.alt = d.altText || ''; i.loading = 'lazy';
         if (img.width && img.height) { i.width = img.width; i.height = img.height }
+        if (window.WIX.fit) window.WIX.fit(i, url, img.width, custom ? Math.min(730, parseInt(custom, 10)) + 'px' : '');
         fig.appendChild(i);
         const c = caption(n); if (c) fig.appendChild(c);
         if (!custom) fig.dataset.say = 'image';
@@ -163,6 +173,8 @@ window.RICOS = (() => {
       }
       case 'TABLE': {
         const wrap = el('div', 'table'), t = el('table');
+        // a wide table scrolls sideways: focusable and named, so keyboard and screen-reader users can scroll it too
+        wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Table');
         for (const row of n.nodes || []) {
           const tr = el('tr');
           for (const cell of row.nodes || []) {
@@ -200,5 +212,23 @@ window.RICOS = (() => {
     }
   }
 
-  return { render: content => kids(document.createDocumentFragment(), content && content.nodes), scene };
+  // Headings never skip a level (screen readers navigate by them): the article title is the h1, so the text's first
+  // heading is at most an h2 and each later one at most one below the one before. A heading moved up keeps its old look
+  // through its class (hl-3, hl-4 in pages.css); one moved down already looked the same (h3 and h4 share a style).
+  function levels(root) {
+    let last = 1;
+    for (const h of root.querySelectorAll('h2, h3, h4')) {
+      const l = +h.tagName[1];
+      if (l <= last + 1) { last = l; continue }
+      const n = el('h' + (last + 1), ((h.className ? h.className + ' ' : '') + 'hl-' + l));
+      for (const a of h.attributes) if (a.name !== 'class') n.setAttribute(a.name, a.value);
+      while (h.firstChild) n.appendChild(h.firstChild);
+      h.replaceWith(n); last = last + 1;
+    }
+    // several scrolling tables: each its own name, so screen readers can tell them apart
+    const tables = root.querySelectorAll('.table[role=region]');
+    if (tables.length > 1) tables.forEach((t, i) => t.setAttribute('aria-label', 'Table ' + (i + 1)));
+    return root;
+  }
+  return { render: content => levels(kids(document.createDocumentFragment(), content && content.nodes)), scene };
 })();

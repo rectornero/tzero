@@ -90,7 +90,7 @@
 .ng-step p{margin:0 0 8px;max-width:62ch;line-height:1.55}
 .ng-reads{margin:0;padding-left:18px;font-size:15px}
 .ng-reads a{color:var(--b3);text-decoration:underline;text-underline-offset:3px}
-.ng-reads small{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+.ng-reads small{font-family:var(--mono);font-size:12px;color:var(--soft)}
 
 @media (max-width:700px){
   .ng-hero{padding-block:48px 150px}
@@ -103,4 +103,15 @@
   .ng-when{text-align:left}
   .ng-item a{padding-left:50px}
   .ng-bar{width:64px}
+}
+/* phones (7 Dec 2026): the readings table fits the screen, so the price tags are no longer cut off at the right edge */
+@media (max-width:560px){
+  .ng-readings{min-width:0;font-size:14px}
+  .ng-readings th,.ng-readings td{padding:10px 6px}
+  .ng-readings th:first-child,.ng-readings td:first-child{padding-left:10px}
+  .ng-readings td:nth-child(2){white-space:normal}
+  .ng-readings .ng-bar{display:block;width:44px;margin:0 0 5px}
+  .ng-readings td:nth-child(3){white-space:nowrap}
+  .ng-readings td:last-child{font:13px/1.35 var(--body);hyphens:auto;padding-right:10px}
+  .ng-readings tbody th a{display:inline-block;padding-block:4px}
 }

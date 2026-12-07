@@ -1,0 +1,75 @@
+/* /channel (Nero, 5 Dec 2026): the games we cover now, a switch to the past with a time-travel transition, and why.
+   Accessibility first: text 12 px or more, AA contrast on every label, the switch is a real button (aria-pressed),
+   reduced motion or Motion: Still swaps eras at once. Pictures: publisher key art (rooms) and Nero's own video thumbnails. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ch{max-width:1180px;margin:0 auto;padding-top:18px;padding-bottom:48px}
+.ch-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px;row-gap:12px;margin:0 0 18px}
+.ch-head h1{font:800 clamp(30px,3.4vw,40px)/1 var(--display);letter-spacing:-.03em;margin:0;color:var(--ink)}
+.ch-sub{flex:1 1 420px;margin:0;font-size:15px;line-height:1.45;color:var(--soft);max-width:70ch}
+.ch-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ch-yt,.ch-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--body);text-decoration:none;cursor:pointer}
+.ch-long{margin-right:-8px}
+.ch-yt{background:#fff;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.ch-yt::before{content:"";width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ch-switch{border:0;background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(19,34,75,.22)}
+.ch-switch-ico{font-size:20px;line-height:1;display:inline-block;transition:transform .5s}
+.ch-switch:hover .ch-switch-ico{transform:rotate(-180deg)}
+.ch-switch:focus-visible,.ch-yt:focus-visible,.ch-card:focus-visible,.ch-vid:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ch .ch-era{margin:0;padding-top:0}
+.ch-era-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:4px;margin:0 0 14px}
+.ch-era-head h2{font:700 24px var(--display);margin:0;color:var(--ink);outline:none}
+.ch-era-head p{margin:0;font-size:14px;color:var(--soft);flex:1 1 360px}
+.ch-era-head .ch-stamp{flex:1 1 100%;margin:0;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a4b12}
+.ch-row-h{font:700 19px var(--display);margin:30px 0 12px;color:var(--ink)}
+/* game cards: the key art carries the name, a white strip carries status and counts */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ch-card,.ch-vid{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;
+  border:1px solid color-mix(in srgb,var(--acc,var(--ink)) 30%,transparent);box-shadow:0 4px 14px rgba(19,34,75,.08);transition:transform .2s,box-shadow .2s}
+.ch-card:hover,.ch-vid:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(19,34,75,.16)}
+.ch-art,.ch-thumb{display:block;aspect-ratio:16/9;background:color-mix(in srgb,var(--acc,#13224b) 14%,#f4f1ea);overflow:hidden}
+.ch-art img,.ch-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .6s}
+.ch-body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px;flex:1}
+.ch-name{font:700 18px/1.2 var(--display);letter-spacing:-.01em}
+.ch-maker{font:italic 400 13px var(--body);color:var(--soft)}
+.ch-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ch-chip,.ch-count{font:500 12px var(--mono);padding:3px 8px;border-radius:999px}
+.ch-chip.s-playing{background:#e3f5ea;color:#17643f}.ch-chip.s-upcoming{background:#e7ecfb;color:#26408f}
+.ch-count{background:color-mix(in srgb,var(--ink) 7%,transparent);color:#3f5272}
+.ch-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ch-vid .ch-name{font-size:16px}
+/* the past: warm paper, pictures a little faded, text stays full contrast */
+.ch[data-era=past] .ch-past{background:#fbf3e4;border:1px solid #ead8b8;border-radius:20px;padding:20px}
+.ch[data-era=past] .ch-art img{filter:sepia(.35) saturate(.85)}
+.ch[data-era=past] .ch-card:hover .ch-art img{filter:none}
+.ch[data-era=past] .ch-card{border-color:#e2c99c}
+.ch[data-era=past] .ch-switch{background:#8a4b12}
+.ch-why{margin:28px 0 0;background:#fff;border:1px solid #ead8b8;border-left:5px solid #8a4b12;border-radius:16px;padding:18px 20px}
+.ch-why h3{font:700 21px var(--display);margin:0 0 10px;color:var(--ink)}
+.ch-why-list{margin:0;padding:0 0 0 20px;display:grid;gap:12px}
+.ch-why-list b{font:700 16px var(--display);color:var(--ink)}
+.ch-why-list p{margin:3px 0 0;font-size:15px;line-height:1.55;color:var(--ink);max-width:75ch}
+.ch-why-more{margin:14px 0 0;font-size:14px}.ch-why-more a{color:#a3121f;font-weight:600}
+/* the time-travel transition: abstract rings and a rolling year, 1.25 s, never on reduced motion */
+.ch-warp{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;align-content:center;gap:6px;opacity:0;transition:opacity .25s;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,#2a3a6e 0,#13224b 60%,#0b1430 100%)}
+.ch-warp.to-past{background:radial-gradient(circle at 50% 50%,#6e4a1e 0,#3a240c 60%,#1e1206 100%)}
+.ch-warp.on{opacity:1}.ch-warp.out{opacity:0;transition:opacity .4s}
+.ch-warp-rings{position:absolute;inset:-50%;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 38px,rgba(255,236,200,.13) 39px 41px);animation:ch-rings 1.2s cubic-bezier(.5,0,.3,1) both}
+.ch-warp.to-now .ch-warp-rings{animation-direction:reverse;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 38px,rgba(200,220,255,.14) 39px 41px)}
+@keyframes ch-rings{from{transform:scale(.3) rotate(0)}to{transform:scale(1.6) rotate(-40deg)}}
+.ch-warp-label{position:relative;font:700 14px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ffe9c4}
+.ch-warp.to-now .ch-warp-label{color:#d8e6ff}
+.ch-warp-year{position:relative;font:800 clamp(64px,14vw,160px)/1 var(--display);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 40px rgba(255,200,120,.45);animation:ch-blur .8s ease-in-out both}
+@keyframes ch-blur{0%{filter:blur(0)}40%{filter:blur(3px)}100%{filter:blur(0)}}
+@media (max-width:640px){
+  .ch{padding-top:10px}.ch-sub{font-size:14px}
+  .ch-actions{flex-wrap:nowrap;gap:8px}.ch-yt,.ch-switch{padding:0 13px;font-size:14px;gap:6px}
+  .ch-era-head h2{font-size:21px}
+  .ch-long{display:none}.ch-yt,.ch-switch{white-space:nowrap}
+  .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ch-name{font-size:16px}.ch-maker{font-size:12.5px}
+  .ch-vids{grid-template-columns:1fr 1fr;gap:10px}
+  .ch[data-era=past] .ch-past{padding:14px 12px}
+}
+@media (prefers-reduced-motion:reduce){.ch-card,.ch-vid,.ch-switch-ico{transition:none}}

@@ -27,11 +27,11 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.piece.new{animation:none}}
 </style></head>
 <body>
-<div class="wrap" role="group" aria-label="Try the outfit banner with the Final Beta odds">
+<div class="wrap" role="group" aria-label="Try the outfit banner with the launch odds">
 <h3>Try the banner, for free</h3>
-<p class="sub">An outfit banner with the odds HoYoverse showed in the Final Beta: 7% a featured piece, one featured piece at least every 10 calls. Here it costs nothing.</p>
+<p class="sub">The Galactic Dreamseeker banner with HoYoverse's launch odds: one featured piece at least every 10 calls, and the dress at about 0.41% a call. You want the dress. Here it costs nothing.</p>
 <div class="row">
-<button id="one">Call ×1</button><button id="ten">Call ×10</button><button id="full" class="alt">Call until the set is done</button><button id="reset" class="alt">Start over</button>
+<button id="one">Call ×1</button><button id="ten">Call ×10</button><button id="full" class="alt">Call until the dress</button><button id="reset" class="alt">Start over</button>
 </div>
 <div class="stats" aria-live="polite">
 <div class="stat"><b id="calls">0</b><span>calls</span></div>
@@ -40,22 +40,31 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 <div class="stat"><b id="refund">0</b><span>Lucasprouts back</span></div>
 </div>
 <div class="set" id="set"></div>
-<div class="log" id="log" aria-live="polite">Ten featured pieces to find. Everything else a call gives is a small extra.</div>
-<p class="note">A model of the beta rules, not the game: we assume the ten pieces are equally likely, and leave out Curio Cloth, which lets you redeem missing pieces from duplicates. Lucasprouts back: Starsea's Grace at 5, 25, 60, 95 and 130 calls.</p>
+<div class="log" id="log" aria-live="polite">Ten featured pieces to find. The dress (★) is the rarest.</div>
+<p class="note">A model of the launch rules, not the game. The two Miracle pieces (dress, tresses) come at about 0.41% a call each, as HoYoverse states; the other eight share the rest of the featured draws by their published weights. Duplicates give Curio Cloth (20, 15, 10; extras 4 or 1). HoYoverse puts the most a Miracle piece can cost at about 193 calls, so here Cloth buys the dress at call 193 if luck hasn't brought it (we don't know the Cloth price of each piece yet). Lucasprouts back: Starsea's Grace at 5, 25, 60, 95 and 130 calls.</p>
 </div>
 <script>
-const NAMES=['dress','hair','shoes','hat','staff','gloves','bag','earrings','socks','face paint'];
+const NAMES=['dress ★','tresses','staff','cape','eyes','beret','boots','socks','gloves','earring'];
+const CLOTH=[20,20,15,15,15,15,10,10,10,10];
+const SH=(()=>{const m=0.030,r=(1-2*m)*0.6825/6.93,c=(1-2*m)*1.05/6.93;return [m,m,r,r,r,r,c,c,c,c]})();
+const EXTRA=[[0.081375,4],[0.081375,4],[0.081375,4],[0.081375,4],[0.151125,1],[0.151125,1],[0.151125,1],[0.151125,1]];
+const CEIL=193;
 const GRACE={5:100,25:200,60:200,95:200,130:200};
-let calls=0,since=0,refund=0,got=new Set();
+let refund=0,calls=0,since=0,cloth=0,got=new Set(),ext=new Set(),bought=false;
 const $=id=>document.getElementById(id);
-function draw(fresh){const s=$('set');s.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='piece'+(got.has(i)?' got':'')+(fresh&&fresh.has(i)?' new':'');d.textContent=got.has(i)?n:'?';s.appendChild(d)});
+function pick(w){let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return w.length-1}
+function draw(fresh){const s=$('set');s.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='piece'+(got.has(i)?' got':'')+(fresh&&fresh.has(i)?' new':'');d.textContent=got.has(i)?n:(i===0?'★ ?':'?');s.appendChild(d)});
 $('calls').textContent=calls;$('eur').textContent='€'+Math.round(calls*1.299);$('pieces').textContent=got.size+'/10';$('refund').textContent=refund;}
-function call(){calls++;since++;if(GRACE[calls])refund+=GRACE[calls];if(Math.random()<0.07||since===10){since=0;return Math.floor(Math.random()*10)}return -1}
-function run(n){const fresh=new Set();let featured=0,dupes=0;for(let k=0;k<n;k++){const r=call();if(r>=0){featured++;if(got.has(r))dupes++;else{got.add(r);fresh.add(r)}}}
-draw(fresh);const names=[...fresh].map(i=>NAMES[i]);$('log').innerHTML=(n===1?'One call: ':n+' calls: ')+(featured?'<b>'+featured+' featured</b>'+(names.length?' (new: '+names.join(', ')+')':'')+(dupes?', '+dupes+' duplicate'+(dupes>1?'s':''):''):'small extras only')+'.'+(got.size===10?' <b>Set complete.</b>':'')}
+function call(fresh){calls++;since++;if(GRACE[calls])refund+=GRACE[calls];let r=-1;
+if(Math.random()<0.07||since===10){since=0;r=pick(SH);if(got.has(r))cloth+=CLOTH[r];else{got.add(r);fresh.add(r)}}
+else{const e=pick(EXTRA.map(x=>x[0]));if(ext.has(e))cloth+=EXTRA[e][1];else ext.add(e)}
+if(calls>=CEIL&&!got.has(0)){got.add(0);fresh.add(0);bought=true}
+return r}
+function run(n){const fresh=new Set();let featured=0;const had=got.has(0);for(let k=0;k<n;k++){if(call(fresh)>=0)featured++}
+draw(fresh);const names=[...fresh].map(i=>NAMES[i]);$('log').innerHTML=(n===1?'One call: ':n+' calls: ')+(featured?'<b>'+featured+' featured</b>'+(names.length?' (new: '+names.join(', ')+')':''):'small extras only')+'.'+(!had&&got.has(0)?(bought?' <b>Call '+CEIL+': your Cloth buys the dress.</b>':' <b>The dress!</b>'):'')}
 $('one').onclick=()=>run(1);$('ten').onclick=()=>run(10);
-$('full').onclick=()=>{const start=calls,fresh=new Set();let guard=0;while(got.size<10&&guard<5000){const r=call();if(r>=0&&!got.has(r)){got.add(r);fresh.add(r)}guard++}draw(fresh);$('log').innerHTML='<b>'+(calls-start)+' more calls</b> to finish the set, about <b>€'+Math.round((calls-start)*1.299)+'</b> if every call were bought. Try again: the number swings a lot.'};
-$('reset').onclick=()=>{calls=0;since=0;refund=0;got=new Set();draw();$('log').textContent='Ten featured pieces to find. Everything else a call gives is a small extra.'};
+$('full').onclick=()=>{if(got.has(0)){$('log').innerHTML='You already have the dress. Start over to try your luck again.';return}const start=calls,fresh=new Set();while(!got.has(0))call(fresh);draw(fresh);const n=calls-start;$('log').innerHTML='<b>'+n+' more calls</b> for the dress, about <b>€'+Math.round(n*1.299)+'</b> if every call were bought'+(bought?', and in the end <b>Cloth bought it</b> at the ceiling':'')+'. Try again: the number swings a lot.'};
+$('reset').onclick=()=>{refund=0;calls=0;since=0;cloth=0;got=new Set();ext=new Set();bought=false;draw();$('log').textContent='Ten featured pieces to find. The dress (★) is the rarest.'};
 draw();
 </script>
 </body></html>

@@ -25,6 +25,7 @@
     const all = list.concat(CLAUDE_PROFILE);
     if (!slug) {
       document.title = 'People · TZERØ';
+      window.WIX && WIX.seo && WIX.seo('/people');
       const head = el('div', 'pp-head');
       head.append(el('span', 'tag', 'The crew'), el('h1', '', 'The people behind TZERØ'), el('p', 'post-dek', 'Who writes here, and what they make. With AI. For People.'));
       const grid = el('div', 'pp-grid');
@@ -40,6 +41,7 @@
     const p = all.find(x => x.slug === slug);
     if (!p) { root.replaceChildren(el('p', 'post-status', 'Nobody here by that name.')); done(); return }
     document.title = p.name + ' · TZERØ';
+    window.WIX && WIX.seo && WIX.seo('/people/' + encodeURIComponent(p.slug), p.bio);
     const card = el('div', 'pp-profile');
     const info = el('div');
     info.append(el('span', 'tag', p.role), el('h1', '', p.name));
