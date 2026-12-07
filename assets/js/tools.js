@@ -24,7 +24,7 @@
 
   /* ---------- bookmarks and continue reading ---------- */
   const marks = () => ls.get('tz-marks', []);
-  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
+  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, '').replace(/\.html$/, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
   function toggleMark() {
     const h = here(), m = marks(), i = m.findIndex(x => x.slug === h.slug);
     if (i >= 0) m.splice(i, 1); else m.unshift({ ...h, at: Date.now() });
@@ -124,7 +124,7 @@
       if (!pick) return;
       const a = el('a', 'next-stop'); a.href = '/post/' + pick.s; if (w) a.dataset.world = w;
       a.append(el('span', 'ns-kick', w ? 'Next stop in ' + WNAME(w) : 'Next stop'), el('b', '', pick.t), el('span', 'ns-sub', (pick.e || '').split(/(?<=[.!?])\s/)[0]), el('span', 'ns-go', 'Keep travelling →'));
-      foot.before(a);
+      const end = document.querySelector('.post-sheet .post-end'); if (end) end.after(a); else foot.before(a);
     }));
   }
   if (isPost) {
@@ -243,7 +243,7 @@
 
   /* ---------- keys ---------- */
   function help() {
-    toast('/ search · F focus · L listen · + − text size · B bookmark · Esc close');
+    toast('/ search · F focus · L listen · + − text size · B bookmark' + (isPost ? ' · C contents · Q copy the words you selected' : '') + ' · Esc close');
   }
   addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
