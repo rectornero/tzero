@@ -1,0 +1,6 @@
+{
+  "_note": "Nero's picks for /channel. hero: the game of the period; theme: an optional question or debate tied to game news (an article); featured: up to six room keys. Empty featured = the six playing games with the newest activity. Proposal values (7 Dec 2026), not yet confirmed by Nero.",
+  "hero": { "room": "neverness-to-everness", "line": "" },
+  "theme": { "label": "On the table", "question": "Every neighbour is free, so what does an outfit cost?", "article": "petit-planet-banners-what-an-outfit-costs" },
+  "featured": []
+}

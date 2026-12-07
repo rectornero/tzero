@@ -35,40 +35,93 @@
     return a;
   }
 
-  function video(p, room) {
-    const a = el('a', 'ch-vid'); a.href = '/post/' + encodeURIComponent(p.s);
-    const fig = el('span', 'ch-thumb'), img = el('img'), id = vidId(p);
-    img.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-    // older uploads have no full-size thumbnail: YouTube then serves a 120 px grey picture or an error
-    img.onload = () => { if (img.naturalWidth && img.naturalWidth < 200) img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' };
-    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' };
-    fig.append(img);
-    const body = el('span', 'ch-body');
-    body.append(el('span', 'ch-name', p.t), el('span', 'ch-maker', (room ? room.name + ' · ' : '') + fmt(p.d)));
-    a.append(fig, body);
-    return a;
+  const fmtLong = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) } catch (e) { return d } };
+  const fmtMonth = m => { try { return new Date(m + '-15T12:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) } catch (e) { return m } };
+  const thumbUrl = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  const postPic = (G, slug) => { for (const r of Object.values(G.rooms)) { const p = r.posts.find(x => x.s === slug); if (p) return [p, r] } return [null, null] };
+
+  // the slice on top: the game of the season, and beside it the question we're on (Nero, 7 Dec 2026)
+  function slice(G, C) {
+    const box = $('ch-slice'), r = G.rooms[C.hero.room]; if (!r) { box.hidden = true; return }
+    const pl = C.playlists.find(p => p.room === r.key);
+    const h = el('a', 'ch-hero'); h.href = '/games/' + encodeURIComponent(r.key); if (r.accent) h.style.setProperty('--acc', r.accent);
+    const bg = el('img', 'ch-hero-bg'); bg.src = r.art.src; bg.alt = ''; bg.decoding = 'async';
+    const tx = el('span', 'ch-hero-in');
+    tx.append(el('span', 'ch-kick', 'Game of the season'), el('span', 'ch-hero-name', r.name), el('span', 'ch-hero-line', C.hero.line || r.take || ''));
+    const meta = el('span', 'ch-hero-meta'); if (r.maker) meta.append(el('span', '', r.maker));
+    if (pl) meta.append(el('span', '', pl.videos.length + (pl.videos.length === 1 ? ' video' : ' videos') + ' · playlist updated ' + fmtLong(pl.updated)));
+    tx.append(meta, el('span', 'ch-go', 'Open its room →'));
+    h.append(bg, tx); box.append(h);
+    if (C.theme && C.theme.article) {
+      const [p] = postPic(G, C.theme.article), t = el('a', 'ch-theme'); t.href = '/post/' + encodeURIComponent(C.theme.article);
+      const pic = el('span', 'ch-theme-pic'), im = el('img'); im.src = (p && p.i) || r.art.src; im.alt = ''; im.loading = 'lazy'; pic.append(im);
+      const body = el('span', 'ch-theme-in');
+      body.append(el('span', 'ch-kick', C.theme.label || 'On the table'), el('span', 'ch-theme-q', C.theme.question || (p && p.t) || ''));
+      if (p) body.append(el('span', 'ch-theme-meta', fmt(p.d)));
+      body.append(el('span', 'ch-go', 'Read our take →'));
+      t.append(pic, body); box.append(t);
+    } else box.classList.add('solo');
   }
 
-  function draw(G) {
+  // one playlist as a shelf that scrolls sideways; arrow buttons for those who don't swipe
+  function shelf(p, G, first) {
+    const sec = el('section', 'ch-shelf' + (first ? ' fresh' : '')), hid = 'pl-' + Math.random().toString(36).slice(2, 8);
+    sec.setAttribute('aria-labelledby', hid);
+    const head = el('div', 'ch-shelf-h'), h = el('h4', '', p.name); h.id = hid;
+    head.append(h);
+    if (first) head.append(el('span', 'ch-fresh', 'Just updated'));
+    head.append(el('span', 'ch-shelf-meta', p.videos.length + (p.videos.length === 1 ? ' video' : ' videos') + ' · updated ' + fmtLong(p.updated)));
+    if (p.room && G.rooms[p.room]) { const l = el('a', 'ch-shelf-room', 'Game room →'); l.href = '/games/' + encodeURIComponent(p.room); head.append(l) }
+    const row = el('ul', 'ch-row');
+    p.videos.forEach(v => {
+      const li = el('li'), a = el('a', 'ch-vid');
+      if (v.a) a.href = '/post/' + encodeURIComponent(v.a); else { a.href = 'https://www.youtube.com/watch?v=' + v.id; a.rel = 'noopener'; a.target = '_blank' }
+      const fig = el('span', 'ch-thumb'), img = el('img'); img.src = thumbUrl(v.id); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; fig.append(img);
+      const b = el('span', 'ch-body');
+      if (p.mixed) b.append(el('span', 'ch-pl', v.list));
+      b.append(el('span', 'ch-name', v.t), el('span', 'ch-maker', (v.d ? fmt(v.d) : v.about ? 'around ' + fmtMonth(v.about) : '') + (v.a ? ' · article' : ' · on YouTube ↗')));
+      if (!v.a) a.setAttribute('aria-label', v.t + ' (opens YouTube in a new tab)');
+      a.append(fig, b); li.append(a); row.append(li);
+    });
+    const nav = el('div', 'ch-arrows');
+    [['‹', -1, 'Earlier videos in ' + p.name], ['›', 1, 'More videos in ' + p.name]].forEach(([s, dir, label]) => {
+      const bt = el('button', 'ch-arrow', s); bt.type = 'button'; bt.setAttribute('aria-label', label);
+      bt.onclick = () => row.scrollBy({ left: dir * row.clientWidth * .85, behavior: calm() ? 'auto' : 'smooth' }); nav.append(bt) });
+    head.append(nav);
+    sec.append(head, row);
+    return sec;
+  }
+
+  // playlists with 3 or more videos get a shelf each, newest-updated first; small ones share one shelf at the end, each
+  // card naming its playlist; a video already shown higher up is not repeated
+  function shelves(list, G, fresh) {
+    const seen = new Set(), out = [], small = [];
+    list.forEach(p => {
+      const vids = p.videos.filter(v => !seen.has(v.id)); if (!vids.length) return;
+      vids.forEach(v => seen.add(v.id));
+      if (vids.length >= 3) out.push(shelf({ ...p, videos: vids }, G, fresh && !out.length));
+      else vids.forEach(v => small.push({ ...v, list: p.name }));
+    });
+    if (small.length) out.push(shelf({ name: 'More playlists', updated: list.map(p => p.updated).sort().pop(), videos: small, mixed: true }, G, false));
+    return out;
+  }
+
+  function draw(G, C) {
     const rooms = Object.values(G.rooms).filter(r => !r.ours && r.genre && r.art && r.art.src);
     const vidsOf = r => r.posts.filter(isVideo).length;
-    const now = rooms.filter(r => r.status === 'playing' || r.status === 'upcoming')
-      .sort((a, b) => (a.status === 'upcoming') - (b.status === 'upcoming') || vidsOf(b) - vidsOf(a) || b.count - a.count || a.name.localeCompare(b.name));
-    const past = rooms.filter(r => r.status === 'left')
-      .sort((a, b) => vidsOf(b) - vidsOf(a) || b.count - a.count || a.name.localeCompare(b.name));
-    const ng = $('ch-now-grid'); ng.replaceChildren(...now.map(r => card(r, 'now'))); ng.removeAttribute('aria-busy');
-    $('ch-past-grid').replaceChildren(...past.map(r => card(r, 'past')));
-    // every video article, newest first, with the room it belongs to
-    const all = [];
-    Object.values(G.rooms).forEach(r => r.posts.forEach(p => { if (isVideo(p)) all.push([p, r.genre ? r : null]) }));
-    const seen = new Set(), vids = all.sort((a, b) => b[0].d.localeCompare(a[0].d)).filter(([p]) => !seen.has(p.s) && seen.add(p.s));
-    $('ch-vids').replaceChildren(...vids.slice(0, 4).map(([p, r]) => video(p, r)));
-    // the past's years and size, from the data
-    const old = vids.filter(([p]) => year(p.d) < 2026);
-    if (old.length) {
-      const ys = old.map(([p]) => year(p.d)), lo = Math.min(...ys), hi = Math.max(...ys);
-      $('ch-stamp').textContent = (lo === hi ? lo : lo + ' to ' + hi) + ' · ' + old.length + ' videos';
+    const past = rooms.filter(r => r.status === 'left').sort((a, b) => vidsOf(b) - vidsOf(a) || b.count - a.count || a.name.localeCompare(b.name));
+    if (C) {
+      slice(G, C);
+      const six = C.featured.map(k => G.rooms[k]).filter(Boolean);
+      const ng = $('ch-now-grid'); ng.replaceChildren(...six.map(r => card(r, 'now'))); ng.removeAttribute('aria-busy');
+      $('ch-shelves').replaceChildren(...shelves(C.playlists.filter(p => p.era === 'now'), G, true));
+      $('ch-past-shelves').replaceChildren(...shelves(C.playlists.filter(p => p.era === 'past'), G, false));
     }
+    $('ch-past-grid').replaceChildren(...past.map(r => card(r, 'past')));
+    const all = [];
+    Object.values(G.rooms).forEach(r => r.posts.forEach(p => { if (isVideo(p)) all.push(p) }));
+    const old = all.filter(p => year(p.d) < 2026);
+    if (old.length) { const ys = old.map(p => year(p.d)), lo = Math.min(...ys), hi = Math.max(...ys); $('ch-stamp').textContent = (lo === hi ? lo : lo + ' to ' + hi) + ' · ' + old.length + ' videos' }
   }
 
   // ---------- the switch: a short trip through time ----------
@@ -105,8 +158,9 @@
   btn.addEventListener('click', () => travel(main.dataset.era === 'past' ? 'now' : 'past'));
   if (location.hash === '#past') set('past', false);
 
-  fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null).then(G => {
-    if (G && G.rooms) return draw(G);
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('/assets/games.json'), get('/assets/channel.json')]).then(([G, C]) => {
+    if (G && G.rooms) return draw(G, C);
     $('ch-now-grid').replaceChildren(el('p', 'post-status', "The game rooms didn't load. Try again in a moment, or open "));
     const p = $('ch-now-grid').firstChild, l = el('a', '', 'Games'); l.href = '/games'; p.append(l, '.');
   });
