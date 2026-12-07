@@ -102,8 +102,8 @@
     const lg = el('button', 'dk-btn dk-a dk-a2', 'A+'); lg.type = 'button'; lg.title = 'Larger text  (+)'; lg.onclick = () => resize(1);
     dock.append(left, el('i', 'dk-sep'), btn('listen', 'Read aloud', listen, 'L'), btn('focus', 'Focus mode', () => setFocus(!root.hasAttribute('data-focus')), 'F'), sm, lg, btn('mark', 'Bookmark', toggleMark, 'B'), el('i', 'dk-sep'), btn('search', 'Search everything', () => palette(), '/'), btn('up', 'Back to top', () => scrollTo({ top: 0, behavior: 'smooth' })));
     // inside its own landmark, so screen-reader users find it and nothing on the page sits outside a landmark
-    const land = el('aside', 'dock-land'); land.setAttribute('aria-label', 'Reading tools'); land.appendChild(dock);
-    document.body.appendChild(land);
+    const land = document.querySelector('aside.read-tools') || el('aside', 'dock-land'); land.setAttribute('aria-label', 'Reading tools'); land.appendChild(dock);
+    if (!land.isConnected) document.body.appendChild(land);
     document.body.appendChild(el('div', 'read-bar'));
     const tick = () => {
       const p = progress(), body = document.querySelector('.post-body');

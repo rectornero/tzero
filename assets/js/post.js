@@ -281,6 +281,7 @@
       const fig = el('figure', 'post-cover'); fig.dataset.say = 'image';
       const img = el('img'); img.src = cov.url; img.alt = cov.alt;
       if (cov.width) { img.width = cov.width; img.height = cov.height }
+      if (WIX.fit) WIX.fit(img, cov.url, cov.width, '(max-width: 640px) calc(100vw - 34px), (max-width: 1100px) 70vw, 860px');
       fig.appendChild(img); parts.push(fig);
     }
 

@@ -26,7 +26,7 @@ window.TZREAD = (() => {
   let ART = null; // { post, sheet, body }
   // The dock, the contents panel, the quote bar and the resume card sit in one landmark, "Reading tools"
   let shelfEl = null;
-  const shelf = () => { if (!shelfEl) { shelfEl = el('aside', 'read-tools'); shelfEl.setAttribute('aria-label', 'Reading tools'); document.body.append(shelfEl) } return shelfEl };
+  const shelf = () => { if (!shelfEl) shelfEl = document.querySelector('aside.dock-land'); if (!shelfEl) { shelfEl = el('aside', 'read-tools'); shelfEl.setAttribute('aria-label', 'Reading tools'); document.body.append(shelfEl) } return shelfEl };
   const heads = () => ART ? [...ART.body.querySelectorAll('h2')].filter(h => h.id && label(h)) : [];
   // The section the reader is in: the last heading that has passed the top third of the screen
   const current = () => { let c = null; for (const h of heads()) { if (h.getBoundingClientRect().top < innerHeight * .3) c = h; else break } return c };

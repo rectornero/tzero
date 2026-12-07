@@ -555,7 +555,7 @@
         img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg'; img.onerror = () => img.remove();
         fig.append(img, el('span', 'gm-kind', '▶ Video'));
         const body = el('div', 'gm-art-body'); body.append(el('h3', '', v.t), el('small', '', 'YouTube ↗' + (v.d ? ' · ' + month(v.d) : v.ago ? ' · ' + v.ago : '')));
-        c.setAttribute('aria-label', v.t + ' (video on YouTube, opens in a new tab)');
+        body.append(el('span', 'sr-only', '(opens in a new tab)')); // named by its visible words (title, ▶ Video, YouTube)
         c.append(fig, body); li.append(c); ul.append(li);
       });
       s.append(ul);

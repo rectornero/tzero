@@ -167,6 +167,8 @@ for (const post of posts) {
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(meta.desc) + '">\n<link rel="canonical" href="' + esc(url) + '">\n<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(meta.title) + '">\n<meta property="og:description" content="' + esc(meta.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">' + '\n<meta property="og:site_name" content="TZERØ">\n<meta property="og:image" content="' + esc(shareImage(cover)) + '">\n<meta name="twitter:card" content="summary_large_image">' + '\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>')
     .replace(/<article id="article" class="post" aria-busy="true">[\s\S]*?<\/article>/, '<article id="article" class="post">' + html + '</article>');
   if (!page.includes('data-frozen') || !page.includes('rel="canonical"')) throw new Error('template changed: ' + post.slug);
+  // a srcset whose smaller twin is not in the site yet (run tools/thumbs.py) is dropped, so the page never shows a broken picture
+  page = page.replace(/ srcset="([^" ]+) \d+w, [^"]*" sizes="[^"]*"/g, (all, twin) => fs.existsSync(path.join(ROOT, decodeURI(twin))) ? all : '');
   fs.writeFileSync(path.join(ROOT, 'post', post.slug + '.html'), page);
   const data = {}; for (const k of KEEP) if (k in post) data[k] = post[k];
   fs.writeFileSync(path.join(ROOT, 'post-data', post.slug + '.json'), JSON.stringify(data));

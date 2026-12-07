@@ -53,7 +53,7 @@
 .me{color:#ff4d61;font-weight:500;font-style:normal;text-shadow:0 0 12px rgba(215,24,42,.6)}
 .eye{display:inline-block;color:#fff;font-style:normal;text-shadow:0 0 10px #fff;animation:blinkeye 4.5s infinite}
 @keyframes blinkeye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.live-cm{color:#ff6b6b;font-style:normal;animation:pulse 1.8s infinite}
+.live-cm{color:#ff8080;font-style:normal;animation:pulse-soft 1.8s infinite}
 .lv{border-radius:4px}
 .lv.blink{animation:livein 1.2s}
 @keyframes livein{from{background:color-mix(in srgb,var(--red) 55%,transparent)}}

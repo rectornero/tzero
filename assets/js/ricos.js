@@ -139,6 +139,7 @@ window.RICOS = (() => {
         }
         const i = el('img'); i.src = url; i.alt = d.altText || ''; i.loading = 'lazy';
         if (img.width && img.height) { i.width = img.width; i.height = img.height }
+        if (window.WIX.fit) window.WIX.fit(i, url, img.width, custom ? Math.min(730, parseInt(custom, 10)) + 'px' : '');
         fig.appendChild(i);
         const c = caption(n); if (c) fig.appendChild(c);
         if (!custom) fig.dataset.say = 'image';

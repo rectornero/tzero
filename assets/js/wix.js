@@ -101,6 +101,20 @@ window.WIX = (() => {
   // (old Wix pictures have theirs in wix/t/; for the animated ones it is a still of the first frame)
   const WIX_FULL = /^\/assets\/img\/wix\/([^/]+\.webp)$/i;
   function thumb(u) { const m = OWN_PIC.exec(u || ''), w = WIX_FULL.exec(u || ''); return m ? '/assets/img/t/' + m[1] + '.webp' : w ? '/assets/img/wix/t/' + w[1] : u }
+  // Pictures in an article or on its cover: let the browser choose the twin (800px own / 640px Wix) or the original
+  // by the width it shows (srcset + sizes). Animated Wix pictures keep the original: their twin is a still.
+  // ANIMATED = the 38ba49_ ids whose webp is animated (re-list them if animated pictures are added).
+  const ANIMATED = new Set('035918f332384bebb9ad96e63517ea5d 03b45ca36e8a4b15883127cfb275361b 080bad75b0a1495fa19ac323cf884489 1334130989664e49a72cd552a53d6ada 1db7e75ab8794c7f9b7eeb8a77e65f45 481d2d7ebf634de999a9c6bdb6f1d045 4d4502f6a2b14ff3a0302b7da2b51e2f 528ba15dcf154db5b3a67b2c802cdccd 75e987a0d37a42aa98f0cdea63abf1e6 80b753dbef7d4465af2c85a32d5bbdad 9c3b303bd6824a49b0db04b91b4bdf11 a433e1b7d33b419f9a5231c04534e37f b25e3e2a86c542a4b88b71e6dbb2f0a4 b7d561a2641d457ea1d8d28c0ddddecb d4728b8e9daa43a3bf199855c69953d8 e1b4a4f3157b4bc4bc05db940abc0c77 e323002012524e0ebdadd9f291d739ed ebf625e4896446c684d9a104432a2f07 ffc391abc68b4a96b6e0d12c46c9df81'.split(' '));
+  function fit(img, u, w, sizes) {
+    const t = thumb(u); if (!t || t === u) return;
+    const wix = WIX_FULL.exec(u), tw = wix ? 640 : 800;
+    if (wix && ANIMATED.has(wix[1].replace(/^38ba49_|\.webp$/g, ''))) return;
+    if (w && w <= tw * 1.2) return; // the original is barely bigger than the twin
+    img.srcset = t + ' ' + tw + 'w, ' + u + ' ' + (w || 1600) + 'w';
+    img.sizes = sizes || '(max-width: 640px) calc(100vw - 72px), (max-width: 1100px) 66vw, 730px';
+    // a missing twin: fall back to the original
+    img.addEventListener('error', () => { if (img.srcset) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = u } }, { once: true });
+  }
 
   const LIST_FIELDS = '&fieldsets=URL';
   const byDate = (a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || '');
@@ -195,6 +209,7 @@ window.WIX = (() => {
     mediaUrl,
     localPic,
     thumb,
+    fit,
     seo,
     author: post => post.authorName || AUTHORS[post.memberId] || 'TZERØ',
     // The author's profile page (people who write here since the editor; Nero and Claude too)

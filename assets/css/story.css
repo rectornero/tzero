@@ -142,7 +142,7 @@
 .slot-card p{margin:0;color:var(--soft);font-size:15px}
 .slot-card .meta{margin-top:0}
 .slot-state{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--b2) 14%,#fff);color:var(--b3)}
-.st-loading .slot-state{background:#fff1c2;color:#8a5a00;animation:pulse 1.8s infinite}
+.st-loading .slot-state{background:#fff1c2;color:#6e4700;animation:pulse-soft 1.8s infinite}
 .st-empty{background:transparent;border:2px dashed color-mix(in srgb,var(--b2) 40%,transparent);box-shadow:none}
 .st-empty h4,.st-empty h3{color:var(--soft)}
 .st-empty .slot-state{background:transparent;border:1px dashed var(--b2)}
