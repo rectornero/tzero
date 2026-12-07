@@ -203,10 +203,14 @@ window.TZW = (() => {
     }).catch(() => ({}));
   }
 
+  // Keyboard (review fix 14, 7 Dec 2026): opening the atlas moves focus to its first world; Tab and Shift+Tab stay
+  // inside, the arrow keys (and Home/End) walk the list, Escape closes it and gives focus back to what opened it.
+  let opener = null;
   function openAtlas() {
     const c = document.getElementById('world-chip');
-    if (atlas) { closeAtlas(); return }
-    atlas = el('div', 'atlas'); atlas.setAttribute('role', 'dialog'); atlas.setAttribute('aria-label', 'Atlas of game worlds');
+    if (atlas) { closeAtlas(true); return }
+    const a0 = document.activeElement; opener = a0 && a0 !== document.body && (a0.id === 'portal' || a0 === c) ? a0 : c;
+    atlas = el('div', 'atlas'); atlas.setAttribute('role', 'dialog'); atlas.setAttribute('aria-label', 'Atlas of game worlds'); atlas.setAttribute('aria-modal', 'true');
     const s = stamps(), keys = Object.keys(REG).filter(k => !REG[k].hidden);
     const seen = keys.filter(k => s[k]).length;
     const head = el('div', 'atlas-head');
@@ -231,13 +235,29 @@ window.TZW = (() => {
     c.setAttribute('aria-expanded', 'true');
     setTimeout(() => addEventListener('pointerdown', outside), 0);
     addEventListener('keydown', esc);
+    const first = atlas.querySelector('.atlas-row[aria-current]') || atlas.querySelector('.atlas-row');
+    if (first) first.focus({ preventScroll: true });
   }
-  function outside(e) { if (atlas && !atlas.contains(e.target) && !e.target.closest('#world-chip')) closeAtlas() }
-  function esc(e) { if (e.key === 'Escape') closeAtlas() }
-  function closeAtlas() {
-    if (!atlas) return; atlas.remove(); atlas = null;
+  function outside(e) { if (atlas && !atlas.contains(e.target) && !e.target.closest('#world-chip, #portal')) closeAtlas() }
+  function esc(e) {
+    if (!atlas) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeAtlas(true); return }
+    const rows = [...atlas.querySelectorAll('.atlas-row')]; if (!rows.length) return;
+    const i = rows.indexOf(document.activeElement);
+    const to = k => { e.preventDefault(); rows[(k + rows.length) % rows.length].focus() };
+    if (e.key === 'Tab') to(i < 0 ? 0 : i + (e.shiftKey ? -1 : 1));
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to(i + 1);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to(i - 1);
+    else if (e.key === 'Home') to(0);
+    else if (e.key === 'End') to(rows.length - 1);
+  }
+  function closeAtlas(refocus) {
+    if (!atlas) return;
+    atlas.remove(); atlas = null;
     removeEventListener('pointerdown', outside); removeEventListener('keydown', esc);
     const c = document.getElementById('world-chip'); if (c) c.setAttribute('aria-expanded', 'false');
+    if (refocus && (opener || c)) (opener && opener.isConnected ? opener : c).focus({ preventScroll: true });
+    opener = null;
   }
 
   // The header's settings popover (skin, sound, motion) closes when the reader taps elsewhere
