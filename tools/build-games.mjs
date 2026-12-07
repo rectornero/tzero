@@ -137,7 +137,8 @@ for (const r of rows) {
 // Old Wix pictures live in the site (tools/wix-pictures.mjs): a media id maps to /assets/img/wix/<id>.webp,
 // and pictures shown at 640px or less use the webp thumbnail in /assets/img/wix/t/
 const WIX = '/assets/img/wix/';
-const wixPic = id => WIX + id.replace(/^https?:\/\/static\.wixstatic\.com\/media\//, '').split('/')[0].replace(/(~mv2)?\.\w+$/, '.webp');
+// pictures already in the site (/assets/...) keep their address: only Wix links and bare media ids are mapped
+const wixPic = id => id.startsWith('/') ? id : WIX + id.replace(/^https?:\/\/static\.wixstatic\.com\/media\//, '').split('/')[0].replace(/(~mv2)?\.\w+$/, '.webp');
 const sized = (u, w, h) => u.startsWith(WIX) && w <= 640 && h <= 640 && !/\.gif$/i.test(u) && fs.existsSync(path.join(ROOT, u.replace(/^\/assets\/img\/wix\//, 'assets/img/wix/t/'))) ? u.replace(/^\/assets\/img\/wix\/([^/]+)\.\w+$/, WIX + 't/$1.webp') : u;
 // one post's own picture: its cover, else its first large picture (never a video thumbnail)
 const ok = (img, min = 640) => {
