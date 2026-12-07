@@ -79,6 +79,50 @@ window.RICOS = (() => {
     return m && m[1];
   }
 
+  // Nero's own videos (tools/games/youtube-snapshot.json, read 7 Dec 2026). Only these say "Nero's video" and offer
+  // Subscribe: some articles embed trailers or other channels' videos, which get a plain "Watch on YouTube" link.
+  // Add a new upload's id here when an article embeds it.
+  const NERO = new Set(('XrvpAToF1bU 0y9x-zkqc5g njchW5M0wiQ CxjEeeRMcUs pHNcpy_COLs lK5mntitIuk LL49-95DmHU bVgGclL9hKY SB19bctBiFU kwxGNxQyz80 0mja3C5t_4o IYpe1LQksq0 ut9ccsD0U4w _HZTT0lltVc zx3-n_Zjg9E q35eekw2GHk xHSTtEVCK_I 713ih-xxPy0 l_QhLtZUi20 KABGB74TyVw PKOcLHoFMr8 tdds-J3z-30 7-n0tUmuoS0 2ngOZvqlNRs 8eEPOqDnZOI MJ1-ExwfZfo FigJKBomycA vBKQ-kRCGHM KYwtHNjJC6s ZbzcXezYuzM wBNhbiQyslQ SxYi5CtTxR8 _G7aPP6DP-4 7HLZqQ9Kqyg TBimoaAcQ4A Xoj0V3xo0zg kvOw_1QPPkg 7Y1Us0OBfcc zMt2lVjQD3E 21aH0zpbu9I k4XZ60IGvwY 57cew-n0fXk ipiJh-kmIUI AhXurqOMbg8 gGMw2lGfGCM hjjqfJLtgtc 2r1ubC5CMm8 TResp8ZPmOo e8PEsrow_F0 3xrEp679nBs gTxdnr56zI0 8JYGY_HcQi0 OCjdPgqfDWA NRrSHRXC6mc X-HeGh9yfKM T4I9tA7momk 0Qr7imS2218 8w_rAgbE0Kc 14Z-VDvIgas emqeEElK-R0 ZCPNST16MfU 4CJ8iPZE5IY Lcj6XKGoCvY ZuH76GZfw2A TxVK_MiHfTk PCKsqw65Nx8 9aAVDqrc7oo qes3V5TbDz0 zxZGLQLDWCY 39JHIMG5k6o IA5VU-MOJRg PJAePg61KLc zjVZOmhtQKQ SKpAGBs7Apg _8aO9wE7XiM ToV5V8fcTNo nxnYuds26Qs 2K4cewBClbI kLY9BSkSlVw k-2fu2g067M Bnjb-aRnFps XvkkAAvccRE 6OMVxU41Sjk l6qPQviOeAw yIBNMJ0MS3s XDhk76mBODQ NwSvY2EhsIs QGosGee7atc m09BhRl7QZg f6B5CvQP50E 20Qiw42cJow NMOnIGvyJP4 -IA8oE4_s9s UZndjJzuFE0 -pw43LO2xqE bSo7XUHEqhc Q7q-_rLi-Mw Yn_DlujuBeE 9acFZJDnVJo cGh5ftCb0iI KHZ1a6fMPqA vRVLALTvBZ4 TtscBiKmDBo 3OBot60i9dY J_KpeV5-zl0 PjIW8Jfr5bE bbdhIrm1oT8 -286Ih2IeJk D6SX5qjePFs QIzk_0JqtdA Xo6kZOt_5hI R8TmP39WorA HcM4D_c2L_o tmKri4t_Dg4 sLACgc0xgCw mIKkXSvfvRA CXevpw4kxpQ XVRW45lVzMY CuPK4s2sUL4 ghqJm8pN7HY Kc-ckLILqYU BqSZgwZKMVk vJ6C_vXaUlc 23cNg73syKQ').split(' '));
+  const SUBSCRIBE = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
+  // A link out to YouTube, in a new tab; the arrow is decoration
+  function ytLink(href, text, label) {
+    const a = el('a'); a.setAttribute('href', href); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener');
+    if (label) a.setAttribute('aria-label', label);
+    a.append(text);
+    if (/↗$/.test(text)) { a.textContent = text.slice(0, -1); const s = el('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = '↗'; a.append(s) }
+    return a;
+  }
+  // The video player is a light stand-in (the thumbnail and a play button) until the reader presses play: no YouTube
+  // script loads before that, and a page that is drawn twice (frozen HTML, then post.js) still loads no player.
+  // Attributes are set as attributes, so the frozen HTML made in jsdom keeps them. One listener serves every player.
+  function video(id, name) {
+    const box = el('div', 'yt-lite');
+    const img = el('img');
+    img.setAttribute('src', 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+    img.setAttribute('alt', 'Video thumbnail: ' + name);
+    img.setAttribute('width', '480'); img.setAttribute('height', '360');
+    img.setAttribute('loading', 'lazy'); img.setAttribute('decoding', 'async');
+    const play = el('button', 'yt-play'); play.setAttribute('type', 'button');
+    play.setAttribute('aria-label', 'Play video: ' + name); play.dataset.title = name;
+    const icon = el('span', 'yt-icon'); icon.setAttribute('aria-hidden', 'true');
+    play.append(icon);
+    box.append(img, play);
+    return box;
+  }
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const b = e.target && e.target.closest && e.target.closest('.yt-play');
+    const fig = b && b.closest('figure.video'), id = fig && fig.dataset.yt;
+    if (!id || !/^[\w-]{11}$/.test(id)) return;
+    const f = el('iframe');
+    f.setAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0');
+    f.setAttribute('title', b.dataset.title || 'Video');
+    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    f.setAttribute('allowfullscreen', '');
+    b.parentNode.replaceWith(f);
+    fig.classList.add('playing');
+    f.focus();
+  });
+
   // Inline HTML (the playable scenes) runs in the scene box at /embed: a sandboxed iframe with a throwaway origin
   // and no network (embed-host.js). Only the box's own messages are read, and only these few kinds.
   const boxes = new Set();
@@ -156,15 +200,24 @@ window.RICOS = (() => {
         return g.children.length ? g : null;
       }
       case 'VIDEO': {
-        const url = n.videoData && n.videoData.video && n.videoData.video.src && n.videoData.video.src.url;
+        const d = n.videoData || {}, url = d.video && d.video.src && d.video.src.url;
         const fig = el('figure', 'video');
         const id = youtubeId(url);
         if (id) {
-          const f = el('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + id;
-          f.title = 'YouTube video'; f.loading = 'lazy'; f.allowFullscreen = true;
-          f.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-          fig.appendChild(f);
+          // named after the video, else the article (never just "YouTube video")
+          const name = String(d.title || '').trim() || opts.title || 'Video';
+          fig.dataset.yt = id;
+          fig.appendChild(video(id, name));
+          // the line under the player: Nero's own video, or a plain way out to someone else's
+          const line = el('span', 'video-line');
+          const watch = ytLink('https://www.youtube.com/watch?v=' + id, 'Watch on YouTube ↗');
+          if (NERO.has(id)) {
+            fig.dataset.nero = '';
+            line.append("Nero's video · ", watch, ' · ', ytLink(SUBSCRIBE, 'Subscribe', "Subscribe to Nero's channel on YouTube"));
+          } else line.append(watch);
+          const c = caption(n) || el('figcaption');
+          c.appendChild(line); fig.appendChild(c);
+          return fig;
         } else if (safeHref(url)) {
           const a = el('a'); a.href = safeHref(url); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Watch the video'; fig.appendChild(a);
         } else return null;
@@ -230,5 +283,7 @@ window.RICOS = (() => {
     if (tables.length > 1) tables.forEach((t, i) => t.setAttribute('aria-label', 'Table ' + (i + 1)));
     return root;
   }
-  return { render: content => levels(kids(document.createDocumentFragment(), content && content.nodes)), scene };
+  // o.title: the article's title, the name of a video that has none of its own
+  let opts = {};
+  return { render: (content, o) => { opts = o || {}; try { return levels(kids(document.createDocumentFragment(), content && content.nodes)) } finally { opts = {} } }, scene, SUBSCRIBE };
 })();

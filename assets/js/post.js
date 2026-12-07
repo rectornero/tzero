@@ -12,6 +12,8 @@
   // the end of the article. Loaded from here, so the frozen pages in post/ need no new tags.
   const reading = new Promise(ok => {
     if (!document.querySelector('link[href^="/assets/css/reading.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = '/assets/css/reading.css'; document.head.appendChild(l) }
+    // the video player and the end card (post.css); frozen pages made before it existed get it here
+    if (!document.querySelector('link[href^="/assets/css/post.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = '/assets/css/post.css'; document.head.appendChild(l) }
     if (window.TZREAD) return ok(window.TZREAD);
     const s = el('script'); s.src = '/assets/js/reading.js'; s.defer = true;
     s.onload = () => ok(window.TZREAD || null); s.onerror = () => ok(null);
@@ -20,6 +22,8 @@
 
   function fail(msg) {
     if (!status) return; // a frozen page already shows the article
+    // nothing at this address: search engines shouldn't keep it as a page (a soft 404)
+    if (!document.querySelector('meta[name=robots]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m) }
     status.textContent = msg;
     const a = el('a', '', ' Browse all posts →');
     a.href = '/posts';
@@ -101,6 +105,33 @@
     return box;
   }
 
+  // The end card (Nero, 7 Dec 2026): why to subscribe, the button, and the letters. An article that embeds one of
+  // Nero's own videos opens it with "Liked the video?".
+  const SUBSCRIBE = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
+  function subscribeCard(hasVideo) {
+    const box = el('aside', 'post-sub'); box.setAttribute('aria-label', 'Nero on YouTube');
+    const copy = el('p', 'sub-why');
+    if (hasVideo) copy.append(el('b', 'sub-lead', 'Liked the video?'), ' ');
+    copy.append('Nero makes videos about collection games you can enjoy without being owned by the collection.');
+    const btn = el('a', 'btn sub-btn', 'Subscribe on YouTube'); btn.href = SUBSCRIBE; btn.target = '_blank'; btn.rel = 'noopener';
+    const mail = el('p', 'sub-letters'), a = el('a', '', 'Letters from the shore'); a.href = '#letters';
+    mail.append('Rather read it? One letter a month: ', a);
+    box.append(copy, btn, mail);
+    return box;
+  }
+
+  // Draws the article. A video the reader started on the frozen page before it was drawn again stays a player
+  // (it restarts) instead of turning back into its thumbnail.
+  function show(parts) {
+    for (const old of art.querySelectorAll('figure.video.playing[data-yt]')) {
+      for (const p of parts) {
+        const twin = p.querySelector && p.querySelector('figure.video[data-yt="' + old.dataset.yt + '"]:not(.playing)');
+        if (twin) { twin.replaceWith(old); break }
+      }
+    }
+    art.replaceChildren(...parts);
+  }
+
   // A section's id from its words ("#what-old-gen-gacha-did"), so links to a section read well when shared
   const sectionId = (h, i) => {
     const base = h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').split('-').slice(0, 6).join('-') || 's' + (i + 1);
@@ -121,12 +152,27 @@
     const prog = el('div', 'side-progress'), bar = el('i'), pct = el('span', 'meta', '0% read');
     prog.append(bar); box.append(prog, pct);
     const sheet = art.querySelector('.post-sheet');
-    const track = () => {
-      const r = sheet.getBoundingClientRect(), total = r.height - innerHeight * .6;
-      const v = Math.max(0, Math.min(1, (innerHeight * .4 - r.top) / Math.max(1, total)));
-      bar.style.width = (v * 100).toFixed(1) + '%'; pct.textContent = v >= .99 ? 'Finished. Thanks for reading!' : Math.round(v * 100) + '% read';
+    let top = 0, height = 0, shown = false, queued = false, last = '';
+    const measure = () => {
+      shown = prog.getClientRects().length > 0;
+      const r = sheet.getBoundingClientRect(); top = r.top + scrollY; height = r.height;
     };
-    addEventListener('scroll', track, { passive: true }); track();
+    const track = () => {
+      queued = false;
+      if (!shown) return;
+      const total = height - innerHeight * .6;
+      const v = Math.max(0, Math.min(1, (innerHeight * .4 - (top - scrollY)) / Math.max(1, total)));
+      const text = v >= .99 ? 'Finished. Thanks for reading!' : Math.round(v * 100) + '% read';
+      bar.style.width = (v * 100).toFixed(1) + '%'; if (text !== last) pct.textContent = last = text;
+    };
+    const raf = window.requestAnimationFrame ? f => requestAnimationFrame(f) : f => setTimeout(f, 16); // jsdom (freezing) has none
+    const later = () => { if (!queued) { queued = true; raf(track) } };
+    // pictures loading or the window changing size move the sheet: measure again then
+    const remeasure = () => { measure(); later() };
+    addEventListener('resize', remeasure, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(remeasure).observe(sheet);
+    addEventListener('scroll', later, { passive: true });
+    raf(remeasure);
     const copy = el('button', 'side-btn', 'Copy link'); copy.type = 'button';
     copy.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => { copy.textContent = 'Link copied'; setTimeout(() => { copy.textContent = 'Copy link' }, 1800) }) };
     box.append(copy);
@@ -237,9 +283,9 @@
     const sheet = el('div', 'post-sheet page-sheet'), head = el('div', 'post-head'), body = el('div', 'post-body');
     head.append(el('h1', '', post.title));
     if (post.excerpt) head.append(el('p', 'post-dek', post.excerpt));
-    body.appendChild(RICOS.render(post.richContent));
+    body.appendChild(RICOS.render(post.richContent, { title: post.title }));
     sheet.append(head, body); parts.push(sheet);
-    art.replaceChildren(...parts);
+    show(parts);
     art.removeAttribute('aria-busy');
   }
 
@@ -301,7 +347,7 @@
     if (ng && ng.stamp) head.append(stampLine(ng));
     if (ng && ng.series && ng.series.length) head.append(seriesLine(ng));
     const body = el('div', 'post-body');
-    body.appendChild(RICOS.render(post.richContent));
+    body.appendChild(RICOS.render(post.richContent, { title: post.title }));
     // Standfirst from the excerpt, unless the article already opens with the same words
     const ex = (post.excerpt || '').trim();
     const opening = ex.split(/\s+/).slice(0, 4).join(' ');
@@ -321,11 +367,11 @@
     sheet.append(body);
     if (ng && ng.afterword) sheet.append(afterword(ng));
     const end = el('div', 'post-end');
-    end.append(foot, share(post));
+    end.append(foot, subscribeCard(Boolean(body.querySelector('figure.video[data-nero]'))), share(post));
     sheet.append(end);
     linkNextGen(sheet);
     parts.push(sheet);
-    art.replaceChildren(...parts);
+    show(parts);
     art.removeAttribute('aria-busy');
     crumbs(post);
     side(post, body);
