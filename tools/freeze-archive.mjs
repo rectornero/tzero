@@ -80,8 +80,11 @@ if (fs.existsSync(ngFile)) {
 // Sentences that broke off in an old move get a visible marker (tools/cuts.json: slug -> text before the break)
 const cutsFile = path.join(ROOT, 'tools/cuts.json');
 const cuts = fs.existsSync(cutsFile) ? JSON.parse(fs.readFileSync(cutsFile, 'utf8')) : {};
+const isCut = n => !!n?.textData?.decorations?.some(d => d.type === 'CUT');
 function markCuts(node, frags, found) {
   const kids = node.nodes || [];
+  // a run of identical markers (earlier freezes added one each time) shrinks back to one
+  for (let i = kids.length - 1; i > 0; i--) if (isCut(kids[i]) && isCut(kids[i - 1])) kids.splice(i, 1);
   for (let i = 0; i < kids.length; i++) {
     const t = kids[i].textData;
     if (!t) { markCuts(kids[i], frags, found); continue; }
@@ -89,6 +92,7 @@ function markCuts(node, frags, found) {
       const at = t.text.indexOf(f);
       if (at < 0 || found.has(f)) continue;
       found.add(f);
+      if (isCut(kids[i + 1])) continue; // already marked by an earlier freeze (--from-data reads its own output)
       const end = at + f.length, rest = t.text.slice(end);
       const mark = { type: 'TEXT', textData: { text: '[text lost in a move]', decorations: [{ type: 'CUT' }] } };
       const tail = rest.trim() ? [{ ...kids[i], textData: { ...t, text: ' ' + rest.replace(/^\s+/, '') } }] : [];
@@ -183,7 +187,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
   frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
 }
-const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass'];
+const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel'];
 // and the game rooms (drawn by games.js from assets/games.json, one address each)
 try { const G = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/games.json'), 'utf8')); pages.push('/games/single-player', ...Object.keys(G.rooms || {}).sort().map(k => '/games/' + encodeURIComponent(k))) } catch (e) {}
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
