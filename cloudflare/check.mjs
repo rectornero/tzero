@@ -12,7 +12,9 @@ for (const [p, want] of [['/', 'TZERØ: a journal'], ['/studio', 'Artache Creati
   const r = await get(p), t = await r.text();
   ok(r.status === 200 && title(t).includes(want), `${p} ${r.status} "${title(t)}"`);
 }
-for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio']]) {
+const one = fs.readdirSync('post').find(f => f.endsWith('.html')).slice(0, -5);
+for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio'],
+  ['/post/' + encodeURIComponent(one) + '.html', '/post/' + encodeURIComponent(one)], ['/post/' + encodeURIComponent(one) + '/', '/post/' + encodeURIComponent(one)]]) {
   const r = await get(p); ok([301, 302, 308].includes(r.status) && (r.headers.get('location') || '').endsWith(to), `${p} -> ${r.headers.get('location')}`);
 }
 { const r = await get('/some-old-wix-page'), t = await r.text(); ok(r.status === 404 && t.includes("This page isn't here"), '/some-old-wix-page shows the not-here page') }
@@ -25,7 +27,11 @@ for (const f of posts) {
   if (r.status === 200 && t === fs.readFileSync('post/' + f, 'utf8')) same++; else diff.push(slug + ' ' + r.status);
 }
 ok(same === posts.length, `frozen articles identical: ${same} of ${posts.length}${diff.length ? ' (' + diff.slice(0, 5).join(', ') + ')' : ''}`);
-{ const r = await get('/api/site'), j = await r.json().catch(() => null); ok(r.ok && j && 'settings' in j || (j && 'notice' in j), `/api/site ${r.status}; edited articles listed: ${j && j.posts ? Object.keys(j.posts).length : 0}`) }
+{ const r = await get('/api/site'), j = await r.json().catch(() => null); ok(r.ok && j && 'notice' in j && Array.isArray(j.cards), `/api/site ${r.status}; edited articles listed: ${j && j.posts ? j.posts.length : 0}; published from /admin: ${j && j.cards ? j.cards.length : '?'}`) }
+{ // kept in the edge cache 60 s, never in the browser (a *.pages.dev address may not cache: a miss twice is only a note)
+  const a = await get('/api/site/studio'), b = await get('/api/site/studio');
+  ok(a.ok && b.ok && b.headers.get('cache-control') === 'public, max-age=0, must-revalidate', `/api/site/studio edge cache: ${a.headers.get('x-tz-edge')} then ${b.headers.get('x-tz-edge')}`) }
+{ const t = await (await get('/')).text(), m = t.match(/\/assets\/css\/site\.css\?v=([0-9a-f]{10})/); ok(Boolean(m), 'scripts and styles carry a version: ' + (m ? m[0] : 'none')) }
 { const r = await get('/api/votes'), j = await r.json().catch(() => null); ok(r.ok && j && j.counts, `/api/votes ${r.status}; hearts total: ${j && j.counts ? Object.values(j.counts).reduce((a, b) => a + b, 0) : '?'}`) }
 { const r = await get('/api/content'), j = await r.json().catch(() => null); ok(r.ok, `/api/content ${r.status}; published articles: ${j && Array.isArray(j.posts) ? j.posts.length : JSON.stringify(j).slice(0, 80)}`) }
 { const r = await get('/api/auth/login'); ok(r.status === 302 && (r.headers.get('location') || '').includes('client_id=Iv23liAKITdgwIHpJ1L8'), `/api/auth/login ${r.status}`) }
