@@ -38,7 +38,7 @@ def page(path, title, desc, body, cls):
            '<meta name="description" content="' + E(desc) + '">\n'
            '<link rel="canonical" href="https://tzero.live/' + path + '">\n'
            '<meta property="og:title" content="' + E(title) + '">\n<meta property="og:description" content="' + E(desc) + '">\n'
-           '</head><body class="ng-page ' + cls + '">\n' + header + '\n' + body + '\n' + footer + '\n' + scripts +
+           '</head><body class="ng-page ' + cls + '">\n' + header + '\n<main id="main">\n' + body + '\n</main>\n' + footer + '\n' + scripts +
            '\n<script src="/assets/js/nextgen-page.js" defer></script>\n</body></html>\n')
     open(os.path.join(ROOT, path + '.html'), 'w').write(out)
 

@@ -90,7 +90,7 @@
 .ng-step p{margin:0 0 8px;max-width:62ch;line-height:1.55}
 .ng-reads{margin:0;padding-left:18px;font-size:15px}
 .ng-reads a{color:var(--b3);text-decoration:underline;text-underline-offset:3px}
-.ng-reads small{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+.ng-reads small{font-family:var(--mono);font-size:12px;color:var(--soft)}
 
 @media (max-width:700px){
   .ng-hero{padding-block:48px 150px}

@@ -108,7 +108,7 @@
     copy.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => { copy.textContent = 'Link copied'; setTimeout(() => { copy.textContent = 'Copy link' }, 1800) }) };
     box.append(copy);
     left.append(box);
-    const heads = [...body.querySelectorAll('h2')];
+    const heads = [...body.querySelectorAll('h2:not(.hl-3):not(.hl-4)')]; // not the ones raised for heading order (ricos.js)
     if (heads.length > 1) {
       const toc = el('nav', 'side-box toc'); toc.setAttribute('aria-label', 'In this article');
       toc.append(el('span', 'tag', 'In this article'));
@@ -139,7 +139,7 @@
     const face = el('span', 'ache-face'); face.setAttribute('aria-hidden', 'true');
     face.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/><circle cx="12" cy="12" r="2.8"/><circle cx="12.8" cy="11.3" r="1"/></svg>';
     const main = el('div', 'ache-main');
-    main.append(el('span', 'ache-kicker', LEVELS[a.level] || LEVELS.caution), el('h3', '', a.title), el('p', '', a.note));
+    main.append(el('span', 'ache-kicker', LEVELS[a.level] || LEVELS.caution), el('h2', '', a.title), el('p', '', a.note));
     if (a.watch && a.watch.length) {
       const ul = el('ul', 'ache-watch'); ul.setAttribute('aria-label', 'Watch out for');
       a.watch.forEach(w => ul.append(el('li', '', w)));
@@ -173,7 +173,7 @@
     box.setAttribute('aria-label', 'Then and now: a note from Nero, 2026'); box.dataset.say = 'then-now';
     const head = el('div', 'tn-head');
     head.append(el('span', 'tn-kicker', 'Then and now'), el('span', 'tn-when', t.game ? t.game + ' · a note from 2026' : 'A note from 2026'));
-    box.append(head, el('h3', '', t.title), ...para(t.body));
+    box.append(head); if (t.title) box.append(el('h2', '', t.title)); box.append(...para(t.body));
     if (t.meter) {
       const m = el('a', 'tn-meter'); m.href = t.meter.href;
       // the Compass Freedom index (Dec 2026) and its likely range; older frozen notes carry no band
@@ -193,14 +193,14 @@
   function margins(ng, body) {
     for (const m of ng.margins || []) {
       const at = [...body.querySelectorAll('p, li, h2, h3, blockquote')].find(n => n.textContent.includes(m.at));
-      const note = el('aside', 'ng-margin');
+      const note = el('aside', 'ng-margin'); note.setAttribute('role', 'note');
       note.append(el('span', 'ng-margin-tag', '2026 note'), el('p', '', m.note));
       if (at) at.after(note);
     }
   }
   function afterword(ng) {
     const box = el('section', 'ng-after'); box.setAttribute('aria-label', 'Afterword, 2026');
-    box.append(el('span', 'tn-kicker', 'Afterword, 2026'), el('h3', '', ng.afterword.title), ...para(ng.afterword.body), el('p', 'tn-sign', '— Nero'));
+    box.append(el('span', 'tn-kicker', 'Afterword, 2026'), el('h2', '', ng.afterword.title), ...para(ng.afterword.body), el('p', 'tn-sign', '— Nero'));
     return box;
   }
   function seriesLine(ng) {
@@ -249,7 +249,8 @@
       document.head.appendChild(canon);
     }
     const desc = document.querySelector('meta[name=description]');
-    if (desc && post.excerpt) desc.content = post.excerpt;
+    // a frozen page already carries its description (cut to fit search results by freeze-archive.mjs)
+    if (desc && post.excerpt && !document.documentElement.hasAttribute('data-frozen')) desc.content = post.excerpt.length > 160 ? post.excerpt.slice(0, 157).replace(/\s+\S*$/, '') + '…' : post.excerpt;
 
     const parts = [];
     const cov = WIX.cover(post);
