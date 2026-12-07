@@ -1,0 +1,24 @@
+## title
+Perché *pensavo* di aver smesso con i gacha
+## excerpt
+In questo video senza copione condivido pensieri ed emozioni sinceri su una decisione enorme: lasciarmi i gacha alle spalle. Racconto come gestire più giochi insieme, come Honkai Star Rail, Genshin Impact e Sword of Convallaria, stesse consumando la mia vita e le mie risorse. Rendendomi conto dell'impatto negativo sulla mia salute mentale, ho deciso di esplorare altri generi e di concentrarmi su ciò che mi rende davvero felice. Unitevi a me in questo nuovo capitolo, e continuiamo a condividere le nostre esperienze e la nostra passione per i videogiochi.
+## ache.title
+*Pensava* di aver smesso. Provarci conta comunque
+## ache.note
+Senza copione e sincero: destreggiarsi tra Star Rail, Genshin e Sword of Convallaria gli stava divorando la vita e le risorse, e ne sentiva il peso sulla salute mentale. L'asterisco su “pensavo” è onesto, perché smettere spesso richiede più di un tentativo. Questa è la parte coraggiosa. Se ti ci rivedi, non sei in ritardo. Sei perfettamente in tempo.
+## ache.watch.0
+tre gacha contemporaneamente
+## ache.watch.1
+la ricaduta del “pensavo” di aver smesso
+## ache.tip
+Se un tentativo di smettere non ha funzionato, è normale. Riprova, e magari stavolta dillo a qualcuno.
+## ache.lines.0
+tre giochi insieme? per forza era stanco
+## ache.lines.1
+*pensavo*. l'asterisco fa tutto il lavoro
+## ache.lines.2
+provarci conta. sono... un po' orgoglioso. shh
+## ng.series.0.label
+La strada verso il next-gen
+## b3
+<1>In questo video senza copione condivido pensieri ed emozioni sinceri su una decisione enorme: lasciarmi i gacha alle spalle. Racconto come gestire più giochi insieme, come Honkai Star Rail, Genshin Impact e Sword of Convallaria, stesse consumando la mia vita e le mie risorse. Rendendomi conto dell'impatto negativo sulla mia salute mentale, ho deciso di esplorare altri generi e di concentrarmi su ciò che mi rende davvero felice. Unitevi a me in questo nuovo capitolo, e continuiamo a condividere le nostre esperienze e la nostra passione per i videogiochi.</1>

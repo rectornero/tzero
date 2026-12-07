@@ -1,0 +1,36 @@
+## title
+Serie Starter: Tyranitar - Trucchi capricciosi | Pokémon Champions
+## excerpt
+Sono tornato su YouTube per lanciare una nuova serie su Pokémon Champions dedicata a squadre starter facili da costruire. La prima squadra parte da Tyranitar e dai suoi compagni predefiniti: Whimsicott, Sylveon, Aggron, Drampa e Arcanine.
+## ache.title
+Squadre starter! E una sconfitta che si prende tutta. Bravo
+## ache.note
+Nero torna con squadre starter facili da costruire: Tyranitar con il subdolo Distorsione di Whimsicott, Sylveon e Drampa. Mostra perfino una sconfitta e il suo errore con Falselacrime. Le classificate possono comunque trascinarti in “solo un’altra partita” e nella caccia a miglioramenti come Mega Scrafty. Tienilo un gioco.
+## ache.watch.0
+i loop di “un’altra partita classificata”
+## ache.watch.1
+liste di miglioramenti che non finiscono mai
+## ache.tip
+Decidi un numero di partite prima di iniziare, e fermati lì che tu vinca o perda.
+## ache.lines.0
+perdere contro Inversione è un rito di passaggio
+## ache.lines.1
+le squadre starter bastano
+## ache.lines.2
+...sta migliorando. non diteglielo
+## ng.then.title
+Un modo diverso di collezionare
+## ng.then.body
+Pokémon Champions non è un gacha classico, e mi è piaciuto per questo. Il reclutamento a tempo e i biglietti limitati mi facevano comunque controllare il gioco più spesso di quanto volessi.\n\nÈ una piccola cosa, e facile da cambiare: timer che aspettano te invece del contrario.
+## ng.stamp.label
+Scritto a giugno 2026
+## b2
+Sono tornato su YouTube per lanciare una nuova serie su Pokémon Champions dedicata a squadre starter facili da costruire. La prima squadra parte da Tyranitar e dai suoi compagni predefiniti: Whimsicott, Sylveon, Aggron, Drampa e Arcanine.
+## b3
+Comincio spiegando come funziona il sistema delle "squadre starter", poi entro in uno dei trucchi più grandi della squadra: una strategia Distorsione con Whimsicott che molti avversari scambiano per il molto più comune Ventoincoda. Parlo anche delle opzioni di supporto di Whimsicott, tra cui Ripeti, Falselacrime e Memento, e di come ognuna può aiutare il resto della squadra.
+## b4
+Poi analizzo le principali minacce offensive della squadra. Il Granvoce potenziato da Pellefolletto di Sylveon è una delle condizioni di vittoria principali, mentre il suo potentissimo Iper Raggio può assicurare KO decisivi. Drampa è un altro grande dispensatore di danni, che con Mega Calmamente diventa un pericoloso sweeper di Granvoce.
+## b5
+Poi gioco due lotte classificate per mostrare la squadra in azione. La prima è una vittoria in cui il ritmo di Distorsione e i danni ad area mi portano fino in fondo. La seconda è una sconfitta che mette in luce sia i miei errori, come usare Falselacrime contro un Pokémon con Inversione, sia alcune debolezze della squadra contro avversari più forti e contro chi temporeggia con Protezione.
+## b6
+Per chiudere, parlo dei difetti più grandi della squadra, soprattutto la vulnerabilità ai Pokémon di tipo Lotta e Terra. Suggerisco che Aggron o Arcanine siano i membri più sostituibili ed esploro possibili miglioramenti, tra cui Farigiraf e Mega Scrafty.

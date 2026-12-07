@@ -1,0 +1,26 @@
+## title
+Gemme, licenze e pass: i conti che ho fatto | Pokémon Unite
+## excerpt
+In questo video approfondisco le meccaniche gacha di Pokémon Unite e come gestire bene le tue risorse, che tu giochi gratis o spenda. Partendo dal commento di uno spettatore, parlo dell’importanza di capire probabilità e finanze nel gioco e propongo una guida completa con tabelle e calcoli per aiutarti a decidere in modo informato. Scopri...
+## ache.title
+Fogli di calcolo per le gemme. Molto Nero. Molto meticoloso
+## ache.note
+Tabelle e calcoli su come spendere le gemme di Unite: licenze, pass, skin, potenziamenti degli scrigni. I conti sono un lavoro onesto, e mostrano quanto lo shop rendesse difficile vedere un prezzo semplice. Gli shop migliori non hanno bisogno di un foglio di calcolo. Quelli next-gen mettono il prezzo sulla scatola.
+## ache.watch.0
+tabelle di probabilità che giustificano la spesa
+## ache.watch.1
+potenziamenti degli scrigni definiti “ottimali”
+## ache.watch.2
+quando “investire” nel Battle Pass
+## ache.tip
+Prima di ogni acquisto chiediti: lo vorrei ancora se nessuna tabella mi dicesse che è un affare?
+## ache.lines.0
+i fogli di calcolo non lo rendono un budget, Nero
+## ache.lines.1
+“investire” in un battle pass. certo
+## ache.lines.2
+la gemma più economica: quella che non hai comprato
+## ng.margins.0.note
+Il prezzo migliore è quello che si legge senza un foglio di calcolo. Saltare un acquisto è sempre un risultato valido dei conti.
+## b3
+<1>In questo video approfondisco le meccaniche gacha di Pokémon Unite e come gestire bene le tue risorse, che tu giochi gratis o spenda. Partendo dal commento di uno spettatore, parlo dell’importanza di capire probabilità e finanze nel gioco e propongo una guida completa con tabelle e calcoli per aiutarti a decidere in modo informato. Scopri le diverse valute, come monete e gemme, come ottenerle e i modi migliori per usarle in licenze, battle pass e skin. Condividerò anche strategie convenienti per spendere le gemme nel sistema gacha, compresi i potenziamenti ottimali degli scrigni e quando conviene investire nel Battle Pass. Restate sintonizzati per altre guide dettagliate e scrivetemi pure per qualsiasi domanda!</1>

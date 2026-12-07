@@ -1,0 +1,30 @@
+## title
+Una serata di estrazioni per Edda | Sword of Convallaria
+## excerpt
+Seguimi in questa intensa sessione di gacha in cui do tutto per Edda! Adoro il suo design a tema fantasy e le sue forti abilità di supporto. Guarda come affronto le mie estrazioni e condivido le mie reazioni lungo la strada. La mia perseveranza verrà ripagata? Resta sintonizzato per scoprirlo!
+## ache.title
+All in per Edda. L’uomo aveva un sogno
+## ache.note
+Un’intera sessione di estrazioni del Nero di allora che dà tutto per Edda. Guardare le estrazioni è davvero emozionante: la fortuna di un altro sembra una tua possibilità. Il limite qui è il design, non la forza di volontà: la fortuna non si cura di quanto la desideri. Una versione next-gen ti lascerebbe guadagnare il personaggio a cui tieni.
+## ache.watch.0
+“all in” come intrattenimento
+## ache.watch.1
+la perseveranza presentata come una virtù
+## ache.watch.2
+video di estrazioni che te ne fanno venire voglia
+## ache.tip
+Se un video di estrazioni ti fa venire voglia di estrarre, goditi lo spettacolo, poi concediti dieci minuti prima di decidere qualsiasi cosa.
+## ache.lines.0
+all in. cosa resta dopo l’all in?
+## ache.lines.1
+la perseveranza è per le maratone, non per i banner
+## ache.lines.2
+guardare qualcuno che estrae è sempre il loop
+## ng.then.title
+Tattiche che ho amato, su un motore classico
+## ng.then.body
+Sword of Convallaria aveva tutto ciò che amo: tattica, una colonna sonora di Sakimoto, personaggi con vera profondità. Ho scritto guide iniziali, una guida al reroll, e una sera sono andato all in per Edda.\n\nSotto c’era un gacha classico, con unità limitate, offerte a strati e copie che aggiungono potenza. Un GdR tattico così ponderato merita uno shop chiaro come la sua griglia. È la versione a cui mi piacerebbe tornare a giocare.
+## ng.margins.0.note
+Oggi direi: ama un personaggio quanto vuoi, e fissa il budget prima delle estrazioni, non durante.
+## b3
+<1>Seguimi in questa intensa sessione di gacha in cui do tutto per Edda! Adoro il suo design a tema fantasy e le sue forti abilità di supporto. Guarda come affronto le mie estrazioni e condivido le mie reazioni lungo la strada. La mia perseveranza verrà ripagata? Resta sintonizzato per scoprirlo! </1>

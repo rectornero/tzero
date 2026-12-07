@@ -1,0 +1,74 @@
+## title
+Lo stato del gioco nel 2026 | Aether Gazer
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Aether Gazer a novembre 2026. Indice di Libertà della Bussola: 51/100 (probabile 43–55), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Aether Gazer su TZERØ</4>
+## b2
+<1>Gli aggiornamenti dei contenuti finiscono a dicembre 2026: questo è uno sguardo d’addio.</1>
+## b3.alt
+Una città futuristica al neon di notte, con enormi forme di macchine mitiche nel cielo
+## b4
+In breve
+## b5
+Aether Gazer non chiude, ma ha smesso di crescere. Il team globale ha annunciato che <1>la versione 5.2, del 1° dicembre 2026, è l’ultimo aggiornamento dei contenuti</1> [1][2]. Ricariche e registrazione di nuovi account sono state disattivate su tutte le piattaforme il 24 novembre 2026 [1][4]. Dopo, i server restano online in quella che lo sviluppatore chiama una modalità di servizio a lungo termine, un "Companion Server", per ora previsto fino a settembre 2031 [2][3].
+## b6
+Se hai giocato nel 2023 o nel 2024 e poi ti sei allontanato, questa è la cosa più importante da sapere: il tuo account c’è ancora, puoi ancora accedere, e niente di ciò che possiedi sparisce il 1° dicembre.
+## b9
+Prima è cambiato il business dietro il gioco. The Gacha Build riporta che il ramo di Hong Kong di Yostar ha smesso di pubblicare la versione globale il 21 aprile 2025, con gli account spostati su account YOUNGS, e che l’operatore ora risulta Hong Kong Yongshi Network Technology [3]. Non siamo riusciti a confermare la data del passaggio da una seconda fonte, e alcune testate citano ancora Yostar.
+## b11
+La versione cinese è arrivata alla fine per prima. Ha pubblicato il suo ultimo aggiornamento dei contenuti, anche lì la versione 5.2, il 23 luglio 2026, ed è passata a un <1>companion server</1> chiamato "With You" il 17 settembre 2026 [6][7]. La versione globale segue lo stesso percorso circa quattro mesi dopo.
+## b12
+Per la fine globale, lo sviluppatore ha presentato un piano chiaro. I giocatori che accedono dopo l’aggiornamento del 1° dicembre ricevono un <1>regalo d’addio</1>: 90 Precise Scan Voucher, il personaggio Shinou-The Unawakened, un Ring of Oath e 168 Outfit Voucher [1][4]. Con la 5.2 c’è l’evento "Choice Moment", e un aggiornamento successivo, "By Your Side", regolerà il gameplay degli eventi, le rotazioni degli Scan e le entrate di risorse perché il gioco funzioni senza nuove uscite [1]. Un articolo data quell’aggiornamento al 29 dicembre 2026 [4]; il post ufficiale che abbiamo visto non indica date. La valuta a pagamento non usata, gli Shifting Flowers acquistati dalla open beta, <2>può essere rimborsata</2>: il portale dei rimborsi dovrebbe essere aperto dal 14 dicembre 2026 al 14 gennaio 2027, per i saldi registrati l’8 dicembre [1][4].
+## b14
+Sulla Bussola di TZERØ Aether Gazer ottiene 51 su 100, probabilmente tra 43 e 55, perché la maggior parte dei numeri del gacha viene da guide della community e non si è potuta verificare sul negozio attivo.
+## b15
+Il modo in cui sta finendo è la parte più forte. Fermare le ricariche una settimana prima dell’ultimo aggiornamento, rimborsare la valuta a pagamento non spesa e mantenere il gioco giocabile per anni è raro in questo genere. Per questo ottiene 4 in <1>Controllo del giocatore e ritorno</1> e 3 in <2>Tutele</2>. AUTOMATON riporta che l’obiettivo dichiarato del team è preservare l’esperienza di gioco a lungo termine [8].
+## b16.0
+Fermare le ricariche una settimana prima dell’ultimo aggiornamento, rimborsare la valuta a pagamento non spesa e mantenere il gioco giocabile per anni è raro in questo genere.
+## b17
+Le entrate gratuite erano generose finché il gioco era attivo. Una stima della community del 2024 indicava per un giocatore occasionale circa 10.000 Shifted Stars al mese di entrate gratuite, più o meno un pity completo di Precise Scan [12]. Insieme all’Anchored Precise Scan, che garantisce il personaggio in evidenza a 90 scan, un giocatore gratuito poteva aspettarsi un personaggio in evidenza in circa un mese e mezzo. Questo vale un 4 in <1>Percorso gratuito</1>.
+## b18
+Visto che non verranno aggiunti nuovi personaggi, <1>Power creep e pressione del meta</1> (3 su 5) si ferma dov’è. Una guida del 2026 osserva che la maggior parte dei vecchi Modifier di rango S ha ancora un posto nei primi completamenti o nelle squadre elementali [9].
+## b19
+Dove limitava ancora i giocatori
+## b20
+Finché il negozio era aperto, i personaggi arrivavano solo dagli Scan, il suo gacha, il che mette la <1>Casualità a pagamento</1> alla norma classica di 2. Sul percorso standard con personaggio in evidenza, il Precise Scan, un rango S era garantito entro 70 scan con il 50% di probabilità che fosse quello in evidenza, quindi il caso peggiore arrivava a 140 [10][11]. Le fonti non concordano sui banner più recenti: una guida del 2026 parla di un pity a 90 scan con probabilità 55/45 [9]. Questa incoerenza, e la mancanza di un contatore del pity confermato nel gioco, tiene <2>Probabilità e pity, alla luce del sole</2> a 3.
+## b21
+Non siamo riusciti a confermare il prezzo esatto di uno scan. Usando il listino di un rivenditore (6.000 Shifting Flowers per 89,99 dollari) e una stima di 150 Shifted Stars per scan, un personaggio in evidenza costava in media circa 108 dollari con il banner Anchored e circa 202 nel caso peggiore [9][12]. Vale un 3 in <1>Costo di un personaggio desiderato</1>, meglio di molti concorrenti, ma la cifra è una stima.
+## b23
+La data del 2031 del Companion Server è un piano, non una promessa. Lo sviluppatore dice che rivaluterà la situazione intorno a marzo 2031 [3]. In <1>Nessun orologio su ciò che ami</1> il gioco ottiene 3: i contenuti restano, ma non c’è una versione offline né una data garantita, quindi il diritto di tornare dipende ancora da un server.
+## b25
+Accedi dopo il 1° dicembre per riscattare il regalo d’addio e, se hai ancora Shifting Flowers non spesi, controlla l’avviso nel gioco per la finestra dei rimborsi tra dicembre e gennaio [1][4]. Non puoi più comprare niente, quindi d’ora in poi tutto si guadagna giocando. Non arriveranno nuovi contenuti, ma le modifiche di "By Your Side" servono a far continuare eventi e risorse per chi resta [1].
+## b26
+Aether Gazer dimostra che un gacha può finire senza portarsi via il tempo dei giocatori. I limiti che restano sono quelli che aveva da attivo, casualità a pagamento e un caso peggiore lungo, più la domanda aperta su cosa succederà dopo il 2031. Una build offline scaricabile sarebbe l’unico passo che trasforma un addio pianificato in uno permanente.
+## b27.0
+Una build offline scaricabile sarebbe l’unico passo che trasforma un addio pianificato in uno permanente.
+## b29.0.0
+<1>Aether Gazer Global Version: End of Content Updates Announcement</1>, Aether Gazer (account X ufficiale), 2026
+## b29.1.0
+<1>Aether Gazer Global updates end in December, Companion Server planned through 2031</1>, Noisy Pixel, 2026
+## b29.2.0
+<1>Aether Gazer Global stops updating December 1: the Companion Server is planned until September 2031, not guaranteed</1>, The Gacha Build, 2026
+## b29.3.0
+<1>Aether Gazer Global ends content updates on December 1, transitions to long-term service</1>, Enduins, 2026
+## b29.4.0
+<1>Aether Gazer announces end of content updates in December 2026, but the game isn't shutting down</1>, GamingonPhone, 2026
+## b29.5.0
+<1>Aether Gazer CN version to stop receiving updates after Version 5.2; companion server planned for September 2026</1>, GamingonPhone, 2026-07
+## b29.6.0
+<1>Aether Gazer CN version to stop receiving updates after Version 5.2</1>, GameFAQs, 2026-07
+## b29.7.0
+<1>Developers of live service anime RPG Aether Gazer announce plans to preserve the game in playable state following end of services</1>, AUTOMATON, 2026
+## b29.8.0
+<1>Aether Gazer Beginners Guide (2026): Modifiers, Gacha Math and Team Systems Explained</1>, Driffle (rivenditore di chiavi), 2026
+## b29.9.0
+<1>Beginners guide 2025, part 1</1>, r/AetherGazer (Reddit), 2025-04-27
+## b29.10.0
+<1>Aether Gazer beginner's guide</1>, Android Police
+## b29.11.0
+<1>Monthly resources guide thread</1>, r/AetherGazer (Reddit), 2024-03-10
+## b29.12.0
+<1>Weekly questions megathread (consigli sulla conversione degli Shifting Flowers)</1>, r/AetherGazer (Reddit), 2024-09-02
+## b29.13.0
+<1>Aether Gazer FAQ</1>, Coda (FAQ della community)
+## b29.14.0
+<1>Aether Gazer tier list July 2025</1>, GuruGamer, 2025-07

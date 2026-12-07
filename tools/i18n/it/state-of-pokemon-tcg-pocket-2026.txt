@@ -1,0 +1,86 @@
+## title
+Lo stato del gioco nel 2026 | Pokémon TCG Pocket
+## excerpt
+Pokémon TCG Pocket ha compiuto due anni a fine ottobre 2026. È ancora uno dei giochi di carte più giocati su telefono: Sensor Tower contava più di 100 milioni di download a fine febbraio 2026.
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Pokémon TCG Pocket a novembre 2026. Indice di Libertà della Bussola: 57/100 (probabile 50–64), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Pokémon TCG Pocket su TZERØ</4>
+## b2.alt
+Mani che tengono un telefono sopra il tavolino di un bar mentre una bustina si apre in un’esplosione di luce
+## b3
+Pokémon TCG Pocket ha compiuto due anni a fine ottobre 2026. È ancora uno dei giochi di carte più giocati su telefono: Sensor Tower contava più di 100 milioni di download a fine febbraio 2026 [14]. Se aprivi bustine ogni giorno nel primo inverno e poi ti sei allontanato, il gioco a cui torni è più calmo, un po’ più generoso in certi punti, e costruito attorno alla stessa idea di base: aprire bustine, collezionare carte, costruire piccoli mazzi da 20 carte.
+## b6
+Il cambiamento più grande del 2025 sono stati gli scambi. Al lancio, scambiare richiedeva i Trade Token, che si ottenevano rinunciando a carte già possedute. Ai giocatori non piaceva, e il team <1>ha eliminato i Trade Token nel 2025</1>. Gli scambi delle carte più rare (tre e quattro diamanti, e una stella) ora costano Shinedust, una valuta che si guadagna giocando, e i vecchi token sono stati convertiti [6][7]. Insieme è arrivata una lista dei desideri.
+## b8
+Nel 2025 sono arrivate anche le Lotte classificate, e le loro ricompense sono emblemi e altri oggetti estetici, non carte più forti [16].
+## b9
+A ottobre 2026 i produttori hanno pubblicato una lettera che dà il tono alla "Serie C". I nuovi set arriveranno <1>circa ogni sei settimane invece che ogni quattro</1>. <2>I mazzi a noleggio non hanno più un limite d’uso</2>, e un archivio di Mazzi della community mostra cosa giocano gli altri. Alcune carte immersive ora si possono ottenere dalle missioni, e una bustina speciale gratuita First Partners si può aprire una volta a settimana [8]. Una cosa che molti giocatori chiedevano non è successa: <3>i Pack Points sono ancora legati a ciascun set</3>, non condivisi in tutto il gioco [9].
+## b10
+Il primo set della Serie C, Dual Fusion, è uscito il 29 ottobre 2026 con le prime carte a doppio tipo, come un Mega Mewtwo X ex Psico e Lotta [10]. Gli eventi dell’anniversario durano fino a metà dicembre, compresa una ristampa di vecchie carte promo [19].
+## b11
+La spesa si è raffreddata dopo il primo anno. AppMagic stimava i ricavi del primo anno a circa 1,3 miliardi di dollari [18]; un dato successivo di AppMagic indica 975,2 milioni netti in due anni [15]. Le società contano in modo diverso, quindi prendeteli come segnali approssimativi.
+## b13
+Sulla nostra Bussola, Pocket ottiene 57 su 100, probabilmente tra 50 e 64. I suoi punti di forza sono reali.
+## b14
+<1>Probabilità e pity, alla luce del sole.</1> Le probabilità sono mostrate nel gioco, e i Pack Points danno a ogni carta un tetto noto. Ogni bustina aperta dà 5 punti. Una carta ex a quattro diamanti costa 500 punti, quindi non ti servono mai più di 100 bustine di quel set per sceglierne una; una Rarità Corona costa 2.500 punti [3][4]. È la parte più chiara del design: casualità con una fine netta e visibile.
+## b15.0
+Le probabilità sono mostrate nel gioco, e i Pack Points danno a ogni carta un tetto noto.
+## b16
+<1>Percorso gratuito.</1> Una bustina gratuita si ricarica ogni 12 ore, quindi due al giorno, e missioni, eventi e la bustina settimanale First Partners ne aggiungono altre [1][8]. Stimiamo 80-100 bustine gratuite al mese. Basta a completare un playset da due copie di una nuova carta ex in circa due mesi o due mesi e mezzo senza pagare, anche nel caso peggiore.
+## b17
+<1>Nessun orologio su ciò che ami.</1> I vecchi set restano nell’elenco delle bustine, e i punti accumulati per loro mantengono il valore. Le carte promo sono a tempo, ma ora gli eventi di ristampa le riportano [19].
+## b18
+<1>Controllo del giocatore e ritorno.</1> Niente di ciò che possiedi va perso mentre sei via, e i mazzi a noleggio illimitati ti permettono di giocare i mazzi migliori del momento fin dalla prima sera del tuo ritorno [8].
+## b20
+La <1>Casualità a pagamento</1> è la lacuna principale. Il Poké Gold, la valuta a pagamento, si spende soprattutto in bustine a 6 Poké Gold l’una [1], e ogni bustina è casuale. Alcuni bundle estetici si possono comprare direttamente [20], e nel 2025 una carta Mewtwo shiny è stata venduta dentro un bundle da circa 23 $ [17], ma il ciclo di pagamento principale resta casuale.
+## b21
+<1>Costo di una carta desiderata.</1> Leggiamo questo criterio come "un playset completo della carta chiave di un nuovo mazzo del meta", visto che Pocket non ha personaggi da pullare. I mazzi ammettono due copie di una carta. Al miglior bundle normale che abbiamo trovato, circa 0,87 $ a bustina, due copie di una ex chiave costano al massimo 200 bustine, circa 174 $, e in media circa 120-130 bustine [2][3]. Un mazzo di solito richiede due carte del genere, quindi il suo nucleo può arrivare a circa 348 $ nel caso peggiore. Una Rarità Corona da inseguire arriva al massimo a 500 bustine, circa 435 $, e quel tetto è il prezzo realistico, perché la probabilità casuale è molto più bassa [3][4]. Visto che i punti sono bloccati su un set, i punti accumulati non aiutano con il successivo.
+## b23
+<1>Obbligo quotidiano.</1> La stamina delle bustine ne contiene solo due. Se non le apri entro un giorno, la bustina gratuita va sprecata [1]. Le clessidre si possono conservare, il che aiuta, ma il ritmo chiede comunque una visita al giorno, idealmente due.
+## b24
+<1>Power creep e pressione del meta.</1> I nuovi set rimodellano spesso il meta. Il passaggio a set ogni sei settimane rallenta questo processo, e le ricompense delle classificate sono estetiche, il che mantiene la pressione moderata [8][16].
+## b25
+<1>Tutele.</1> Pocket non è uscito in Belgio né nei Paesi Bassi per le loro regole sulle loot box [12], e da giugno 2026 in Europa ha una classificazione PEGI 16 perché vende oggetti casuali a pagamento [13]. Non abbiamo trovato un limite di spesa mensile nel gioco.
+## b27
+La tua collezione, i Pack Points e i vecchi set sono tutti dove li hai lasciati. Gli scambi sono più semplici di come li ricordi e funzionano con lo Shinedust, non con i Trade Token [6]. I mazzi a noleggio ti fanno provare il meta attuale prima ancora di aprire una bustina [8]. I nuovi set ora arrivano più lentamente, circa ogni sei settimane, quindi il gioco chiede un po’ meno del tuo tempo di prima. Le bustine gratuite restano il cuore dell’esperienza; i limiti che restano sono le bustine a pagamento casuali e il piccolo tetto di stamina, entrambi allentabili da un aggiornamento futuro senza cambiare ciò che rende divertente aprire una bustina.
+## b28.0
+Le bustine gratuite restano il cuore dell’esperienza.
+## b30.0.0
+<1>What to Get with Poke Gold in Pokemon TCG Pocket</1>, Game Rant
+## b30.1.0
+<1>Poke Gold Farming Guide (bundle table)</1>, Game8
+## b30.2.0
+<1>Pack Points Guide</1>, 20cards
+## b30.3.0
+<1>Pull rates and rarity tables</1>, Game8
+## b30.4.0
+<1>All Pokemon TCG Pocket currencies, microtransactions and how to get them</1>, GamesRadar+
+## b30.5.0
+<1>Pokémon TCG Pocket update to remove Trade Tokens following player feedback</1>, Nintendo Life, 2025-03
+## b30.6.0
+<1>Pokémon TCG Pocket reverses a controversial feature</1>, Pocket Tactics, 2025
+## b30.7.0
+<1>Oct 2026 Producer Letter: 6-week release cycle, new mission rewards, new battle events</1>, Bulbagarden forums (relaying the official letter), 2026-10
+## b30.8.0
+<1>Pokemon TCG Pocket's Wholesale Changes Don't Include Universal Pack Points</1>, TheGamer, 2026-10
+## b30.9.0
+<1>Dual-type Cards to Debut in Pokémon TCG Pocket with new Dual Fusion Expansion</1>, The Pokémon Company International via Games Press, 2026-10
+## b30.10.0
+<1>Poké Gold sale deals November 2026</1>, Pokemon-Zone, 2026-11
+## b30.11.0
+<1>Pokémon TCG Pocket, gacha and loot boxes</1>, Kotaku, 2024-11
+## b30.12.0
+<1>Games with loot boxes receive updated PEGI 16 rating for paid random items</1>, PocketGamer.biz, 2026
+## b30.13.0
+<1>Pokémon TCG Pocket surpasses 100 million downloads</1>, Sensor Tower, 2026-02
+## b30.14.0
+<1>Pokémon Trading Card Game Pocket celebrates second anniversary</1>, PocketGamer.biz (AppMagic data), 2026-10
+## b30.15.0
+<1>Pokémon TCG Pocket is finally getting ranked matches</1>, GamesRadar+, 2025
+## b30.16.0
+<1>Pokémon TCG Pocket locks a new shiny Mewtwo card behind a $23 premium currency bundle</1>, Video Games Chronicle, 2025
+## b30.17.0
+<1>Pokémon TCG Pocket surpasses Pokémon Go with $1.3B (AppMagic)</1>, Outlook Respawn, 2025
+## b30.18.0
+<1>Various events for Pokémon TCG Pocket's second anniversary celebration now underway</1>, Bulbagarden forums, 2026-10
+## b30.19.0
+<1>Shop (TCG Pocket)</1>, Bulbapedia

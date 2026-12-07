@@ -1,0 +1,32 @@
+## title
+Analisi dei ricavi gacha di Sensor Tower: settembre 2024
+## excerpt
+In questo video esploro l’ultima analisi di mercato di Sensor Tower sui giochi gacha, confrontando gli incassi di settembre e agosto 2024. Honkai: Star Rail guida la classifica con forti guadagni, mentre Love and Deep Space sorprende conquistando il mercato cinese. Da segnalare anche Genshin Impact e Zenless Zone Zero, entrambi in buona forma. Giochi come Wuthering Waves e...
+## ache.title
+Grafici dei ricavi, letti come risultati di calcio
+## ache.note
+Nero legge i numeri di Sensor Tower come risultati sportivi: Star Rail in testa a settembre, Love and Deep Space in crescita, Wuthering Waves e Solo Leveling in calo. Ogni “guadagno” su quel grafico è spesa dei giocatori, e un “calo” spesso significa che uno studio spinge di più per riconquistarla. Tifare per i ricavi è tifare per il contatore, non per i giocatori.
+## ache.watch.0
+ricavi acclamati come uno sport
+## ache.watch.1
+“cali” che portano vendite più aggressive
+## ache.watch.2
+il valore di un gioco misurato in incassi
+## ache.tip
+Giudica un gioco da come ti senti dopo averci giocato, non da quanto ha guadagnato il mese scorso.
+## ache.lines.0
+ogni barra di quel grafico erano i soldi di qualcuno
+## ache.lines.1
+chi incassa di più non è il gioco migliore
+## ache.lines.2
+io classifico i giochi in base ai pisolini concessi
+## ng.then.body
+[object Object]
+## ng.afterword.title
+Leggere i grafici dei ricavi in un altro modo
+## ng.afterword.body
+Nel 2024 leggevo le tabelle dei ricavi come classifiche di campionato. Sono ancora utili: mostrano quali design fanno soldi, e quanta parte di quei soldi arriva da pochi giocatori.\n\nLa domanda che oggi farei allo stesso grafico è diversa: quante persone hanno giocato felici, e quante hanno pagato meno di quanto temessero? È quel numero che il gacha di nuova generazione vuole far crescere.
+## ng.series.0.label
+Studi di design
+## b3
+<1>In questo video esploro l’ultima analisi di mercato di Sensor Tower sui giochi gacha, confrontando gli incassi di settembre e agosto 2024. Honkai: Star Rail guida la classifica con forti guadagni, mentre Love and Deep Space sorprende conquistando il mercato cinese. Da segnalare anche Genshin Impact e Zenless Zone Zero, entrambi in buona forma. Giochi come Wuthering Waves e Solo Leveling: Arise invece calano, mentre Sword of Convallaria e Hatsune Miku Colorful Stage sono in difficoltà. Unisciti a me, Nero Atlas, per discutere queste tendenze e riflessioni sul panorama dei giochi gacha.</1>

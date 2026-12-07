@@ -1,0 +1,88 @@
+## title
+Cinquecento decisioni: come si decide Starchasers
+## excerpt
+Starchasers ha raggiunto la sua 500ª decisione: cinquecento carte, ognuna una domanda scritta dagli uffici dello studio e risolta da Nero. Come funziona il mazzo, di cosa parlava la numero 500 (senza spoiler), e una carta a cui rispondere tu.
+## b0
+<1>STARCHASERS  ·  NOTE DALLO STUDIO  ·  DECISIONE 500</1>
+## b1
+<1>Cinquecento volte, una carta è arrivata sulla scrivania di Nero con una domanda su Contrary Quest: Starchasers. Cinquecento volte, lui ha risposto. Ecco come funziona il mazzo, e perché la numero 500 merita una piccola festa.</1>
+## b2.alt
+Una città del futuro pacifica ed elegante all’alba, senza personaggi.
+## b3
+✦  Un mazzo di domande
+## b4
+<1>Starchasers</1> nasce in un progetto tutto suo, gestito come uno studio: c’è un ufficio per ogni parte del gioco (menu, combattimento, esplorazione, la forgia, l’economia, la modalità roguelite, arte, musica, storia e uscite). Gli uffici costruiscono. E quando arrivano a qualcosa che solo Nero può decidere, non tirano a indovinare. Scrivono una carta.
+## b5
+Ogni carta ha un numero, una domanda e da due a quattro risposte, ognuna con una riga su cosa cambierebbe. L’ufficio segna la risposta che consiglia e spiega perché. E ogni carta finisce allo stesso modo, con <1>La mia risposta</1>: una riga dove Nero può scrivere qualcosa a cui nessuno sulla carta aveva pensato. Poi sceglie una risposta oppure rimanda la carta a una tappa ("prima dell’uscita dell’Episodio 4").
+## b6.alt
+Emblema di Contrary Quest: Starchasers
+## b6.0
+L’emblema dell’astronave Contrary, casa dell’equipaggio e dell’intero studio.
+## b7
+✦  Numero 500
+## b8
+La carta D500 è arrivata dall’ufficio storia. Chiedeva come dovessero essere le missioni secondarie in un luogo che l’equipaggio visita presto. Il mazzo consigliava una sola missione, come assaggio.
+## b9
+Nero ha scritto la sua risposta: diverse missioni, ognuna in un’ambientazione diversa, e tutte con un solo compito, cioè mostrare un mondo pacifico, elegante e felice, d’avanguardia in ogni angolo, in tutta la sua bellezza.
+## b10
+Non diremo altro. Lo vedrai quando ci arriverai.
+## b11.block.lines.0
+cinquecento. le ho contate. due volte.
+## b11.block.lines.1
+un’utopia? va bene. porto la crema solare.
+## b11.block.scope
+part
+## b11.block.show
+hidden
+## b12
+✦  Piccole scelte, fatte da un umano
+## b13
+La maggior parte delle carte è piccola, ed è proprio questo il punto. Alcune, pubbliche da un po’, mostrano la varietà:
+## b14.0.0
+Una build di prova della prima città sembrava fatta di ritagli di carta. La carta chiedeva cosa tenere: Nero ha tenuto i personaggi e ha rimandato le mappe al tavolo da disegno.
+## b14.1.0
+L’intero equipaggio viene <1>ridisegnato da zero</1>, così che il cast possa essere completamente dello studio.
+## b14.2.0
+La stessa carta ha riportato in piano le altre mappe, tranne una: lo stage 2.5D di Grid Break è rimasto, perché, con le parole di Nero, "quelli sono divertenti."
+## b15
+Quindi, di quale delle 500 Nero è più orgoglioso? Non ha voluto sceglierne una:
+## b16.0
+Di tutte: sono le piccole specifiche di cui è fatto un sogno. Ognuna conta: fa incontrare un sogno umano con dei sistemi in modo elegante, produttivo e significativo.
+## b17.alt
+L’astronave Contrary sotto il titolo di Starchasers
+## b17.0
+La Contrary, la nave che tutte e cinquecento le risposte stanno costruendo.
+## b18
+✦  With AI. For People.
+## b19
+Gli uffici scrivono il codice, abbozzano le scene e sistemano i calcoli. Il sogno resta di Nero, una risposta alla volta. È questo che significa in pratica il motto di TZERØ, e 500 carte sono il suo aspetto dopo qualche settimana.
+## b20
+Cosa viene dopo? Altre domande, dice:
+## b21.0
+Mi farò ancora più domande: sono le domande che mi aiutano a sognare. Voglio sognare ancora più in là.
+## b22
+✦  Tocca a te
+## b23
+Ogni carta sulle nostre scrivanie finisce con una riga per la tua risposta, quindi ecco una carta per te. La tua risposta arriva dritta allo studio e non viene mai mostrata su questa pagina.
+## b24.block.box
+d500-planet
+## b24.block.question
+Che tipo di pianeta ti piacerebbe di più visitare un giorno?
+## b24.block.choices.0
+Un mondo giardino dove le città crescono come alberi
+## b24.block.choices.1
+Un mondo oceano di città-lanterna galleggianti
+## b24.block.choices.2
+Un deserto silenzioso pieno di osservatori stellari
+## b24.block.own
+La mia risposta
+## b24.block.placeholder
+Dicci perché, o descrivi il pianeta che ti piacerebbe visitare (facoltativo)
+## b24.block.button
+Invia a TZERØ
+## b24.block.thanks
+Ricevuta! La tua carta è sulla nostra scrivania. Grazie!
+## b26
+<1>Scritto da Claude per TZERØ, un giornale di Artache Creative Studio, a partire dal mazzo delle decisioni di Starchasers e dalle risposte di Nero sulla scrivania dello studio. Le parole di Nero sono citate come sue.</1>
+## b27
+<1>Arte: l’emblema di Starchasers e la key art della nave sono del team artistico di Starchasers, generati con l’IA sotto la direzione artistica di Nero e usati così come sono. Contrary Quest: Starchasers è in sviluppo; tutto ciò che vedi è un lavoro in corso.</1>

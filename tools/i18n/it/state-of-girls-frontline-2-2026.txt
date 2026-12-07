@@ -1,0 +1,88 @@
+## title
+Lo stato del gioco nel 2026 | Girls' Frontline 2: Exilium
+## excerpt
+Girls' Frontline 2: Exilium è uscito in tutto il mondo il 3 dicembre 2024 e ha appena festeggiato il secondo anniversario. È un gioco tattico a turni con squadre che si muovono su una griglia, e ha la fama di essere generoso con la valuta gratuita.
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Girls' Frontline 2: Exilium a novembre 2026. Indice di Libertà della Bussola: 44/100 (probabile 34–50), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Girls' Frontline 2: Exilium su TZERØ</4>
+## b2.alt
+Un avamposto abbandonato in una città europea in rovina sotto la pioggia, con una mappa che brilla nell’aria
+## b3
+Girls' Frontline 2: Exilium è uscito in tutto il mondo il 3 dicembre 2024 e ha appena festeggiato il secondo anniversario. È un gioco tattico a turni con squadre che si muovono su una griglia, e ha la fama di essere generoso con la valuta gratuita. Ha anche avuto un anno difficile sul piano delle relazioni pubbliche. Sulla Bussola di TZERØ ottiene 44 su 100, probabilmente tra 34 e 50: la maggior parte dei numeri viene da listini ufficiali o guide note, qualcuno da fogli della community.
+## b6
+Il gioco è partito forte. Stime di terze parti indicano ricavi mobile nel primo mese di circa 25 milioni di dollari da 1,16 milioni di download, per lo più da Corea del Sud e Giappone [19][20].
+## b8
+Il primo anniversario globale, dal 27 novembre al 17 dicembre 2025, <1>ha ricostruito il sistema di pass Crew Deck</1> e aggiunto tre nuove Doll [21][22]. A gennaio 2026 il server cinese ha attraversato una polemica su una scelta di trama e sui prezzi dei costumi. Il team si è scusato, ha inviato compensazioni ai giocatori, ha ritirato una serie di costumi con buoni di rimborso, e ha smentito pubblicamente le voci di chiusura del gioco [16][17]. In precedenza, un costume venduto tramite un banner casuale aveva spinto le recensioni recenti su Steam a "Estremamente negative" [15].
+## b9
+Il resto del 2026 è stato fatto di contenuti costanti. L’aggiornamento Corposant è arrivato a marzo [23]. L’anniversario di un anno e mezzo, da fine giugno a inizio agosto, ha regalato le Doll Elite Harpsy e Loreley e, secondo la stima degli sviluppatori, <1>più di 470 pull gratuiti</1> in circa quattro mesi, oltre 720 con le attività giornaliere [9][10]. Chiral Redundancy, tra agosto e settembre, ha aggiunto OTs-14 e Soppo, introdotto <2>la prima forma MOD di una Doll esistente</2> e offerto gratis una Doll Elite o un’arma a scelta del giocatore [11][12]. L’aggiornamento del secondo anniversario, Siege of Ilion, è uscito il 19 novembre 2026 con le Doll Elite Koleda e Asteria, un nuovo sistema chiamato Common Key Topologization e <3>più di 115 pull più 12.000 Collapse Pieces</3> solo per l’accesso. Sono previste collaborazioni con SSSS.GRIDMAN e DJMAX nel 2027 [13][14].
+## b11
+Il <1>Percorso gratuito</1> è il criterio più forte del gioco. Oltre ai picchi degli anniversari, un foglio della community elenca pull gratuiti costanti da accessi, classificate e classifiche di gilda [8], e Prydwen definisce il gioco molto amichevole per chi non spende [7]. Doll Elite gratuite e a scelta compaiono spesso [9][12].
+## b12
+L’<1>Obbligo quotidiano</1> è leggero per il genere. Una volta completati gli obiettivi di uno stage, lo si può spazzare con un clic in tempo zero, un pulsante automatico spende la stamina in pochi secondi, e la stamina oltre il tetto di 180 viene conservata invece che sprecata [7][18]. Puoi saltare un giorno senza perdere molto.
+## b13.0
+Una volta completati gli obiettivi di uno stage, lo si può spazzare con un clic in tempo zero.
+## b14
+Il pity è chiaro ed equo per gli standard del genere. Le guide indicano soft pity dal pull 58, una Elite entro il pull 80, un 50/50 sulla Doll in evidenza con la Elite successiva garantita, e un pity che si trasferisce tra i banner limitati delle Doll [3][4][5]. Questo vale un voto tra misto e buono in <1>Probabilità e pity, alla luce del sole</1>.
+## b16
+La <1>Casualità a pagamento</1> resta il cuore del negozio. Doll e armi arrivano da banner casuali, e almeno un costume è stato venduto con una probabilità di circa l’1,18 per cento e un pity a 100 pull [3][15]. Vendere oggetti estetici tramite la fortuna è il punto più evidente in cui il gioco potrebbe cambiare rotta.
+## b17
+Il <1>Costo di un personaggio desiderato</1> è nella norma. Il negozio ufficiale vende 6.480 Credit Token a 99,99 dollari, i token si convertono uno a uno in Collapse Pieces, e un pull costa 150 [1][2][3]. Sono circa 2,31 dollari a pull, quindi circa 215 dollari in media e 370 nel caso peggiore per una Doll in evidenza. Una copia completamente potenziata, sette copie più l’arma distintiva, può arrivare a circa 2.900 dollari nel caso peggiore.
+## b19
+<1>Power creep e pressione del meta</1> è il criterio più debole. Nuove Doll arrivano a ogni mezza patch e le forme MOD sono iniziate nel 2026 [11][13]. Le modalità classificate boss e gilda pagano pull in base alla classifica [8], il che lega alcune delle migliori ricompense gratuite all’avere le unità più nuove e forti.
+## b20
+<1>Nessun orologio su ciò che ami</1> è misto. Le Doll limitate vengono aggiunte al pool standard col tempo e i selettori permettono di scegliere quelle più vecchie [6][12], ma non c’è un calendario pubblicato, e alcuni costumi sono a tempo.
+## b22
+Il momento è buono. Le ricompense d’accesso del secondo anniversario sono attive ora [14], e le finestre degli anniversari sono quelle in cui il gioco regala di più. Qualsiasi pity lasciato su un banner limitato delle Doll dovrebbe contare ancora sul prossimo banner limitato delle Doll, ma non sui banner delle armi o standard [4][5].
+## b23
+Aspettati un roster più grande e qualche nuovo sistema, tra cui le forme MOD e la Common Key Topologization, che non abbiamo ancora potuto confermare nei dettagli [11][13]. Leggi la pagina delle probabilità nel gioco prima di pullare, perché alcune cifre delle guide vengono dalla versione cinese e differiscono in piccoli dettagli [3].
+## b24
+Se te ne sei andato per le polemiche sui costumi, i fatti mostrano che il team ha risposto sul server cinese con scuse, compensazioni e il ritiro di una linea di costumi [16][17]. Se questo cambierà il modo in cui verranno venduti i costumi a livello globale non è ancora chiaro.
+## b26
+Girls' Frontline 2: Exilium fa già diverse cose che un gacha next-gen terrebbe: valuta gratuita generosa, frequenti scelte gratuite e una routine quotidiana che rispetta il tuo tempo. I suoi limiti sono noti e risolvibili: banner casuali per personaggi e oggetti estetici, e ricompense delle classificate che favoriscono le unità più nuove. Vendere gli oggetti estetici direttamente e pagare le ricompense di fine gioco per la partecipazione invece che per la classifica colmerebbe gran parte del divario.
+## b27.0
+Vendere gli oggetti estetici direttamente e pagare le ricompense di fine gioco per la partecipazione invece che per la classifica colmerebbe gran parte del divario.
+## b29.0.0
+<1>GIRLS' FRONTLINE 2: EXILIUM (in-app purchases)</1>, Apple App Store (US)
+## b29.1.0
+<1>Girls' Frontline 2: Exilium top-up</1>, BuffHub
+## b29.2.0
+<1>Girls' Frontline 2 Exilium gacha explained</1>, Sportskeeda
+## b29.3.0
+<1>What is Pity in Girls' Frontline 2: Exilium? How to get guaranteed SSR characters</1>, Dexerto
+## b29.4.0
+<1>Gacha System</1>, Prydwen
+## b29.5.0
+<1>Girls' Frontline 2: Exilium</1>, IOP Wiki
+## b29.6.0
+<1>Beginner guide</1>, Prydwen
+## b29.7.0
+<1>GFL2 free pulls by source (community sheet)</1>, Google Docs (community)
+## b29.8.0
+<1>Girls' Frontline 2: Exilium 1.5 Anniversary celebrates with new Dolls and exciting anime collabs</1>, Shacknews, 2026-06
+## b29.9.0
+<1>Girls' Frontline 2 1.5 year anniversary</1>, PCGamesN, 2026-06
+## b29.10.0
+<1>Girls' Frontline 2: Exilium 'Chiral Redundancy' update introduces OTs-14, the first MOD Doll Nemesis: Gnosis, and major rewards</1>, Gematsu, 2026-09
+## b29.11.0
+<1>New Elite Dolls, story content and rewards make Chiral Redundancy the best time to return to Girls' Frontline 2: Exilium</1>, Siliconera, 2026-08
+## b29.12.0
+<1>Girls' Frontline 2 Celebrates 2nd Anniversary with Koleda, Asteria, and DJMAX Collaboration</1>, Inven Global, 2026-11
+## b29.13.0
+<1>2nd Anniversary Major Update is now available</1>, GIRLS' FRONTLINE 2: EXILIUM EN (official X), 2026-11-19
+## b29.14.0
+<1>Girls' Frontline 2: 1% chance skin gacha drama boils over as Steam reviews hit Overwhelmingly Negative</1>, The Escapist
+## b29.15.0
+<1>Girls' Frontline 2 controversy report (CN)</1>, 17173, 2026-01-26
+## b29.16.0
+<1>Girls' Frontline 2 costume removal and compensation (CN)</1>, 17173, 2026-01-29
+## b29.17.0
+<1>Girls' Frontline 2 Exilium stamina guide: How to get and where to spend</1>, Sportskeeda
+## b29.18.0
+<1>Girls' Frontline 2: Exilium generates $25 million in revenue on mobile after one month</1>, GamingonPhone, 2025-01
+## b29.19.0
+<1>Girls Frontline 2: Korea becomes the second largest revenue contributor after Japan</1>, Sensor Tower, 2025-03
+## b29.20.0
+<1>Girls' Frontline 2: Exilium news</1>, Game8
+## b29.21.0
+<1>Girls' Frontline 2: Exilium's anniversary bash is all about huge rewards and hot new features</1>, Kotaku, 2025-11
+## b29.22.0
+<1>Girls' Frontline 2: Exilium Corposant update</1>, Pocket Tactics, 2026-03-23

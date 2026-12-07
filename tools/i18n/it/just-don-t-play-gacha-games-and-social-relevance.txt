@@ -1,0 +1,82 @@
+## title
+"Basta non giocarci": GCC, giochi gacha e rilevanza sociale
+## excerpt
+Essere amici non richiede di essere i migliori in un gioco: si tratta di trarne il meglio, insieme.
+## ng.afterword.title
+Ancora non è la mia risposta
+## ng.afterword.body
+‘Basta non giocarci’ non era la mia risposta nel 2023, e non lo è nemmeno adesso. Rinunciare a qualcosa che ami non lo cambia.\n\nCiò che è cambiato è dove mi trovo: dentro il genere, a costruire la versione che vorrei, invitando anche gli altri a fare lo stesso.
+## b0
+Al momento Nero's Coffee parla di molti gacha, sia giochi di carte collezionabili (la prima forma di gacha nell’industria del gioco contemporanea) sia GdR gacha, e sento il bisogno di parlarne all’inizio del nostro viaggio.
+## b2
+Nel mio <1>articolo precedente</1> ho parlato di quanto possa essere problematico partecipare alla scena competitiva dei giochi ritmici. Il primo commento è stato <2>"? basta non giocarci"</2>, e questo mi dà un buon punto di partenza per parlarne.
+## b4
+<1>Rinunciare a qualcosa che molti di noi amano è la risposta a questo mondo?</1>
+## b6
+Immagino tu sappia già che non è la mia risposta, altrimenti non parlerei più di questo tipo di contenuti. Quindi, ho deciso di "prenderla con calma" e "smettere di lamentarmi"?
+## b8
+Prima di rispondere, ho una storia da raccontare.
+## b10
+Era un periodo davvero duro della mia vita: le cose erano molto difficili, in più modi, e cercavo qualcosa su cui concentrare la mente, solo per respirare.
+## b12
+Un mio amico mi disse che stava per uscire un nuovo gioco simile a Genshin. Il giorno del lancio di un gioco è sempre un’occasione speciale: hai l’opportunità di essere uno dei membri fondatori di una comunità. Desideravo quella sensazione di appartenenza, e un nuovo inizio.
+## b14
+All’inizio la mia esperienza con Tower of Fantasy è stata un po’ disincantata, soprattutto per le prime cutscene, poco rifinite, e per l’instabilità dei server al lancio.
+## b15
+Ho deciso però di dargli una seconda possibilità e, da lì, mi sono appassionato sempre di più.
+## b17
+Sembrava una versione più social di Genshin Impact, con un tocco sci-fi/steampunk che in realtà mi piaceva parecchio.
+## b19
+Da qui, una cosa mi era chiarissima:
+## b20.0
+Voglio essere una parte <1>rilevante</1> della comunità di questo gioco.
+## b22
+Se serviva spendere, non mi sarebbe dispiaciuto stanziare un budget per raggiungere questo obiettivo: come in Log Horizon, volevo essere un giocatore MMO rilevante, su cui gli altri potessero contare, e creare il nostro piccolo mondo. E lo sono stato, almeno per un po’.
+## b24
+Il mio primo obiettivo era "avere più personaggi possibile", quindi ho pianificato le mie spese di gioco con quello scopo. Quell’obiettivo si è presto spostato su "avere una squadra principale forte", ma non volevo comunque rinunciare alla varietà. Quindi l’idea era: "spenderò una bella cifra all’inizio, poi sceglierò i personaggi".
+## b27.cap
+Le stelle in cielo sono gratis, da condividere. Queste no, e alla fine non mi hanno regalato speranza.
+## b27.0
+Le stelle in cielo sono gratis, da condividere. Queste no, e alla fine non mi hanno regalato speranza.
+## b28
+Tower of Fantasy è un MMO che classifica attivamente i giocatori durante i raid, in base al danno totale inflitto. Ha anche la sua versione dell’Abisso di Genshin, che distribuisce ricompense in base a una classifica.
+## b30
+Entrambe le meccaniche sono, come minimo, molto pericolose, perché tutte le risorse sono utili per "essere rilevanti".
+## b32
+Ma cosa significava per me "rilevante"?
+## b34
+Avere un buon kit di personaggi nel gioco significa completare i contenuti più in fretta, e/o ottenere più ricompense. Ero convinto che questo mi avrebbe aiutato a raggiungere il mio obiettivo: entrare in contatto con altri giocatori.
+## b36
+Ma non ci si può connettere anche senza fare questo? Dopotutto, molti giocatori non spendono nemmeno, e giocano comunque con gli amici.
+## b38
+La verità è che mentivo a me stesso: volevo essere <1>un’autorità</1>.
+## b40
+È strano? Dopotutto, le autorità sono rilevanti. C’è qualcosa di sbagliato se mi comporto con gentilezza e rappresento una guida in una comunità?
+## b42
+Di per sé non c’è niente di sbagliato nell’essere autorevoli, ma ottenere rilevanza attraverso uno stato di gioco può essere pericoloso, quando quello stato si ottiene spendendo energia. Tempo e denaro sono entrambi forme di energia, così come l’attenzione verso un tema specifico. Questo gioco mi ha preso tutte e tre.
+## b44
+Ho smesso di colpo di giocare per un po’, per proteggermi e riconsiderare le mie priorità: quando pianifichi di spendere più del 10% del tuo reddito in una forma di intrattenimento molto specifica, ogni singolo mese, è sano verificare se continua a valerne la pena. Io spendevo molto di più.
+## b46
+Quindi la grande domanda è: "non giocarci e basta" era la mia soluzione? Penso che il problema stia altrove. 
+## b48.0
+Cercare rilevanza sociale avendo più "libertà" nel gioco degli altri non è sano, e molti giochi lo permettono perché significa profitto.
+## b50
+Questa libertà si presenta sotto forma di risorse, oggetti, personaggi o livelli di potenza. Nei giochi di carte è sempre così: avere il mazzo "del meta" è un vantaggio, e avere il mazzo del meta in ogni singolo torneo significa spendere soldi.
+## b52
+Il punto, però, è questo: <1>la competizione ai massimi livelli non è l’unico modo di vivere un gioco</1>.
+## b54
+La mia missione principale, con Nero's Coffee, è creare un posto dove le persone possano condividere la passione per i giochi di collezione ed essere rilevanti senza il bisogno, o l’incentivo, di stare al vertice in termini di potenza, qualunque sia il gioco.
+## b56.0
+Viviamo i giochi insieme con una prospettiva "prima il giocatore".
+## b58
+<1>Quando lotto in un gioco di carte, non stiamo combattendo "contro un mazzo": sto combattendo "insieme a un amico".</1> È uno dei principi fondanti di AI-ICE di AtlaStudio, e il punto centrale di questa comunità.
+## b60
+Penso che non ci sia niente di sbagliato nell’amare i giochi di collezione, viverli, perfino spenderci un po’ di soldi: altrimenti non esisterebbero. Facciamolo però con ragionevolezza e, soprattutto, nel modo più caldo e umano possibile.
+## b62
+E se ti trovi in difficoltà, ti senti escluso perché in un gioco non hai un "mazzo del meta" o un "kit di personaggi forte", ti lamenti e qualcuno ti dice "basta non giocarci", spero che saprai rispondere:
+## b64
+<1>"Non devo scegliere tra spendere e smettere: ora ho il mio posto dove stare."</1>
+## b66
+È questo il mio sogno per Nero's Coffee. Se condividi questa sensazione, sono sicuro che sarò felice di condividere questo viaggio con te.
+## b68
+- Nero

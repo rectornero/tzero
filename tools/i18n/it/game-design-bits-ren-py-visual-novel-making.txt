@@ -1,0 +1,18 @@
+## title
+Game Design Bits: creare visual novel con Ren’Py
+## excerpt
+Ti piace programmare, scrivere o il cinema? Sei nel posto giusto! Non preoccuparti se non sai fare nessuna di queste cose: questi tutorial ti guideranno, passo dopo passo, in un percorso di apprendimento accessibile e basato sugli esempi. Che cos'è Ren’Py? Giochi sorprendentemente belli come “Doki Doki Literature Club” sono sviluppati con Ren’Py, un motore gratuito per visual novel basato sul linguaggio di programmazione Python, che rende la creazione di VN alla portata di chiunque. Creare una visual novel è insieme letteratura e cinema:...
+## b0
+<1>Ti piace programmare, scrivere o il cinema? Sei nel posto giusto! Non preoccuparti se non sai fare nessuna di queste cose: questi tutorial ti guideranno, passo dopo passo, in un percorso di apprendimento accessibile e basato sugli esempi.</1>
+## b2
+Che cos'è Ren’Py?
+## b3
+Giochi sorprendentemente belli come “<1>Doki Doki Literature Club</1>” sono sviluppati con Ren’Py, un <2>motore gratuito per visual novel,</2> basato sul linguaggio di <3>programmazione Python</3>, che rende la creazione di VN alla portata di chiunque.
+## b4
+Creare una visual novel è insieme <1>letteratura e cinema</1>: devi mettere i personaggi in scena, farli parlare, farli interagire con l'ambiente e così via. Naturalmente ha un'interfaccia di <2>gioco</2> che puoi programmare come preferisci, rendendo la tua storia interattiva in ogni senso. È un ottimo campo di allenamento per qualunque aspirante game designer.
+## b5
+Bits
+## b6
+<1>Ren’Py Bit #001 – Primi passi</1>
+## b7
+#renpy

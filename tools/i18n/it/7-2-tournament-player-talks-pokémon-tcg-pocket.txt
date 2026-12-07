@@ -1,0 +1,24 @@
+## title
+Parla un giocatore da 7-2 al torneo! | Pokémon TCG Pocket
+## excerpt
+In questo video chiacchiero con Shell, uno dei migliori giocatori del recente torneo di Pokémon Trading Card Game Pocket, che ha chiuso con un ottimo 7-2. Parliamo della sua esperienza al torneo, della strategia dietro la scelta del mazzo e di come è riuscito a trovare carte rare come il Pikachu Rarità Corona e il Mewtwo EX immersivo.
+## ache.title
+Un record di 7-2, e una Rarità Corona da invidiare
+## ache.note
+Nero intervista Shell, che ha chiuso un torneo 7-2, e parlano di come ha trovato un Pikachu Rarità Corona e un Mewtwo EX immersivo. I pull rari dentro la storia di un vincitore fanno sembrare la fortuna un’abilità. Parlano perfino del ‘ruolo della fortuna nel gioco’. Quando la fortuna ha un ruolo, ce l’ha anche il negozio.
+## ache.watch.0
+pull rari mostrati come trofei
+## ache.watch.1
+fortuna mescolata alla competizione
+## ache.watch.2
+confrontare il tuo raccoglitore con quello di un top player
+## ache.tip
+Ammira le belle giocate, non i pull fortunati. Il tuo mazzo non ha bisogno di una Rarità Corona per essere divertente.
+## ache.lines.0
+rarità corona = corona dell’invidia
+## ache.lines.1
+la sua fortuna non è la tua lista di cose da fare
+## ache.lines.2
+l’abilità è gratis. i brillantini si pagano
+## b1
+\n<1>In questo video chiacchiero con Shell, uno dei migliori giocatori del recente torneo di Pokémon Trading Card Game Pocket, che ha chiuso con un ottimo 7-2. Parliamo della sua esperienza al torneo, della strategia dietro la scelta del mazzo e di come è riuscito a trovare carte rare come il Pikachu Rarità Corona e il Mewtwo EX immersivo. Shell condivide consigli preziosi per giocatori nuovi ed esperti, parla di tecniche di mazzo come la strategia Fossili, del meta attuale e del ruolo della fortuna nel gioco. Esploriamo anche gli aspetti di community e organizzazione dei tornei online, confrontandoli con gli eventi dal vivo. Inoltre facciamo ipotesi sul futuro degli scambi nel gioco e sull’ascesa dei formati creati dai fan. Unisciti a noi per una conversazione coinvolgente, che tu sia un giocatore esperto o nuovo di Pokémon TCG Pocket!</1>

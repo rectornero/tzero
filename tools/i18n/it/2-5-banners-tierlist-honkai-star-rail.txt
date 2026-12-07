@@ -1,0 +1,28 @@
+## title
+La patch 2.5 e i suoi otto banner | Honkai Star Rail
+## excerpt
+In questo video analizzo la prossima patch 2.5, che propone un banner “a otto pieghe” con 4 personaggi e 4 Coni di luce nella prima parte, più altri 2 personaggi e 2 Coni di luce nella seconda. Discuto la priorità di queste aggiunte sia per le squadre FUA sia per quelle DoT, valutando personaggi come Feixiao, Robin, Kafka e altri. Ti darò indicazioni su...
+## ache.title
+Otto banner insieme. Ache ha bisogno di un pisolino
+## ache.note
+La patch 2.5 aveva un banner “a otto pieghe”: quattro personaggi e quattro Coni di luce, poi altri ancora. Nero mette in fila le priorità e chiude con “Buona fortuna a sopravvivere alla patch 2.5”. Quando a una patch bisogna sopravvivere, il menu è troppo grande per un solo portafoglio. Scelte meno numerose e più chiare la renderebbero un banchetto.
+## ache.watch.0
+4 personaggi + 4 Coni di luce insieme
+## ache.watch.1
+liste di priorità per ogni tipo di squadra
+## ache.watch.2
+“buona fortuna a sopravvivere” a una patch
+## ache.tip
+Quando una patch porta tanti banner, parti dal non sceglierne nessuno, poi guarda quale ti manca davvero.
+## ache.lines.0
+otto banner. li ho contati. mi gira la testa
+## ache.lines.1
+non devi sopravvivere a una patch. saltala
+## ache.lines.2
+le tier list classificano i banner, non il tuo valore
+## ng.stamp.text
+(settembre 2024). Da allora il gioco è cambiato; leggilo come un’istantanea del suo tempo.
+## ng.margins.0.note
+Parti dal non sceglierne nessuno, poi guarda quale ti manca davvero.
+## b3
+<1>In questo video analizzo la prossima patch 2.5, che propone un banner “a otto pieghe” con 4 personaggi e 4 Coni di luce nella prima parte, più altri 2 personaggi e 2 Coni di luce nella seconda. Discuto la priorità di queste aggiunte sia per le squadre FUA sia per quelle DoT, valutando personaggi come Feixiao, Robin, Kafka e altri. Ti darò indicazioni su quali personaggi e Coni di luce estrarre, e su come sfruttare al meglio questa patch. Che tu sia un fan delle squadre FUA o DoT, ci penso io! Buona fortuna a sopravvivere alla patch 2.5.</1>

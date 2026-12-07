@@ -1,0 +1,150 @@
+## title
+Introduzione a Beyblade X
+## excerpt
+Blade rotta a prezzi rotti... come fa questo gioco a essere così popolare? Partite da qui! Bene ragazzi, volete giocare con Shark Scale? Questo è il prezzo, al momento, quando nuovi lotti arrivano sul mercato. Se lo capite, e vi rodete dentro pur continuando con questo hobby, giocando tornei e divertendovi, allora l'unico motivo per leggere questo articolo è puro intrattenimento. Ma sarei felice se lo faceste. Se invece vi state chiedendo cosa sia Shark Scale, sarò...
+## b0.cap
+Blade rotta a prezzi rotti... come fa questo gioco a essere così popolare? Partite da qui!
+## b0.0
+Blade rotta a prezzi rotti... come fa questo gioco a essere così popolare? Partite da qui!
+## b1
+Bene ragazzi, volete giocare con Shark Scale? Questo è il prezzo, al momento, quando nuovi lotti arrivano sul mercato. Se lo capite, e vi rodete dentro pur continuando con questo hobby, giocando tornei e divertendovi, allora l'unico motivo per leggere questo articolo è puro intrattenimento. Ma sarei felice se lo faceste.
+## b3
+Se invece vi state chiedendo cosa sia Shark Scale, sarò felice di spiegarvelo.
+## b5
+Nel 2025, con l'uscita di una <1>nuova generazione</1> del popolarissimo marchio Beyblade, il mondo (non solo il Giappone, anzi) ha visto un'incredibile crescita di interesse per quello che il marchio stesso chiama "sport con attrezzi estremi". Ma cos'è in realtà? Probabilmente sappiamo tutti che parliamo di una specie di trottole, ma probabilmente sappiamo anche che delle trottole da sole non diventerebbero un hobby esplosivo trasversale alle generazioni, al giorno d'oggi.
+## b7.0
+La "X-Celeration Rail" ha trasformato un formato stantio in un caos incredibile e scatenato che all'improvviso sa di street fantasy, con un tocco di hip-hop, e chip che mi ricordano TWEWY.
+## b9
+Beyblade X: un autobattler basato sulle carte
+## b10
+Qualcuno starà guardando questo titolo pensando "Ehi, il generatore IA ha completamente pasticciato questo articolo, eh". Per fortuna è solo un'opinione molto audace, che sembra anche il modo più preciso per descrivere il gioco che sono tornato ad amare. Per fortuna non è la prima cosa che viene in mente al senso comune, e possiamo discuterne insieme.
+## b12
+Beyblade ha tre fasi da seguire, se volete giocare e, si spera, vincere partite:
+## b14.0.0
+<1>Fase di collezione</1>: ottieni i pezzi che vuoi per il tuo set da battaglia
+## b14.1.0
+<1>Fase di costruzione del mazzo</1>: combini quei pezzi nelle tue combo di beyblade
+## b14.2.0
+<1>Fase di battaglia</1>: lanci i tuoi beyblade nel modo che speri sia il più efficace, e guardi le battaglie, mentre tu e i tuoi avversari segnate punti in base al risultato.
+## b16
+Se sapete già come funziona, cliccate qui per saltare al prossimo punto. Se no, ho scritto un piccolo riepilogo per voi qui sotto.
+## b18
+Fase 1: collezione
+## b20.cap
+Sono davvero fantastici, quando li disponi così. Design 3D di @FlapJackSensei
+## b20.0
+Sono davvero fantastici, quando li disponi così. Design 3D di @FlapJackSensei
+## b21
+Fidatevi, non è folle pensare a questo gioco come a un gioco di carte. Sì, non si mescola, ma sì, c'è di mezzo la casualità.
+## b23
+Ogni pezzo di Beyblade è un elemento di un mazzo che di solito consiste di 9 carte:
+## b24.0.0
+<1>3 "Blade"</1>: sono quelli che di solito finiscono per colpire l'avversario. L'anello esterno è sempre di metallo.
+## b24.1.0
+<1>3 "Ratchet"</1>: sono i pezzi che tengono insieme un Beyblade, influenzano l'equilibrio e la probabilità di "burst", cioè quando il tuo bey esplode durante una battaglia.
+## b24.2.0
+<1>3 "Bit"</1>: sono i pezzi che, per la maggior parte, determinano come si muove il tuo beyblade, perché toccano lo stadio.
+## b26
+Linee speciali di bey hanno solo due pezzi, e la linea CX divide la blade in 3 o 4 parti intercambiabili... ma sono solo piccole novità extra arrivate con l'evoluzione del meta.
+## b28
+Immaginiamo che il nostro mazzo consista solo di quelle 9 carte. Quando partecipi ai tornei, ognuna di quelle carte è in copia singola: l'idea di ripetere gli stessi pezzi solo perché sono più forti di altri è fuori discussione.
+## b30
+Tu, il giocatore, li assembli in tre bey, cercando di creare sinergie che definiscano la trottola più efficace. Prima di arrivarci, dobbiamo parlare dei pezzi in sé.
+## b32
+I pezzi arrivano in prodotti diversi:
+## b33.0.0
+<1>Booster Pack</1>: un bey già assemblato. Contiene 1 Blade, 1 Ratchet e 1 Bit.
+## b33.1.0
+<1>Random Booster</1>: lo stesso, ma ottieni una combo casuale, tra tre e sei.
+## b33.2.0
+Set Beyblade: sono usciti un paio di set che includevano tre bey, per un totale di 9 pezzi.
+## b33.3.0
+<1>Stadi</1>: alcune arene Beyblade includono combo di bey speciali, e alcuni pezzi sono esclusivi di quei prodotti, per ora.
+## b33.4.0
+<1>Double Pack</1>: includono due bey, per un totale di 6 pezzi.
+## b33.5.0
+<1>Premi dei tornei</1>: di solito sono solo varianti di colore speciali di bey distribuiti anche in altro modo.
+## b33.6.0
+<1>Premi dell'app</1>: alcuni bey o set di bit si possono ottenere solo facendo pull nel gacha dell'app giapponese, vincendo il codice e riscattando la combo in Giappone
+## b33.7.0
+<1>Lotteria</1>: la variante viola di Hover Wyvern si poteva ottenere solo con una lotteria esclusiva giapponese. È una variante, ma il suo stampo è un po' più efficace di quello ufficiale.
+## b35.cap
+Sì, Beyblade ha la collab con Evangelion. Quasi tutte le cose a cui gioco hanno la collab con Evangelion. Forse dovrei fare una collab con Evangelion anch'io.
+## b35.0
+Sì, Beyblade ha la collab con Evangelion. Quasi tutte le cose a cui gioco hanno la collab con Evangelion. Forse dovrei fare una collab con Evangelion anch'io.
+## b36
+Forse me ne sfugge qualcuno, ma il concetto è chiaro: non c'è modo di andare a scegliere le "carte" che vuoi nel mazzo, a meno di comprare i pezzi sul mercato secondario... esattamente come in un gioco di carte. Questo ci riporta a come vi ho introdotto l'articolo: perché Shark Scale costa così tanto?
+## b38
+E beh, la risposta è probabilmente quella che vi aspettate: alcuni prodotti non sono distribuiti abbastanza da soddisfare la domanda, e il mercato va in sofferenza. Chi vuole guadagnarci compra più copie dei set più ricercati e li rivende sul mercato secondario.
+## b40
+In effetti il gioco è molto più un "Living Card Game" che un TCG: tranne i Random Booster e i premi dell'app, i pezzi dei bey sono determinati dal prodotto che compri. Per questo è facile accaparrarsi i bey che la gente vuole e, con una produzione limitata, rivenderli a un prezzo più alto.
+## b42
+Bene, detto tutto questo, cercare i pezzi è già una sfida: servono soldi, o essere molto informati e preordinare i bey giusti, così da avere un vantaggio in battaglia, perché sì, non tutti i bey sono uguali. Il che ci porta alla fase successiva del gioco.
+## b44
+Fase 2: costruzione del mazzo
+## b46
+Ora che hai i pezzi, devi assemblare il tuo mazzo Beyblade! Ci sono combo che promettono risultati migliori di altre. I pezzi hanno ruoli diversi e servono meglio l'uno o l'altro bey, con alcuni più efficaci di altri. Per esempio:
+## b47.cap
+Lo squalo mi ricorda TWEWY.
+## b47.0
+Lo squalo mi ricorda TWEWY.
+## b49
+La <1>blade Shark Scale</1> è estremamente efficace nel mandare fuori gli avversari: per questo il bey ha un prezzo così alto. Gli altri pezzi non contano davvero, anche se di solito si vendono tutti insieme, come escono dalla scatola.
+## b52
+Il <1>Ratchet 1-60</1> si è rivelato utilissimo: la sua unica sporgenza 
+## b53
+può aiutare i bey a sfuggire alle tasche che li condannano alla sconfitta, e il giocatore a perdere altri punti.
+## b56
+Il <1>Bit Rush </1>si è rivelato estremamente efficace nel conservare la rotazione e allo stesso tempo garantire colpi potenti contro gli altri bey, facendo guadagnare al giocatore molti punti. Al momento il meta si è spostato verso la sua versione più bassa, "Low Rush", che funziona benissimo con Shark Scale.
+## b58
+Alcune combo funzionano meglio di altre. Il più delle volte è piuttosto facile spiegare perché. In altri casi (mi vengono in mente Hover Wyvern 9-60K e Dran Strike 9-60K) è un po' più difficile, e i giocatori ci hanno messo un po' a trovarle.
+## b60.cap
+Il lanciatore a manovella. Il mio preferito!
+## b60.0
+Il lanciatore a manovella. Il mio preferito!
+## b61
+A prescindere da come funzioni davvero (pubblicherò guide per l'intero formato, quindi vi copro io), se siete come me probabilmente capite perché tutto questo sembri fantastico a chi ama ottimizzare i sistemi.
+## b63
+Una volta decise le tre combo, devi solo decidere l'ordine iniziale del mazzo. Lo fai alla cieca, e definisce la tua strategia iniziale: puoi partire in attacco, per fare più punti a tuo rischio, o puntare su resistenza e stabilità, per un logoramento più lento che poi può crescere. Gli scontri con la strategia dell'avversario decideranno il risultato.
+## b65
+Ah, giusto, prima che mi dimentichi: puoi anche scegliere il tuo lanciatore preferito. Puoi usare il Winder Launcher o il Cord Launcher. Quella decisione dipende solo dai tuoi gusti! 
+## b67
+Fase 3: battaglia
+## b69.cap
+La quantità di cose che possono succedere in questo stadio è incredibile.
+## b69.0
+La quantità di cose che possono succedere in questo stadio è incredibile.
+## b70
+Finalmente arriviamo al momento di giocare! La quantità di preparazione che ho descritto dovrebbe dirvi abbastanza bene a che tipo di giocatori si rivolge questo gioco. L'ultima parte sembra la più facile, ma... lo è davvero? Vediamola.
+## b72.0.0
+<1>Decidi l'ordine del mazzo</1>
+## b73
+Come detto, definisci l'ordine del tuo mazzo: il primo, il secondo e il terzo bey.
+## b75.0.0
+<1>Lancia il tuo bey</1>
+## b76
+Insieme all'avversario, lanci il tuo bey nell'arena. I due bey non possono toccarsi finché non toccano terra. Il giudice fa il conto alla rovescia, e devi strappare la corda quando arriva a zero. Ci sono tecniche di lancio che possono influenzare parecchio l'esito della battaglia: è un altro elemento di interazione che va oltre la pianificazione, e il tuo contributo più importante a tutto il processo di gioco di Beyblade X!
+## b78.0.0
+<1>Guarda la battaglia!</1>
+## b79
+Non puoi interagire in alcun modo con la battaglia: in questo il gioco sembra un auto-battler. Gli esiti possono essere:
+## b80.0.0
+<1>Spin finish</1>: il bey smette di girare. L'altro giocatore prende 1 punto.
+## b80.1.0
+<1>Over finish</1>: il bey finisce in una tasca laterale. L'altro giocatore prende 2 punti.
+## b80.2.0
+<1>Burst finish</1>: uno o più pezzi del bey si staccano. L'altro giocatore prende 2 punti.
+## b80.3.0
+<1>Extreme finish</1>: uno dei due bey finisce nella tasca in fondo. L'altro giocatore prende 3 punti.
+## b82
+Il problema del formato precedente era che lo stallo era una strategia molto efficace, e le battaglie non erano così coinvolgenti. In Beyblade X l'attacco conta molto di più, e bisogna sempre tenere conto della <1>X-Celeration Rail</1>: quando il bit del bey si aggancia al binario, può seguirlo e, grazie agli ingranaggi, accelerare. Quando esce dal binario, il colpo forte può far volare l'avversario in una delle tasche.
+## b84
+Bene! Detto tutto questo, torniamo alla discussione.
+## b86
+Ha funzionato e basta.
+## b88
+Non c'è un elemento unico che abbia decretato il successo di questa generazione di Beyblade rispetto alle altre: è un insieme di cose e, per una volta, non si tratta dell'anime o di altra pubblicità: più probabilmente si tratta tutto del gioco. La X-Celeration Rail, il nuovo design dei bey, più essenziale ma ben definito, il bilanciamento del gioco (beh, a parte un paio di intoppi): <1>il gioco è divertente</1>.
+## b92
+Non credo che nessuno si aspettasse tanto successo, ma è quello che succede quando tutti gli elementi di un gioco funzionano: <1>si giocano tornei in tutto il mondo</1>, con più di 20 giocatori che si presentano in tantissimi posti, e non parliamo di Tokyo: ci sono tornei in tutta Roma, e si arriva a quei numeri anche in zone periferiche. Anche tantissime città negli Stati Uniti hanno il gioco.
+## b94
+Al momento il mercato è in sofferenza, e alcuni articoli costano troppo. Sarò felice di aiutarvi a orientarvi con una guida che scriverò presto!

@@ -1,0 +1,132 @@
+## title
+"Spendere razionalmente": i costi nascosti degli abbonamenti nei gacha
+## excerpt
+Con l'uscita di Honkai: Star Rail ho pensato a come "spendere razionalmente", come dicono nel gioco. Così mi sono inventato una strategia. Un gacha è, prima di tutto, un gioco. Quindi voglio sostenerlo e spendere più o meno quanto spenderei per qualsiasi altro gioco. Cioè qualcosa tra 1€ e 70€. Ma un gacha è un gioco F2P con acquisti in-app. C'è un modo per farlo funzionare? Parte 1: "Una strategia ragionevole?" Ecco cosa mi è venuto in mente: Valutare il gioco per tre mesi Se...
+## ache.title
+Si è fatto un budget, poi l'ha messo in dubbio. Bravo
+## ache.note
+Il Nero del passato aveva pianificato un Express Supply Pass da 6€ ogni tanto, con un tetto di 60€ in 21 mesi. Poi ha notato il prurito e ha elencato lui stesso le trappole: ricompense giornaliere che sembrano un regalo da ricambiare, prezzi ancorati a un singolo pull, e rinnovare perché smettere sembra perdere qualcosa. Dargli un nome è il modo in cui inizi a vedere il ciclo.
+## ache.watch.0
+valuta giornaliera che sembra un debito
+## ache.watch.1
+un pass prezzato per sembrare minuscolo accanto ai pull
+## ache.watch.2
+rinnovare solo per non spezzare la serie
+## ache.tip
+Prima di rinnovare un pass, chiediti se lo compreresti da zero oggi. Se no, lascialo scadere. Non perdi niente.
+## ache.lines.0
+un regalo giornaliero per l'accesso è comunque un amo
+## ache.lines.1
+ha colto la sensazione presto. bravo ragazzo
+## ache.lines.2
+non devi niente al gioco
+## ng.afterword.title
+Cosa non avevano previsto i conti sull'abbonamento
+## ng.afterword.body
+Il mio piano del 2023 era attento: tre mesi per giudicare un gioco, 6 euro alla volta, un tetto di 60 euro. Quello che non poteva prevedere era l'accesso quotidiano che un abbonamento chiede in silenzio.\n\nIl limite non è il prezzo, è l'obbligo. Un abbonamento next-gen pagherebbe tutto per intero sia che tu entri ogni giorno sia una volta alla settimana.
+## b0
+Con l'uscita di Honkai: Star Rail ho pensato a come "spendere razionalmente", come dicono nel gioco. Così mi sono inventato una strategia.
+## b2
+Un gacha è, prima di tutto, un gioco. Quindi voglio sostenerlo e spendere più o meno quanto spenderei per qualsiasi altro gioco. Cioè qualcosa tra 1€ e 70€.
+## b4
+Ma un gacha è un gioco F2P con acquisti in-app. C'è un modo per farlo funzionare?
+## b6
+Parte 1: "Una strategia ragionevole?"
+## b7
+Ecco cosa mi è venuto in mente:
+## b9.0.0
+<1>Valutare il gioco per tre mesi</1>
+## b9.1.0
+<1>Se ti piace: comprare un abbonamento da 6€ (Express Supply Pass) per un mese</1>
+## b9.2.0
+<1>Giocare altri due mesi</1>
+## b9.3.0
+<1>Se stai ancora giocando, comprare un altro Supply Pass da 6€</1>
+## b10
+<1>Fermarsi quando arrivi a 60€ (se mai ci arrivi).</1>
+## b12
+È una spesa di 60€ in 21 mesi. Sembra ragionevole, no?
+## b13.cap
+...è davvero ragionevole?
+## b14
+Mi restava comunque la sensazione che non schivasse tutte le conseguenze psicologiche. Così ho chiesto ad Aria qualche spunto in merito!
+## b16
+Parte 2: Le trappole psicologiche
+## b19
+<1>Le offerte in abbonamento nei gacha, come la Welkin Moon in Genshin Impact, si basano su diversi tratti psicologici per essere più efficaci. Ecco alcuni dei più rilevanti:</1>
+## b20.0.0
+<1>Reciprocità</1><2>: questo principio dice che le persone rispondono più volentieri a una richiesta o a un'offerta quando sentono di dover ricambiare qualcosa. Nel contesto dei gacha, i giocatori possono essere più propensi a comprare un abbonamento se percepiscono di ricevere più valore che comprando oggetti singoli. La Welkin Moon, per esempio, offre ai giocatori una ricompensa giornaliera di primogem, la valuta premium del gioco, oltre ad altri bonus, il che può creare un senso di reciprocità e aumentare il valore percepito dell'abbonamento.</2>
+## b20.1.0
+<1>Effetti di ancoraggio e di framing</1><2>: questi bias indicano che le persone tendono ad affidarsi molto alla prima informazione che ricevono quando decidono, e al modo in cui viene presentata. Nel caso degli abbonamenti nei gacha, l'offerta iniziale può essere presentata come una promozione a tempo o un'occasione speciale, creando un senso di urgenza o di esclusività. Inoltre il prezzo dell'abbonamento può essere ancorato a un'alternativa più economica (come un singolo pull), facendolo sembrare in confronto un'opzione più ragionevole o attraente.</2>
+## b20.2.0
+<1>Effetto dotazione</1><2>: questo fenomeno descrive come le persone tendano a sopravvalutare oggetti o opportunità che già possiedono, semplicemente perché li hanno. Nel contesto degli abbonamenti nei gacha, chi ha già comprato la Welkin Moon può essere più propenso a rinnovarla, perché si è abituato a ricevere la ricompensa giornaliera di primogem e può sentire di perdersi qualcosa se non rinnova.</2>
+## b20.3.0
+<1>Impegno e coerenza</1><2>: questi principi dicono che le persone tendono a restare fedeli a decisioni o convinzioni prese in passato, anche quando nuove informazioni o circostanze suggerirebbero altro. Nel caso degli abbonamenti nei gacha, chi si è già impegnato a comprare la Welkin Moon può essere più propenso a continuare, perché ha già dimostrato un certo investimento nel gioco e può sentire di ricavarne più valore mantenendo l'abbonamento.</2>
+## b21
+<1>Nel complesso, le offerte in abbonamento nei gacha come la Welkin Moon sono efficaci perché fanno leva su questi e altri bias psicologici, creando un senso di valore, urgenza ed esclusività che può spingere i giocatori a comprare e a continuare a investire nel gioco.</1>
+## b23
+Conosco queste trappole, quindi non mi sorprende, ma mi preoccupa! E allora, c'è un modo per sostenere davvero un gacha?
+## b25
+Parte 3: Il costo dell'attenzione passiva
+## b27
+<1>Entrare ogni giorno è un altro problema, perché ogni singolo giorno porta una parte della tua attenzione passiva verso il gioco.</1> Aprire un gioco richiede 2-3 minuti, forse anche 1 da mobile, ma è tutto quello che ti toglie? Alcuni svantaggi che ho individuato:
+## b28.0.0
+Penserai al gioco più a lungo del minuto che ti serve per aprirlo, dopo averlo fatto
+## b28.1.0
+Se non hai voglia di giocare, ti sentirai costretto a fare qualcosa che non volevi fare
+## b28.2.0
+Se hai voglia di giocare, potresti finire per giocare anche se non ne avevi il tempo
+## b29
+Quando apri un gioco non per una ricompensa esterna ma per l'esperienza in sé, è sempre molto più sano. Lo stesso vale, come svantaggio, per gli eventi a tempo limitato. Ma per quelli il meglio che puoi fare è ignorarne qualcuno e accettare che ignorarne alcuni è una cosa buona.
+## b31
+L'altra soluzione sarebbe comprare un pacchetto di gemme, ma...
+## b32.cap
+Il mio consiglio? State semplicemente lontani da questa pagina del negozio.
+## b33
+...come vedete, sono piuttosto irragionevoli: il pacchetto da 6€ dà in pratica solo il doppio di quanto ottieni per *non* entrare nel gioco e prendere l'Express Supply Pass.
+## b35
+Il gioco vuole davvero che tu compri l'Express Supply Pass, perché è un incentivo a entrare. Io non voglio avere un incentivo a entrare, e sentire che mi perdo qualcosa se non lo faccio.
+## b37
+Parte 4: Calcoli razionali
+## b38
+Quali sono i costi e i benefici esatti (nascosti ed evidenti) della strategia che ho citato all'inizio dell'articolo?
+## b40
+Express Supply Pass
+## b41.0.0
+<1>Costo: 6€, 30 accessi</1>
+## b41.1.0
+<1>Beneficio: 19 (arrotondati) pull extra su qualsiasi banner</1>
+## b42
+Entrate F2P complessive note: 4880 shard.
+## b43
+Ricompense extra rispetto alle entrate F2P complessive senza eventi: <1>~38% in più.</1>
+## b45
+La mia strategia
+## b46.0.0
+<1>Costo: 60€, 90 accessi.</1>
+## b46.1.0
+<1>Beneficio: 190 pull extra su qualsiasi banner (30.000 shard).</1>
+## b47
+Conoscendo le probabilità, sono circa 3 personaggi a 5* in più (che potrebbero essere doppioni) nell'arco di circa due anni, al prezzo di 60€.
+## b52
+<1>1. La mia strategia "ragionevole" è un modo "razionale" di sostenere il gioco?</1>
+## b53
+Non proprio, almeno dal mio punto di vista: accelerare un gioco per un mese del 38% spendendo 6€, e solo sui pull (non sulle altre risorse che ti servono), resta deludente, e i costi nascosti (psicologici e di attenzione) sono troppo pesanti.
+## b55
+<1>2. C'è un modo di sostenere il gioco e ricevere qualcosa di buono in cambio?</1>
+## b56
+A me non sembra probabile! Se ne trovo uno, però, prometto che ve lo dico!
+## b58
+<1>3. C'è un modo di sostenere il gioco senza svantaggi, ricevendo comunque qualcosa in cambio?</1>
+## b60
+Pensando alla mia strategia, questa è l'alternativa che costa solo denaro. Sono esattamente 41 pull! Dopo tutta l'analisi, per quanto assurdo sembri, credo che sia molto meglio dell'alternativa, per me in particolare.
+## b61
+Non lo consiglio ma, se e quando deciderò di sostenere il gioco, comprerò semplicemente questo!
+## b62
+Non credo ci sia davvero bisogno di comprarlo, perché adoro la sfida di giocarlo da F2P!
+## b63
+Se mai pensate di sostenere il gioco, magari scegliete un pacchetto della dimensione che preferite.
+## b64
+Resta un modo molto deludente di spendere soldi in un gioco, e spero che cambino qualcosa. Un giorno.
+## b66
+È tutto per l'articolo di oggi! Cosa ne pensate delle "offerte" in abbonamento nei gacha? Fatemelo sapere nei commenti qui sotto!

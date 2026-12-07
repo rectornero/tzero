@@ -1,0 +1,82 @@
+## title
+Oltre, non contro: una lettera aperta sul gacha next-gen
+## excerpt
+Nero spiega perché TZERØ ha smesso di opporsi al gacha e ora va oltre: cosa significa gacha next-gen, una parola ai giocatori e agli studi, e perché le vecchie guide sono tornate.
+## b0
+<1>UNA LETTERA APERTA · GACHA NEXT-GEN</1>
+## b1
+<1>La lettera di Nero, composta con le sue risposte alla nostra intervista sul next-gen (novembre 2026). Una bozza che rivede prima della pubblicazione.</1>
+## b2.alt
+Una lettera scritta a mano sul davanzale di una finestra sopra un mare calmo all’alba, accanto una piccola capsula giocattolo, aperta e vuota, da cui esce luce. Caldo, pieno di speranza, palette TZERØ, nessun testo, nessun personaggio di giochi esistenti.
+## b3
+Come è cominciata
+## b4
+La prima volta che il gacha ha davvero fatto clic per me è stata Dragonspine, in Genshin Impact. Ci giocavo con mio cugino a Natale, e la musica si adattava così bene alla stagione che sembrava un inverno fantastico tutto nostro. Lì ho adorato scoprire la costruzione della squadra: Sucrose, Chongyun, Fischl e Bennett, scelti per come si sentivano le reazioni elementali, non per quanto erano forti. E ricordo <1>l’emozione di spendere risorse guadagnate con fatica</1> per un personaggio raro che avevo sognato, Albedo.
+## b5.alt
+Key art di Genshin Impact
+## b5.0
+Dove ha fatto clic: Genshin Impact. Key art © HoYoverse, Epic Games Store.
+## b6
+Quelle sensazioni erano bellissime, e mi piace condividerle apertamente. Ci sono state conseguenze buone e cattive, ma quella parte era vera.
+## b7
+Cosa me l’ha fatto avversare
+## b8
+Poi è arrivato l’altro lato. <1>Il panico di perdere le mie risorse senza controllo.</1> Sentirmi in trappola, con poca voce in capitolo sulla mia stessa giornata, e la naturale resistenza a compiti che dovevo fare o subirne le conseguenze. La paura di perdermi qualcosa. La frustrazione di non avere ciò che volevo senza grandi sacrifici. Non avere più tempo per i miei progetti e la mia creatività. E perdere scommesse come i 50/50, sentirmi sfortunato, sotto uno standard che non avevo scelto io.
+## b9
+Così per molto tempo <1>questo giornale è stato contro il gacha</1>. Ho scritto guide, tier list e consigli sui banner, poi ho scritto di come smettere, e poi ho archiviato tutto.
+## b11
+Perché ho smesso di oppormi
+## b12.alt
+Un sentiero di pietra lungo una costa soleggiata, un cartello con una stella e un vecchio libro su una pietra miliare
+## b12.0
+Curiosità, non opposizione.
+## b13
+Credo sia stata semplicemente curiosità. <1>Mi piace integrare più che rinunciare.</1> In un certo senso voglio tutto: ho sempre voluto una vittoria completa per tutti, un campo aperto, piuttosto che un conflitto in cui qualcuno perde ciò in cui sperava e tutti perdono qualcosa. È un po’ idealista, ma penso che il vero progresso nasca da convinzioni forti.
+## b14
+Opporsi richiede energia, e non costruisce niente. Quindi <1>TZERØ e Artache vanno oltre il gacha classico, non contro.</1>
+## b15.0
+Opporsi richiede energia, e non costruisce niente.
+## b16
+Cosa significa gacha next-gen
+## b17
+Il gacha next-gen è <1>un gacha che sostiene le sfide, ma non si basa su rimpianti irrimediabili</1>. Libertà al posto dei vincoli. Capisco il fascino del gacha come sfida, quindi togliere ogni vincolo non funziona. Ma i giochi possono avvicinarsi a ciò che è adatto al giocatore.
+## b19
+I principi sulla <1>pagina next-gen</1> sono ancora in costruzione. Alcuni sono già superati, e penso che <2>la flessibilità potrebbe diventare l’idea guida</2> dietro tutti. Richiede molto più lavoro, e sono disposto a farlo. Lì puoi mettere un cuore a quelli che contano per te, e suggerirne di tuoi.
+## b20
+A te, se in questo momento spendere è difficile
+## b21
+Capisco i tuoi sentimenti e i tuoi desideri. Stai cercando di vincere una sfida, e percorrere quella strada è il modo. Non la liquiderò come "solo un gioco": ciò che conta per noi spetta a noi deciderlo. Spero che tu trovi un modo per raggiungere ciò per cui ti impegni senza rinunciare a ciò a cui tieni: <1>denaro, tempo, libertà, legami</1>. Mi impegno ad aiutarti creando giochi che ti permettano di tuffarti con la stessa intensità e tensione proteggendo tutte queste cose. Se hai bisogno di una mano adesso, <2>qui c’è aiuto</2>.
+## b23
+A te, se ami il tuo gacha
+## b24
+Capisco la tua felicità: anch’io amo il genere. <1>Dimmi cosa ami, e come potrei sentirlo anch’io.</1> Ricordami cosa conta, così da godermi di più ciò a cui gioco e creare giochi che non dimentichino cosa ci spinge tutti verso i nostri amati mondi virtuali.
+## b25
+Perché le vecchie guide sono tornate
+## b26
+<1>Le vecchie guide sono la mia storia di creator.</1> Voglio che restino e raccontino quella storia ad amici curiosi e affini da ogni angolo della rete. Uno di loro potresti essere tu. Ognuna ora si apre con una breve nota "Allora e adesso" scritta da me, e alcune hanno note a margine. Tornerò anche con contenuti nuovi, alcuni finalmente frutto del mio lavoro, con l’aiuto delle nuove tecnologie.
+## b27
+Starchasers
+## b28
+Contrary Quest: Starchasers è il mio primo tentativo di viaggiare attraverso ciò che amo dei giochi. Quando ho cominciato a pianificare, pensavo di conoscere già ogni passo. Più lavoro, più capisco che non è così: i pianeti che visitano i nostri amati antieroi, le meccaniche che studio, i cambi di design che vale la pena fare, il gameplay che provo. Spero che tutto converga in una stella che non abbiamo mai trovato, da vivere insieme.
+## b29.alt
+L’equipaggio dell’astronave Contrary sul ponte sotto un cielo stellato viola
+## b29.0
+L’equipaggio della Contrary, il nuovo cast di Starchasers.
+## b30
+Agli studi che leggono
+## b31
+Il cuore della questione è questo: ho amato i vostri giochi. Vi devo qualcosa, anche se ho faticato. Avete ottenuto grandi cose, e vi ringrazio per ciò che mi avete insegnato, anche indirettamente. <1>Esploriamo insieme la nuova frontiera.</1> Possiamo fare ancora meglio, per i nostri obiettivi e per rendere il viaggio dei nostri giocatori degno di essere vissuto. La nostra porta è aperta: <2>lavora con noi</2>.
+## b32.alt
+Due piccole barche a vela che si incontrano su un mare calmo al tramonto, i loro equipaggi si passano una lanterna
+## b32.0
+La nostra porta è aperta.
+## b33
+Fare pace
+## b34
+Fare pace con il passato significa guarire: ritrovare energia, forza, comprensione e legami. Significa avere la forza di andare avanti. Per me conta molto. <1>Non mi piace lasciare indietro nessuno, e questo include il me del passato.</1>
+## b35
+Grazie per camminare con noi.
+## b36
+— Nero
+## b37
+<1>Continua a leggere: </1><2>cosa significa gacha next-gen</2><3> · </3><4>la strada che ci ha portato qui</4><5> · </5><6>la cronologia del giornale</6>

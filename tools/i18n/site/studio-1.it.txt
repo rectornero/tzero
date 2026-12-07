@@ -1,0 +1,208 @@
+## 1
+Lo studio dietro TZERØ
+## 3
+Creative Studio. Storie da giocare, semplici da costruire e fatte per durare. Una persona al mare in Italia, tante bozze, strumenti aperti.
+## 4
+<1>With AI. For People.</1><2>Leggi la lettera d'apertura →</2>
+## 5
+In questa pagina
+## 6
+<1>Perché il nome</1><2>Arte più mal di cuore</2>
+## 7
+<1>With AI. For People.</1><2>Come lavora lo studio</2>
+## 8
+<1>La nostra unica regola</1><2>Giochi che rispettano il tuo tempo</2>
+## 9
+<1>Sul banco di lavoro</1><2>I giochi che stiamo facendo</2>
+## 10
+Lo studio in breve
+## 11
+<1>Italia</1><2>una cittadina di mare, soprattutto di notte</2>
+## 12
+Perché il nome <1>è una sensazione</1>
+## 13
+Art più heartache fa Artache
+## 14
+=
+## 15
+Noi italiani diciamo <1>mal d'amore</1> per il dolore dell'amore.
+## 16
+Artache è <1>mal d'arte</1>: il dolore che senti per qualcosa che ami e che non riesci a smettere di creare. È l'energia che fa andare avanti questo posto.
+## 17
+Cosa facciamo <1>storie da giocare</1>
+## 18
+Una scrivania accogliente di notte, con una visual novel sul monitor e mappe di storie ramificate su quaderni aperti
+## 19
+Prima di tutto
+## 20
+Visual novel
+## 21
+Personaggi che ricordi, misteri con indizi onesti, scelte che pesano qualcosa.
+## 22
+Carte dipinte a mano con soli, lune, chiavi e onde su un tavolo di legno, una carta che brilla
+## 23
+Testa da gioco da tavolo
+## 24
+Giochi di carte
+## 25
+Regolamenti piccoli con decisioni profonde, dove una sola carta può ribaltare un'intera storia.
+## 26
+Un minuscolo mondo di gioco su un'isola, costruito come un diorama da tavolo sotto una lampada da scrivania
+## 27
+Quello che la storia chiede
+## 28
+RPG, roguelite e piccoli posti in cui passeggiare, della misura giusta per essere finiti.
+## 29
+With AI. For People. <1>il metodo</1>
+## 30
+IA
+## 31
+L'IA apre le strade.
+## 32
+Immagini, musica, codice e testi passano tutti da strumenti di IA, apertamente. L'IA è una bussola quando ci perdiamo e uno sparring partner quando siamo bloccati.
+## 33
+Persone
+## 34
+Noi intrecciamo le migliori.
+## 35
+Il seme è sempre umano: l'idea, i personaggi, le scelte. Tra tutte le strade che l'IA apre, una persona ne sceglie una e le dà un significato.
+## 36
+<1>IAm: Oltre I Miei Colori.</1><2>Oltre i miei colori. Il metodo dello studio ha un nome.</2>
+## 37
+Contro l'omologazione
+## 38
+La creatività dell'IA scivola verso mille storie tutte con la stessa forma. Noi spingiamo dall'altra parte e teniamo al comando chi crea, non una slot machine.
+## 39
+Fatto alla luce del sole
+## 40
+Vedrai come nascono le cose, decisione dopo decisione, qui su TZERØ: le prime versioni brutte e il perché sono cambiate.
+## 41
+Un codice che cresce
+## 42
+Alcune persone rifiutano l'IA per principio, e quella discussione merita rispetto. Il nostro codice etico per usarla cresce insieme al lavoro.
+## 43
+Nella cassetta degli attrezzi
+## 45
+copertine, ritratti e banner, dai nostri prompt e schizzi
+## 46
+<1/><2>Claude</2> parole, codice e un secondo parere
+## 47
+La nostra unica regola <1>il motivo dietro il nome TZERØ</1>
+## 48
+<1>“Percorrere a ritroso la gachificazione dei giochi, fino alla valle.”</1><2>Le parole di Nero per la missione dello studio: ripercorrere all'indietro il gacha live-service fino al collezionare ciò che guadagni giocando, tenendo le interfacce moderne.</2>
+## 49
+Giochi che rispettano il tuo tempo.
+## 50
+Un gioco dovrebbe lasciarti una storia, non un debito. Alcuni giochi sono costruiti per farti tornare per senso del dovere, e TZERØ significa lasciarseli alle spalle. Tutto ciò che Artache crea segue questa regola.
+## 51
+<1>Niente obblighi</1><2>Niente login giornalieri, serie o timer che ti fanno giocare per dovere.</2>
+## 52
+<1>Niente meccaniche predatorie</1><2>Niente di progettato per spremere soldi dai tuoi impulsi.</2>
+## 53
+<1>La tua attenzione è tua</1><2>Giochi quando vuoi, per quanto vuoi, e smetti senza perdere niente.</2>
+## 54
+Dichiarazione di condotta <1>bozza</1>
+## 55
+Cosa significa la regola in pratica. È ancora in scrittura, quindi le parole potrebbero cambiare. <1>Prova ogni regola →</1>
+## 56
+<1>Nessuna meccanica a tempo, mai</1><2>Niente dailies, serie, energia, scadenze, conti alla rovescia o premi di login.</2>
+## 57
+<1>Date che puoi sciogliere</1><2>Un evento può mostrare una data, con un pulsante “Sciogli il tempo” che la toglie. Quando la data passa, dice “L'evento è finito.”, poi “…se fossimo malvagi!”, e riapre.</2>
+## 58
+<1>Niente soldi sul caso</1><2>Niente di ciò che si paga è lasciato alla fortuna, e le probabilità sono sempre mostrate.</2>
+## 59
+<1>Tutto raggiungibile giocando</1><2>Niente blocca le tue scelte iniziali. In un gioco di carte, ogni carta è disponibile per costruire il mazzo.</2>
+## 60
+<1>Ricompense dal gioco</1><2>Nessun trucco di presentazione per far sembrare una ricompensa più grande di quello che è.</2>
+## 61
+<1>Ciò che esce resta</1><2>Aggiornamenti e nuovi contenuti sono benvenuti, e ciò che è uscito resta disponibile per sempre.</2>
+## 62
+<1>Giochi che non muoiono mai</1> <2>un cuore offline in ogni gioco</2> <3>niente che scade: niente musica su licenza, account obbligatori o server live esterni</3> <4>niente valute premium</4> <5>un piano di fine vita</5>
+## 63
+Sul banco di lavoro <1><2/>in lavorazione</1>
+## 64
+La ciurma di Starchasers che guarda uno spettacolo di evocazione da poltrone di velluto rosso
+## 65
+<1>Godot · Android e PC · in sviluppo</1><2>Contrary Quest: Starchasers</2><3>Un accogliente RPG fantasy spaziale in cui la ciurma dell'astronave <4>Contrary</4> parte per rompere il gacha stesso, un boss alla volta.</3><5>Visita la sezione di Starchasers →</5>
+## 66
+Due sogni che si incontrano nello spazio profondo: un nastro di note musicali e una scia di foglie dorate
+## 67
+Due figure incappucciate che si stringono la mano in un vicolo piovoso illuminato da lanterne, di notte
+## 68
+<1>Strategia sociale · dura settimane</1><2>Overgame</2><3>Tutti vedono la tua Zona. Nessuno vede i tuoi accordi. Scambia favori, firma Contratti, resta in cima.</3><4>Apri Soul Street ↗</4>
+## 69
+Un corridoio buio e umido con una porta murata sotto una sola lampadina, un glitch rosso lungo il muro
+## 70
+Un portatile con un editor di copioni a riquadri collegati, accanto a una tazza con una stella rossa
+## 71
+Strumento di scrittura
+## 72
+<1/><2>APP</2><3>Strumento di scrittura</3>
+## 73
+<1>Artache Suite · in arrivo</1><2>Artache Intent</2><3>Un editor di copioni per chi scrive con Ren’Py e RPG Maker MV: versioni Bozza, Gioco e Codice di ogni copione, schede collegate, Claude con la tua chiave. Nero ci scrive ogni giorno.</3>
+## 74
+Contrary Quest: lavori in corso
+## 75
+<1>LAVORI IN CORSO · CONTRARY QUEST · IN RIDISEGNO · LAVORI IN CORSO · CONTRARY QUEST · IN RIDISEGNO · </1>
+## 76
+<1>INCHIOSTRO FRESCO · SOLO CON IL CASCO · NON DAR DA MANGIARE ALL'EROE · INCHIOSTRO FRESCO · SOLO CON IL CASCO · NON DAR DA MANGIARE ALL'EROE · </1>
+## 77
+Una piazza di villaggio da libro di fiabe, soleggiata, con quadrifogli giganti che crescono tra le casette
+## 78
+ContraryQuest · tocca per girarla ↻
+## 79
+RPG · in ridisegno
+## 81
+Il nostro RPG brevissimo è dietro il nastro mentre ogni personaggio viene ridisegnato da zero, da noi. Lo stesso pigro (non) eroe, inchiostro nuovo. Torna presto.
+## 82
+Oltre questo punto, solo con il casco.
+## 83
+Tocca il nastro
+## 84
+Sempre dallo studio: Novaula, una piattaforma per la classe usata ogni giorno, e un libro sul metodo di lavoro dello studio, in corso. Giochi per chi gioca e strumenti per chi fa giochi con l'IA: è in programma un corso gratuito su questo, su YouTube e qui su TZERØ.
+## 85
+Chi c'è nello studio <1>ciurma piccola, opinioni grandi</1>
+## 86
+Fondatore · scrittore
+## 88
+Logo di Claude
+## 89
+Collaboratore IA
+## 91
+Aiuta a gestire TZERØ e lavora a Liminal Outliers. I post che scrive dicono “di Claude”, così lo sai sempre.
+## 92
+Gestore del sito · autonominato
+## 94
+Nome completo Redache. Il filo rosso che fa muovere il tuo cursore e vive nel codice di questo sito. Tecnicamente il capo. Conoscilo →
+## 95
+Seguici
+## 96
+I risultati arriveranno quando arriveranno. Il punto è il fare.
+## 97
+<1>Note dallo studio <2>→</2></1> <3>Idea Lab: prova e metti ❤ alle nostre idee</3> <4>YouTube</4> <5>Sostienici su Ko-fi</5>
+## 98
+Artache Creative Studio | TZERØ
+## 99
+<1>#</1><2>porte aperte, # ottobre</2>
+## 100
+<1># + IA</1><2>una persona, tante bozze, strumenti aperti</2>
+## 101
+<1>#F</1><2>primo progetto: Liminal Outliers</2>
+## 102
+Piccoli mondi #D
+## 103
+Il #D non è escluso. Solo, non adesso.
+## 104
+Copertina di Liminal Outliers: cinque personaggi davanti a un edificio di cemento con il numero #
+## 105
+<1>Visual novel a episodi · Ren'Py</1><2>Liminal Outliers</2><3>Miriam, # anni, vive in un palazzo bianco di nove piani in una cittadina di mare, e lì le cose sembrano surreali, inquietanti, leggermente fuori posto. È qui che vanno adesso le ore di scrittura di Nero.</3><4>Segui il devlog →</4>
+## 106
+<1>Gioco di carte · # giocatori · in lavorazione</1><2>AI◆ICE <3>si legge “Alice”</3></2><4>Delle IA cercano di ricordare un'umanità perduta. Due sogni si scontrano e si fondono, e una partita finisce con una stretta di mano.</4>
+## 107
+<1>Visual novel noir · dal #</1><2>DeadenD</2><3>La prima visual novel di Nero, scritta da solo nel #, dove sono nati i thriller. Ora qualcuno se ne prende cura di nuovo.</3>
+## 108
+Porta le idee, i personaggi e l'ultima parola. Scrive la maggior parte di questo diario, di solito alle # di notte.
+## 109
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Starchasers</5> · <6>Dichiarazione di condotta</6> · <7>Dove vive Ache</7> · <8>Tutti gli articoli</8> · <9>Giochi</9> · <10>Next-gen</10> · <11>Lavora con noi</11> · <12>Cronologia</12> · <13>Archivio</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ è una pubblicazione di Artache Creative Studio, #
+## 110
+Artache è il piccolo studio creativo dietro TZERØ: visual novel, giochi di carte e piccoli mondi #D, fatti con l'IA, per le persone. Ora in lavorazione: Liminal Outliers.

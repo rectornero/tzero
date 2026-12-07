@@ -1,0 +1,64 @@
+## title
+Le considerazioni notturne di Nero
+## excerpt
+Beh, ciao a tutti! Vi parla Nero. Stavo riflettendo su questo test a tempo pieno di dicembre, e ho alcune considerazioni importanti da condividere con tutti voi. Lasciate un commento qui sotto per dire la vostra!
+## b0
+Beh, ciao a tutti! Vi parla Nero.
+## b1
+Stavo riflettendo su questo test a tempo pieno di dicembre, e ho alcune considerazioni importanti da condividere con tutti voi. Lasciate un commento qui sotto per dire la vostra! Ecco, queste sono le mie!
+## b2
+La sezione premi – Concetto contro concetti
+## b3
+Programmazione contro flessibilità
+## b4
+<1>Vince: la flessibilità!</1>
+## b5
+Per ora, come sapete, qui su RectorNews abbiamo un post al giorno, e il post deve appartenere alla categoria del giorno.
+## b6
+Questo ha dei vantaggi, perché potete aspettarvi un contenuto specifico per ogni giorno.
+## b7
+Io però sono il tipo che ama divagare, quindi <1>lo trovo un vincolo piuttosto limitante</1>. In più, ho la tendenza ad avere giornate buone a caso per attività specifiche, e non posso prevedere quali saranno.
+## b8
+Visto che in questo momento sono l’unico a lavorare al nostro canale di notizie, sento il bisogno di cambiare piani e preferire la flessibilità.
+## b9
+Cosa significa? Sono ancora estremamente impegnato in questa parte del lavoro di creazione dei contenuti, la adoro! Ma voglio farla quando sento che è il momento giusto. Questo non riduce la quantità di cose che vedrete su questo canale: penso che probabilmente aumenteranno, perché potrò dedicarmi a ciò che mi ispira di più! Il che è una bella cosa, e mi porta al punto successivo.
+## b10
+Formale contro personale
+## b11
+<1>Vince: il personale!</1>
+## b12
+Ho adottato un approccio formale e impersonale per riempire tutti i contenuti dei canali di RectorStudio. Come prima, questo ha dei vantaggi, perché lo rende un canale formale e completo, ma sento che gli manca qualcosa.
+## b13
+<1>È come se dietro non ci fossero persone vere</1>, capite? Riuscite anche solo a dire chi sono e qual è il mio stile? Penso che un canale di notizie si trovi OVUNQUE, mentre il mio primo obiettivo qui è <2>entrare in contatto con VOI, quelli che ameranno il risultato del nostro lavoro</2>. Non si può fare con un canale di notizie anonimo, anche se riuscissi a renderlo perfetto.
+## b14
+Quindi sì, userò di più “io”, e userò “noi” quando ci saranno davvero delle persone dietro il lavoro svolto. <1>Vi terrò aggiornati sulle cose più piccole anche sugli altri canali social</1> (Facebook, Twitter, LinkedIn), e spero che vi piacerà questo atteggiamento amichevole e familiare, perché personalmente sento di averne bisogno!
+## b15
+Questo non significa che non ci saranno cose formali: mi piacciono le recensioni imparziali, gli articoli puliti eccetera. Questo non cambierà. Ma ho bisogno che questo canale sia vivo, e mi aspetto lo stesso da voi, cari follower, clienti e amici!
+## b16
+Altre considerazioni
+## b17
+Sull’ufficio
+## b18
+Ho fissato l’orario d’ufficio dalle 9:00 alle 17:00. L’ho fatto per dare un po’ di organizzazione al mio lavoro, ma ho scoperto che il mio cervello a volte tende a lavorare meglio di notte, e sto solo sprecando energie. Voglio estendere l’orario di lavoro nei giorni feriali! Penso però che lascerò fuori il fine settimana.
+## b19
+Oh, beh, questo non significa che lavorerò TUTTO IL TEMPO, sapete, anch’io ho una vita! Significa solo che, d’ora in poi, <1>potete bussare alla mia porta virtuale quando volete</1>, e risponderò, a qualunque ora. Fatelo pure, perché rende più vivace la mia giornata di lavoro!
+## b20
+Sulle priorità di consegna dei contenuti
+## b21
+Sembra una cosa professionale e complessa, ma il punto è molto, molto semplice: visto che mi serve ancora uno staff e ho UN SACCO di cose da fare, devo dare delle priorità. In questi giorni ho fatto fatica a portare avanti il progetto DeadenD mentre lavoravo anche alle notizie.
+## b22
+Questo mi porta ai prossimi due punti:
+## b23.0.0
+<1>MI SERVE UNO STAFF!</1> Ho un paio di amici che mi aiutano con lo sviluppo dei giochi, ma qui ho assolutamente bisogno di qualcuno. Assumerò dello staff e assegnerò gradi come quelli che trovate su Patreon, con le stesse identiche ricompense. Quindi, candidatevi! Vi porterò le caramelle. Sul serio.
+## b23.1.0
+<1>Settimane di concentrazione</1>: darò tutto me stesso per completare i progetti, ma ci sono settimane in cui ho solo bisogno di concentrarmi su qualcosa e andare avanti. È fondamentale nel processo creativo, perché l’ispirazione non dura per sempre. Va sfruttata finché c’è! Questo significa che a volte potrei rallentare con le notizie per concentrarmi sullo sviluppo. Vi terrò aggiornati su ogni singolo traguardo senza spoiler che potrò condividere. Potete anche entrare in ufficio e guardarmi condividere lo schermo mentre lavoro, se vi va! Ecco, è tutto! Se volete aiutarmi a far funzionare TUTTO, guardate il punto precedente e CANDIDATEVI!
+## b24
+Mentre mi rendo conto di avere poco tempo…
+## b25
+…mi rendo anche conto che ADORO aprire nuove opportunità. Quindi c’è qualcosa nella mia testa che deve uscire tra qualche giorno. Se state leggendo queste righe notturne, posso perfino anticiparvi di cosa si tratta: un nuovo canale!
+## b26
+Al momento mi sto occupando di contenuti sotto forma di giochi e notizie su temi correlati. Sto anche lavorando a un servizio di formazione per chi vorrebbe sporcarsi le mani con ciò che facciamo. C’è qualcosa che sento ancora mancare, ed è: una piattaforma dove VOI potete condividere il VOSTRO lavoro? Artisti, scrittori, programmatori, animatori che lavorano in questo campo e sono nuovi in questo mondo, rispondete alla mia chiamata! Ho bisogno di voi. Mi piacerebbe avervi sulla mia nuova piattaforma!
+## b27
+Passando al concreto.
+## b28
+Beh, è tutto. Volete sapere cosa succede dopo? Beh, torno allo sviluppo di DeadenD, ovviamente! Quindi, per favore, commentate qui sotto mentre lo faccio: mi piacerebbe rispondere alle vostre opinioni su questo rumore notturno e chiacchierone che ho appena condiviso!

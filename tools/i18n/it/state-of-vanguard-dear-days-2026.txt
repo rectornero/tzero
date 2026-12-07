@@ -1,0 +1,86 @@
+## title
+Lo stato del gioco nel 2026 | Cardfight!! Vanguard Dear Days
+## excerpt
+La serie Dear Days è la casa su console e PC di Bushiroad per il gioco di carte Vanguard. Il gioco attuale è Dear Days 2, sviluppato da FuRyu, uscito su Nintendo Switch e Steam il 30 gennaio 2025.
+## b0
+<1>LO STATO DEL GIOCO · 2026</1>
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Cardfight!! Vanguard Dear Days a novembre 2026. Indice di Libertà della Bussola: 89/100 (probabile 82–94), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Cardfight!! Vanguard Dear Days su TZERØ</4>
+## b2.alt
+Carte che brillano su un tavolo dopo la scuola al tramonto, con un pianeta sognante che sorge da esse
+## b3
+La serie Dear Days è la casa su console e PC di Bushiroad per il gioco di carte Vanguard. Il gioco attuale è Dear Days 2, sviluppato da FuRyu, uscito su Nintendo Switch e Steam il 30 gennaio 2025 [1]. Ha sostituito l’originale del 2022 come luogo in cui arrivano in digitale i nuovi set di Vanguard. Non abbiamo trovato segni di un Dear Days 3. Se hai giocato il primo, o hai lasciato Dear Days 2 all’inizio del 2025, ecco com’è adesso.
+## b5
+Cosa è cambiato dal 2024
+## b6
+Dear Days 2 ha portato i personaggi dell’anime DivineZ ed è uscito con <1>oltre 3.000 carte</1> per il formato Standard, da "Descent of the King of Knights" a "Banquet of Divas" [1][14]. Nel corso del 2025 Bushiroad ha aggiunto set più recenti come contenuti scaricabili a pagamento, chiamati <2>volumi Card Unlock</2>. Il primo, DZ-BT04 "Destined Showdown", è arrivato ad aprile 2025 [4]; altri sono seguiti a settembre e dicembre 2025, e i quattro volumi dell’Additional Card Unlock Pass si sono completati entro la fine dell’anno [8][9][6]. La serie è proseguita nel 2026: Card Unlock Vol. 8, "Festival Booster 2025", è uscito ad aprile 2026 [5][10][16].
+## b8
+Le patch hanno tenuto aggiornate le regole. La versione 1.6.0, uscita il 4 e 5 febbraio 2026, <1>ha aggiornato le carte limitate</1> e corretto dei bug [11].
+## b9
+Cosa fa bene
+## b10
+Sulla nostra Bussola, Dear Days 2 ottiene 89 su 100, probabilmente tra 82 e 94. Si legge in modo molto diverso dai giochi di carte free-to-play, perché il suo modello di business è <1>un gioco a prezzo pieno con aggiunte fisse</1>.
+## b11
+<1>Casualità a pagamento.</1> Niente di ciò che paghi è casuale. Compri il gioco, a circa 64,99-69,99 $ [1][15]. Le buste nel gioco si comprano con punti guadagnati negli scontri della storia e nelle partite online, e le carte doppie diventano punti creazione per creare le carte che vuoi [12][13]. I DLC Card Unlock aggiungono al negozio di gioco le buste di un nuovo set e rendono le sue carte creabili [4]. I DLC Complete Playset vendono direttamente quattro copie di ogni carta C, R, RR e RRR di un set, a prezzi fissi di circa 6,99-14,99 $ su Steam [7][8].
+## b12
+<1>Costo di una carta desiderata</1>, letto per un gioco di carte. Non ci sono personaggi da pullare, quindi abbiamo misurato "un playset completo delle carte chiave di un nuovo set". I mazzi di Vanguard ammettono quattro copie. Per un nuovo set, è un volume Card Unlock a circa 19,99 $ [9], e poi il gioco gratuito oppure un Complete Playset a prezzo fisso. Circa 20-35 $ a set, e il caso medio e il caso peggiore sono lo stesso numero, perché niente è lasciato al caso.
+## b14
+<1>Nessun orologio su ciò che ami.</1> Non abbiamo trovato banner o oggetti estetici a tempo. I DLC restano in vendita e vanno comprati una volta sola [9].
+## b15
+<1>Obbligo quotidiano.</1> Non abbiamo trovato stamina, serie di accessi o missioni giornaliere. Giochi quando vuoi.
+## b16
+<1>Controllo del giocatore e ritorno.</1> La modalità storia si può mettere in pausa in qualsiasi momento senza perdere nulla [12].
+## b17.0
+Niente di ciò che paghi è casuale.
+## b18
+Dove limita ancora i giocatori
+## b19
+<1>Percorso gratuito.</1> Ogni carta del gioco base si può guadagnare giocando, e alcuni giocatori dicono di aver costruito il loro mazzo preferito in meno di cinque ore [13]. Ma ogni set uscito dopo il lancio richiede prima un volume Card Unlock a pagamento [4][6]. Alcuni giocatori trovano eccessivo far pagare i nuovi set sopra un gioco a prezzo pieno [13]; altri trovano generose le entrate nel gioco. Entrambe le opinioni sono legittime, e la Bussola lo legge come forte più che perfetto.
+## b20
+<1>Probabilità e pity, alla luce del sole.</1> Visto che le buste si comprano solo con punti guadagnati, le loro probabilità contano meno che in un gacha. Comunque non abbiamo trovato pubblicate le probabilità delle buste nel gioco, e mostrarle sarebbe una vittoria facile.
+## b21
+<1>Power creep e pressione del meta.</1> Il pool di carte segue il vero gioco Vanguard, quindi i set più nuovi portano carte più forti, e le liste delle carte limitate cambiano ciò che puoi giocare [11]. Le classificate online sono facoltative, e non abbiamo trovato ricompense che ti costringano a inseguire il set più nuovo.
+## b22
+<1>Costo nel tempo.</1> Ogni nuovo set è un piccolo acquisto, ma si sommano. L’Unlock Pass da quattro volumi è in vendita a circa 64,99 $ [6][8], più o meno il prezzo del gioco stesso.
+## b23.0
+Tra i giochi di carte che abbiamo letto finora, è il più vicino all’idea next-gen: la collezione e le buste restano, e niente di ciò che si paga è casuale.
+## b24
+Cosa dovrebbe sapere chi torna a giocare
+## b25
+Il gioco a cui tornare è Dear Days 2, non l’originale. I tuoi acquisti sono permanenti, niente funziona a timer, e puoi rientrare con i tuoi tempi. Se vuoi solo giocare la storia o partite tranquille, il gioco base è completo da solo. Se vuoi i set più nuovi, controlla quali volumi Card Unlock possiedi, e ricorda che i Complete Playset ti permettono di saltare il grind delle buste a un prezzo fisso e noto. Tra i giochi di carte che abbiamo letto finora, è il più vicino all’idea next-gen: la collezione e le buste restano, e niente di ciò che si paga è casuale. Ciò che potrebbe ancora migliorare è una visione più chiara delle probabilità delle buste e un modo più gentile di integrare i nuovi set in ciò che i giocatori hanno già pagato.
+## b26
+Fonti
+## b27.0.0
+<1>Cardfight!! Vanguard Dear Days 2 appears on Switch and PC</1>, Siliconera, 2025-01
+## b27.1.0
+<1>Sito ufficiale di Cardfight!! Vanguard Dear Days 2</1>, Bushiroad
+## b27.2.0
+<1>Card Unlock (pagina DLC)</1>, Bushiroad
+## b27.3.0
+<1>DD 2: Card Unlock Vol.1 [DZ-BT04] 'Destined Showdown'</1>, Steam (scheda Bushiroad), 2025-04-17
+## b27.4.0
+<1>DD 2: Card Unlock Vol. 8 [DZ-SS11] 'Festival Booster 2025'</1>, Steam (scheda Bushiroad), 2026-04-15
+## b27.5.0
+<1>DD 2: Additional Card Unlock Pass</1>, Steam (scheda Bushiroad)
+## b27.6.0
+<1>DD 2: Complete Playset 07 'DZ-BT2'</1>, Nintendo eShop
+## b27.7.0
+<1>Elenco e prezzi dei DLC di VGDD2</1>, SteamDB
+## b27.8.0
+<1>DD 2: Card Unlock Vol. 6 [DZ-BT07] 'Moon Fangs &amp; Cerulean Blaze'</1>, Deku Deals, 2025-12-03
+## b27.9.0
+<1>DD 2: Card Unlock Vol. 8 [DZ-SS11] 'Festival Booster 2025'</1>, Deku Deals, 2026-04
+## b27.10.0
+<1>Cardfight!! Vanguard Dear Days 2 (Switch): all the updates (latest: Ver. 1.6.0)</1>, Perfectly Nintendo, 2026-02
+## b27.11.0
+<1>Cardfight Vanguard Dear Days 2 - Review</1>, Sirus Gaming, 2025
+## b27.12.0
+<1>THIS is a $70 game??? (discussione)</1>, Steam Community, 2025
+## b27.13.0
+<1>Cardfight!! Vanguard Dear Days 2 announced for Switch, PC</1>, Gematsu, 2024-08
+## b27.14.0
+<1>Cardfight!! Vanguard Dear Days 2 su Steam</1>, Steam
+## b27.15.0
+<1>Comunicato stampa di Card Unlock Vol.8 'Festival Booster 2025'</1>, Bushiroad, 2026-04-16
+## b28
+<1>Hai notato un fatto che è cambiato? Studi e lettori possono scriverci da </1><2>Lavora con noi</2><3>; correggiamo le letture alla luce del sole.</3>

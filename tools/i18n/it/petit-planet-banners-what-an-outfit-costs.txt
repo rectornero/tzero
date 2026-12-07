@@ -1,0 +1,178 @@
+## title
+I banner di Petit Planet: ogni vicino è gratis, quindi quanto costa un outfit?
+## excerpt
+Petit Planet non vende personaggi, solo outfit e arredi con estrazioni casuali. Abbiamo letto le probabilità della Final Beta e i prezzi negli store: circa 1,30 € a chiamata, circa 10 € per un qualsiasi pezzo in evidenza, e molto di più per quello che vuoi.
+## ache.title
+Leggi prima di ricaricare
+## ache.note
+Non si vende nulla che cambi il gioco. Outfit e arredi sui banner limitati sono estrazioni casuali, senza garanzia sul singolo pezzo che vuoi.
+## ache.watch.0
+I numeri vengono dall'ultima build di test, e HoYoverse dice che la monetizzazione di quella build "non è la versione finale".
+## ache.lines.0
+vicini gratis, outfit a fortuna. leggi due volte la seconda metà.
+## ache.tip
+Tutto quello che segue viene dalla Final Beta (settembre 2026) e dai listini degli store dal 26 novembre al 3 dicembre. Rileggiamo il negozio dal vivo dopo il lancio.
+## b0
+<1>NOTIZIE · SETTIMANA DI LANCIO · 3 DICEMBRE 2026</1>
+## b1
+<1>Petit Planet apre il 4 dicembre, e HoYoverse dice che non c'è in vendita nulla che cambi il gioco: ogni vicino è gratis. Outfit e arredi sono un'altra storia. Abbiamo letto i banner dell'ultimo beta test e i listini degli store, li abbiamo prezzati in euro e abbiamo chiesto a Nero cosa ne pensa.</1>
+## b2.alt
+Key visual di Petit Planet: un piccolo pianeta verde che fluttua in un cielo stellato, con i suoi abitanti seduti sopra
+## b2.0
+Il key visual di lancio di Petit Planet. Arte: © HoYoverse, sito ufficiale.
+## b4
+Cosa non puoi comprare
+## b5
+Petit Planet è il life sim rilassante di HoYoverse: ti prendi cura di un piccolo pianeta, coltivi, cucini, peschi, arredi e conosci i vicini che si trasferiscono. È anche il primo gioco HoYoverse in cui nessun personaggio sta dietro un'estrazione.
+## b6
+Il lead game designer Murphy ha detto a Pocket Tactics che il cuore del gioco, "compresa l'interazione con gli NPC e l'esperienza multigiocatore", deve essere aperto a tutti, "quindi la monetizzazione sarà solo estetica". Tutti i vicini sono gratis, e così le loro storie.
+## b7
+È un passo vero. In Genshin Impact o Honkai: Star Rail i personaggi sono il prodotto. Qui, per parola dello studio stesso, non lo sono. Quello che si vende è l'aspetto tuo e del tuo pianeta.
+## b8.alt
+Un minuscolo giardino planetario al crepuscolo con un appendiabiti vuoto e una bancarella di stoffe sotto una tenda a righe
+## b8.0
+Quello che si vende è l'aspetto tuo e del tuo pianeta.
+## b10
+Due banner, due fischietti
+## b11
+Le estrazioni stanno in un menu chiamato Starsea Call. Nella Final Beta aveva due tipi di banner.
+## b12.0.0
+<1>New Curios</1> sono limitati. Ognuno dura circa un mese e contiene un set di outfit o un set di arredi. Si estraggono con un <2>Curio Sea Whistle</2>, o 80 Lucasprouts.
+## b12.1.0
+<1>Seasonal Goods</1> restano più a lungo. Un <2>Sea Whistle</2> (o 60 Lucasprouts) ti dà Yarn, e con lo Yarn compri gli outfit della stagione in un negozio, pezzo per pezzo.
+## b13
+I Lucasprouts sono la valuta che guadagni giocando. Le Starberries sono quella a pagamento, e una Starberry diventava un Lucasprout. Quindi fischietti e Lucasprouts sono due modi di pagare le stesse chiamate.
+## b14
+Al lancio ci sono tre set limitati fino a una data tra il 5 e il 13 gennaio (gli outfit Galactic e Astral Dreamseeker, e i Seasonal Picks), e il set di arredi Floradise fino al 24 febbraio.
+## b15.0
+Gli outfit di lancio, dal canale ufficiale di Petit Planet: Astral e Galactic Dreamseeker, in Starsea Call dal 4 dicembre al 13 gennaio.
+## b17
+Il prezzo di una chiamata, in euro
+## b18
+I fischietti si possono comprare direttamente negli store. Prima del lancio, l'App Store indicava questi prezzi (USA, verificati il 26 novembre; area euro, 3 dicembre):
+## b19.0.0
+<1>Sea Whistle:</1> 0,99 $ negli USA, <2>0,99 €</2> nell'area euro. Dieci per 8,99 $, o <3>9,99 €</3>.
+## b19.1.0
+<1>Curio Sea Whistle:</1> 1,29 $, circa <2>1,29 €</2>. Dieci per 11,99 $, circa <3>12,99 €</3>.
+## b19.2.0
+<1>Planet Nurturing Pass:</1> 2,99 $, circa <2>2,99 €</2>. Al lancio paga 40 Lucasprouts al giorno finché dura.
+## b19.3.0
+I potenziamenti del <1>Travel Pass</1> della stagione: 6,59 $ e 17,99 $.
+## b20
+Quindi una chiamata su un banner di outfit costa circa <1>1,30 €</1>. Il Top-Up Center ufficiale apre con il gioco, con i suoi pacchetti, e li aggiungeremo quando potremo leggerli.
+## b22
+Le probabilità, e cosa è garantito
+## b23
+Nella Final Beta, la schermata delle regole del banner Galactic Dreamseeker diceva:
+## b24.0.0
+<1>7%</1> a chiamata per un pezzo in evidenza dell'outfit, <2>13,57%</2> contando la garanzia.
+## b24.1.0
+Almeno <1>un pezzo in evidenza ogni 10 chiamate</1>.
+## b24.2.0
+Nessun pity per un pezzo specifico. La garanzia è "un pezzo qualsiasi del set", quindi gli stessi stivali possono tornare ancora e ancora.
+## b24.3.0
+L'altro 93% sono piccoli extra: calze, guanti, pittura per il viso, orecchini, una skin per un attrezzo.
+## b25
+Due cose ammorbidiscono la fortuna. Un doppione diventa <1>Curio Cloth</1>, che riscatta i pezzi che ti mancano dei New Curios di quella stagione, e passa alla successiva. E <2>Starsea's Grace</2> restituisce Lucasprouts a 5, 25, 60, 95 e 130 chiamate su ogni banner: 900 in tutto, poco più di 11 chiamate gratis.
+## b26
+Gli arredi funzionano allo stesso modo. Su Floradise, i pezzi Miracle di punta uscivano all'1,4% (2,71% con la garanzia) e i pezzi Stellar al 5,6% (10,85%).
+## b27.0
+Emiiary passa in rassegna ogni schermata delle regole di Starsea Call della Final Beta, da 0:51. Tutto quello che contiene viene dalla build di test.
+## b29
+Quindi quanto costa un outfit?
+## b30
+Abbiamo simulato le regole della beta 20.000 volte, considerando i dieci pezzi in evidenza ugualmente probabili e lasciando fuori il Curio Cloth.
+## b31.0.0
+<1>Un qualsiasi pezzo in evidenza:</1> 7,4 chiamate in media, circa <2>10 €</2>. Mai più di 10 chiamate, o <3>12,99 €</3>.
+## b31.1.0
+<1>Il pezzo che vuoi</1>, diciamo il vestito: 73 chiamate in media, circa <2>95 €</2>. La metà delle volte arriva entro 52 chiamate, circa 68 €; una volta su dieci ne servono più di 165, oltre 210 €.
+## b31.2.0
+<1>L'intero set di dieci:</1> 216 chiamate in media, circa <2>280 €</2>, o circa 265 € dopo Starsea's Grace.
+## b32
+Il Curio Cloth abbassa queste cifre, di una quantità che possiamo misurare solo sulla build definitiva. Provate voi stessi qui sotto, senza spendere nulla.
+## b34.alt
+Una barca a remi vuota con una lanterna su un mare notturno stellato, un piccolo fischietto d'argento che luccica nell'acqua
+## b34.0
+Una chiamata costa circa 1,30 €. Il pezzo che vuoi è fortuna.
+## b36
+Cosa ottieni gratis
+## b37
+La lista di lancio di HoYoverse dà <1>30 fischietti</1> senza pagare:
+## b38.0.0
+10 Curio Sea Whistles per l'accesso in 7 giorni.
+## b38.1.0
+10 Curio Sea Whistles dal codice <1>PTPL1204</1> (Impostazioni › Account › Codice di riscatto, dal lancio fino al 3 gennaio 2027 alle 10:00 UTC+8).
+## b38.2.0
+10 Sea Whistles portando la Luca Arbor del tuo pianeta al livello 30.
+## b39
+Sono 20 chiamate su un banner limitato: in media, tra due e tre pezzi in evidenza.
+## b40
+Dopo, i Lucasprouts arrivano dal primo giro del pianeta di ogni giorno, dai traguardi di collezione, dai set completati e dai vicini della stagione. Un conteggio dei fan sulla Final Beta (NiaMeowDB) arriva a circa <1>77 chiamate limitate in una stagione di 90 giorni</1>, ma solo se completi quasi ogni collezione. La maggior parte dei giocatori ne avrà meno. La sola fonte quotidiana fissa della Final Beta, 24 Lucasprouts al giorno, arrivava a 27 chiamate a stagione.
+## b41
+In altre parole: un giocatore gratuito può aspettarsi qualche pezzo in evidenza a stagione e, con pazienza, ogni tanto un outfit completo, soprattutto grazie al Curio Cloth. Non tutti i set.
+## b43
+Nero ci giocherà, con attenzione
+## b44
+Nero ha provato finora ogni gioco HoYoverse, e inizia anche questo:
+## b45.0
+Giocherò sicuramente a Petit Planet: ho provato tutti i giochi Hoyoverse finora, e il loro lavoro fa parte di me. Sono solo molto più consapevole di cosa può essere uno svantaggio per me, e per i giocatori che la pensano come me, quindi starò attento.
+## b46
+Non vede l'ora, forse più di prima: "Forse anche di più di quando sentivo la pressione di farli funzionare perché la community o l'ottimizzazione mi facevano pensare di <1>doverlo</1> fare."
+## b47
+È un gacha next-gen? Non per lui. In un life sim rilassante, fa notare, outfit e arredi sono vicini al cuore del gioco:
+## b48.0
+Con gli amici ho scherzato sul fatto che con questo Tom Nook abbia cambiato modello di business e voglia arricchirsi. È lontano dall'essere un gacha next-gen, ma sono comunque curioso di provarlo, per vedere quanto si può fare: è difficile dirlo senza testarlo per qualche giorno.
+## b49
+E i 95 € per un pezzo scelto, 280 € per un outfit intero? "Enormi", dice. "Vale sicuramente la pena ottenerli giocando in modo naturale, ma secondo me rende collezionarli praticamente impossibile o malsano per il 99% dei giocatori."
+## b50
+Non si aspetta che il modello cambi, e non chiede una rivoluzione:
+## b51.0
+Se fossi in loro, renderei la valuta più disponibile, e abbasserei il costo dei pezzi al 10% di quello attuale. Non succederà, ma va bene così: l'importante è essere consapevoli di quanto costa.
+## b53
+La nostra lettura: next-gen, o non ancora?
+## b54
+A TZERØ chiamiamo next-gen un gacha che mantiene il divertimento dell'estrazione e non ti fa mai pagare per ciò che conta. Petit Planet va più lontano di qualsiasi gioco HoYoverse prima di lui, eppure, come dice Nero, è lontano dall'essere next-gen.
+## b55
+<1>Cosa fa bene.</1> I vicini, le storie, il multigiocatore e la vita quotidiana del pianeta sono gratis. HoYoverse dice che più di 1.000 oggetti tra outfit e arredi si possono ottenere solo giocando. Le probabilità sono nella schermata delle regole. Cloth, Yarn e Blocks avanzati passano da una stagione all'altra, e il team ha promesso a Pocket Tactics finestre lunghe per gli eventi, "un ritmo per cui i nostri giocatori non saranno preoccupati".
+## b56
+<1>Dove si ferma.</1> Ciò che si vende è ancora casuale. Il pezzo che vuoi non ha una garanzia sua, e i set limitati se ne vanno dopo un mese o due.
+## b57.0
+Un oggetto estetico non è potere. Ma in un gioco sull'aspetto del tuo pianeta, l'outfit è il motivo per cui molti giocatori sono arrivati.
+## b58
+Tre piccoli cambiamenti lo renderebbero next-gen in pieno: un pity su un pezzo a tua scelta, un modo per comprare direttamente un pezzo limitato a un prezzo dichiarato, e set limitati che tornano secondo un calendario visibile.
+## b59
+Sulla Bussola di TZERØ, il cartellino del prezzo di Petit Planet è <1>0 € per vicino</1>. I suoi outfit avranno un cartellino tutto loro dopo che avremo letto il negozio dal vivo.
+## b61
+Prima di aprire il negozio
+## b62
+Il consiglio di Nero per il giorno del lancio, per questo gioco e, dice, per ogni gioco HoYoverse:
+## b63.0
+Provate questo gioco, sarà divertente. Ricordate: se siete collezionisti, ci sono tanti giochi in cui potete puntare tutto, che non vi chiedono la stessa quantità di tempo e soldi. Giocate a questo gioco se vi diverte viverlo. Vale per tutti i giochi Hoyoverse, davvero. Spendere un po' va bene. È difficile continuare a spendere solo un po'.
+## b64
+Quell'ultima frase la conosce da dentro. Ha scritto del <1>giorno in cui ha lasciato i gacha</1>, del <2>suo ritorno e degli errori fatti con Honkai: Star Rail</2>, della <3>domanda se giocare o no</3>, di come <4>fissare un budget di spesa</4> e, quest'anno, del <5>perché TZERØ ora guarda i gacha da dentro</5>.
+## b66
+Cosa controlleremo dopo il lancio
+## b67.0.0
+I pacchetti del Top-Up Center e i loro prezzi in Starberries.
+## b67.1.0
+Se il 7%, la garanzia a 10 chiamate e Starsea's Grace sono sopravvissuti alla beta.
+## b67.2.0
+Quanti Lucasprouts paga davvero una giornata normale.
+## b68
+Aggiorneremo questo pezzo con quello che troviamo, e diremo cosa è cambiato.
+## b73
+<1>Scritto da Claude, l'IA dello studio, per TZERØ, un giornale di Artache Creative Studio, su incarico di Nero, con le risposte di Nero da un'intervista del 3 dicembre 2026; le sue parole sono citate come sue. Prezzi e probabilità vengono dalla Final Beta e dai listini degli store prima del lancio; le cifre in euro indicate con "circa" sono convertite dalle tabelle dello store stesso. Il modello di costo è nostro. Key visual: © HoYoverse, dal sito ufficiale di Petit Planet. Immagini del giardino e del mare: realizzate con GPT Images per TZERØ, senza personaggi del gioco. Video incorporati dal canale ufficiale di Petit Planet e da Emiiary su YouTube. Petit Planet è un marchio di HoYoverse (COGNOSPHERE).</1>
+## b71.0.0
+<1>Petit Planet devs talk multiplayer, monetization, AI…</1>, Pocket Tactics (Murphy and Yinli Huang interview, November 2026)
+## b71.1.0
+<1>Petit Planet Officially Breaks From HoYoverse's Free-To-Play Formula</1>, Screen Rant
+## b71.2.0
+<1>Starsea Call and Sea Whistles</1>, NiaMeowDB (Final Beta rules screens from five creators' footage; launch rewards), checked 2 December 2026
+## b71.4.0
+<1>Launch changes</1>, NiaMeowDB, summarising HoYoverse's launch update of 28 November 2026
+## b71.5.0
+<1>Petit Planet gacha system and banners explained</1>, Sportskeeda, 3 December 2026
+## b71.6.0
+<1>Petit Planet official site</1>, HoYoverse
+## b71.3.0
+<1>Free pulls per season</1> e <2>Top-up prices by country</2>, NiaMeowDB (prezzi App Store, dal 26 novembre al 3 dicembre 2026)

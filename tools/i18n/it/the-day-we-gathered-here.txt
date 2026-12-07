@@ -1,0 +1,78 @@
+## title
+Il giorno in cui ci siamo riuniti qui
+## excerpt
+"Cosa significa... essere un avventuriero nel nostro mondo?" Nero aspettava alla stazione, rimuginando su una strana domanda che gli era venuta in mente dal nulla. Era sempre stato affascinato dagli anime e dalle storie di eroi che devono superare prove per trovare sé stessi, la propria famiglia, la propria ragion d’essere.
+## b0.0
+<1>"Cosa significa... essere un avventuriero nel nostro mondo?"</1>
+## b1
+Nero aspettava alla stazione, rimuginando su una strana domanda che gli era venuta in mente dal nulla. Era sempre stato affascinato dagli anime e dalle storie di eroi che devono superare prove per trovare sé stessi, la propria famiglia, la propria ragion d’essere.
+## b3
+Si guardò intorno: tante persone aspettavano di partire da lì, proprio come lui. Alcune dovevano andare al lavoro, lo intuiva dai completi che indossavano, altre erano studenti.
+## b7
+<1>"A scuola... al lavoro"</1>. Ripensò alle sue esperienze: imparare competenze tecniche, provare questo e quel lavoro per un po’. Niente però sembrava fare per lui.
+## b9
+<1>"Cos’è che mi manca?", si chiese. "No, non dev’essere la domanda giusta."</1>
+## b11
+Fu distratto dal gruppo di studenti, che ridevano di qualcosa. Sembravano molto più allegri degli impiegati.
+## b13
+<1>"Giusto. La domanda è: cos’è che mi </1><2>serve</2><3>."</3>
+## b15
+Anche lui aveva qualche amico, ma erano tutti un po’ diversi. Tutti contenti delle loro vite, dei loro lavori, delle loro scelte. E lui? Qual era il problema? Poi gli tornò in mente un personaggio di un anime che gli piaceva guardare: <1>"Voglio essere un avventuriero. Aiutare gli altri."</1>
+## b17
+<1>"Esiste una cosa come essere un avventuriero... in questa vita?"</1> Non gliene veniva in mente nessuna. Il treno sibilò, un rumore enorme gli riempì le orecchie. Poi si fermò. La gente si affrettò a salire.
+## b19
+"Dove sto andando, di nuovo?", si chiese. Era un colloquio di lavoro per un’azienda da cui aveva ricevuto un’email. Fissò il treno, come se fosse un film. Il treno chiuse le porte. Poi, lentamente, partì.
+## b21
+"Sono ancora qui, eh?", si disse. Ora la stazione era vuota, era l’unico ancora ad aspettare.
+## b23
+<1>"Non voglio fare l’impiegato."</1>, si disse. O era davvero lui? La voce nella sua testa suonava più decisa di quella a cui era abituato.
+## b25.0
+<1>"Voglio trovare la mia famiglia. Il mio orizzonte. La nostra storia."</1>
+## b27
+Era solo un momento romantico, sull’onda del leggero shock di aver saltato il colloquio di lavoro senza un motivo apparente?
+## b29
+Poi, proprio in quel momento, guardò il diario blu che teneva in mano: era blu scuro, con un timone di nave in metallo appeso come segnalibro.
+## b31
+<1>"Voglio scrivere storie."</1> Stava ancora fissando il diario. "Storie vere. Come succedono le storie in questo mondo?" La sua voce interiore aveva ora un tono diverso: sembrava giovane. Gli ricordava quando era bambino. Allora ogni viaggio era una storia, era sempre felice, gli occhi gli brillavano mentre guardava i suoi amici, quello che facevano insieme.
+## b33
+<1>"Una storia... ha bisogno di persone che sappiano sognare con te. No?", concluse. "Le persone non possono sognare qualcosa a cui non sono abituate. Vale per me, come per chiunque potrei incontrare."</1>
+## b35
+Si alzò dalla panchina della stazione su cui era seduto. "Come potrei trasmettere quel sogno? Dopotutto mi piace solo giocare ai videogiochi, e sognare a occhi aperti. Le mie competenze non sono neanche lontanamente all’altezza di ciò che sogno di fare."
+## b37
+Salì le scale della stazione e, fuori, lo aspettava una luce estiva calda e luminosa.
+## b39
+La stazione era quasi vuota, ma la sua immaginazione fuggì per un momento: tutto intorno c’erano ragazzi che ridevano, parlavano, condividevano le loro esperienze. Alcuni parlavano di nuovi personaggi, e un altro gruppo sognava di creare un nuovo gioco. Altri stavano organizzando una gita da qualche parte. Poi uno di loro gli si avvicinò.
+## b43
+<1>"Allora, Nero, qual è il prossimo passo?"</1> Conosceva quella voce: era Rise, la sua amica. Era una domanda che gli faceva spesso. Lui faceva sempre del suo meglio per rispondere, anche quando a volte non ne aveva idea. Allora tirava fuori un’idea, e ne discutevano. Non le aveva mai detto che le idee gli venivano dal nulla... ma aveva la sensazione che lei lo sapesse già.
+## b45
+Eppure, parlandone insieme, quelle idee prendevano forma. Lei aveva l’immaginazione e la buona volontà per condividere quel tipo di viaggio.
+## b47.0
+E allora..? Dove andiamo?
+## b49
+Nero sorrise. Le tante persone che parlavano in tutta la stazione svanirono. La luce estiva, però, era ancora lì. La risposta era facile, ed era lì da sempre.
+## b51
+Un’avventura non è un progetto: entrambi erano impossibili da ripetere, ma la grande differenza era che un’avventura nasce da tanti cuori, mentre un progetto nasce dalla mente di una persona.
+## b53
+<1>"Cominciamo giocando. Giochi con eroi, personaggi meravigliosi capaci di grandi imprese. Personaggi che possono ispirarci, che risuonano con qualcosa che abbiamo nel cuore. Da lì, tracciamo il nostro sentiero. Finiremo sicuramente per incontrare altre persone che, come noi, si sentono attratte dagli eroi, e tra loro ci sarà chi vuole condividere il nostro viaggio."</1>
+## b55
+Era solo un’idea astratta ma, nella sua testa, suonava bene. "Imparerò tante cose, così da poter aiutare." Sembrava il personaggio a cui pensava prima. "Mi fiderò dei miei amici. Costruiremo la nostra casa, e decideremo insieme i prossimi passi."
+## b57.0
+<1>"Proprio come la Gilda degli Avventurieri."</1>
+## b59
+<1>"Fonderemo la prima vera Gilda degli Avventurieri: un posto di persone che vogliono essere personaggi delle proprie storie, che condividono la nostra passione per la creatività, per altri mondi e per gli eroi."</1> Immaginò la faccia della sua amica davanti a quell’idea. Pensava al suo sogno a occhi aperti su quel lungo viaggio. Sentiva anche che lei era abbastanza sciocca da fidarsi di lui. E si rese conto di essere uno sciocco ancora più grande, a essere del tutto convinto che fosse una strada che potevano percorrere insieme.
+## b61
+Poi gli venne in mente una cosa.
+## b63
+<1>"Aspettavo questa guida!"</1>\n<2>	"Grazie fra’. È stato divertente"</2>
+## b64
+<1>"Mi ha aiutato un sacco."</1>\n<2>"Non so se ci sono arrivato, ma è quello che cercavo!"</2>\n<3>	"Potresti fare una nuova guida sulle nuove meccaniche?"</3>\n\nErano commenti su YouTube: ricordò la fiamma che gli si accendeva nel cuore ogni volta che ne compariva uno nuovo, una nuova determinazione a lavorare con più impegno, e a migliorare.
+## b66
+"Andrò avanti come creator: le mie competenze tecniche torneranno utili, e ne faremo una bella storia! Spero anche che saliremo sul palco insieme!"\n\nStava ancora parlando con la sua amica Rise, nella sua testa. Poi immaginò le persone che commentavano i suoi video.
+## b68
+<1>"Magari qualcuno di voi vorrà perfino salire sul palco e parlare di giochi insieme e, soprattutto, potremmo perfino diventare amici! Incontrarci dal vivo in qualche stazione, e far avverare il mio sogno a occhi aperti."</1>\n\nGuardò fuori dalla stazione: il sole splendeva forte: erano le vacanze estive.
+## b70
+<1>"Questa è la candidatura di lavoro che voglio accettare. È da tutti voi a me. Farò del mio meglio per non deludervi."</1>
+## b71
+\nSorrise. <1>"Verrò alla... nostra Gilda! Dal 1° luglio, e lavorerò sodo ogni giorno! Facciamo accadere questa storia!"</1>\n\nE con questo, si voltò verso casa. Anche se a ogni passo sapeva di andare verso territori inesplorati, che lo schermo sarebbe stato una finestra su tanti paesaggi... li avrebbe condivisi con chiunque volesse venire con lui.
+## b73.0
+<1>"Firmo questo contratto: diventerò un avventuriero!"</1>

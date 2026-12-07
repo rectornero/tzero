@@ -1,0 +1,26 @@
+## title
+Jiyan e Yinlin al lancio: la mia prima lettura | Wuthering Waves
+## ache.title
+Priorità di pull al primo giorno? Coraggioso, Nero del lancio
+## ache.note
+Wuthering Waves era appena uscito con la 1.0 e il Nero del passato stava già mettendo Jiyan contro Yinlin. La settimana del lancio è quella in cui un gioco ti chiede di decidere più in fretta e sapendo meno. Un gioco next-gen ti lascerebbe conoscere prima i personaggi e scegliere dopo, senza nessun conto alla rovescia.
+## ache.watch.0
+consigli di pull prima ancora di conoscere il gioco
+## ache.watch.1
+due banner limitati tra cui scegliere
+## ache.watch.2
+la “priorità” come spinta a pullare
+## ache.tip
+Gioca un gioco nuovo per un paio di settimane prima di pullare qualsiasi cosa. Se dopo lo ami ancora, decidi con il quadro completo.
+## ache.lines.0
+primo giorno e già una lista della spesa. il solito Nero
+## ache.lines.1
+il gioco è nuovo. il tuo portafoglio no
+## ache.lines.2
+prima gioca. poi forse pulla. forse mai
+## ng.then.title
+Un gioco affilato, conosciuto al lancio
+## ng.then.body
+Ho seguito Wuthering Waves dal primo giorno: priorità di pull alla 1.0, scelte di banner all'ultimo minuto, build dell'account. Il combattimento era, ed è, eccellente, e Kuro ha ascoltato in fretta nelle prime patch.\n\nGuardando indietro, quasi tutti i miei consigli riguardavano lo scegliere con un orologio che corre. Quell'orologio è il limite che vale la pena nominare. Un gioco così bello migliorerebbe ancora se conoscere i personaggi venisse prima del decidere su di loro.
+## ng.then.risk
+Il design gacha classico può rendere difficile, per alcuni di noi, tenere sotto controllo la spesa.

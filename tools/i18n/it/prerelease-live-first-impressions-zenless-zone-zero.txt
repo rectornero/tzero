@@ -1,0 +1,22 @@
+## title
+Prime impressioni in live prima dell'uscita! | Zenless Zone Zero
+## excerpt
+Un breve video con le mie opinioni sul gioco prima dell'uscita! Giocherete a ZZZ? Cosa ne pensate del gioco finora? Fatemelo sapere nei commenti!
+## ache.title
+L'hype prima dell'uscita: il prodotto è l'entusiasmo
+## ache.note
+Queste sono le opinioni di Nero su Zenless Zone Zero prima ancora che uscisse. Il fermento pre-lancio fa sembrare un gioco qualcosa che non puoi perderti, e inizi a pianificare i pull per un gioco a cui non hai ancora giocato. Aspetta di averlo provato davvero. L'hype è entusiasmo preso in prestito.
+## ache.watch.0
+pianificare i pull prima di aver giocato
+## ache.watch.1
+il fermento del lancio che sembra una scadenza
+## ache.tip
+Lascia passare la settimana del lancio. Prova prima il gioco gratis e decidi dopo, con un'opinione tutta tua.
+## ache.lines.0
+l'hype è un prestito. poi arriva la rata
+## ache.lines.1
+puoi arrivare tardi. al gioco non dispiace
+## ache.lines.2
+era entusiasta. si può. anche aspettare si può
+## b3
+<1>Un breve video con le mie opinioni sul gioco prima dell'uscita! Giocherete a ZZZ? Cosa ne pensate del gioco finora? Fatemelo sapere nei commenti!</1>

@@ -1,0 +1,32 @@
+## title
+Il selettore S-Rank gratuito della 1.2 | Neverness to Everness
+## excerpt
+Analizzo il selettore gratuito di personaggi S-Rank standard della patch 1.2 di Neverness to Everness e passo in rassegna ogni personaggio per aiutare chi spende poco e i giocatori F2P a scegliere l’S-Rank base giusto per le loro squadre.
+## ache.title
+Un S-Rank gratis! Ache ha fatto un balletto
+## ache.note
+Un selettore S-Rank gratuito, e il Nero del passato che aiuta i giocatori gratuiti a scegliere. È un passo vero: la scelta al posto della fortuna. Lo stesso video ricorda che i personaggi base costano 720 warp pieces, circa 30 pull limitati. Selettori per tutti, sempre: ecco dove potrebbe portare questa strada.
+## ache.watch.0
+un S-Rank gratis che ti fa continuare a fare login
+## ache.watch.1
+720 warp pieces, circa 30 pull
+## ache.watch.2
+‘non serve spendere molto’
+## ache.tip
+Prendi la scelta gratuita, goditela e decidi del negozio più avanti, se mai.
+## ache.lines.0
+S-rank gratis. anche l’amo è gratis
+## ache.lines.1
+720 warp pieces. è tanto ‘gratis’
+## ache.lines.2
+scegli quello che ami. poi fermati
+## ng.then.title
+Un passo nella direzione giusta
+## ng.then.body
+Neverness to Everness ha dato a tutti un S-Rank gratuito a scelta, e ho adorato aiutare le persone a scegliere. La scelta al posto della fortuna è esattamente la direzione in cui credo.\n\nLa stessa patch mi ha anche ricordato quanto costa il resto del roster. NTE è più vicino di molti a ciò che chiamo next-gen, e meno rifinito. Se continua a scegliere la scelta, potrebbe aprire la strada.
+## ng.stamp.label
+Scritto per la versione 1.2
+## ng.stamp.text
+(luglio 2026). Da allora il gioco è cambiato; leggilo come un’istantanea del suo tempo.
+## b3
+Analizzo il selettore gratuito di personaggi S-Rank standard della patch 1.2 di Neverness to Everness e passo in rassegna ogni personaggio per aiutare chi spende poco e i giocatori F2P a scegliere l’S-Rank base giusto per le loro squadre. Parlo del DPS ibrido di Daffodill e della sua utilità orientata alla rottura, del sub-DPS Anima di Jiuyuan e della sua sinergia con le fioriture, del supporto Lakshana Remora di Hathor, delle cure potenti e della resistenza di Fadia, degli ottimi buff d’attacco di Sakiri, dei suoi debuff alla difesa, del supporto DoT e del controllo della folla, e del kit a incantesimi di Baicang con le sue sinergie di nicchia (soprattutto con Daffodill). Spiego anche come i personaggi base si possono comprare nel negozio per 720 warp pieces (circa 30 pull limitati), e perché non serve spendere molto per godersi il gioco.

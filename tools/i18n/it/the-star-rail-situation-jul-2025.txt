@@ -1,0 +1,152 @@
+## title
+La situazione di Star Rail (luglio 2025)
+## excerpt
+Quando sono stati annunciati i personaggi che potenziano l'account (personaggi che rendono più forte una squadra senza farne parte), attorno a Star Rail è nata una grande polemica, che ha portato gli utenti a inondarlo di recensioni negative. Non ci ho visto nulla di speciale, visto che il meta dei gacha peggiora sempre col tempo, con l'obiettivo di vendere nuovi personaggi rendendoli "utili" per i numeri in qualche modo nuovo. Di recente ho fatto pull per Phainon, solo per motivi estetici, ed ecco cosa ho scoperto. Power creep oltre le...
+## ache.title
+15.000 gemme per 250 al mese? Nero ha fatto i conti
+## ache.note
+Nero finalmente fa i conti: un'altra copia costa circa 15.000 gemme, mentre superare meglio l'endgame rende forse 250 in più al mese. È la trappola dei doppioni messa a nudo, e i personaggi che potenziano l'account vendono potere che nemmeno schieri. Ha fatto pull per Phainon 'solo per motivi estetici', poi ha visto le crepe. Mi piace questo Nero.
+## ache.watch.0
+doppioni che costano quanto un personaggio nuovo
+## ache.watch.1
+unità che potenziano l'account fuori dalla squadra
+## ache.watch.2
+un endgame che diventa sempre più difficile
+## ache.tip
+Prima di inseguire una copia, confrontala con quello che ti fa guadagnare. Se i conti non tornano, il gioco spera che tu non controlli.
+## ache.lines.0
+ha fatto i conti! sulle gemme! crescita
+## ache.lines.1
+un doppione è un personaggio intero, piegato
+## ache.lines.2
+il potere in scatola scade comunque
+## b0
+Quando sono stati annunciati i personaggi che potenziano l'account (personaggi che rendono più forte una squadra senza farne parte), attorno a Star Rail è nata una grande polemica, che ha portato gli utenti a inondarlo di recensioni negative. Non ci ho visto nulla di speciale, visto che il meta dei gacha peggiora sempre col tempo, con l'obiettivo di vendere nuovi personaggi rendendoli "utili" per i numeri in qualche modo nuovo.
+## b1
+\nDi recente ho fatto pull per Phainon, solo per motivi estetici, ed ecco cosa ho scoperto.
+## b2
+Power creep oltre le stelle
+## b3.cap
+prydwen.gg resta la migliore fonte di dati per i gacha che tratta
+## b3.0
+<1>prydwen.gg</1> resta la migliore fonte di dati per i gacha che tratta
+## b4
+Con un kit di animazioni che è già di per sé un miglioramento incredibile rispetto al solito, vanno di pari passo anche i numeri: più copie del personaggio, insieme all'arma firma, fanno schizzare i danni base di Phainon, già altissimi, forte quanto la sua meteora. Ma... ne vale anche la pena?
+## b5
+Il potere nei gacha è un tema controverso da sempre: è il motivo per cui i gacha giocatore contro giocatore sono sempre stati guardati con scetticismo: i soldi mi danno un vantaggio per vincere, quindi il gioco finisce per essere ingiusto.
+## b6
+Con la diffusione dei gacha basati sui personaggi, nell'era del covid, Hoyoverse (allora MiHoYo) ha provato a puntare a un obiettivo diverso: fare della collezione di personaggi, insieme al loro kit di animazioni e alla loro "sensazione" complessiva, il fattore di attrazione.
+## b7
+Genshin è stato un pioniere nell'essere un action RPG open world, e i giocatori adoravano usare i personaggi oltre i confini del gioco a turni. Bastava per vendere personaggi e armi sia per i numeri sia per l'aspetto.
+## b8.cap
+Se avessimo tutti ignorato questa porta fin dall'inizio, probabilmente avremmo avuto molti più personaggi!
+## b8.0
+Se avessimo tutti ignorato questa porta fin dall'inizio, probabilmente avremmo avuto molti più personaggi!
+## b9
+Il motivo per cui i giocatori cercavano di rendere forti i personaggi era lo "Spiral Abyss", una modalità endgame che li ricompensava con qualche gemma al completamento. Avere due squadre forti (8 personaggi sono tanti!) dava 
+## b10.cap
+Sembra sempre tanto, finché non ti rendi conto che l'endgame Memory of Chaos ti dà al massimo 1200 Jade al mese = in media l'8% di un personaggio. (Sì, è circa un personaggio all'ANNO in media, compresi i livelli MOLTO facili).
+## b10.0
+Sembra sempre tanto, finché non ti rendi conto che l'endgame Memory of Chaos ti dà al massimo 1200 Jade al mese = in media l'8% di un personaggio. (Sì, è circa un personaggio all'<1>ANNO </1>in media, compresi i livelli MOLTO facili).
+## b11
+un piccolo vantaggio in risorse, quindi cercavamo tutti di completarlo il prima possibile.
+## b12
+Col tempo lo Spiral Abyss, insieme a molte altre modalità endgame, è diventato più difficile, tanto che servivano personaggi più forti (o elementi specifici, o meccaniche di gioco) per completarlo. Questo bisogno è stato poi replicato in tutti i loro titoli, con Honkai: Star Rail che ha più modalità endgame di tutti: non solo un dungeon di combattimento ripetibile e variabile, ma molte che richiedono personaggi e strategie diversi.
+## b13
+Resta però una grande domanda che non è ancora stata affrontata.
+## b14
+Che significato ha il potere?
+## b15
+Creare squadre efficaci fa parte del divertimento di un gacha: combinare abilità per ottenere i risultati migliori è la parte nerd che tutti conosciamo e amiamo. Eppure l'ottimizzazione passa per il dilemma di scegliere tra nuovi personaggi e più copie dello stesso.
+## b16
+Ma, aspetta: è davvero una cosa che vogliamo fare? Facciamo un passo indietro.
+## b17
+Il motivo per cui abbiamo tutti iniziato a provare a vincere l'endgame era avere un po' più di risorsa premium per avere più personaggi. Prendere un'altra copia dello stesso equivale a rinunciare a uno nuovo. In altre parole, si tratta di rinunciare a circa 15.000 gemme tutte in una volta per... 250 gemme in più al mese, o giù di lì? Qual è la logica?
+## b18
+Credo che il primo passo in questa direzione sia quando inizi ad avere due squadre ottimizzate: per continuare a migliorarle, avere armi e più copie dello stesso personaggio è davvero la strategia migliore. La tendenza naturale del power creep fa uscire i vecchi personaggi, ma di solito ci vuole un po', quindi resta la strategia migliore per un certo periodo. Inoltre non richiede tempo extra per la build: è potere in scatola, pronto da dare alla squadra perché lo usi subito.
+## b19
+È iniziato tutto con alcuni personaggi che avevano un vantaggio a un certo numero di copie, di solito 3. Fei Xiao è un ottimo esempio. Tre copie dello stesso personaggio significano rinunciare ad altri due, il che è folle, a pensarci. Investire in un personaggio che conosciamo e amiamo, però, fa stare bene, perché va di pari passo con l'investimento emotivo. Inoltre ci sembra di perdere tanto potenziale prendendo nuovi personaggi a cui magari teniamo meno. All'improvviso avere un personaggio più forte inizia a sembrare ragionevole... ma lo è davvero?
+## b20.cap
+All'epoca mi sembrava fantastico... ma mi sarebbe bastata una copia, non tre + arma! Crediti: https://www.reddit.com/r/HonkaiStarRail/comments/1fdam38/the_favourite_part_of_having_feixiao_is_how_her/
+## b20.0
+All'epoca mi sembrava fantastico... ma mi sarebbe bastata una copia, non tre + arma! Crediti: <1>https://www.reddit.com/r/HonkaiStarRail/comments/1fdam38/the_favourite_part_of_having_feixiao_is_how_her/</1>
+## b21
+Credo che il modo migliore per guardarla in modo oggettivo sia fare un passo indietro e chiedersi perché giocavamo al gioco. I giochi Hoyoverse sono noti per l'estetica e, il più delle volte, per un buon racconto. La storia principale è una vetrina per i personaggi e il loro passato, e giocarla ci fa venire voglia di giocare anche i personaggi, perché creiamo un legame emotivo con loro.
+## b22
+Alcuni hanno semplicemente animazioni fighissime, che finiscono per essere migliori di quelle uscite prima. Acheron e Fei Xiao avevano Ultimate molto particolari, che sembravano diverse, "premium", rispetto agli altri personaggi. Entrambe avevano anche danni alti a sostenere la sensazione. Ora abbiamo Castorice e Phainon, che hanno entrambi fasi Ultimate incredibili, che sembrano una meccanica a sé, con incredibili kit di animazioni extra solo per quello.
+## b23
+E i danni, come avete visto sopra, non hanno paragoni.
+## b24
+Gli youtuber dei gacha hanno iniziato a chiamare la scelta di prendere tanti personaggi una strategia "orizzontale", e quella di prendere tante copie dello stesso una strategia "verticale". La community ha finito per fare lo stesso, e questo mi è entrato in testa ed è diventato il canone... finché non ho deciso di fare pull per il mio "primo personaggio perfetto": The Herta.
+## b25.0
+È incredibile quanto le cose che dico in questo video sul meta siano già superate.
+## b26
+Come vedete anche solo dalla miniatura del video, il costo di un personaggio con tutte le copie è folle: con quei soldi si può giocare per l'intero ciclo di vita di una console senza alcuna sensazione di "perdersi qualcosa", perfino con la tanto criticata Nintendo Switch 2 e i suoi giochi da 80 dollari.
+## b27
+E ancora, da Prydwen, questi erano gli unici benefici di avere 6 copie di questa carina ragazza magica, insieme alla sua arma:
+## b28.cap
+Notate la differenza?
+## b28.0
+Notate la differenza?
+## b29
+Eh... già. Non scherzo: l'arma di Phainon basta per arrivare quasi allo stesso livello di The Herta E6S1 (7 copie e un'arma).
+## b30
+Ora che è evidente che i miei soldi sono stati sprecati (se però è utile a te, caro lettore, sono già contento!), l'altra domanda è:
+## b31
+Il power creep sta rovinando il gioco?
+## b32
+Pensiamoci: cosa succede, in parole semplici, quando arriva il power creep?
+## b33.0.0
+I nuovi personaggi sono più forti (molto più forti, anzi), anche in copia singola
+## b33.1.0
+I vecchi personaggi sono più deboli in confronto (nessun effetto collaterale)
+## b33.2.0
+La modalità endgame potrebbe diventare qualcosa di più difficile da completare
+## b34
+Il primo punto probabilmente non darà fastidio a nessuno; anzi, l'unica cosa che potrebbe farmi alzare un sopracciglio è se rendessero più forti gli Eidolon, così da far sentire sempre di più la differenza. In ogni caso, darebbe più senso allo "sprecare" risorse, il che di per sé non sarebbe negativo.
+## b35
+Il secondo punto può dispiacere, ma i vecchi personaggi non cambiano, e supereranno la storia come prima. Quindi di per sé non dovrebbe essere un problema. In più stanno potenziando alcuni vecchi personaggi, rendendoli più rilevanti.
+## b36
+Il terzo punto è il vero problema: se il livello di potere sale, gli sviluppatori potrebbero inventare <1>nuove modalità o sfide da completare con il nuovo livello di potere del gioco</1>, così che non sembri sprecato. Ma... sta succedendo?
+## b37
+Beh, purtroppo sì: circa il 14,7% di HP in più a ogni patch in Memory of Chaos, secondo alcune ricerche.
+## b38
+C'è però un effetto collaterale: se ti eri perso i vecchi personaggi, non ti serviranno più, e avere una squadra nuova diventa la chiave per risolvere il gioco... il problema è che creare una nuova squadra ogni volta ti terrà nel gioco, potenzialmente spendendo soldi ma, soprattutto, tempo e impegno.
+## b39
+Ma, come direbbe il tenente Colombo...
+## b41
+Il power creep sta rovinando il gioco?
+## b42
+Dipende davvero da come guardiamo un gioco come questo. Se vedi Star Rail come un...
+## b43.0.0
+<1>Pianificatore di risorse</1><2> con elementi di puzzle e un tocco di storia, a cui vuoi giocare con costanza, allora sì, il gioco sarà costantemente costoso, e gli investimenti il più delle volte saranno sprecati, il che significa meno divertimento di strategia e gestione delle risorse</2>
+## b43.1.0
+<1>RPG narrativo con sfide secondarie</1><2>, allora il gioco non cambierà molto. Semmai sta diventando sempre più facile nelle vecchie sfide della storia, che a un certo punto potrebbero diventare banali, rovinando la sensazione dei primi combattimenti, a meno di scegliere e usare unità uscite presto e non potenziate.</2>
+## b43.2.0
+<1>Gioco di collezione di personaggi</1><2>, allora il gioco resta accessibile: potresti avere più difficoltà ad accedere alle ricompense dell'endgame, ma quelle ricompense non valgono così tanto il tuo sforzo: la maggior parte delle risorse la ottieni comunque da giornaliere, storia ed eventi.</2>
+## b44
+Dipende davvero da che tipo di giocatore sei. Vorrei rispondere in qualche modo al bisogno del giocatore pianificatore di risorse: qual è finora la soluzione migliore per chi vuole divertirsi con quella parte del gioco?
+## b45
+Il mio parere finale da giocatore pianificatore di risorse
+## b46
+La mia posizione, per ora, sui gacha basati sui personaggi è questa: non mi sento obbligato a giocare l'endgame fino all'ultimo livello; giocarne una parte, con le mie build, vecchie o nuove, basterà a farmi sentire soddisfatto. Ho anche deciso di darmi, d'ora in poi, alcuni vincoli come fossero regole del gioco:
+## b47.0.0
+Mai fare pull per gli Eidolon, nemmeno se sono più efficaci di altri Eidolon, o perfino più di un nuovo personaggio per le squadre
+## b47.1.0
+Mai fare pull per le armi dei personaggi, nemmeno se costano meno di un Eidolon e sono belle
+## b48
+Con queste due regole attive di sicuro non posso ottimizzare per il miglior risultato quanto a uso delle risorse e danni delle squadre, ma <1>il mio account resta vario e pieno di nuove combinazioni che mi diverto a creare</1>. Posso costruire più personaggi, e vedere cosa è più divertente far funzionare, mantenendo tutto fresco, perché mi permette di avere molti più personaggi nuovi, anche se più deboli rispetto alle loro versioni con armi ed Eidolon sbloccati.
+## b49.cap
+20 pull al mese non cambiano il gioco, ma vanno bene se è il mio "gioco del mese". Mi piace poterli usare per avere più varietà, invece che solo numeri più alti, anche se aiutano anche con quelli.
+## b49.0
+20 pull al mese non cambiano il gioco, ma vanno bene se è il mio "gioco del mese". Mi piace poterli usare per avere più varietà, invece che solo numeri più alti, anche se aiutano anche con quelli.
+## b50
+So che non è una strategia perfetta, ma probabilmente non ne esiste una, a parte spendere (tanti!) soldi nel gioco, che non ha molto a che fare con ottimizzazione e sfide. Su questo punto <1>ho deciso di limitarmi all'abbonamento</1>, che mi dà qualche pull in più per i nuovi personaggi, solo se decido che è il mio "gioco principale del mese", visto che richiede l'accesso quotidiano. <2>Prendo in considerazione il battle pass solo se e quando l'ho già completato</2>, e di sicuro solo se è anche il gioco principale del mese.
+## b51.poll
+Cosa ti descrive meglio?
+## b51.poll0
+Pianificatore di risorse: mi piace ottimizzare squadre e strategie
+## b51.poll1
+Narrativo: mi piacciono la storia, i personaggi e la lore
+## b51.poll2
+Collezionista: mi concentro su personaggi e animazioni

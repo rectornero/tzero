@@ -1,0 +1,124 @@
+## title
+Modelli di costo nei simulatori di giochi di carte e la polemica su Vanguard Dear Days
+## excerpt
+La polemica su Dear Days Il modello di costo di Cardfight!! Vanguard Dear Days sembra folle, ma... Oggi parliamo dei modelli di costo dei videogiochi, e...
+## ng.then.title
+Un simulatore di giochi di carte e il suo cartellino del prezzo
+## ng.then.body
+Il mio pezzo su Vanguard Dear Days guardava a quanto dovrebbe costare un simulatore di giochi di carte, e al perché i giocatori hanno reagito così.\n\nCredo ancora che un gioco di carte digitale possa essere generoso e sostenibile insieme. Il limite è far pagare la casualità sopra un gioco che le persone hanno già comprato. Prezzi diretti risolverebbero quasi tutto.
+## ng.afterword.title
+Modelli di costo, due anni dopo
+## ng.afterword.body
+Questo pezzo confrontava quanto chiedono i simulatori di giochi di carte con quanto i giocatori si aspettano di pagare.\n\nLa lezione che tengo: quando un gioco è già stato comprato, la casualità in più sembra un secondo biglietto. Prezzi diretti per le carte che vuoi renderebbero di nuovo equi i giochi di carte digitali.
+## b0
+La polemica su Dear Days
+## b1.cap
+Il modello di costo di Cardfight!! Vanguard Dear Days sembra folle, ma...
+## b1.0
+Il modello di costo di Cardfight!! Vanguard Dear Days sembra folle, ma...
+## b2
+Oggi parliamo dei modelli di costo dei videogiochi, e di quanto possano essere buoni nel 2025. Vorrei aprire questa discussione parlando di Cardfight!! Vanguard Dear Days 1 e 2.
+## b4
+Parliamo di TCG, con <1>Bushiroad</1> come editore: non così diffusi in occidente, ma un franchise piuttosto popolare in Giappone, con l'anime che lo sostiene in modo solido, anche se non quanto Yu-Gi-Oh. Dear Days sta a Vanguard come Master Duel sta a Yu-Gi-Oh: il loro simulatore principale, che resta qualche set indietro rispetto al formato competitivo standard.
+## b6
+Analizziamone il costo.
+## b8.0.0
+<1>Il gioco base di Dear Days 2 costa circa 70$</1>: sblocca tutti i set di carte del <2>formato D</2> usciti dal lancio del formato, include i pacchetti che c'erano nel simulatore precedente e alcuni pacchetti <3>vintage</3> del primissimo formato. Il vintage ha un formato tutto suo e, a quanto pare, avrà anche nuovi set, che vengono dalla stessa serie di espansioni.
+## b8.0.1.0.0
+Questa scelta dà abbastanza flessibilità e due formati per divertirsi con il gioco. Non ha le carte di altri formati, come parte delle carte vintage, tutto il formato G e tutto il formato V, ed è una cosa di cui i giocatori di vecchia data potrebbero sentire la mancanza.
+## b8.1.0
+Il gioco avrà anche <1>i futuri pacchetti D</1>, in due forme possibili:
+## b8.1.1.0.0
+<1>Un season pass</1>, con <2>4 set</2>, che fa costare ogni singolo set circa <3>15$</3>, oppure
+## b8.1.1.1.0
+<1>Set singoli</1>, che dovrebbero uscire al prezzo di circa <2>6$</2> l'uno
+## b8.1.1.2.0
+<1>Sblocchi delle carte</1>, che costano circa <2>7$</2> per set e offrono 4 copie di ogni carta del set. Non sono davvero necessari, perché sblocchi molti pacchetti per ogni combattimento (ripetibile) che puoi fare nel gioco.
+## b9.cap
+Appena sblocchi il set, compare nel negozio. I pacchetti si pagano con i VP, una valuta di gioco che ottieni in abbondanza semplicemente combattendo.
+## b9.0
+Appena sblocchi il set, compare nel negozio. I pacchetti si pagano con i VP, una valuta di gioco che ottieni in abbondanza semplicemente combattendo.
+## b10
+La "Deluxe Edition", che include il gioco base, alcune bustine protettive e il primo pass da 4 set, è in vendita nel mio paese a circa <1>125€</1>, come vedete.
+## b12.0
+<1>Dear Days sta a Vanguard come Master Duel sta a Yu-Gi-Oh: il loro simulatore principale, che resta qualche set indietro rispetto al formato competitivo standard.</1>
+## b14
+È questo che tiene i giocatori, perfino i fan più accaniti del gioco di carte, lontani dall'acquisto. La domanda è: è davvero un prezzo così alto da pagare?
+## b16
+I costi iniziali alti sono davvero così negativi?
+## b17
+Anche senza il pass, il gioco base resta incredibilmente costoso, e ha un prezzo premium paragonabile alle grandi uscite AAA.
+## b19
+Dopotutto parliamo di un gioco di carte collezionabili, che di per sé è la prima forma di gacha mai creata. Ma... è davvero così negativo?
+## b21
+<1>Dear Days e Dear Days 2 non hanno pratiche che creano forte dipendenza</1>: sì, ottieni le carte dai pacchetti, ma ottieni molti pacchetti per ogni combattimento, nell'ordine delle 10 unità, che ovviamente sono parecchie! Puoi ripetere i combattimenti quando vuoi, e non c'è una ricompensa giornaliera. Sbloccare così tanti pacchetti per ogni combattimento dà un senso di progressione senza essere frustrantemente basso e farti venire voglia di spendere, come nei gacha o nel TCG vero, dove devi comprare un sacco di pacchetti per essere soddisfatto, se non prendi le carte singole. Sblocchi anche i mazzi dei personaggi che affronti, il che significa più carte e più modi di giocare.
+## b25
+Alla fine parliamo di un modello di costo gioco + DLC, che è probabilmente migliore di qualsiasi simulatore di carte basato sul gacha che cerca di sembrare "free-to-play", come Master Duel, Pokémon TCG Pocket o MTG Arena.
+## b27
+Un confronto tra i modelli di costo dei simulatori di TCG
+## b29
+Confrontiamo i più popolari!
+## b33.0.0
+<1>Gioco base gratuito</1>
+## b33.1.0
+<1>I pacchetti si comprano con valuta di gioco premium, che scarseggia</1>
+## b33.2.0
+<1>Alcuni mazzi precostruiti disponibili a un prezzo accessibile in valuta di gioco</1>
+## b33.3.0
+<1>C'è un sistema di creazione, ma costa moltissime risorse per alcune carte chiave</1>
+## b36.0.0
+<1>Gioco base gratuito</1>
+## b36.1.0
+<1>I pacchetti si comprano con valuta di gioco premium, che scarseggia</1>
+## b36.2.0
+<1>Due pacchetti al giorno, o 4 con l'abbonamento (10$)</1>
+## b36.3.0
+<1>C'è un sistema di creazione, ma costa moltissime risorse per le carte chiave</1>
+## b40.0.0
+<1>Gioco base gratuito</1>
+## b40.1.0
+<1>I pacchetti si ottengono con risorse di gioco, si trovano nei pacchetti reali o si comprano sul mercato secondario a circa 10 centesimi l'uno.</1>
+## b40.2.0
+<1>Alcuni buoni mazzi meta disponibili gratis</1>
+## b40.3.0
+<1>C'è un sistema di creazione, facile da alimentare con le risorse del mercato secondario</1>
+## b43.0.0
+<1>Gioco base gratuito</1>
+## b43.1.0
+<1>I pacchetti si comprano con valuta di gioco premium, che scarseggia</1>
+## b43.2.0
+<1>Alcuni mazzi precostruiti disponibili a un prezzo accessibile in valuta di gioco</1>
+## b43.3.0
+<1>C'è un sistema di creazione, ma costa moltissime risorse per alcune carte chiave</1>
+## b45.cap
+ Non il peggiore, dopotutto!
+## b45.0
+ Non il peggiore, dopotutto!
+## b46.0.0
+<1>Gioco base costoso</1>
+## b46.1.0
+<1>I pacchetti si ottengono in gran numero semplicemente giocando, o spendendo un po' di soldi (sconsigliato, ma è un'opzione).</1>
+## b46.2.0
+<1>Alcuni mazzi precostruiti disponibili semplicemente giocando.</1>
+## b46.3.0
+<1>C'è un sistema di creazione che usa risorse di gioco, che abbondano. È costoso solo per le carte alternative estetiche.</1>
+## b46.4.0
+<1>DLC per i set futuri, 15$ l'uno con il season pass</1>
+## b48
+Se guardi i simulatori di giochi di carte da questa prospettiva, c'è <1>molto</1> da ridire su ognuno. Non significa che Dear Days non possa migliorare, anzi, ne siamo lontanissimi! Ma mi fa pensare che diamo all'accesso gratuito più valore di quanto ne abbia. Dopotutto, ben pochi prodotti ufficiali sono davvero gratis.
+## b50
+La mia classifica personale dei modelli di costo dei simulatori di TCG
+## b52.0.0
+<1>Pokémon TCG Live</1>: grazie all'esistenza del mercato secondario, questo gioco diventa sostenibile senza spendere molto, perché i pacchetti costano pochissimo, anche se costano soldi veri. Alcuni pacchetti danno più crediti di creazione, che sono universali, rispetto ad altri set, quindi c'è molto da ottimizzare. Tutto considerato, con pochi soldi si può giocare in modo competitivo a lungo. L'app è ancora piena di bug e problemi e il design non è brillante, ma questo non peggiora il modello di costo.
+## b52.1.0
+<1>Cardfight!! Vanguard Dear Days 2</1>: sì, c'è un costo iniziale alto, ma dopo ogni set costa esattamente 15€. Non è economico, ma non è un gacha.
+## b52.2.0
+<1>Pokémon TCG Pocket</1>: devi entrare ogni giorno e aprire i tuoi pacchetti per riempire piano piano i buchi. Gli scambi non aiutano a riempire i buchi dei pacchetti nuovi, ma puoi ottenere vecchi Pokémon GX, che contano nella scena di gioco. Il gioco però è semplificato e ha un formato tutto suo, quindi potrebbe non essere per tutti (non è per me, per esempio).
+## b52.3.0
+<1>Master Duel / MTG Arena</1>: ottenere nuovi pacchetti diventa costoso molto in fretta. Ti obbliga o a essere lentissimo nell'accumulare risorse di gioco, o a spendere soldi, come in molti altri gacha.
+## b53
+Curiosamente, il modello e l'interfaccia di Pokémon TCG Live bastano a togliermi la voglia di giocarci. Credo di essere un po' troppo fissato con il design e il look &amp; feel, o almeno più di quanto mi aspettassi!
+## b55
+Fatemi sapere nei commenti qual è la vostra esperienza con i simulatori di giochi di carte collezionabili!
+## b23
+<1>The games are fun even without the new sets</1>, even though it becomes harder and harder to win fights on the ladder if you only play with cards from previous sets - as much as in the real-life format.

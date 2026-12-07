@@ -1,0 +1,22 @@
+## title
+Guida al personaggio: Danjin | Wuthering Waves
+## excerpt
+Penso che Danjin sia una delle 4 stelle più divertenti, con il suo gameplay rischioso alla Hu Tao, tutto incentrato sugli HP. Aiuta molto il Rover Havoc, rendendolo ancora più valido, e sarebbe bello usare il protagonista per una volta. Fatemi sapere cosa ne pensate di Danjin nei commenti!
+## ache.title
+Guida a Danjin: uno stile di gioco rischioso, non un portafoglio a rischio
+## ache.note
+Nero adorava Danjin, una 4 stelle dal gioco rischioso che brucia HP e aiuta il Rover Havoc. Sinceramente, entusiasmarsi per una 4 stelle e per il protagonista che hai già è un modo dolcissimo di giocare. La trappola è quello che viene dopo una guida: più risorse, più potenziamenti, più motivi per fare login. Tieni la parte divertente, salta la parte dell'inseguimento.
+## ache.watch.0
+una guida che porta a “costruiscila al massimo”
+## ache.watch.1
+un grind di potenziamenti che non finisce mai del tutto
+## ache.tip
+Usa i personaggi che hai già e goditeli. Il divertimento non ha bisogno del prezzo di una 5 stelle.
+## ache.lines.0
+una 4 stelle che ami batte una 5 stelle che insegui
+## ache.lines.1
+bruciare HP va bene. bruciare soldi no
+## ache.lines.2
+il tuo Rover basta, promesso
+## b4
+<1>Penso che Danjin sia una delle 4 stelle più divertenti, con il suo gameplay rischioso alla Hu Tao, tutto incentrato sugli HP. Aiuta molto il Rover Havoc, rendendolo ancora più valido, e sarebbe bello usare il protagonista per una volta. Fatemi sapere cosa ne pensate di Danjin nei commenti!</1>

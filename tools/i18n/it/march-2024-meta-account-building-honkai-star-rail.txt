@@ -1,0 +1,26 @@
+## title
+Costruire l'account secondo il meta di marzo 2024 | Honkai: Star Rail
+## excerpt
+Questo è stato il primo video di successo del canale! ^_^ Ho fatto questa guida per aiutare chiunque a capire il potenziale del proprio account, e a concentrarsi su gruppi specifici di personaggi per affrontare i contenuti endgame senza impantanarsi nel lungo processo di costruzione dei personaggi, o ritrovarsi senza le Stellar Jade per prendere quelli che servono per divertirsi al massimo con i propri preferiti!...
+## ache.title
+Il suo primo video di successo, e parla di finire le gemme
+## ache.note
+Il primo successo di Nero era un piano per “capire il potenziale del tuo account”, così da non restare senza Stellar Jade per i personaggi che vuoi. L'intero piano esiste perché il gioco ti tiene a corto. Un piano meta sembra controllo, ma trasforma ogni banner in qualcosa da gestire.
+## ache.watch.0
+un endgame che ti scrive la lista della spesa
+## ache.watch.1
+la paura di restare senza gemme
+## ache.watch.2
+il tuo account come un progetto
+## ache.tip
+Il tuo account non ha nessun “potenziale” da onorare. Gioca i personaggi che ti piacciono e salta i contenuti che chiedono di più.
+## ache.lines.0
+il suo primo successo. scommetto che ha fatto un balletto
+## ache.lines.1
+il tuo account non è indietro. è solo un account
+## ache.lines.2
+i piani meta: faccende domestiche in camice da laboratorio
+## b0
+<1>Questo è stato il primo video di successo del canale! ^_^</1>
+## b4
+<1>Ho fatto questa guida per aiutare chiunque a capire il potenziale del proprio account, e a concentrarsi su gruppi specifici di personaggi per affrontare i contenuti endgame senza impantanarsi nel lungo processo di costruzione dei personaggi, o ritrovarsi senza le Stellar Jade per prendere quelli che servono per divertirsi al massimo con i propri preferiti!</1>

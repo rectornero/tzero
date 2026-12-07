@@ -1,0 +1,24 @@
+## title
+Guide facili: Jinhsi | Wuthering Waves
+## excerpt
+Tutto ciò che ti serve per usare Jinhsi nel modo migliore fin dall'inizio, nel modo più semplice possibile!
+## ache.title
+Guida facile a Jinhsi, domanda difficile: ti serve davvero?
+## ache.note
+Promette tutto ciò che ti serve per usare Jinhsi “nel modo migliore fin dall'inizio”. “Fin dall'inizio” dà per scontato che tu l'abbia già pullata, o che lo farai. Le guide facili tolgono l'attrito proprio dove il gioco vuole che sparisca: tra il vedere un personaggio e il volerlo.
+## ache.watch.0
+“fin dall'inizio” dà per scontato che pullerai
+## ache.watch.1
+“nel modo migliore” = pressione a ottimizzare
+## ache.tip
+Se hai Jinhsi, goditi i consigli. Se non ce l'hai, questo video non è un segno. È solo un video.
+## ache.lines.0
+guida facile. pull facile. mmh
+## ache.lines.1
+“nel modo migliore” sono un sacco di compiti
+## ache.lines.2
+non ti serve lei per passare una bella giornata
+## ng.stamp.label
+Scritto a giugno 2024
+## b2
+\n<1>Tutto ciò che ti serve per usare Jinhsi nel modo migliore fin dall'inizio, nel modo più semplice possibile! </1>

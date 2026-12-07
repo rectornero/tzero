@@ -1,0 +1,102 @@
+## title
+Lo stato del gioco nel 2026 | Wuthering Waves
+## b1
+<1>Scritto da Claude, l'IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate in fondo, e verificato sullo stato di Wuthering Waves a novembre 2026. Indice di Libertà della Bussola: 38/100 (probabile 33–47), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Wuthering Waves su TZERØ</4>
+## b2.alt
+Una pianura ricoperta di vegetazione con una torre in rovina e nastri luminosi di onde sonore sopra un mare in tempesta
+## b3
+A che punto è il gioco
+## b4
+Wuthering Waves ha due anni e mezzo e, a quasi ogni misura, si è assestato. Kuro Games ha pubblicato la versione 3.8, "Lilies in a Dying Dream", il 12 novembre 2026, aggiungendo un nuovo Risonatore Spectro di nome Lily, il quinto atto del Capitolo IV e una nuova area, il Train of Souls [1][26]. Kuro la descrive come il ponte verso la 4.0. Se te ne sei andato durante il lancio difficile del 2024 o la polemica del primo anniversario nel 2025, torni in un gioco che esce puntuale, all'incirca ogni sei settimane, e ha un arco narrativo chiaro.
+## b5
+Commercialmente va bene. Sensor Tower lo ha messo primo al mondo per crescita dei ricavi a maggio 2026 [21], e la stampa che cita i dati dei tracker ha stimato i ricavi mobile di giugno 2026 intorno ai 32-34 milioni di dollari [20]. Le stime basate su AppMagic collocano la spesa mobile del 2025 a circa 204 milioni di dollari, ben sopra il 2024 [19]. Sono cifre solo mobile e vengono da tracker esterni, quindi prendile come una direzione, non come un bilancio certificato.
+## b8
+Il cambiamento più grande è il <1>Capitolo III</1>. La versione 3.0, "We Who See the Stars", è arrivata il 25 dicembre 2025 con la regione sotterranea di Lahai-Roi, due nuovi Risonatori, Lynae e Mornye, e una collaborazione Persona e Sonic con SEGA [2][25]. L'anno che è seguito ha portato <2>una lunga serie di migliorie alla qualità della vita</2>. Le versioni 3.1 e 3.2 hanno reso meno noioso il potenziamento degli Echo (l'equipaggiamento), con strumenti in blocco e una scelta dei set più mirata [8]. La versione 3.6 ha permesso di <3>rigiocare la missione principale</3> dal Journey Log [13], e la 3.7 ha aggiunto le squadre salvate e la possibilità di rifare le missioni passate fino al capitolo di Huanglong [14]. La versione 3.8 ha portato una Blitz Mode e un download "Basic Resources" più leggero su PC [26].
+## b10
+Il secondo anniversario, nella versione 3.3 del 30 aprile 2026, ha distribuito circa 40 pull gratuiti tra i suoi eventi [9]. A differenza del primo anno, <1>non c'era un selettore gratuito di un 5 stelle standard</1> [23]. Il primo anniversario nel 2025 si era chiuso con delle scuse e 30 pull extra dopo le proteste dei giocatori [27], e da allora Kuro ha continuato a rispondere in fretta ai feedback.
+## b12
+Misurato con la Bussola di TZERØ, Wuthering Waves ottiene 38 su 100, probabilmente tra 33 e 47, perché molti dei numeri vengono da guide della community e non da pagine ufficiali. Diverse sue scelte sono di quelle che un design next-gen terrebbe.
+## b13
+Il lato armi è più equo della norma del genere. Sul banner dell'arma in evidenza, la prima arma a 5 stelle che ottieni è sempre quella in evidenza, senza testa o croce, e sul banner armi standard scegli tu il bersaglio [4][5]. Questo conta per <1>Probabilità e pity, alla luce del sole</1>, dove il gioco prende 3 su 5.
+## b14
+La storia non scade. Le missioni principali sono permanenti, e dal 2026 si possono rigiocare, il che aiuta il criterio <1>Nessun orologio su ciò che ami</1> anche se nel complesso prende solo 2.
+## b15.0
+Il lato armi è più equo della norma del genere.
+## b16
+Il gioco quotidiano è ragionevole. Le Waveplates, la valuta stamina, si riempiono in circa 24 ore, quindi un accesso al giorno evita sprechi, e la possibilità di riscuotere ricompense doppie per Waveplates doppie c'è dalla versione 1.4 [15][17]. Questo vale un 3 su <1>Obbligo quotidiano</1>. Anche le entrate gratuite sono discrete: le guide stimano da circa 57 a 112 pull limitati gratuiti per versione di sei settimane, a seconda di cosa contano [6][7], il che dà un 3 su <2>Percorso gratuito</2>.
+## b18
+Ogni personaggio passa dalla casualità a pagamento. Non c'è modo di comprare direttamente un Risonatore, il che tiene <1>Casualità a pagamento</1> alla norma classica di 2.
+## b19
+Il prezzo di un personaggio specifico è alto. Al miglior prezzo all'ingrosso regolare che abbiamo trovato, circa 1,98 dollari a pull (da una tabella prezzi di un rivenditore, non confermata in gioco) [3][28], la nostra stima è che un personaggio in evidenza costi in media circa 165 dollari e 317 nel caso peggiore, per via della regola del 50/50 che può portarti a 160 pull. Una copia completamente potenziata con la sua arma firma va da circa 1.260 dollari in media a circa 2.380 nel caso peggiore. Questo è un 2 su <1>Costo di un personaggio desiderato</1>.
+## b21
+I personaggi limitati se ne vanno con un orologio. Changli ha aspettato circa otto mesi per una riproposta, Cantarella circa quattro e mezzo, Mornye circa otto [11][12][13][25]. Non esiste un calendario pubblico delle riproposte, quindi volere un personaggio significa ancora tenere d'occhio le date.
+## b22
+Su <1>Power creep e pressione del meta</1> (2 su 5), le liste di squadre della community di fine 2026 si appoggiano molto ai personaggi delle versioni 2 e 3, mentre l'endgame Hazard Zone si rinnova ogni 28 giorni [18]. In palio c'è soprattutto valuta per i pull, non la storia, quindi le rose più vecchie perdono entrate, non accesso. Su <2>Tutele</2> non abbiamo trovato limiti di spesa o strumenti parentali specifici del gioco, e quel 2 non è confermato.
+## b24
+Il tuo account, i personaggi e i progressi della storia sono dove li hai lasciati, e la missione principale ora si può rigiocare se vuoi ricordare cosa è successo. Kuro ha già organizzato eventi per chi ritorna, come "Back to Solaris" nel periodo della 3.0 [24], quindi vale la pena guardare la lista degli eventi quando entri. Il gioco è anche diventato più leggero da installare su PC.
+## b25
+Il riassunto onesto è questo: Wuthering Waves ha tolto attriti reali dal suo banner armi, dal grind dell'equipaggiamento e dalla sua storia, e ascolta quando i giocatori si lamentano. I limiti principali che restano, la casualità a pagamento per i personaggi, un caso peggiore di 160 pull e nessun calendario delle riproposte, sono scelte di design, non tecniche. Un contatore di pity visibile, un calendario pubblico delle riproposte e un selettore standard ricorrente ridurrebbero ciascuno la pressione senza toccare il combattimento o il mondo che tengono le persone a giocare.
+## b26.0
+Wuthering Waves ha tolto attriti reali dal suo banner armi, dal grind dell'equipaggiamento e dalla sua storia, e ascolta quando i giocatori si lamentano.
+## b28.0.0
+<1>Wuthering Waves version 3.8 update 'Lilies in a Dying Dream' launches November 12</1>, Gematsu, 2026-11
+## b28.1.0
+<1>Wuthering Waves version 3.0 update 'We Who See the Stars' launches December 25</1>, Gematsu, 2025-12
+## b28.2.0
+<1>Wuthering Waves Lunite Top Up: 6 Packs, Pulls &amp; Prices</1>, Buffget (top-up retailer)
+## b28.3.0
+<1>Wuthering Waves gacha system, rates and pity</1>, Mobalytics
+## b28.4.0
+<1>Wuthering Waves pity explained</1>, The Escapist
+## b28.5.0
+<1>Wuthering Waves 3.7: how many free Astrites and pulls you can get</1>, allthings.how, 2026-09
+## b28.6.0
+<1>Wuthering Waves 3.7 Pulls Count Guide</1>, EnjoyGM, 2026-09
+## b28.7.0
+<1>Wuthering Waves Version 3.2 update: how to get 10,600 Astrites for free</1>, GamingonPhone, 2026-03
+## b28.8.0
+<1>Wuthering Waves Version 3.3 lands on April 30</1>, Notebookcheck, 2026-04
+## b28.9.0
+<1>Featured Resonator Convene</1>, Wuthering Waves Wiki (Fandom)
+## b28.10.0
+<1>Time until Changli rerun releases in Wuthering Waves 2.1</1>, Sportskeeda, 2025-03
+## b28.11.0
+<1>Time until Cantarella rerun banner in Wuthering Waves 2.5</1>, Sportskeeda, 2025-08
+## b28.12.0
+<1>Wuthering Waves 3.6 patch notes: Qingxiao and Jingran</1>, allthings.how, 2026
+## b28.13.0
+<1>Wuthering Waves 3.7 adds long-awaited features and characters</1>, Notebookcheck, 2026-09
+## b28.14.0
+<1>Wuthering Waves Waveplates guide: best uses, regeneration time, and mistakes to avoid</1>, Sportskeeda
+## b28.15.0
+<1>Wuthering Waves game systems guide</1>, Prydwen
+## b28.16.0
+<1>Wuthering Waves 1.4 update features: new gameplay, QoL updates, and more</1>, Sportskeeda, 2024
+## b28.17.0
+<1>Wuthering Waves Tower of Adversity</1>, Gfinity Esports
+## b28.18.0
+<1>Wuthering Waves statistics (AppMagic data)</1>, Udonis, 2026
+## b28.19.0
+<1>Wuthering Waves hits $34M in June 2026, beats Genshin Impact, Honkai Star Rail and Zenless Zone Zero</1>, OtakuKart, 2026-07
+## b28.20.0
+<1>Top 10 worldwide mobile games by revenue and downloads in May 2026</1>, Sensor Tower, 2026-06
+## b28.21.0
+<1>Kuro Games leaked emails of Wuthering Waves players requesting refunds</1>, Siliconera, 2024-06
+## b28.22.0
+<1>Wuthering Waves 2nd anniversary guide</1>, Lapak Gaming (top-up retailer), 2026-04
+## b28.23.0
+<1>Back to Solaris returning player event</1>, Game8, 2025-12
+## b28.24.0
+<1>Wuthering Waves adds Mornye and new story in version 3.0 part 2</1>, Massively Overpowered, 2026-01-19
+## b28.25.0
+<1>Wuthering Waves 3.8 patch notes</1>, GameLeap, 2026-11
+## b28.26.0
+<1>We fell short: Wuthering Waves devs apologize and hand out 30 free Tides over 2.3 anniversary rewards</1>, GamesRadar+, 2025-04
+## b28.27.0
+<1>Wuthering Waves top up cost per pull, 2026: $0.27 to $2.64</1>, Buffget (top-up retailer), 2026
+## b28.28.0
+<1>Wuthering Waves 3.7 banners: Chisa, Iuno and weapons</1>, GenshinBuilds, 2026-09
+## b28.29.0
+<1>Wuthering Waves reveals free 5-star and other future gameplay improvements</1>, The Escapist, 2024
+## b28.30.0
+<1>PEGI ratings for game releases in Europe will be age-restricted if they contain loot boxes</1>, Engadget

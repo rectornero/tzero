@@ -1,0 +1,20 @@
+## title
+Tier list dei W-Engine | Zenless Zone Zero
+## ache.title
+Una tier list dei W-Engine fa sembrare sbagliato il tuo equipaggiamento
+## ache.note
+Questo video mette in classifica i W-Engine di Zenless Zone Zero. Le tier list trasformano il tuo equipaggiamento, perfettamente valido, in “tier C”, e all'improvviso il tuo account sembra indietro. Quel prurito è il modo in cui un equipaggiamento che non ti è mai servito comincia a sembrare necessario. La tua squadra non diventa più debole perché lo dice una lista.
+## ache.watch.0
+il tuo equipaggiamento etichettato “tier basso”
+## ache.watch.1
+la sensazione che il tuo account sia indietro
+## ache.watch.2
+liste che diventano liste della spesa
+## ache.tip
+Usa la tier list come curiosità, non come lista della spesa. Se superi i contenuti, il tuo equipaggiamento va bene.
+## ache.lines.0
+anche il tier C passa i livelli. fidati
+## ache.lines.1
+una lista non può nerfare il tuo account
+## ache.lines.2
+indietro rispetto a chi? non c'è nessuna gara

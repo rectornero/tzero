@@ -1,0 +1,102 @@
+## title
+Overwatch Hero UX: Torbjörn
+## excerpt
+Questo è un articolo di UX: per questo non si concentra sulla strategia né sulla storia. Parla del divertimento e delle frustrazioni nel giocare il personaggio. Il mio secondo approfondimento è su Torbjörn, il costruttore di torrette di Overwatch.
+## b1
+<1>Il mio secondo approfondimento è su Torbjörn, il costruttore di torrette di Overwatch.</1>
+## b2
+Questa recensione comprende le Caratteristiche e le Abilità di Torbjörn (entrambe incentrate sul divertimento di usare il personaggio) e il Gioco di squadra (incentrato su quanto può essere divertente giocare con gli altri).
+## b7
+Le Caratteristiche sono il punto debole di Torbjörn.
+## b8
+<1>Salute [200]</1>
+## b9
+<1>200 di salute è poco per un eroe da difesa. Si può però sistemare facilmente con l’abilità </1><2>Kit corazza</2><3> di Torbjörn.</3>
+## b10
+<1>Armatura [0]</1>
+## b11
+<1>Nessuna armatura per questo eroe. Si risolve con la sua abilità </1><2>Kit corazza</2><3>.</3>
+## b13
+<1>Come previsto per un eroe da difesa.</1>
+## b14
+<1>Mobilità [media, a terra]</1>
+## b15
+<1>La mobilità di Torbjörn è nella media, ma </1><2>non può staccarsi da terra senza supporto. Non è un bene, perché limita i posti in cui puoi piazzare la torretta.</2>
+## b16
+<1>Hitbox [grande]</1>
+## b17
+<1>Torbjörn è basso, ma largo. Questo lo rende un bersaglio facile, soprattutto per Pharah, che può colpire facilmente lui E la sua torretta se sono vicini.</1>
+## b19
+Abilità incredibilmente belle. Non ce n’è nessuna noiosa.
+## b20
+<1>Sparachiodi</1>
+## b21
+<1>Adoro quest’arma. Può fare meraviglie.</1>
+## b22
+<1>La modalità a proiettili è quella che userai di più, come una sorta di seconda torretta. I proiettili hanno un’efficacia costante, a qualsiasi distanza. Disegnano un arco, quindi possono superare barriere e muri ed essere usati per tenere a distanza. 70 danni a colpo sono buoni, anche se i colpi sono un po’ lenti. Ma visto che è un tiro a lunga distanza, funziona benissimo. Inoltre, con un po’ di fortuna può fare colpi alla testa, arrivando a 140 danni. Insieme alla torretta, può essere devastante. </1><2>Questa modalità è molto, molto facile e divertente da usare, ma serve un po’ di copertura</2><3> (compagni in prima linea o la torretta che spara) o un riparo, perché qualsiasi nemico che ti punta può schivare i tuoi colpi e raggiungerti. Inoltre, esteticamente i colpi sono proiettili infuocati. Sono belli da vedere (soprattutto quando colpiscono!).</3>
+## b23
+<1>Anche la modalità a pompa è piuttosto buona: può fare colpi alla testa, arrivando fino a 300 danni. Utile per liberarsi dei DPS nemici a distanza ravvicinata. Una copertura aiuta comunque. Puoi sempre piazzare una torretta di livello 1 che distrae gli avversari e/o toglie loro un po’ di salute. In un duello sei un bersaglio grande, e questo non aiuta. Ricorda di piazzarti SEMPRE un Kit corazza quando sei costretto (o hai voglia) di duellare. Puoi anche lanciare i kit sotto i piedi: quando il primo si esaurisce, se ne attiva subito un altro. Tenendolo a mente, </1><2>puoi divertirti a far fuori uno o anche un paio di DPS già (magari) indeboliti dalla tua torretta</2><3>. Breve nota: i tuoi proiettili sono schegge di magma: fantastico!</3>
+## b24
+<1>Costruisci torretta</1>
+## b25
+<1>A chi non piacciono le torrette?</1>
+## b26
+<1>Non può costruire più di una torretta, ma può potenziare quella che costruisce con il </1><2>Martello da forgia</2><3>.</3>
+## b27
+<1>Nelle mappe in difesa, di solito costruisci la torretta prima dell’inizio. Cercare il posto perfetto e costruire la torretta ti tiene occupato, e </1><2>dà un senso all’attesa</2><3>.</3>
+## b28
+<1>Durante lo scontro, la tua torretta punta i nemici con un laser. Puoi seguire il puntatore e sparare insieme a lei (magari da un’altra posizione, soprattutto se Pharah è in cielo), abbattendo i nemici distratti che vengono per te ignorando la torretta, o viceversa. </1><2>Il legame con la tua torretta, il laser che sembra mirare per te e il tuo Sparachiodi che chiude l’uccisione con proiettili infuocati / schegge… roba che scotta.</2>
+## b29
+<1>Puoi (e dovresti) piazzare torrette di livello 1 quando sei in pericolo: spesso ti fanno guadagnare tempo e scappare. </1><2>Scappare mentre la torretta ti copre le spalle è bellissimo</2><3>.</3>
+## b30
+<1>Martello da forgia</1>
+## b31
+<1>Lavorare su una torretta è appagante</1><2>, a prescindere dall’efficacia: è sempre bello vedere la torretta diventare una robusta torretta di livello 2 prima o tra uno scontro e l’altro.</2>
+## b32
+<1>Il Martello da forgia può anche riparare la torretta (50 salute a colpo). Lo userai soprattutto tra uno scontro e l’altro (cioè quando la squadra avversaria è indebolita). </1><2>Tenere in vita la torretta mentre uccide i nemici va benissimo</2><3>, a patto di guardarti le spalle dai DPS, soprattutto Pharah: </3><4>essere colpiti da Pharah insieme alla torretta è una sofferenza</4><5>.</5>
+## b33
+<1>Si può usare anche come arma corpo a corpo, ma di solito lo Sparachiodi fa meglio il lavoro. </1><2>Mettere KO un avversario con una martellata è divertente, ma di solito è difficile</2><3>.</3>
+## b34
+<1>Kit corazza</1>
+## b35
+<1>Il Kit corazza è la tua principale opzione di supporto. Con questa abilità, al costo di 50 rottami (vedi </1><2>Raccoglitore di rottami</2><3>) lasci un modulo che dà un bonus di +75 armatura (non rigenerabile) alla salute del tuo alleato. Dai compagni senti “Mi serve armatura” invece di “Mi servono cure” e, sì, </3><4>ti senti anche un healer di riserva. Di solito le persone ti sono grate per il bonus, e questo è già di per sé appagante. È un’abilità bellissima, e ti regala tanto divertimento e affetto.</4>
+## b36
+<1>Il +75 di armatura è anche la tua prima priorità per te stesso: i tuoi 200 di salute sono pochi, e questa abilità li sistema, portando la tua salute ai livelli di (anzi, un po’ meglio di) Reaper. </1><2>Essere autosufficienti fa sempre comodo</2><3>.</3>
+## b37
+<1>Raccoglitore di rottami</1>
+## b38
+<1>L’indicatore dei rottami serve a lasciare i Kit corazza. Si riempie al ritmo di 2 rottami al secondo. Inoltre, quando muore un nemico o un alleato, o la tua torretta viene distrutta, resta un modulo di rottami.</1>
+## b39
+<1>Quando non volano troppi proiettili e non c’è una Pharah sopra di te, puoi andare a raccogliere moduli di rottami, il che, di nuovo, </1><2>ti dà qualcosa da fare quando la situazione è calma / noiosa</2><3>, ed è anche una ricompensa per andare in esplorazione (cosa che potrebbe essere utile nel gioco di squadra organizzato).</3>
+## b40
+<1>Visto che avrebbero potuto lasciare la raccolta dei rottami come un aumento automatico, è una bella aggiunta. Torbjörn non dorme mai!</1>
+## b41
+<1>Suprema: </1><2>Nucleo fuso</2>
+## b42
+<1>12 secondi di MERAVIGLIA</1><2>. Motivi:</2>
+## b43
+<1>Primo: ottieni 300 di armatura. La tua salute sale a 575, e </1><2>ti trasforma (non ufficialmente) in una D.VA </2><3>(</3><4>un D.VO</4><5>?) per la durata dell’abilità.</5>
+## b44
+<1>Secondo: ottieni +50% di cadenza di fuoco, </1><2>diventando un Reaper++</2><3>. Corri tra i nemici e spara con la modalità a pompa. Facile e diretto.</3>
+## b45
+<1>Terzo: se hai una torretta di livello 2 piazzata, sale al livello 3. Ottiene +500 di salute, un </1><2>LANCIARAZZI</2><3> e una raffica in più al secondo: più che raddoppia i danni al secondo.</3>
+## b46
+<1>Ah, e ora </1><2>tu e la tua torretta siete BOLLENTI (letteralmente ed esteticamente)</2><3>.</3>
+## b48
+Gioco di squadra di solito piacevole. Fa sinergia con Symmetra.
+## b49.0.0
+<1>È</1><2> comune ricevere “grazie”</2><3>, perché puoi fare da secondo healer. Inoltre la torretta può salvare le spalle a qualcuno.</3>
+## b49.1.0
+<1>Può essere problematico in attacco</1><2>, perché è un bersaglio grande e i suoi strumenti non sono molto “agili”.</2>
+## b49.2.0
+<1>Con Torbjörn di solito mi sento accolto dalla squadra</1><2>. È bello.</2>
+## b49.3.0
+<1>Ottimo per aiutare a tenere i punti di strozzatura</1><2> in difesa.</2>
+## b49.4.0
+<1>Può aiutare Symmetra</1><2>, e il suo </2><3>Generatore di scudi</3><4> può aiutare ogni personaggio a conservare l’armatura extra per quando serve davvero (non per colpi leggeri / casuali).</4>
+## b52
+Adoro Torbjörn, soprattutto in difesa. La sua scarsa agilità e la poca salute sono un difetto lieve, rispetto agli strumenti fantastici che dà al giocatore per divertirsi.
+## b53
+<1>IL MIO VOTO FINALE AL DIVERTIMENTO:</1> 9,5/10
+## b56
+#overwatch #overwatchheroux

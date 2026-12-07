@@ -1,0 +1,24 @@
+## title
+Il dramma di Firefly: un punto di vista psicologico | Honkai: Star Rail
+## excerpt
+HoYoverse fa un ottimo lavoro nel descrivere un personaggio attraverso immagini, tono di voce e piccoli segnali psicologici. I fuorvianti “ultimi 10 secondi” di cui parla Mina Aoyama nel suo tweet recente nascondono in realtà qualcosa di bello. O almeno, questa è la mia lettura, da persona che per lavoro ha studiato un po' di psicologia! Fatemi sapere la vostra nei commenti, e parliamo del design del personaggio! Mina, dormi tranquilla: Firefly è al sicuro, come uno dei personaggi progettati meglio :)
+## ache.title
+Il design di Firefly è ottimo. È proprio questo il problema
+## ache.note
+Qui Nero loda come HoYoverse costruisce Firefly con immagini, voce e piccoli segnali psicologici, e legge il dramma degli “ultimi 10 secondi” come qualcosa di bello. Ha ragione: funziona. I personaggi costruiti con tanta cura sono costruiti per farti affezionare, e l'affetto è ciò che si trasforma in pull. Puoi amare un personaggio senza pagare per tenerlo.
+## ache.watch.0
+segnali di design calibrati per farti affezionare
+## ache.watch.1
+un dramma che te la tiene in testa
+## ache.watch.2
+l'amore che diventa “devo pullarla”
+## ache.tip
+Ama un personaggio attraverso la storia e le fan art. I sentimenti sono veri; non hanno bisogno di uno scontrino.
+## ache.lines.0
+è progettata per arrivarti al cuore. va bene così
+## ache.lines.1
+volerle bene è gratis. pullarla no
+## ache.lines.2
+ha studiato psicologia per lavoro. ci è cascato lo stesso
+## b4
+<1>HoYoverse fa un </1><2>ottimo</2><3> lavoro nel descrivere un personaggio attraverso immagini, tono di voce e piccoli segnali psicologici. I fuorvianti “ultimi 10 secondi” di cui parla Mina Aoyama nel suo tweet recente nascondono in realtà qualcosa di bello. O almeno, questa è la mia lettura, da persona che per lavoro ha studiato un po' di psicologia! Fatemi sapere la </3><4>vostra</4><5> nei commenti, e parliamo del design del personaggio! Mina, dormi tranquilla: Firefly è al sicuro, come uno dei personaggi progettati meglio :)</5>

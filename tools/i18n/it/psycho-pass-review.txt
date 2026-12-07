@@ -1,0 +1,92 @@
+## title
+Psycho-Pass – Recensione
+## excerpt
+Questa recensione contiene spoiler. Ho riguardato Psycho-Pass cercando ispirazione per personaggi sci-fi, ed è stata una mossa furba. Se cerchi un thriller con una bella ambientazione e una filosofia, senza ritmi lenti o astrazioni, Psycho-Pass è quello che fa per te.
+## b0
+<1>Questa recensione contiene spoiler.</1> 
+## b2
+<1>Nome dell’anime:</1> Psycho-Pass\n<2>Genere:</2> thriller, fantascienza\n<3>Il mio voto: 9</3>/10 – impressionante (ambientazione brillante, bei personaggi, buona storia, armi fantastiche) 
+## b5
+Ho riguardato Psycho-Pass cercando ispirazione per personaggi sci-fi, ed è stata una mossa furba. 
+## b6
+Se cerchi un thriller con una bella ambientazione e una filosofia, senza ritmi lenti o astrazioni, Psycho-Pass è quello che fa per te. 
+## b7
+Ci sono tante cose che brillano, quindi vediamole tutte. 
+## b8
+Un futuro prossimo ordinato 
+## b9
+Siamo in un futuro in cui le persone vengono giudicate prima di agire: la tecnologia può accertare il loro stato psicologico e, da quei dati, il loro “<1>coefficiente di criminalità</1>“, che indica la probabilità di commettere atti criminali. La differenza con “Minority Report” è che il sistema non predice il futuro, valuta solo il tuo stato psicologico, e questo basta a farti giudicare un criminale. 
+## b11
+Tenere d’occhio il proprio Psycho-Pass è sempre la priorità assoluta.
+## b13
+Ha senso, perché dice davvero quanto sei pericoloso per gli altri, e l’ambientazione descrive una società in cui il rischio è fuori dall’ordinario. <1>Questo ambiente si autoalimenta</1>, perché è molto più difficile che instabilità e intenti criminali nascano da buone radici. Ci sono anche scansioni in tutta la città che valutano lo stato di ogni zona, e in particolare il suo livello di stress, per evitare l’insorgere di disturbi psicologici. 
+## b14
+Il sistema ha anche la capacità di <1>valutare il potenziale di ogni persona</1> in ogni ambito professionale, con il supporto di una sorta di test. Poi le abbina alle loro opzioni, cioè ai lavori per cui sono adatte. 
+## b15
+Questo futuro “ordinato” si mantiene <1>a un prezzo</1>, che si può riassumere in due punti principali: 
+## b16.0.0
+Le persone naturalmente inclini alla pericolosità ricevono cure cliniche, ma finiscono sempre per <1>essere tagliate fuori dalla società</1>, e il futuro migliore per loro è diventare Esecutori (vedi sotto)
+## b16.1.0
+<1>Le persone non possono scegliere un lavoro</1> in cui non sono brave, in nessun caso. Il sistema semplicemente non lo permette. Questo significa che solo le persone di talento hanno un’ampia scelta. 
+## b18
+A volte anche le persone brave e di tal <1>[testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco][testo perso nel trasloco]</1> Akane beve!
+## b20
+La cosa bella è che <1>questi problemi non sono il motore della trama:</1> l’anime affronta un caso criminale che il sistema non riesce a gestire. È un punto importante a favore, perché non c’è il solito pregiudizio sulla tecnologia che di solito arriva quando si introducono cose rivoluzionarie. 
+## b21
+Realismo e tecnologia 
+## b23
+Una Tokyo del futuro
+## b25
+Il discorso del ministro delle costruzioni è uno sguardo davvero interessante sul ruolo che la tecnologia potrebbe avere nel nostro futuro, e su quali frontiere affronterebbe. I punti che porta sul tavolo sono: 
+## b26.0.0
+<1>Sostituiremo il nostro corpo biologico</1> con uno artificiale. I due non saranno così diversi come pensiamo.
+## b26.1.0
+Non è strano, perché già deleghiamo “responsabilità” alla tecnologia, molto vicine al nostro mondo: <1>usiamo i dispositivi come “un’estensione del nostro corpo”</1>. Questo non farà che evolversi. 
+## b27
+Il suo discorso, che condivide i principi di base del movimento filosofico transumanista, resta comunque sullo sfondo. 
+## b29
+Un altro elemento tecnologico di sfondo sono i costumi olografici e le IA olografiche, integrati meravigliosamente nell’ambientazione senza avere un ruolo principale.
+## b31
+Psycho-Pass è, di fatto, un thriller, basato sulla gestione di una situazione che il Sistema Sibyl fatica a gestire da solo: <1>è una storia di uomini che fanno ciò che il sistema non può</1>. 
+## b32
+La trama è, in questo senso, particolarmente realistica, e concentrata su indagini, inseguimenti, sparatorie e operazioni. Anche questo è un ottimo punto, perché la tecnologia è presente in ogni inquadratura (vedi il capitolo qui sotto) ma mai al punto di distogliere l’attenzione dalla trama e dal genere. 
+## b33
+Strumenti per dominare il male 
+## b34
+Il <1>“</1><2>Dominator, sistema portatile di diagnosi e soppressione psicologica</2><3>“</3> è l’unica arma che ogni membro del Dipartimento di Pubblica Sicurezza può usare. L’oggetto ha tre modalità, che dipendono dal coefficiente di criminalità: 
+## b35.0.0
+<1>Coefficiente di criminalità sotto 100</1>: il Dominator si blocca se il coefficiente di criminalità è sotto una soglia (100).
+## b35.1.0
+<1>Coefficiente di criminalità tra 100 e 300</1>: paralizza il bersaglio, e succede quando il coefficiente è alto ma ancora “recuperabile”.
+## b35.2.0
+<1>Coefficiente di criminalità sopra 300</1>: si usa l’elettromagnetismo per far esplodere il bersaglio, e succede quando il bersaglio è davvero pericoloso e ha l’intenzione di ferire o uccidere.
+## b35.3.0
+<1>Minacce artificiali</1>: l’ultima modalità serve a distruggere oggetti, e si attiva soprattutto contro minacce artificiali (che potrebbero non subire l’esplosione elettromagnetica).  
+## b37
+Questo rende l’oggetto davvero interessante, e cattura l’attenzione dello spettatore. Un grande punto a favore della serie. 
+## b38
+A proposito di “strumenti”, i criminali latenti (con un coefficiente di criminalità tra 100 e 300) servono il Dipartimento di Pubblica Sicurezza come <1>Esecutori: sono come i cani da guardia della società</1>, e hanno il ruolo di stare in prima linea ed eliminare le minacce. Il loro coefficiente di criminalità peggiora con questa attività, ma pagano questo prezzo per evitare un futuro fatto di recuperi (di solito inutili). 
+## b39
+<1>Gli Ispettori guidano le indagini</1> e “sorvegliano i cani da guardia”. 
+## b40
+Sia gli Ispettori sia gli Esecutori fanno le pratiche necessarie: non c’è scampo, nemmeno nel futuro. 😥 
+## b41
+Bei personaggi nell’ufficio del DPS 
+## b43
+Bella squadra, vero?
+## b45
+Stavo quasi per dimenticare di parlare dei personaggi. Come anticipato, abbiamo due “classi” di personaggi: Ispettori ed Esecutori. Questa linea di separazione funziona nel rendere i primi quelli “legali” e i secondi quelli “caotici”. 
+## b46
+Le relazioni in ufficio, ovviamente, superano la linea. Quella tra Akane e Shinya è davvero bella. Ancora una volta, Psycho-Pass evita il cliché della coppia “sdolcinata”, costruendo invece un’amicizia conflittuale ma splendida tra i due. Entrambi mantengono la propria individualità e il proprio punto di vista, e questo li porta spesso al conflitto, un conflitto che emerge fin dal primo episodio. È fantastico. 
+## b48
+Una bella coppia, con delle belle menti
+## b50
+Anche i personaggi secondari sono buoni: ognuno ha una storia che va oltre il ruolo e lo sviluppo sul lavoro. 
+## b51
+Psycho-Pass ha anche un buon antagonista antieroe, forse non particolarmente originale, che funziona bene per dare allo scontro di valori la sua parte di spettacolo. 
+## b53
+Che sorriso meraviglioso!
+## b55
+Conclusioni 
+## b56
+La prima stagione di Psycho-Pass ha i punti di forza di un’ambientazione sci-fi davvero buona e di un thriller dal ritmo serrato, senza i difetti di un’ambientazione che rallenta la storia o, peggio ancora, di un antagonista banale. Ha protagonisti fantastici, buoni personaggi secondari e un buon antagonista, e oh, ha anche delle belle armi. Ne voglio una anch’io.
