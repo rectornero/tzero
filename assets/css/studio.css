@@ -102,6 +102,10 @@ a.member:hover h4,a.member:hover h3{color:var(--red)}
 .follow p{margin:4px 0 0;color:var(--soft)}
 .follow-links{display:flex;flex-wrap:wrap;gap:10px}
 .follow-links .btn{margin-top:0}
+/* YouTube and Ko-fi: small text links under the one main ask (the letters) */
+.follow-small{flex-basis:100%;margin:2px 0 0;font-size:15px;color:var(--soft)}
+.follow-small a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.follow-small a:hover{color:var(--red)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
 .btn.ghost:hover{border-color:var(--red);color:var(--red)}
 .studio-page section{scroll-margin-top:80px}
@@ -178,3 +182,5 @@ nav a[aria-current=page]{color:var(--red)}
 .wb-wide .wbc-bg{object-position:50% 0%}
 .wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 18%,rgba(13,22,52,.8) 48%,rgba(13,22,52,.96))}
 @media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}
+/* in a dark world every .btn takes the accent: the secondary ones stay outlined, so the letters stay the one main ask */
+:root[data-dark] .follow-links .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}

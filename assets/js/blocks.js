@@ -290,7 +290,10 @@ window.TZBLOCKS = (() => {
     const thanks = () => {
       const t = el('div', 'ask-thanks');
       t.append(el('span', 'ache-star'), el('b', '', str(d.thanks, 200) || 'Got it! Thank you for writing to us.'));
-      box.replaceChildren(head, t); box.classList.add('sent');
+      // where the answers come back (Nero, 7 Dec 2026): the newsletter band at the foot of the page
+      const next = el('p', 'ask-next'), a = el('a'); a.href = '#letters';
+      a.textContent = 'We share what readers chose in the next Letter from the shore.'; next.append(a);
+      box.replaceChildren(head, t, next); box.classList.add('sent');
     };
     try { if (post && localStorage.getItem(memo)) thanks() } catch (e) {}
     box.addEventListener('submit', async e => {

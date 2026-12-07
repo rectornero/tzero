@@ -147,7 +147,7 @@
   }
 
   /* ---------- the search palette ---------- */
-  let index = null, pal = null;
+  let index = null, pal = null, palFrom = null;
   const PAGES = [
     ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
@@ -197,7 +197,9 @@
     return c;
   }
   function palette() {
-    if (pal) { close(); return }
+    if (pal) { close(true); return }
+    // where focus goes back to on Escape (review fix 14, 7 Dec 2026): the button that opened it, else the header's search button
+    const a0 = document.activeElement; palFrom = a0 && a0.tagName === 'BUTTON' ? a0 : null;
     pal = el('div', 'pal-wrap');
     const box = el('div', 'pal'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Search TZERØ');
     const top = el('div', 'pal-top');
@@ -205,7 +207,7 @@
     const hint = el('kbd', 'pal-esc', 'esc');
     top.innerHTML = svg('search'); top.append(input, hint);
     const chips = el('div', 'pal-chips');
-    const list = el('ol', 'pal-list'); list.setAttribute('role', 'listbox');
+    const list = el('ol', 'pal-list'); list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
     const foot = el('div', 'pal-foot', '↑↓ to move · enter to open · in a world? its articles come first');
     box.append(top, chips, list, foot); pal.append(box); document.body.append(pal);
     pal.addEventListener('pointerdown', e => { if (e.target === pal) close() });
@@ -229,7 +231,7 @@
         const resume = q || filter ? [] : actions();
         items = [...resume, ...arts, ...wl, ...pg, ...tools];
         list.replaceChildren(...items.map((it, i) => {
-          const li = el('li'), a = el('a', 'pal-item'); a.setAttribute('role', 'option'); if (it.href) a.href = it.href; a.dataset.i = i;
+          const li = el('li'), a = el('a', 'pal-item'); li.setAttribute('role', 'none'); a.setAttribute('role', 'option'); if (it.href) a.href = it.href; a.dataset.i = i;
           if (it.w) a.dataset.w = it.w;
           a.append(el('span', 'pal-kind', it.kind));
           const t = el('span', 'pal-txt'); t.append(el('b', '', it.title), el('small', '', it.sub || '')); a.append(t);
@@ -237,7 +239,7 @@
           a.onpointermove = () => { sel = i; mark() };
           li.append(a); return li;
         }));
-        if (!items.length) list.append(el('li', 'pal-none', 'Nothing yet. Try fewer words, or a game’s name.'));
+        if (!items.length) { const none = el('li', 'pal-none', 'Nothing yet. Try fewer words, or a game’s name.'); none.setAttribute('role', 'option'); none.setAttribute('aria-disabled', 'true'); list.append(none) }
         sel = 0; mark();
       });
     }
@@ -247,11 +249,15 @@
       if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); mark(); e.preventDefault() }
       else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault() }
       else if (e.key === 'Enter') { const a = list.querySelector('[aria-selected=true]'); if (a) { e.preventDefault(); a.click() } }
-      else if (e.key === 'Escape') close();
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true) }
     });
     render(); setTimeout(() => input.focus(), 10);
   }
-  function close() { if (pal) { pal.remove(); pal = null } }
+  function close(refocus) {
+    if (!pal) return; pal.remove(); pal = null;
+    if (refocus) { const b = palFrom && palFrom.isConnected ? palFrom : document.getElementById('search-btn'); if (b) b.focus({ preventScroll: true }) }
+    palFrom = null;
+  }
 
   /* ---------- keys ---------- */
   function help() {
@@ -261,7 +267,7 @@
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (!typing && e.key === '/')) { e.preventDefault(); palette(); return }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Escape' && pal) close();
+    if (e.key === 'Escape' && pal) close(true);
     else if (e.key === '?') help();
     else if (isPost && (e.key === 'f' || e.key === 'F')) setFocus(!root.hasAttribute('data-focus'));
     else if (isPost && (e.key === 'l' || e.key === 'L')) listen();

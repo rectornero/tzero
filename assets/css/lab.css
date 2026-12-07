@@ -17,7 +17,7 @@
 .lb-label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--b1)}
 #leader{font-family:var(--display);font-weight:600;font-size:18px}
 #leader a{border-bottom:1px solid color-mix(in srgb,var(--sun) 40%,transparent)}
-#leader .lh{color:var(--red);margin-right:6px}
+#leader .lh{color:#ff8a94;margin-right:6px}
 
 .group-note{max-width:62ch;color:var(--soft);font-size:17px;margin:-8px 0 22px}
 .group-note em{font-family:"Caveat",cursive;font-style:normal;font-size:1.35em;color:var(--ink)}
@@ -144,3 +144,11 @@
 @media (prefers-reduced-motion:reduce){.heart[aria-pressed=true] .h,.t-rewind .dead h4{animation:none}}
 .from-game a{color:inherit}
 @media (pointer:coarse){.heart{min-height:44px}}
+/* Nero, 7 Dec 2026: "Most loved" waits for the first heart; after a heart, where the winner is announced; the letters ask */
+.lab-board[hidden]{display:none}
+.idea-foot{flex-wrap:wrap}
+.heart-next:empty{display:none}
+.heart-next{flex-basis:100%;font-size:15px}
+.heart-next a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lab-rules .lab-ask{margin:16px 0 0}
+.lab-rules .lab-ask .btn{margin:0;border-bottom:0;color:var(--sun)}
