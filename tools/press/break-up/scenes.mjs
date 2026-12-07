@@ -162,3 +162,80 @@ export function stats(title, sub, tiles, note = '') {
   const body = `<h3>${esc(title)}</h3>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="g">${tiles.map(([b, s]) => `<div class="t"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${note ? `<p class="note">${esc(note)}</p>` : ''}`;
   return page(title, css, body);
 }
+
+// ---- Scenes for the older archive articles (archive.mjs, 5 Dec 2026) ----
+
+// Fun board for the 2017 Overwatch Hero UX reviews: every characteristic and ability on Nero's own colour scale
+// (read from the colours of the article's headings), sorted into tiers, with a filter. Text labels, not colour only.
+export const FUN_TIERS = [['awesome', 'Awesome', '#1f4fb3'], ['fun', 'Fun', '#1f6b4a'], ['average', 'Average', '#a3480a'], ['meh', 'Meh', '#5b6270'], ['painful', 'Painful', '#b3141f'], ['frustrating', 'Frustrating', '#6d28d9']];
+export function funboard(hero, rows, rating) {
+  const groups = [...new Set(rows.map(r => r[1]))];
+  const css = `.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.f{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.f button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:4px 12px;font-weight:700;cursor:pointer;font-size:13px}
+.f button[aria-pressed=true]{background:var(--navy);color:#fff}
+.r{min-width:104px;text-align:center;border-radius:12px;padding:6px 10px;background:var(--navy);color:#fff}.r b{display:block;font-size:28px;line-height:1.1}.r span{font-size:11px;opacity:.85}
+.tier{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:stretch;margin:6px 0}
+.tl{border-radius:8px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;padding:8px 4px;text-align:center}
+.it{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:36px;padding:4px;border-radius:8px;background:var(--soft)}
+.it span{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:4px 8px;font-size:13.5px;transition:opacity .2s}
+.it span small{display:block;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.it span.off{opacity:.18}.it em{font-size:12px;color:var(--mute);padding:0 6px}
+@media (max-width:420px){.tier{grid-template-columns:78px 1fr}.tl{font-size:11px}}`;
+  const tiers = FUN_TIERS.map(([k, label, c]) => {
+    const its = rows.filter(r => r[2] === k);
+    if (!its.length && k === 'frustrating') return '';
+    return `<div class="tier"><div class="tl" style="background:${c}">${label}</div><div class="it" style="--c:${c}">${its.length ? its.map(r => `<span data-g="${esc(r[1])}"><small>${esc(r[1])}</small>${esc(r[0])}</span>`).join('') : '<em>nothing here</em>'}</div></div>`;
+  }).join('');
+  const body = `<h3>The fun board</h3><p class="sub">${esc(hero)}: every characteristic and ability on Nero's fun scale, as he coloured them in 2017.</p>
+<div class="top"><div class="f" role="group" aria-label="Show">${['All', ...groups].map((g, i) => `<button data-g="${esc(g)}" aria-pressed="${i ? 'false' : 'true'}">${esc(g)}</button>`).join('')}</div>${rating ? `<div class="r"><b>${esc(rating)}</b><span>final fun rating</span></div>` : ''}</div>${tiers}`;
+  const js = `const bs=[...document.querySelectorAll('.f button')],ss=[...document.querySelectorAll('.it span')];
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const g=b.dataset.g;ss.forEach(s=>s.classList.toggle('off',g!=='All'&&s.dataset.g!==g))});`;
+  return page('The fun board for ' + hero, css, body, js);
+}
+
+// Hours on a day's clock, one bar per row: [label, start, end, caption] with times like "9:00"; end may be '' (open).
+export function clock(title, sub, rows, note = '', from = 8, to = 23) {
+  const h = t => { const [a, b] = String(t).split(':').map(Number); return a + (b || 0) / 60 };
+  const pct = t => ((h(t) - from) / (to - from) * 100).toFixed(2);
+  const css = `.row{margin:8px 0 12px}.lab{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--navy)}.lab span{color:var(--red);white-space:nowrap}
+.tr{position:relative;height:16px;border-radius:8px;background:#e6eaf3;margin:4px 0 3px;overflow:hidden}
+.b{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--navy);transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.b.late{background:var(--red)}.go .b{transform:scaleX(1)}
+.six{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}
+.cap{font-size:13px;color:var(--ink)}
+.ticks{position:relative;height:16px;font-size:11px;color:var(--mute)}.ticks span{position:absolute;transform:translateX(-50%)}`;
+  const six = pct('18:00');
+  const ticks = [9, 12, 15, 18, 21].filter(t => t > from && t < to).map(t => `<span style="left:${pct(t + ':00')}%">${t}:00</span>`).join('');
+  const body = `<h3>${esc(title)}</h3>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div id="rows">${rows.map(([l, a, b, c]) => `<div class="row"><div class="lab">${esc(l)}<span>${esc(a)}${b ? '–' + esc(b) : ''}</span></div><div class="tr"><span class="b${b && h(b) > 18.25 ? ' late' : ''}" style="left:${pct(a)}%;width:${(b ? pct(b) : 100) - pct(a)}%"></span><span class="six" style="left:${six}%" aria-hidden="true"></span></div><div class="cap">${c}</div></div>`).join('')}</div>
+<div class="ticks" aria-hidden="true">${ticks}</div>${note ? `<p class="note">${esc(note)}</p>` : ''}`;
+  const js = `requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rows').classList.add('go'),60));`;
+  return page(title, css, body, js);
+}
+
+// Two columns side by side (stacked on phones): { title, items } each; items may hold <b>.
+export function pair(title, sub, left, right, note = '') {
+  const css = `.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{border-radius:12px;padding:10px 12px;background:var(--soft)}.c.r{background:#fff4f5}
+.c h4{margin:0 0 6px;font-size:14px;color:var(--navy)}.c.r h4{color:#b3141f}
+ul{margin:0;padding-left:18px}li{margin:3px 0;font-size:14px}
+@media (max-width:480px){.g{grid-template-columns:1fr}}`;
+  const col = (x, cls) => `<div class="c${cls}"><h4>${esc(x.title)}</h4><ul>${x.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
+  const body = `<h3>${esc(title)}</h3>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="g">${col(left, '')}${col(right, ' r')}</div>${note ? `<p class="note">${esc(note)}</p>` : ''}`;
+  return page(title, css, body);
+}
+
+// A hand of cards: every card's name is visible; tap one to read it (like a card's text in a card game).
+// cards: [[name, small, text], ...]; text may hold <b>.
+export function hand(title, sub, cards, note = '') {
+  const css = `.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.g button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;cursor:pointer;color:var(--navy);font-weight:700;transition:transform .2s,border-color .2s,background .2s;line-height:1.25}
+.g button small{display:block;font-weight:400;font-size:11.5px;color:var(--mute);margin-top:2px}
+.g button[aria-pressed=true]{border-color:var(--red);background:#fff4f5;transform:translateY(-3px)}
+.say{min-height:3.2em;margin-top:10px;font-size:14px;padding:8px 10px;border-left:3px solid var(--red);background:#fff}`;
+  const body = `<h3>${esc(title)}</h3>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="g">${cards.map(([n, s], i) => `<button data-i="${i}" aria-pressed="false">${esc(n)}${s ? `<small>${esc(s)}</small>` : ''}</button>`).join('')}</div>
+<div class="say" id="s" aria-live="polite"></div>${note ? `<p class="note">${esc(note)}</p>` : ''}`;
+  const js = `const T=${JSON.stringify(cards.map(c => c[2])).replace(/</g, '\\u003c')},bs=[...document.querySelectorAll('.g button')],s=document.getElementById('s');
+function pick(i){bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));s.innerHTML=T[i]}bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);`;
+  return page(title, css, body, js);
+}

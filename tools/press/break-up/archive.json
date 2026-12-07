@@ -1,0 +1,857 @@
+{
+ "_about": "Breakers for the older archive articles (Nero, 5 Dec 2026). Applied to post-data/<slug>.json by archive.mjs. Quotes and bold are Nero's own words; boxes hold only facts the article gives. 'after' = text of the paragraph or heading the box follows.",
+ "a-channel-for-everyone": {
+  "bold": [
+   "The Videogame Journal",
+   "A channel that logs relevant memories about videogames I meet, in the order they happen, naturally",
+   "logging in"
+  ],
+  "add": [
+   {
+    "after": "I couldn't stay away from the channel for too long",
+    "kind": "quote",
+    "text": "I couldn't stay away from the channel for too long - and this is usually the sign that what you're doing is definitely for you!"
+   },
+   {
+    "after": "This made me feel a little bit trapped",
+    "kind": "timeline",
+    "title": "Looking for the format, 2024",
+    "sub": "Every shape the channel tried before the journal.",
+    "items": [
+     [
+      "First",
+      "<b>Guides</b> for Star Rail and Aether Gazer."
+     ],
+     [
+      "Then",
+      "<b>Three games to main</b>, and go deep with."
+     ],
+     [
+      "Then",
+      "<b>Seasons</b>, each exploring a different genre, with a strict schedule."
+     ],
+     [
+      "November",
+      "<b>Lives</b>: they came more natural during a hard month at the new job."
+     ],
+     [
+      "2025",
+      "<b>The Videogame Journal</b>: memories logged in the order they happen."
+     ]
+    ]
+   },
+   {
+    "after": "talk about games in a very",
+    "kind": "quote",
+    "text": "What I dream about doing - that sometimes scares me, but that makes me happy - is to talk about games in a very... \"human\" way, talk about the feelings they convey, and the complex aspects I find... as a gamer!"
+   },
+   {
+    "after": "Memories. Feelings. Questions. Riddles.",
+    "kind": "stats",
+    "title": "What goes on a journal page",
+    "sub": "What Nero would share on a livestream, logged for later.",
+    "tiles": [
+     [
+      "Gameplay",
+      "that has to do with what we're talking about"
+     ],
+     [
+      "Cutscenes",
+      "the moments themselves"
+     ],
+     [
+      "Character art",
+      "from the game"
+     ],
+     [
+      "Notes",
+      "Figma, a tier list, or any other means"
+     ]
+    ]
+   },
+   {
+    "after": "So then, this is my decision!",
+    "kind": "quote",
+    "text": "I want you to be by my side, and touch the rarity we've been hunting for together!"
+   },
+   {
+    "after": "I am sure I'll have plenty of fun editing",
+    "kind": "quote",
+    "text": "But, for our everyday, I want to give you \"the real thing\": what I actually do, the moments that actually make me jump on the chair, smile, laugh or be disappointed."
+   }
+  ]
+ },
+ "breaking-the-habit": {
+  "bold": [
+   "the unmistakable sensation that my world was not under control",
+   "That alone is a very strong warning sign.",
+   "this approach simply no longer works for me",
+   "a place to catch my breath"
+  ],
+  "add": [
+   {
+    "after": "The truth is darker than what I was able to admit",
+    "kind": "quote",
+    "text": "I had tried to quit Hoyoverse gacha games twice already, uninstalling everything—only to find myself, almost without realizing it, with those applications installed again on my PC."
+   },
+   {
+    "after": "Given how I’m wired",
+    "kind": "pair",
+    "title": "Two ways a game can hold you",
+    "sub": "How the games in this story felt, in Nero's words.",
+    "left": {
+     "title": "Endfield, Final Fantasy XIV",
+     "items": [
+      "Many activities, <b>not in a fixed order</b>",
+      "Like a curious child running back and forth",
+      "<b>Never felt forced</b> to play",
+      "A world perceived as peaceful and welcoming"
+     ]
+    },
+    "right": {
+     "title": "Hoyoverse gacha games",
+     "items": [
+      "The dominant feeling is <b>one of lack</b>",
+      "Everything is fast: combat, meta shifts, reward cycles",
+      "Overloaded with detail, lights and colours",
+      "It <b>consumes an enormous portion</b> of attention"
+     ]
+    }
+   }
+  ]
+ },
+ "consulting-firms-identity-persona-5": {
+  "add": [
+   {
+    "after": "Well, I refused. This brought me to Phase 5.",
+    "kind": "clock",
+    "title": "Leaving the office, phase by phase",
+    "sub": "The working day as the article tells it. The gold line is 18:00.",
+    "rows": [
+     [
+      "Phase 1: high expectations",
+      "9:00",
+      "18:15",
+      "“You’re 15 minutes late. But you’re very, very excited.”"
+     ],
+     [
+      "Phase 2: living up to them",
+      "9:00",
+      "19:30",
+      "Overtime is <b>[usually] unpaid</b>."
+     ],
+     [
+      "Phase 3: coping",
+      "9:00",
+      "22:00",
+      "“It was ten-o’-clock. I was at the office, working.”"
+     ],
+     [
+      "Phase 4: burnout, the ask",
+      "9:00",
+      "18:00",
+      "Asking to go home <b>on time</b>. The answer: “impossible”."
+     ],
+     [
+      "Phase 5: quarantine",
+      "9:00",
+      "18:00",
+      "A sustainable schedule at last, on a shallow project."
+     ]
+    ]
+   },
+   {
+    "after": "No treasure. No level-up.",
+    "kind": "quote",
+    "text": "No treasure. No level-up. Not a game you’d play. Wouldn’t you agree?"
+   },
+   {
+    "after": "That bad dream is over.",
+    "kind": "quote",
+    "text": "I feel free to chase my dreams. To do what I love. To write articles, even!"
+   }
+  ]
+ },
+ "how-not-to-play-rhythm-games": {
+  "add": [
+   {
+    "after": "Meta Songs",
+    "kind": "hand",
+    "title": "What wins an event",
+    "sub": "The four edges in an event ranking, and the one that barely counts. Tap a card.",
+    "cards": [
+     [
+      "Playtime",
+      "the main one",
+      "<b>About 20 hours a day, for six days</b>, for the top positions."
+     ],
+     [
+      "Stamina boosts",
+      "money",
+      "Bandori caps them at 3 per song: <b>about $6 an hour</b> without saved free resource."
+     ],
+     [
+      "Gacha",
+      "money",
+      "Event-effective cards give more points. Nothing to do with skill."
+     ],
+     [
+      "Meta songs",
+      "optimisation",
+      "The song with the most points for the least time, <b>for the whole event</b>."
+     ],
+     [
+      "Skill",
+      "very marginal",
+      "Hard, or even Normal, still gets a fair amount of points."
+     ]
+    ]
+   },
+   {
+    "after": "One single good game design aspect",
+    "kind": "quote",
+    "text": "You can't really bond with others in a healthy way, while under pressure, and risking to become addicted to such bleak mechanics."
+   }
+  ]
+ },
+ "how-striving-for-beauty-led-me-astray": {
+  "bold": [
+   "Design isn't defined by the engine, or by the number of polygons something has.",
+   "Gacha games are about connections, more than personal development.",
+   "It was, at the time, a social conduit.",
+   "I finally realized something was completely out of control",
+   "my bond was always with the aesthetics, not the gameplay"
+  ],
+  "add": [
+   {
+    "after": "Addiction is sneaky",
+    "kind": "quote",
+    "text": "Addiction is sneaky: it lurks within you, making you feel like it's not there, but your actions become less and less free."
+   },
+   {
+    "after": "I tried to quit the system, and create a new environment",
+    "kind": "timeline",
+    "title": "The road so far",
+    "sub": "The worlds in this story, from Pallet Town to The Herta.",
+    "items": [
+     [
+      "As a kid",
+      "<b>Pokémon Blue</b>: a world with houses, to dwell in."
+     ],
+     [
+      "About 15 years later",
+      "<b>Ultima Online</b>: being a character, with other people."
+     ],
+     [
+      "Later",
+      "<b>Final Fantasy XIV</b>: the world to stay in, “in general”."
+     ],
+     [
+      "Then",
+      "<b>Genshin Impact</b>: Venti's banner, and Albedo at Christmas for about €100."
+     ],
+     [
+      "2021",
+      "A group of Italian friends: Genshin as a social conduit."
+     ],
+     [
+      "2022",
+      "<b>Tower of Fantasy</b>, after missing Klee's limited book."
+     ],
+     [
+      "After",
+      "Star Rail, Zenless Zone Zero and many more, tracked in a big table."
+     ],
+     [
+      "The Herta",
+      "<b>7 copies</b> and her weapon in one go: out of control."
+     ]
+    ]
+   },
+   {
+    "after": "Creating a bond in a gacha game is different",
+    "kind": "quote",
+    "text": "You are their manager: you train them to be as strong as they get, and they fight with you."
+   },
+   {
+    "after": "We were like a chaotic group of heroes",
+    "kind": "quote",
+    "text": "Gacha games weren't ever an obstacle for me, as long as I lived in a world of serenity, curiosity, and excitement."
+   },
+   {
+    "after": "I wanted to keep my account cutting-edge",
+    "kind": "quote",
+    "text": "I wanted to keep my account cutting-edge, and, to achieve that, I wanted to collect all characters."
+   }
+  ]
+ },
+ "lets-talk-about-gacha-rhythm-games": {
+  "bold": [
+   "there's no daily time cap for event points",
+   "sleep deprivation and the stress that comes from repeating the songs all the time",
+   "basically an esport",
+   "only if it aligns with something that itches inside yourself"
+  ],
+  "add": [
+   {
+    "after": "And, I must admit, chasing a very harsh objective",
+    "kind": "stats",
+    "title": "Tiering, in numbers",
+    "sub": "The figures from this talk.",
+    "tiles": [
+     [
+      "22/6",
+      "hours a day / days, to try for the highest ranks"
+     ],
+     [
+      "3rd",
+      "Nero's place, once, in a very popular event"
+     ],
+     [
+      "1 day",
+      "the break he took inside that event"
+     ],
+     [
+      "Top 1,000",
+      "stickers in English BanG Dream, 2024"
+     ],
+     [
+      "Top 10,000",
+      "a lighter title goal in Colorful Stage"
+     ]
+    ]
+   }
+  ]
+ },
+ "looking-for-tzerø-experiencing-beauty-in-games": {
+  "add": [
+   {
+    "after": "Beauty can emerge from anything",
+    "kind": "stats",
+    "title": "Where beauty hides",
+    "sub": "Beauty can emerge from anything, big or small.",
+    "tiles": [
+     [
+      "Aesthetics",
+      "how a game looks"
+     ],
+     [
+      "Gameplay",
+      "when it's fun"
+     ],
+     [
+      "Music",
+      "what you hear"
+     ],
+     [
+      "Story",
+      "engaging, significant"
+     ],
+     [
+      "Epic",
+      "NieR:Automata's Ending E"
+     ],
+     [
+      "Small",
+      "catching a Moonfish in Animal Crossing"
+     ]
+    ]
+   },
+   {
+    "after": "as the person behind the character and net signature",
+    "kind": "quote",
+    "text": "At this point, though, I just feel we're all talking about a journey, so I'm getting used to it."
+   }
+  ]
+ },
+ "mawaru-penguindrum-review": {
+  "add": [
+   {
+    "after": "At a certain point,",
+    "kind": "hand",
+    "title": "The broadened family",
+    "sub": "The four who share meals, as the review reads them. Tap one.",
+    "cards": [
+     [
+      "Himari",
+      "the centre",
+      "<b>Kind</b> to every member of the family, and everyone is kind to her. Pure: everything she does is for other people's joy."
+     ],
+     [
+      "Kanba",
+      "father and outcast",
+      "Moved by love and instinct. Accepts <b>immorality</b> and <b>sacrifice</b>; takes help from both sides."
+     ],
+     [
+      "Shouma",
+      "the good boy",
+      "More “normal”, less “heroic” than Kanba: maybe the <b>real protagonist</b>, the easiest to empathise with."
+     ],
+     [
+      "Ringo",
+      "strong-willed",
+      "Carried away by her “mission” at first, then a <b>fair</b> character, ready to sacrifice herself for Himari."
+     ]
+    ]
+   },
+   {
+    "after": "Yuri’s desire of bringing her back",
+    "kind": "stats",
+    "title": "Everyone wants Momoka back",
+    "sub": "Each desire, and why it can't come true.",
+    "tiles": [
+     [
+      "Momoka",
+      "means “hope” to everyone"
+     ],
+     [
+      "Ringo",
+      "forced love: to become another person"
+     ],
+     [
+      "Tabuki",
+      "revenge, nearly self-destruction"
+     ],
+     [
+      "Yuri",
+      "bringing her back, never realised"
+     ],
+     [
+      "Sanetoshi",
+      "to be with her: a demon and an angel"
+     ]
+    ]
+   },
+   {
+    "after": "Tabuki lives parental abuse too",
+    "kind": "quote",
+    "text": "Momoka is always so sweet and determined in what she does, that I cannot help but like her every time."
+   },
+   {
+    "after": "A brief note on the “95” number",
+    "kind": "timeline",
+    "title": "The Train of Destiny",
+    "sub": "How the last episodes unfold, step by step. Spoilers for the ending.",
+    "items": [
+     [
+      "1",
+      "Kanba works with his father's organisation, paying for Sanetoshi's cure."
+     ],
+     [
+      "2",
+      "The cure fades: Sanetoshi pushes Kanba to help him “destroy the world”."
+     ],
+     [
+      "3",
+      "Kanba tricks Ringo and <b>burns the diary</b>."
+     ],
+     [
+      "4",
+      "Everyone meets on the “train of destiny”, half real, half dream."
+     ],
+     [
+      "5",
+      "Ringo guesses the formula: <b>“Share the fruit of destiny with me”</b>."
+     ],
+     [
+      "6",
+      "Himari lives; Kanba and Shouma pay the price, and the curse is broken."
+     ]
+    ]
+   }
+  ]
+ },
+ "nero-s-nightly-considerations": {
+  "add": [
+   {
+    "after": "What does it mean? I’m still extremely committed",
+    "kind": "stats",
+    "title": "The December test, decided",
+    "sub": "What a month of full-time posting changed.",
+    "tiles": [
+     [
+      "Flexibility",
+      "beats one post a day, fixed by category"
+     ],
+     [
+      "Personal",
+      "beats formal: more “I”, “us” when it's a team"
+     ],
+     [
+      "Office hours",
+      "9:00–17:00, extended on working days"
+     ],
+     [
+      "Weekends",
+      "kept out"
+     ]
+    ]
+   },
+   {
+    "after": "This doesn’t mean that there won’t be formal things",
+    "kind": "quote",
+    "text": "I think you can find a newsfeed channel ANYWHERE, while my first objective here is to get in touch with YOU guys, the ones that will love the result of our work."
+   }
+  ]
+ },
+ "new-game-review": {
+  "add": [
+   {
+    "after": "Eagle Jump’s organizational diagram.",
+    "kind": "stats",
+    "title": "Eagle Jump, team by team",
+    "sub": "Who works where, as the review describes it.",
+    "tiles": [
+     [
+      "Art team",
+      "Aoba, Yun, Hifumi and most of the cast"
+     ],
+     [
+      "Animation",
+      "Hajime, sharing the art team's office"
+     ],
+     [
+      "Development",
+      "Umiko, the lead"
+     ],
+     [
+      "Debug",
+      "Nene, a stagist, led by Umiko"
+     ]
+    ]
+   },
+   {
+    "after": "Well… this is a relation too!",
+    "kind": "quote",
+    "text": "There is nothing “ideal” in her, which makes her a really good protagonist."
+   },
+   {
+    "after": "This isn’t working, is it?",
+    "kind": "quote",
+    "text": "I don’t know how to feel about this: they actually do something they love, and get rewarded for everything they do."
+   }
+  ]
+ },
+ "our-voyage-s-future": {
+  "bold": [
+   "I want to do this with you, while we do what we love and we keep our freedom",
+   "A single conversation could mean much more than one billion views",
+   "I felt finally free, and happy again"
+  ]
+ },
+ "overwatch-hero-ux-d-va": {
+  "add": [
+   {
+    "after": "I used colors to classify fun level",
+    "kind": "funboard",
+    "hero": "D.VA",
+    "rating": "8/10"
+   },
+   {
+    "after": "Hit Box is one of D.VA’s major fallbacks",
+    "kind": "stats",
+    "title": "D.VA by the numbers",
+    "sub": "From the review (2017 patch).",
+    "tiles": [
+     [
+      "400 + 150",
+      "health: mech, then pilot"
+     ],
+     [
+      "200",
+      "armor"
+     ],
+     [
+      "0",
+      "shield"
+     ],
+     [
+      "14",
+      "damage a hit with the Light Gun, at any distance"
+     ],
+     [
+      "8/10",
+      "final fun rating"
+     ]
+    ]
+   },
+   {
+    "after": "D.VA’s best asset",
+    "kind": "quote",
+    "text": "Boosters just make all other D.VA’s ability nice to use."
+   },
+   {
+    "after": "When the Mech is destroyed",
+    "kind": "quote",
+    "text": "Being a light DPS hero while waiting for another Mech to replace the destroyed one feels fun."
+   }
+  ]
+ },
+ "overwatch-hero-ux-symmetra": {
+  "add": [
+   {
+    "after": "I used colors to classify fun level",
+    "kind": "funboard",
+    "hero": "Symmetra",
+    "rating": "9/10"
+   },
+   {
+    "after": "Symmetra’s hit box is good.",
+    "kind": "stats",
+    "title": "Symmetra by the numbers",
+    "sub": "From the review (2017 patch).",
+    "tiles": [
+     [
+      "200",
+      "hit points: 100 health + 100 shield"
+     ],
+     [
+      "+75",
+      "shield for the whole team from the Shield Generator"
+     ],
+     [
+      "275",
+      "hit points with it"
+     ],
+     [
+      "6",
+      "Sentry Turrets at a chokepoint"
+     ],
+     [
+      "9/10",
+      "final fun rating"
+     ]
+    ]
+   },
+   {
+    "after": "The feeling of the beam charging is awesome",
+    "kind": "quote",
+    "text": "The beam is simply fantastic: if you manage to “setup” it to full strength, it can lead to a total party kill."
+   },
+   {
+    "after": "Overall,  Sentry Turrets  are versatile tools",
+    "kind": "quote",
+    "text": "If you manage to keep them alive, you will love them."
+   },
+   {
+    "after": "Also, it makes you win games.",
+    "kind": "quote",
+    "text": "Maybe you’re going to have less medals, but more wins."
+   },
+   {
+    "after": "Well, okay,  Teleporter  buffs",
+    "kind": "quote",
+    "text": "I find the fun situational."
+   }
+  ]
+ },
+ "overwatch-hero-ux-torbjörn": {
+  "add": [
+   {
+    "after": "I used colors to classify fun level",
+    "kind": "funboard",
+    "hero": "Torbjörn",
+    "rating": "9.5/10"
+   },
+   {
+    "after": "Torbjörn is short, but large.",
+    "kind": "stats",
+    "title": "Torbjörn by the numbers",
+    "sub": "From the review (2017 patch).",
+    "tiles": [
+     [
+      "200",
+      "health, +75 with his own Armor Pack"
+     ],
+     [
+      "300",
+      "damage, up to, with a shotgun headshot"
+     ],
+     [
+      "50",
+      "scrap for an Armor Pack"
+     ],
+     [
+      "12 s",
+      "of Molten Core: 300 armor, +50% rate of fire"
+     ],
+     [
+      "9.5/10",
+      "final fun rating"
+     ]
+    ]
+   },
+   {
+    "after": "You can (and should) drop level-1 turrets",
+    "kind": "quote",
+    "text": "Escaping while your turret covers your back is cool."
+   },
+   {
+    "after": "As they could just leave the scrap collection",
+    "kind": "quote",
+    "text": "Torbjörn never sleeps!"
+   },
+   {
+    "after": "Ah, and now",
+    "kind": "quote",
+    "text": "12 seconds of AWESOMENESS."
+   },
+   {
+    "after": "Projectile mode is the one",
+    "kind": "quote",
+    "text": "Projectile mode is the one that you’ll be using most as a sort-of second turret."
+   },
+   {
+    "after": "+75 armor is also your first priority",
+    "kind": "quote",
+    "text": "Having self-sustainability is always welcome."
+   }
+  ]
+ },
+ "quitting-gacha": {
+  "bold": [
+   "And it feels awesome.",
+   "It all began when I asked for help.",
+   "My senses, my natural way of looking at things, my spontaneity, everything is coming back to me.",
+   "there are so many games that don't have any gacha mechanics"
+  ]
+ },
+ "saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail": {
+  "bold": [
+   "Fun should never feel like obligation.",
+   "Pull because you’re excited. Not because you're afraid to miss out."
+  ]
+ },
+ "spending-rationally-episode-2-battle-passes": {
+  "bold": [
+   "never fight for resources in gacha games",
+   "Games should never make someone feel trapped"
+  ]
+ },
+ "spice-and-wolf-review": {
+  "add": [
+   {
+    "after": "Lawrence usually thinks over things",
+    "kind": "quote",
+    "text": "When Holo does something stupid, a calm and rational Lawrence comes in. When Lawrence is dealt bad cards, Holo comes in and gets a new one for them."
+   }
+  ]
+ },
+ "temtem-preview": {
+  "bold": [
+   "basing the game on double battles",
+   "This is the magic of MMORPG games"
+  ]
+ },
+ "the-day-we-gathered-here": {
+  "add": [
+   {
+    "after": "It was comments on YouTube",
+    "kind": "quote",
+    "text": "This is the job application I want to accept. It's from you all to me."
+   }
+  ]
+ },
+ "the-endless-endgame-paradox": {
+  "add": [
+   {
+    "after": "So then, the adventure started, and we all picked our starters",
+    "kind": "stats",
+    "title": "That summer on Elba Island",
+    "sub": "Three friends, one game: Pokémon Blue.",
+    "tiles": [
+     [
+      "Charmander",
+      "Nero's starter"
+     ],
+     [
+      "Squirtle",
+      "Luke's"
+     ],
+     [
+      "Bulbasaur",
+      "Timmy's"
+     ],
+     [
+      "M/N Anna",
+      "the plastic boat, named after the S.S. Anne"
+     ]
+    ]
+   }
+  ]
+ },
+ "the-star-rail-situation-jul-2025": {
+  "bold": [
+   "is it really something we want to do in the first place?",
+   "power in a can"
+  ],
+  "add": [
+   {
+    "after": "Getting another copy of the same is the same thing as giving up a new one.",
+    "kind": "stats",
+    "title": "The copy maths",
+    "sub": "Nero's rough numbers for another copy of a character you already have.",
+    "tiles": [
+     [
+      "~15,000",
+      "gems for one more copy"
+     ],
+     [
+      "~250",
+      "more gems a month from winning endgame modes"
+     ],
+     [
+      "~60 months",
+      "to earn it back at that rate (our maths)"
+     ],
+     [
+      "3 copies",
+      "where some characters get their edge, like Feixiao"
+     ],
+     [
+      "2",
+      "new characters given up for those 3 copies"
+     ]
+    ],
+    "note": "Rough figures from the text; the months are 15,000 ÷ 250."
+   }
+  ]
+ },
+ "1-5-patch-special-program-recap-discussion-zenless-zone-zero": {
+  "add": [
+   {
+    "after": "Miyabi's Ice Anomaly Team",
+    "kind": "hand",
+    "title": "Does Astra fit the team?",
+    "sub": "Nero's design read, team by team. Tap one.",
+    "cards": [
+     [
+      "Evelyn Fire",
+      "fits",
+      "<b>Perfectly</b> fits the new Fire meta. Qingyi is the most elegant stunner beside her; Lighter is too chaotic for it."
+     ],
+     [
+      "Miyabi / Harumasa Ice",
+      "not really",
+      "She fits elegant teams, but not Miyabi's hero-focused, Japanese-themed faction. <b>Soukaku</b> still fits best."
+     ],
+     [
+      "Victoria Housekeeping",
+      "okay",
+      "Surprisingly <b>okay</b>: both care about the aesthetics of their business, “serving” and “performing”."
+     ],
+     [
+      "Zhu Yuan",
+      "no",
+      "A singer and a police duo share nothing in theme. Qingyi fits in lore."
+     ],
+     [
+      "Jane Doe",
+      "no",
+      "Jane has the <b>opposite vibe</b> on elegance."
+     ]
+    ]
+   }
+  ]
+ }
+}
