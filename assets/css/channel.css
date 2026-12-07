@@ -8,7 +8,7 @@
 .ch-sub{flex:1 1 420px;margin:0;font-size:15px;line-height:1.45;color:var(--soft);max-width:70ch}
 .ch-actions{display:flex;gap:10px;flex-wrap:wrap}
 .ch-yt,.ch-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--body);text-decoration:none;cursor:pointer}
-.ch-long{margin-right:-4px}
+.ch-long{margin-right:-8px}
 .ch-yt{background:#fff;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
 .ch-yt::before{content:"";width:0;height:0;border-left:9px solid var(--red);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .ch-switch{border:0;background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(19,34,75,.22)}

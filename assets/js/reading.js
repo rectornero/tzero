@@ -26,7 +26,7 @@ window.TZREAD = (() => {
   let ART = null; // { post, sheet, body }
   // The dock, the contents panel, the quote bar and the resume card sit in one landmark, "Reading tools"
   let shelfEl = null;
-  const shelf = () => { if (!shelfEl) { shelfEl = el('aside', 'read-tools'); shelfEl.setAttribute('aria-label', 'Reading tools'); document.body.append(shelfEl) } return shelfEl };
+  const shelf = () => { if (!shelfEl) shelfEl = document.querySelector('aside.dock-land'); if (!shelfEl) { shelfEl = el('aside', 'read-tools'); shelfEl.setAttribute('aria-label', 'Reading tools'); document.body.append(shelfEl) } return shelfEl };
   const heads = () => ART ? [...ART.body.querySelectorAll('h2')].filter(h => h.id && label(h)) : [];
   // The section the reader is in: the last heading that has passed the top third of the screen
   const current = () => { let c = null; for (const h of heads()) { if (h.getBoundingClientRect().top < innerHeight * .3) c = h; else break } return c };
@@ -266,7 +266,9 @@ window.TZREAD = (() => {
       if (!url) return ok(false);
       const img = new Image(), t = setTimeout(() => ok(false), 4000);
       img.onload = () => { clearTimeout(t); ok(img.naturalWidth > 120) }; img.onerror = () => { clearTimeout(t); ok(false) };
-      img.src = WIX.localPic ? WIX.localPic(url, true) : url;
+      // probe the small twin the card will show (WIX.card), not the full picture: it also warms the cache for the card
+      const u = WIX.localPic ? WIX.localPic(url, true) : url;
+      img.src = WIX.thumb ? WIX.thumb(u) : u;
     });
     const ok = await Promise.all(posts.map(p => { const c = WIX.cover(p); return loads(c ? c.url : pics[p.slug]) }));
     const order = posts.map((p, i) => ({ p, i, ok: ok[i] })).sort((a, b) => (b.ok - a.ok) || (a.i - b.i)).slice(0, 3).sort((a, b) => a.i - b.i);

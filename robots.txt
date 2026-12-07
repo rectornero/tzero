@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# the editor and the scene box are not pages to search (/api stays open: pages load their edits from it)
+Disallow: /admin
+Disallow: /embed
 
 Sitemap: https://tzero.live/sitemap.xml

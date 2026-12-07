@@ -80,8 +80,11 @@ if (fs.existsSync(ngFile)) {
 // Sentences that broke off in an old move get a visible marker (tools/cuts.json: slug -> text before the break)
 const cutsFile = path.join(ROOT, 'tools/cuts.json');
 const cuts = fs.existsSync(cutsFile) ? JSON.parse(fs.readFileSync(cutsFile, 'utf8')) : {};
+const isCut = n => !!n?.textData?.decorations?.some(d => d.type === 'CUT');
 function markCuts(node, frags, found) {
   const kids = node.nodes || [];
+  // a run of identical markers (earlier freezes added one each time) shrinks back to one
+  for (let i = kids.length - 1; i > 0; i--) if (isCut(kids[i]) && isCut(kids[i - 1])) kids.splice(i, 1);
   for (let i = 0; i < kids.length; i++) {
     const t = kids[i].textData;
     if (!t) { markCuts(kids[i], frags, found); continue; }
@@ -89,6 +92,7 @@ function markCuts(node, frags, found) {
       const at = t.text.indexOf(f);
       if (at < 0 || found.has(f)) continue;
       found.add(f);
+      if (isCut(kids[i + 1])) continue; // already marked by an earlier freeze (--from-data reads its own output)
       const end = at + f.length, rest = t.text.slice(end);
       const mark = { type: 'TEXT', textData: { text: '[text lost in a move]', decorations: [{ type: 'CUT' }] } };
       const tail = rest.trim() ? [{ ...kids[i], textData: { ...t, text: ' ' + rest.replace(/^\s+/, '') } }] : [];
@@ -143,19 +147,28 @@ const worldAttr = post => {
 };
 // Share previews (chat apps, social): an absolute picture URL, and the journal picture when the post has no cover
 const shareImage = cover => !cover ? SITE + '/assets/img/share/tzero.jpg' : /^https?:/.test(cover.url) ? cover.url : SITE + cover.url;
+// the version stamp of an old post ("Written in March 2024. The game has changed since…") is not its description
+const p0 = t => /^Written in \w+ \d{4}\b/.test(t);
 const frozen = [];
 for (const post of posts) {
   if (!post.own && (post.categoryIds || []).some(id => LIVE.has(id))) continue;
   const { html, cat, author, cover } = await render(post);
   const meta = seo(post), url = SITE + '/post/' + post.slug;
+  // posts with neither an SEO description nor an excerpt: the opening words of the article (search engines and
+  // share previews would otherwise show nothing or guess); long ones are cut near 160 characters, at a word
+  if (!meta.desc) { const d = new JSDOM('<body>' + html).window.document; meta.desc = ['.post-body p', '.then-now p:not(.tn-sign):not(.tn-risk)', '.ache-main p', 'p:not(.ng-orig)'].flatMap(q => [...d.querySelectorAll(q)]).map(p => p.textContent.trim()).find(t => t.length > 40 && !p0(t)) || '' }
+  meta.desc = meta.desc.replace(/\s+/g, ' ').trim();
+  if (meta.desc.length > 160) meta.desc = meta.desc.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.!?]$/, '') + '…';
   const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, datePublished: post.firstPublishedDate, dateModified: post.lastPublishedDate, author: { '@type': 'Person', name: author }, publisher: { '@type': 'Organization', name: 'Artache Creative Studio' }, mainEntityOfPage: url, articleSection: cat.label };
-  if (cover) ld.image = cover.url;
+  if (cover) ld.image = shareImage(cover); // absolute, like og:image
   let page = template.replace(/\n?<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*">/g, '')
     .replace('<html lang="en">', '<html lang="en" data-frozen' + (post.live ? ' data-live' : '') + worldAttr(post) + '>')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(post.title) + ' · TZERØ</title>')
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(meta.desc) + '">\n<link rel="canonical" href="' + esc(url) + '">\n<meta property="og:type" content="article">\n<meta property="og:title" content="' + esc(meta.title) + '">\n<meta property="og:description" content="' + esc(meta.desc) + '">\n<meta property="og:url" content="' + esc(url) + '">' + '\n<meta property="og:site_name" content="TZERØ">\n<meta property="og:image" content="' + esc(shareImage(cover)) + '">\n<meta name="twitter:card" content="summary_large_image">' + '\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>')
     .replace(/<article id="article" class="post" aria-busy="true">[\s\S]*?<\/article>/, '<article id="article" class="post">' + html + '</article>');
   if (!page.includes('data-frozen') || !page.includes('rel="canonical"')) throw new Error('template changed: ' + post.slug);
+  // a srcset whose smaller twin is not in the site yet (run tools/thumbs.py) is dropped, so the page never shows a broken picture
+  page = page.replace(/ srcset="([^" ]+) \d+w, [^"]*" sizes="[^"]*"/g, (all, twin) => fs.existsSync(path.join(ROOT, decodeURI(twin))) ? all : '');
   fs.writeFileSync(path.join(ROOT, 'post', post.slug + '.html'), page);
   const data = {}; for (const k of KEEP) if (k in post) data[k] = post[k];
   fs.writeFileSync(path.join(ROOT, 'post-data', post.slug + '.json'), JSON.stringify(data));
@@ -176,7 +189,9 @@ for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
   frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
 }
-const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass'];
+const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel'];
+// and the game rooms (drawn by games.js from assets/games.json, one address each)
+try { const G = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/games.json'), 'utf8')); pages.push('/games/single-player', ...Object.keys(G.rooms || {}).sort().map(k => '/games/' + encodeURIComponent(k))) } catch (e) {}
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + pages.map(p => '  <url><loc>' + SITE + p + '</loc></url>').join('\n') + '\n'
   + frozen.map(f => '  <url><loc>' + esc(SITE + '/post/' + encodeURI(f.slug)) + '</loc><lastmod>' + f.lastmod + '</lastmod></url>').join('\n')

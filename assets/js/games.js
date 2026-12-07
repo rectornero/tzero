@@ -30,11 +30,14 @@
   // The page is drawn: its pieces can now be edited in /admin/pages and get their published edits (site.js waits for this)
   function drawn() { document.documentElement.dataset.drawn = 'done'; dispatchEvent(new Event('tz:drawn')) }
 
+  // A picture shown small loads its smaller twin (tools/thumbs.py), falling back to the original if there is none
+  const T = u => (window.WIX && WIX.thumb ? WIX.thumb(u) : u);
+  function small(img, u) { const t = T(u); img.src = t; if (t !== u) img.addEventListener('error', () => { if (/\/assets\/img\/(wix\/)?t\//.test(img.src)) img.src = u }, { once: true }) }
   // a picture: our own art, the publisher's official key art (credited, linked to its source), or a cover from our own articles
   function art(r, big) {
     const f = el('figure', 'gm-art' + (big ? ' big' : ''));
     if (r.art && r.art.src) {
-      const i = el('img'); i.src = r.art.src; i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.pos) i.style.objectPosition = r.art.pos; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
+      const i = el('img'); if (big) i.src = r.art.src; else small(i, r.art.src); i.alt = r.name; i.loading = 'lazy'; if (r.art.fit) i.style.objectFit = r.art.fit; if (r.art.pos) i.style.objectPosition = r.art.pos; if (r.art.bg) f.style.background = r.art.bg; f.append(i);
       if (big && r.art.credit) { const c = el('figcaption', '', 'Art: '); if (r.art.href) { const l = a(r.art.href, '', r.art.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l) } else c.append(r.art.credit); f.append(c) }
       else if (big && r.art.from) { const c = el('figcaption', '', 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
@@ -193,7 +196,7 @@
     const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
-    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', cg.price.unit || '')); pr.title = cg.price.big + ' · ' + cg.price.small }
+    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
     else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
     row.append(fun, fr, pr);
     return row;
@@ -399,7 +402,7 @@
     // round 6: the stripe carries the genre's own key art behind a tinted veil (flat bands read bland or loud in the style check)
     const fit = r => r.art && r.art.src && r.art.fit !== 'contain' && r.art.strip !== false, pick = (g.pick || []).map(k => rooms.find(r => r.key === k)).filter(r => r && fit(r));
     const pics = [...new Set([...pick, ...rooms.filter(fit)])].slice(0, 3); // strip:false = art with a big logo block
-    if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); i.src = r.art.src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
+    if (pics.length) { const strip = el('div', 'gm-gh-art'); strip.setAttribute('aria-hidden', 'true'); pics.forEach(r => { const i = el('img'); small(i, r.art.src); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (r.art.pos) i.style.objectPosition = r.art.pos; strip.append(i) }); h.append(strip) }
     tx.prepend(el('span', 'gm-kick', (g.tag || '') + ' · ' + plural(rooms.length, 'game')));
     if (to) tx.append(el('span', 'gm-go', 'See all ' + rooms.length + ' →'));
     h.append(...(g === SOLO ? [] : [emblem(g)]), tx); // no emblem drawn for the single-player group yet
@@ -416,6 +419,7 @@
   }
   function drawSolo(G, NG) {
     document.title = 'Single-player games | Games | TZERØ';
+    window.WIX && WIX.seo('/games/single-player', 'Single-player games TZERØ has written about, bought once: Fun, Freedom, price and the hours each one asks of you.');
     const top = document.querySelector('.gm-intro'); if (top) top.hidden = true;
     const wrap = el('div', 'gm-solo');
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
@@ -423,6 +427,7 @@
     const rooms = Object.values(G.rooms).filter(r => r.solo).sort(byOrder);
     const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (Nero\'s own score, or our estimate from critics, players and the stores until he rates it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more). No Freedom reading: a game you buy once leaves you free by design.');
     const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
+    sec.querySelectorAll('h3.gm-title').forEach(h => { const n = el('h2', 'gm-title', h.textContent); h.replaceWith(n) }); // one level under the page title
     wrap.append(crumbs, sec, lg);
     const owners = [...new Set(rooms.map(owner).filter(Boolean))];
     if (owners.length) { const f = el('p', 'gm-credits'); f.append(el('b', '', 'Art credits. '), owners.join(' · ') + '. Key art belongs to each game\'s publisher; every game\'s room names its source.'); wrap.append(f) }
@@ -432,6 +437,7 @@
 
   function drawIndex(G, NG, missing) {
     document.title = 'Games | TZERØ';
+    window.WIX && WIX.seo('/games');
     // The heading is in games.html (so it can be edited in /admin/pages); the genre chips join it here
     const head = document.getElementById('gm-head');
     head.parentNode.hidden = false;
@@ -505,10 +511,22 @@
       const fromRoom = () => {
         const i = r._n = (r._n || 0) + 1;
         if (shots.length) { img.src = shots[(i - 1) % shots.length]; img.alt = r.name + ', official screenshot'; return }
-        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.src = room; img.alt = r.cover ? '' : r.name + ', key art';
+        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.alt = r.cover ? '' : r.name + ', key art';
+        if (big) img.src = room; else small(img, room);
       };
-      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture
-      if (p.i) { img.src = p.i; img.onerror = () => { if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return } img.onerror = null; room || shots.length ? fromRoom() : img.remove() } } else if (room || shots.length) fromRoom();
+      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture.
+      // Big cards offer the 800px twin and the original (srcset), so a phone or a 1x screen loads about what it shows.
+      if (p.i) {
+        const t = T(p.i);
+        img.src = big ? p.i : t;
+        if (big && t !== p.i) { img.srcset = t + ' 800w, ' + p.i + ' 1600w'; img.sizes = '(max-width: 640px) 94vw, 560px' }
+        img.onerror = () => {
+          if (img.srcset) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = p.i; return }
+          if (/\/assets\/img\/(wix\/)?t\//.test(img.src)) { img.src = p.i; return }
+          if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return }
+          img.onerror = null; room || shots.length ? fromRoom() : img.remove();
+        };
+      } else if (room || shots.length) fromRoom();
       if (img.src) fig.append(img);
       fig.append(el('span', 'gm-kind', p.k === 'patch' && p.v ? 'v' + p.v : KIND[p.k] || 'Article'));
       const body = el('div', 'gm-art-body');
@@ -516,7 +534,8 @@
       if (p.o && p.o !== p.t) body.append(el('span', 'gm-orig', 'First published as “' + p.o + '”'));
       body.append(el('p', 'gm-desc', p.e || 'A video ' + (KIND[p.k] || 'piece').toLowerCase() + ', with notes from the journal.'));
       body.append(el('small', '', stamp ? (p.v ? 'Written for version ' + p.v + ' · ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min read' : '')));
-      if (big) { const set = () => img.src && c.style.setProperty('--ban', 'url("' + img.src.replace(/["\\]/g, '') + '")'); set(); img.addEventListener('load', set) }
+      // the blurred backdrop reuses the file the picture chose (after it loads), so the card never downloads both sizes
+      if (big) { const set = () => { const u = img.currentSrc || (!img.srcset && img.src); if (u) c.style.setProperty('--ban', 'url("' + u.replace(/["\\]/g, '') + '")') }; if (!img.srcset) set(); img.addEventListener('load', set) }
       c.append(fig, body); li.append(c); ul.append(li);
     });
     return ul;
@@ -537,7 +556,7 @@
         img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg'; img.onerror = () => img.remove();
         fig.append(img, el('span', 'gm-kind', '▶ Video'));
         const body = el('div', 'gm-art-body'); body.append(el('h3', '', v.t), el('small', '', 'YouTube ↗' + (v.d ? ' · ' + month(v.d) : v.ago ? ' · ' + v.ago : '')));
-        c.setAttribute('aria-label', v.t + ' (video on YouTube, opens in a new tab)');
+        body.append(el('span', 'sr-only', '(opens in a new tab)')); // named by its visible words (title, ▶ Video, YouTube)
         c.append(fig, body); li.append(c); ul.append(li);
       });
       s.append(ul);
@@ -548,6 +567,7 @@
 
   function drawRoom(G, r, ng, post, N) {
     document.title = r.name + ' | Games | TZERØ';
+    window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
     const gmTop = document.querySelector('.gm-intro'); if (gmTop) gmTop.hidden = true;
     const posts = r.posts.map(post);
     const g = G.genres.find(x => x.key === r.genre);
@@ -575,7 +595,7 @@
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
       side.append(compassPanel(r, C.games[r.key]));
-      if (ng.note) { const n = el('aside', 'gm-note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
+      if (ng.note) { const n = el('aside', 'gm-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
       wrap.append(side);
     }
     if (!posts.length) {
@@ -597,7 +617,7 @@
       const state = posts.find(p => /^state-of-/.test(p.s) || /^The state of the game in 2026/i.test(p.t));
       const older = posts.filter(p => p !== state).every(p => (p.d || '') < '2025');
       const start = (state && older ? state : null) || posts.find(p => p.s === r.start) || posts.find(p => p.k === 'review' || p.k === 'essay') || posts[0];
-      const st = el('section', 'gm-start'); st.append(el('span', 'gm-label', 'Start here'));
+      const st = el('section', 'gm-start'); st.append(el('h2', 'gm-label', 'Start here'));
       st.append(list([start], false, r, true)); wrap.append(st);
       const rest = posts.filter(p => p !== start);
       KINDS.forEach(([k, name]) => {

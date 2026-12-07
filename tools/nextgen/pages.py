@@ -38,7 +38,7 @@ def page(path, title, desc, body, cls):
            '<meta name="description" content="' + E(desc) + '">\n'
            '<link rel="canonical" href="https://tzero.live/' + path + '">\n'
            '<meta property="og:title" content="' + E(title) + '">\n<meta property="og:description" content="' + E(desc) + '">\n'
-           '</head><body class="ng-page ' + cls + '">\n' + header + '\n' + body + '\n' + footer + '\n' + scripts +
+           '</head><body class="ng-page ' + cls + '">\n' + header + '\n<main id="main">\n' + body + '\n</main>\n' + footer + '\n' + scripts +
            '\n<script src="/assets/js/nextgen-page.js" defer></script>\n</body></html>\n')
     open(os.path.join(ROOT, path + '.html'), 'w').write(out)
 
@@ -93,13 +93,13 @@ def nextgen():
           '<ol class="ng-principles">')
     for i, (pid, t, d) in enumerate(PRINCIPLES, 1):
         b += ('<li class="ng-pr" data-idea="' + pid + '"><span class="ng-n">' + str(i).zfill(2) + '</span><div><b>' + E(t) + '</b><p>' + E(d) + '</p></div>'
-              '<button class="ng-heart" type="button" aria-pressed="false" aria-label="Heart this principle"><span class="h" aria-hidden="true">♡</span><span class="c">0</span></button></li>')
+              '<button class="ng-heart" type="button" aria-pressed="false"><span class="sr-only">Heart this principle, hearts so far: </span><span class="h" aria-hidden="true">♡</span><span class="c">0</span></button></li>')
     b += ('</ol><form class="ng-suggest" data-post="next-gen" data-box="principles" data-question="Suggest a principle for next-gen gacha">'
           '<label for="ng-sg">Suggest a principle, or a change to one</label><textarea id="ng-sg" name="text" maxlength="600" rows="3" placeholder="One line is enough."></textarea>'
           '<input class="ng-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
           '<div class="ng-row"><button class="btn" type="submit">Send to Nero</button><small>No name, email or cookie is kept. Hearts are remembered only in your browser.</small></div>'
           '<p class="ng-msg" role="status"></p></form></section>\n')
-    b += '<section class="ng-sec" id="side-by-side"><h2>Old-gen and next-gen, side by side</h2><div class="ng-table-wrap"><table class="ng-table"><thead><tr><th></th><th>Old-gen gacha</th><th>Next-gen gacha</th></tr></thead><tbody>'
+    b += '<section class="ng-sec" id="side-by-side"><h2>Old-gen and next-gen, side by side</h2><div class="ng-table-wrap"><table class="ng-table"><thead><tr><th><span class="sr-only">Topic</span></th><th>Old-gen gacha</th><th>Next-gen gacha</th></tr></thead><tbody>'
     for r in TABLE:
         b += '<tr><th>' + E(r[0]) + '</th><td>' + E(r[1]) + '</td><td>' + E(r[2]) + '</td></tr>'
     b += '</tbody></table></div><p class="ng-note">“Old-gen” is the word for the model, not for the people who make or play these games. Everywhere else on the journal we say “classic gacha”.</p></section>\n'

@@ -138,15 +138,15 @@
 /* Save slots */
 .slots{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .slot-card{background:#fff;border:1px solid rgba(26,90,166,.12);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px;min-height:170px;box-shadow:0 14px 34px -22px rgba(26,90,166,.5)}
-.slot-card h4{font-family:var(--display);font-size:20px;margin:0}
+.slot-card h4,.slot-card h3{font-family:var(--display);font-size:20px;margin:0}
 .slot-card p{margin:0;color:var(--soft);font-size:15px}
 .slot-card .meta{margin-top:0}
 .slot-state{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--b2) 14%,#fff);color:var(--b3)}
-.st-loading .slot-state{background:#fff1c2;color:#8a5a00;animation:pulse 1.8s infinite}
+.st-loading .slot-state{background:#fff1c2;color:#6e4700;animation:pulse-soft 1.8s infinite}
 .st-empty{background:transparent;border:2px dashed color-mix(in srgb,var(--b2) 40%,transparent);box-shadow:none}
-.st-empty h4{color:var(--soft)}
+.st-empty h4,.st-empty h3{color:var(--soft)}
 .st-empty .slot-state{background:transparent;border:1px dashed var(--b2)}
-a.slot-card h4::after{content:" →";color:var(--b2)}
+a.slot-card h4::after,a.slot-card h3::after{content:" →";color:var(--b2)}
 /* every slot has a picture (Nero, 30 Nov 2026): Artache art for our games, Ache on the empty one, a marked slot where none exists */
 .slot-card{overflow:hidden}
 .sc-pic{display:block;margin:-20px -20px 6px;aspect-ratio:16/10;overflow:hidden;background:#13224b}
@@ -188,3 +188,7 @@ figure.sc-pic .slot-what{font-size:12.5px}
 /* a save whose polaroid is on hold (Licensing, 3 Dec 2026) uses the whole card for its text */
 .save-card:not(:has(.save-pic)){grid-template-columns:minmax(0,1fr)}
 /* Nero, 3 Dec 2026: the cover faces out; the first tap turns the case to its back (data), the second plays it */
+
+/* Readability floor (quality round 1, 4 Dec 2026): small print outside the tape cases at 12 px. The cases keep their sizes: there is no room inside them. */
+.back .tape-score,.rc-foot,.rc-row small,.pile-bars b,.banner-rates,.slot-state{font-size:12px}
+.st-wip .wip-body h3,.wip-body h3{font-size:1em} /* was an h4 (heading order, 5 Dec 2026): same size as before */

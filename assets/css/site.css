@@ -27,6 +27,10 @@ body{user-select:none;-webkit-user-select:none}a,button{cursor:pointer}
 body{background:var(--sun);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+:where(button,summary,select,textarea,input,[role=button],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main:focus{outline:none}
+.tz-skip{position:fixed;left:12px;top:-80px;z-index:10000;padding:10px 16px;border-radius:10px;background:#13224b;color:#fff;font:600 15px var(--body,system-ui);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:top .15s}
+.tz-skip:focus,.tz-skip:focus-visible{top:12px;outline:3px solid #fc5c65;outline-offset:2px}
 .wrap{position:relative;max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--sun) 65%,transparent);border-bottom:1px solid color-mix(in srgb,var(--b1) 50%,transparent)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sun)}
@@ -69,7 +73,7 @@ h2 small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--soft
 .btn:hover{gap:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .card{background-color:#fff;border:1px solid rgba(26,90,166,.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:0 14px 34px -22px rgba(26,90,166,.5)}
-.card h4{font-family:var(--display);font-size:20px;line-height:1.2;margin:0;text-wrap:balance}
+.card h4,.card h3{font-family:var(--display);font-size:20px;line-height:1.2;margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--soft);font-size:15px}
 .card-pic{display:block;margin:-24px -24px 6px;width:calc(100% + 48px);max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:11px 11px 0 0;background:color-mix(in srgb,var(--b2) 18%,#fff);transition:transform .5s}
 .card.has-pic{overflow:hidden}
@@ -88,6 +92,8 @@ footer strong{color:var(--sun);font-family:var(--display)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{50%{transform:translateY(-.06em)}}
 @keyframes pulse{50%{opacity:.35}}
+/* a pulse for text: never fades below a readable contrast */
+@keyframes pulse-soft{50%{opacity:.85}}
 @media (max-width:700px){.cover{grid-template-columns:minmax(0,1fr)}.hero{padding-block:56px 170px}}
 /* Still (and reduced motion) stop every animation; * alone misses ::before/::after, which the worlds redesign animates */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -129,7 +135,7 @@ body.fighting .say{z-index:31}
 .fhud{position:fixed;inset:0;z-index:30;pointer-events:none;font-family:var(--mono);color:#fff6cf}
 .fhud .boss{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 32px));display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
 .fhud .boss b,.fhud .you b{letter-spacing:.2em;font-size:12px}
-.fhud .fdiff{justify-self:end;font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.15em}
+.fhud .fdiff{justify-self:end;font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:.15em}
 .fhud .hp{grid-column:1/-1;height:8px;background:rgba(255,246,207,.18);border:1px solid rgba(255,246,207,.5)}
 .fhud .hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d7182a,#ff6b6b);transition:width .2s}
 .fhud .you{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
@@ -151,7 +157,7 @@ body.fighting .say{z-index:31}
 .slot.full .zz{animation:zz 2.4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(.88)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
-.fhud .buffs{font-size:11px;letter-spacing:.12em;color:#8cc8f2}
+.fhud .buffs{font-size:12px;letter-spacing:.12em;color:#8cc8f2}
 .fhud .php{width:min(200px,40vw);height:8px;background:rgba(255,246,207,.18);border:1px solid rgba(255,246,207,.5)}.fhud .php i{display:block;height:100%;width:100%;transition:width .2s}
 #dim{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(240px circle at var(--sx,50%) var(--sy,50%),transparent 0,rgba(6,12,28,.5) 60%,rgba(6,12,28,.66))}
 #dim.on{opacity:1}#dim.dark{background:radial-gradient(170px circle at var(--sx,50%) var(--sy,50%),transparent 0,rgba(3,6,14,.94) 72%)}
@@ -164,7 +170,7 @@ body.glitch .sea,body.glitch .shore,body.glitch header{animation:glitch .22s ste
 @keyframes sob{50%{translate:0 3px;rotate:-1deg}}
 #dim.block{pointer-events:auto}
 #dim.dim2{background:radial-gradient(220px circle at var(--sx,50%) var(--sy,50%),transparent 0,rgba(6,12,28,.62) 60%,rgba(6,12,28,.78))}
-.unplug{position:fixed;z-index:29;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#fff6cf;background:rgba(19,34,75,.85);border:1px dashed rgba(255,246,207,.6);border-radius:99px;padding:3px 8px}
+.unplug{position:fixed;z-index:29;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#fff6cf;background:rgba(19,34,75,.85);border:1px dashed rgba(255,246,207,.6);border-radius:99px;padding:3px 8px}
 body.scene,body.scene *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24'%3E%3Cpath d='M2 2v17l4.5-4.2 3 6.6 2.6-1.2-3-6.4H15z' fill='%23000' stroke='%23555' stroke-width='1'/%3E%3C/svg%3E") 2 2,default!important}
 .unplug.buzz{animation:buzz .35s;color:#fff;background:#d7182a;border-color:#fff}
 @keyframes buzz{20%{translate:-3px 0}40%{translate:3px 0}60%{translate:-2px 0}80%{translate:2px 0}}
@@ -192,7 +198,7 @@ body.lowbat,body.lowbat *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 .deck-list[hidden]{display:none}
 .deck-h{margin:2px 8px 8px;font-weight:600;color:var(--ink)}.deck-h small{display:block;font-weight:400;color:var(--soft)}
 .deck-row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit}
-.deck-row small{color:var(--soft);font-size:11px}
+.deck-row small{color:var(--soft);font-size:12px}
 .deck-row:hover{background:color-mix(in srgb,var(--b1) 22%,transparent)}
 .deck-row.cur{background:color-mix(in srgb,var(--b1) 35%,transparent)}.deck-row.cur b::before{content:"▶ ";color:#d7182a}
 .deck-row.soon{opacity:.55;cursor:default}.deck-row.soon:hover{background:transparent}
@@ -200,7 +206,7 @@ body.lowbat,body.lowbat *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 
 /* the settings menu: Thread first, the old season skins under it */
 .skin-set{display:flex;flex-direction:column;gap:6px}
-.skin-set small{font:11px var(--mono);letter-spacing:.04em;opacity:.75}
+.skin-set small{font:12px var(--mono);letter-spacing:.04em;opacity:.75}
 .skin-row{display:flex;flex-wrap:wrap;gap:6px}
 .skin-opt{font:13px var(--mono);padding:6px 11px;border-radius:99px;border:1px solid var(--b2);background:transparent;color:inherit;cursor:pointer}
 .skin-opt.main{align-self:flex-start;padding:7px 14px}
@@ -227,9 +233,9 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
 .gpt-slot .slot-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:var(--slot-ratio,16/9);
   width:100%;box-sizing:border-box;padding:18px;border:2px dashed color-mix(in srgb,var(--red,#d7182a) 70%,transparent);border-radius:14px;
   background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--ink,#13224b) 5%,transparent) 14px 28px);color:var(--ink,#13224b);text-align:center}
-.gpt-slot .slot-tag{font:600 11px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
+.gpt-slot .slot-tag{font:600 12px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red,#d7182a)}
 .gpt-slot .slot-what{max-width:46ch;font-size:14px;line-height:1.45;opacity:.85}
-.gpt-slot .slot-id{font:11px "Geist Mono",ui-monospace,monospace;opacity:.6}
+.gpt-slot .slot-id{font:12px "Geist Mono",ui-monospace,monospace;opacity:.6}
 /* a filled slot: the GPT picture takes the slot's place and shape (1 Dec 2026) */
 .gpt-filled{margin:0}.gpt-filled img{display:block;width:100%;height:auto;aspect-ratio:var(--slot-ratio,auto);object-fit:cover;border-radius:14px}
 
@@ -239,7 +245,7 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
 body{margin:0}
 html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
 @media (max-width:1060px){html{scroll-padding-top:56px}html body>header,:root[data-dark] body>header{background:var(--sun)}} /* opaque pinned bar: text scrolling under the menu stayed readable through it */
-.main-nav a[aria-current=page]{color:var(--red);font-weight:600;text-decoration:underline 2px;text-underline-offset:6px}
+.main-nav a[aria-current=page]{color:#b3121f;font-weight:600;text-decoration:underline 2px;text-underline-offset:6px}
 :root[data-dark] header .main-nav a[aria-current=page]{color:var(--page-ink);text-decoration-color:var(--w-accent,var(--red))}
 @media (min-width:641px) and (max-width:1060px){
   html body>header .main-nav{justify-content:center;-webkit-mask:none;mask:none}
@@ -282,3 +288,7 @@ html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
   html body .draft,html body .wbc-in small,html body .ng-reads small,html body .hero-links span,html body .pack .pk-name,
   html body .c-shelf span,html body .from-game figcaption b,html body .dcard small{font-size:12px}
 }
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* text for screen readers only (a heading that names a list the eye already sees) */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
