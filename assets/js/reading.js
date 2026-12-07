@@ -266,7 +266,9 @@ window.TZREAD = (() => {
       if (!url) return ok(false);
       const img = new Image(), t = setTimeout(() => ok(false), 4000);
       img.onload = () => { clearTimeout(t); ok(img.naturalWidth > 120) }; img.onerror = () => { clearTimeout(t); ok(false) };
-      img.src = WIX.localPic ? WIX.localPic(url, true) : url;
+      // probe the small twin the card will show (WIX.card), not the full picture: it also warms the cache for the card
+      const u = WIX.localPic ? WIX.localPic(url, true) : url;
+      img.src = WIX.thumb ? WIX.thumb(u) : u;
     });
     const ok = await Promise.all(posts.map(p => { const c = WIX.cover(p); return loads(c ? c.url : pics[p.slug]) }));
     const order = posts.map((p, i) => ({ p, i, ok: ok[i] })).sort((a, b) => (b.ok - a.ok) || (a.i - b.i)).slice(0, 3).sort((a, b) => a.i - b.i);

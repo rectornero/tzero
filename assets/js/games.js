@@ -534,7 +534,8 @@
       if (p.o && p.o !== p.t) body.append(el('span', 'gm-orig', 'First published as “' + p.o + '”'));
       body.append(el('p', 'gm-desc', p.e || 'A video ' + (KIND[p.k] || 'piece').toLowerCase() + ', with notes from the journal.'));
       body.append(el('small', '', stamp ? (p.v ? 'Written for version ' + p.v + ' · ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min read' : '')));
-      if (big) { const set = () => { const u = img.currentSrc || img.src; if (u) c.style.setProperty('--ban', 'url("' + u.replace(/["\\]/g, '') + '")') }; set(); img.addEventListener('load', set) }
+      // the blurred backdrop reuses the file the picture chose (after it loads), so the card never downloads both sizes
+      if (big) { const set = () => { const u = img.currentSrc || (!img.srcset && img.src); if (u) c.style.setProperty('--ban', 'url("' + u.replace(/["\\]/g, '') + '")') }; if (!img.srcset) set(); img.addEventListener('load', set) }
       c.append(fig, body); li.append(c); ul.append(li);
     });
     return ul;
