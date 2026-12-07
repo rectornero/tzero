@@ -3,10 +3,20 @@
 (() => {
   // /p/<slug> is a page made in /admin (no date, byline or sidebar); /post/<slug> an article
   const isPage = /^\/p\//.test(location.pathname);
-  const slug = decodeURIComponent(location.pathname.replace(/^\/(post|p)\/?/, '').replace(/\/$/, ''));
+  const slug = decodeURIComponent(location.pathname.replace(/^\/(post|p)\/?/, '').replace(/\/$/, '').replace(/\.html$/, ''));
   const art = document.getElementById('article');
   const status = document.getElementById('status');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e };
+
+  // Reading extras (assets/js/reading.js + css/reading.css): contents, section links, quote sharing, related articles,
+  // the end of the article. Loaded from here, so the frozen pages in post/ need no new tags.
+  const reading = new Promise(ok => {
+    if (!document.querySelector('link[href^="/assets/css/reading.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = '/assets/css/reading.css'; document.head.appendChild(l) }
+    if (window.TZREAD) return ok(window.TZREAD);
+    const s = el('script'); s.src = '/assets/js/reading.js'; s.defer = true;
+    s.onload = () => ok(window.TZREAD || null); s.onerror = () => ok(null);
+    document.head.appendChild(s);
+  });
 
   function fail(msg) {
     if (!status) return; // a frozen page already shows the article
@@ -41,10 +51,14 @@
         fresh.append(a);
       });
       const rail = document.querySelector('.rail-r'); if (rail) rail.append(fresh);
-      const grid = document.getElementById('more-grid');
-      grid.replaceChildren(...others.map(p => WIX.card(p)));
-      document.getElementById('more').hidden = false;
-      window.TZ && TZ.bindTilt(grid);
+      // "Keep reading": articles related to this one (reading.js), else the newest ones
+      reading.then(R => R ? R.related(post) : null).catch(() => null).then(cards => {
+        const grid = document.getElementById('more-grid');
+        grid.replaceChildren(...(cards && cards.length ? cards : others.map(p => WIX.card(p))));
+        grid.querySelectorAll('.card h4').forEach(h => h.setAttribute('aria-level', '3')); // under the "Keep reading" h2
+        document.getElementById('more').hidden = false;
+        window.TZ && TZ.bindTilt(grid);
+      });
     }).catch(() => {});
   }
 
@@ -54,6 +68,7 @@
     const u = encodeURIComponent(url), t = encodeURIComponent(title), tu = encodeURIComponent(title + ' ' + url);
     const box = el('div', 'share'); box.dataset.say = 'share';
     box.append(el('span', 'share-label', 'Share this'));
+    const places = el('div', 'share-places');
     if (navigator.share) {
       const native = el('button', 'share-btn share-native', 'Share…'); native.type = 'button';
       native.onclick = () => navigator.share({ title, url }).catch(() => {});
@@ -71,8 +86,9 @@
      ['Email', 'mailto:?subject=' + t + '&body=' + u]].forEach(([name, href]) => {
       const a = el('a', 'share-btn', name); a.href = href;
       if (name !== 'Email') { a.target = '_blank'; a.rel = 'noopener noreferrer' }
-      box.append(a);
+      places.append(a);
     });
+    box.append(places);
     // Ache's lines for the share row (kept here, so the script book in lines.json stays untouched)
     if (window.TZ && TZ.addLines) TZ.addLines('share', [
       "share it. tell them a star sent you.", "one tap and a friend gets smarter. you're welcome.",
@@ -84,6 +100,13 @@
       "one share = one pat for me. that's the rule now."]);
     return box;
   }
+
+  // A section's id from its words ("#what-old-gen-gacha-did"), so links to a section read well when shared
+  const sectionId = (h, i) => {
+    const base = h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').split('-').slice(0, 6).join('-') || 's' + (i + 1);
+    let id = base, n = 2; while (document.getElementById(id)) id = base + '-' + n++;
+    return id;
+  };
 
   // Desktop sidebar: what the article covers (its section headings) and where it came from
   function side(post, body) {
@@ -114,7 +137,7 @@
       toc.append(el('span', 'tag', 'In this article'));
       const ol = el('ol');
       heads.forEach((h, i) => {
-        h.id = h.id || 's' + (i + 1);
+        h.id = h.id || sectionId(h, i);
         const a = el('a', '', h.textContent.replace(/^[^\p{L}\p{N}]+/u, '')); a.href = '#' + h.id;
         const li = el('li'); li.append(a); ol.append(li);
       });
@@ -285,7 +308,8 @@
     if (ex && !echoed) head.append(el('p', 'post-dek', ex));
 
     const foot = el('div', 'post-foot');
-    foot.append(el('span', '', 'Written by ' + WIX.author(post) + ' · ' + where.label + ' · ' + WIX.date(post.firstPublishedDate)));
+    const sig = el('span', 'foot-avatar', WIX.author(post).charAt(0)); sig.setAttribute('aria-hidden', 'true');
+    foot.append(sig, el('span', '', 'Written by ' + WIX.author(post) + ' · ' + where.label + ' · ' + WIX.date(post.firstPublishedDate)));
 
     const wk = window.TZW ? (game() ? 'game' : TZW.of(post)) : '';
     if (wk) sheet.append(TZW.strip(wk));
@@ -295,7 +319,9 @@
     if (ng) margins(ng, body);
     sheet.append(body);
     if (ng && ng.afterword) sheet.append(afterword(ng));
-    sheet.append(share(post), foot);
+    const end = el('div', 'post-end');
+    end.append(foot, share(post));
+    sheet.append(end);
     linkNextGen(sheet);
     parts.push(sheet);
     art.replaceChildren(...parts);
@@ -303,5 +329,10 @@
     crumbs(post);
     side(post, body);
     more(post);
+    // The page loaded before the article did: a link to a section (#what-we-lost) lands there now
+    const target = location.hash.length > 1 && !/^#(resume|:~:)/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    window.TZPOST = { post, sheet, body };
+    reading.then(R => R && R.article(window.TZPOST));
   }).catch(() => fail("This article didn't load from the nightly build."));
 })();
