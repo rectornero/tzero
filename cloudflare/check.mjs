@@ -8,7 +8,7 @@ const get = (p, o = {}) => fetch(B + p, { redirect: 'manual', ...o });
 const title = t => (t.match(/<title>([^<]*)/) || [])[1] || '';
 
 for (const [p, want] of [['/', 'TZERØ: a journal'], ['/studio', 'Artache Creative Studio'], ['/games', 'Games'], ['/games/abc', 'Games'],
-  ['/posts/tags/x', 'Posts'], ['/admin', 'Editor'], ['/admin/site', 'Site desk'], ['/embed', 'Scene'], ['/compass', ''], ['/post/not-frozen-slug', 'TZERØ']]) {
+  ['/posts/tags/x', 'Articles'], ['/channel', 'Channel'], ['/admin', 'Editor'], ['/admin/site', 'Site desk'], ['/embed', 'Scene'], ['/compass', ''], ['/post/not-frozen-slug', 'TZERØ']]) {
   const r = await get(p), t = await r.text();
   ok(r.status === 200 && title(t).includes(want), `${p} ${r.status} "${title(t)}"`);
 }
