@@ -318,4 +318,73 @@ ok('pages list', r.body.pages.find(x => x.key === 'studio').pubEdits === 4 && r.
 ok('page versions', (await call(site, 'GET', '/api/settings/page/studio/versions', undefined, NERO)).body.versions.length === 2);
 await call(site, 'POST', '/api/settings/page/studio/unpublish', undefined, NERO);
 ok('back to the deployed page', (await call(site, 'GET', '/api/site/studio')).body.page.edits.length === 0 && (await call(site, 'GET', '/api/settings/page/studio', undefined, NERO)).body.draft.edits.length === 4);
+// --- one function call per page view: /api/site carries the list /api/content gives ---
+r = await call(content, 'PUT', '/api/admin/item/one-call-test', { post: { title: 'One call', kind: 'article' }, publish: true }, NERO);
+{
+  const list = (await call(content, 'GET', '/api/content')).body.posts, s = (await call(site, 'GET', '/api/site')).body;
+  ok('/api/site lists what /api/content lists', r.status === 200 && Array.isArray(s.cards) && JSON.stringify(s.cards) === JSON.stringify(list) && s.cards.some(c => c.slug === 'one-call-test'));
+  ok('/api/site/<page> carries the cards too', (await call(site, 'GET', '/api/site/studio')).body.cards.length === list.length);
+}
+r = await call(content, 'PUT', '/api/admin/item/later-test', { post: { title: 'Later', publishAt: new Date(Date.now() + 864e5).toISOString() }, publish: true }, NERO);
+ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/api/site')).body.cards.some(c => c.slug === 'later-test'));
+
+// --- Cloudflare: the same handlers on D1 (cloudflare/app.mjs), with the edge cache ---
+{
+  const { DatabaseSync } = await import('node:sqlite');
+  const fs = await import('node:fs');
+  const db = new DatabaseSync(':memory:');
+  db.exec(fs.readFileSync(new URL('../../cloudflare/schema.sql', import.meta.url), 'utf8'));
+  // The D1 calls blobs-d1.mjs makes: prepare().bind().first() / run() / all()
+  const D1 = { prepare(sql) { let args = []; const st = db.prepare(sql); return { bind(...a) { args = a; return this }, async first() { return st.get(...args) ?? null }, async run() { const x = st.run(...args); return { meta: { changes: x.changes } } }, async all() { return { results: st.all(...args) } } } } };
+  // caches.default, kept in a Map (keys are URLs)
+  const cm = new Map(), keyOf = k => typeof k === 'string' ? k : k.url;
+  const cache = { async match(k) { const v = cm.get(keyOf(k)); return v ? v.clone() : undefined }, async put(k, res) { cm.set(keyOf(k), res.clone()) }, async delete(k) { return cm.delete(keyOf(k)) } };
+  // the editor looks for a deployed copy of a new article on the site itself: none here, and no network in tests
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => String(u.url || u).startsWith('https://tzero.live/') ? new Response('', { status: 404 }) : realFetch(u, o);
+  const { onRequest } = await import('../../cloudflare/app.mjs');
+  const { d1Store } = await import('../../cloudflare/blobs-d1.mjs');
+  const cfCookie = (await issue(d1Store(D1, 'admin-auth'), { id: 34218910, login: 'rectornero' })).split(';')[0];
+  const later = [];
+  const cf = async (method, path, body, headers = {}) => {
+    const h = { ...headers }; if (body !== undefined) h['content-type'] = 'application/json';
+    const res = await onRequest({ request: new Request('https://tzero.live' + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }), env: { DB: D1, EDGE_CACHE: cache }, waitUntil: p => later.push(p) });
+    await Promise.all(later.splice(0));
+    const text = await res.text(); let j; try { j = JSON.parse(text) } catch (e) { j = text }
+    return { status: res.status, body: j, edge: res.headers.get('x-tz-edge'), cc: res.headers.get('cache-control') };
+  };
+  r = await cf('GET', '/api/votes');
+  ok('hearts on Cloudflare start at 0', r.status === 200 && r.body.counts['lmo-light'] === 0 && r.edge === 'miss');
+  r = await cf('POST', '/api/votes', { idea: 'lmo-light', delta: 1 });
+  ok('a heart is counted on D1', r.status === 200 && r.body.counts['lmo-light'] === 1);
+  r = await cf('GET', '/api/votes');
+  ok('the cached count shows the heart at once', r.body.counts['lmo-light'] === 1 && r.edge === 'hit');
+  await cf('POST', '/api/votes', { idea: 'lmo-light', delta: 1 });
+  r = await cf('POST', '/api/votes', { idea: 'ng-3', delta: 1 });
+  ok('hearts add up', r.body.counts['lmo-light'] === 2 && r.body.counts['ng-3'] === 1);
+  ok('a wrong heart is refused', (await cf('POST', '/api/votes', { idea: 'nope', delta: 1 })).status === 400);
+  ok('hearts are stored in D1 (idea-votes/counts)', JSON.parse(Buffer.from(db.prepare("SELECT data FROM blobs WHERE store = 'idea-votes' AND key = 'counts'").get().data).toString())['lmo-light'] === 2);
+  r = await cf('GET', '/api/site');
+  ok('/api/site: first read fills the edge cache', r.status === 200 && r.edge === 'miss' && r.cc === 'public, max-age=0, must-revalidate' && Array.isArray(r.body.cards));
+  r = await cf('GET', '/api/site?nocache=' + Date.now());
+  ok('/api/site: the next read comes from the edge (a query string does not skip it)', r.edge === 'hit' && r.cc === 'public, max-age=0, must-revalidate');
+  ok('/api/site: signed-in reads are never cached', (await cf('GET', '/api/site', undefined, { cookie: cfCookie })).edge === null && (await cf('GET', '/api/site', undefined, { authorization: 'Bearer x' })).edge === null);
+  ok('admin answers are never cached', (await cf('GET', '/api/settings', undefined, { cookie: cfCookie })).edge === null && [...cm.keys()].every(k => /\/__edge\/version$|\/api\/(site|votes|people)(\/[^/?]+)?\?edge=/.test(k)));
+  r = await cf('PATCH', '/api/settings', { patch: { notice: { on: true, text: 'Edge test' } } }, { cookie: cfCookie, 'x-tz': '1' });
+  ok('Nero changes a setting on Cloudflare', r.status === 200);
+  r = await cf('GET', '/api/site');
+  ok('a change shows at once (the publish starts a fresh copy)', r.edge === 'miss' && r.body.notice && r.body.notice.text === 'Edge test');
+  ok('and is cached again after', (await cf('GET', '/api/site')).edge === 'hit');
+  await cf('GET', '/api/site/studio');
+  r = await cf('PUT', '/api/settings/page/studio', { edits: [{ k: 'h1:abc123:0', t: 'Edge page' }], publish: true }, { cookie: cfCookie, 'x-tz': '1' });
+  r = await cf('GET', '/api/site/studio');
+  ok('a page edit shows at once', r.edge === 'miss' && r.body.page.edits[0].t === 'Edge page');
+  r = await cf('PUT', '/api/admin/item/edge-post', { post: { title: 'Edge post' }, publish: true }, { cookie: cfCookie, 'x-tz': '1' });
+  r = await cf('GET', '/api/site');
+  ok('a published article reaches the cards at once', r.edge === 'miss' && r.body.cards.some(c => c.slug === 'edge-post'));
+  ok('an unknown page is not cached', (await cf('GET', '/api/site/nope')).status === 404 && (await cf('GET', '/api/site/nope')).edge === null);
+  r = await onRequest({ request: new Request('https://tzero.live/api/site'), env: { DB: D1 } });
+  ok('without an edge cache it still answers', r.status === 200 && r.headers.get('x-tz-edge') === null);
+  globalThis.fetch = realFetch;
+}
 console.log('all', n, 'checks passed');
