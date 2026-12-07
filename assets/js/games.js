@@ -477,10 +477,22 @@
       const fromRoom = () => {
         const i = r._n = (r._n || 0) + 1;
         if (shots.length) { img.src = shots[(i - 1) % shots.length]; img.alt = r.name + ', official screenshot'; return }
-        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.src = room; img.alt = r.cover ? '' : r.name + ', key art';
+        fig.classList.add('from-room'); img.style.setProperty('--crop', CROPS[i % CROPS.length]); img.alt = r.cover ? '' : r.name + ', key art';
+        if (big) img.src = room; else small(img, room);
       };
-      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture
-      if (p.i) { img.src = big ? p.i : T(p.i); img.onerror = () => { if (/\/assets\/img\/(wix\/)?t\//.test(img.src)) { img.src = p.i; return } if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return } img.onerror = null; room || shots.length ? fromRoom() : img.remove() } } else if (room || shots.length) fromRoom();
+      // a video thumbnail without a full-size version falls back to YouTube's smaller one, then to the room's picture.
+      // Big cards offer the 800px twin and the original (srcset), so a phone or a 1x screen loads about what it shows.
+      if (p.i) {
+        const t = T(p.i);
+        img.src = big ? p.i : t;
+        if (big && t !== p.i) { img.srcset = t + ' 800w, ' + p.i + ' 1600w'; img.sizes = '(max-width: 640px) 94vw, 560px' }
+        img.onerror = () => {
+          if (img.srcset) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = p.i; return }
+          if (/\/assets\/img\/(wix\/)?t\//.test(img.src)) { img.src = p.i; return }
+          if (/\/maxresdefault\.jpg$/.test(img.src)) { img.src = img.src.replace('maxresdefault', 'hqdefault'); return }
+          img.onerror = null; room || shots.length ? fromRoom() : img.remove();
+        };
+      } else if (room || shots.length) fromRoom();
       if (img.src) fig.append(img);
       fig.append(el('span', 'gm-kind', p.k === 'patch' && p.v ? 'v' + p.v : KIND[p.k] || 'Article'));
       const body = el('div', 'gm-art-body');
@@ -488,7 +500,7 @@
       if (p.o && p.o !== p.t) body.append(el('span', 'gm-orig', 'First published as “' + p.o + '”'));
       body.append(el('p', 'gm-desc', p.e || 'A video ' + (KIND[p.k] || 'piece').toLowerCase() + ', with notes from the journal.'));
       body.append(el('small', '', stamp ? (p.v ? 'Written for version ' + p.v + ' · ' + month(p.d) : 'Written in ' + month(p.d)) : month(p.d) + (p.m ? ' · ' + p.m + ' min read' : '')));
-      if (big) { const set = () => img.src && c.style.setProperty('--ban', 'url("' + img.src.replace(/["\\]/g, '') + '")'); set(); img.addEventListener('load', set) }
+      if (big) { const set = () => { const u = img.currentSrc || img.src; if (u) c.style.setProperty('--ban', 'url("' + u.replace(/["\\]/g, '') + '")') }; set(); img.addEventListener('load', set) }
       c.append(fig, body); li.append(c); ul.append(li);
     });
     return ul;
