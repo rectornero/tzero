@@ -100,7 +100,7 @@
       pick.slice(0, 6).forEach(r => {
         const a = el('a', 'ss-box'); a.href = '/games/' + r.key; a.dataset.say = 'world'; if (r.accent) a.style.setProperty('--acc', r.accent);
         const credit = r.name + ' key art' + (r.art.credit ? ' · ' + r.art.credit : '');
-        const i = img('ss-pic', r.art.src, credit, credit); if (r.art.pos) i.style.objectPosition = r.art.pos;
+        const i = img('ss-art', r.art.src, credit, credit); if (r.art.pos) i.style.objectPosition = r.art.pos;
         const cap = el('span', 'ss-cap'); cap.append(el('b', '', r.name));
         if (r.maker) cap.append(el('i', '', r.maker));
         if (r.status === 'playing') a.append(el('span', 'playing', 'playing'));
