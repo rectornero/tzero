@@ -238,7 +238,7 @@ body.grab-ache,body.grab-ache *{cursor:pointer!important}
    no taller than the menu row (tools.js sets --hdr-hide when the menu wraps onto its own row), footer links as buttons. */
 body{margin:0}
 html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
-@media (max-width:1060px){html{scroll-padding-top:56px}}
+@media (max-width:1060px){html{scroll-padding-top:56px}html body>header,:root[data-dark] body>header{background:var(--sun)}} /* opaque pinned bar: text scrolling under the menu stayed readable through it */
 .main-nav a[aria-current=page]{color:var(--red);font-weight:600;text-decoration:underline 2px;text-underline-offset:6px}
 :root[data-dark] header .main-nav a[aria-current=page]{color:var(--page-ink);text-decoration-color:var(--w-accent,var(--red))}
 @media (min-width:641px) and (max-width:1060px){
