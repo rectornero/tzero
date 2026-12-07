@@ -209,8 +209,8 @@ const banner = p => { if (!banners.has(p.s)) { const v = videoThumb(p), u = !v &
 const YT = (() => { for (const f of ['tools/channel/youtube.json', 'tools/games/youtube-snapshot.json']) { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) } catch (e) {} } return { playlists: [], videos: [] } })();
 const LIST_ROOM = { 'Arknights Endfield': 'arknights-endfield', "Girls' Frontline 2: Exilium": 'girls-frontline-2' };
 const roomOfList = name => LIST_ROOM[name] || (GAMES.find(g => g.name.toLowerCase() === String(name).toLowerCase()) || {}).key || null;
-// a real playlist id is PL + 16 or 32 characters; two ids in the read came out cut short, so those rooms link the videos only
-const goodList = id => /^PL[\w-]{16}$|^PL[\w-]{32}$/.test(id || '');
+// a playlist id is PL + 16 or 32 characters, or YouTube's newer short form (PL + 11, e.g. NTE's PLVD01IZgrP1Y; checked 7 Dec)
+const goodList = id => /^PL[\w-]{10,}$/.test(id || '');
 const posted = new Set(rows.map(r => r.s));
 const channelOf = {};
 for (const pl of YT.playlists || []) { const k = roomOfList(pl.name); if (k && goodList(pl.id)) (channelOf[k] = channelOf[k] || { list: null, videos: [] }).list = { id: pl.id, name: pl.name } }
