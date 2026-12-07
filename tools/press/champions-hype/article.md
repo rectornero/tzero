@@ -32,7 +32,6 @@ That's a choice the team made on purpose. At the 2026 World Championships, direc
 
 Critics landed in the same place. On Metacritic the Switch version holds a **66** from critics and **5.1** from players. Reviews praised the battles and the fair shop, then asked what there is to do between matches.
 
-![A quiet stadium after the match: empty stands, a scoreboard still lit, one trainer's cap left on a bench](slot:champions-empty-stadium)
 
 ::space
 
@@ -80,7 +79,6 @@ Champions kept the second half, because team building *is* VGC. It lost the firs
 
 Old-gen gacha turned an arrival into a **ceremony**: a date everyone waits for, a sealed moment, a story that welcomes the character. It tied all of it to the payment. When a fair game cuts the payment, the ceremony tends to go with it.
 
-![A sealed envelope with a wax star seal on a wooden table, lit by a single lamp, waiting to be opened](slot:champions-sealed-moment)
 
 ::space
 
