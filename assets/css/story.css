@@ -124,6 +124,16 @@
 @media (prefers-reduced-motion:reduce){.case-in,.case{transition:none}}
 .tape-score{display:inline-block;font-family:var(--mono);font-size:13px;padding:4px 10px;border-radius:99px;background:var(--red);color:#fff}
 @media (max-width:560px){.tapes{--w:140px;--h:236px;padding:0 8px;gap:24px 8px}}
+/* phones (7 Dec 2026): two wider cases per board, so the sleeve text can stay at 12 px or more */
+@media (max-width:560px){
+  .tapes{--w:min(176px,calc((100vw - 64px) / 2));--h:280px;padding:0 6px;gap:24px 10px}
+  .case-band,.vhs-house,.case-title .tag,.case-foot{font-size:12px;letter-spacing:.04em}
+  .case-hint,.back .tape-score{font-size:12px}
+  .case-hook{font-size:13.5px}
+  .case-title b{font-size:17px;overflow-wrap:break-word;hyphens:auto}
+  .face{padding:10px 9px 10px 18px}
+}
+@media (pointer:coarse){.dial-y,.chip{min-height:44px;min-width:44px}.rc-src{gap:0}.rc-src a{display:inline-block;padding-block:9px;font-size:13px}}
 
 /* Save slots */
 .slots{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
