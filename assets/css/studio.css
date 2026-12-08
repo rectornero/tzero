@@ -34,7 +34,7 @@
 .make-ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--b2) 12%,#fff);margin-bottom:4px}
 .make-ico svg{width:34px;height:34px;fill:none;stroke:var(--b3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .make:hover .make-ico svg{transform:rotate(-8deg) scale(1.12);stroke:var(--red)}
-a.make h4::after{content:" →";color:var(--b2)}
+a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 
 /* Method: AI opens paths, people thread the best */
 .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -94,7 +94,7 @@ a.make h4::after{content:" →";color:var(--b2)}
 .av-ache{background:color-mix(in srgb,var(--red) 10%,#fff)!important}
 .av-ache svg{width:34px;height:34px;fill:var(--red);animation:spin 9s linear infinite}
 .av-ache circle{fill:#fff}
-a.member:hover h4{color:var(--red)}
+a.member:hover h4,a.member:hover h3{color:var(--red)}
 
 /* Follow along */
 .follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;background:#fff;border-radius:14px;padding:clamp(22px,3.4vw,34px);box-shadow:0 24px 50px -30px rgba(26,90,166,.5)}
@@ -102,6 +102,10 @@ a.member:hover h4{color:var(--red)}
 .follow p{margin:4px 0 0;color:var(--soft)}
 .follow-links{display:flex;flex-wrap:wrap;gap:10px}
 .follow-links .btn{margin-top:0}
+/* YouTube and Ko-fi: small text links under the one main ask (the letters) */
+.follow-small{flex-basis:100%;margin:2px 0 0;font-size:15px;color:var(--soft)}
+.follow-small a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.follow-small a:hover{color:var(--red)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
 .btn.ghost:hover{border-color:var(--red);color:var(--red)}
 .studio-page section{scroll-margin-top:80px}
@@ -117,7 +121,7 @@ nav a[aria-current=page]{color:var(--red)}
 .mission span{color:var(--soft);font-size:15px}
 .conduct{margin-top:22px}
 .conduct h3{font-family:var(--display);font-size:24px;margin:0;display:flex;align-items:center;gap:10px}
-.draft{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px dashed var(--red);color:var(--red)}
+.draft{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px dashed var(--red);color:var(--red)}
 .conduct .note{margin:4px 0 14px}
 .conduct-list{list-style:none;margin:0;padding:0;counter-reset:c;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .conduct-list li{counter-increment:c;position:relative;background:#fff;border-radius:12px;padding:16px 16px 16px 50px;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(26,90,166,.12)}
@@ -128,18 +132,18 @@ nav a[aria-current=page]{color:var(--red)}
 .never-die span:not(.tb-label){font-size:14px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--b2) 30%,transparent)}
 .projects{margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .project{border-top:4px solid var(--acc,var(--b2))}
-.project h4 small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--soft)}
+.project h4 small,.project h3 small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--soft)}
 .project p b{color:var(--ink)}
 .project .meta{margin-top:auto;color:var(--b3)}
 .project .card-pic{border-radius:0}
 .project .card-pic.contain{object-fit:contain;background:radial-gradient(ellipse at 50% 30%,#1f3b63,#0b1630)}
-.pic-note{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--soft);border-top:1px dashed color-mix(in srgb,var(--b2) 35%,transparent);padding-top:8px;margin-top:auto}
+.pic-note{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--soft);border-top:1px dashed color-mix(in srgb,var(--b2) 35%,transparent);padding-top:8px;margin-top:auto}
 .pic-note b{color:var(--red);font-weight:500}
 .conduct .note .try{color:var(--b3);font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--b3) 40%,transparent);white-space:nowrap}
 .conduct .note .try:hover{color:var(--red)}
 /* Starchasers + ContraryQuest lead the workbench (Nero, 2026-11-06: "bump both up") */
 .projects.lead{margin:0 0 26px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
-.projects.lead h4{font-size:clamp(22px,2.6vw,30px)}
+.projects.lead h4,.projects.lead h3{font-size:clamp(22px,2.6vw,30px)}
 /* title on the navy page-title panel (2 Dec 2026) */
 .ptitle .studio-title{display:flex;font-size:clamp(56px,9vw,120px);color:#fff}
 .ptitle .studio-title .ache{color:#ff5a5f} /* warm coral (Nero, 3 Dec: not the blue) */
@@ -160,7 +164,7 @@ nav a[aria-current=page]{color:var(--red)}
 .wbc:hover .wbc-bg,.wbc:focus-visible .wbc-bg{transform:scale(1.04)}
 .wbc:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wbc-in{display:flex;flex-direction:column;gap:4px;padding:18px 20px 20px}
-.wbc-in small{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffd27a}
+.wbc-in small{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffd27a}
 .wbc-in b{font:800 clamp(20px,2vw,25px)/1.08 var(--display);letter-spacing:-.02em}
 .wbc-in b .said{font:500 13px var(--body);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.75)}
 .wbc-in>span{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.88);max-width:52ch}
@@ -178,3 +182,5 @@ nav a[aria-current=page]{color:var(--red)}
 .wb-wide .wbc-bg{object-position:50% 0%}
 .wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 18%,rgba(13,22,52,.8) 48%,rgba(13,22,52,.96))}
 @media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}
+/* in a dark world every .btn takes the accent: the secondary ones stay outlined, so the letters stay the one main ask */
+:root[data-dark] .follow-links .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}

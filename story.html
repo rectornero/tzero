@@ -23,28 +23,29 @@
 <meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A cosy attic archive of games, cassettes and notebooks at sunset, by the sea">
+<meta property="og:image:alt" content="The TZERØ logo, The Videogame Journal, over art from our own games">
 <meta name="twitter:card" content="summary_large_image">
 </head><body class="studio-page story-page">
 <canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
-  <nav class="main-nav"><a href="/#latest">Latest</a><a href="/posts/categories/devlog">Devlog</a><a href="/posts/categories/studio">Studio</a><a href="/games">Games</a><a href="/story" aria-current="page">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/games">Games</a><a href="/posts">Articles</a><a href="/channel">Channel</a><a href="/story" aria-current="page">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
 </div></header>
+<main id="main">
 
 <div class="sea">
   <div class="sunball" aria-hidden="true"></div>
   <canvas id="waves" aria-hidden="true"></canvas>
   <div class="wrap ptitle-hero">
     <header class="ptitle pt-split" style="--pt-pos:70% 50%;--pt-mid:.22">
-      <img class="pt-bg" src="/assets/img/pages/story-archive.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+      <img class="pt-bg" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 389px, 1068px" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
       <div class="pt-in">
         <p class="pt-kick">Continue? · 159 posts since 2017</p>
         <h1>The story <em>so far</em></h1>
         <p class="pt-lede">Nine years, one journal. How TZERØ got here, told by the posts that were there.</p>
         <div class="pt-cta"><a data-say="story" class="btn" href="#saves">Load the first save</a><a class="pt-link" href="#loop">Or skip to the gacha years →</a></div>
       </div>
-      <nav class="pt-doors" aria-label="On this page"><p class="pt-h">On this page</p><a class="pt-door" href="#saves"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" alt="" decoding="async" style="--o:60% 80%"></span><span><b>Save points</b><small>Eleven saves, oldest first</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#loop"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" alt="" decoding="async" style="--o:30% 70%"></span><span><b>Inside the Loop</b><small>The gacha years, kept on purpose</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#shelf"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" alt="" decoding="async" style="--o:45% 55%"></span><span><b>The tape shelf</b><small>Reviews and tidbits since 2017</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#slots"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" alt="" decoding="async" style="--o:92% 40%"></span><span><b>Save slots</b><small>Every Artache project</small></span><span class="pt-arrow" aria-hidden="true">→</span></a></nav>
+      <nav class="pt-doors" aria-label="On this page"><p class="pt-h">On this page</p><a class="pt-door" href="#saves"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:60% 80%"></span><span><b>Save points</b><small>Eleven saves, oldest first</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#loop"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:30% 70%"></span><span><b>Inside the Loop</b><small>The gacha years, kept on purpose</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#shelf"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:45% 55%"></span><span><b>The tape shelf</b><small>Reviews and tidbits since 2017</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#slots"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:92% 40%"></span><span><b>Save slots</b><small>Every Artache project</small></span><span class="pt-arrow" aria-hidden="true">→</span></a></nav>
     </header>
   </div>
 </div>
@@ -95,7 +96,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/psycho-pass-review">Psycho-Pass – Review</a></li><li><a href="/post/spice-and-wolf-review">Spice and Wolf – Review</a></li><li><a href="/post/pokémon-violet-blind-run">Pokémon Violet - Blind Run</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_fed5ef21c87a447ba67f0c3718317126.webp" alt="" loading="lazy"><figcaption>2018 → 2022</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_fed5ef21c87a447ba67f0c3718317126.webp" alt="" loading="lazy"><figcaption>2018 → 2022</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="story">
@@ -109,7 +110,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/introducing-tzero-a-resource-optimal-tiering-team">Introducing TZERO: A Resource-Optimal Tiering Team</a></li><li><a href="/post/how-not-to-play-rhythm-games">How (not to) Play Rhythm Games</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_1b3be0970824468db72e06a6b16b991b.webp" alt="" loading="lazy"><figcaption>TZERO, 2023</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_1b3be0970824468db72e06a6b16b991b.webp" alt="" loading="lazy"><figcaption>TZERO, 2023</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="loop">
@@ -123,7 +124,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/spend-rationally-the-hidden-costs-of-gacha-game-subscriptions">&quot;Spend Rationally&quot;: The Hidden Costs of Gacha Game Subscriptions</a></li><li><a href="/post/spending-rationally-episode-2-battle-passes">&quot;Spending Rationally&quot;, Episode 2: Battle Passes</a></li><li><a href="/post/just-don-t-play-gacha-games-and-social-relevance">&quot;Just Don&#x27;t Play&quot;: TCGs, Gacha Games and Social Relevance</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_5ba067d90a6448ecbe9d6abc9dd53d37.webp" alt="" loading="lazy"><figcaption>spend rationally</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_5ba067d90a6448ecbe9d6abc9dd53d37.webp" alt="" loading="lazy"><figcaption>spend rationally</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="loop">
@@ -137,7 +138,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/adventurers-guild-featured-content-cycle">Adventurers Guild: Featured Content Cycle</a></li><li><a href="/post/the-day-we-gathered-here">The Day We Gathered Here</a></li></ul>
           <a class="save-jump" href="#loop">Step inside the loop ↓</a>
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_80d2d9fab4a0420c8aee234f3f7652b5.webp" alt="" loading="lazy"><figcaption>the day we gathered here</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_80d2d9fab4a0420c8aee234f3f7652b5.webp" alt="" loading="lazy"><figcaption>the day we gathered here</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="loop">
@@ -151,7 +152,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/why-i-thought-i-d-quit-gacha-games">Why I *Thought* I&#x27;d Quit Gacha Games</a></li><li><a href="/post/back-to-gacha-my-mistakes-with-hsr">Back to Gacha &amp; My Mistakes With HSR</a></li><li><a href="/post/a-channel-for-everyone">A Channel for Everyone</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_5270e432e42144e49cb1b48b507dbe54.webp" alt="" loading="lazy"><figcaption>logging in</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_5270e432e42144e49cb1b48b507dbe54.webp" alt="" loading="lazy"><figcaption>logging in</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="story">
@@ -165,7 +166,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/quitting-gacha">A Radical Decision Changes My Life and The Journal</a></li><li><a href="/post/our-voyage-s-future">Our Voyage&#x27;s Future</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_3fb1187529294630925d125a7f7faca8.webp" alt="" loading="lazy"><figcaption>a card on the desk</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_3fb1187529294630925d125a7f7faca8.webp" alt="" loading="lazy"><figcaption>a card on the desk</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="story">
@@ -179,7 +180,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/vanguard-dear-days-cost-model">Cost Models in Card Game Simulators &amp; Vanguard Dear Days Controversy</a></li><li><a href="/post/the-real-problem-with-shadowverse-worlds-beyond">The Real Problem with Shadowverse: Worlds Beyond</a></li><li><a href="/post/saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail">Saber vs Phainon: Collection Pressure, Regret, and Choosing with Intention</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_a7da15d8e62846de90c3ac4458f811bf.webp" alt="" loading="lazy"><figcaption>cost models</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_a7da15d8e62846de90c3ac4458f811bf.webp" alt="" loading="lazy"><figcaption>cost models</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="story">
@@ -193,7 +194,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/looking-for-tzerø-experiencing-beauty-in-games">Looking for TZERØ - Experiencing Beauty in Games</a></li><li><a href="/post/brand-new-days-tzerø-s-horizons-for-2026">Brand New Days: TZERØ&#x27;s Horizons for 2026</a></li><li><a href="/post/breaking-the-habit">Breaking the Habit, With Hoyoverse and YouTube</a></li><li><a href="/post/how-striving-for-beauty-led-me-astray">How Striving For Beauty Led Me Astray</a></li><li><a href="/post/the-endless-endgame-paradox">The Endless Endgame Paradox</a></li></ul>
           
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_4a9abcc7466f44a0b503872b9ce932f9.webp" alt="" loading="lazy"><figcaption>the 2026 logo</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_4a9abcc7466f44a0b503872b9ce932f9.webp" alt="" loading="lazy"><figcaption>the 2026 logo</figcaption></figure>
       </article>
     </li>
     <li class="save" data-say="story">
@@ -220,7 +221,7 @@
           <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/artache-a-studio-opens-its-doors">Artache: a studio opens its doors</a></li></ul>
           <a class="save-jump" href="/studio">Meet the studio →</a>
         </div>
-        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/38ba49_021b19076f3040548fb6adcac745effc.webp" alt="" loading="lazy"><figcaption>doors open</figcaption></figure>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_021b19076f3040548fb6adcac745effc.webp" alt="" loading="lazy"><figcaption>doors open</figcaption></figure>
       </article>
     </li>
     </ol>
@@ -566,15 +567,16 @@
 
   <section id="slots">
     <h2>Save slots <small><span class="dot"></span>more coming</small></h2>
-    <div class="grid slots"><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic contain dark"><img src="/assets/img/games/ded-wordmark.webp" alt="DeadenD wordmark" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h4>DeadenD</h4><span class="meta">2018 · 2026</span><p>Nero&#x27;s first visual novel, a noir written alone in 2018. Looked after again.</p></a><div class="wip wip-slot" data-say="wip" role="group" aria-label="Contrary Quest: under construction"><div class="wip-tapes" aria-hidden="true"><div class="wip-tape t1"><span>UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN · UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN ·&nbsp;</span></div><div class="wip-tape t2"><span>WET INK · HARD HATS ONLY · DO NOT FEED THE HERO · WET INK · HARD HATS ONLY · DO NOT FEED THE HERO ·&nbsp;</span></div></div><span class="wip-hat" aria-hidden="true">⛑️</span><div class="wip-body"><span class="tag">2025 · being redrawn</span><h4>ContraryQuest</h4><p>Saving… paused. Every character is being redrawn.</p><p class="wip-sign" aria-live="polite">Hard hats only beyond this point.</p><button class="wip-poke" type="button">Poke the tape</button></div></div><a class="slot-card tilt st-saved" data-say="slot" href="/studio#workbench"><span class="sc-pic"><img src="/assets/img/games/lmo-sea-fence.webp" alt="Liminal Outliers: a fence by a pale sea" loading="lazy" decoding="async"></span><span class="slot-state">Saved</span><h4>Liminal Outliers</h4><span class="meta">2026</span><p>The first Artache visual novel: Miriam, 18, and a white nine-storey block by the sea.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic contain navy"><img src="/assets/img/games/ice-stars-reach.webp" alt="AI◆ICE card art, work in progress" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h4>AI◆ICE</h4><span class="meta">in the works</span><p>A card game where two dreams meet and both players shake hands. Open gacha, no paid draws.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic"><img src="/assets/img/games/ovg-ranking.webp" alt="Overgame ranking screen" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h4>Overgame</h4><span class="meta">rules v1.0.6</span><p>Everyone sees your Zone. No one sees your deals. A social strategy game that lasts weeks.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic"><img src="/assets/img/pages/story-intent.webp" alt="Artache Intent, the script editor" width="1672" height="941" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h4>Artache Intent</h4><span class="meta">coming</span><p>The script editor Nero writes in, for Ren’Py and RPG Maker MV writers.</p></a><div class="slot-card tilt st-empty" data-say="slot"><span class="sc-pic contain"><img src="/assets/img/stickers/heartache.webp" alt="Ache, guarding the slot" loading="lazy" decoding="async"></span><span class="slot-state">Empty</span><h4>Empty slot</h4><span class="meta">soon</span><p>This one is reserved. Ache is guarding it.</p></div></div>
+    <div class="grid slots"><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic contain dark"><img src="/assets/img/games/ded-wordmark.webp" alt="DeadenD wordmark" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>DeadenD</h3><span class="meta">2018 · 2026</span><p>Nero&#x27;s first visual novel, a noir written alone in 2018. Looked after again.</p></a><div class="wip wip-slot" data-say="wip" role="group" aria-label="Contrary Quest: under construction"><div class="wip-tapes" aria-hidden="true"><div class="wip-tape t1"><span>UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN · UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN ·&nbsp;</span></div><div class="wip-tape t2"><span>WET INK · HARD HATS ONLY · DO NOT FEED THE HERO · WET INK · HARD HATS ONLY · DO NOT FEED THE HERO ·&nbsp;</span></div></div><span class="wip-hat" aria-hidden="true">⛑️</span><div class="wip-body"><span class="tag">2025 · being redrawn</span><h3>ContraryQuest</h3><p>Saving… paused. Every character is being redrawn.</p><p class="wip-sign" aria-live="polite">Hard hats only beyond this point.</p><button class="wip-poke" type="button">Poke the tape</button></div></div><a class="slot-card tilt st-saved" data-say="slot" href="/studio#workbench"><span class="sc-pic"><img src="/assets/img/games/lmo-sea-fence.webp" alt="Liminal Outliers: a fence by a pale sea" loading="lazy" decoding="async"></span><span class="slot-state">Saved</span><h3>Liminal Outliers</h3><span class="meta">2026</span><p>The first Artache visual novel: Miriam, 18, and a white nine-storey block by the sea.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic contain navy"><img src="/assets/img/games/ice-stars-reach.webp" alt="AI◆ICE card art, work in progress" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>AI◆ICE</h3><span class="meta">in the works</span><p>A card game where two dreams meet and both players shake hands. Open gacha, no paid draws.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic"><img src="/assets/img/games/ovg-ranking.webp" srcset="/assets/img/t/games/ovg-ranking.webp 800w, /assets/img/games/ovg-ranking.webp 960w" sizes="(max-width: 640px) 338px, 201px" alt="Overgame ranking screen" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>Overgame</h3><span class="meta">rules v1.0.6</span><p>Everyone sees your Zone. No one sees your deals. A social strategy game that lasts weeks.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic"><img src="/assets/img/pages/story-intent.webp" srcset="/assets/img/t/pages/story-intent.webp 800w, /assets/img/pages/story-intent.webp 1672w" sizes="(max-width: 640px) 376px, 223px" alt="Artache Intent, the script editor" width="1672" height="941" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>Artache Intent</h3><span class="meta">coming</span><p>The script editor Nero writes in, for Ren’Py and RPG Maker MV writers.</p></a><div class="slot-card tilt st-empty" data-say="slot"><span class="sc-pic contain"><img src="/assets/img/stickers/heartache.webp" alt="Ache, guarding the slot" loading="lazy" decoding="async"></span><span class="slot-state">Empty</span><h3>Empty slot</h3><span class="meta">soon</span><p>This one is reserved. Ache is guarding it.</p></div></div>
     <p class="note">Every Artache project has a slot now. They turn from Loading to Saved as each one ships.</p>
   </section>
 
 </div></div>
 
+</main>
 <footer id="publisher"><div class="wrap">
   <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
-  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">All posts</a> · <a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg" target="_blank" rel="noopener">YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
 </div></footer>
 <script src="/assets/js/worlds.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>

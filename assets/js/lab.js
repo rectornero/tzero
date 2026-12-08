@@ -318,17 +318,29 @@
   const mine = read(localStorage, MINE) || {};
   let counts = null;
 
+  // After a heart (Nero, 7 Dec 2026): where the winner is announced. One polite line per idea, shown while it is hearted.
+  function nextLine(a, on) {
+    const foot = a.querySelector('.idea-foot'); if (!foot) return;
+    let n = foot.querySelector('.heart-next');
+    if (!n) { n = el('span', 'heart-next'); n.setAttribute('aria-live', 'polite'); foot.append(n) }
+    if (!on) { n.replaceChildren(); return }
+    if (!n.firstChild) { const l = el('a', null, "We'll announce the winner in the next letter"); l.href = '#letters'; n.append(l) }
+  }
+
   function render() {
     for (const a of ideas) {
       const id = a.dataset.idea, b = a.querySelector('.heart');
       b.setAttribute('aria-pressed', mine[id] ? 'true' : 'false');
       b.querySelector('.n').textContent = counts ? counts[id] || 0 : '·';
+      nextLine(a, Boolean(mine[id] && counts));
     }
-    const leader = document.getElementById('leader');
+    const leader = document.getElementById('leader'), board = document.getElementById('board');
     ideas.forEach(a => a.classList.remove('lead'));
-    if (!counts) { leader.textContent = 'Hearts open soon.'; return }
+    // "Most loved" shows only once some idea has a heart; until then the board stays hidden
+    if (!counts) { board.hidden = false; leader.textContent = 'Hearts open soon.'; return }
     const top = Math.max(0, ...ideas.map(a => counts[a.dataset.idea] || 0));
-    if (!top) { leader.textContent = 'No hearts yet. Yours could be the first.'; return }
+    board.hidden = !top;
+    if (!top) return;
     const lead = ideas.filter(a => (counts[a.dataset.idea] || 0) === top);
     lead.forEach(a => a.classList.add('lead'));
     leader.replaceChildren(el('span', 'lh', '❤ ' + top));
