@@ -2269,17 +2269,17 @@
   },
   "petit-planet": {
    "kind": "free",
-   "unit": "a wanted neighbour",
-   "provisional": "read on 3 December 2026, the day before launch, from what HoYoverse and the press have said. Nero reviews it once it is out, and the reading is redone on the launch build.",
+   "unit": "a wanted outfit piece",
+   "provisional": "money read on launch day (4 December 2026) from HoYoverse's official odds notice; the daily routine and the shop's pop-ups need a week of play, so they stay our estimate until Nero has played it.",
    "inputs": {
     "M1": 0,
-    "M2": 0,
-    "M3": 60,
-    "M4": 2,
+    "M2": 175,
+    "M3": 260,
+    "M4": 0.25,
     "T1": 15,
     "T2": 60,
     "T3": 100,
-    "P1": 0,
+    "P1": 365,
     "P2": 80,
     "S1": 67,
     "S2": 3,
@@ -2287,9 +2287,9 @@
    },
    "clarity": {
     "odds_on_purchase": 1,
-    "real_money_price": 0,
+    "real_money_price": 0.5,
     "one_currency_1to1": 0,
-    "pity_shown": 0.5,
+    "pity_shown": 1,
     "packs_match": 0,
     "odds_changes_announced": null,
     "history_90d": 1,
@@ -2301,16 +2301,16 @@
      20
     ],
     "M2": [
-     0,
-     30
+     150,
+     210
     ],
     "M3": [
-     0,
-     300
+     220,
+     320
     ],
     "M4": [
-     1.5,
-     2
+     0.1,
+     0.5
     ],
     "T1": [
      5,
@@ -2335,27 +2335,49 @@
     "S3": [
      20,
      40
+    ],
+    "P1": [
+     180,
+     730
     ]
    },
    "price": {
-    "big": "€0 per neighbour",
-    "small": "every neighbour and their story is free, by the studio's word; draws sell outfits and decorations, and their price is read on the launch build"
+    "big": "~€175 per top outfit piece",
+    "small": "the limited outfits are sold by draw: the top piece you want (a Miracle piece, like the dress) costs about €175 on average, never more than about €250 thanks to Curio Cloth (our estimate at about €1.30 a call, from HoYoverse's launch odds). Every neighbour and their story is free"
    },
    "tag": {
-    "fig": "€0",
-    "unit": "per neighbour · outfits by draw"
+    "fig": "~€175",
+    "unit": "per top outfit piece · neighbours free"
    },
-   "version": "Pre-launch (global launch 4 December 2026, PC, iOS, Android; Switch 2 in 2027)",
-   "asOf": "2026-12-03",
-   "good": "HoYoverse says nothing that changes play is sold: every neighbour (NPC) and their story is open to everyone, and the draws are for cosmetics only. If the launch build keeps that promise, this is the first HoYoverse game without characters behind a draw.",
-   "gap": "Outfits and decorations are still sold through draws, and the price of a wanted outfit, the odds and the daily routine of a life sim are unknown until launch.",
+   "version": "1.0, launch build (4 December 2026, PC, iOS, Android; Switch 2 in 2027)",
+   "asOf": "2026-12-04",
+   "good": "Nothing that changes play is sold: every neighbour and their story is open to everyone, and HoYoverse's launch notice publishes the odds of every single outfit piece, a guarantee within 10 calls, and a cost ceiling in money for the rarest pieces. Curio Cloth from duplicates never expires.",
+   "gap": "The pieces people want most are the rarest: a Miracle piece like the dress drops 0.035% of the time (about 0.41% per call with the guarantee), so it takes about 134 calls on average, or up to about 193 before Curio Cloth buys it. A whole limited outfit is about €260 on average. The shop itself still prices calls in whistles and Starberries, not money.",
    "facts": {
     "money": [
      {
-      "text": "Lead designer: monetisation is cosmetics only; core interaction, including every NPC, is open to everyone. Draws use a gacha system like HoYoverse's other games, for cosmetics and customisation.",
+      "text": "Lead designer: monetisation is cosmetics only; core interaction, including every NPC, is open to everyone.",
       "src": [
        1,
        2
+      ]
+     },
+     {
+      "text": "Launch odds (Galactic Dreamseeker, 4 Dec 2026 to 13 Jan 2027): 7% base for a piece of the outfit set, 13.5654% with the guarantee, one set piece within every 10 calls. The two Miracle pieces (dress and tresses) are 0.035% base each; HoYoverse puts a specific Miracle piece at about 0.4070% per call and its cost at $1.16 to $224.40. No guarantee on a chosen piece; duplicates turn into Curio Cloth, which redeems any piece and never expires.",
+      "src": [
+       4
+      ]
+     },
+     {
+      "text": "One call on an outfit banner costs about €1.30 (ten Curio Sea Whistles €12.99 on the App Store, eurozone). Our estimate for a Miracle piece: about 134 calls on average (about €175), at most about 193 (about €250). A whole set, both Miracle pieces included: about 200 calls on average (about €260), up to about €500.",
+      "src": [
+       4
+      ]
+     },
+     {
+      "text": "Hair dye is also random: each dye gives one of six colours at equal odds, with flowers you grow or Spellbubbles; duplicates become tags you trade in.",
+      "src": [
+       5
       ]
      }
     ],
@@ -2364,6 +2386,14 @@
       "text": "A cosy life sim; daily routines and timers are not documented before launch (our estimate: about 15 minutes a day).",
       "src": [
        3
+      ]
+     }
+    ],
+    "permanence": [
+     {
+      "text": "The first limited set, Galactic Dreamseeker, runs from 4 December 2026 to 13 January 2027. HoYoverse has not said when limited sets come back (our estimate: about a year). Curio Cloth never expires, so it carries into the next season.",
+      "src": [
+       4
       ]
      }
     ]
@@ -2386,8 +2416,34 @@
      "title": "Petit Planet Preview: Creature Comforts",
      "publisher": "Game Informer",
      "url": "https://gameinformer.com/preview/2026/11/09/creature-comforts"
+    },
+    {
+     "id": 4,
+     "title": "Petit Planet \"Starsea Call\" Probability Details",
+     "publisher": "HoYoverse (official site), 4 December 2026",
+     "url": "https://planet.hoyoverse.com/en-us/news?detail=165795"
+    },
+    {
+     "id": 5,
+     "title": "Petit Planet Hair Dyeing Probability Details",
+     "publisher": "HoYoverse (official site), 4 December 2026",
+     "url": "https://planet.hoyoverse.com/en-us/news?detail=167435"
     }
-   ]
+   ],
+   "reception": {
+    "asOf": "2026-12-04",
+    "items": [
+     {
+      "src": "Google Play",
+      "what": "User rating",
+      "text": "4.7",
+      "score": 94.0,
+      "kind": "players",
+      "note": "Italy, all devices, 649 ratings on launch day",
+      "url": "https://play.google.com/store/apps/details?id=com.HoYoverse.Planet"
+     }
+    ]
+   }
   },
   "arknights-endfield": {
    "kind": "gacha",
