@@ -4,7 +4,7 @@
  "title": "Madoka Magica: Walpurgisnacht Rising is the worst film with the best ending",
  "excerpt": "The fourth Madoka film has the saga’s best ending and almost nothing that earns it. Why the shocks were cut, how Homura wins without acting, and what it costs Homura and Madoka. Spoilers.",
  "firstPublishedDate": "2026-12-11T09:00:00Z",
- "lastPublishedDate": "2026-12-11T02:00:00Z",
+ "lastPublishedDate": "2026-12-11T02:10:00Z",
  "categoryIds": [
   "de8055a9-ce06-426e-a47f-d860d026981f"
  ],
@@ -1146,108 +1146,6 @@
       "nodes": [],
       "textData": {
        "text": ", whatever waits at the end of it. What the film loses is not a twist. It is the people.",
-       "decorations": []
-      }
-     }
-    ],
-    "paragraphData": {}
-   },
-   {
-    "type": "PARAGRAPH",
-    "id": "",
-    "nodes": [],
-    "paragraphData": {}
-   },
-   {
-    "type": "HEADING",
-    "id": "",
-    "nodes": [
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": "A thank-you in the dark",
-       "decorations": []
-      }
-     }
-    ],
-    "headingData": {
-     "level": 2
-    }
-   },
-   {
-    "type": "PARAGRAPH",
-    "id": "",
-    "nodes": [
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": "During the screening, a girl walked past Nero in the row and thanked him, kindly. A plain line, the most expected thing a stranger can say. But her ",
-       "decorations": []
-      }
-     },
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": "tone",
-       "decorations": [
-        {
-         "type": "BOLD",
-         "fontWeightValue": 700
-        }
-       ]
-      }
-     },
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": " went somewhere he didn't predict, and in a few seconds she did what the film hadn't done in two hours. For him it was worth more, as storytelling, than the film.",
-       "decorations": []
-      }
-     }
-    ],
-    "paragraphData": {}
-   },
-   {
-    "type": "PARAGRAPH",
-    "id": "",
-    "nodes": [
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": "We objected that reality always beats fiction at being unpredictable. Nero disagreed: reality almost never surprises him. That moment did, and not because of what she said. It was how she said it. We took the objection back. ",
-       "decorations": []
-      }
-     },
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": "An expected line in an unexpected tone breaks a prediction just as well as a shock",
-       "decorations": [
-        {
-         "type": "BOLD",
-         "fontWeightValue": 700
-        }
-       ]
-      }
-     },
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": ", it costs nothing, and you can use it line after line. That is exactly what this film's dialogue never does.",
        "decorations": []
       }
      }

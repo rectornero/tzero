@@ -79,14 +79,6 @@ Even so, for Nero a better-built ending wouldn't have saved it. **With weak char
 
 ::space
 
-## A thank-you in the dark
-
-During the screening, a girl walked past Nero in the row and thanked him, kindly. A plain line, the most expected thing a stranger can say. But her **tone** went somewhere he didn't predict, and in a few seconds she did what the film hadn't done in two hours. For him it was worth more, as storytelling, than the film.
-
-We objected that reality always beats fiction at being unpredictable. Nero disagreed: reality almost never surprises him. That moment did, and not because of what she said. It was how she said it. We took the objection back. **An expected line in an unexpected tone breaks a prediction just as well as a shock**, it costs nothing, and you can use it line after line. That is exactly what this film's dialogue never does.
-
-::space
-
 ## How it ends
 
 Homura and Madoka lose the colour they were for themselves, and the film calls it salvation. The ending arrives as a relief and a surprise, and then it doesn't land the way it could have. Nero's last word on them:
