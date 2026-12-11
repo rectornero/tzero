@@ -10,12 +10,12 @@ const CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', STUDIO = 'de8055a9-ce06-4
 const DATE = '2026-12-11T09:00:00Z';
 const slug = 'madoka-walpurgisnacht-rising-worst-film-best-ending';
 const title = 'Madoka Magica: Walpurgisnacht Rising is the worst film with the best ending';
-const excerpt = 'The fourth Madoka film has the saga’s best ending and almost nothing that earns it. Why the shocks were cut, how Homura wins without acting, and what the ending teaches about doubt. Spoilers.';
+const excerpt = 'The fourth Madoka film has the saga’s best ending and almost nothing that earns it. Why the shocks were cut, how Homura wins without acting, and what it costs Homura and Madoka. Spoilers.';
 const md = fs.readFileSync(path.join(HERE, 'article.md'), 'utf8');
 const r = toRicos(md);
 const words = md.split(/\s+/).length;
 const post = {
-  id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: '2026-12-11T01:40:00Z',
+  id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: '2026-12-11T02:00:00Z',
   categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)),
   media: { wixMedia: { image: { url: '/assets/img/posts/madoka-walpurgisnacht/cover.webp', width: 1600, height: 900, altText: 'Walpurgisnacht: Rising key visual: Homura’s black wings and Madoka in pink' } }, displayed: true, custom: true },
   seoData: { tags: [{ type: 'title', children: 'Walpurgisnacht Rising: the worst Madoka film, the best ending | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },

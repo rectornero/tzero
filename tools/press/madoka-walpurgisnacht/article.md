@@ -75,11 +75,7 @@ The ending is a synthesis of the two before it: the series' ending, where Madoka
 /assets/img/posts/madoka-walpurgisnacht/visual-homura.webp | Key visual: Homura walking out of fire and burning feathers
 :::
 
-Nero took a lesson home from it, one he says he used to argue against. **The journey to an ending is not there to tell you what happens. It is there to make the ending cost something.** In this film the doubt that makes the ending precious was not built by the film. Thirteen years of saga built it. We tried a few ways to say it, and Nero picked this one:
-
-> Even the right ending sounds hollow if someone else planted the doubt.
-
-It's a rule the studio will use for its own games too, Starchasers and Liminal Outliers included: before writing an ending, ask where its doubt comes from, from inside the work or from outside it. Nero added a limit: it isn't enough on its own. Even a doubt built from the inside can't save a journey with weak characters and sterile conversations.
+Even so, for Nero a better-built ending wouldn't have saved it. **With weak characters and sterile conversations, the journey stays dead**, whatever waits at the end of it. What the film loses is not a twist. It is the people.
 
 ::space
 
