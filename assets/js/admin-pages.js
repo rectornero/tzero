@@ -13,7 +13,7 @@
     if (!r.ok) { const e = new Error((j.details || [j.error || r.status]).join(', ')); e.status = r.status; throw e }
     return j;
   }
-  const NAMES = { home: 'Front page', studio: 'Artache studio', starchasers: 'Starchasers', characters: 'Characters', games: 'Games', lab: 'Idea Lab', story: 'The story so far', redache: 'Redache', conduct: 'Code of conduct', scrapbook: 'Scrapbook', people: 'People', posts: 'All posts', 'next-gen': 'Next-gen', partners: 'Work with us', timeline: 'Timeline', 'road-to-next-gen': 'Road to next-gen', 'design-studies': 'Design studies', compass: 'The Compass' };
+  const NAMES = { home: 'Front page', studio: 'Artache studio', starchasers: 'Starchasers', characters: 'Characters', games: 'Games', lab: 'Idea Lab', story: 'The story so far', redache: 'Redache', conduct: 'Code of conduct', scrapbook: 'Scrapbook', people: 'People', posts: 'Articles', channel: 'Channel', 'next-gen': 'Next-gen', partners: 'Work with us', timeline: 'Timeline', 'road-to-next-gen': 'Road to next-gen', 'design-studies': 'Design studies', compass: 'The Compass' };
   const KIND = { text: 'Text', img: 'Picture', slot: 'Picture slot' };
 
   let pages = [], key = '', path = '', F = null, pieces = new Map(), originals = new Map(), edits = new Map(), sel = null, dirty = false, live = false;

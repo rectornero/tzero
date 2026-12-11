@@ -1,29 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tzero.live/</loc></url>
-  <url><loc>https://tzero.live/posts</loc></url>
-  <url><loc>https://tzero.live/studio</loc></url>
-  <url><loc>https://tzero.live/lab</loc></url>
-  <url><loc>https://tzero.live/conduct</loc></url>
-  <url><loc>https://tzero.live/redache</loc></url>
-  <url><loc>https://tzero.live/scrapbook</loc></url>
-  <url><loc>https://tzero.live/story</loc></url>
-  <url><loc>https://tzero.live/people</loc></url>
-  <url><loc>https://tzero.live/starchasers</loc></url>
-  <url><loc>https://tzero.live/next-gen</loc></url>
-  <url><loc>https://tzero.live/partners</loc></url>
-  <url><loc>https://tzero.live/timeline</loc></url>
-  <url><loc>https://tzero.live/road-to-next-gen</loc></url>
-  <url><loc>https://tzero.live/design-studies</loc></url>
-  <url><loc>https://tzero.live/games</loc></url>
-  <url><loc>https://tzero.live/compass</loc></url>
+  <url><loc>https://tzero.live/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tzero.live/posts</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/studio</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/lab</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/conduct</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/redache</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/scrapbook</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/story</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/people</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/starchasers</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/next-gen</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/partners</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/timeline</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/road-to-next-gen</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/design-studies</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/compass</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/channel</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/single-player</loc></url>
+  <url><loc>https://tzero.live/games/007-first-light</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/across</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tzero.live/games/aether-gazer</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/ai-ice</loc></url>
+  <url><loc>https://tzero.live/games/anime</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://tzero.live/games/arknights-endfield</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/ash-echoes</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/bang-dream-girls-band-party</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/bang-dream-our-notes</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/beyblade-x</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/blue-protocol-star-resonance</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/chaos-zero-nightmare</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/coromon</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/deadend</loc></url>
+  <url><loc>https://tzero.live/games/ensemble-stars-music</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/genshin-impact</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/girls-frontline-2</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/honkai-star-rail</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/journal</loc><lastmod>2026-06-21</lastmod></url>
+  <url><loc>https://tzero.live/games/liminal-outliers</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://tzero.live/games/metaphor-refantazio</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/monster-hunter-rise</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/monster-hunter-world</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/more</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tzero.live/games/neverness-to-everness</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/nexus-anima</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/nier-automata</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/omori</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/overgame</loc></url>
+  <url><loc>https://tzero.live/games/persona-3-reload</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/persona-5</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/petit-planet</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/pokemon-champions</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/pokemon-legends-z-a</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/pokemon-tcg-live</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/pokemon-tcg-pocket</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/pokemon-violet</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/project-sekai</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/ratchet-and-clank</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/reverse-1999</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/snowbreak</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/starchasers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://tzero.live/games/stella-sora</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/sword-of-convallaria</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/temtem</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/vanguard-dear-days</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/wuthering-waves</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/zelda-ocarina-of-time</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/games/zenless-zone-zero</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://tzero.live/post/beyond-not-against</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://tzero.live/post/devlog-1-free-and-miriam</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://tzero.live/post/ideator-claude-tester-how-starchasers-gets-made</loc><lastmod>2026-11-07</lastmod></url>
+  <url><loc>https://tzero.live/post/madoka-walpurgisnacht-rising-worst-film-best-ending</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://tzero.live/post/nero-on-the-end-of-unite</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://tzero.live/post/nero-on-uchikoshi-and-ai</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://tzero.live/post/ocarina-of-time-is-back-and-safe-is-fine</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://tzero.live/post/petit-planet-banners-what-an-outfit-costs</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://tzero.live/post/petit-planet-banners-what-an-outfit-costs</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://tzero.live/post/pokemon-champions-didnt-kill-the-gamble-it-killed-the-wait</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://tzero.live/post/pokemon-unite-is-ending</loc><lastmod>2026-10-27</lastmod></url>
   <url><loc>https://tzero.live/post/sakurai-doesnt-use-ai-and-still-says-dont-ignore-it</loc><lastmod>2026-11-11</lastmod></url>
   <url><loc>https://tzero.live/post/starchasers-five-hundred-decisions</loc><lastmod>2026-11-29</lastmod></url>
@@ -173,6 +226,7 @@
   <url><loc>https://tzero.live/post/spending-rationally-episode-2-battle-passes</loc><lastmod>2023-05-12</lastmod></url>
   <url><loc>https://tzero.live/post/spice-and-wolf-review</loc><lastmod>2022-12-04</lastmod></url>
   <url><loc>https://tzero.live/post/spice-and-wolf-s2-review</loc><lastmod>2022-12-04</lastmod></url>
+  <url><loc>https://tzero.live/post/starchasers-studio-notes-the-art-wave</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://tzero.live/post/start-with-your-favorite-element-now-nov-2024-anniversary-aether-gazer</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://tzero.live/post/starter-series-tyranitar-whimsical-tricks-pok%C3%A9mon-champions</loc><lastmod>2026-06-18</lastmod></url>
   <url><loc>https://tzero.live/post/tarot-whispers-tierlist-sword-of-convallaria</loc><lastmod>2024-08-18</lastmod></url>

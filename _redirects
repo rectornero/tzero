@@ -1,9 +1,11 @@
 /post/contrary-quest-devlog-1  /studio  302!
+# /post/<slug>.html and /post/<slug>/ need no rule: Cloudflare Pages already 301s them to /post/<slug>.
+# (A ':slug.html' placeholder made Cloudflare drop every rule after it on 7 Dec: keep placeholders whole segments.)
 # Posts and listings render here (same paths as the Wix blog); the studio and Ache have their own pages.
 /post/*                  /post.html     200
 /p/*                     /post.html     200
 /games                   /games.html    200
-/games/*                 /games.html    200
+# Every game room is a real page, games/<key>.html (tools/build-game-pages.mjs): an unknown room gets the 404 page
 /archive                 /posts/categories/archive 301
 /people                  /people.html   200
 /people/*                /people.html   200
@@ -27,6 +29,8 @@
 /partners                /partners.html 200
 /work-with-us            /partners      301
 /timeline                /timeline.html 200
+/channel                 /channel.html  200
+/youtube                 /channel       301
 /road-to-next-gen        /road-to-next-gen.html 200
 /design-studies          /design-studies.html 200
 /statement-of-conduct    /conduct       301

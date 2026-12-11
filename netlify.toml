@@ -28,7 +28,7 @@
 [[headers]]
   for = "/assets/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # The scene box (/embed): interactive code in articles runs here, inside a sandboxed iframe with a throwaway origin.
 # No network at all (connect-src 'none'); only fonts, and pictures from this site, Wix and YouTube thumbnails.

@@ -14,6 +14,16 @@
   };
   const WNAME = k => (window.TZW && TZW.info(k).name) || k;
 
+  /* ---------- skip link: the first Tab on any page offers a jump past the header to the page's own content ---------- */
+  (function skip() {
+    const main = document.querySelector('main') || document.querySelector('article'); if (!main || document.querySelector('.tz-skip')) return;
+    if (!main.id) main.id = 'main';
+    if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    const a = el('a', 'tz-skip', 'Skip to content'); a.href = '#' + main.id;
+    a.addEventListener('click', e => { e.preventDefault(); main.focus({ preventScroll: true }); main.scrollIntoView() });
+    document.body.prepend(a);
+  })();
+
   /* ---------- reading preferences: text size and focus, remembered ---------- */
   const SIZES = [.9, 1, 1.12, 1.25, 1.4];
   let size = ls.get('tz-size', 1);
@@ -24,7 +34,7 @@
 
   /* ---------- bookmarks and continue reading ---------- */
   const marks = () => ls.get('tz-marks', []);
-  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
+  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, '').replace(/\.html$/, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
   function toggleMark() {
     const h = here(), m = marks(), i = m.findIndex(x => x.slug === h.slug);
     if (i >= 0) m.splice(i, 1); else m.unshift({ ...h, at: Date.now() });
@@ -91,7 +101,9 @@
     const sm = el('button', 'dk-btn dk-a', 'A−'); sm.type = 'button'; sm.title = 'Smaller text  (-)'; sm.onclick = () => resize(-1);
     const lg = el('button', 'dk-btn dk-a dk-a2', 'A+'); lg.type = 'button'; lg.title = 'Larger text  (+)'; lg.onclick = () => resize(1);
     dock.append(left, el('i', 'dk-sep'), btn('listen', 'Read aloud', listen, 'L'), btn('focus', 'Focus mode', () => setFocus(!root.hasAttribute('data-focus')), 'F'), sm, lg, btn('mark', 'Bookmark', toggleMark, 'B'), el('i', 'dk-sep'), btn('search', 'Search everything', () => palette(), '/'), btn('up', 'Back to top', () => scrollTo({ top: 0, behavior: 'smooth' })));
-    document.body.appendChild(dock);
+    // inside its own landmark, so screen-reader users find it and nothing on the page sits outside a landmark
+    const land = document.querySelector('aside.read-tools') || el('aside', 'dock-land'); land.setAttribute('aria-label', 'Reading tools'); land.appendChild(dock);
+    if (!land.isConnected) document.body.appendChild(land);
     document.body.appendChild(el('div', 'read-bar'));
     const tick = () => {
       const p = progress(), body = document.querySelector('.post-body');
@@ -124,7 +136,7 @@
       if (!pick) return;
       const a = el('a', 'next-stop'); a.href = '/post/' + pick.s; if (w) a.dataset.world = w;
       a.append(el('span', 'ns-kick', w ? 'Next stop in ' + WNAME(w) : 'Next stop'), el('b', '', pick.t), el('span', 'ns-sub', (pick.e || '').split(/(?<=[.!?])\s/)[0]), el('span', 'ns-go', 'Keep travelling →'));
-      foot.before(a);
+      const end = document.querySelector('.post-sheet .post-end'); if (end) end.after(a); else foot.before(a);
     }));
   }
   if (isPost) {
@@ -135,12 +147,12 @@
   }
 
   /* ---------- the search palette ---------- */
-  let index = null, pal = null;
+  let index = null, pal = null, palFrom = null;
   const PAGES = [
     ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
     ['Statement of Conduct', '/conduct', 'How Artache makes games'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
-    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['All posts', '/posts', 'Everything, newest first'],
+    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'], ['Channel', '/channel', 'Nero on YouTube: the games now, and then'],
   ];
   function load() {
     if (index) return index;
@@ -185,7 +197,9 @@
     return c;
   }
   function palette() {
-    if (pal) { close(); return }
+    if (pal) { close(true); return }
+    // where focus goes back to on Escape (review fix 14, 7 Dec 2026): the button that opened it, else the header's search button
+    const a0 = document.activeElement; palFrom = a0 && a0.tagName === 'BUTTON' ? a0 : null;
     pal = el('div', 'pal-wrap');
     const box = el('div', 'pal'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Search TZERØ');
     const top = el('div', 'pal-top');
@@ -193,7 +207,7 @@
     const hint = el('kbd', 'pal-esc', 'esc');
     top.innerHTML = svg('search'); top.append(input, hint);
     const chips = el('div', 'pal-chips');
-    const list = el('ol', 'pal-list'); list.setAttribute('role', 'listbox');
+    const list = el('ol', 'pal-list'); list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Results');
     const foot = el('div', 'pal-foot', '↑↓ to move · enter to open · in a world? its articles come first');
     box.append(top, chips, list, foot); pal.append(box); document.body.append(pal);
     pal.addEventListener('pointerdown', e => { if (e.target === pal) close() });
@@ -217,7 +231,7 @@
         const resume = q || filter ? [] : actions();
         items = [...resume, ...arts, ...wl, ...pg, ...tools];
         list.replaceChildren(...items.map((it, i) => {
-          const li = el('li'), a = el('a', 'pal-item'); a.setAttribute('role', 'option'); if (it.href) a.href = it.href; a.dataset.i = i;
+          const li = el('li'), a = el('a', 'pal-item'); li.setAttribute('role', 'none'); a.setAttribute('role', 'option'); if (it.href) a.href = it.href; a.dataset.i = i;
           if (it.w) a.dataset.w = it.w;
           a.append(el('span', 'pal-kind', it.kind));
           const t = el('span', 'pal-txt'); t.append(el('b', '', it.title), el('small', '', it.sub || '')); a.append(t);
@@ -225,7 +239,7 @@
           a.onpointermove = () => { sel = i; mark() };
           li.append(a); return li;
         }));
-        if (!items.length) list.append(el('li', 'pal-none', 'Nothing yet. Try fewer words, or a game’s name.'));
+        if (!items.length) { const none = el('li', 'pal-none', 'Nothing yet. Try fewer words, or a game’s name.'); none.setAttribute('role', 'option'); none.setAttribute('aria-disabled', 'true'); list.append(none) }
         sel = 0; mark();
       });
     }
@@ -235,21 +249,25 @@
       if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); mark(); e.preventDefault() }
       else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault() }
       else if (e.key === 'Enter') { const a = list.querySelector('[aria-selected=true]'); if (a) { e.preventDefault(); a.click() } }
-      else if (e.key === 'Escape') close();
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true) }
     });
     render(); setTimeout(() => input.focus(), 10);
   }
-  function close() { if (pal) { pal.remove(); pal = null } }
+  function close(refocus) {
+    if (!pal) return; pal.remove(); pal = null;
+    if (refocus) { const b = palFrom && palFrom.isConnected ? palFrom : document.getElementById('search-btn'); if (b) b.focus({ preventScroll: true }) }
+    palFrom = null;
+  }
 
   /* ---------- keys ---------- */
   function help() {
-    toast('/ search · F focus · L listen · + − text size · B bookmark · Esc close');
+    toast('/ search · F focus · L listen · + − text size · B bookmark' + (isPost ? ' · C contents · Q copy the words you selected' : '') + ' · Esc close');
   }
   addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (!typing && e.key === '/')) { e.preventDefault(); palette(); return }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'Escape' && pal) close();
+    if (e.key === 'Escape' && pal) close(true);
     else if (e.key === '?') help();
     else if (isPost && (e.key === 'f' || e.key === 'F')) setFocus(!root.hasAttribute('data-focus'));
     else if (isPost && (e.key === 'l' || e.key === 'L')) listen();
@@ -264,6 +282,31 @@
     const r = ls.get('tz-resume');
     const go = setInterval(() => { if (document.querySelector('.post-sheet .post-body')) { clearInterval(go); if (r && r.slug === here().slug) { const s = document.querySelector('.post-sheet').getBoundingClientRect(); scrollTo({ top: scrollY + s.top + (s.height - innerHeight * .6) * r.p - innerHeight * .4 }); toast('Welcome back. Picking up at ' + Math.round(r.p * 100) + '%.') } history.replaceState(null, '', location.pathname) } }, 300);
     setTimeout(() => clearInterval(go), 15000);
+  }
+
+  /* ---------- phones and tablets (7 Dec 2026) ----------
+     Header: when the menu sits on its own row (narrow screens), only that row stays pinned while scrolling; the brand
+     and the HUD row scroll away, so the sticky bar takes ~46 px of a phone screen instead of ~100.
+     Footer: the " · " between links become hidden separators, so phones can lay the links out as big buttons (site.css). */
+  const hdr = document.querySelector('body > header'), mnav = hdr && hdr.querySelector('.main-nav');
+  if (mnav) {
+    const pin = () => {
+      const off = mnav.getBoundingClientRect().top - hdr.getBoundingClientRect().top;
+      const own = off > 20 && mnav.offsetWidth > hdr.offsetWidth * .8; // the menu wrapped onto its own row
+      hdr.style.setProperty('--hdr-hide', own ? Math.max(0, Math.round(off - 2)) + 'px' : '0px');
+      hdr.classList.toggle('nav-row', own);
+    };
+    pin(); addEventListener('resize', pin, { passive: true }); addEventListener('load', pin);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
+  }
+  const flinks = document.querySelector('footer#publisher .wrap > div:last-child');
+  if (flinks && flinks.querySelector('a')) {
+    flinks.classList.add('flinks');
+    [...flinks.childNodes].forEach(n => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      if (/^\s*·\s*$/.test(n.textContent)) { const s = el('span', 'fdot', '·'); s.setAttribute('aria-hidden', 'true'); n.replaceWith(' ', s, ' ') }
+      else n.replaceWith(el('span', 'fnote', n.textContent.trim()));
+    });
   }
 
   window.TZTOOLS = { palette, toast, listen };

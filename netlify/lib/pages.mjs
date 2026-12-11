@@ -10,7 +10,7 @@ export const PAGES = {
   home: '/', studio: '/studio', starchasers: '/starchasers', games: '/games', lab: '/lab',
   story: '/story', redache: '/redache', conduct: '/conduct', scrapbook: '/scrapbook', people: '/people', posts: '/posts',
   'next-gen': '/next-gen', partners: '/partners', timeline: '/timeline', 'road-to-next-gen': '/road-to-next-gen', 'design-studies': '/design-studies',
-  compass: '/compass',
+  compass: '/compass', channel: '/channel',
 };
 // Pages drawn by a script from data (the game rooms, /games/<room>, and /games/single-player, Nero 3 Dec 2026: "all the
 // new pages editable"): key game-<room>, path /games/<room>. Their pieces are keyed like any page's, by what they say.

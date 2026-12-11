@@ -1,11 +1,11 @@
-# Publishes tzero to Cloudflare Pages. Pushes to main publish the live site; pushes to the Claude branch only a preview. "Run workflow",
+# Publishes tzero to Cloudflare Pages. Pushes to main publish the live site; pushes to any claude/ branch only a preview (<branch>.tzero-bg7.pages.dev). "Run workflow",
 # or a pushed commit whose message has [cf-copy], also copies the content from Netlify first.
 # Repo secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, TZ_GITHUB_CLIENT_SECRET, NETLIFY_AUTH_TOKEN (for "copy").
 # Optional: TZ_CLAUDE_KEY (turns on the AI desk), TZ_SESSION_SECRET, TZ_GITHUB_CLIENT_ID (default in deploy.sh).
 name: Cloudflare Pages
 on:
   push:
-    branches: [main, claude/project-thread-swyv5r]
+    branches: [main, 'claude/**']
     paths-ignore: ['**.md']
   workflow_dispatch:
     inputs:

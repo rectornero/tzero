@@ -7,7 +7,16 @@ tzero.live runs on Cloudflare Pages (free plan). Every push to `main` deploys th
 Netlify skips every build (`ignore = "exit 0"`). The functions in `netlify/functions/` still hold all server code; on
 Cloudflare they run through `functions/` + `cloudflare/app.mjs`, and "Netlify Blobs" means one D1 table
 (`cloudflare/blobs-d1.mjs`). Keep `_redirects` and the `[[headers]]` in `netlify.toml` as the source of rules:
-`cloudflare/build.mjs` converts them. Free limits: 100,000 function runs and 100,000 D1 row writes a day.
+`cloudflare/build.mjs` converts them (at most 100 dynamic rules; the build stops past that) and adds `?v=<hash>` to every
+local CSS/JS address in the pages and in scripts that load other scripts. Free limits: 100,000 function runs and
+100,000 D1 row writes a day.
+Caching (2026-12-07): a page view makes ONE function call, `/api/site` (or `/api/site/<page>`), which also carries the
+cards of everything published from /admin (`cards`, the list `/api/content` gives). Pages Functions run on every
+request (no CDN cache in front of them), so that is one function run per view; inside it, `cloudflare/app.mjs` keeps
+the public reads (`/api/site*`, `/api/people`, `/api/votes`) 60 s in Cloudflare's edge cache (`caches.default`, per
+data centre), so most views read nothing from D1. Publishing (site desk, pages editor, editor, lines, people) bumps a
+version key, so the publisher's data centre shows the edit at once and every other one within 60 s. Signed-in
+requests are never cached.
 Details: `docs/cloudflare-move.md`. Where the Netlify notes below talk about credits, deploy costs or Blobs, read them as
 history; the rules about asking Nero before releases still hold (a merge to `main` is now a Cloudflare release).
 
@@ -31,18 +40,18 @@ burned almost a whole month.
 
 - It is mostly static. Don't add functions, Blobs, a database or a build step without asking.
 - One exception, chosen by Nero on 2026-10-26: `netlify/functions/votes.mjs` counts the Idea Lab hearts (/lab) in
-  one Netlify Blobs entry. GETs are cached on the CDN for 60 s, posts are rate-limited, no database. Estimated under
+  one Netlify Blobs entry (D1 row `idea-votes/counts` on Cloudflare). GETs are edge-cached for 60 s, no database. Estimated under
   1 credit a month now, about 3 to 4 per 10,000 calls. Don't add polling to it or call it on a schedule.
 - The editor (Nero's picks, 2026-10-27): `/admin` is a WYSIWYG editor for articles and pages, published without a
-  deploy. Content lives in Netlify Blobs (`netlify/functions/content.mjs`, read through `/api/content`, cached on the
-  CDN and purged on publish; estimated 3 to 5 credits a month at 10,000 views). Sign-in is GitHub
+  deploy. Content lives in Netlify Blobs (`netlify/functions/content.mjs`; pages get the list of published items inside
+  `/api/site` as `cards`, and ask `/api/content/<slug>` only for an article that is live and newer than its frozen copy). Sign-in is GitHub
   (`netlify/functions/auth.mjs`, needs `TZ_GITHUB_CLIENT_ID` and `TZ_GITHUB_CLIENT_SECRET`); Nero invites
   collaborators and admins (`netlify/functions/people.mjs`, profiles at /people). Collaborators publish directly but
   never get scene code or pages. Claude saves drafts with `TZ_CLAUDE_KEY` through `tools/editor-api.mjs`, and publishes only if Nero switched that on (AI desk, below).
 - Ache's lines: every set is in `assets/lines.json` (sets used by fights, chat, stake, sleep, therapy and the news
   scene also keep a default copy in `scene.js`). Nero edits them at `/admin/lines` (owner only); Publish stores the
   sets he changed in Blobs and `scene.js` lays them over lines.json, no deploy. They travel inside `/api/site` (below),
-  the one CDN-cached request per page view, about 2 credits per 10,000 views. Read his notes there before changing
+  the one function call per page view (edge-cached 60 s, see Caching above). Read his notes there before changing
   lines in the repo.
 - The site desk (Nero, 2026-11-11): `/admin/site` changes the live site without a deploy: notice bar, Ache's news
   moment, the homepage pick, newsletter form, switches, takedowns (pages, posts, pictures), short links
@@ -85,8 +94,10 @@ burned almost a whole month.
 - We are migrating away from Wix (Nero, 2026-10-26): build new features on this site, not on Wix. New articles are
   written here: add `tools/posts/<slug>.json` and run `node tools/freeze-archive.mjs` (no snapshot argument) to render
   `post/<slug>.html`, `post-data/<slug>.json` and `post-data/index.json`. Each go-live is a production deploy,
-  so review articles on Deploy Previews and send them live in batches. Older posts on Wix still load from Wix
-  in the visitor's browser (no Netlify credits) until the migration is finished.
+  so review articles on Deploy Previews and send them live in batches. All 181+ articles are saved in the
+  site, and every listing (/posts, its sections, the homepage's Latest, "Fresh from the journal") reads the site's own
+  data (`assets/js/wix.js`: post-data/index.json, search.json, games.json). Wix is only asked for tag pages, Ache's news
+  tag (site desk → news moment "Follow the old Wix tag") and a post never saved here.
 - HARD RULE (Nero, 2026-11-29): nothing is released on Netlify (no merge to `main`, no production deploy) unless Nero
   himself writes "Ok, release to Netlify". Branch Deploy Previews for review are fine.
 - Pushes to `main` deploy to production. Work on a branch and merge once per finished batch.
