@@ -103,6 +103,7 @@ const SLUG = {
   'game-design-bits-ren-py-visual-novel-making': 'across', 'what-a-small-studio-keeps-from-bioware': 'across',
   'nero-on-uchikoshi-and-ai': 'across', 'sakurai-doesnt-use-ai-and-still-says-dont-ignore-it': 'across', 'steam-is-filling-up-with-clones-nero-isnt-worried': 'across',
   'pokemon-unite-is-ending': 'more', 'nero-on-the-end-of-unite': 'more', 'pokémon-unite-master-rank-with-you': 'more',
+  'madoka-walpurgisnacht-rising-worst-film-best-ending': 'anime',
   'mawaru-penguindrum-review': 'anime', 'no-game-no-life-review': 'anime', 'terror-in-resonance-review': 'anime', 're-zero-review': 'anime',
   'angel-beats-review': 'anime', 'spice-and-wolf-review': 'anime', 'spice-and-wolf-s2-review': 'anime', 'new-game-review': 'anime', 'psycho-pass-review': 'anime',
   'mp4s-mawaru-penguindrum-analysis': 'anime', 'mp4s-01-the-bell-of-fate-tolls': 'anime', 'mp4s-02-risky-survival-strategy': 'anime',
