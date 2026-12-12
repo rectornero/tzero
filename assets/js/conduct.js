@@ -9,7 +9,7 @@
 
   if (window.TZ && TZ.addLines) {
     TZ.addLines('conduct', ['unchain it. go on. time is a suggestion here', 'no energy bar. I run on spite', 'the odds are printed. I checked. twice', 'no padlocks in this house', 'a reward is a reward. no fireworks needed', 'released stays released. like me. you\'re stuck with me', 'draft! the wording may change. I won\'t', 'Nero\'s still writing this one. don\'t tell him I peeked', 'streaks? the only thing I keep is grudges']);
-    TZ.addLines('conduct-evil', ['ew. a countdown. flip it', 'this is the evil version. flip the switch, quick', 'see terms?? which terms', 'gems. GEMS. no', 'I feel pressured just looking at this', 'flip it to "how we do it". please. for me']);
+    TZ.addLines('conduct-evil', ['ew. a countdown. flip it', 'this is the evil version. flip the switch, quick', 'see terms?? which terms', 'gems. GEMS. no', 'I feel pressured just looking at this', 'flip it to "our next step". please. for me']);
   }
 
   // Every toy with a switch: data-mode is "evil" or "ours"; Ache's hover lines follow the mode

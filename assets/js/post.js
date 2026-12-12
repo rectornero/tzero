@@ -198,7 +198,7 @@
   }
 
   // Ache's note on an old gacha post: fun and irreverent, never judging (Nero, Nov 2026) (written per article, frozen with it)
-  const LEVELS = { warning: 'Ache’s note · eyes open', caution: 'Ache’s note · heads up', cheer: 'Ache’s note · proud of you' };
+  const LEVELS = { warning: 'Ache’s note · been there', caution: 'Ache’s note · confession', cheer: 'Ache’s note · proud of you' };
   function acheNote(post) {
     const a = post.ache;
     const box = el('aside', 'ache-note lv-' + (LEVELS[a.level] ? a.level : 'caution'));
@@ -210,12 +210,12 @@
     const main = el('div', 'ache-main');
     main.append(el('span', 'ache-kicker', LEVELS[a.level] || LEVELS.caution), el('h2', '', a.title), el('p', '', a.note));
     if (a.watch && a.watch.length) {
-      const ul = el('ul', 'ache-watch'); ul.setAttribute('aria-label', 'Watch out for');
+      const ul = el('ul', 'ache-watch'); ul.setAttribute('aria-label', 'Things I fall for');
       a.watch.forEach(w => ul.append(el('li', '', w)));
       main.append(ul);
     }
-    if (a.tip) { const t = el('p', 'ache-tip'); t.append(el('b', '', 'Ache’s tip '), document.createTextNode(a.tip)); main.append(t) }
-    main.append(el('span', 'ache-sign', '— Ache, critic and player bodyguard (self-appointed)'));
+    if (a.tip) { const t = el('p', 'ache-tip'); t.append(el('b', '', 'Note to self '), document.createTextNode(a.tip)); main.append(t) }
+    main.append(el('span', 'ache-sign', '— Ache, critic, player, and one more pull from trouble (self-diagnosed)'));
     box.append(face, main);
     return box;
   }
