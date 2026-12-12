@@ -309,14 +309,26 @@
     // Starchasers (7 Dec 2026 review): no blank triad and colour key for numbers that don't exist yet, but what the Compass
     // will check at launch, from its public promise on /starchasers (no spoilers)
     if (r.key === 'starchasers') { box.classList.add('cp-launch'); launchChecks(box); return box }
-    box.append(postcardMarks(r, cg, true));
-    // the travel facts in words, under the marks (the same figures, never a verdict)
-    const facts = el('ul', 'pc-facts');
-    if (cg && cg.price) { const t = cg.price.small || cg.price.big; facts.append(el('li', '', t.charAt(0).toUpperCase() + t.slice(1) + '.')) }
-    const au = cg && cg.audience; if (au && au.hours) facts.append(el('li', '', 'About ' + au.hours + ' hours for the main story, our estimate (' + au.label + ').'));
-    if (r.maker) facts.append(el('li', '', 'Made by ' + r.maker + '.'));
-    if (r.years && r.count) facts.append(el('li', '', 'In the journal: ' + plural(r.count, 'article') + ', ' + years(r.years) + '.'));
-    if (facts.children.length) box.append(facts);
+    // a passport page (Nero, 12 Dec 2026: "still a weak layout"): the stamps on the visa side, labelled fields beside them,
+    // a machine-readable line under both. The same figures as the card, never a verdict.
+    const pp = el('div', 'pp-page'), visa = el('div', 'pp-visa'), dl = el('dl', 'pp-fields');
+    visa.append(postcardMarks(r, cg, true)); pp.append(visa, dl);
+    const field = (k, v, big) => { if (!v) return; const d = el('div', 'pp-f' + (big ? ' big' : '')); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d) };
+    field('Destination', r.name, true);
+    field('Issued by', r.maker);
+    const pr = cg && cg.price;
+    if (pr && pr.fig) field('Price of a wish', pr.fig + (pr.unit ? ' ' + pr.unit : ''));
+    else if (pr) field('Price', (pr.small || pr.big).replace(/^./, c => c.toUpperCase()));
+    const wk = pr && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || '');
+    if (wk) field('Or, for free', 'about ' + wk[1] + ' weeks of play');
+    const au = cg && cg.audience; if (au && au.hours) field('Main story', 'about ' + au.hours + ' hours · ' + au.label);
+    if (r.count) field('Visits', plural(r.count, 'article') + ' · ' + years(r.years));
+    const mrz = el('p', 'pp-mrz'); mrz.setAttribute('aria-hidden', 'true');
+    const code = s => String(s || '').toUpperCase().normalize('NFD').replace(/[^A-Z0-9]+/g, '<');
+    const l1 = ('P<TZR' + code(r.name) + '<<' + code(r.maker)).padEnd(44, '<').slice(0, 44);
+    const l2 = (code((cg && cg.asOf) || '') + '<' + code(pr && pr.fig ? pr.fig.replace('€', 'EUR') : '') + '<<T0').padEnd(44, '<').slice(0, 44);
+    mrz.append(l1, el('br'), l2); pp.append(mrz);
+    box.append(pp);
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
     // Nero's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
     if (cg && cg.kind === 'gacha' && ROAD) f.append(' · ', a(ROAD, '', 'Nero\'s road to next-gen gacha →'));
