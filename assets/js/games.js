@@ -215,7 +215,8 @@
   function cardLabel(r, cg) {
     const bits = [];
     if (r.ours) bits.push('our own game');
-    if (r.status) bits.push(STATUS[r.status] || r.status);
+    if (r.status) bits.push(r.label || STATUS[r.status] || r.status);
+    if (r.adult) bits.push('for adults, 18+');
     const fun = cg && cg.fun && cg.fun.stars ? 'Fun ' + cg.fun.stars * 2 + ' of 10, Nero\'s score' : cg && cg.reception && cg.reception.stars
       ? 'Fun ' + (cg.reception.score != null ? cg.reception.score : cg.reception.stars * 2) + ' of 10' + (cg.reception.n === 1 ? ' from one source' : '') : '';
     if (fun) bits.push(fun);
@@ -239,7 +240,9 @@
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
-    if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
+    // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
+    if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     body.append(top);
     // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
     if (!slim) body.append(three(r, C.games[r.key]));
@@ -680,7 +683,9 @@
     const info = el('div', 'gm-info');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
-    if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
+    // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
+    if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));

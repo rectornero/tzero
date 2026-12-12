@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/img/star.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,400;1,400&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=New+Rocker&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/worlds.css">
+<style>
+.jj-page{background:var(--jj-bg);color:var(--jj-ink)}
+.jj-page main{font-family:var(--jj-text)}
+.jj-hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(78vh,640px);display:grid;align-items:end;background:var(--jj-hero);color:#fff}
+.jj-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.jj-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,8,26,.92) 0%,rgba(20,8,26,.6) 45%,rgba(20,8,26,.05) 80%)}
+.jj-hero-in{width:min(1100px,100%);margin:0 auto;padding:clamp(24px,5vw,56px) clamp(18px,4vw,40px);display:grid;gap:12px}
+.jj-hero h1{margin:0;line-height:1;display:grid;gap:6px;color:#fff}
+.jj-hero-in{position:relative;z-index:1}.jj-hero-in>*{text-shadow:0 1px 8px rgba(20,8,26,.85)}
+.jj-title{font-size:clamp(44px,8vw,92px)}.jj-sub{font-family:var(--jj-head);font-size:clamp(20px,3vw,30px);opacity:.95}
+.jj-logo{width:min(560px,90vw);height:auto}
+.jj-kick{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.jj-hook{margin:0;font-size:clamp(20px,2.6vw,27px);max-width:30ch;font-weight:700}
+.jj-hook2{margin:0;font-size:17px}
+.jj-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 0}
+.jj-chips li{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:4px 12px;font-size:14px}
+.jj-body{width:min(1000px,100%);margin:0 auto;padding:20px clamp(18px,4vw,40px) 60px}
+.jj-sec{padding:34px 0;border-bottom:1px solid var(--jj-line)}
+.jj-sec h2{font-family:var(--jj-head);font-size:clamp(28px,3.4vw,38px);margin:0 0 12px;color:var(--jj-ink)}
+.jj-sec h3{font-family:var(--jj-head);font-size:22px;margin:0 0 6px}
+.jj-sec p{font-size:17px;line-height:1.6;max-width:68ch}
+.jj-lead{font-size:19px!important}
+.jj-sec a{color:var(--jj-acc-ink)}
+.jj-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jj-modes>div{border-radius:16px;padding:18px 20px;color:var(--jj-ink)}
+.jj-modes p{margin:0;font-size:16px}
+.jj-phones{display:grid;gap:14px}
+.jj-phones figure,.jj-wide figure{margin:0;border-radius:14px;overflow:hidden;background:var(--jj-hero);color:#fff}
+.jj-phones img,.jj-wide img{display:block;width:100%;height:auto}
+.jj-phones figcaption{padding:8px 12px;font-size:15px}
+.jj-note{font-size:15px!important;opacity:.85}
+.jj-follow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.jj-btn{display:inline-block;padding:11px 18px;border-radius:99px;background:var(--jj-acc-ink);color:#fff!important;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.jj-btn.ghost{background:transparent;color:var(--jj-acc-ink)!important;border:2px solid var(--jj-acc-ink)}
+.jj-gate .jj-btn.ghost{color:#fff6ec!important;border-color:#fff6ec}
+.jj-values{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:17px}
+.jj-values li::before{content:"✦ ";color:var(--jj-acc-ink)}
+.jj-honest{font-size:15px!important}
+.jj-body p a,.jj-body li a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){.jj-modes{grid-template-columns:minmax(0,1fr)}.jj-garden .jj-phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jj-garden{--jj-bg:#efe3d3;--jj-ink:#1d1024;--jj-card:#fbf6ef;--jj-acc:#9b7fc4;--jj-acc-ink:#5e3f8f;--jj-head:"New Rocker",Georgia,serif;--jj-text:"Inter",system-ui,sans-serif;--jj-hero:#1c0d24;--jj-line:#c9a6dc}
+.jj-garden .jj-title{font-family:"Metal Mania",Georgia,serif}
+.jj-garden .jj-modes>div:nth-child(1){background:#e9dcf2}.jj-garden .jj-modes>div:nth-child(2){background:#f7e3d7}
+.jj-garden .jj-modes>div:nth-child(3){background:#bfe3c8}.jj-garden .jj-modes>div:nth-child(4){background:#e9dcf2}
+.jj-garden .jj-hero-in .jj-kick{color:#bfe3c8}.jj-garden .jj-hook2{color:#f7e3d7}
+.jj-garden .jj-phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jj-tagline{width:min(400px,70vw);height:auto;margin-top:-6px}
+.jj-vorga{float:right;width:200px;margin:0 0 10px 20px;text-align:center;font-size:14px}.jj-vorga img{width:100%;height:auto}
+.jj-art2{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.jj-art2 figure{margin:0;border-radius:14px;overflow:hidden;background:#1c0d24;color:#efe3d3}.jj-art2 img{display:block;width:100%;height:auto}.jj-art2 figcaption{padding:8px 12px;font-size:15px}
+@media (max-width:640px){.jj-art2{grid-template-columns:minmax(0,1fr)}.jj-vorga{float:none;margin:0 auto 10px}}</style>
+<title>Contrary Garden: My Grass Looks Darker | TZERØ</title>
+<meta name="description" content="Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache's Jam Jars, in development for Android.">
+<meta property="og:site_name" content="TZERØ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contrary Garden: My Grass Looks Darker">
+<meta property="og:description" content="Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache's Jam Jars, in development for Android.">
+<meta property="og:url" content="https://tzero.live/contrary-garden">
+<meta property="og:image" content="https://tzero.live/assets/img/jj/contrary-garden/cg-social-card-1200x630.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contrary Garden: My Grass Looks Darker">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tzero.live/contrary-garden">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Contrary Garden: My Grass Looks Darker","description":"Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache's Jam Jars, in development for Android.","url":"https://tzero.live/contrary-garden","image":"https://tzero.live/assets/img/jj/contrary-garden/cg-social-card-1200x630.webp","author":{"@type":"Organization","name":"Artache Creative Studio"}}</script>
+</head><body class="jj-page jj-garden">
+<!-- Built by tools/build-own-game-pages.mjs from the studio brief: edit the data there, not this file. -->
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/games">Games</a><a href="/posts">Articles</a><a href="/channel">Channel</a><a href="/story">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+</div></header>
+<main id="main">
+<header class="jj-hero"><img class="jj-hero-bg" src="/assets/img/jj/contrary-garden/cg-keyart-clean-1920x1080.webp" srcset="/assets/img/jj/contrary-garden/cg-keyart-clean-1920x1080-800.webp 800w, /assets/img/jj/contrary-garden/cg-keyart-clean-1920x1080.webp 1920w" sizes="100vw" alt="A Skulled One gardener tends metal flowers under a blood moon" width="1920" height="1080" fetchpriority="high" decoding="async">
+<div class="jj-hero-in">
+<p class="jj-kick">An Artache Jam Jar · in development · coming to itch.io</p>
+<h1><img class="jj-logo" src="/assets/img/jj/contrary-garden/cg-logo-transparent.webp" alt="Contrary Garden: My Grass Looks Darker" width="1120" height="490" fetchpriority="high" decoding="async"><img class="jj-tagline" src="/assets/img/jj/contrary-garden/cg-tagline-transparent.webp" alt="" width="1120" height="243" fetchpriority="high" decoding="async"></h1>
+<p class="jj-hook">Metal plants that sing sugary J-pop, in a garden where gardening is taboo.</p>
+<p class="jj-hook2">The only enemy in this garden is the gardener.</p>
+<ul class="jj-chips" aria-label="At a glance"><li>Android</li><li>Test build 0.16.8</li><li>Rating to be confirmed</li></ul>
+</div></header>
+<div class="jj-body">
+<section class="jj-sec" id="pitch"><h2>The pitch</h2>
+<p class="jj-lead">Among the <b>Skulled Ones</b>, goat-skulled folk who think war is normal and gardening is shameful, you're <b>Little Thirteen</b>, a greenhorn with greening horns and a secret plot. Merge thistles and roses up to Titans, Colossi and Plant Gods, fuse them into hybrids, and take them into grid card battles against the neighbours who run the Gardening Inquiry.</p>
+</section>
+<section class="jj-sec" id="play"><h2>What you do</h2>
+<div class="jj-modes">
+<div><h3>The Quiet Plot</h3><p>A merge garden. Sow, then drag a plant onto its twin to climb the ladder: grown, final, Titan, Colossus, Plant God. Fuse two kinds on the Fusion Tree. Petals and sap fly on every merge. There's no stamina and no timer: time away fills <b>Night Dew</b>, which never decays.</p></div>
+<div><h3>The Card Run</h3><p>A grid auto-battler. Plant your cards on a five by three grid, press <b>FIGHT</b> and watch about fifteen seconds of plants fighting, best of five; survivors grow. Pick a band: Overgrowth merges and tanks, Mosh fuses for power, Choir swarms, Blight disrupts. Keep a Plant God alive and its Overgod rises for another way to win.</p></div>
+<div><h3>The Greenhorn Trials</h3><p>The story: 19 stages and 51 stars against four rivals, Grimgor the Hoarder, Sister Vex, Kettlebrand and Mother Mildew, judged by Mother Vorga. Win, and you win your name.</p></div>
+<div><h3>The Merch Stand</h3><p>A free parody gacha. Seed packets for plants and outfits, ten at a time if you like, paid only in in-game Mulch, with the odds printed and nothing for sale. Weekly banners can be unchained from their dates.</p></div>
+</div>
+</section>
+<section class="jj-sec" id="world"><h2>The world</h2>
+<figure class="jj-vorga"><img src="/assets/img/jj/contrary-garden/cg-art-mother-vorga-transparent.webp" alt="Mother Vorga, judge of the Trials, knitting" width="768" height="768" loading="lazy" decoding="async"><figcaption>Mother Vorga judges the Trials. She knits through all of them.</figcaption></figure>
+<p class="jj-lead">The Skulled Ones aren't evil, just metal. A hard fight is good manners, and keeping something alive on purpose is the most scandalous thing you can do. <b>Greenhorn</b> is the worst word in town: horns stained green from leaning over leaves.</p>
+<p>The plants look like album covers and sing like J-pop idols. The lyrics are blunt metal lyrics; all the sugar is in the music. Expect dark jokes, and no gore beyond plant sap.</p>
+<div class="jj-art2"><figure><img src="/assets/img/jj/contrary-garden/cg-art-merch-stand-night-1920x1080.webp" srcset="/assets/img/jj/contrary-garden/cg-art-merch-stand-night-1920x1080-800.webp 800w, /assets/img/jj/contrary-garden/cg-art-merch-stand-night-1920x1080.webp 1920w" sizes="(max-width: 640px) 90vw, 480px" alt="The Merch Stand at night: seed packets on a thorny wooden counter under purple curtains and a blood moon" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>The Merch Stand, behind every banner</figcaption></figure><figure><img src="/assets/img/jj/contrary-garden/cg-art-plant-god-daisy-1456x819.webp" srcset="/assets/img/jj/contrary-garden/cg-art-plant-god-daisy-1456x819-800.webp 800w, /assets/img/jj/contrary-garden/cg-art-plant-god-daisy-1456x819.webp 1456w" sizes="(max-width: 640px) 90vw, 480px" alt="The Plant God of the daisy ladder" width="1456" height="819" loading="lazy" decoding="async"><figcaption>A Plant God, the top of the daisy ladder (art in progress)</figcaption></figure></div>
+</section>
+<section class="jj-sec" id="gallery"><h2>From the test build</h2><div class="jj-phones"><figure><img src="/assets/img/jj/contrary-garden/cg-shot-card-battle-720x1280.webp" alt="Card Run: placing a Fern against Sister Vex's Choir band" width="720" height="1280" loading="lazy" decoding="async"><figcaption>Card battle</figcaption></figure><figure><img src="/assets/img/jj/contrary-garden/cg-shot-quiet-plot-720x1280.webp" alt="The Quiet Plot with merged giants and the action bar" width="720" height="1280" loading="lazy" decoding="async"><figcaption>The Quiet Plot</figcaption></figure><figure><img src="/assets/img/jj/contrary-garden/cg-shot-five-star-gala-diva-720x1280.webp" alt="A five-star pull: Gala Diva, the rose outfit" width="720" height="1280" loading="lazy" decoding="async"><figcaption>5★ Gala Diva</figcaption></figure><figure><img src="/assets/img/jj/contrary-garden/cg-shot-choose-your-band-720x1280.webp" alt="Choose your band: Overgrowth, Mosh, Choir, Blight" width="720" height="1280" loading="lazy" decoding="async"><figcaption>Choose your band</figcaption></figure><figure><img src="/assets/img/jj/contrary-garden/cg-shot-story-grimgor-720x1280.webp" alt="Story: Grimgor greets a greenhorn at his fence" width="720" height="1280" loading="lazy" decoding="async"><figcaption>Grimgor in the story</figcaption></figure><figure><img src="/assets/img/jj/contrary-garden/cg-shot-victory-720x1280.webp" alt="Victory, 3-1 against Grimgor" width="720" height="1280" loading="lazy" decoding="async"><figcaption>Victory</figcaption></figure></div><p class="jj-note">Real screens from the 0.16.8 Android test build.</p></section>
+<section class="jj-sec" id="status"><h2>Status and what's next</h2>
+<p class="jj-lead"><b>In development.</b> The current Android test build is 0.16.8. Contrary Garden is coming to itch.io as a one-time purchase, with Google Play later. The store link goes here once the page exists.</p>
+<div class="jj-follow"><a class="jj-btn" href="#letters">Get a letter when it's out</a> <a class="jj-btn ghost" href="/games">All games</a></div>
+</section>
+<section class="jj-sec" id="credits"><h2>Our rules, and who made it</h2>
+<ul class="jj-values">
+<li><a href="/conduct#no-chance">Free parody gachas, with the odds printed</a></li>
+<li><a href="/conduct#no-chance">No money on chance</a></li>
+<li><a href="/conduct#no-timers">No timers and no streaks</a></li>
+<li><a href="/conduct#unchain">An "Unchain time" button next to every date</a></li>
+</ul>
+<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>With AI. For People.</b> <a href="/studio">Artache Creative Studio</a></p>
+</section>
+</div>
+</main>
+<footer id="publisher"><div class="wrap">
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
+</div></footer>
+<script src="/assets/js/worlds.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/wix.js" defer></script>
+</body></html>
