@@ -23,7 +23,7 @@
     { id: 'tapes', g: 'explore', name: 'All three tapes', hint: 'Open the Devlog, Studio and Archive lists. All three.', find: 'Side A, side B and the archive. You played every tape!', note: 'Three tapes: Devlog, Studio, Archive. You listened to all of them. Good ears.' },
     { id: 'last-save', g: 'explore', name: 'The last save', hint: 'Follow the story to its last save point.', find: 'The last save point! Well, the newest one. The story keeps going. So do we.', note: 'The newest save in our story. It glows. I polish it.' },
     { id: 'heartache', g: 'explore', name: 'Heart + ache', hint: 'Read the studio page to the end. That\'s where the name comes from.', find: 'Art plus heartache. You read the whole thing. That\'s my studio.', note: 'Art + heartache = Artache. The heart got a plaster. I applied it. Badly.' },
-    { id: 'receipt', g: 'explore', name: 'The fine print', hint: 'Read our promises to the bottom. Nobody reads to the bottom.', find: 'The bottom of the rules. Nobody reads to the bottom. You do. Good.', note: 'The fine print of our rules. There is no fine print. That\'s the point.' },
+    { id: 'receipt', g: 'explore', name: 'The fine print', hint: 'Read the Atlas to the bottom. Nobody reads to the bottom.', find: 'The bottom of the map. Nobody travels this far. You did. Good.', note: 'The fine print of the map. There is no fine print. That\'s the point.' },
     { id: 'free-pull', g: 'explore', name: 'The honest pull', hint: 'Read our next-gen pledge to the end.', find: 'You read the pledge. Rate for this sticker: 100%. The only rate I allow.', note: 'A book in an egg. No currency, no pity, no timer. Just the pledge, read to the end.' },
     // Ache's mischief: only when you let Ache out
     { id: 'caught', g: 'ache', name: 'Caught', hint: 'Let me out, then catch me. If you can. Click my star.', find: 'Fine, you caught me. Here. A sticker. Now let go of my point.', note: 'The day you caught me. I let you. Write that down.' },
@@ -235,7 +235,7 @@
       if (last && !S.stickers['last-save']) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => award('last-save', last), 900) } }, { threshold: .5 }).observe(last);
     }
     if (path === '/studio') readToEnd('heartache');
-    if (path === '/conduct') readToEnd('receipt');
+    if (path === '/atlas') readToEnd('receipt');
     if (path === '/next-gen') readToEnd('free-pull');
     if (path === '/redache') {
       document.addEventListener('click', e => {

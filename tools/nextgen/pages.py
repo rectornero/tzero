@@ -73,6 +73,8 @@ TABLE = [('Pulls', 'Bought with money, random', 'Earned by playing'), ('What you
          ('Pressure', 'Set by the business model', 'Set by the player'), ('Money comes from', 'A few heavy spenders', 'Many players buying what they choose')]
 
 def nextgen():
+    # STALE since 12 Dec 2026: next-gen.html is now edited by hand (Atlas wave: principles gone, 'Already doing it' column).
+    # Don't regenerate next-gen.html from here without porting those changes first.
     b = hero('TZERØ · Artache Creative Studio · a standard in the making', 'Next-gen <span>gacha</span>',
              '“A gacha that supports challenges, but doesn’t rely on unchangeable regret. Freedom over constraints.” — Nero',
              [('The principles', '#principles'), ('The Compass', '#meter'), ('Help', '#help'), ('Work with us', '/partners')])
