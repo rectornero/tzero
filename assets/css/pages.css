@@ -423,3 +423,9 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 /* article headings raised one level so none is skipped (ricos.js): they keep the look of the level they had */
 .post-body h2.hl-3,.post-body h2.hl-4,.post-body h3.hl-4{font-size:22px;margin:18px 0 0;padding-top:0;border-top:0}
 :root[data-world=overgame] .post-body h2:is(.hl-3,.hl-4){text-transform:none;font-weight:700;letter-spacing:normal}
+/* the studio's inspiration under Nero's lesson learned (12 Dec 2026) */
+.then-now .tn-insp{margin:14px 0 6px;padding:14px 0 0;border-top:1px dashed color-mix(in srgb,var(--b3,#13224b) 22%,transparent)}
+.then-now .tn-insp .tn-kicker{display:block;margin:0 0 6px}
+.then-now .tn-hz{font:600 22px/1.3 "Caveat",cursive;color:#23305e}
+.then-now .tn-hz b{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red,#d7182a);margin-right:6px}
+.then-now .tn-atlas{margin:0;font-size:15px}.then-now .tn-atlas a{color:var(--red,#d7182a);font-weight:600}

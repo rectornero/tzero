@@ -680,3 +680,15 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .pc-sign{font:600 24px "Caveat",cursive!important;color:#d7182a!important;text-align:right;margin:6px 4px 0!important}
 @media (max-width:640px){.gm-card.pc .gm-body > .pc-marks{margin-top:-28px}}
 @media (prefers-reduced-motion:reduce){.pc-stamp,.pc-post,.gm-note.pc-note{transform:none}}
+/* 12 Dec review: the papers' links stay inside the panel (a wrapping column sent them off to the right) */
+.gm-meter.cp-panel.big{flex-wrap:nowrap}
+.gm-meter.cp-panel.big>.gm-mfoot,.gm-meter.cp-panel.big>.gm-ytline{flex-basis:auto}
+.cp-panel.big .pc-marks.big{align-self:center}
+.cp-panel.big .pc-facts{font-size:15px;margin-top:12px}
+/* lesson learned first, the studio's inspiration under it (Nero, 12 Dec 2026) */
+.pc-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.gm-note.pc-note.pc-insp{transform:rotate(.5deg);background-color:#f7fbff}
+.pc-insp p{font-size:15px;line-height:1.55;color:var(--ink)}
+.pc-hz{margin-top:8px!important;font:600 22px/1.25 "Caveat",cursive!important;color:#23305e!important}
+.pc-hz b{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d7182a;margin-right:6px}
+@media (prefers-reduced-motion:reduce){.gm-note.pc-note.pc-insp{transform:none}}

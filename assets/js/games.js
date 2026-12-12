@@ -20,7 +20,7 @@
   const SUB = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   const blank = l => { l.target = '_blank'; l.rel = 'noopener'; return l };
 
-  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json'), get('/assets/compass.json')]).then(([G, N, CP]) => {
+  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json'), get('/assets/compass.json'), get('/assets/atlas.json')]).then(([G, N, CP, AT]) => { ATL = AT;
     if (CP && CP.games) C = CP;
     // a room's static summary (games/<key>.html) stays when the data doesn't load
     if (!G) { root.querySelectorAll('.post-status').forEach(x => x.remove()); root.removeAttribute('aria-busy'); root.append(el('p', 'post-status', "The Games shelf didn't load. Try again in a moment.")); return }
@@ -72,7 +72,7 @@
     for (const k in w) s += (+w[k] || 0) / tw * Math.log(Math.max(1, dims[k]));
     return Math.round(Math.exp(s));
   };
-  let C = { dims: [], games: {} };
+  let C = { dims: [], games: {} }, ATL = null;
   let G0 = { genres: [] }; // games.json, once loaded
   let ROAD = ''; // the road-to-next-gen page, from nextgen.json
   const pubWeights = () => Object.fromEntries(C.dims.map(d => [d.key, d.weight]));
@@ -314,6 +314,8 @@
     const facts = el('ul', 'pc-facts');
     if (cg && cg.price) { const t = cg.price.small || cg.price.big; facts.append(el('li', '', t.charAt(0).toUpperCase() + t.slice(1) + '.')) }
     const au = cg && cg.audience; if (au && au.hours) facts.append(el('li', '', 'About ' + au.hours + ' hours for the main story, our estimate (' + au.label + ').'));
+    if (r.maker) facts.append(el('li', '', 'Made by ' + r.maker + '.'));
+    if (r.years && r.count) facts.append(el('li', '', 'In the journal: ' + plural(r.count, 'article') + ', ' + years(r.years) + '.'));
     if (facts.children.length) box.append(facts);
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
     // Nero's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
@@ -736,6 +738,16 @@
       const side = el('div', 'gm-panels');
       // the postcard first, the travel papers (the Compass) beside it (Nero, 12 Dec 2026: "I want to travel!")
       if (ng.note) { const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); side.append(n) }
+      // under Nero's lesson learned, what inspires us in the studio that makes it (Nero, 12 Dec 2026: "lesson learned first, then studios like HoYoverse under")
+      const stop = ATL && (ATL.studios || []).find(x => (x.games || []).includes(r.key));
+      if (stop) {
+        const col = el('div', 'pc-col'); if (side.lastChild) col.append(side.lastChild);
+        const q = el('aside', 'gm-note pc-note pc-insp'); q.setAttribute('aria-label', 'What inspires us at ' + stop.name);
+        q.append(el('span', 'gm-label', 'Atlas · what inspires us at ' + stop.name), el('p', '', stop.inspires));
+        const h = el('p', 'pc-hz'); h.append(el('b', '', 'Hourizon '), stop.together); q.append(h);
+        q.append(el('p', 'gm-mfoot', '')); q.lastChild.append(a('/atlas#' + stop.key, '', 'The whole Atlas →'));
+        col.append(q); side.append(col);
+      }
       side.append(compassPanel(r, C.games[r.key]));
       wrap.append(side);
     }
