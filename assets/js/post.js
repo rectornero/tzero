@@ -278,6 +278,36 @@
     return nav;
   }
 
+  // Spoiler stop (Nero, 12 Dec 2026): an article that gives away a film or a game (post.spoilers = { work, note })
+  // opens with a big stop sign, and its text stays folded until the reader says they've seen it. Remembered per
+  // article; a link straight to a section counts as a yes. Without JavaScript the article shows as normal.
+  function spoilerStop(post, body) {
+    const sp = post.spoilers, key = 'tz-spoil-ok:' + post.slug, root = document.documentElement;
+    let ok = false;
+    try { ok = localStorage.getItem(key) === '1' } catch (e) {}
+    if (location.hash.length > 1 && !/^#(resume|:~:)/.test(location.hash)) ok = true;
+    const box = el('section', 'spoiler-stop'); box.setAttribute('aria-labelledby', 'spoiler-stop-h');
+    const sign = el('span', 'ss-sign', '!'); sign.setAttribute('aria-hidden', 'true');
+    const main = el('div', 'ss-main');
+    const h = el('h2', '', 'This article spoils ' + (sp.work || 'the whole story')); h.id = 'spoiler-stop-h';
+    main.append(el('span', 'ss-kicker', 'Spoiler stop'), h,
+      el('p', 'ss-note', sp.note || 'It talks about the whole story, ending included. If you haven’t seen it yet, we’d love you to see it first, then come back.'));
+    const acts = el('div', 'ss-acts');
+    const go = el('button', 'ss-go', 'I’ve seen it: show the article'); go.type = 'button';
+    const back = el('a', 'ss-back', 'Take me back to Articles'); back.href = '/posts';
+    acts.append(go, back); main.append(acts);
+    const passed = el('p', 'ss-passed', 'Spoilers below: ' + (sp.work || 'the whole story') + ', ending included.');
+    main.append(passed);
+    box.append(sign, main);
+    const open = save => {
+      root.classList.remove('spoil-held'); box.classList.add('passed');
+      if (save) { try { localStorage.setItem(key, '1') } catch (e) {} body.setAttribute('tabindex', '-1'); body.focus({ preventScroll: true }) }
+    };
+    go.addEventListener('click', () => open(true));
+    if (ok) open(false); else root.classList.add('spoil-held');
+    return box;
+  }
+
   // A page: its title and blocks on the white sheet, nothing else
   function page(post, parts) {
     const sheet = el('div', 'post-sheet page-sheet'), head = el('div', 'post-head'), body = el('div', 'post-body');
@@ -362,6 +392,7 @@
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
     if (ng && ng.then) sheet.append(thenNow(ng));
+    if (post.spoilers) sheet.append(spoilerStop(post, body));
     if (post.ache) sheet.append(acheNote(post));
     if (ng) margins(ng, body);
     sheet.append(body);
