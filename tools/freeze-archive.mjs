@@ -310,7 +310,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
   frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
 }
-const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel']
+const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/contrary-garden', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel']
   .map(p => ({ loc: p, lastmod: gitDate((p === '/' ? 'index' : p.slice(1)) + '.html') }));
 // and the game rooms (drawn by games.js from assets/games.json, one address each): changed with their newest post or
 // their Compass reading (assets/compass/<key>.json)
