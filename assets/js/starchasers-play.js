@@ -630,6 +630,12 @@ function talk(root) {
     ['wonder', 'Wonder', 'Ask the stall keeper why the lanterns hum.', 'M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z'],
   ];
   const NAMES = { you: 'You', keeper: 'Stall keeper' };
+  const icon = d => {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'scv-ico');
+    for (const [k, v] of Object.entries({ d, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) path.setAttribute(k, v);
+    svg.append(path); return svg;
+  };
   let path = 'start', i = 0;
   const stage = el('div', { class: 'scv-stage' });
   const bg = el('img', { class: 'scv-bg', src: '/assets/img/starchasers/sonnet-canal-market.webp', srcset: '/assets/img/t/starchasers/sonnet-canal-market.webp 800w, /assets/img/t/1200/starchasers/sonnet-canal-market.webp 1200w, /assets/img/starchasers/sonnet-canal-market.webp 1400w', sizes: '(max-width: 640px) 100vw, 1070px', alt: 'A canal market on Sonnet at night: lantern-lit stalls, musicians on a stone bridge, boats of fruit and instruments on the water.', width: 1400, height: 788, loading: 'lazy', decoding: 'async' });
@@ -649,8 +655,7 @@ function talk(root) {
     if (line === 'choice') {
       box.hidden = true; choices.hidden = false;
       choices.replaceChildren(el('p', { class: 'scv-q' }, 'What does the crew do tonight?'), ...CHOICES.map(([id, label, txt, d]) => el('button', { type: 'button', class: 'scv-choice ' + id, onclick: () => { path = id; i = 0; show(); text.focus?.() } },
-        el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'scv-ico' }), el('b', {}, label), el('span', {}, txt))));
-      choices.querySelectorAll('svg').forEach((s, k) => { s.innerHTML = `<path d="${CHOICES[k][3]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` });
+        icon(d), el('b', {}, label), el('span', {}, txt))));
       choices.querySelector('button').focus({ preventScroll: true });
       return;
     }
