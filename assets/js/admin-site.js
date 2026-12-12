@@ -83,7 +83,7 @@
     row.append(field('Picture address', img), field('…or upload one (under 2 MB)', up));
     row2.append(field('Caption under the photo', cap), field('Small line on the back', kick), field('Link', href), field('Link text', linkText));
     box.append(on, row, field('What the picture shows (for screen readers)', alt), row2, field("Ache's note on the back", note),
-      el('p', 'sd-warn', 'Licensing: no Starchasers crew art and no old characters. The ship, the emblem and the Weary Reach maps are fine.'));
+      el('p', 'sd-warn', 'Licensing: no Starchasers crew art and no old characters. The ship, the emblem, the Weary Reach maps and the Sonnet backdrops are fine.'));
     return () => ({ home: { pick: { on: on.box.checked, img: img.value.trim(), alt: alt.value, cap: cap.value, kick: kick.value, note: note.value, href: href.value.trim(), linkText: linkText.value } } });
   });
 

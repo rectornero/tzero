@@ -21,7 +21,7 @@ const TAG_TZERO = 'ee35b6d4-c6dc-490a-83cd-4cd17980a6bc';
 // patterns only warn (a person still decides); anything on the takedown list is refused outright.
 const LICENSING = [
   [/contrary|cnq-|agata|\/caw\/(outfit|banner|token|door|ref)/i, 'looks like an old character picture (old characters are down until they are redrawn)'],
-  [/starchasers\/(?!(logo-emblem|title-key-art|weary-reach|cast-key-visual|cg-))/i, 'a Starchasers picture outside the cleared set (emblem, title key art, Weary Reach maps, the v3 cast key visual and chapter 1 CGs): check it is v3 art (LIC-042), never the old pack-derived crew'],
+  [/starchasers\/(?!(logo-emblem|title-key-art|weary-reach|sonnet-|cast-key-visual|cg-))/i, 'a Starchasers picture outside the cleared set (emblem, title key art, Weary Reach maps, Sonnet backdrops, the v3 cast key visual and chapter 1 CGs): check it is v3 art (LIC-042), never the old pack-derived crew'],
   [/crew|captain|aria|charlotte|matilda|wilhelm|zephir/i, 'the file name suggests Starchasers crew art, which is banned'],
 ];
 
