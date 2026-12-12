@@ -312,12 +312,28 @@
   }
 
   // A page: its title and blocks on the white sheet, nothing else
+  // "Edit article" for Nero only: the editor leaves a hint in this browser when he signs in (admin.js), and the button
+  // is drawn only after /api/auth/me confirms he is still signed in as owner. Readers have no hint and ask nothing.
+  // The editor opens any article from /admin#<slug>, old frozen ones included (first save imports them).
+  function editButton(head, post) {
+    let hinted = false; try { hinted = localStorage.getItem('tz-editor') === 'owner' } catch (e) {}
+    if (!hinted) return;
+    fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(me => {
+      if (!me || me.role !== 'owner') throw 0;
+      const a = el('a', 'post-edit', '✎ Edit ' + (post.kind === 'page' ? 'page' : 'article'));
+      a.href = '/admin#' + encodeURIComponent(post.slug || slug);
+      a.title = 'Open this in the editor (only you see this button)';
+      head.prepend(a);
+    }).catch(code => { if (code === 401 || code === 0) try { localStorage.removeItem('tz-editor') } catch (e) {} });
+  }
+
   function page(post, parts) {
     const sheet = el('div', 'post-sheet page-sheet'), head = el('div', 'post-head'), body = el('div', 'post-body');
     head.append(el('h1', '', post.title));
     if (post.excerpt) head.append(el('p', 'post-dek', post.excerpt));
     body.appendChild(RICOS.render(post.richContent, { title: post.title }));
     sheet.append(head, body); parts.push(sheet);
+    editButton(head, post);
     show(parts);
     art.removeAttribute('aria-busy');
   }
@@ -375,6 +391,7 @@
     meta.append(tag, el('span', '', WIX.date(post.firstPublishedDate)), by);
     if (post.minutesToRead) meta.append(el('span', '', post.minutesToRead + ' min read'));
     head.append(meta, el('h1', '', post.title));
+    editButton(head, post);
     const ng = post.ng || null;
     if (ng && ng.origTitle) head.append(el('p', 'ng-orig', 'First published as “' + ng.origTitle + '”'));
     if (ng && ng.stamp) head.append(stampLine(ng));

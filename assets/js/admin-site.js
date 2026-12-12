@@ -370,8 +370,9 @@
     $('gate').hidden = true; $('app').hidden = false; draw(); status('Looking around: nothing is saved');
   };
   fetch('/api/auth/me', { credentials: 'same-origin' }).then(async r => {
-    if (!r.ok) { const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'For Nero and the admins. Sign in with GitHub to open the desk.') }
+    if (!r.ok) { try { localStorage.removeItem('tz-editor') } catch (e) {} const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'For Nero and the admins. Sign in with GitHub to open the desk.') }
     me = await r.json();
+    try { me.role === 'owner' ? localStorage.setItem('tz-editor', 'owner') : localStorage.removeItem('tz-editor') } catch (e) {} // "Edit article" on article pages (post.js)
     if (me.role !== 'owner' && me.role !== 'admin') return gate('The site desk is for Nero and the admins.');
     document.body.classList.add('role-' + me.role);
     $('gate').hidden = true; $('app').hidden = false;
