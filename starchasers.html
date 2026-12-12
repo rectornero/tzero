@@ -25,8 +25,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tzero.live/starchasers">
 </head><body class="sc-page">
-<!-- Starchasers section. Copy and art updated 12 Dec 2026 from the game's own release notes (0.2.0 "Welcome to Sonnet", 0.2.1) and Sonnet backdrops (Starchasers art team).
-     Keep it spoiler-free: no boss names, ending, late twists or secret modes. Art is used as given; credit "Starchasers art team". -->
+<!-- Starchasers section. 12 Dec 2026 rebuilt as a game landing page (Nero): mock fight with team builder, dialogue scene,
+     crew showcase and character sheets (assets/js/starchasers-play.js, numbers from the game's tactics_data.gd).
+     Crew pictures: the game's approved v3 banner splashes (SC-305), record in assets/img/starchasers/crew/LICENSES.md.
+     Keep it spoiler-free: no boss names, ending, late twists or secret modes. Credit "Starchasers art team". -->
 <canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header><div class="wrap">
   <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
@@ -42,83 +44,76 @@
       <div class="kicker">A new Artache world · in development</div>
       <h1 class="sc-title"><small>Contrary Quest:</small><span>Starchasers</span><svg class="h1-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></h1>
       <p class="sub">A cosy space-fantasy gacha RPG where the crew of the starship <em>Contrary</em> sets out to break the gacha itself, one boss at a time.</p>
-      <ul class="sc-chips" aria-label="At a glance"><li>Pixel art</li><li>Made in Godot</li><li>Android + PC</li></ul>
-      <p class="sc-links"><a class="btn" href="#next">What's coming <span>→</span></a> <a class="btn ghost" href="#sonnet">See Sonnet</a></p>
+      <ul class="sc-chips" aria-label="At a glance"><li>Grid tactics</li><li>Pixel art · Godot</li><li>Android + PC</li></ul>
+      <p class="sc-links"><a class="btn" href="#fight">Play a fight <span aria-hidden="true">→</span></a> <a class="btn ghost" href="#talk">Talk to the crew</a> <a class="btn ghost" href="#crew">Meet the crew</a></p>
     </div>
     <figure class="sc-key" data-say="cover">
       <img src="/assets/img/starchasers/cast-key-visual.webp" srcset="/assets/img/t/starchasers/cast-key-visual.webp 800w, /assets/img/starchasers/cast-key-visual.webp 1600w" sizes="(max-width: 640px) 340px, 544px" width="1600" height="900" alt="The crew of the starship Contrary on deck under a purple starry sky: the captain lounging at the ship's wheel, a reader with a book, a girl in a beret hugging her knees, a girl with a flower basket waving, and a hooded scholar reading by the rail." fetchpriority="high">
-      <figcaption>The crew of the <em>Contrary</em>, new art for the new cast</figcaption>
+      <figcaption>Key art: the crew of the <em>Contrary</em></figcaption>
     </figure>
   </div>
 </div>
 
 <div class="shore sc-shore"><div class="wrap">
 
-  <section id="pitch">
-    <h2>The pitch <small>sincere first</small></h2>
-    <blockquote class="sc-quote" data-say="motto"><b>“Lazy geniuses, a warm ship, and a galaxy full of questions.”</b></blockquote>
-    <div class="sc-hook tilt" data-say="loop">
-      <!-- 29 Nov 2026 (Nero: no code-drawn pictures): the drawn capsule machine is gone; slot for a GPT picture -->
+  <nav class="sc-jump" aria-label="On this page">
+    <a href="#fight"><b>01</b>Fight</a><a href="#talk"><b>02</b>Talk</a><a href="#crew"><b>03</b>Crew</a><a href="#sheets"><b>04</b>Sheets</a><a href="#sonnet"><b>05</b>Sonnet</a><a href="#status"><b>06</b>Follow</a>
+  </nav>
+
+  <section id="pitch" class="sc-pitch">
+    <div class="sc-hook" data-say="loop">
       <figure class="sc-machine gpt-filled" data-slot="sc-hook-machine" style="--slot-ratio:4/5;margin:0"><img src="/assets/img/pages/sc-hook-machine.webp" alt="A capsule machine cracking open at night, capsules spilling out" width="800" height="1000" loading="lazy" decoding="async"></figure>
       <div>
         <span class="tag">The hook</span>
-        <h3>Each boss the crew befriends permanently breaks one gacha mechanic, for every player.</h3>
-        <p>One boss at a time, the crew sets out to break the gacha itself.</p>
+        <h2>Each boss the crew befriends permanently breaks one gacha mechanic, for every player.</h2>
+        <ul class="sc-promises">
+          <li data-say="save"><b>Nothing paid is random</b></li>
+          <li data-say="save"><b>Odds are always shown</b></li>
+          <li data-say="studio"><b>The shop is a secret world</b><span>You unlock it through quests rather than a checkout.</span></li>
+        </ul>
       </div>
     </div>
-    <ul class="grid sc-promises">
-      <li data-say="save"><b>Nothing paid is random</b></li>
-      <li data-say="save"><b>Odds are always shown</b></li>
-      <li data-say="studio"><b>The shop is a secret world</b><span>You unlock it through quests rather than a checkout.</span></li>
+  </section>
+
+  <section id="fight" class="sc-sec">
+    <header class="sc-head"><span class="tag">01 · Play it here</span><h2>Grid tactics, in phases</h2>
+      <p class="sc-lead">Pick a team of four, then take the grid. Every foe shows its <b>intent</b> before it moves, so you always know who it is going for. Your whole team acts in <b>your phase</b>, in any order, and each move happens the moment you play it.</p></header>
+    <div id="fight-app" class="scp"><noscript><p class="sc-lead">The playable fight needs JavaScript.</p></noscript></div>
+    <ul class="sc-howto" aria-label="How the mock fight works">
+      <li><b>Select</b> a friend: blue tiles show where they can walk.</li>
+      <li><b>Play a card:</b> two skills and an ultimate that fills as you fight.</li>
+      <li><b>Read the intents:</b> step out of reach and a foe's swing finds nobody.</li>
     </ul>
   </section>
 
-  <section id="crew">
-    <h2>The crew <small>nine, all playable</small></h2>
-    <p class="sc-lead">Diligent geniuses who are secretly lazy in a genius way, with Nero as the captain. Every one of them was redrawn from scratch for Starchasers: <a href="/post/starchasers-studio-notes-our-cast">why we redrew the whole crew</a>.</p>
-    <figure class="sc-cg sc-cg-wide" data-say="trip">
-      <img src="/assets/img/starchasers/sonnet-canal-market.webp" srcset="/assets/img/t/starchasers/sonnet-canal-market.webp 800w, /assets/img/t/1200/starchasers/sonnet-canal-market.webp 1200w, /assets/img/starchasers/sonnet-canal-market.webp 1400w" sizes="(max-width: 640px) 342px, 1070px" width="1400" height="788" alt="A canal market on Sonnet at night: lantern-lit stalls, musicians playing on a stone bridge, boats of fruit and instruments on the water." loading="lazy" decoding="async">
-      <figcaption><span class="tag">Chapter 1</span><b>Welcome to Sonnet</b><span>A musical planet of canals, gardens and concert halls, where the crew's story now begins.</span></figcaption>
-    </figure>
-    <div class="sc-cgs">
-      <figure class="sc-cg" data-say="banner">
-        <img src="/assets/img/starchasers/cg-pull-day.webp" srcset="/assets/img/t/starchasers/cg-pull-day.webp 800w, /assets/img/starchasers/cg-pull-day.webp 1400w" sizes="(max-width: 640px) 342px, 524px" width="1400" height="785" alt="A packed hall under a glowing summoning fountain; a girl with a flower basket cheers from the stage while the crew watches from red velvet seats." loading="lazy" decoding="async">
-        <figcaption><b>Pull day</b><span>The whole ship turns up to watch. Not everyone is impressed.</span></figcaption>
-      </figure>
-      <figure class="sc-cg" data-say="recharge">
-        <img src="/assets/img/starchasers/cg-double-shift.webp" srcset="/assets/img/t/starchasers/cg-double-shift.webp 800w, /assets/img/starchasers/cg-double-shift.webp 1400w" sizes="(max-width: 640px) 342px, 524px" width="1400" height="785" alt="Two halves of one picture: on the left the girl with the flower basket performs for a crowd, on the right she sleeps at a desk piled with papers and a cold cup of tea." loading="lazy" decoding="async">
-        <figcaption><b>Double shift</b><span>Bright on stage, asleep on the paperwork after.</span></figcaption>
-      </figure>
-    </div>
+  <section id="talk" class="sc-sec">
+    <header class="sc-head"><span class="tag">02 · Story scenes</span><h2>Talk, then choose</h2>
+      <p class="sc-lead">Scenes play over painted places, with the crew's faces by their lines. At <b>choice points</b> you answer with <b>Warmth</b>, <b>Resolve</b> or <b>Wonder</b>, and the crew remembers. This little scene was written for the page; the game's story stays a surprise.</p></header>
+    <div id="talk-app" class="scv"><noscript><p class="sc-lead">The dialogue scene needs JavaScript.</p></noscript></div>
   </section>
 
-  <section id="next">
-    <h2>In the latest build <small><span class="dot"></span>0.2.1, in testing</small></h2>
-    <p class="sc-lead">Starchasers started over in late November with a clean build: <b>0.2.0, "Welcome to Sonnet"</b>, then <b>0.2.1</b> with fixes from a full playtest. The next version is in the works.</p>
-    <div class="grid sc-features">
-      <div class="card tilt sc-feat sc-two" data-say="story"><span class="tag">Story</span><h3>Chapter 1 on Sonnet</h3><p>A new game opens on Sonnet, the musical planet. Walk the Station with its library and shop, the city of Chestra, the harbour, a grand liner and its ballroom, and the concert hall, with townsfolk to talk to and little critters about.</p></div>
-      <div class="card tilt sc-feat sc-two" data-say="loop"><span class="tag">Time</span><h3>Three Days</h3><p>Your time on Sonnet comes in slots. You spend them by walking where you want to be, so each day is a small choice about who and what comes first.</p></div>
-      <div class="card tilt sc-feat sc-wide sc-two" data-say="devlog"><span class="tag">Battle</span><h3>Grid tactics, then Grid-Break</h3><p>Grid tactics at the core, plus Grid-Break, our signature: when the gauge fills, the grid vanishes and the team fights in real time.</p>
-        <div class="sc-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="card tilt sc-feat" data-say="story"><span class="tag">Dialogue</span><h3>A new look for talking</h3><p>Speech bubbles on the maps, standing figures in illustrated scenes, and a framed box over full story pictures.</p></div>
-      <div class="card tilt sc-feat" data-say="banner"><span class="tag">Crew</span><h3>The new cast</h3><p>Every crew picture in the game is the redesign, drawn for Starchasers alone.</p></div>
-      <div class="card tilt sc-feat sc-two" data-say="loop"><span class="tag">Still aboard</span><h3>Modes from before</h3><p>The Starchase roguelite (20 to 30 minute runs where your power-ups are broken gacha mechanics), the summer event Halcyon Days, the Story Pass and the Forge Planets, which open as Sonnet goes on.</p></div>
-      <div class="card tilt sc-feat sc-two" data-say="studio"><span class="tag">Menus</span><h3>Phone-first and readable</h3><p>Big labelled buttons, in-game mail, and text that now stays inside its frames on every screen.</p></div>
-    </div>
+  <section id="crew" class="sc-sec">
+    <header class="sc-head"><span class="tag">03 · The crew</span><h2>Lazy geniuses, warm ship</h2>
+      <p class="sc-lead">Diligent geniuses who are secretly lazy in a genius way. Every one was redrawn from scratch for Starchasers: <a href="/post/starchasers-studio-notes-our-cast">why we redrew the whole crew</a>.</p></header>
+    <div id="crew-app" class="scs"><noscript><p class="sc-lead">Nero, Charlotte, Aria, Mara, Laura and Zephir.</p></noscript></div>
   </section>
 
-  <section id="sonnet">
-    <h2>First stop: Sonnet <small>chapter 1</small></h2>
+  <section id="sheets" class="sc-sec">
+    <header class="sc-head"><span class="tag">04 · Data</span><h2>Character sheets</h2>
+      <p class="sc-lead">Stats run from 1 to 100 on the sheet. In a fight they become small numbers, so every point of growth that crosses a line shows on the grid.</p></header>
+    <div id="sheets-app" class="sch"><noscript><p class="sc-lead">The character sheets need JavaScript.</p></noscript></div>
+  </section>
+
+  <section id="sonnet" class="sc-sec">
+    <header class="sc-head"><span class="tag">05 · Chapter 1</span><h2>First stop: Sonnet</h2>
+      <p class="sc-lead">A musical planet of canals, gardens and concert halls. In the latest build (<b>0.2.1</b>, in testing) a new game opens here, with three days to spend walking where you want to be.</p></header>
     <div class="sc-reach">
-      <figure class="tilt" data-say="trip"><img src="/assets/img/starchasers/sonnet-gardens.webp" srcset="/assets/img/t/starchasers/sonnet-gardens.webp 800w, /assets/img/t/1200/starchasers/sonnet-gardens.webp 1200w, /assets/img/starchasers/sonnet-gardens.webp 1400w" sizes="(max-width: 640px) 159px, 522px" width="1400" height="788" alt="The Lemon Gardens on Sonnet: white arbours of lemon trees and jasmine, stepping stones across a pool, a glass palace on the hill." loading="lazy" decoding="async"><figcaption>The gardens</figcaption></figure>
-      <figure class="tilt" data-say="trip"><img src="/assets/img/starchasers/sonnet-harbour.webp" srcset="/assets/img/t/starchasers/sonnet-harbour.webp 800w, /assets/img/t/1200/starchasers/sonnet-harbour.webp 1200w, /assets/img/starchasers/sonnet-harbour.webp 1400w" sizes="(max-width: 640px) 159px, 522px" width="1400" height="788" alt="Sonnet harbour by day: a white liner moored at a stone quay, a girl in a white dress by the water, gulls and cranes." loading="lazy" decoding="async"><figcaption>The harbour</figcaption></figure>
-      <figure class="tilt" data-say="trip"><img src="/assets/img/starchasers/sonnet-concert-hall.webp" srcset="/assets/img/t/starchasers/sonnet-concert-hall.webp 800w, /assets/img/t/1200/starchasers/sonnet-concert-hall.webp 1200w, /assets/img/starchasers/sonnet-concert-hall.webp 1400w" sizes="(max-width: 640px) 159px, 522px" width="1400" height="788" alt="An empty concert hall lit gold: rows of blue velvet seats, a pipe organ behind the stage, banners with treble clefs." loading="lazy" decoding="async"><figcaption>The concert hall</figcaption></figure>
-      <figure class="tilt" data-say="trip"><img src="/assets/img/starchasers/sonnet-liner-deck.webp" srcset="/assets/img/t/starchasers/sonnet-liner-deck.webp 800w, /assets/img/t/1200/starchasers/sonnet-liner-deck.webp 1200w, /assets/img/starchasers/sonnet-liner-deck.webp 1400w" sizes="(max-width: 640px) 159px, 522px" width="1400" height="788" alt="The deck of a grand liner at night: lanterns, deck chairs and lemon trees, the moon over a calm sea, dancers behind the ballroom windows." loading="lazy" decoding="async"><figcaption>On the liner</figcaption></figure>
-      <figure class="tilt sc-reach-wide" data-say="trip"><img src="/assets/img/starchasers/sonnet-ocean.webp" srcset="/assets/img/t/starchasers/sonnet-ocean.webp 800w, /assets/img/t/1200/starchasers/sonnet-ocean.webp 1200w, /assets/img/starchasers/sonnet-ocean.webp 1400w" sizes="(max-width: 640px) 340px, 1066px" width="1400" height="788" alt="A grand liner sailing a river of light along the edge of a sea that falls away in waterfalls into a starry sky, a golden city on the horizon." loading="lazy" decoding="async"><figcaption>Where the sea falls into the stars</figcaption></figure>
+      <figure data-say="trip"><img src="/assets/img/starchasers/sonnet-gardens.webp" srcset="/assets/img/t/starchasers/sonnet-gardens.webp 800w, /assets/img/t/1200/starchasers/sonnet-gardens.webp 1200w, /assets/img/starchasers/sonnet-gardens.webp 1400w" sizes="(max-width: 640px) 342px, 522px" width="1400" height="788" alt="The Lemon Gardens on Sonnet: white arbours of lemon trees and jasmine, stepping stones across a pool, a glass palace on the hill." loading="lazy" decoding="async"><figcaption>The gardens</figcaption></figure>
+      <figure data-say="trip"><img src="/assets/img/starchasers/sonnet-harbour.webp" srcset="/assets/img/t/starchasers/sonnet-harbour.webp 800w, /assets/img/t/1200/starchasers/sonnet-harbour.webp 1200w, /assets/img/starchasers/sonnet-harbour.webp 1400w" sizes="(max-width: 640px) 342px, 522px" width="1400" height="788" alt="Sonnet harbour by day: a white liner moored at a stone quay, a girl in a white dress by the water, gulls and cranes." loading="lazy" decoding="async"><figcaption>The harbour</figcaption></figure>
+      <figure data-say="trip"><img src="/assets/img/starchasers/sonnet-concert-hall.webp" srcset="/assets/img/t/starchasers/sonnet-concert-hall.webp 800w, /assets/img/t/1200/starchasers/sonnet-concert-hall.webp 1200w, /assets/img/starchasers/sonnet-concert-hall.webp 1400w" sizes="(max-width: 640px) 342px, 522px" width="1400" height="788" alt="An empty concert hall lit gold: rows of blue velvet seats, a pipe organ behind the stage, banners with treble clefs." loading="lazy" decoding="async"><figcaption>The concert hall</figcaption></figure>
+      <figure data-say="trip"><img src="/assets/img/starchasers/sonnet-liner-deck.webp" srcset="/assets/img/t/starchasers/sonnet-liner-deck.webp 800w, /assets/img/t/1200/starchasers/sonnet-liner-deck.webp 1200w, /assets/img/starchasers/sonnet-liner-deck.webp 1400w" sizes="(max-width: 640px) 342px, 522px" width="1400" height="788" alt="The deck of a grand liner at night: lanterns, deck chairs and lemon trees, the moon over a calm sea, dancers behind the ballroom windows." loading="lazy" decoding="async"><figcaption>On the liner</figcaption></figure>
     </div>
-    <p class="note">Pictures of Sonnet from the game itself, painted for its places.</p>
   </section>
-
 
   <section id="status">
     <div class="sc-status" data-say="studio">
@@ -126,7 +121,7 @@
       <div>
         <span class="tag">Status</span>
         <h3>In development.</h3>
-        <p>Free start, then each boss arrives as a story chapter. Release date to be announced.</p>
+        <p>Free start, then each boss arrives as a story chapter. Release date to be announced. The fight, scene and sheets above are mock-ups made for this page from the game's own numbers.</p>
       </div>
       <div class="follow-links">
         <a class="btn" href="#letters">Get a letter when the next devlog lands <span>→</span></a>
@@ -147,8 +142,5 @@
 <script src="/assets/js/worlds.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>
 <script src="/assets/js/scene.js" defer></script>
-<script>/* The gacha machine on "The hook" cracks once it scrolls into view */
-addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('.sc-hook');if(!el)return;if(!window.IntersectionObserver){el.classList.add('broken');return}new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){el.classList.add('broken');o.disconnect()}},{threshold:.6}).observe(el)});
-/* Crew cards: tap to switch between "at home on the ship" and "out exploring" */
-document.querySelectorAll('.sc-member button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')));</script>
+<script src="/assets/js/starchasers-play.js" defer></script>
 </body></html>
