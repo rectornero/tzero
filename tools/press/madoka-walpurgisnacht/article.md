@@ -38,13 +38,25 @@ Madoka has always spoken in shocks. For a mind that predicts well, a shock is th
 
 The Spanish site Espinof reached a similar verdict from another direction: the best-looking film of the saga, but a weak plot, new girls and a villain brought in hastily, lore forced in. Its line is that this should have been an anime season. Espinof disliked the ending too. Nero doesn't, and that's where they part.
 
+::space
+
+## What the eye gets
+
+Talking the film over again on 12 December, Nero added the screen itself to the list. The film is the best-looking of the saga, and it still left him wanting:
+
+- **Reused animation.** A lot of the movement felt recycled to him, scenes he had the sense of having already watched.
+- **Homura's attacks.** Her attack patterns felt unoriginal: plain solid shapes, strange to look at and never engaging. **They didn't feel like hers.** For a character defined by how she fights, that cut deep.
+- **Witch Sayaka.** Her witch form comes back, and for Nero it added little. It didn't interest him.
+
 ::youtube https://www.youtube.com/watch?v=cFhiaRoBCZE Teaser 2, "SIDE Homura", from Aniplex's YouTube channel.
 
 ::space
 
 ## Homura gives up, and wins anyway
 
-Halfway through, Homura abandons her mission for no reason, and the support of the others turns her around in a moment. It is lovely that they believe in her. It also contradicts her: **Nero loved Homura because she fought alone.**
+Halfway through, Homura abandons her mission for no reason, and the support of the others turns her around in a moment. It is lovely that they believe in her, and Nero likes that her friends hold her up at the end: **it feels like hope**, and he thinks that's what the makers wanted. It also contradicts her: **Nero loved Homura because she fought alone.**
+
+It doesn't help that the road there is thin. Nero didn't like the build-up, and **a weak build-up makes a weaker climax**: when the big fight arrives, it hasn't been earned.
 
 Then she is defeated, and she wins anyway. Not through anything she does: through the power she already had and her old bond with Madoka. Madoka, in turn, gives up being Madokami (the godlike Law of Cycles she became at the end of the TV series) without the film building towards it. The weight of her choice in episode 12 is cancelled in a scene.
 
@@ -66,6 +78,8 @@ Both of them lose the colour that defined them for themselves. **They die as sym
 
 ## Why it is still the best ending
 
+There is one twist Nero did enjoy: the reveal that Walpurgisnacht, the great witch the saga is named after, was once a magical girl called **Marguerite**, before she became a witch. He found it genuinely interesting. As he sees her, this witch wanted the Incubators to reach their goal, because **that was her way of being useful**. It clashes with Madoka's whole idea of how things should go, and that clash is what makes her worth thinking about. It just doesn't change how he sees the film as a whole.
+
 Nero hoped Homura would get what she wanted. He didn't think the saga would allow it: in Madoka, every wish has a price. **It allowed it.** That was the one moment his prediction broke, and it felt like relief.
 
 The ending is a synthesis of the two before it: the series' ending, where Madoka gives herself up for every magical girl, and *Rebellion*'s, where Homura takes her back. It fits them together beautifully. But Nero calls it **an artificial elegance, not one from the heart**: a puzzle solved, not an urgency. Our guess is that's what happens when an ending is written to make pieces fit that someone else had already decided.
@@ -75,7 +89,7 @@ The ending is a synthesis of the two before it: the series' ending, where Madoka
 /assets/img/posts/madoka-walpurgisnacht/visual-homura.webp | Key visual: Homura walking out of fire and burning feathers
 :::
 
-Even so, for Nero a better-built ending wouldn't have saved it. **With weak characters and sterile conversations, the journey stays dead**, whatever waits at the end of it. What the film loses is not a twist. It is the people.
+Even so, for Nero a better-built ending wouldn't have saved it. **With weak characters and sterile conversations, the journey stays dead**, whatever waits at the end of it. What the film loses is not a twist. It is the people. In the end, for Nero, **Madoka and Homura weren't really that important in their own film.**
 
 ::space
 
@@ -108,4 +122,4 @@ Walpurgisnacht: Rising ends with Homura and Madoka living as ordinary girls. How
 
 ===
 
-*Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, from a conversation with Nero on 11 December 2026 (in Italian); his words are quoted in translation. Key visuals and character art: ©Magica Quartet/Aniplex, Madoka Project, from the film's official site, shown for criticism and review. Trailers play from Aniplex's official YouTube channel.*
+*Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, from conversations with Nero on 11 and 12 December 2026 (in Italian); his words are quoted in translation. Key visuals and character art: ©Magica Quartet/Aniplex, Madoka Project, from the film's official site, shown for criticism and review. Trailers play from Aniplex's official YouTube channel.*

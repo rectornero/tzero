@@ -26,7 +26,7 @@ for (const n of nodes) if (n.type === 'IMAGE' && /poster\.webp$/.test(n.imageDat
 const words = md.replace(/<<SCENE:\w+>>/g, '').split(/\s+/).length;
 const post = {
   id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: DATE,
-  categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)),
+  categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, spoilers: { work: 'Suzume', note: 'It talks about the whole film: Daijin’s fate, the last scene and the final words, ending included. If you haven’t seen it yet, we’d love you to see it first, then come back.' }, minutesToRead: Math.max(1, Math.round(words / 230)),
   media: { wixMedia: { image: { url: '/assets/img/posts/suzume/poster.webp', width: 265, height: 375, altText: 'Suzume theatrical poster' } }, displayed: true, custom: true },
   seoData: { tags: [{ type: 'title', children: 'Suzume closes every door: an essay on grief and substitution | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },
   richContent: { nodes }, ...(ache ? { ache } : {}),

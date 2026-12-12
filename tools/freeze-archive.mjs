@@ -26,7 +26,7 @@ import { JSDOM } from 'jsdom';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LIVE = new Set(['986847d2-3b96-464b-8b8b-338e07845d9c', 'de8055a9-ce06-426e-a47f-d860d026981f']); // Devlog, Studio
-const KEEP = ['own', 'live', 'ache', 'ng', 'world', 'id', 'title', 'excerpt', 'firstPublishedDate', 'lastPublishedDate', 'url', 'slug', 'categoryIds', 'tagIds', 'memberId', 'authorName', 'authorSlug', 'minutesToRead', 'media', 'richContent'];
+const KEEP = ['own', 'live', 'ache', 'spoilers', 'ng', 'world', 'id', 'title', 'excerpt', 'firstPublishedDate', 'lastPublishedDate', 'url', 'slug', 'categoryIds', 'tagIds', 'memberId', 'authorName', 'authorSlug', 'minutesToRead', 'media', 'richContent'];
 const SITE = 'https://tzero.live';
 
 const args = process.argv.slice(2);
