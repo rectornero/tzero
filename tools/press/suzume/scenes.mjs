@@ -39,7 +39,7 @@ dl{margin:12px 0 0;display:grid;grid-template-columns:132px 1fr;gap:6px 10px;fon
 dt{font-weight:700;color:var(--navy)}dd{margin:0}
 .rule{margin-top:12px;padding:8px 10px;border-left:3px solid var(--red);background:#fff;font-size:14px}
 @media (max-width:420px){dl{grid-template-columns:1fr}dd{margin-bottom:6px}}`;
-  const body = `<h3>The keystone ledger</h3><p class="sub">Three candidates, one rule nobody questions. Tap a name.</p>
+  const body = `<h3>The keystone ledger</h3><p class="sub">Three keystones, three endings. Tap a name.</p>
 <div class="g">${rows.map((r, i) => `<button class="g-${r.tone}" data-i="${i}" aria-pressed="false">${esc(r.who)}<small>${esc(r.tag)}</small></button>`).join('')}</div>
 <dl id="d" aria-live="polite"><dt>The rule</dt><dd id="a"></dd><dt>What Suzume does</dt><dd id="b"></dd><dt>How the film frames it</dt><dd id="c"></dd></dl>
 <p class="rule">Same rule, different answers. <b>The difference is how much she loves each of them.</b></p>`;
@@ -66,8 +66,8 @@ li b{color:var(--navy)}li span{font-size:14px}
 .k li{background:#eef7f1}.k li b{color:#17573a}
 .cap{margin:10px 0 0;font-size:13px;color:var(--mute)}
 @media (max-width:420px){li{grid-template-columns:1fr;gap:2px}}`;
-  const body = `<h3>Two ways to say goodbye</h3><p class="sub">The same four bonds, read through two models of grief. Switch the lens.</p>
-<div class="sw" role="group" aria-label="Choose a lens"><button id="f" aria-pressed="true">The film's closure · Freud, 1917</button><button id="k" aria-pressed="false">Continuing bonds · 1996</button></div>
+  const body = `<h3>Two ways to say goodbye</h3><p class="sub">The same four bonds, the way the film ends them and the way Nero would keep them. Switch the lens.</p>
+<div class="sw" role="group" aria-label="Choose a lens"><button id="f" aria-pressed="true">Letting go · Freud, 1917</button><button id="k" aria-pressed="false">Continuing bonds · 1996</button></div>
 <ul id="l" aria-live="polite"></ul><p class="cap" id="cap"></p>`;
   const js = `const B=${JSON.stringify(bonds)},l=document.getElementById('l'),cap=document.getElementById('cap'),f=document.getElementById('f'),k=document.getElementById('k');
 const CAP={f:'Mourning as withdrawal: take the love back, so it is free for someone new.',k:'The bond is not cut. It changes, stays active, and keeping it is healthy.'};
