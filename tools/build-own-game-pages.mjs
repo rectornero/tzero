@@ -31,10 +31,10 @@ const img = (p, alt, sizes, o = {}) => !p ? '' : `<img${o.cls ? ` class="${o.cls
 const fig = (p, alt, cap, sizes) => !p ? '' : `<figure>${img(p, alt, sizes)}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 
 const VALUES = `<ul class="jj-values">
-<li><a href="/conduct#no-chance">Free parody gachas, with the odds printed</a></li>
-<li><a href="/conduct#no-chance">No money on chance</a></li>
-<li><a href="/conduct#no-timers">No timers and no streaks</a></li>
-<li><a href="/conduct#unchain">An "Unchain time" button next to every date</a></li>
+<li>Free parody gachas, with the odds printed</li>
+<li>No money on chance</li>
+<li>No timers and no streaks</li>
+<li>An "Unchain time" button next to every date</li>
 </ul>`;
 const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>With AI. For People.</b> <a href="/studio">Artache Creative Studio</a></p>`;
 

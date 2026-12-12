@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/img/star.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,400;1,400&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/games.css">
+<link rel="stylesheet" href="/assets/css/atlas.css">
+<link rel="stylesheet" href="/assets/css/worlds.css">
+<link rel="stylesheet" href="/assets/css/compact.css">
+<title>Atlas of inspirations | TZERØ</title>
+<meta name="description" content="The Atlas of inspirations: the game studios TZERØ learns from, what inspires us in each, and the next step we would love to take with them.">
+<link rel="canonical" href="https://tzero.live/atlas">
+<meta property="og:site_name" content="TZERØ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atlas of inspirations | TZERØ">
+<meta property="og:description" content="The Atlas of inspirations: the game studios TZERØ learns from, what inspires us in each, and the next step we would love to take with them.">
+<meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The TZERØ logo, The Videogame Journal, over art from our own games">
+<meta name="twitter:card" content="summary_large_image">
+</head><body class="reading games-page atlas-page">
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/games">Games</a><a href="/posts">Articles</a><a href="/channel">Channel</a><a href="/story">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+</div></header>
+<div class="sea post-sea" aria-hidden="true"><div class="sunball"></div><canvas id="waves"></canvas></div>
+<main class="wrap at-map">
+  <div class="at-head">
+    <p class="kicker">TZERØ · Atlas</p>
+    <h1>Atlas of inspirations</h1>
+    <p class="sub">The studios we learn from, and the step we&#x27;d love to take with each of them. No rules here: just what moved us, and where we&#x27;d like to go next, together.</p>
+  </div>
+  <section class="at-place" id="hoyoverse" style="--i:1">
+    <div class="at-pics n3" aria-hidden="true"><img src="/assets/img/games/press/genshin-impact.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/honkai-star-rail.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/zenless-zone-zero.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 01</p>
+      <h2>HoYoverse</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Dragonspine at Christmas, with music that fit the season. Elemental reactions found with a team that wasn&#x27;t even good. Star Rail&#x27;s journeys, and Zenless Zone Zero&#x27;s style, music, full reruns and free S-Ranks. Few studios build worlds you want to come home to like this.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Worlds this big could carry a collection that grows with the player&#x27;s own pace. We&#x27;d love to explore that with them.</p>
+      <ul class="at-games" aria-label="Games by HoYoverse"><li><a href="/games/genshin-impact">Genshin Impact</a></li><li><a href="/games/honkai-star-rail">Honkai: Star Rail</a></li><li><a href="/games/zenless-zone-zero">Zenless Zone Zero</a></li><li><a href="/games/petit-planet">Petit Planet</a></li><li><a href="/games/nexus-anima">Honkai: Nexus Anima</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="kuro" style="--i:2">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/wuthering-waves.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 02</p>
+      <h2>Kuro Games</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Combat that is, and was from day one, excellent, and a studio that listened fast in its first patches.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Meeting a character in play before choosing them. We&#x27;d love to build that kind of first meeting together.</p>
+      <ul class="at-games" aria-label="Games by Kuro Games"><li><a href="/games/wuthering-waves">Wuthering Waves</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="hotta" style="--i:3">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/neverness-to-everness.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 03</p>
+      <h2>Hotta Studio</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">A free S-Rank of your choice for everyone in 1.2. Choice instead of luck, in a city-life open world with its own ideas.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Selectors for everyone, all the time. We&#x27;d love to share notes on where choice can go next.</p>
+      <ul class="at-games" aria-label="Games by Hotta Studio"><li><a href="/games/neverness-to-everness">Neverness to Everness</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="xd" style="--i:4">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/sword-of-convallaria.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 04</p>
+      <h2>XD</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Tactics, a Sakimoto soundtrack, characters with real depth, and a painter&#x27;s eye on every map.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">A shop as clear as its grid. We&#x27;d love to design one side by side.</p>
+      <ul class="at-games" aria-label="Games by XD"><li><a href="/games/sword-of-convallaria">Sword of Convallaria</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="yostar" style="--i:5">
+    <div class="at-pics n2" aria-hidden="true"><img src="/assets/img/games/press/aether-gazer.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/stella-sora.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 05</p>
+      <h2>Yostar</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Aether Gazer&#x27;s anniversaries full of gifts and free S-Ranks for those who kept up, where some of Nero&#x27;s first guides began. Stella Sora&#x27;s bright short runs.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Generosity that keeps its pace with the player. We&#x27;d love to try that together.</p>
+      <ul class="at-games" aria-label="Games by Yostar"><li><a href="/games/aether-gazer">Aether Gazer</a></li><li><a href="/games/stella-sora">Stella Sora</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="neocraft" style="--i:6">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/ash-echoes.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 06</p>
+      <h2>Neocraft</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Some of the deepest systems we&#x27;ve written about, and a community that worked them out together.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Value that&#x27;s still there on the days you don&#x27;t show up. A good thing to build together.</p>
+      <ul class="at-games" aria-label="Games by Neocraft"><li><a href="/games/ash-echoes">Ash Echoes</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="sunborn" style="--i:7">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/girls-frontline-2.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 07</p>
+      <h2>Sunborn</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Tactics on a grid with presentation that makes every turn feel like a scene.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">One clear door to every weapon. We&#x27;d love to sketch it with them.</p>
+      <ul class="at-games" aria-label="Games by Sunborn"><li><a href="/games/girls-frontline-2">Girls&#x27; Frontline 2: Exilium</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="pokemon" style="--i:8">
+    <div class="at-pics n3" aria-hidden="true"><img src="/assets/img/games/press/pokemon-tcg-pocket.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/pokemon-tcg-live.webp" alt="" loading="lazy" decoding="async" style="object-position:15% 50%"><img src="/assets/img/games/press/pokemon-champions.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 08</p>
+      <h2>The Pokémon Company, Game Freak and Creatures</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Opening packs with a child&#x27;s eyes again, a Caterpie that wouldn&#x27;t evolve, cards earned in play in TCG Live, and battles you can build a whole season around.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">The thrill of opening, and the deck you dream of. We&#x27;d love to see both live in the same game, with everyone.</p>
+      <ul class="at-games" aria-label="Games by The Pokémon Company, Game Freak and Creatures"><li><a href="/games/pokemon-tcg-pocket">Pokémon TCG Pocket</a></li><li><a href="/games/pokemon-tcg-live">Pokémon TCG Live</a></li><li><a href="/games/pokemon-champions">Pokémon Champions</a></li><li><a href="/games/pokemon-violet">Pokémon Violet</a></li><li><a href="/games/pokemon-legends-z-a">Pokémon Legends: Z-A</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="capcom" style="--i:9">
+    <div class="at-pics n2" aria-hidden="true"><img src="/assets/img/games/press/monster-hunter-world.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/monster-hunter-rise.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 09</p>
+      <h2>Capcom</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Hunting together: big monsters, bigger weapons, friends on call. You buy it once and play at your own pace.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Shared hunts across games and friends. A dream for another day, and we&#x27;d love to dream it with them.</p>
+      <ul class="at-games" aria-label="Games by Capcom"><li><a href="/games/monster-hunter-world">Monster Hunter: World</a></li><li><a href="/games/monster-hunter-rise">Monster Hunter Rise</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="crema" style="--i:10">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/temtem.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 10</p>
+      <h2>Crema</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">An online creature catcher with one price, all in.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Creature collecting for everyone, online and fair. We&#x27;d love to swap notes.</p>
+      <ul class="at-games" aria-label="Games by Crema"><li><a href="/games/temtem">Temtem</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="bushiroad" style="--i:11">
+    <div class="at-pics n3" aria-hidden="true"><img src="/assets/img/games/press/vanguard-dear-days.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/bang-dream-our-notes.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/bang-dream-girls-band-party.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 11</p>
+      <h2>Bushiroad</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Card games and bands that grew whole communities. Vanguard Dear Days made us ask what a card game simulator should cost, and BanG Dream! keeps its bands playing.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">A digital card game that is generous and sustainable at once. We believe it can be done, together.</p>
+      <ul class="at-games" aria-label="Games by Bushiroad"><li><a href="/games/vanguard-dear-days">Cardfight!! Vanguard Dear Days</a></li><li><a href="/games/bang-dream-our-notes">BanG Dream! Our Notes</a></li><li><a href="/games/bang-dream-girls-band-party">BanG Dream! Girls Band Party!</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="atlus" style="--i:12">
+    <div class="at-pics n3" aria-hidden="true"><img src="/assets/img/games/press/persona-5.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/persona-3-reload.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/metaphor-refantazio.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 12</p>
+      <h2>Atlus</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Tokyo, identity and the calendar: Persona 5 is where the journal began, in 2017.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Stories that hold a whole year of someone&#x27;s life. We&#x27;d love to write one in the same spirit.</p>
+      <ul class="at-games" aria-label="Games by Atlus"><li><a href="/games/persona-5">Persona 5</a></li><li><a href="/games/persona-3-reload">Persona 3 Reload</a></li><li><a href="/games/metaphor-refantazio">Metaphor: ReFantazio</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="music" style="--i:13">
+    <div class="at-pics n2" aria-hidden="true"><img src="/assets/img/games/press/project-sekai.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/ensemble-stars-music.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 13</p>
+      <h2>SEGA, Colorful Palette and Happy Elements</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Songs, units and stages: whole worlds built around music.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">A soundtrack corner on this journal, one song at a time. We&#x27;d love them on it.</p>
+      <ul class="at-games" aria-label="Games by SEGA, Colorful Palette and Happy Elements"><li><a href="/games/project-sekai">Hatsune Miku: Colorful Stage!</a></li><li><a href="/games/ensemble-stars-music">Ensemble Stars!! Music</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="hypergryph" style="--i:14">
+    <div class="at-pics n1" aria-hidden="true"><img src="/assets/img/games/press/arknights-endfield.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 14</p>
+      <h2>Hypergryph and GRYPHLINE</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Arknights in 3D: real-time fights and a base to build.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Bases that tell the story of the player who built them. Worth exploring together.</p>
+      <ul class="at-games" aria-label="Games by Hypergryph and GRYPHLINE"><li><a href="/games/arknights-endfield">Arknights: Endfield</a></li></ul>
+    </div>
+  </section>
+  <section class="at-place" id="more" style="--i:15">
+    <div class="at-pics n3" aria-hidden="true"><img src="/assets/img/games/press/reverse-1999.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/snowbreak.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><img src="/assets/img/games/press/blue-protocol-star-resonance.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    <div class="at-txt">
+      <p class="at-n">Stop 15</p>
+      <h2>And more places we love</h2>
+      <h3 class="at-k">What inspires us</h3>
+      <p class="at-in">Time travel through the twentieth century, a squad seen over the shoulder, a quiet strange RPG, an indie monster tamer, spinning tops taken seriously, and remakes made with care.</p>
+      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
+      <p class="at-to">Every one of them taught us something. The door is open: work with us.</p>
+      <ul class="at-games" aria-label="Games by And more places we love"><li><a href="/games/reverse-1999">Reverse: 1999</a></li><li><a href="/games/snowbreak">Snowbreak: Containment Zone</a></li><li><a href="/games/blue-protocol-star-resonance">Blue Protocol: Star Resonance</a></li><li><a href="/games/chaos-zero-nightmare">Chaos Zero Nightmare</a></li><li><a href="/games/omori">OMORI</a></li><li><a href="/games/coromon">Coromon</a></li><li><a href="/games/beyblade-x">Beyblade X</a></li><li><a href="/games/nier-automata">NieR:Automata</a></li><li><a href="/games/ratchet-and-clank">Ratchet &amp; Clank (2016)</a></li><li><a href="/games/zelda-ocarina-of-time">The Legend of Zelda: Ocarina of Time (2026 remake)</a></li><li><a href="/games/007-first-light">007 First Light</a></li></ul>
+    </div>
+  </section>
+  <section class="at-end">
+    <h2>We're on the map too</h2>
+    <p>Artache is a small studio by the sea, and everything above is part of what we make. If you make games and want to take one of these steps together, <a href="/partners">write to us</a>.</p>
+    <p><a href="/studio">Meet the studio →</a> · <a href="/games">Every game →</a></p>
+  </section>
+</main>
+
+<footer id="publisher"><div class="wrap">
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/atlas">Atlas</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
+</div></footer>
+<script src="/assets/js/worlds.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/wix.js" defer></script>
+</body></html>

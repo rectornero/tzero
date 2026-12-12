@@ -8,7 +8,7 @@
 // The hand-written pages and the address they live at
 export const PAGES = {
   home: '/', studio: '/studio', starchasers: '/starchasers', games: '/games', lab: '/lab',
-  story: '/story', redache: '/redache', conduct: '/conduct', scrapbook: '/scrapbook', people: '/people', posts: '/posts',
+  story: '/story', redache: '/redache', atlas: '/atlas', scrapbook: '/scrapbook', people: '/people', posts: '/posts',
   'next-gen': '/next-gen', partners: '/partners', timeline: '/timeline', 'road-to-next-gen': '/road-to-next-gen', 'design-studies': '/design-studies',
   compass: '/compass', channel: '/channel',
 };

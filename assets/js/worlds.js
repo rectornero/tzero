@@ -47,6 +47,9 @@ window.TZW = (() => {
   // pieces that belong to no one game. assets/game-of.json comes from tools/build-games.mjs.
   let GAMES = null, GAME = null;
   const games = () => GAMES || (GAMES = fetch('/assets/game-of.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  // known up front (12 Dec 2026, Nero: pages flashed the Archive look before a game's own): an article that wears a
+  // game never travels through the Archive's gates
+  let GOF = null; games().then(j => { GOF = j });
   const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
   function gameInfo() {
     const g = GAME || {};
@@ -148,8 +151,10 @@ window.TZW = (() => {
     store.sset('tz-travel', '');
     if (t && Date.now() - t.at < 15000 && t.href && new URL(t.href, location.href).pathname === location.pathname) {
       const k = t.to === 'tzero' ? '' : t.to;
-      if (k && /^[a-z0-9-]{1,40}$/.test(k)) { root.dataset.world = k; current = k }
-      if (!calm()) arrive(t.to);
+      // a page that declares its own world (a game's article or room) keeps it: no Archive colours first
+      const own = root.dataset.world;
+      if (!own && k && /^[a-z0-9-]{1,40}$/.test(k)) { root.dataset.world = k; current = k }
+      if (!calm()) arrive(own || t.to);
     }
   } catch (e) {}
   // The arrival (Nero, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
@@ -177,6 +182,7 @@ window.TZW = (() => {
     if (!a || a.target && a.target !== '_self' || a.hasAttribute('download') || a.origin !== location.origin) return;
     if (a.pathname === location.pathname && a.hash) return; // a jump inside this page
     if (!Object.keys(REG).length) return;
+    const gp = a.pathname.match(/^\/(?:post|p)\/([^/]+)/); if (gp && GOF && GOF.of && GOF.of[decodeURIComponent(gp[1])]) return;
     let to = destination(a); if (to === null) return;
     to = to === 'tzero' ? '' : to;
     if (to === (root.dataset.world || '')) return;

@@ -24,7 +24,8 @@
 /lab                     /lab.html      200
 /idealab                 /lab           301
 /idea-lab                /lab           301
-/conduct                 /conduct.html  200
+/atlas                   /atlas.html    200
+/conduct                 /atlas         301
 /next-gen                /next-gen.html 200
 /compass                 /compass.html  200
 /nextgen                 /next-gen      301
