@@ -3,7 +3,7 @@
    wix.js: post-data, search.json, games.json); only tag pages still ask Wix for their archive posts. */
 (() => {
   const m = /^\/posts(?:\/(categories|tags|worlds)\/([^/]+))?\/?$/.exec(location.pathname) || [];
-  const kind = m[1], slug = m[2] && decodeURIComponent(m[2]);
+  const kind = m[1]; let slug = m[2] && decodeURIComponent(m[2]);
   const grid = document.getElementById('shelf-grid');
   const status = document.getElementById('status');
   const btn = document.getElementById('more-btn');
@@ -82,7 +82,8 @@
   btn.onclick = () => page().catch(() => { btn.disabled = false; btn.textContent = 'Try again' });
 
   const find = kind === 'categories' ? WIX.categoryBySlug(slug) : kind === 'tags' ? WIX.tagBySlug(slug)
-    : kind === 'worlds' ? (window.TZW ? TZW.ready.then(reg => reg[slug] && !reg[slug].hidden ? { label: reg[slug].name, world: reg[slug] } : null) : Promise.resolve(null))
+    : kind === 'worlds' ? (window.TZW ? TZW.ready.then(reg => { // a renamed world keeps its key in the code and lives at its home address (DeadenD -> LimOut: Lost Memories, 12 Dec 2026)
+        if (!reg[slug]) slug = Object.keys(reg).find(k => reg[k].home === '/posts/worlds/' + slug) || slug; return reg }).then(reg => reg[slug] && !reg[slug].hidden ? { label: reg[slug].name, world: reg[slug] } : null) : Promise.resolve(null))
     : Promise.resolve(null);
   find.then(found => {
     if (kind && !found) throw new Error('missing');
