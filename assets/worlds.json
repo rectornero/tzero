@@ -29,13 +29,13 @@
     "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&family=IBM+Plex+Mono:wght@400"
   },
   "deadend": {
-    "name": "DeadenD",
-    "code": "DED",
+    "name": "LimOut: Lost Memories",
+    "code": "LOM",
     "genre": "noir visual novel, since 2018",
     "tagline": "Rain on the window, a case file on the table, one true ending.",
     "accent": "#ffb347",
     "dark": true,
-    "home": "/posts/worlds/deadend",
+    "home": "/posts/worlds/limout-lost-memories",
     "fonts": "family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Courier+Prime:wght@400;700"
   },
   "overgame": {

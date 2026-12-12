@@ -261,7 +261,7 @@
     },
   };
 
-  // DeadenD: a made-up case. Dead ends rewind one step, and you keep what you learned
+  // LimOut: Lost Memories: a made-up case. Dead ends rewind one step, and you keep what you learned
   TOYS.rewind = {
     title: 'A made-up case', sub: 'Get out of the building',
     run(box, again) {
