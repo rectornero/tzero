@@ -78,7 +78,7 @@ Both of them lose the colour that defined them for themselves. **They die as sym
 
 ## Why it is still the best ending
 
-There is one twist Nero did enjoy: the reveal that Walpurgisnacht, the great witch the saga is named after, was once a girl called **Marguerite**. He found it genuinely interesting. As he sees her, this witch wanted the Incubators to reach their goal, because **that was her way of being useful**. It clashes with Madoka's whole idea of how things should go, and that clash is what makes her worth thinking about. It just doesn't change how he sees the film as a whole.
+There is one twist Nero did enjoy: the reveal that Walpurgisnacht, the great witch the saga is named after, was once a magical girl called **Marguerite**, before she became a witch. He found it genuinely interesting. As he sees her, this witch wanted the Incubators to reach their goal, because **that was her way of being useful**. It clashes with Madoka's whole idea of how things should go, and that clash is what makes her worth thinking about. It just doesn't change how he sees the film as a whole.
 
 Nero hoped Homura would get what she wanted. He didn't think the saga would allow it: in Madoka, every wish has a price. **It allowed it.** That was the one moment his prediction broke, and it felt like relief.
 
