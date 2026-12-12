@@ -1,6 +1,6 @@
-::kicker ANIME · NERO'S TAKE · 11 DECEMBER 2026
+::kicker OPINION · ANIME · NERO'S TAKE · 11 DECEMBER 2026
 
-*One scene of* Puella Magi Madoka Magica the Movie – Walpurgisnacht: Rising *stayed with Nero long after the credits: a devil granting a nameless girl her own wish. This piece follows that idea, the relief of an ending he didn't think the saga would allow, and the colour he missed on the way. We wrote it from a long conversation with him.*
+*Nero sums up* Puella Magi Madoka Magica the Movie – Walpurgisnacht: Rising *in one line: "the worst film with the best ending". We talked it through with him and took that sentence apart. Both halves hold up, and the second one turned out to be the problem: the ending is an elegant answer to a question the film never made him feel.*
 
 **Spoilers:** this piece talks about the whole film, ending included.
 
@@ -8,13 +8,13 @@
 
 ::space
 
-## The idea we'd carry home
+## The film that could have been
 
-For Nero, the first scene is the one that comes alive. Homura, now a devil, asks a girl with no name for some of her bones, and in exchange she grants her a wish. The girl fights with passion, blessed by a demon. It is a **new kind of magical girl: born from desire, not from doing good for others**.
+For Nero, only the first scene is alive. Homura, now a devil, asks a girl with no name for some of her bones, and in exchange she grants her a wish. The girl fights with passion, blessed by a demon. It is a **new kind of magical girl: born from desire, not from doing good for others**.
 
-Think about what that means. Kyubey's contract pulled despair out of girls who wished for someone else. Homura's contract runs the other way: it **blesses the wish itself**. It grows straight out of *Rebellion* (2013), where Homura tore the world apart because she wanted Madoka back.
+Think about what that means. Kyubey's contract pulled despair out of girls who wished for someone else. Homura's contract runs the other way: it **blesses the wish itself**. It is the honest consequence of *Rebellion* (2013), where Homura tore the world apart because she wanted Madoka back. This was the sequel the story was owed.
 
-The film lets her go almost at once, and the idea goes with her. **A magical girl blessed for wanting something for herself**: we'd love to see that idea get a story of its own.
+The film drops it almost at once. The girl disappears, and so does the idea. For Nero, that was the film that could have been.
 
 ::youtube https://www.youtube.com/watch?v=HD6vwmNvcXo Official trailer for Walpurgisnacht: Rising, from Aniplex's YouTube channel.
 
@@ -22,21 +22,31 @@ The film lets her go almost at once, and the idea goes with her. **A magical gir
 
 ## Back in the loop
 
-What replaces it is the five girls, once again with no memory of who they are. That is how *Rebellion* opened. **A saga about a girl trapped in time loops ends up in a loop of its own.** For Nero, it felt like something he had already seen.
+What replaces it is the five girls, once again with no memory of who they are. That is how *Rebellion* opened. **A saga about a girl trapped in time loops ends up in a loop of its own.** Nero calls it something already seen and worn out.
 
 The film opened in Japan on **28 August 2026**, after several delays, as the direct sequel to *Rebellion*. The script is by **Gen Urobuchi**; **Akiyuki Shinbo** and **Yukihiro Miyamoto** directed. The original Japanese cast all came back. Nero saw it with the new Italian dub.
 
 ::space
 
-## Where we went looking for surprise
+## Three places a surprise could live, and all three are empty
 
-Madoka has always spoken in shocks. For a mind that predicts well, a shock is the prediction that breaks, and that is how this series always talked to its audience. With the shocks gone, Nero found the film hard to stay with. We looked for surprise in three places:
+Madoka has always spoken in shocks. For a mind that predicts well, a shock is the prediction that breaks, and that is how this series always talked to its audience. Nero found that, with the shocks gone, the film became boring. This film takes that language away on three levels:
 
 - **Events.** The shocks were cut during production. Urobuchi told Kyodo News that around 90% of the core material was already set by Gekidan Inu Curry's idea book. He wrote an ending; Shinbo asked to rethink it, and the team even considered having someone else rewrite it from scratch. They went back to Urobuchi's plan with changes: the second half was reworked to give "a sense of salvation", with no shock moments and a "much lighter" film. Urobuchi says that was the right call. His first ending has never been made public.
 - **Writing.** The dialogue hands over lore instead of revealing people. Characters explain the world to each other; nobody says a line that tells you who they are.
-- **Voice.** For Nero, the new Italian voice cast flattens everyone. That was the last place a surprise could survive: when the plot and the lines are expected, a voice that lands somewhere you didn't predict can still wake you up. Here it doesn't. We asked Nero where he felt the flatness most. **He felt it in both the script and the voices.**
+- **Voice.** For Nero, the new Italian voice cast flattens everyone. That was the last place a surprise could survive: when the plot and the lines are expected, a voice that lands somewhere you didn't predict can still wake you up. Here it doesn't. We asked Nero whether to blame the script or the acting. His answer: **both are guilty.**
 
-The Spanish site Espinof felt something similar from another direction: the best-looking film of the saga, but a weak plot, new girls and a villain brought in hastily, lore forced in. Its line is that this should have been an anime season. Espinof didn't take to the ending either. Nero did, and that's where they part.
+The Spanish site Espinof reached a similar verdict from another direction: the best-looking film of the saga, but a weak plot, new girls and a villain brought in hastily, lore forced in. Its line is that this should have been an anime season. Espinof disliked the ending too. Nero doesn't, and that's where they part.
+
+::space
+
+## What the eye gets
+
+Talking the film over again on 12 December, Nero added the screen itself to the list. The film is the best-looking of the saga, and it still left him wanting:
+
+- **Reused animation.** A lot of the movement felt recycled to him, scenes he had the sense of having already watched.
+- **Homura's attacks.** Her attack patterns felt unoriginal: plain solid shapes, strange to look at and never engaging. **They didn't feel like hers.** For a character defined by how she fights, that cut deep.
+- **Witch Sayaka.** Her witch form comes back, and for Nero it added little. It didn't interest him.
 
 ::youtube https://www.youtube.com/watch?v=cFhiaRoBCZE Teaser 2, "SIDE Homura", from Aniplex's YouTube channel.
 
@@ -44,7 +54,9 @@ The Spanish site Espinof felt something similar from another direction: the best
 
 ## Homura gives up, and wins anyway
 
-Halfway through, Homura abandons her mission for no reason, and the support of the others turns her around in a moment. It is lovely that they believe in her. It also contradicts her: **Nero loved Homura because she fought alone.**
+Halfway through, Homura abandons her mission for no reason, and the support of the others turns her around in a moment. It is lovely that they believe in her, and Nero likes that her friends hold her up at the end: **it feels like hope**, and he thinks that's what the makers wanted. It also contradicts her: **Nero loved Homura because she fought alone.**
+
+It doesn't help that the road there is thin. Nero didn't like the build-up, and **a weak build-up makes a weaker climax**: when the big fight arrives, it hasn't been earned.
 
 Then she is defeated, and she wins anyway. Not through anything she does: through the power she already had and her old bond with Madoka. Madoka, in turn, gives up being Madokami (the godlike Law of Cycles she became at the end of the TV series) without the film building towards it. The weight of her choice in episode 12 is cancelled in a scene.
 
@@ -60,28 +72,30 @@ before: /assets/img/posts/madoka-walpurgisnacht/madoka-magical-girl.webp | Magic
 after: /assets/img/posts/madoka-walpurgisnacht/madoka-ordinary.webp | Schoolgirl
 :::
 
-Both of them lose the colour that defined them for themselves. **They die as symbols, not as people.** Nero said it of Homura first: "Maybe, in the end, she's the one who dies." Not in fact, he added: she dies in meaning.
+Both of them lose the colour that defined them for themselves. **They die as symbols, not as people**, and the film doesn't seem to know it. Nero said it of Homura first: "Maybe, in the end, she's the one who dies." Not in fact, he added: she dies in meaning.
 
 ::space
 
-## The ending he didn't think the saga would allow
+## Why it is still the best ending
+
+There is one twist Nero did enjoy: the reveal that Walpurgisnacht, the great witch the saga is named after, was once a girl called **Marguerite**. He found it genuinely interesting. As he sees her, this witch wanted the Incubators to reach their goal, because **that was her way of being useful**. It clashes with Madoka's whole idea of how things should go, and that clash is what makes her worth thinking about. It just doesn't change how he sees the film as a whole.
 
 Nero hoped Homura would get what she wanted. He didn't think the saga would allow it: in Madoka, every wish has a price. **It allowed it.** That was the one moment his prediction broke, and it felt like relief.
 
-The ending is a synthesis of the two before it: the series' ending, where Madoka gives herself up for every magical girl, and *Rebellion*'s, where Homura takes her back. It fits them together beautifully. But Nero calls it **an artificial elegance, not one from the heart**: a puzzle solved, not an urgency.
+The ending is a synthesis of the two before it: the series' ending, where Madoka gives herself up for every magical girl, and *Rebellion*'s, where Homura takes her back. It fits them together beautifully. But Nero calls it **an artificial elegance, not one from the heart**: a puzzle solved, not an urgency. Our guess is that's what happens when an ending is written to make pieces fit that someone else had already decided.
 
 :::gallery
 /assets/img/posts/madoka-walpurgisnacht/visual-madoka.webp | Key visual: Madoka in pink and light, white feathers around her
 /assets/img/posts/madoka-walpurgisnacht/visual-homura.webp | Key visual: Homura walking out of fire and burning feathers
 :::
 
-For Nero, what he missed along the way was never a twist. **It was the people: their colour, their voices, the way they used to surprise him.** That's the part of Madoka he loves most.
+Even so, for Nero a better-built ending wouldn't have saved it. **With weak characters and sterile conversations, the journey stays dead**, whatever waits at the end of it. What the film loses is not a twist. It is the people. In the end, for Nero, **Madoka and Homura weren't really that important in their own film.**
 
 ::space
 
 ## How it ends
 
-Homura and Madoka lose the colour they were for themselves, and the film offers it as salvation. The ending arrives as a relief and a surprise, and then it doesn't land the way it could have. Nero's last word on them:
+Homura and Madoka lose the colour they were for themselves, and the film calls it salvation. The ending arrives as a relief and a surprise, and then it doesn't land the way it could have. Nero's last word on them:
 
 > They die, and become normal people.
 
@@ -108,4 +122,4 @@ Walpurgisnacht: Rising ends with Homura and Madoka living as ordinary girls. How
 
 ===
 
-*Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, from a conversation with Nero on 11 December 2026 (in Italian); his words are quoted in translation. Key visuals and character art: ©Magica Quartet/Aniplex, Madoka Project, from the film's official site, shown for criticism and review. Trailers play from Aniplex's official YouTube channel.*
+*Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, from conversations with Nero on 11 and 12 December 2026 (in Italian); his words are quoted in translation. Key visuals and character art: ©Magica Quartet/Aniplex, Madoka Project, from the film's official site, shown for criticism and review. Trailers play from Aniplex's official YouTube channel.*

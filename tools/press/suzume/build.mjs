@@ -8,8 +8,8 @@ const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolv
 const CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', STUDIO = 'de8055a9-ce06-426e-a47f-d860d026981f', TZ = 'ee35b6d4-c6dc-490a-83cd-4cd17980a6bc';
 const DATE = '2026-12-11T09:00:00Z';
 const slug = 'suzume-closes-every-door';
-const title = 'Suzume: Daijin, and the bonds that stay';
-const excerpt = 'Suzume gave Nero a cat he loved from the first scene. A piece about Daijin, the yellow chair a mother made, and two ways to grieve, with the moment the film broke his heart. Spoilers.';
+const title = 'Suzume closes every door, even the ones love should keep open';
+const excerpt = 'Makoto Shinkai’s Suzume looks like a film about healing from grief. Its real logic is substitution: Daijin, the mother and the abandoned places are all closed, replaced or rewritten with nicer things. Spoilers.';
 const HEIGHT = { road: 480, ledger: 380, lens: 460, contrast: 330, chat: 540 };
 const scene = name => ({ type: 'HTML', id: '', nodes: [], htmlData: { containerData: { width: { size: 'CONTENT' }, height: { custom: 'auto' }, alignment: 'CENTER' }, html: S[name]() } });
 const md = fs.readFileSync(path.join(HERE, 'article.md'), 'utf8');
@@ -28,7 +28,7 @@ const post = {
   id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: DATE,
   categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)),
   media: { wixMedia: { image: { url: '/assets/img/posts/suzume/poster.webp', width: 265, height: 375, altText: 'Suzume theatrical poster' } }, displayed: true, custom: true },
-  seoData: { tags: [{ type: 'title', children: 'Suzume: Daijin, and the bonds that stay | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },
+  seoData: { tags: [{ type: 'title', children: 'Suzume closes every door: an essay on grief and substitution | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },
   richContent: { nodes }, ...(ache ? { ache } : {}),
 };
 fs.writeFileSync(path.join(ROOT, 'tools/posts', slug + '.json'), JSON.stringify(post, null, 1) + '\n');
