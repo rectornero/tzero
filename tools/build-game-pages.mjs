@@ -42,7 +42,7 @@ function size(file) {
 
 // platforms, only from what the repo already says: the store the key art comes from, and the platform notes and store
 // links of the Compass sources (Fun). Our own games: what their own pages say. Unknown means none is claimed.
-const OWN_PLATFORMS = { starchasers: ['Android', 'PC'] }; // starchasers.html: "for Android and PC"
+const OWN_PLATFORMS = { starchasers: ['Android', 'PC'], 'contrary-garden': ['Android'], 'our-place': ['Windows', 'Android'] }; // their own pages (Jam Jars brief 12 Dec 2026)
 function platforms(r) {
   if (r.ours) return OWN_PLATFORMS[r.key] || [];
   const out = new Set();

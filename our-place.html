@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(sessionStorage.getItem('jj-18')!=='yes')document.documentElement.classList.add('jj-gated')}catch(e){document.documentElement.classList.add('jj-gated')}</script>
+<link rel="icon" href="/assets/img/star.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,400;1,400&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/worlds.css">
+<style>
+.jj-page{background:var(--jj-bg);color:var(--jj-ink)}
+.jj-page main{font-family:var(--jj-text)}
+.jj-hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(78vh,640px);display:grid;align-items:end;background:var(--jj-hero);color:#fff}
+.jj-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.jj-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,8,26,.92) 0%,rgba(20,8,26,.6) 45%,rgba(20,8,26,.05) 80%)}
+.jj-hero-in{width:min(1100px,100%);margin:0 auto;padding:clamp(24px,5vw,56px) clamp(18px,4vw,40px);display:grid;gap:12px}
+.jj-hero h1{margin:0;line-height:1;display:grid;gap:6px;color:#fff}
+.jj-hero-in{position:relative;z-index:1}.jj-hero-in>*{text-shadow:0 1px 8px rgba(20,8,26,.85)}
+.jj-title{font-size:clamp(44px,8vw,92px)}.jj-sub{font-family:var(--jj-head);font-size:clamp(20px,3vw,30px);opacity:.95}
+.jj-logo{width:min(560px,90vw);height:auto}
+.jj-kick{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.jj-hook{margin:0;font-size:clamp(20px,2.6vw,27px);max-width:30ch;font-weight:700}
+.jj-hook2{margin:0;font-size:17px}
+.jj-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 0}
+.jj-chips li{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:4px 12px;font-size:14px}
+.jj-body{width:min(1000px,100%);margin:0 auto;padding:20px clamp(18px,4vw,40px) 60px}
+.jj-sec{padding:34px 0;border-bottom:1px solid var(--jj-line)}
+.jj-sec h2{font-family:var(--jj-head);font-size:clamp(28px,3.4vw,38px);margin:0 0 12px;color:var(--jj-ink)}
+.jj-sec h3{font-family:var(--jj-head);font-size:22px;margin:0 0 6px}
+.jj-sec p{font-size:17px;line-height:1.6;max-width:68ch}
+.jj-lead{font-size:19px!important}
+.jj-sec a{color:var(--jj-acc-ink)}
+.jj-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jj-modes>div{border-radius:16px;padding:18px 20px;color:var(--jj-ink)}
+.jj-modes p{margin:0;font-size:16px}
+.jj-phones{display:grid;gap:14px}
+.jj-phones figure,.jj-wide figure{margin:0;border-radius:14px;overflow:hidden;background:var(--jj-hero);color:#fff}
+.jj-phones img,.jj-wide img{display:block;width:100%;height:auto}
+.jj-phones figcaption{padding:8px 12px;font-size:15px}
+.jj-note{font-size:15px!important;opacity:.85}
+.jj-follow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.jj-btn{display:inline-block;padding:11px 18px;border-radius:99px;background:var(--jj-acc-ink);color:#fff!important;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.jj-btn.ghost{background:transparent;color:var(--jj-acc-ink)!important;border:2px solid var(--jj-acc-ink)}
+.jj-gate .jj-btn.ghost{color:#fff6ec!important;border-color:#fff6ec}
+.jj-values{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:17px}
+.jj-values li::before{content:"✦ ";color:var(--jj-acc-ink)}
+.jj-honest{font-size:15px!important}
+.jj-body p a,.jj-body li a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){.jj-modes{grid-template-columns:minmax(0,1fr)}.jj-garden .jj-phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jj-place{--jj-bg:#fff6ec;--jj-ink:#30203a;--jj-card:#fffaf4;--jj-acc:#c2477a;--jj-acc-ink:#a3335f;--jj-head:"Cinzel",Georgia,serif;--jj-text:"Nunito",system-ui,sans-serif;--jj-hero:#3b2440;--jj-line:#efc9d6}
+.jj-place .jj-hero{background:linear-gradient(160deg,#3b2440,#7a3a5c 55%,#e59a6f)}
+.jj-place .jj-title{font-family:"Cinzel",Georgia,serif;letter-spacing:.04em}
+.jj-place .jj-hand{font-family:"Caveat",cursive;font-size:28px;color:#a3335f;margin:6px 0 0}
+.jj-rating{display:flex;gap:10px;align-items:center;margin:0;font-size:15px}
+.jj-rating b{display:inline-grid;place-items:center;min-width:42px;height:28px;border-radius:6px;background:#c2477a;color:#fff;font-size:14px}
+.jj-people{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.jj-people li{background:var(--jj-card);border:1px solid var(--jj-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.jj-people img{width:100%;height:auto;max-height:220px;object-fit:contain}
+.jj-people b{font-family:var(--jj-head);font-size:19px}.jj-people b span{font-family:var(--jj-text);font-weight:400;font-size:15px;opacity:.8}
+.jj-steps{margin:10px 0 14px;padding-left:1.3em;display:grid;gap:8px;font-size:17px}
+.jj-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.jj-wide figcaption,.jj-split figcaption{padding:8px 12px;font-size:15px}
+.jj-lineup{position:absolute;right:max(2vw,calc(50% - 560px));bottom:0;width:min(560px,46vw);height:auto;z-index:0}
+.jj-split{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;margin:6px 0 16px}
+.jj-split figure{margin:0;border-radius:14px;overflow:hidden;background:#3b2440;color:#fff6ec}.jj-split img{display:block;width:100%;height:auto}
+@media (max-width:760px){.jj-lineup{position:static;width:90%;margin:0 auto;display:block}.jj-place .jj-hero{display:block}.jj-split{grid-template-columns:minmax(0,1fr)}.jj-split figure:first-child{max-width:220px}}
+.jj-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(48,32,58,.97);color:#fff6ec;padding:24px;visibility:visible}
+.jj-gate div{max-width:440px;text-align:center;font-family:"Nunito",system-ui,sans-serif}
+.jj-gate p{font-size:20px;margin:0 0 18px}.jj-gate .jj-btn{margin:4px}
+html.jj-gated body>*:not(.jj-gate){visibility:hidden}
+@media (max-width:900px){.jj-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.jj-wide{grid-template-columns:minmax(0,1fr)}}</style>
+<title>Contrary Quest: Our Place | TZERØ</title>
+<meta name="description" content="Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (18+) from Artache, in development for Windows and Android.">
+<meta name="rating" content="adult">
+<meta property="og:site_name" content="TZERØ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contrary Quest: Our Place">
+<meta property="og:description" content="Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (18+) from Artache, in development for Windows and Android.">
+<meta property="og:url" content="https://tzero.live/our-place">
+<meta property="og:image" content="https://tzero.live/assets/img/jj/our-place/op-social-card-1200x630.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contrary Quest: Our Place">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tzero.live/our-place">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Contrary Quest: Our Place","description":"Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (18+) from Artache, in development for Windows and Android.","url":"https://tzero.live/our-place","image":"https://tzero.live/assets/img/jj/our-place/op-social-card-1200x630.webp","author":{"@type":"Organization","name":"Artache Creative Studio"},"contentRating":"18+"}</script>
+</head><body class="jj-page jj-place">
+<!-- Built by tools/build-own-game-pages.mjs from the studio brief: edit the data there, not this file. -->
+<script>(function(){var d=document.documentElement;if(!d.classList.contains('jj-gated'))return;
+var g=document.createElement('div');g.className='jj-gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','jj-gate-t');
+g.innerHTML='<div><p id="jj-gate-t">This page is for adults (18+).</p><button type="button" class="jj-btn" id="jj-enter">Enter</button> <a class="jj-btn ghost" href="/games">Leave</a></div>';
+document.body.prepend(g);var b=g.querySelector('#jj-enter');b.focus();
+b.addEventListener('click',function(){try{sessionStorage.setItem('jj-18','yes')}catch(e){}d.classList.remove('jj-gated');g.remove()})})();</script>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/games">Games</a><a href="/posts">Articles</a><a href="/channel">Channel</a><a href="/story">Story</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button><details class="tweaks"><summary aria-label="Page settings" title="Season and motion"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></summary><div class="tweaks-pop"><button class="skin" id="skin" type="button">Skin</button><button class="skin" id="motion" type="button">Motion: Auto</button><small>Looks show in the TZERØ hub. Game worlds bring their own weather.</small></div></details></div>
+</div></header>
+<main id="main">
+<header class="jj-hero"><img class="jj-hero-bg" src="/assets/img/jj/our-place/op-art-night-pier-1920x1080.webp" srcset="/assets/img/jj/our-place/op-art-night-pier-1920x1080-800.webp 800w, /assets/img/jj/our-place/op-art-night-pier-1920x1080.webp 1920w" sizes="100vw" alt="The Night Pier at Halcyon Springs at dusk, lanterns along a wooden pier and a lighthouse across the water" width="1920" height="1080" fetchpriority="high" decoding="async"><img class="jj-lineup" src="/assets/img/jj/our-place/op-cast-lineup-transparent.webp" alt="Aria, Charlotte, Clem, Delia and Mara in their own outfits" width="900" height="412" fetchpriority="high" decoding="async">
+<div class="jj-hero-in">
+<p class="jj-kick">An Artache Jam Jar · in development</p>
+<h1><span class="jj-sub">Contrary Quest</span><span class="jj-title">Our Place</span></h1>
+<p class="jj-rating"><b>18+</b> For adults (18+). Romance and intimacy, kept off screen.</p>
+<p class="jj-hook">Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out.</p>
+<ul class="jj-chips" aria-label="At a glance"><li>Windows</li><li>Android</li><li>Test builds 1.9.3</li></ul>
+</div></header>
+<div class="jj-body">
+<section class="jj-sec" id="pitch"><h2>The pitch</h2>
+<p class="jj-lead">The ship <em>Contrary</em> is tied up at <b>Halcyon Springs</b>, a seaside resort with hot springs, and shore leave is the crew's holiday. Spend the days as friends and the evenings on dates: pick the place, say the right thing, earn the hearts. They ask about you, remember your answers and plan dates of their own. What happens after the door closes stays off screen; the morning tells you it went well.</p>
+</section>
+<section class="jj-sec" id="people"><h2>Who you can date</h2>
+<p>Everyone here is an adult, at their canon age.</p>
+<ul class="jj-people"><li><img src="/assets/img/jj/our-place/op-figure-aria-transparent.webp" alt="Aria" width="458" height="998" loading="lazy" decoding="async"><b>Aria <span>24</span></b><span>Soft and dreamy.</span></li><li><img src="/assets/img/jj/our-place/op-figure-charlotte-transparent.webp" alt="Charlotte" width="458" height="998" loading="lazy" decoding="async"><b>Charlotte <span>25</span></b><span>The alchemist.</span></li><li><img src="/assets/img/jj/our-place/op-figure-clem-transparent.webp" alt="Clem" width="458" height="998" loading="lazy" decoding="async"><b>Clem <span>23</span></b><span>A lively barkeeper with secrets.</span></li><li><img src="/assets/img/jj/our-place/op-figure-delia-transparent.webp" alt="Delia" width="458" height="998" loading="lazy" decoding="async"><b>Delia <span>24</span></b><span>The poised warden of the resonance hall.</span></li><li><img src="/assets/img/jj/our-place/op-figure-mara-transparent.webp" alt="Mara" width="458" height="998" loading="lazy" decoding="async"><b>Mara <span>26</span></b><span>Bouncy and athletic.</span></li></ul>
+</section>
+<section class="jj-sec" id="evening"><h2>How an evening goes</h2>
+<ol class="jj-steps">
+<li><b>Morning.</b> Breakfast with the crew, and a day card that remembers last night.</li>
+<li><b>Afternoon.</b> Time on the ship.</li>
+<li><b>Evening.</b> Pick who and where: her room, the Lantern Market, the Night Pier, the Lighthouse Gallery or the Cliff Path. You talk on letter paper, with a pink-pen margin.</li>
+<li><b>In between.</b> Her messages, group chats and calls, notes under her door, photo-booth strips, rainy evenings.</li>
+</ol>
+<div class="jj-split"><figure><img src="/assets/img/jj/our-place/op-shot-phone-crew-chat-405x720.webp" alt="The phone: the crew group chat" width="405" height="720" loading="lazy" decoding="async"><figcaption>The crew group chat</figcaption></figure><figure><img src="/assets/img/jj/our-place/op-art-lantern-market-rain-1920x1080.webp" srcset="/assets/img/jj/our-place/op-art-lantern-market-rain-1920x1080-800.webp 800w, /assets/img/jj/our-place/op-art-lantern-market-rain-1920x1080.webp 1920w" sizes="(max-width: 640px) 90vw, 560px" alt="The Lantern Market on a rainy evening, lanterns reflected in the wet stones" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Rainy evenings change the places</figcaption></figure></div>
+<p class="jj-lead">Relationships go from getting to know each other, to dating, to together, and they only grow: <b>nothing fades while you're away.</b> The Keepsake Capsule is a free parody gacha for postcards, with no money on chance.</p>
+<p class="jj-hand">See you on the Night Pier.</p>
+</section>
+<section class="jj-sec" id="gallery"><h2>From the test build</h2><div class="jj-wide"><figure><img src="/assets/img/jj/our-place/op-shot-evening-with-clem-1280x720.webp" srcset="/assets/img/jj/our-place/op-shot-evening-with-clem-1280x720-800.webp 800w, /assets/img/jj/our-place/op-shot-evening-with-clem-1280x720.webp 1280w" sizes="(max-width: 640px) 90vw, 470px" alt="An evening with Clem on the bar terrace" width="1280" height="720" loading="lazy" decoding="async"><figcaption>An evening with Clem</figcaption></figure><figure><img src="/assets/img/jj/our-place/op-shot-evening-with-delia-1280x720.webp" srcset="/assets/img/jj/our-place/op-shot-evening-with-delia-1280x720-800.webp 800w, /assets/img/jj/our-place/op-shot-evening-with-delia-1280x720.webp 1280w" sizes="(max-width: 640px) 90vw, 470px" alt="An evening with Delia in her garden" width="1280" height="720" loading="lazy" decoding="async"><figcaption>An evening with Delia</figcaption></figure><figure><img src="/assets/img/jj/our-place/op-shot-letter-paper-1280x720.webp" srcset="/assets/img/jj/our-place/op-shot-letter-paper-1280x720-800.webp 800w, /assets/img/jj/our-place/op-shot-letter-paper-1280x720.webp 1280w" sizes="(max-width: 640px) 90vw, 470px" alt="The letter-paper text box with pink-pen options, Aria at the Lantern Market" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Talking on letter paper</figcaption></figure><figure><img src="/assets/img/jj/our-place/op-shot-clem-bar-1280x720.webp" srcset="/assets/img/jj/our-place/op-shot-clem-bar-1280x720-800.webp 800w, /assets/img/jj/our-place/op-shot-clem-bar-1280x720.webp 1280w" sizes="(max-width: 640px) 90vw, 470px" alt="Clem behind her bar" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Clem behind her bar</figcaption></figure><figure><img src="/assets/img/jj/our-place/op-cg-clem-at-the-bar-1920x1080.webp" srcset="/assets/img/jj/our-place/op-cg-clem-at-the-bar-1920x1080-800.webp 800w, /assets/img/jj/our-place/op-cg-clem-at-the-bar-1920x1080.webp 1920w" sizes="(max-width: 640px) 90vw, 470px" alt="Clem winks across her bar" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Clem at the bar</figcaption></figure><figure><img src="/assets/img/jj/our-place/op-cg-delia-dock-garden-1920x1080.webp" srcset="/assets/img/jj/our-place/op-cg-delia-dock-garden-1920x1080-800.webp 800w, /assets/img/jj/our-place/op-cg-delia-dock-garden-1920x1080.webp 1920w" sizes="(max-width: 640px) 90vw, 470px" alt="Delia in the dock garden at sunset" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Delia in the dock garden</figcaption></figure></div></section>
+<section class="jj-sec" id="status"><h2>Status</h2>
+<p class="jj-lead"><b>In development</b>, with Windows and Android test builds at 1.9.3. Our Place is an "after the tour" side story of <a href="/starchasers">Contrary Quest: Starchasers</a>, in its own continuity, so it comes out after Starchasers. There's no store page, date or price yet.</p>
+<div class="jj-follow"><a class="jj-btn ghost" href="/games">All games</a></div>
+</section>
+<section class="jj-sec" id="credits"><h2>Our rules, and who made it</h2>
+<ul class="jj-values">
+<li><a href="/conduct#no-chance">Free parody gachas, with the odds printed</a></li>
+<li><a href="/conduct#no-chance">No money on chance</a></li>
+<li><a href="/conduct#no-timers">No timers and no streaks</a></li>
+<li><a href="/conduct#unchain">An "Unchain time" button next to every date</a></li>
+</ul>
+<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>With AI. For People.</b> <a href="/studio">Artache Creative Studio</a></p>
+</section>
+</div>
+</main>
+<footer id="publisher"><div class="wrap">
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is a publication of Artache Creative Studio, 2026</div>
+</div></footer>
+<script src="/assets/js/worlds.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/wix.js" defer></script>
+</body></html>

@@ -28,6 +28,7 @@
 .gm-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .gm-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .gm-ours{font:700 12px var(--mono);letter-spacing:.06em;color:#fff;background:var(--red);padding:3px 8px;border-radius:999px}
+.gm-adult{font:700 12px var(--mono);padding:3px 8px;border-radius:999px;background:#13224b;color:#fff;border:1px solid #fff}
 .gm-status{font:500 12px var(--mono);padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--soft)}
 .gm-status.s-playing{background:#e3f5ea;color:#17744a}.gm-status.s-paused{background:#fff2d6;color:#8a5a00}.gm-status.s-ended{background:#fde5e7;color:#a3121f}.gm-status.s-making{background:color-mix(in srgb,var(--acc) 16%,#fff);color:var(--ink)}
 .gm-genre-link{font:500 12px var(--mono);color:var(--soft)}
