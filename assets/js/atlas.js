@@ -24,7 +24,6 @@
     const r = e.target.closest('.pc-read'); if (r) { open(r.closest('.at-c'), r); return }
     const b = e.target.closest('.at-card'); if (!b) return;
     const c = b.closest('.at-c');
-    if (b.classList.contains('at-open')) { open(c, b); return }
     const on = !c.classList.contains('flipped');
     c.classList.toggle('flipped', on); b.setAttribute('aria-pressed', String(on));
     b.querySelector('.pc-back').setAttribute('aria-hidden', String(!on));

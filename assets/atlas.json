@@ -167,5 +167,56 @@
  "opening": {
   "title": "From my gacha years",
   "body": "I wrote a lot in my gacha years, as a player and a guide maker, and I loved much of it: the teams, the maths, the people I wrote for. It's part of my story, so it stays.\n\nEvery stop below starts with what a game taught me. Then comes the studio it came from: what inspires us there, and the step we'd love to take with them."
- }
+ },
+ "pen": {
+  "genshin-impact": {
+   "h": "Dragonspine at Christmas",
+   "u": "my cousin"
+  },
+  "honkai-star-rail": {
+   "h": "made me stop",
+   "u": "two accounts"
+  },
+  "zenless-zone-zero": {
+   "h": "I still enjoy",
+   "u": "style, music"
+  },
+  "wuthering-waves": {
+   "h": "excellent",
+   "u": "listened fast"
+  },
+  "neverness-to-everness": {
+   "h": "Choice instead of luck",
+   "u": "free S-Rank"
+  },
+  "sword-of-convallaria": {
+   "h": "a Sakimoto soundtrack",
+   "u": "went all in for Edda"
+  },
+  "aether-gazer": {
+   "h": "generous",
+   "u": "very first guides"
+  },
+  "ash-echoes": {
+   "h": "a community that worked them out together",
+   "u": "deepest systems"
+  },
+  "girls-frontline-2": {
+   "h": "tactics and presentation",
+   "u": "first impressions"
+  },
+  "pokemon-tcg-pocket": {
+   "h": "opening packs as a kid",
+   "u": "a Caterpie that wouldn't evolve"
+  },
+  "pokemon-champions": {
+   "h": "liked it for that",
+   "u": "on a timer"
+  },
+  "vanguard-dear-days": {
+   "h": "what a card game simulator should cost",
+   "u": "why players reacted"
+  }
+ },
+ "_pen": "Pen marks on the back of each Atlas postcard (Nero 13 Dec 2026: handwritten, with changes, scribbles and pen highlighting). h = highlighted phrase, u = underlined phrase; both must appear in the lesson's first paragraph. The struck-out word before each title is the game's short name, as a first try."
 }

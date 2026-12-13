@@ -17,6 +17,17 @@ def img(k, sizes):
     ss = f' srcset="{e(t)} 800w, {e(src)} 1600w" sizes="{sizes}"' if os.path.exists('.' + t) else ''
     return f'<img src="{e(src)}"{ss} alt="" loading="lazy" decoding="async" style="object-position:{e(pos)}">'
 def paras(t): return ''.join(f'<p>{e(x)}</p>' for x in t.split('\n\n') if x.strip())
+PEN = A.get('pen', {})
+SHORTN = {'genshin-impact': 'Genshin', 'honkai-star-rail': 'Star Rail', 'zenless-zone-zero': 'ZZZ', 'wuthering-waves': 'WuWa', 'neverness-to-everness': 'NTE',
+          'sword-of-convallaria': 'SoC', 'aether-gazer': 'Aether', 'ash-echoes': 'Ash', 'girls-frontline-2': 'GFL2', 'pokemon-tcg-pocket': 'Pocket',
+          'pokemon-champions': 'Champs', 'vanguard-dear-days': 'Vanguard'}
+DOODLE = ['♥', '!', '✶', '♥', '★', '!!']
+def inked(k, t):
+    # the first paragraph, escaped, with the pen marks laid on (highlighter + wavy underline)
+    out = e(t.split('\n\n')[0]); pm = PEN.get(k, {})
+    if pm.get('h') and e(pm['h']) in out: out = out.replace(e(pm['h']), '<mark class="pb-hl">' + e(pm['h']) + '</mark>', 1)
+    if pm.get('u') and e(pm['u']) in out: out = out.replace(e(pm['u']), '<span class="pb-ul">' + e(pm['u']) + '</span>', 1)
+    return out
 def first(t, n=190):
     p = t.split('\n\n')[0]
     if len(p) <= n: return p
@@ -46,7 +57,7 @@ for i, (k, t, b, s) in enumerate(LES, 1):
       <button type="button" class="at-card" aria-pressed="false" aria-label="Lesson {i}: {e(t)}. Postcard from {e(G[k]["name"])}, by {e(s["name"])}. Turn it over">
         <span class="pc-face pc-front">{img(k, "(max-width: 900px) 92vw, 46vw")}<span class="at-cap"><span class="at-num">Lesson {i:02d} · {e(G[k]["name"])}</span><span class="at-title">{e(t)}</span></span><span class="at-turn" aria-hidden="true">Turn over ↻</span></span>
         <span class="pc-face pc-back" aria-hidden="true">
-          <span class="pb-msg"><span class="pb-title">{e(t)}</span><span class="pb-text">{e(first(b))}</span><span class="pb-sign">— Nero</span></span>
+          <span class="pb-msg"><span class="pb-title"><s class="pb-x">{e(SHORTN.get(k, ""))}</s> {e(t)}</span><span class="pb-text">{inked(k, b)}</span><span class="pb-sign">— Nero</span><span class="pb-doodle">{DOODLE[i % len(DOODLE)]}</span></span>
           <span class="pb-addr"><span class="pb-stamp"><span>{e(G[k]["name"])}</span></span><span class="pb-post" aria-hidden="true">TZERØ</span><span class="pb-line"><small>by</small> {e(short(s))}</span><span class="pb-line"><small>to</small> every player</span></span>
         </span>
       </button>
@@ -57,9 +68,11 @@ news = []
 for s in NEW:
     k = s['games'][0]
     news.append(f'''    <li class="at-c np" data-studio="{e(s["key"])}" id="place-{e(s["key"])}" style="--acc:{e(G[k].get("accent") or "#3a55c4")}">
-      <button type="button" class="at-card at-open" aria-haspopup="dialog" aria-label="{e(s["name"])}: what we love there">
+      <button type="button" class="at-card" aria-pressed="false" aria-label="{e(s["name"])}: what we love there. Turn it over">
         <span class="pc-face pc-front">{img(k, "(max-width: 700px) 46vw, 20vw")}<span class="at-cap"><span class="at-num">New place</span><span class="at-title">{e(short(s))}</span></span></span>
+        <span class="pc-face pc-back np-back" aria-hidden="true"><span class="pb-msg"><span class="pb-title">{e(short(s))}</span><span class="pb-text">{e(first(s["inspires"], 150))}</span><span class="pb-hz"><b>Hourizon</b> {e(first(s["together"], 90))}</span></span></span>
       </button>
+      <button type="button" class="pc-read">Read it all</button>
       <div class="at-full" hidden><p class="at-n">A new place on the map</p><h2>{e(s["name"])}</h2>{studio_html(s, "What we love there")}</div>
     </li>''')
 studios_with = []

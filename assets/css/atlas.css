@@ -104,3 +104,29 @@
 @media (prefers-reduced-motion:reduce){.at-card,.at-stats div{transition:none}.at-c:not(.flipped) .at-card,.at-stats div{transform:none!important}
   .at-c.flipped .at-card{transform:rotateY(180deg)}}
 .pb-stamp span{background:linear-gradient(var(--acc,#3a55c4) 0 52%,#fff 52%);color:#13224b;font-size:9px}
+/* handmade (Nero, 13 Dec 2026): marker lettering on the fronts; the backs written in ink, with a struck-out first
+   try, a highlighter stroke, a wavy underline and a doodle in red pen */
+.at-title{font-family:"Permanent Marker","Caveat",cursive;font-weight:400;letter-spacing:.01em;line-height:1.08;transform:rotate(-1.5deg);transform-origin:left bottom}
+.at-c.w7 .at-title{font-size:clamp(30px,3.4vw,46px)}
+.pc-back{color:#22356f}
+.pb-title{font:700 clamp(22px,2vw,27px)/1.1 "Kalam","Caveat",cursive;color:#1b2b63;transform:rotate(-1deg)}
+.pb-x{text-decoration:line-through;text-decoration-color:#c8202f;text-decoration-thickness:2px;color:#6b759a;font-weight:400;margin-right:4px}
+.pb-text{font:400 16px/1.45 "Kalam","Caveat",cursive;color:#22356f}
+.at-c.h4 .pb-text{font-size:17px}
+.pb-hl{color:inherit;background:linear-gradient(100deg,rgba(255,221,64,0) 0,rgba(255,221,64,.75) 4%,rgba(255,214,40,.6) 96%,rgba(255,221,64,0) 100%);padding:0 3px;margin:0 -2px;border-radius:3px 8px 4px 6px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pb-ul{text-decoration:underline wavy #c8202f;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.pb-sign{font:700 22px "Kalam","Caveat",cursive}
+.pb-doodle{position:absolute;left:46%;top:14px;font:700 26px "Kalam",cursive;color:#c8202f;transform:rotate(14deg);pointer-events:none}
+.pb-msg{position:relative}
+.pb-line{font-family:"Kalam","Caveat",cursive;font-size:17px}
+/* new places turn over too */
+.np-back{grid-template-columns:1fr;padding:14px 14px 50px;background:#fbf6ea}
+.np-back .pb-title{font-size:21px}
+.np-back .pb-text{font-size:14px;-webkit-line-clamp:6}
+.pb-hz{margin-top:6px;font:400 14px/1.35 "Kalam",cursive;color:#22356f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pb-hz b{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c8202f;margin-right:4px}
+.at-c.np .pc-read{left:12px;bottom:10px;min-height:36px;padding:0 12px;font-size:12px}
+@media (prefers-reduced-motion:reduce){.at-title,.pb-title{transform:none}}
+.pb-doodle{left:auto;top:auto;right:6px;bottom:6px;font-size:28px}
+.np-back{padding-bottom:58px}.np-back .pb-text{-webkit-line-clamp:4}.np-back .pb-hz{-webkit-line-clamp:2}
