@@ -151,7 +151,7 @@
   const PAGES = [
     ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
-    ['Atlas of inspirations', '/atlas', 'The studios we learn from, and our Hourizon with each'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
+    ['The Atlas', '/studio#atlas', 'What the games taught us, and the studios they came from'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
     ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'], ['Channel', '/channel', 'Nero on YouTube: the games now, and then'],
   ];
   function load() {

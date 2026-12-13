@@ -16,7 +16,7 @@
  "media": {
   "wixMedia": {
    "image": {
-    "url": "/assets/img/posts/state-2026/vanguard-dear-days.webp",
+    "url": "/assets/img/games/press/vanguard-dear-days.webp",
     "width": 1672,
     "height": 941
    }
@@ -144,27 +144,6 @@
      }
     ],
     "paragraphData": {}
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/state-2026/vanguard-dear-days.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "Cards glowing on an after-school table at sunset, a dreamy planet rising from them"
-    }
    },
    {
     "type": "PARAGRAPH",

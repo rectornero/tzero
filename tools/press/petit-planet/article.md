@@ -22,7 +22,6 @@ Lead game designer Murphy told Pocket Tactics that the core of the game, "includ
 
 That's a real step. In Genshin Impact or Honkai: Star Rail the characters are the product. Here, by the studio's own word, they aren't. What's for sale is how you and your planet look.
 
-![A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning](/assets/img/posts/petit-planet/what-you-cant-buy.webp "What's on sale is how you and your planet look."){1280x720}
 
 ::space
 
@@ -86,7 +85,6 @@ Our first estimate, from the beta, treated all ten pieces as equally rare and pu
 
 <<SCENE>>
 
-![An empty rowing boat with a lantern on a starry night sea, a small silver whistle glinting in the water](/assets/img/posts/petit-planet/starsea-call.webp "A call is about €1.30. The piece you want is luck."){1280x720}
 
 ::space
 

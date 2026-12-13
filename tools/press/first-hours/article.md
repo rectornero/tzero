@@ -55,7 +55,6 @@ Put those together and an always-on recording is the worst of both worlds: it ma
 
 Petit Planet sells outfits and furniture on random banners; we priced them in [our launch article](/post/petit-planet-banners-what-an-outfit-costs). Nero is a former gacha whale, and his channel exists to help people enjoy games like this without being owned by them.
 
-![A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning](/assets/img/posts/petit-planet/what-you-cant-buy.webp "In Petit Planet, what's on sale is how you and your planet look."){1280x720}
 
 A first banner is exactly where a camera can quietly change a decision. "One more call would make a better clip" is a thought that only exists because someone, somewhere, might watch. **Off camera, the only question left is whether you want the dress.** That's the question this channel wants its viewers to ask too.
 

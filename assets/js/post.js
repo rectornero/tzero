@@ -251,7 +251,7 @@
     if (gk) fetch('/assets/atlas.json').then(x => x.ok ? x.json() : null).then(A => {
       const s = A && (A.studios || []).find(x => (x.games || []).includes(gk)); if (!s) return;
       const d = el('div', 'tn-insp'), h = el('p', 'tn-hz'), l = el('p', 'tn-atlas'), go = el('a', '', 'The whole Atlas →');
-      go.href = '/atlas#' + s.key; l.append(go); h.append(el('b', '', 'Hourizon'), ' ' + s.together);
+      go.href = '/studio#studio-' + s.key; l.append(go); h.append(el('b', '', 'Hourizon'), ' ' + s.together);
       d.append(el('span', 'tn-kicker', 'What inspires us at ' + s.name), el('p', '', s.inspires), h, l); sign.after(d);
     }).catch(() => {});
     if (t.risk) { const r = el('p', 'tn-risk', t.risk + ' '); const a = el('a', '', 'Where to find help'); a.href = NG + '#help'; r.append(a); box.append(r) }
