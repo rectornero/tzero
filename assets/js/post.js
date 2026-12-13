@@ -139,6 +139,16 @@
     return id;
   };
 
+  // The author's picture from /admin/profiles (a crew profile with the author's name and a picture), in place of the letter
+  function authorPic(post, span) {
+    Promise.resolve(window.TZSITE).then(s => {
+      const name = WIX.author(post), c = s && s.crew && Object.values(s.crew).find(p => p && p.name === name && p.pic);
+      if (!c || !/^\/(api\/media|assets)\/[\w./-]+$/.test(c.pic)) return;
+      const img = el('img'); img.src = c.pic; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      span.replaceChildren(img); span.classList.add('has-pic');
+    }).catch(() => {});
+  }
+
   // Desktop sidebar: what the article covers (its section headings) and where it came from
   function side(post, body) {
     const aside = document.getElementById('side');
@@ -146,7 +156,8 @@
     aside.append(left, right);
     const box = el('div', 'side-box side-meta');
     const who = el('div', 'side-who');
-    who.append(el('span', 'side-avatar', WIX.author(post).charAt(0)), el('strong', '', WIX.author(post)));
+    const av = el('span', 'side-avatar', WIX.author(post).charAt(0)); av.setAttribute('aria-hidden', 'true'); authorPic(post, av);
+    who.append(av, el('strong', '', WIX.author(post)));
     box.append(el('span', 'tag', home(post).label), who, el('span', 'meta', WIX.date(post.firstPublishedDate) + (post.minutesToRead ? ' · ' + post.minutesToRead + ' min read' : '')));
     // How far through the article the reader is
     const prog = el('div', 'side-progress'), bar = el('i'), pct = el('span', 'meta', '0% read');
@@ -405,7 +416,7 @@
     if (ex && !echoed) head.append(el('p', 'post-dek', ex));
 
     const foot = el('div', 'post-foot');
-    const sig = el('span', 'foot-avatar', WIX.author(post).charAt(0)); sig.setAttribute('aria-hidden', 'true');
+    const sig = el('span', 'foot-avatar', WIX.author(post).charAt(0)); sig.setAttribute('aria-hidden', 'true'); authorPic(post, sig);
     foot.append(sig, el('span', '', 'Written by ' + WIX.author(post) + ' · ' + where.label + ' · ' + WIX.date(post.firstPublishedDate)));
 
     const wk = window.TZW ? (game() ? 'game' : TZW.of(post)) : '';

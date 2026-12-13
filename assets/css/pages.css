@@ -434,3 +434,6 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 .post-edit:hover,.post-edit:focus-visible{background:var(--red);color:#fff}
 .post-edit:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media print{.post-edit{display:none}}
+/* The author's picture from /admin/profiles, in place of the letter */
+.side-avatar.has-pic,.foot-avatar.has-pic{overflow:hidden;background:none}
+.side-avatar.has-pic img,.foot-avatar.has-pic img{width:100%;height:100%;object-fit:cover;display:block}

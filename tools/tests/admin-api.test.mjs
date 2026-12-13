@@ -310,6 +310,7 @@ r = await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits }, N
 ok('Nero saves page edits', r.status === 200 && !r.body.published);
 ok('a draft is not public', (await call(site, 'GET', '/api/site/studio')).body.page.edits.length === 0);
 ok('Claude may not publish page edits', (await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits, publish: true }, KEY)).status === 403);
+await new Promise(res => setTimeout(res, 3)); // versions are keyed by the millisecond
 r = await call(site, 'PUT', '/api/settings/page/studio', { edits: goodEdits, publish: true }, NERO);
 r = await call(site, 'GET', '/api/site/studio');
 ok('published page edits reach readers', r.body.page.edits.length === 4 && r.body.page.edits[0].t.includes('<b>bold</b>'));
@@ -386,5 +387,53 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   r = await onRequest({ request: new Request('https://tzero.live/api/site'), env: { DB: D1 } });
   ok('without an edge cache it still answers', r.status === 200 && r.headers.get('x-tz-edge') === null);
   globalThis.fetch = realFetch;
+}
+
+// --- crew profiles (/admin/profiles): owner edits all, Claude the shared ones, nobody else sees them ---
+{
+  await d.auth.setJSON('people', { ...((await d.auth.get('people', { type: 'json' })) || {}), 4242: { id: 4242, login: 'helper', role: 'admin', active: true } });
+  const helper = { cookie: (await issue(d.auth, { id: 4242, login: 'helper' })).split(';')[0], 'x-tz': '1' };
+  r = await call(site, 'GET', '/api/site');
+  ok('no crew in public before a save', r.body.crew && Object.keys(r.body.crew).length === 0);
+  ok('profiles need sign-in', (await call(site, 'GET', '/api/settings/crew')).status === 401);
+  ok('an admin does not see profiles', (await call(site, 'GET', '/api/settings/crew', undefined, helper)).status === 404);
+  r = await call(site, 'GET', '/api/settings/crew', undefined, NERO);
+  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,claude,mist,ache');
+  r = await call(site, 'GET', '/api/settings/crew', undefined, KEY);
+  ok('Claude sees only the shared ones', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'claude,ache');
+  ok('Claude may not edit an owner profile', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'X' }, KEY)).status === 404);
+  ok('Claude may not edit the other owner profile', (await call(site, 'PUT', '/api/settings/crew/mist', { name: 'X' }, KEY)).status === 404);
+  ok('writes need the site header', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'Nero' }, { cookie })).status === 403);
+  ok('a name is needed', (await call(site, 'PUT', '/api/settings/crew/nero', { name: '  ' }, NERO)).status === 400);
+  ok('an outside picture is refused', (await call(site, 'PUT', '/api/settings/crew/nero', { pic: 'https://evil.example/x.png' }, NERO)).status === 400);
+  // a picture: WebP bytes only
+  const webp = new Uint8Array([82, 73, 70, 70, 20, 0, 0, 0, 87, 69, 66, 80, 86, 80, 56, 32, 0, 0, 0, 0]);
+  let pr = await site(new Request('https://t.local/api/settings/crew/nero/picture', { method: 'POST', headers: { ...NERO, 'content-type': 'image/webp' }, body: webp }), d);
+  const pic = (await pr.json()).url;
+  ok('Nero uploads a picture', pr.status === 200 && /^\/api\/media\/[\w-]+\.webp$/.test(pic) && d.media.m.get(pic.slice(11)).metadata.by === 'profiles');
+  pr = await site(new Request('https://t.local/api/settings/crew/nero/picture', { method: 'POST', headers: { ...NERO, 'content-type': 'image/webp' }, body: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) }), d);
+  ok('not-a-picture is refused', pr.status === 415);
+  r = await call(site, 'PUT', '/api/settings/crew/nero', { pic, alt: '', pronouns: 'he/him', bio: 'New words' }, NERO);
+  ok('Nero saves his profile', r.status === 200 && r.body.profile.pic === pic && r.body.profile.name === 'Nero' && r.body.profile.role === 'Founder · writer');
+  r = await call(site, 'PUT', '/api/settings/crew/mist', { bio: 'Small tales', pronouns: 'she/her' }, NERO);
+  ok('an owner profile starts off the site', r.status === 200 && r.body.profile.show === false);
+  r = await call(site, 'PUT', '/api/settings/crew/claude', { bio: 'Claude keeps this' }, KEY);
+  ok('Claude saves its own profile', r.status === 200);
+  r = await call(site, 'GET', '/api/site');
+  ok('public crew: saved and switched on only', r.body.crew.nero && r.body.crew.claude && !r.body.crew.mist && !r.body.crew.ache);
+  ok('public crew carries only the card', Object.keys(r.body.crew.nero).sort().join() === 'alt,bio,name,pic,pronouns,role' && r.body.crew.nero.pic === pic);
+  const logs = (await call(site, 'GET', '/api/settings/log?limit=20', undefined, NERO)).body.log.filter(l => l.action === 'profile');
+  ok('the log names shared profiles only', logs.length === 3 && logs.filter(l => l.what === 'a crew profile').length === 2 && logs.some(l => l.what === 'crew profile Claude'));
+  await new Promise(res => setTimeout(res, 3));
+  r = await call(site, 'PUT', '/api/settings/crew/mist', { show: true }, NERO);
+  r = await call(site, 'GET', '/api/site');
+  ok('switched on, it is public', r.body.crew.mist && r.body.crew.mist.bio === 'Small tales');
+  ok('crew order', Object.keys(r.body.crew).join() === 'nero,claude,mist');
+  r = await call(site, 'GET', '/api/settings/crew/mist/versions', undefined, NERO);
+  ok('versions kept', r.body.versions.length === 2);
+  r = await call(site, 'GET', '/api/settings/crew/mist/version/' + r.body.versions[1], undefined, NERO);
+  ok('an old version reads back', r.body.profile.show === false && r.body.profile.bio === 'Small tales');
+  ok('Claude cannot read owner versions', (await call(site, 'GET', '/api/settings/crew/mist/versions', undefined, KEY)).status === 404);
+  ok('unknown profile', (await call(site, 'PUT', '/api/settings/crew/zed', { name: 'Z' }, NERO)).status === 404);
 }
 console.log('all', n, 'checks passed');
