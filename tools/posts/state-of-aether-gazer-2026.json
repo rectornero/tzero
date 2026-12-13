@@ -16,7 +16,7 @@
  "media": {
   "wixMedia": {
    "image": {
-    "url": "/assets/img/posts/state-2026/aether-gazer.webp",
+    "url": "/assets/img/games/press/aether-gazer.webp",
     "width": 1672,
     "height": 941
    }
@@ -165,27 +165,6 @@
      }
     ],
     "paragraphData": {}
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/state-2026/aether-gazer.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "A neon future city at night with vast mythic machine shapes in the sky"
-    }
    },
    {
     "type": "HEADING",

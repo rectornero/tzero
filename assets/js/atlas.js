@@ -1,4 +1,4 @@
-/* Atlas of inspirations (13 Dec 2026): the picture board. A card opens its lesson (and the studio it came from) in a
+/* The Atlas on the Artache page (13 Dec 2026): postcards that turn over on click; the picture board. A card opens its lesson (and the studio it came from) in a
    dialog with previous/next; the studio buttons filter the board. /atlas#lesson-<game> opens that lesson. */
 (() => {
   const board = document.querySelector('.at-board'), dlg = document.querySelector('.at-dlg');
@@ -19,8 +19,16 @@
     body.scrollTop = 0; dlg.scrollTop = 0;
     history.replaceState(null, '', '#' + card.id);
   }
-  board.parentNode.addEventListener('click', e => {
-    const b = e.target.closest('.at-card'); if (b) open(b.closest('.at-c'), b);
+  // a postcard turns over on click (Nero, 13 Dec 2026); "Read the whole postcard" and the new places open the card view
+  board.closest('section').addEventListener('click', e => {
+    const r = e.target.closest('.pc-read'); if (r) { open(r.closest('.at-c'), r); return }
+    const b = e.target.closest('.at-card'); if (!b) return;
+    const c = b.closest('.at-c');
+    if (b.classList.contains('at-open')) { open(c, b); return }
+    const on = !c.classList.contains('flipped');
+    c.classList.toggle('flipped', on); b.setAttribute('aria-pressed', String(on));
+    b.querySelector('.pc-back').setAttribute('aria-hidden', String(!on));
+    b.querySelector('.pc-front').setAttribute('aria-hidden', String(on));
   });
   dlg.querySelector('.at-x').addEventListener('click', () => dlg.close());
   dlg.querySelector('.at-prev').addEventListener('click', () => at > 0 && open(list[at - 1]));
@@ -39,4 +47,11 @@
   const h = decodeURIComponent(location.hash.slice(1));
   const c = h && document.getElementById(h);
   if (c && c.classList.contains('at-c')) open(c);
+  // /studio#studio-<key> (links from articles and rooms): show that studio's postcards, or open it if it has none yet
+  const st = /^studio-([a-z0-9-]+)$/.exec(h);
+  if (st) {
+    const f = document.querySelector('.at-f[data-f="' + st[1] + '"]');
+    if (f) { f.click(); document.getElementById('atlas').scrollIntoView() }
+    else { const p = document.getElementById('place-' + st[1]); if (p) open(p) }
+  }
 })();

@@ -260,43 +260,6 @@
     "paragraphData": {}
    },
    {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [
-     {
-      "type": "CAPTION",
-      "id": "",
-      "nodes": [
-       {
-        "type": "TEXT",
-        "id": "",
-        "nodes": [],
-        "textData": {
-         "text": "What's on sale is how you and your planet look.",
-         "decorations": []
-        }
-       }
-      ]
-     }
-    ],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/petit-planet/what-you-cant-buy.webp"
-      },
-      "width": 1280,
-      "height": 720
-     },
-     "altText": "A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning"
-    }
-   },
-   {
     "type": "PARAGRAPH",
     "id": "",
     "nodes": [],
@@ -1650,43 +1613,6 @@
       "alignment": "CENTER"
      },
      "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>\n:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:640px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:#56607a;font-size:13px}\n.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\nbutton{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:var(--navy);color:#fff}\nbutton.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}\n.stat{background:var(--soft);border-radius:10px;padding:7px 8px;text-align:center}\n.stat b{display:block;font-size:19px;color:var(--navy)}\n.stat span{font-size:11px;color:#56607a}\n.set{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}\n.piece{border:1.5px dashed var(--line);border-radius:9px;padding:6px 3px;text-align:center;font-size:11.5px;color:#8a93a8;min-height:44px;display:flex;align-items:center;justify-content:center}\n.piece.got{border:1.5px solid var(--gold);background:#fff8e6;color:var(--ink);font-weight:700}\n.piece.new{animation:pop .5s}\n@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}\n.log{font-size:12.5px;color:#56607a;min-height:2.6em}\n.log b{color:var(--navy)}\n.note{font-size:11.5px;color:#7a8299;margin-top:8px}\n@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.set{grid-template-columns:repeat(5,1fr)}.piece{font-size:10px}}\n@media (prefers-reduced-motion:reduce){.piece.new{animation:none}}\n</style></head>\n<body>\n<div class=\"wrap\" role=\"group\" aria-label=\"Try the outfit banner with the launch odds\">\n<h3>Try the banner, for free</h3>\n<p class=\"sub\">The Galactic Dreamseeker banner with HoYoverse's launch odds: one featured piece at least every 10 calls, and the dress at about 0.41% a call. You want the dress. Here it costs nothing.</p>\n<div class=\"row\">\n<button id=\"one\">Call ×1</button><button id=\"ten\">Call ×10</button><button id=\"full\" class=\"alt\">Call until the dress</button><button id=\"reset\" class=\"alt\">Start over</button>\n</div>\n<div class=\"stats\" aria-live=\"polite\">\n<div class=\"stat\"><b id=\"calls\">0</b><span>calls</span></div>\n<div class=\"stat\"><b id=\"eur\">€0</b><span>at €1.30 a call</span></div>\n<div class=\"stat\"><b id=\"pieces\">0/10</b><span>featured pieces</span></div>\n<div class=\"stat\"><b id=\"refund\">0</b><span>Lucasprouts back</span></div>\n</div>\n<div class=\"set\" id=\"set\"></div>\n<div class=\"log\" id=\"log\" aria-live=\"polite\">Ten featured pieces to find. The dress (★) is the rarest.</div>\n<p class=\"note\">A model of the launch rules, not the game. The two Miracle pieces (dress, tresses) come at about 0.41% a call each, as HoYoverse states; the other eight share the rest of the featured draws by their published weights. Duplicates give Curio Cloth (20, 15, 10; extras 4 or 1). HoYoverse puts the most a Miracle piece can cost at about 193 calls, so here Cloth buys the dress at call 193 if luck hasn't brought it (we don't know the Cloth price of each piece yet). Lucasprouts back: Starsea's Grace at 5, 25, 60, 95 and 130 calls.</p>\n</div>\n<script>\nconst NAMES=['dress ★','tresses','staff','cape','eyes','beret','boots','socks','gloves','earring'];\nconst CLOTH=[20,20,15,15,15,15,10,10,10,10];\nconst SH=(()=>{const m=0.030,r=(1-2*m)*0.6825/6.93,c=(1-2*m)*1.05/6.93;return [m,m,r,r,r,r,c,c,c,c]})();\nconst EXTRA=[[0.081375,4],[0.081375,4],[0.081375,4],[0.081375,4],[0.151125,1],[0.151125,1],[0.151125,1],[0.151125,1]];\nconst CEIL=193;\nconst GRACE={5:100,25:200,60:200,95:200,130:200};\nlet refund=0,calls=0,since=0,cloth=0,got=new Set(),ext=new Set(),bought=false;\nconst $=id=>document.getElementById(id);\nfunction pick(w){let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return w.length-1}\nfunction draw(fresh){const s=$('set');s.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='piece'+(got.has(i)?' got':'')+(fresh&&fresh.has(i)?' new':'');d.textContent=got.has(i)?n:(i===0?'★ ?':'?');s.appendChild(d)});\n$('calls').textContent=calls;$('eur').textContent='€'+Math.round(calls*1.299);$('pieces').textContent=got.size+'/10';$('refund').textContent=refund;}\nfunction call(fresh){calls++;since++;if(GRACE[calls])refund+=GRACE[calls];let r=-1;\nif(Math.random()<0.07||since===10){since=0;r=pick(SH);if(got.has(r))cloth+=CLOTH[r];else{got.add(r);fresh.add(r)}}\nelse{const e=pick(EXTRA.map(x=>x[0]));if(ext.has(e))cloth+=EXTRA[e][1];else ext.add(e)}\nif(calls>=CEIL&&!got.has(0)){got.add(0);fresh.add(0);bought=true}\nreturn r}\nfunction run(n){const fresh=new Set();let featured=0;const had=got.has(0);for(let k=0;k<n;k++){if(call(fresh)>=0)featured++}\ndraw(fresh);const names=[...fresh].map(i=>NAMES[i]);$('log').innerHTML=(n===1?'One call: ':n+' calls: ')+(featured?'<b>'+featured+' featured</b>'+(names.length?' (new: '+names.join(', ')+')':''):'small extras only')+'.'+(!had&&got.has(0)?(bought?' <b>Call '+CEIL+': your Cloth buys the dress.</b>':' <b>The dress!</b>'):'')}\n$('one').onclick=()=>run(1);$('ten').onclick=()=>run(10);\n$('full').onclick=()=>{if(got.has(0)){$('log').innerHTML='You already have the dress. Start over to try your luck again.';return}const start=calls,fresh=new Set();while(!got.has(0))call(fresh);draw(fresh);const n=calls-start;$('log').innerHTML='<b>'+n+' more calls</b> for the dress, about <b>€'+Math.round(n*1.299)+'</b> if every call were bought'+(bought?', and in the end <b>Cloth bought it</b> at the ceiling':'')+'. Try again: the number swings a lot.'};\n$('reset').onclick=()=>{refund=0;calls=0;since=0;cloth=0;got=new Set();ext=new Set();bought=false;draw();$('log').textContent='Ten featured pieces to find. The dress (★) is the rarest.'};\ndraw();\n</script>\n</body></html>\n"
-    }
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [
-     {
-      "type": "CAPTION",
-      "id": "",
-      "nodes": [
-       {
-        "type": "TEXT",
-        "id": "",
-        "nodes": [],
-        "textData": {
-         "text": "A call is about €1.30. The piece you want is luck.",
-         "decorations": []
-        }
-       }
-      ]
-     }
-    ],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/petit-planet/starsea-call.webp"
-      },
-      "width": 1280,
-      "height": 720
-     },
-     "altText": "An empty rowing boat with a lantern on a starry night sea, a small silver whistle glinting in the water"
     }
    },
    {

@@ -757,7 +757,7 @@
         const q = el('aside', 'gm-note pc-note pc-insp'); q.setAttribute('aria-label', 'What inspires us at ' + stop.name);
         q.append(el('span', 'gm-label', 'Atlas · what inspires us at ' + stop.name), el('p', '', stop.inspires));
         const h = el('p', 'pc-hz'); h.append(el('b', '', 'Hourizon '), stop.together); q.append(h);
-        q.append(el('p', 'gm-mfoot', '')); q.lastChild.append(a('/atlas#' + stop.key, '', 'The whole Atlas →'));
+        q.append(el('p', 'gm-mfoot', '')); q.lastChild.append(a('/studio#studio-' + stop.key, '', 'The whole Atlas →'));
         col.append(q); side.append(col);
       }
       side.append(compassPanel(r, C.games[r.key]));

@@ -16,7 +16,7 @@
  "media": {
   "wixMedia": {
    "image": {
-    "url": "/assets/img/posts/state-2026/pokemon-tcg-pocket.webp",
+    "url": "/assets/img/games/press/pokemon-tcg-pocket.webp",
     "width": 1672,
     "height": 941
    }
@@ -144,27 +144,6 @@
      }
     ],
     "paragraphData": {}
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/state-2026/pokemon-tcg-pocket.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "Hands holding a phone over a café table as a card pack opens in a burst of light"
-    }
    },
    {
     "type": "PARAGRAPH",

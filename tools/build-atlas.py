@@ -1,47 +1,31 @@
-"""Atlas of inspirations (Nero, 12 Dec 2026): the studios we learn from, what inspires us in each, and the next step
-we'd love to take with them. No rules on this page. Text in assets/atlas.json; pictures and links from assets/games.json.
-Run: python3 tools/build-atlas.py  (writes atlas.html from games.html's header and footer)"""
-import json, html, re, os
+"""Atlas of inspirations, inside the Artache page (Nero, 13 Dec 2026: "the Artache page is not that rich, integrate the
+Atlas inside it"). Every lesson is a postcard on a table: the front is the game's key art with the lesson's title, the
+back (it flips on click) has the lesson in Nero's words, a stamp in the game's colour and the studio as the sender.
+The whole text and the studio's inspiration open in a card view. Lessons lead, studios follow (Nero, 13 Dec).
+Text: assets/atlas.json (studios) + assets/nextgen.json games[k].note (lessons). Pictures: assets/games.json key art.
+Run: python3 tools/build-atlas.py  (rewrites the block between <!-- atlas:start --> and <!-- atlas:end --> in studio.html)"""
+import json, html, os, re
 A = json.load(open('assets/atlas.json')); G = json.load(open('assets/games.json'))['rooms']
-src = open('games.html').read()
+NG = json.load(open('assets/nextgen.json'))['games']
 e = lambda t: html.escape(t, quote=True)
-head = src[:src.index('<title>')].replace('<html lang="en" data-drawn="wait">', '<html lang="en">')
-head = head.replace('<link rel="stylesheet" href="/assets/css/games.css">', '<link rel="stylesheet" href="/assets/css/games.css">\n<link rel="stylesheet" href="/assets/css/atlas.css">')
-desc = 'The Atlas of inspirations: the game studios TZERØ learns from, what inspires us in each, and the next step we would love to take with them.'
-meta = f'''<title>Atlas of inspirations | TZERØ</title>
-<meta name="description" content="{e(desc)}">
-<link rel="canonical" href="https://tzero.live/atlas">
-<meta property="og:site_name" content="TZERØ">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Atlas of inspirations | TZERØ">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The TZERØ logo, The Videogame Journal, over art from our own games">
-<meta name="twitter:card" content="summary_large_image">
-</head><body class="reading games-page atlas-page">
-'''
-body_start = src[src.index('<canvas id="bg"'):src.index('<main')]
-body_start = body_start.replace(' aria-current="page"', '')
-footer = src[src.index('<footer id="publisher">'):src.index('</footer>') + 9]
 def art(k):
-    r = G[k]; a = r.get('art') or {}
-    s = a.get('src') or r.get('cover') or ''
-    return s, a.get('pos', '50% 30%')
-def img(k, sizes, cls=''):
+    a = G[k].get('art') or {}
+    return a.get('src') or G[k].get('cover') or '', a.get('pos', '50% 30%')
+def img(k, sizes):
     src, pos = art(k)
     t = src.replace('/assets/img/', '/assets/img/t/')
     ss = f' srcset="{e(t)} 800w, {e(src)} 1600w" sizes="{sizes}"' if os.path.exists('.' + t) else ''
-    return f'<img{cls} src="{e(src)}"{ss} alt="" loading="lazy" decoding="async" style="object-position:{e(pos)}">'
-# Lessons lead, studios follow (Nero, 13 Dec 2026), as a picture board (Nero, 13 Dec: the stacked version was
-# "linear, boring... a wall of text"): every lesson is a key-art card with its title on the picture and its studio
-# on a small tag; the text opens in a card view (assets/js/atlas.js). Studios without lessons yet: "New places".
-NG = json.load(open('assets/nextgen.json'))['games']
+    return f'<img src="{e(src)}"{ss} alt="" loading="lazy" decoding="async" style="object-position:{e(pos)}">'
 def paras(t): return ''.join(f'<p>{e(x)}</p>' for x in t.split('\n\n') if x.strip())
-def studio_html(s):
+def first(t, n=190):
+    p = t.split('\n\n')[0]
+    if len(p) <= n: return p
+    cut = p[:n].rsplit(' ', 1)[0]
+    return cut.rstrip(',;:') + '…'
+short = lambda s: s.get('short') or s['name']
+def studio_html(s, label):
     chips = ''.join(f'<li><a href="/games/{k}">{e(G[k]["name"])}</a></li>' for k in s['games'])
-    return (f'<div class="at-s"><p class="at-k">Where it came from</p><h3>{e(s["name"])}</h3>'
+    return (f'<div class="at-s"><p class="at-k">{label}</p><h3>{e(s["name"])}</h3>'
             f'<p class="at-in"><b>What inspires us: </b>{e(s["inspires"])}</p>'
             f'<p class="at-to"><b>Hourizon</b> {e(s["together"])}</p><ul class="at-chips">{chips}</ul></div>')
 LES, NEW = [], []
@@ -54,75 +38,77 @@ for s in A['studios']:
     if not got: NEW.append(s)
 # rows that fill the 12 columns: 7+5, 4+4+4, 5+7, 4+4+4, 6+6
 SHAPES = ['w7 h4', 'w5 h4', 'w4 h3', 'w4 h3', 'w4 h3', 'w5 h4', 'w7 h4', 'w4 h3', 'w4 h3', 'w4 h3', 'w6 h4', 'w6 h4']
+TILT = [-1.6, 1.1, -0.6, 1.5, -1.2, 0.7]
 cards = []
 for i, (k, t, b, s) in enumerate(LES, 1):
-    sh = SHAPES[(i - 1) % len(SHAPES)]
-    cards.append(f'''    <li class="at-c {sh}" data-studio="{e(s["key"])}" id="lesson-{e(k)}" style="--r:{[-1.6, 1.1, -0.6, 1.5, -1.2, 0.7][i % 6]}deg">
-      <button type="button" class="at-card" aria-haspopup="dialog" aria-label="Lesson {i}: {e(t)}, from {e(G[k]["name"])} by {e(s["name"])}">
-        {img(k, "(max-width: 700px) 92vw, 46vw")}
-        <span class="at-tag">from {e(s.get("short") or s["name"])}</span>
-        <span class="at-cap"><span class="at-num">Lesson {i:02d} · {e(G[k]["name"])}</span><span class="at-title">{e(t)}</span></span>
+    acc = G[k].get('accent') or '#3a55c4'
+    cards.append(f'''    <li class="at-c {SHAPES[(i - 1) % len(SHAPES)]}" data-studio="{e(s["key"])}" id="lesson-{e(k)}" style="--r:{TILT[i % 6]}deg;--acc:{e(acc)}">
+      <button type="button" class="at-card" aria-pressed="false" aria-label="Lesson {i}: {e(t)}. Postcard from {e(G[k]["name"])}, by {e(s["name"])}. Turn it over">
+        <span class="pc-face pc-front">{img(k, "(max-width: 900px) 92vw, 46vw")}<span class="at-cap"><span class="at-num">Lesson {i:02d} · {e(G[k]["name"])}</span><span class="at-title">{e(t)}</span></span><span class="at-turn" aria-hidden="true">Turn over ↻</span></span>
+        <span class="pc-face pc-back" aria-hidden="true">
+          <span class="pb-msg"><span class="pb-title">{e(t)}</span><span class="pb-text">{e(first(b))}</span><span class="pb-sign">— Nero</span></span>
+          <span class="pb-addr"><span class="pb-stamp"><span>{e(G[k]["name"])}</span></span><span class="pb-post" aria-hidden="true">TZERØ</span><span class="pb-line"><small>by</small> {e(short(s))}</span><span class="pb-line"><small>to</small> every player</span></span>
+        </span>
       </button>
-      <div class="at-full" hidden><p class="at-n">Lesson {i:02d} · <a href="/games/{k}">{e(G[k]["name"])}</a></p><h2>{e(t)}</h2>{paras(b)}<p class="at-sign">— Nero</p>{studio_html(s)}</div>
+      <button type="button" class="pc-read">Read the whole postcard</button>
+      <div class="at-full" hidden><p class="at-n">Lesson {i:02d} · <a href="/games/{k}">{e(G[k]["name"])}</a></p><h2>{e(t)}</h2>{paras(b)}<p class="at-sign">— Nero</p>{studio_html(s, "Where it came from")}</div>
     </li>''')
 news = []
 for s in NEW:
     k = s['games'][0]
-    news.append(f'''    <li class="at-c np" data-studio="{e(s["key"])}" id="place-{e(s["key"])}">
-      <button type="button" class="at-card" aria-haspopup="dialog" aria-label="{e(s["name"])}: what inspires us there">
-        {img(k, "(max-width: 700px) 46vw, 20vw")}
-        <span class="at-cap"><span class="at-num">New place</span><span class="at-title">{e(s["name"])}</span></span>
+    news.append(f'''    <li class="at-c np" data-studio="{e(s["key"])}" id="place-{e(s["key"])}" style="--acc:{e(G[k].get("accent") or "#3a55c4")}">
+      <button type="button" class="at-card at-open" aria-haspopup="dialog" aria-label="{e(s["name"])}: what we love there">
+        <span class="pc-face pc-front">{img(k, "(max-width: 700px) 46vw, 20vw")}<span class="at-cap"><span class="at-num">New place</span><span class="at-title">{e(short(s))}</span></span></span>
       </button>
-      <div class="at-full" hidden><p class="at-n">A new place on the map</p><h2>{e(s["name"])}</h2>{studio_html(s).replace('Where it came from', 'What we love there')}</div>
+      <div class="at-full" hidden><p class="at-n">A new place on the map</p><h2>{e(s["name"])}</h2>{studio_html(s, "What we love there")}</div>
     </li>''')
 studios_with = []
 for (_, _, _, s) in LES:
     if s['key'] not in [x['key'] for x in studios_with]: studios_with.append(s)
-chips = '<button type="button" class="at-f" aria-pressed="true" data-f="">All lessons</button>' + ''.join(
-    f'<button type="button" class="at-f" aria-pressed="false" data-f="{e(s["key"])}">{e(s.get("short") or s["name"])} <span>{sum(1 for x in LES if x[3]["key"] == s["key"])}</span></button>' for s in studios_with)
-CL = A.get('opening') or {}
-main = f'''<main class="wrap at-map">
-  <div class="at-head">
-    <div>
-      <p class="kicker">TZERØ · Atlas</p>
-      <h1>Atlas of inspirations</h1>
-      <p class="at-hand">Every picture is something a game taught me. Tap one to read it, and to meet the studio it came from. <span>— Nero</span></p>
+chips = '<button type="button" class="at-f" aria-pressed="true" data-f="">All</button>' + ''.join(
+    f'<button type="button" class="at-f" aria-pressed="false" data-f="{e(s["key"])}">{e(short(s))} <span>{sum(1 for x in LES if x[3]["key"] == s["key"])}</span></button>' for s in studios_with)
+block = f'''<!-- atlas:start (tools/build-atlas.py) -->
+  <section id="respect" class="at-map" aria-labelledby="atlas">
+    <div class="at-head">
+      <div>
+        <h2 id="atlas">The Atlas <small>what the games taught us</small></h2>
+        <p class="at-hand">Every postcard is something a game taught me. Turn one over to read it, and to meet the studio it came from. <span>— Nero</span></p>
+      </div>
+      <dl class="at-stats" aria-label="The Atlas in numbers">
+        <div><dt>Lessons</dt><dd>{len(LES)}</dd></div>
+        <div><dt>Studios</dt><dd>{len(studios_with)}</dd></div>
+        <div><dt>New places</dt><dd>{len(NEW)}</dd></div>
+      </dl>
     </div>
-    <dl class="at-stats" aria-label="The Atlas in numbers">
-      <div><dt>Lessons</dt><dd>{len(LES)}</dd></div>
-      <div><dt>Studios they came from</dt><dd>{len(studios_with)}</dd></div>
-      <div><dt>New places</dt><dd>{len(NEW)}</dd></div>
-    </dl>
-  </div>
-  <div class="at-filter" role="group" aria-label="Show lessons from one studio">{chips}</div>
-  <ul class="at-board" aria-label="Lessons">
+    <div class="at-table">
+      <div class="at-filter" role="group" aria-label="Show postcards from one studio">{chips}</div>
+      <ul class="at-board" aria-label="Postcards">
 {chr(10).join(cards)}
-  </ul>
-  <section class="at-newp" aria-labelledby="at-newh">
-    <h2 id="at-newh">New places <small>studios we admire, before any lesson</small></h2>
-    <ul class="at-row">
+      </ul>
+      <div class="at-newp">
+        <h3 id="at-newh">New places <small>studios we admire, before any lesson</small></h3>
+        <ul class="at-row" aria-labelledby="at-newh">
 {chr(10).join(news)}
-    </ul>
+        </ul>
+      </div>
+    </div>
+    <p class="at-hz-note"><b>“Say what inspires us in each company, and take the next step together with everyone.”</b> That’s the studio’s mission, in Nero’s words. The step we’d love to take with each studio is our Hourizon. Make games and want to take one together? <a href="/partners">Write to us</a>.</p>
+    <dialog class="at-dlg" aria-labelledby="at-dlg-h">
+      <div class="at-dlg-pic" aria-hidden="true"></div>
+      <div class="at-dlg-body"></div>
+      <div class="at-dlg-nav"><button type="button" class="at-prev">← Previous</button><button type="button" class="at-next">Next →</button></div>
+      <button type="button" class="at-x" aria-label="Close">×</button>
+    </dialog>
   </section>
-  <section class="at-end">
-    <h2>We're on the map too</h2>
-    <p>Artache is a small studio by the sea. If you make games and want to take one of these steps together, <a href="/partners">write to us</a>. <a href="/studio">Meet the studio →</a></p>
-  </section>
-  <dialog class="at-dlg" aria-labelledby="at-dlg-h">
-    <div class="at-dlg-pic" aria-hidden="true"></div>
-    <div class="at-dlg-body"></div>
-    <div class="at-dlg-nav"><button type="button" class="at-prev">← Previous</button><button type="button" class="at-next">Next →</button></div>
-    <button type="button" class="at-x" aria-label="Close">×</button>
-  </dialog>
-</main>
-
-'''
-scripts = '''<script src="/assets/js/atlas.js" defer></script>
-<script src="/assets/js/worlds.js" defer></script>
-<script src="/assets/js/tools.js" defer></script>
-<script src="/assets/js/scene.js" defer></script>
-<script src="/assets/js/wix.js" defer></script>
-</body></html>
-'''
-open('atlas.html', 'w').write(head + meta + body_start + main + footer + '\n' + scripts)
-print('atlas.html', len(LES), 'lessons', len(NEW), 'new places')
+<!-- atlas:end -->'''
+p = 'studio.html'; s = open(p).read()
+if '<!-- atlas:start' in s:
+    s = re.sub(r'<!-- atlas:start.*?<!-- atlas:end -->', lambda m: block, s, flags=re.S)
+else:
+    a = s.index('  <section id="respect">'); b = s.index('</section>', a) + len('</section>')
+    s = s[:a] + block + s[b:]
+if 'atlas.css' not in s:
+    s = s.replace('<link rel="stylesheet" href="/assets/css/studio.css">', '<link rel="stylesheet" href="/assets/css/studio.css">\n<link rel="stylesheet" href="/assets/css/atlas.css">')
+    s = s.replace('<script src="/assets/js/worlds.js" defer></script>', '<script src="/assets/js/atlas.js" defer></script>\n<script src="/assets/js/worlds.js" defer></script>', 1)
+open(p, 'w').write(s)
+print('studio.html: atlas with', len(LES), 'postcards and', len(NEW), 'new places')

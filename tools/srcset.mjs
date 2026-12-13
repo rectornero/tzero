@@ -13,7 +13,7 @@ let chromium; try { ({ chromium } = require('playwright')) } catch { ({ chromium
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const BASE = process.argv[2] || 'http://localhost:8787';
 const PAGES = { 'index.html': '/', 'studio.html': '/studio', 'story.html': '/story', 'starchasers.html': '/starchasers', 'lab.html': '/lab',
-  'atlas.html': '/atlas', 'next-gen.html': '/next-gen', 'partners.html': '/partners', 'timeline.html': '/timeline',
+'next-gen.html': '/next-gen', 'partners.html': '/partners', 'timeline.html': '/timeline',
   'road-to-next-gen.html': '/road-to-next-gen', 'design-studies.html': '/design-studies', 'scrapbook.html': '/scrapbook' };
 const OWN = /^\/assets\/img\/(?!wix\/|t\/|share\/|worlds\/)([^?#"]+)\.(?:webp|jpe?g|png)$/i;
 
