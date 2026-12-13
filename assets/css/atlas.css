@@ -131,3 +131,7 @@
 .pb-doodle{left:auto;top:auto;right:6px;bottom:6px;font-size:28px}
 .np-back{padding-bottom:58px}.np-back .pb-text{-webkit-line-clamp:4}.np-back .pb-hz{-webkit-line-clamp:2}
 #respect,#atlas{scroll-margin-top:84px}
+/* 13 Dec, Nero: marker titles read unclearly, and the wavy red line looked like a spellcheck error */
+.at-title{font-family:"Kalam","Caveat",cursive;font-weight:700;letter-spacing:0;line-height:1.05;transform:rotate(-1deg);text-shadow:0 2px 3px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.35)}
+.pc-front::after{background:linear-gradient(180deg,rgba(10,16,40,0) 45%,rgba(10,16,40,.9) 100%)}
+.pb-ul{text-decoration:none;color:#c8202f}
