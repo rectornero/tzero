@@ -87,17 +87,12 @@
   const TINT = { hi: 'a lot of room', good: 'good room', mid: 'some room', lo: 'little room' };
   const tint = v => v >= 80 ? 'hi' : v >= 60 ? 'good' : v >= 40 ? 'mid' : 'lo';
   function chip(r) {
-    const cg = CP[r.key]; if (!cg) return null;
-    let text, title, t;
-    if (cg.fun && cg.fun.stars) { const v = cg.fun.stars * 2; text = 'Fun ' + v + '/10'; title = 'Fun ' + v + ' out of 10: Nero\'s own score'; t = v * 10 }
-    else if (cg.reception && (cg.reception.score != null || cg.reception.stars)) {
-      const rc = cg.reception, v = rc.score != null ? rc.score : rc.stars * 2, one = rc.n === 1;
-      text = 'Fun ' + v + '/10' + (one ? ' · one source' : ''); t = v * 10;
-      title = 'Fun ' + v + ' out of 10, our estimate from ' + (one ? 'one source only' + (rc.only ? ' (' + rc.only + ')' : '') : rc.n + ' sources (' + rc.of + ')');
-    } else if (cg.index != null && !cg.solo) { text = 'Freedom: ' + TINT[tint(cg.index)]; title = 'Freedom ' + cg.index + ' of 100 (' + TINT[tint(cg.index)] + ')'; t = cg.index }
-    else return null;
-    const a = el('a', 'cmp-chip t-' + tint(t)); a.href = '/games/' + r.key + '#meter'; a.title = title + '. The Compass reading in the game\'s room';
-    a.append(el('span', 'sr', 'Compass for ' + r.name + ': '), document.createTextNode(text));
+    // Travel, not a dashboard (Nero, 12 Dec 2026): the shelf card's chip is a small postage stamp with the price, the
+    // hard number he loves; Fun and Freedom live in each game's room
+    const cg = CP[r.key]; if (!cg || !cg.price) return null;
+    const fg = cg.price.fig || cg.price.big, unit = cg.price.unit || '';
+    const a = el('a', 'cmp-chip cmp-stamp'); a.href = '/games/' + r.key + '#meter'; a.title = 'Price: ' + cg.price.big + (cg.price.small ? ' · ' + cg.price.small : '');
+    a.append(el('span', 'sr', 'Price of ' + r.name + ': '), el('b', '', fg), document.createTextNode(unit ? ' ' + unit : ''));
     return a;
   }
   // a card and its Compass chip, side by side in one box

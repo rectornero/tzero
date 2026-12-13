@@ -340,3 +340,8 @@
   .tk-all{display:flex;justify-content:flex-end;min-height:46px;padding:0 16px;border-left:0}
 }
 @media (max-width:560px){.ss-row>.cmp-box{flex:0 0 42%;scroll-snap-align:start}.ss-row>.cmp-box>.ss-box{flex:none}}
+/* Travel (Nero, 12 Dec 2026): the shelf chip is a little postage stamp with the price */
+.cmp-chip.cmp-stamp{border-radius:2px;background:#fffaf0;border:1px dashed rgba(19,34,75,.45);outline:3px solid #fffaf0;box-shadow:0 0 0 4px rgba(19,34,75,.14),0 6px 14px -10px rgba(19,34,75,.6);transform:rotate(-1.5deg);font:500 12px/1.2 var(--body,"Geist"),system-ui,sans-serif;margin-top:4px}
+.cmp-chip.cmp-stamp::before{display:none}
+.cmp-chip.cmp-stamp b{font:800 14px var(--display);color:#13224b}
+@media (prefers-reduced-motion:reduce){.cmp-chip.cmp-stamp{transform:none}}

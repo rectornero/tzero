@@ -198,7 +198,7 @@
   }
 
   // Ache's note on an old gacha post: fun and irreverent, never judging (Nero, Nov 2026) (written per article, frozen with it)
-  const LEVELS = { warning: 'Ache’s note · eyes open', caution: 'Ache’s note · heads up', cheer: 'Ache’s note · proud of you' };
+  const LEVELS = { warning: 'Ache’s note · been there', caution: 'Ache’s note · confession', cheer: 'Ache’s note · proud of you' };
   function acheNote(post) {
     const a = post.ache;
     const box = el('aside', 'ache-note lv-' + (LEVELS[a.level] ? a.level : 'caution'));
@@ -210,12 +210,12 @@
     const main = el('div', 'ache-main');
     main.append(el('span', 'ache-kicker', LEVELS[a.level] || LEVELS.caution), el('h2', '', a.title), el('p', '', a.note));
     if (a.watch && a.watch.length) {
-      const ul = el('ul', 'ache-watch'); ul.setAttribute('aria-label', 'Watch out for');
+      const ul = el('ul', 'ache-watch'); ul.setAttribute('aria-label', 'Things I fall for');
       a.watch.forEach(w => ul.append(el('li', '', w)));
       main.append(ul);
     }
-    if (a.tip) { const t = el('p', 'ache-tip'); t.append(el('b', '', 'Ache’s tip '), document.createTextNode(a.tip)); main.append(t) }
-    main.append(el('span', 'ache-sign', '— Ache, critic and player bodyguard (self-appointed)'));
+    if (a.tip) { const t = el('p', 'ache-tip'); t.append(el('b', '', 'Note to self '), document.createTextNode(a.tip)); main.append(t) }
+    main.append(el('span', 'ache-sign', '— Ache, critic, player, and one more pull from trouble (self-diagnosed)'));
     box.append(face, main);
     return box;
   }
@@ -243,14 +243,17 @@
     const head = el('div', 'tn-head');
     head.append(el('span', 'tn-kicker', 'Then and now'), el('span', 'tn-when', t.game ? t.game + ' · a note from 2026' : 'A note from 2026'));
     box.append(head); if (t.title) box.append(el('h2', '', t.title)); box.append(...para(t.body));
-    if (t.meter) {
-      const m = el('a', 'tn-meter'); m.href = t.meter.href;
-      // the Compass Freedom index (Dec 2026) and its likely range; older frozen notes carry no band
-      m.append(el('b', '', t.meter.score + '/100'), document.createTextNode(' Freedom' + (t.meter.band ? ' (likely ' + t.meter.band[0] + '–' + t.meter.band[1] + ')' : '') + ', the Compass reading · see the analysis →'));
-      box.append(m);
-    }
+    // no Compass pill here any more (Nero, 12 Dec 2026): the note is a postcard, the numbers live in the room
     const sign = el('p', 'tn-sign', '— Nero');
     box.append(sign);
+    // under the lesson learned, what inspires us at the studio that makes the game (Nero, 12 Dec 2026)
+    const gk = t.meter && (String(t.meter.href || '').match(/\/games\/([^#/?]+)/) || [])[1];
+    if (gk) fetch('/assets/atlas.json').then(x => x.ok ? x.json() : null).then(A => {
+      const s = A && (A.studios || []).find(x => (x.games || []).includes(gk)); if (!s) return;
+      const d = el('div', 'tn-insp'), h = el('p', 'tn-hz'), l = el('p', 'tn-atlas'), go = el('a', '', 'The whole Atlas →');
+      go.href = '/atlas#' + s.key; l.append(go); h.append(el('b', '', 'Hourizon'), ' ' + s.together);
+      d.append(el('span', 'tn-kicker', 'What inspires us at ' + s.name), el('p', '', s.inspires), h, l); sign.after(d);
+    }).catch(() => {});
     if (t.risk) { const r = el('p', 'tn-risk', t.risk + ' '); const a = el('a', '', 'Where to find help'); a.href = NG + '#help'; r.append(a); box.append(r) }
     return box;
   }
@@ -278,13 +281,59 @@
     return nav;
   }
 
+  // Spoiler stop (Nero, 12 Dec 2026): an article that gives away a film or a game (post.spoilers = { work, note })
+  // opens with a big stop sign, and its text stays folded until the reader says they've seen it. Remembered per
+  // article; a link straight to a section counts as a yes. Without JavaScript the article shows as normal.
+  function spoilerStop(post, body) {
+    const sp = post.spoilers, key = 'tz-spoil-ok:' + post.slug, root = document.documentElement;
+    let ok = false;
+    try { ok = localStorage.getItem(key) === '1' } catch (e) {}
+    if (location.hash.length > 1 && !/^#(resume|:~:)/.test(location.hash)) ok = true;
+    const box = el('section', 'spoiler-stop'); box.setAttribute('aria-labelledby', 'spoiler-stop-h');
+    const sign = el('span', 'ss-sign', '!'); sign.setAttribute('aria-hidden', 'true');
+    const main = el('div', 'ss-main');
+    const h = el('h2', '', 'This article spoils ' + (sp.work || 'the whole story')); h.id = 'spoiler-stop-h';
+    main.append(el('span', 'ss-kicker', 'Spoiler stop'), h,
+      el('p', 'ss-note', sp.note || 'It talks about the whole story, ending included. If you haven’t seen it yet, we’d love you to see it first, then come back.'));
+    const acts = el('div', 'ss-acts');
+    const go = el('button', 'ss-go', 'I’ve seen it: show the article'); go.type = 'button';
+    const back = el('a', 'ss-back', 'Take me back to Articles'); back.href = '/posts';
+    acts.append(go, back); main.append(acts);
+    const passed = el('p', 'ss-passed', 'Spoilers below: ' + (sp.work || 'the whole story') + ', ending included.');
+    main.append(passed);
+    box.append(sign, main);
+    const open = save => {
+      root.classList.remove('spoil-held'); box.classList.add('passed');
+      if (save) { try { localStorage.setItem(key, '1') } catch (e) {} body.setAttribute('tabindex', '-1'); body.focus({ preventScroll: true }) }
+    };
+    go.addEventListener('click', () => open(true));
+    if (ok) open(false); else root.classList.add('spoil-held');
+    return box;
+  }
+
   // A page: its title and blocks on the white sheet, nothing else
+  // "Edit article" for Nero only: the editor leaves a hint in this browser when he signs in (admin.js), and the button
+  // is drawn only after /api/auth/me confirms he is still signed in as owner. Readers have no hint and ask nothing.
+  // The editor opens any article from /admin#<slug>, old frozen ones included (first save imports them).
+  function editButton(head, post) {
+    let hinted = false; try { hinted = localStorage.getItem('tz-editor') === 'owner' } catch (e) {}
+    if (!hinted) return;
+    fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(me => {
+      if (!me || me.role !== 'owner') throw 0;
+      const a = el('a', 'post-edit', '✎ Edit ' + (post.kind === 'page' ? 'page' : 'article'));
+      a.href = '/admin#' + encodeURIComponent(post.slug || slug);
+      a.title = 'Open this in the editor (only you see this button)';
+      head.prepend(a);
+    }).catch(code => { if (code === 401 || code === 0) try { localStorage.removeItem('tz-editor') } catch (e) {} });
+  }
+
   function page(post, parts) {
     const sheet = el('div', 'post-sheet page-sheet'), head = el('div', 'post-head'), body = el('div', 'post-body');
     head.append(el('h1', '', post.title));
     if (post.excerpt) head.append(el('p', 'post-dek', post.excerpt));
     body.appendChild(RICOS.render(post.richContent, { title: post.title }));
     sheet.append(head, body); parts.push(sheet);
+    editButton(head, post);
     show(parts);
     art.removeAttribute('aria-busy');
   }
@@ -342,6 +391,7 @@
     meta.append(tag, el('span', '', WIX.date(post.firstPublishedDate)), by);
     if (post.minutesToRead) meta.append(el('span', '', post.minutesToRead + ' min read'));
     head.append(meta, el('h1', '', post.title));
+    editButton(head, post);
     const ng = post.ng || null;
     if (ng && ng.origTitle) head.append(el('p', 'ng-orig', 'First published as “' + ng.origTitle + '”'));
     if (ng && ng.stamp) head.append(stampLine(ng));
@@ -362,6 +412,7 @@
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
     if (ng && ng.then) sheet.append(thenNow(ng));
+    if (post.spoilers) sheet.append(spoilerStop(post, body));
     if (post.ache) sheet.append(acheNote(post));
     if (ng) margins(ng, body);
     sheet.append(body);

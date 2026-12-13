@@ -584,21 +584,26 @@
     const want = location.hash.slice(1);
     let wanted = ''; try { wanted = decodeURIComponent(want) } catch (e) {}
     if (!local && (me.role === 'owner' || me.role === 'admin')) loadOnsite();
-    if (!local && SLUG.test(wanted)) { open(wanted).catch(() => {}); return list() }
+    if (!local && SLUG.test(wanted)) { open(wanted).catch(e => status('Could not open “' + wanted + '”: ' + (e.message === 'not found' ? 'it is not saved in the site yet (an old Wix-only post). Pick it from On the site or start it new.' : e.message), true)); return list() }
     if (wip && wip.post && (wip.post.title || (wip.post.richContent.nodes || []).length > 1) && Date.now() - wip.at < 7 * 864e5) {
       load(wip.post, {}); status('Brought back your last unsaved draft');
     }
     list();
   }
+  // Article pages show "Edit article" only to Nero: they can't read the session cookie (HttpOnly), so the editor leaves
+  // this hint, and an article page that finds it asks /api/auth/me once before drawing the button (readers never ask)
+  const hint = on => { try { on ? localStorage.setItem('tz-editor', 'owner') : localStorage.removeItem('tz-editor') } catch (e) {} };
   function become(who) {
     me = who;
+    if (!local) hint(me.role === 'owner');
     document.body.classList.add('role-' + me.role);
     $('me-role').textContent = { owner: 'Owner', admin: 'Admin', collaborator: 'Collaborator' }[me.role] || me.role;
   }
   $('local').onclick = () => { local = true; become(me); $('who').textContent = 'Not signed in · drafts stay in this browser'; start() };
-  $('signout').onclick = async () => { await api('/api/auth/logout', { method: 'POST' }).catch(() => {}); dirty = false; location.href = '/admin' };
+  $('signout').onclick = async () => { hint(false); await api('/api/auth/logout', { method: 'POST' }).catch(() => {}); dirty = false; location.href = '/admin' };
   const why = new URLSearchParams(location.search).get('signin');
   fetch('/api/auth/me', { credentials: 'same-origin' }).then(async r => {
+    if (!r.ok) hint(false);
     if (r.ok) { become(await r.json()); $('who').textContent = 'Signed in as ' + me.login; $('signout').hidden = false; start(); return }
     const j = await r.json().catch(() => ({}));
     gate(why === 'denied' ? 'That GitHub account is not on the team. Ask Nero for an invite.' : why ? 'Sign-in did not finish. Try again.' : j.ready === false ? 'GitHub sign-in is not set up yet. You can still try the editor here; drafts stay in this browser.' : '');

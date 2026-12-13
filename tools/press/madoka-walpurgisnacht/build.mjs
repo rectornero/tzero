@@ -16,7 +16,7 @@ const r = toRicos(md);
 const words = md.split(/\s+/).length;
 const post = {
   id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: '2026-12-11T02:10:00Z',
-  categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)),
+  categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, spoilers: { work: 'Walpurgisnacht: Rising', note: 'It talks about the whole film, from the first scene to the last, ending included. If you haven’t seen it yet, we’d love you to see it first, then come back.' }, minutesToRead: Math.max(1, Math.round(words / 230)),
   media: { wixMedia: { image: { url: '/assets/img/posts/madoka-walpurgisnacht/cover.webp', width: 1600, height: 900, altText: 'Walpurgisnacht: Rising key visual: Homura’s black wings and Madoka in pink' } }, displayed: true, custom: true },
   seoData: { tags: [{ type: 'title', children: 'Walpurgisnacht Rising: the worst Madoka film, the best ending | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },
   richContent: { nodes: r.nodes }, ...(r.ache ? { ache: r.ache } : {}),

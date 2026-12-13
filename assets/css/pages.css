@@ -146,7 +146,7 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .ache-note p{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
 .ache-watch{list-style:none;margin:2px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ache-watch li{font-family:var(--mono);font-size:12px;padding:5px 10px 5px 26px;border-radius:99px;background:#fff;border:1px solid color-mix(in srgb,var(--lv) 30%,transparent);color:var(--ink);position:relative}
-.ache-watch li::before{content:"!";position:absolute;left:7px;top:50%;transform:translateY(-50%);width:13px;height:13px;border-radius:50%;background:var(--lv);color:#fff;font:700 12px/13px var(--mono);text-align:center}
+.ache-watch li::before{content:"✶";position:absolute;left:7px;top:50%;transform:translateY(-50%);width:13px;height:13px;border-radius:50%;background:var(--lv);color:#fff;font:700 12px/13px var(--mono);text-align:center}
 .lv-cheer .ache-watch li::before{content:"✓"}
 .ache-tip{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--lv) 9%,#fff);font-size:16px!important}
 .ache-tip b{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lv);margin-right:6px}
@@ -423,3 +423,14 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 /* article headings raised one level so none is skipped (ricos.js): they keep the look of the level they had */
 .post-body h2.hl-3,.post-body h2.hl-4,.post-body h3.hl-4{font-size:22px;margin:18px 0 0;padding-top:0;border-top:0}
 :root[data-world=overgame] .post-body h2:is(.hl-3,.hl-4){text-transform:none;font-weight:700;letter-spacing:normal}
+/* the studio's inspiration under Nero's lesson learned (12 Dec 2026) */
+.then-now .tn-insp{margin:14px 0 6px;padding:14px 0 0;border-top:1px dashed color-mix(in srgb,var(--b3,#13224b) 22%,transparent)}
+.then-now .tn-insp .tn-kicker{display:block;margin:0 0 6px}
+.then-now .tn-hz{font:600 22px/1.3 "Caveat",cursive;color:#23305e}
+.then-now .tn-hz b{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red,#d7182a);margin-right:6px}
+.then-now .tn-atlas{margin:0;font-size:15px}.then-now .tn-atlas a{color:var(--red,#d7182a);font-weight:600}
+/* "Edit article": drawn by post.js for Nero only (signed in as owner), opens /admin#<slug> */
+.post-edit{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;text-decoration:none;min-height:36px}
+.post-edit:hover,.post-edit:focus-visible{background:var(--red);color:#fff}
+.post-edit:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media print{.post-edit{display:none}}

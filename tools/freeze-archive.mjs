@@ -26,7 +26,7 @@ import { JSDOM } from 'jsdom';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LIVE = new Set(['986847d2-3b96-464b-8b8b-338e07845d9c', 'de8055a9-ce06-426e-a47f-d860d026981f']); // Devlog, Studio
-const KEEP = ['own', 'live', 'ache', 'ng', 'world', 'id', 'title', 'excerpt', 'firstPublishedDate', 'lastPublishedDate', 'url', 'slug', 'categoryIds', 'tagIds', 'memberId', 'authorName', 'authorSlug', 'minutesToRead', 'media', 'richContent'];
+const KEEP = ['own', 'live', 'ache', 'spoilers', 'ng', 'world', 'id', 'title', 'excerpt', 'firstPublishedDate', 'lastPublishedDate', 'url', 'slug', 'categoryIds', 'tagIds', 'memberId', 'authorName', 'authorSlug', 'minutesToRead', 'media', 'richContent'];
 const SITE = 'https://tzero.live';
 
 const args = process.argv.slice(2);
@@ -85,7 +85,7 @@ if (fs.existsSync(ngFile)) {
     const ng = {};
     if (e.title && e.title !== p.title) { ng.origTitle = e.origTitle || p.title; p.title = e.title }
     else if (e.origTitle) ng.origTitle = e.origTitle;
-    if (g && g.note && !e.noNote && !p.own) ng.then = { game: g.name || '', title: g.noteTitle || '', body: String(g.note), risk: NGD.risk || '', meter: g.meter && g.meter.score != null ? { score: g.meter.score, band: g.meter.band || null, href: '/games/' + key + '#meter' } : null };
+    if (g && g.note && !e.noNote && !p.own) ng.then = { game: g.name || '', title: g.noteTitle || (typeof g.note === 'object' ? g.note.title || '' : ''), body: typeof g.note === 'object' ? String(g.note.body || '') : String(g.note), risk: NGD.risk || '', meter: g.meter && g.meter.score != null ? { score: g.meter.score, band: g.meter.band || null, href: '/games/' + key + '#meter' } : null };
     if ((k === 'guide' || k === 'patch') && !p.own) ng.stamp = { label: v ? 'Written for version ' + v : 'Written in ' + monthYear(p.firstPublishedDate), text: (v ? '(' + monthYear(p.firstPublishedDate) + '). ' : '') + 'The game has changed since; read it as a snapshot of its time.' };
     if (e.margins && e.margins.length) ng.margins = e.margins;
     if (e.afterword) ng.afterword = e.afterword;
@@ -310,7 +310,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
   const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
   frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
 }
-const pages = ['/', '/posts', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel']
+const pages = ['/', '/posts', '/studio', '/lab', '/atlas', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/contrary-garden', '/our-place', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel']
   .map(p => ({ loc: p, lastmod: gitDate((p === '/' ? 'index' : p.slice(1)) + '.html') }));
 // and the game rooms (drawn by games.js from assets/games.json, one address each): changed with their newest post or
 // their Compass reading (assets/compass/<key>.json)

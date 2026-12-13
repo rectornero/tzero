@@ -20,7 +20,7 @@
   const SUB = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   const blank = l => { l.target = '_blank'; l.rel = 'noopener'; return l };
 
-  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json'), get('/assets/compass.json')]).then(([G, N, CP]) => {
+  Promise.all([get('/assets/games.json'), get('/assets/nextgen.json'), get('/assets/compass.json'), get('/assets/atlas.json')]).then(([G, N, CP, AT]) => { ATL = AT;
     if (CP && CP.games) C = CP;
     // a room's static summary (games/<key>.html) stays when the data doesn't load
     if (!G) { root.querySelectorAll('.post-status').forEach(x => x.remove()); root.removeAttribute('aria-busy'); root.append(el('p', 'post-status', "The Games shelf didn't load. Try again in a moment.")); return }
@@ -72,7 +72,7 @@
     for (const k in w) s += (+w[k] || 0) / tw * Math.log(Math.max(1, dims[k]));
     return Math.round(Math.exp(s));
   };
-  let C = { dims: [], games: {} };
+  let C = { dims: [], games: {} }, ATL = null;
   let G0 = { genres: [] }; // games.json, once loaded
   let ROAD = ''; // the road-to-next-gen page, from nextgen.json
   const pubWeights = () => Object.fromEntries(C.dims.map(d => [d.key, d.weight]));
@@ -210,17 +210,55 @@
     return row;
   }
 
+  // Travel, not a dashboard (Nero, 12 Dec 2026: "our website is basically a dashboard of gauges… I want to travel!", and
+  // "the prices should stay, information should stay, but the way we're looking at it is bland"). The same three readings,
+  // as the marks on a postcard: the price is the postage stamp, Freedom is the round postmark, Fun is an ink stamp.
+  // Same numbers, same four colours (as inks), same captions and tooltips.
+  let pmN = 0;
+  function postmark(v, word, big, solo, ringText) {
+    const id = 'pm-ring-' + (++pmN);
+    const s = svg('svg', { viewBox: '0 0 100 100', class: 'pc-pm' + (big ? ' big' : ''), 'aria-hidden': 'true' });
+    s.append(svg('circle', { cx: 50, cy: 50, r: 46, class: 'pc-pm-o' }), svg('circle', { cx: 50, cy: 50, r: 31, class: 'pc-pm-i' }));
+    const path = svg('path', { id, d: 'M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0', fill: 'none' });
+    s.append(path);
+    const ring = svg('text', { class: 'pc-pm-ring' }), tp = svg('textPath', { href: '#' + id, startOffset: '0' });
+    tp.textContent = ((ringText || ((solo ? 'HOURS · ' : 'FREEDOM · ') + (word || '').toUpperCase())) + ' · ').repeat(3).slice(0, 34);
+    ring.append(tp); s.append(ring);
+    const t = svg('text', { x: 50, y: 52, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'pc-pm-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
+    return s;
+  }
+  // Nero, 12 Dec 2026: "it's fine to keep numbers: I love numbers. A freedom meter is maybe too much, though. The fun meter
+  // is so subjective too." So the postcard carries the hard numbers only: the stamp is the price, the postmark is the
+  // time (weeks of free play for the same thing, the hours of a game you buy once, or the years we've been visiting).
+  // Fun and Freedom stay in each game's Analysis, further down its page.
+  function postcardMarks(r, cg, big) {
+    const box = el('div', 'pc-marks' + (big ? ' big' : ''));
+    const st = el('div', 'pc-stamp'); const sin = el('div', 'pc-stamp-in');
+    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; sin.append(el('b', fg.length > 4 ? 'long' : '', fg), el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1‑$2'))); st.title = 'Price: ' + cg.price.big + (cg.price.small ? ' · ' + cg.price.small : '') }
+    else { sin.append(el('b', '', '–'), el('small', '', r.ours ? 'when it ships' : 'checking')); st.title = 'Price: not read yet' }
+    sin.prepend(el('span', 'pc-k', 'Price')); st.append(sin);
+    const pm = el('div', 'pc-post'), au = cg && cg.audience;
+    const wk = cg && cg.price && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(cg.price.small || '');
+    let v, ring, tip;
+    if ((r.solo || (cg && cg.solo)) && au && au.hours) { v = au.hours + 'h'; ring = 'MAIN STORY · ' + au.label.toUpperCase(); tip = 'About ' + au.hours + ' hours for the main story (our estimate): ' + au.label; pm.classList.add('l' + (au.level || 0)) }
+    else if (wk) { v = wk[1] + 'wk'; ring = 'OR FREE · WEEKS OF PLAY'; tip = 'Or about ' + wk[1] + ' weeks of free play for the same thing' }
+    else if (r.years) { v = r.years[0] === r.years[1] ? "'" + String(r.years[0]).slice(2) : "'" + String(r.years[0]).slice(2) + "–" + String(r.years[1]).slice(2); ring = 'VISITED · ' + (r.count || 0) + (r.count === 1 ? ' LETTER' : ' LETTERS'); tip = 'We have written about it ' + years(r.years) + ', ' + plural(r.count || 0, 'article') }
+    else if (cg && cg.kind === 'free') { v = '€0'; ring = 'EARNED IN PLAY · NO SHOP'; tip = cg.price && cg.price.small || 'Free' }
+    else { v = 'NEW'; ring = r.status === 'upcoming' ? 'NOT OUT YET · SOON' : 'FIRST LETTER SOON'; tip = 'No article of its own yet' }
+    pm.append(postmark(v, '', big, false, ring)); pm.title = tip;
+    box.append(st, pm);
+    return box;
+  }
+
   // a card link's name starts with the game (7 Dec 2026 review: screen readers heard 40 links that began "Playing FUN 7.9…")
   let cardN = 0;
   function cardLabel(r, cg) {
     const bits = [];
     if (r.ours) bits.push('our own game');
-    if (r.status) bits.push(STATUS[r.status] || r.status);
-    const fun = cg && cg.fun && cg.fun.stars ? 'Fun ' + cg.fun.stars * 2 + ' of 10, Nero\'s score' : cg && cg.reception && cg.reception.stars
-      ? 'Fun ' + (cg.reception.score != null ? cg.reception.score : cg.reception.stars * 2) + ' of 10' + (cg.reception.n === 1 ? ' from one source' : '') : '';
-    if (fun) bits.push(fun);
-    if (r.solo || (cg && cg.solo)) { const au = cg && cg.audience; if (au) bits.push('Commitment ' + (au.hours ? au.hours + ' hours, ' : '') + au.label) }
-    else { const f = freedom(cg); if (f) bits.push('Freedom ' + f.v + ' of 100, ' + TINT[tint(f.v)] + (f.mine ? ' (your weights)' : '')) }
+    if (r.status) bits.push(r.label || STATUS[r.status] || r.status);
+    if (r.adult) bits.push('for adults, 18+');
+    if (r.solo || (cg && cg.solo)) { const au = cg && cg.audience; if (au && au.hours) bits.push('about ' + au.hours + ' hours for the main story') }
+    else { const wk = cg && cg.price && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(cg.price.small || ''); if (wk && cg.price) { bits.push((cg.price.fig || cg.price.big) + ' ' + (cg.price.unit || '') + ', or about ' + wk[1] + ' weeks of free play'); return r.name + ': ' + bits.join(', ') } }
     if (cg && cg.price) bits.push((cg.price.fig || cg.price.big) + (cg.price.unit ? ' ' + cg.price.unit : ''));
     return r.name + (bits.length ? ': ' + bits.join(', ') : '');
   }
@@ -239,10 +277,12 @@
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
-    if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
+    // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
+    if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     body.append(top);
     // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
-    if (!slim) body.append(three(r, C.games[r.key]));
+    if (!slim) { c.classList.add('pc'); body.append(postcardMarks(r, C.games[r.key])) }
     c.setAttribute('aria-label', cardLabel(r, C.games[r.key]));
     const said = [];
     if (r.take) { const t = el('p', 'gm-take', r.take); t.id = 'gm-d' + (++cardN); said.push(t.id); body.append(t) }
@@ -252,7 +292,7 @@
       if (r.count) bits.push(plural(r.count, 'article'));
       if (v) bits.push(plural(v, 'video'));
       if (!r.count && r.rel && r.rel.length) bits.push('mentioned in ' + plural(r.rel.length, 'article'));
-      if (!bits.length) bits.push('Compass reading only');
+      if (!bits.length) bits.push('A postcard so far, no article yet');
       const ins = el('p', 'gm-inside', bits.join(' · ')); ins.id = 'gm-d' + (++cardN); said.push(ins.id); body.append(ins);
     }
     if (said.length) c.setAttribute('aria-describedby', said.join(' '));
@@ -265,20 +305,31 @@
     const box = el('div', 'gm-meter cp-panel big'); box.id = 'meter';
     // the reading's own month (7 Dec 2026 review: the header showed the method's date, the Analysis the reading's)
     const asOf = (cg && cg.asOf) || '';
-    box.append(el('span', 'gm-label', 'The Compass' + (asOf ? ' · ' + month(asOf) : '')));
+    box.append(el('span', 'gm-label', 'Travel papers · the Compass' + (asOf ? ', ' + month(asOf) : '')));
     // Starchasers (7 Dec 2026 review): no blank triad and colour key for numbers that don't exist yet, but what the Compass
     // will check at launch, from its public promise on /starchasers (no spoilers)
     if (r.key === 'starchasers') { box.classList.add('cp-launch'); launchChecks(box); return box }
-    box.append(three(r, cg, true));
-    // how to read it, as chips in the card colours plus one plain line each (7 Dec 2026: the old one-line key was a wall of text)
-    const solo = r.solo || (cg && cg.solo), how = el('div', 'cp-how-read');
-    how.append(scale('fun', 'Fun'));
-    if (solo) { const au = el('span', 'cp-scale'); au.append(el('span', 'cp-scale-k', 'Commitment')); AUD.forEach((w, i) => { const x = el('span', 'cp-chip cp-aud-chip l' + (i + 1), w); au.append(x) }); how.append(au) }
-    else how.append(scale('free', 'Freedom'));
-    how.append(el('p', '', solo ? 'Fun is out of 10. Commitment is the hours for the main story; its colour tells the level apart and is never good or bad. Price is the whole game. A game you buy once has no Freedom scale.'
-      : 'Fun is out of 10. Freedom is how much room the game leaves your money, time and attention, from 0 to 100: more is freer. Price is what you pay for what you want.'));
-    box.append(how);
-    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'The full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
+    // a passport page (Nero, 12 Dec 2026: "still a weak layout"): the stamps on the visa side, labelled fields beside them,
+    // a machine-readable line under both. The same figures as the card, never a verdict.
+    const pp = el('div', 'pp-page'), visa = el('div', 'pp-visa'), dl = el('dl', 'pp-fields');
+    visa.append(postcardMarks(r, cg, true)); pp.append(visa, dl);
+    const field = (k, v, big) => { if (!v) return; const d = el('div', 'pp-f' + (big ? ' big' : '')); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d) };
+    field('Destination', r.name, true);
+    field('Issued by', r.maker);
+    const pr = cg && cg.price;
+    if (pr && pr.fig) field('Price of a wish', pr.fig + (pr.unit ? ' ' + pr.unit : ''));
+    else if (pr) field('Price', (pr.small || pr.big).replace(/^./, c => c.toUpperCase()));
+    const wk = pr && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || '');
+    if (wk) field('Or, for free', 'about ' + wk[1] + ' weeks of play');
+    const au = cg && cg.audience; if (au && au.hours) field('Main story', 'about ' + au.hours + ' hours · ' + au.label);
+    if (r.count) field('Visits', plural(r.count, 'article') + ' · ' + years(r.years));
+    const mrz = el('p', 'pp-mrz'); mrz.setAttribute('aria-hidden', 'true');
+    const code = s => String(s || '').toUpperCase().normalize('NFD').replace(/[^A-Z0-9]+/g, '<');
+    const l1 = ('P<TZR' + code(r.name) + '<<' + code(r.maker)).padEnd(44, '<').slice(0, 44);
+    const l2 = (code((cg && cg.asOf) || '') + '<' + code(pr && pr.fig ? pr.fig.replace('€', 'EUR') : '') + '<<T0').padEnd(44, '<').slice(0, 44);
+    mrz.append(l1, el('br'), l2); pp.append(mrz);
+    box.append(pp);
+    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
     // Nero's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
     if (cg && cg.kind === 'gacha' && ROAD) f.append(' · ', a(ROAD, '', 'Nero\'s road to next-gen gacha →'));
     box.append(f);
@@ -535,7 +586,7 @@
     const more = el('p', 'cp-key-more'); more.append('Measurements, kept apart, never one grade: you decide what matters. ', a('/compass', '', 'How we measure →'));
     if (myWeights()) { const b = el('button', 'cp-reset', 'Freedom uses your weights · reset'); b.type = 'button'; b.onclick = () => { saveWeights(null); location.reload() }; more.append(' ', b) }
     key.append(more);
-    head.append(key);
+    // Travel, not a dashboard (Nero, 12 Dec 2026): the colour key is gone from the top of the page; the postcard explains itself
     const parts = [];
     if (missing) {
       parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
@@ -546,7 +597,7 @@
     const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => (y.key === 'starchasers') - (x.key === 'starchasers') || byOrder(x, y));
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, from the studio that publishes TZERØ. Measured by the same Compass once they are playable.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, from the studio that publishes TZERØ: the places we\'re building.'));
       const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', Math.min(ours.length, 5));
       ours.forEach(r => grid.append(card(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true)));
       s.append(h, grid); parts.push(s);
@@ -680,7 +731,9 @@
     const info = el('div', 'gm-info');
     const top = el('div', 'gm-top');
     if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
-    if (r.status) top.append(el('span', 'gm-status s-' + r.status, STATUS[r.status] || r.status));
+    if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
+    // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
+    if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));
@@ -695,8 +748,19 @@
     wrap.append(crumbs, head);
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
+      // the postcard first, the travel papers (the Compass) beside it (Nero, 12 Dec 2026: "I want to travel!")
+      if (ng.note) { const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); side.append(n) }
+      // under Nero's lesson learned, what inspires us in the studio that makes it (Nero, 12 Dec 2026: "lesson learned first, then studios like HoYoverse under")
+      const stop = ATL && (ATL.studios || []).find(x => (x.games || []).includes(r.key));
+      if (stop) {
+        const col = el('div', 'pc-col'); if (side.lastChild) col.append(side.lastChild);
+        const q = el('aside', 'gm-note pc-note pc-insp'); q.setAttribute('aria-label', 'What inspires us at ' + stop.name);
+        q.append(el('span', 'gm-label', 'Atlas · what inspires us at ' + stop.name), el('p', '', stop.inspires));
+        const h = el('p', 'pc-hz'); h.append(el('b', '', 'Hourizon '), stop.together); q.append(h);
+        q.append(el('p', 'gm-mfoot', '')); q.lastChild.append(a('/atlas#' + stop.key, '', 'The whole Atlas →'));
+        col.append(q); side.append(col);
+      }
       side.append(compassPanel(r, C.games[r.key]));
-      if (ng.note) { const n = el('aside', 'gm-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); side.append(n) }
       wrap.append(side);
     }
     if (!posts.length) {

@@ -83,7 +83,7 @@
     row.append(field('Picture address', img), field('…or upload one (under 2 MB)', up));
     row2.append(field('Caption under the photo', cap), field('Small line on the back', kick), field('Link', href), field('Link text', linkText));
     box.append(on, row, field('What the picture shows (for screen readers)', alt), row2, field("Ache's note on the back", note),
-      el('p', 'sd-warn', 'Licensing: no Starchasers crew art and no old characters. The ship, the emblem and the Weary Reach maps are fine.'));
+      el('p', 'sd-warn', 'Licensing: no Starchasers crew art and no old characters. The ship, the emblem, the Weary Reach maps and the Sonnet backdrops are fine.'));
     return () => ({ home: { pick: { on: on.box.checked, img: img.value.trim(), alt: alt.value, cap: cap.value, kick: kick.value, note: note.value, href: href.value.trim(), linkText: linkText.value } } });
   });
 
@@ -370,8 +370,9 @@
     $('gate').hidden = true; $('app').hidden = false; draw(); status('Looking around: nothing is saved');
   };
   fetch('/api/auth/me', { credentials: 'same-origin' }).then(async r => {
-    if (!r.ok) { const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'For Nero and the admins. Sign in with GitHub to open the desk.') }
+    if (!r.ok) { try { localStorage.removeItem('tz-editor') } catch (e) {} const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'For Nero and the admins. Sign in with GitHub to open the desk.') }
     me = await r.json();
+    try { me.role === 'owner' ? localStorage.setItem('tz-editor', 'owner') : localStorage.removeItem('tz-editor') } catch (e) {} // "Edit article" on article pages (post.js)
     if (me.role !== 'owner' && me.role !== 'admin') return gate('The site desk is for Nero and the admins.');
     document.body.classList.add('role-' + me.role);
     $('gate').hidden = true; $('app').hidden = false;
