@@ -130,3 +130,4 @@
 @media (prefers-reduced-motion:reduce){.at-title,.pb-title{transform:none}}
 .pb-doodle{left:auto;top:auto;right:6px;bottom:6px;font-size:28px}
 .np-back{padding-bottom:58px}.np-back .pb-text{-webkit-line-clamp:4}.np-back .pb-hz{-webkit-line-clamp:2}
+#respect,#atlas{scroll-margin-top:84px}
