@@ -29,30 +29,66 @@ def art(k):
     r = G[k]; a = r.get('art') or {}
     s = a.get('src') or r.get('cover') or ''
     return s, a.get('pos', '50% 30%')
-places = []
-for i, s in enumerate(A['studios'], 1):
-    pics = [art(k) for k in s['games'] if art(k)[0]][:3]
-    fig = ''.join(f'<img src="{e(p)}" alt="" loading="lazy" decoding="async" style="object-position:{e(pos)}">' for p, pos in pics)
-    games = ''.join(f'<li><a href="/games/{k}">{e(G[k]["name"])}</a></li>' for k in s['games'])
-    places.append(f'''  <section class="at-place" id="{e(s["key"])}" style="--i:{i}">
-    <div class="at-pics n{len(pics)}" aria-hidden="true">{fig}</div>
-    <div class="at-txt">
-      <p class="at-n">Stop {i:02d}</p>
-      <h2>{e(s["name"])}</h2>
-      <h3 class="at-k">What inspires us</h3>
-      <p class="at-in">{e(s["inspires"])}</p>
-      <h3 class="at-k">Hourizon <small>our horizon, shared</small></h3>
-      <p class="at-to">{e(s["together"])}</p>
-      <ul class="at-games" aria-label="Games by {e(s["name"])}">{games}</ul>
-    </div>
+# Lessons lead, studios follow (Nero, 13 Dec 2026: "lessons as text are fine, but not as less important than the
+# studios they came from"). A lesson is Nero's then-and-now note on a game (assets/nextgen.json games[k].note).
+NG = json.load(open('assets/nextgen.json'))['games']
+def lessons(s):
+    out = []
+    for k in s['games']:
+        g = NG.get(k) or {}; n = g.get('note')
+        body = n.get('body', '') if isinstance(n, dict) else (n or '')
+        if body: out.append((k, g.get('noteTitle') or G[k]['name'], body))
+    return out
+def paras(t): return ''.join(f'<p>{e(x)}</p>' for x in t.split('\n\n') if x.strip())
+def studio_block(s, small):
+    pics = [(k,) + art(k) for k in s['games'] if art(k)[0]][:4]
+    thumbs = ''.join(f'<li><a href="/games/{k}"><img src="{e(p)}" alt="" loading="lazy" decoding="async" style="object-position:{e(pos)}"><span>{e(G[k]["name"])}</span></a></li>' for k, p, pos in pics)
+    rest = ''.join(f'<li><a href="/games/{k}"><span>{e(G[k]["name"])}</span></a></li>' for k in s['games'] if k not in [x[0] for x in pics])
+    h = 'h3' if small else 'h2'
+    return f'''<div class="at-studio">
+      <p class="at-k">{'Where it came from' if small else 'A place on the map'}</p>
+      <{h} class="at-sname">{e(s["name"])}</{h}>
+      <p class="at-in"><b>What inspires us: </b>{e(s["inspires"])}</p>
+      <p class="at-to"><b>Hourizon</b> {e(s["together"])}</p>
+      <ul class="at-thumbs" aria-label="Games by {e(s["name"])}">{thumbs}{rest}</ul>
+    </div>'''
+places, plain = [], []
+i = 0
+for s in A['studios']:
+    ls = lessons(s)
+    if not ls: plain.append(s); continue
+    les = ''.join(f'''<div class="at-lesson">
+      <p class="at-n">Lesson {i + j + 1:02d} · {e(G[k]["name"])}</p>
+      <h2>{e(t)}</h2>
+      {paras(b)}
+      <p class="at-sign">— Nero</p>
+    </div>''' for j, (k, t, b) in enumerate(ls))
+    i += len(ls)
+    places.append(f'''  <section class="at-place" id="{e(s["key"])}">
+    {les}
+    {studio_block(s, True)}
   </section>''')
+others = ''.join(f'''  <section class="at-place at-new" id="{e(s["key"])}">
+    {studio_block(s, False)}
+  </section>''' for s in plain)
+CL = json.load(open('assets/atlas.json')).get('opening') or {}
 main = f'''<main class="wrap at-map">
   <div class="at-head">
     <p class="kicker">TZERØ · Atlas</p>
     <h1>Atlas of inspirations</h1>
     <p class="sub">{e(A["intro"])}</p>
   </div>
+  <section class="at-open">
+    <p class="at-n">Before the map</p>
+    <h2>{e(CL.get('title', ''))}</h2>
+    {paras(CL.get('body', ''))}
+    <p class="at-sign">— Nero</p>
+  </section>
 {chr(10).join(places)}
+  <h2 class="at-newh">New places, no lessons yet <small>studios we admire before we've written about them</small></h2>
+  <div class="at-newgrid">
+{others}
+  </div>
   <section class="at-end">
     <h2>We're on the map too</h2>
     <p>Artache is a small studio by the sea, and everything above is part of what we make. If you make games and want to take one of these steps together, <a href="/partners">write to us</a>.</p>
@@ -68,4 +104,4 @@ scripts = '''<script src="/assets/js/worlds.js" defer></script>
 </body></html>
 '''
 open('atlas.html', 'w').write(head + meta + body_start + main + footer + '\n' + scripts)
-print('atlas.html', len(places), 'places')
+print('atlas.html', len(places), 'lessons', len(plain), 'new places')
