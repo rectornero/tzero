@@ -28,11 +28,13 @@
   // An address with nobody behind it is not a page for search engines
   const noindex = () => { if (!document.querySelector('meta[name="robots"]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m) } };
 
-  fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })).then(async ({ people }) => {
+  // Pictures set in /admin/profiles (the crew cards) win over the older ones: Nero's for the founder, Claude's for Claude
+  const crewPic = (crew, p) => { const c = crew && crew[p.role === 'Founder' ? 'nero' : p.slug === 'claude' ? 'claude' : '']; return c && c.pic ? c.pic : '' };
+  Promise.all([fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })), Promise.resolve(window.TZSITE).catch(() => null)]).then(async ([{ people }, site]) => {
     const list = people || [];
     // Nero shows up even before his first sign-in to the editor creates his profile
     if (!list.some(x => x.role === 'Founder')) list.unshift({ slug: 'nero', name: 'Nero', role: 'Founder', avatar: NERO_PIC, bio: '', links: [] });
-    const all = list.map(withFallback).concat(CLAUDE_PROFILE);
+    const all = list.map(withFallback).concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
     if (!slug) {
       document.title = 'People · TZERØ';
       window.WIX && WIX.seo && WIX.seo('/people');

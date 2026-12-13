@@ -51,4 +51,5 @@
 /admin/lines             /admin-lines.html 200
 /admin/site              /admin-site.html 200
 /admin/pages             /admin-pages.html 200
+/admin/profiles          /admin-profiles.html 200
 /admin/*                 /admin.html    200

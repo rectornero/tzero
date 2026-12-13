@@ -94,6 +94,10 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 .av-ache{background:color-mix(in srgb,var(--red) 10%,#fff)!important}
 .av-ache svg{width:34px;height:34px;fill:var(--red);animation:spin 9s linear infinite}
 .av-ache circle{fill:#fff}
+/* Crew profiles from /admin/profiles: an uploaded picture, a letter while there is none, pronouns after the name */
+.member .avatar.av-photo{image-rendering:auto}
+.member .av-letter{background:var(--abyss);color:var(--sun)}
+.member h3 .pronouns{font-family:var(--body,inherit);font-size:13px;font-weight:400;color:var(--soft);letter-spacing:0}
 a.member:hover h4,a.member:hover h3{color:var(--red)}
 
 /* Follow along */

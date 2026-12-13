@@ -70,6 +70,12 @@ burned almost a whole month.
   `netlify/functions/letters.mjs` (one Blobs entry each in store `reader-letters`, rate-limited, no IP or cookie kept) and
   are read on `/admin/site` → Reader letters (Claude can GET `/api/letters` with its key). Estimated well under 1 credit a
   month at 1,000 letters. Never poll it.
+- Crew profiles (Nero, 2026-12-13): `/admin/profiles` (owner only) edits the crew cards on /studio (picture, name,
+  pronouns, tag line, bio, shown or not), no deploy: `netlify/lib/crew.mjs`, routes in `netlify/functions/site.mjs`,
+  travel inside `/api/site` as `crew`, drawn by `assets/js/site.js` on `[data-crew]` cards (also /people pictures and
+  article byline pictures). Claude edits its own card and Ache's with its key (`docs/ai-admin.md`); the rest are Nero's.
+  Public code holds no crew names: the admin page gets the list from the server. Never log, label or describe which
+  person edits which card beyond that.
 - Ache's lines for parts of an article: the "✦ Ache's lines" button in `/admin`, or `:::ache` in TZ Markdown / the
   `ache` command. Stored as a `TZ_BLOCK` of kind `ache` under the part it belongs to (drawn by `blocks.js`).
 - Everything is editable without a deploy (Nero, 2026-11-13, built 2026-11-29): old articles open from "On the site" in
