@@ -17,15 +17,10 @@ All Our Place characters are Artache's own designs (Nero, 12 Dec 2026): no third
 - `cg/cg-art-plant-god-requiem-orchid-1300x731.jpg` | Plant God: Requiem Orchid (provisional art) | orchid_t5_cg.jpg; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | CG-028 (provisional until Nero reviews)
 - `cg/cg-art-plant-god-ballad-iris-1300x731.jpg` | Plant God: Ballad Iris (provisional art) | iris_t5_cg.jpg; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | CG-028 (provisional)
 - `cg/cg-art-plant-god-nightshade-1300x731.jpg` | Plant God: Nightshade (provisional art) | nightshade_t5_cg.jpg; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | CG-028 (provisional)
-- `cg/cg-art-merch-stand-night-1920x1080.jpg` | The Merch Stand at night, behind every banner | stall_backdrop.jpg; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | CG-027
 - `cg/cg-art-fusion-the-choir-invasive-1024x1536.jpg` | Fusion: The Choir Invasive | quiet-art/fusions/choir.png; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | CG-024/CG-028 family (fusion art, art desk)
 - `cg/cg-art-fusion-hymn-1024x1536.jpg` | Fusion: Hymn | quiet-art/fusions/hymn.png; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | fusion art, art desk
 - `cg/cg-art-mother-vorga-transparent.png` | Mother Vorga, judge of the Trials (knitting) | story-art/busts/vorga.png; GPT Images (ChatGPT plan) by the JJ art desk from studio designs, prompts name no artist or game | CG-042
 - `cg/cg-shot-card-battle-720x1280.jpg` | Card Run: placing a Fern against Sister Vex's Choir band | rendered by Claude from build 0.16.8 (tests/battle_reach_shot.gd), 12 Dec | game screen; art rows CG-032, CG-015
-- `cg/cg-shot-quiet-plot-720x1280.jpg` | The Quiet Plot with merged giants and the action bar | 0.16.8, tests/quiet_size_shot.gd | game screen; CG-021, CG-028/029
-- `cg/cg-shot-five-star-gala-diva-720x1280.jpg` | A 5-star pull: Gala Diva, the rose outfit | 0.16.8, tests/rip_shot.gd | game screen; CG-026
-- `cg/cg-shot-four-star-pitcher-720x1280.jpg` | A 4-star pull: Pitcher Plant (new species) | 0.16.8, tests/rip_shot.gd | game screen; CG-026
-- `cg/cg-shot-ten-pull-haul-720x1280.jpg` | Ten packets ripped: the haul | 0.16.8, tests/rip_shot.gd | game screen; CG-026
 - `cg/cg-shot-choose-your-band-720x1280.jpg` | Choose your band: Overgrowth, Mosh, Choir, Blight | 0.16.8, tests/battle_gardener_shot.gd | game screen; CG-031/032
 - `cg/cg-shot-victory-720x1280.jpg` | Victory, 3-1 against Grimgor | 0.16.8, tests/battle_gardener_shot.gd | game screen; Grimgor bust needs its own licence row (check)
 - `cg/cg-shot-your-gardener-720x1280.jpg` | Dress your Skulled One gardener | 0.16.8, tests/battle_gardener_shot.gd | game screen; CG-019 family (check row)
@@ -35,11 +30,8 @@ All Our Place characters are Artache's own designs (Nero, 12 Dec 2026): no third
 - `cg/cg-shot-reveal-fusion-1280x720.jpg` | Full-screen reveal: The Choir Invasive | 0.16.8, tests/reveal_shot.gd | game screen; fusion art
 - `cg/cg-shot-reveal-titan-1280x720.jpg` | Full-screen reveal: Rose Titan | 0.16.8, tests/reveal_shot.gd | game screen; CG-028
 - `cg/cg-shot-reveal-hybrid-1280x720.jpg` | Full-screen reveal: Dawnbloom (final) | 0.16.8, tests/reveal_shot.gd | game screen; fusion art
-- `cg/cg-screens-triptych-1920x1080.jpg` | Three phone screens on blurred key art (battle, plot, 5-star) | composite by Claude from the shots above | as the source shots
 - `cg/cg-screens-triptych-2-1920x1080.jpg` | Three phone screens (bands, story, victory) | composite by Claude | as the source shots
-- `cg/clips/cg-clip-ten-pull.mp4` | Ten-pull rip, 23 s, 720x1280, no sound | dev capture (godot --write-movie), v0.16 polish, 10 Dec | game footage
 - `cg/clips/cg-clip-card-battle.mp4` | A card battle round, 15 s, 720x1280 | dev capture, v0.16.1, 10 Dec (older battle UI) | game footage
-- `cg/clips/cg-clip-plot-splatter.mp4` | Merging on the plot with petal and sap splatter, 19 s | dev capture, v0.16 polish, 10 Dec | game footage
 
 ## Contrary Quest: Our Place
 
