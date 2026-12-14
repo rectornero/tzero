@@ -183,6 +183,122 @@
   [
    "^Ache: asleep · sad$",
    "Ache: dorme · triste"
+  ],
+  [
+   "^Price of (.+): $",
+   "Prezzo di $1: "
+  ],
+  [
+   "^Price: Free to start · wanted (.+): €([\\d.,]+) or about (\\d+) weeks of free play$",
+   "Prezzo: gratis per iniziare · $1 voluto: €$2 o circa $3 settimane di gioco gratuito"
+  ],
+  [
+   "^Price: Free to start · a wanted deck's key cards: €([\\d.,]+) or about (\\d+) weeks of free play$",
+   "Prezzo: gratis per iniziare · le carte chiave di un mazzo voluto: €$1 o circa $2 settimane di gioco gratuito"
+  ],
+  [
+   "^Price: €([\\d.,]+) · the whole game; no paid DLC$",
+   "Prezzo: €$1 · il gioco completo; nessun DLC a pagamento"
+  ],
+  [
+   "^(.+) key art · © (.+?) · Steam store (key art|art|screenshot)$",
+   "Key art di $1 · © $2 · immagine dallo store di Steam"
+  ],
+  [
+   "^(.+) key art · © (.+?) · official site screenshot$",
+   "Key art di $1 · © $2 · screenshot dal sito ufficiale"
+  ],
+  [
+   "^(\\d+) videos? · first article soon$",
+   "$1 video · primo articolo in arrivo"
+  ],
+  [
+   "^Read and choose · noir, since (\\d+)$",
+   "Leggi e scegli · noir, dal $1"
+  ],
+  [
+   "^(.+): our own game, (.+)$",
+   "$1: il nostro gioco, $2"
+  ],
+  [
+   "^In the works$",
+   "In lavorazione"
+  ],
+  [
+   "^In development · Coming to itch.io$",
+   "In sviluppo · In arrivo su itch.io"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now), (~?€[\\d.,]+) per (.+), or about (\\d+) weeks of free play$",
+   "$1: $2, $3 per $4, o circa $5 settimane di gioco gratuito"
+  ],
+  [
+   "^Or about (\\d+) weeks of free play for the same thing$",
+   "O circa $1 settimane di gioco gratuito per la stessa cosa"
+  ],
+  [
+   "^(\\d+) articles · (\\d+) videos?$",
+   "$1 articoli · $2 video"
+  ],
+  [
+   "^(\\d+) video · mentioned in (\\d+) articles?$",
+   "$1 video · citato in $2 articoli"
+  ],
+  [
+   "^mentioned in (\\d+) articles?$",
+   "citato in $1 articoli"
+  ],
+  [
+   "^We have written about it (.+), (\\d+) articles?$",
+   "Ne abbiamo scritto $1, $2 articoli"
+  ],
+  [
+   "^Stripe art: (.+)$",
+   "Immagini della striscia: $1"
+  ],
+  [
+   "^Next in (.+)$",
+   "Il prossimo in $1"
+  ],
+  [
+   "^What inspires us at (.+)$",
+   "Cosa ci ispira di $1"
+  ],
+  [
+   "^Atlas · what inspires us at (.+)$",
+   "Atlante · cosa ci ispira di $1"
+  ],
+  [
+   "^Also in the journal$",
+   "Anche nel journal"
+  ],
+  [
+   "^Articles filed elsewhere where (.+) comes up\\.$",
+   "Articoli archiviati altrove in cui compare $1."
+  ],
+  [
+   "^(\\d+) articles? · (\\d+)$",
+   "$1 articoli · $2"
+  ],
+  [
+   "^Story games and visual novels$",
+   "Giochi narrativi e visual novel"
+  ],
+  [
+   "^Turn-based and tactics RPGs$",
+   "GdR a turni e tattici"
+  ],
+  [
+   "^Card games$",
+   "Giochi di carte"
+  ],
+  [
+   "^This article spoils (.+)$",
+   "Questo articolo rivela $1"
+  ],
+  [
+   "^Spoilers below: (.+), ending included\\.$",
+   "Spoiler qui sotto: $1, finale compreso."
   ]
  ]
 }

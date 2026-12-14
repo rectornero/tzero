@@ -30,6 +30,7 @@ function pieces(post) {
     }
   };
   if (post.ache) deep('ache', post.ache);
+  if (post.spoilers) deep('spoilers', post.spoilers);
   if (post.ng) for (const [k, v] of Object.entries(post.ng)) if (k !== 'origTitle') typeof v === 'string' ? leaf('ng.' + k, post.ng, k) : deep('ng.' + k, v);
   const walk = (n, id) => {
     const kids = n.nodes || [];
@@ -101,7 +102,7 @@ if (cmd === 'export') {
     if (errs.length) { console.error('✗ ' + s + '\n   ' + errs.slice(0, 8).join('\n   ')); bad++; continue }
     for (const p of ps) p.set(it.get(p.id));
     const copy = { from: post.lastPublishedDate || '', title: post.title, excerpt: post.excerpt, richContent: post.richContent };
-    if (post.ache) copy.ache = post.ache; if (post.ng) copy.ng = post.ng;
+    if (post.ache) copy.ache = post.ache; if (post.ng) copy.ng = post.ng; if (post.spoilers) copy.spoilers = post.spoilers;
     fs.writeFileSync(path.join(OUT, s + '.json'), JSON.stringify(copy));
     { const src = read(file); index[s] = { title: post.title, excerpt: post.excerpt, en: src.title, enx: src.excerpt } } n++;
   }
