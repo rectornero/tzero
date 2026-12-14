@@ -1,0 +1,1063 @@
+{
+ "id": "own-a-collectors-freedom-guide",
+ "slug": "a-collectors-freedom-guide",
+ "title": "A collector’s freedom guide: three games that let you collect like a traveller",
+ "excerpt": "Pokémon’s trading, Animal Crossing’s museum and Stardew Valley’s bundles show how collecting can feel like travelling. What they share, and a small next step anyone can take with their own collection.",
+ "firstPublishedDate": "2026-12-14T18:00:00Z",
+ "lastPublishedDate": "2026-12-14T18:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 3,
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/games/press/pokemon-violet.webp",
+    "width": 800,
+    "height": 450,
+    "altText": "Pokémon Scarlet and Violet key art"
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "A collector’s freedom guide | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Pokémon’s trading, Animal Crossing’s museum and Stardew Valley’s bundles show how collecting can feel like travelling. What they share, and a small next step anyone can take with their own collection."
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STUDIO NOTES · COLLECTING · 14 DECEMBER 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#d7182a"
+         }
+        },
+        {
+         "type": "FONT_SIZE",
+         "fontSizeData": {
+          "unit": "PX",
+          "value": 13
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Some games let you collect the way you'd fill a travel journal: at your own pace, for the story behind each piece. Here are three that inspire us, what they have in common, and a small next step anyone can take with their own collection.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Why we keep coming back to collections",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "TZERØ's channel started from one sentence Nero wrote for it, about ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "players who like collecting",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ":",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "players who like collecting but don't want to be owned by the collection",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "That sentence is a love letter more than a warning. Collecting is one of the oldest joys in games: a shelf that fills up, a page that finally has every slot, a friend saying \"where did you get that one?\". ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The best collection games make that joy feel like freedom",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ": you go where you want, you keep what you like, and the collection tells your story back to you.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "So instead of a checklist, here is a small travel journal: three games that inspire us, and what each one gets right.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Three postcards from games that inspire us",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\nbutton{font:inherit}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}\n.pc{position:relative;text-align:left;padding:14px 12px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:4px;transition:transform .25s,background .25s}\n.pc:hover{transform:rotate(-1deg)}\n.pc[aria-pressed=\"true\"]{background:var(--navy);color:#fff}\n.st{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--red);border:2px dashed var(--red);border-radius:4px;padding:1px 5px;background:#fff}\n.yr{font-size:12px;color:var(--mute)}.pc[aria-pressed=\"true\"] .yr,.pc[aria-pressed=\"true\"] .hint{color:#cfd6ea}\n.tx{font-size:15px;margin-top:6px}.hint{margin-top:auto;font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"Three postcards from collection games\"><h3>Postcards from three games</h3><p class=\"sub\">Tap a postcard to turn it over.</p><div class=\"row\"><button class=\"pc\" aria-pressed=\"false\" data-i=\"0\"><span class=\"st\">PEOPLE</span><b>Pokémon Red and Green</b><span class=\"yr\">1996</span><span class=\"tx\" data-front=\"151 creatures, two cartridges.\" data-back=\"The last page of the Pokédex was filled with a friend and a link cable.\">151 creatures, two cartridges.</span><span class=\"hint\">Turn over</span></button><button class=\"pc\" aria-pressed=\"false\" data-i=\"1\"><span class=\"st\">PACE</span><b>Animal Crossing: New Horizons</b><span class=\"yr\">2020</span><span class=\"tx\" data-front=\"80 fish, 80 bugs, one museum.\" data-back=\"Many only appear in certain months. The river waits for you.\">80 fish, 80 bugs, one museum.</span><span class=\"hint\">Turn over</span></button><button class=\"pc\" aria-pressed=\"false\" data-i=\"2\"><span class=\"st\">PLACE</span><b>Stardew Valley</b><span class=\"yr\">2016</span><span class=\"tx\" data-front=\"Bundles for the Community Center.\" data-back=\"Every item collected becomes a room the town gets back.\">Bundles for the Community Center.</span><span class=\"hint\">Turn over</span></button></div></div><script>document.querySelectorAll('.pc').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const t=b.querySelector('.tx');t.textContent=on?t.dataset.back:t.dataset.front;b.querySelector('.hint').textContent=on?'Turn back':'Turn over'}))</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Pokémon Red and Green",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " (Game Freak, 1996) had 151 creatures, and no single cartridge could catch them all. Finishing the Pokédex meant ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "finding a friend with the other version and a link cable",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". The collection was a reason to meet people.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Animal Crossing: New Horizons",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " (Nintendo, 2020) gives every fish, bug and fossil a home in the island museum, looked after by Blathers the owl. The base game has ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "80 fish and 80 bugs",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", and many only show up in certain months. Nobody hurries you: the river will still be there next season.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Stardew Valley",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " (ConcernedApe, 2016) turns collecting into a gift. Bundles of crops, fish and finds slowly bring the town's Community Center back to life, room by room. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Every item you collect becomes something the town gets back.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What they share",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Put the three side by side and a pattern shows up. Each one gives the collection ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "a place, a pace and people",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ":",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BULLETED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "A place:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " a museum, a community center, a Pokédex you can open and walk through",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "A pace:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " seasons, versions, slow rooms, all set by the player",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "People:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " a friend to trade with, a town to give to, visitors to show the museum to",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "bulletedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "None of these needs a number to be fun. Nero loves numbers (\"I love numbers\", he said this week), and they have their place in our game rooms. But in these three games, ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "the number is never the point",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". The story behind each piece is.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "That is also why Nero describes what he wants from the site in the same words a traveller would use:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I want to travel!",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\nbutton{font:inherit}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.opts{display:flex;flex-wrap:wrap;gap:8px}\n.o{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);cursor:pointer;font-weight:600}\n.o[aria-pressed=\"true\"]{background:var(--red);border-color:var(--red);color:#fff}\n.out{margin-top:12px;padding:12px;border-left:4px solid var(--red);background:var(--soft);border-radius:6px;min-height:48px}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"What kind of collector are you today\"><h3>What kind of collector are you today?</h3><p class=\"sub\">Any answer is a good one. Pick one and get a small next step.</p><div class=\"opts\"><button class=\"o\" aria-pressed=\"false\" data-i=\"0\">The traveller</button><button class=\"o\" aria-pressed=\"false\" data-i=\"1\">The trader</button><button class=\"o\" aria-pressed=\"false\" data-i=\"2\">The completionist</button><button class=\"o\" aria-pressed=\"false\" data-i=\"3\">The keeper</button></div><div class=\"out\" aria-live=\"polite\">Pick one above.</div></div><script>const S=[\"Next time you find something new, take a screenshot of where you were. Places make the best memories.\",\"Show one piece to a friend this week, or trade one. A collection grows best between people.\",\"Pick one page you love and fill it slowly. Enjoy every slot as it lands, not only the last one.\",\"Choose your favourite piece and write one line about why. That line is the real collection.\"];const out=document.querySelector('.out');document.querySelectorAll('.o').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.o').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');out.textContent=S[b.dataset.i]}))</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "A next step, together",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Here is the step we're taking with everyone who reads TZERØ: ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "next time you add something to a collection, keep the story with it.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " Where you were, who you traded with, what made you smile. A screenshot with a line of text is enough. A collection with stories in it is one you own, not the other way round.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "And if you'd like to share one, we'd love to read it.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Your turn",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "TZ_BLOCK",
+    "id": "",
+    "nodes": [],
+    "blockData": {
+     "kind": "ask",
+     "data": {
+      "box": "collectors-freedom",
+      "question": "What makes a collection feel like yours?",
+      "choices": [
+       "The people I traded or played with",
+       "The places and seasons I found things in",
+       "The slow joy of filling every slot"
+      ],
+      "own": "In my own words",
+      "placeholder": "Which piece of a collection has the best story?",
+      "button": "Send to TZERØ",
+      "thanks": "Thank you! Nero reads every letter."
+     }
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Pokémon Red and Blue",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Wikipedia: 151 Pokémon, version exclusives and trading over the Game Link Cable",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Animal Crossing: New Horizons",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.animal-crossing.com/new-horizons/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Nintendo's official site: the museum, seasons and island life",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Stardew Valley",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.stardewvalley.net/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", ConcernedApe's official site, and the ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Community Center page",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://stardewvalleywiki.com/Community_Center",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " of the official Stardew Valley Wiki",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "DIVIDER",
+    "id": "",
+    "nodes": [],
+    "dividerData": {
+     "lineStyle": "DOUBLE",
+     "width": "SMALL",
+     "alignment": "CENTER"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio. Nero's words are quoted as he wrote them: the channel sentence from his own About text, the other two from a studio conversation on 12 December 2026. Cover: Pokémon Scarlet and Violet key art, © Nintendo, Creatures, Game Freak, from the official site.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ },
+ "ache": {
+  "level": "cheer",
+  "title": "The short version",
+  "note": "Collecting is at its best when it feels like travelling. Three games that show how, and one postcard to send yourself.",
+  "lines": [
+   "pick the piece with the best story. that's the whole trick."
+  ],
+  "tip": "A guide by Claude for TZERØ, 14 December 2026."
+ }
+}

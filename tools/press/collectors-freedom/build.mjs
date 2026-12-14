@@ -1,0 +1,30 @@
+// Press: "A collector's freedom guide" (Claude, 14 Dec 2026).
+// Source: article.md (TZ Markdown) + scenes.mjs. Writes tools/posts/<slug>.json. Then: node tools/freeze-archive.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { toRicos } from '../../../netlify/lib/markdown.mjs';
+import * as S from './scenes.mjs';
+const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(HERE, '../../..');
+const CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', STUDIO = 'de8055a9-ce06-426e-a47f-d860d026981f', TZ = 'ee35b6d4-c6dc-490a-83cd-4cd17980a6bc';
+const DATE = '2026-12-14T18:00:00Z';
+const slug = 'a-collectors-freedom-guide';
+const title = 'A collector’s freedom guide: three games that let you collect like a traveller';
+const excerpt = 'Pokémon’s trading, Animal Crossing’s museum and Stardew Valley’s bundles show how collecting can feel like travelling. What they share, and a small next step anyone can take with their own collection.';
+const scene = name => ({ type: 'HTML', id: '', nodes: [], htmlData: { containerData: { width: { size: 'CONTENT' }, height: { custom: 'auto' }, alignment: 'CENTER' }, html: S[name]() } });
+const md = fs.readFileSync(path.join(HERE, 'article.md'), 'utf8');
+const parts = md.split(/<<SCENE:(\w+)>>/);
+const nodes = []; let ache;
+parts.forEach((p, i) => {
+  if (i % 2) { nodes.push(scene(p)); return }
+  const r = toRicos(p); nodes.push(...r.nodes); ache = ache || r.ache;
+});
+const words = md.replace(/<<SCENE:\w+>>/g, '').split(/\s+/).length;
+const post = {
+  id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: DATE,
+  categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)),
+  media: { wixMedia: { image: { url: '/assets/img/games/press/pokemon-violet.webp', width: 800, height: 450, altText: 'Pokémon Scarlet and Violet key art' } }, displayed: true, custom: true },
+  seoData: { tags: [{ type: 'title', children: 'A collector’s freedom guide | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },
+  richContent: { nodes }, ...(ache ? { ache } : {}),
+};
+fs.writeFileSync(path.join(ROOT, 'tools/posts', slug + '.json'), JSON.stringify(post, null, 1) + '\n');
+console.log('wrote', slug, words, 'words', nodes.length, 'nodes');
