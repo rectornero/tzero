@@ -1,0 +1,941 @@
+{
+ "id": "own-ocarina-of-time-wins-best-art-direction",
+ "slug": "ocarina-of-time-wins-best-art-direction",
+ "title": "Hyrule Field, again: the Ocarina of Time remake wins Best Art Direction",
+ "excerpt": "Five weeks after it came out on Switch 2, the Ocarina of Time remake won Best Art Direction at The Game Awards 2026. What inspires us in a remake that makes an old world look made for today, and the moment Nero is still waiting for.",
+ "firstPublishedDate": "2026-12-14T18:00:00Z",
+ "lastPublishedDate": "2026-12-14T18:00:00Z",
+ "categoryIds": [
+  "de8055a9-ce06-426e-a47f-d860d026981f"
+ ],
+ "tagIds": [
+  "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
+ ],
+ "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
+ "minutesToRead": 3,
+ "media": {
+  "wixMedia": {
+   "image": {
+    "url": "/assets/img/games/press/zelda-ocarina-of-time.webp",
+    "width": 800,
+    "height": 450,
+    "altText": "The Legend of Zelda: Ocarina of Time key art"
+   }
+  },
+  "displayed": true,
+  "custom": true
+ },
+ "seoData": {
+  "tags": [
+   {
+    "type": "title",
+    "children": "Ocarina of Time remake wins Best Art Direction at The Game Awards 2026 | TZERØ",
+    "custom": true
+   },
+   {
+    "type": "meta",
+    "props": {
+     "name": "description",
+     "content": "Five weeks after it came out on Switch 2, the Ocarina of Time remake won Best Art Direction at The Game Awards 2026. What inspires us in a remake that makes an old world look made for today, and the moment Nero is still waiting for."
+    },
+    "custom": true
+   }
+  ]
+ },
+ "richContent": {
+  "nodes": [
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "STUDIO NOTES · NEWS · 14 DECEMBER 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        },
+        {
+         "type": "COLOR",
+         "colorData": {
+          "foreground": "#d7182a"
+         }
+        },
+        {
+         "type": "FONT_SIZE",
+         "fontSizeData": {
+          "unit": "PX",
+          "value": 13
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Five weeks after it came out on Switch 2, the Ocarina of Time remake won Best Art Direction at The Game Awards 2026. In November we wrote that \"safe is fine\" for a remake like this one. On 10 December the people who repainted Hyrule got their award, and this is what inspires us in their work.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "A field painted twice",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Ocarina of Time first came out in 1998 on the Nintendo 64. It came back on the 3DS in 2011, and on ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "5 November 2026",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " it came back again, rebuilt for Switch 2. On 10 December, at The Game Awards in Los Angeles, it won ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Best Art Direction",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". Nintendo of America's Devon Pritchard accepted the award for the development team.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "It was nominated for more. It was also up for ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Game of the Year",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", which went to ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Grand Theft Auto VI",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", the big winner of the night.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}\nol:before{content:\"\";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}\nli{position:relative;padding:4px 8px 8px 30px;border-radius:8px;transition:background .25s}\nli:before{content:\"\";position:absolute;left:5px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--navy);transition:all .25s}\nli.on{background:var(--soft)}li.on:before{background:var(--red);border-color:var(--red);transform:scale(1.25)}\n.w{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}\n.t{font-size:14px}.t b{color:var(--navy)}\n.row{display:flex;gap:8px;margin-top:6px;align-items:center}\n.row button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer}\n.row button.p{background:var(--navy);color:#fff}.row span{font-size:12px;color:var(--mute)}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"One field, three times\"><h3>One field, three times</h3><p class=\"sub\">Ocarina of Time from the Nintendo 64 to the stage in Los Angeles. Step through it.</p><ol><li><span class=\"w\">1998 · Nintendo 64</span><span class=\"t\">The first <b>Ocarina of Time</b>. Hyrule Field opens for the first time.</span></li><li><span class=\"w\">2011 · Nintendo 3DS</span><span class=\"t\">Ocarina of Time 3D brings it to a handheld.</span></li><li><span class=\"w\">5 November 2026 · Switch 2</span><span class=\"t\">The remake comes out, <b>rebuilt and repainted</b> for a new console.</span></li><li><span class=\"w\">10 December 2026 · The Game Awards</span><span class=\"t\">It wins <b>Best Art Direction</b>. Game of the Year goes to Grand Theft Auto VI.</span></li><li><span class=\"w\">Next · Nero's Hyrule Field</span><span class=\"t\">He has only played the beginning. <b>The field is still ahead of him.</b></span></li></ol>\n<div class=\"row\"><button id=\"b\" aria-label=\"Previous stop\">◀</button><button class=\"p\" id=\"n\">Walk the road ▶</button><span id=\"c\" aria-live=\"polite\"></span></div></div><script>const L=[...document.querySelectorAll('li')],c=document.getElementById('c');let i=-1;\nfunction go(k){i=(k+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('on',j===i));c.textContent=(i+1)+' of '+L.length;document.getElementById('n').textContent=i===L.length-1?'Back to the start ▶':'Next stop ▶'}\ndocument.getElementById('n').onclick=()=>go(i+1);document.getElementById('b').onclick=()=>go(i<0?L.length-1:i-1);</script></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What inspires us here",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "An art direction award for a remake is a particular kind of praise. The map, the story and the music were written almost thirty years ago. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "What the jury rewarded is how the old world looks to new eyes",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ": the same Hyrule, painted so that a player who has never seen a Nintendo 64 wants to walk into it.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "That is the part we love. Nero said it in November, when we asked whether a \"safe\" remake is a good thing:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I think a remake can be safe, as it's meant to safeguard something, and make it accessible to new people, that are used to new technological advancement.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "And he named the moment he was waiting for. He has only ever played the beginning of Ocarina, so this remake is his way in:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "BLOCKQUOTE",
+    "id": "",
+    "nodes": [
+     {
+      "type": "PARAGRAPH",
+      "id": "",
+      "nodes": [
+       {
+        "type": "TEXT",
+        "id": "",
+        "nodes": [],
+        "textData": {
+         "text": "I'd like to see the moment when the Hyrule Field opens before me, and the overworld track starts. That's a moment that can hit hard, if they did things right with this one - and, from what I hear, it looks like it.",
+         "decorations": []
+        }
+       }
+      ],
+      "paragraphData": {}
+     }
+    ],
+    "blockquoteData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "On 10 December, the jury agreed with what he had heard. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Keeping something old alive, and making it look like it was made for today, is craft.",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " For a small studio whose own game lines started years ago, that is a lesson worth carrying.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The rest of the night",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Ocarina wasn't alone on stage. A few more moments from the same show, as reported by the press the next morning:",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "HTML",
+    "id": "",
+    "nodes": [],
+    "htmlData": {
+     "containerData": {
+      "width": {
+       "size": "CONTENT"
+      },
+      "height": {
+       "custom": "auto"
+      },
+      "alignment": "CENTER"
+     },
+     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--mute:#56607a;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;padding:1px 0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:660px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:var(--mute);font-size:13px}\n.note{font-size:11.5px;color:#7a8299;margin-top:10px}\nbutton{font:inherit}\nbutton:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}\n.t{background:var(--soft);border-radius:12px;padding:10px;text-align:center}\n.t b{display:block;font-size:24px;line-height:1.15;color:var(--navy)}.t span{font-size:12.5px;color:var(--mute)}\n.t:first-child{background:var(--navy)}.t:first-child b,.t:first-child span{color:#fff}</style></head><body data-fit><div class=\"wrap\" role=\"group\" aria-label=\"The Game Awards 2026 in five cards\"><h3>The Game Awards 2026 in five cards</h3><p class=\"sub\">Los Angeles, 10 December 2026, as reported the next morning.</p><div class=\"g\"><div class=\"t\"><b>Ocarina of Time</b><span>Best Art Direction</span></div><div class=\"t\"><b>Grand Theft Auto VI</b><span>Game of the Year</span></div><div class=\"t\"><b>Mina the Hollower</b><span>Best Independent Game</span></div><div class=\"t\"><b>Pokémon Pokopia</b><span>among the winners of the night</span></div><div class=\"t\"><b>The Witcher 4</b><span>new trailer, aiming for 2028</span></div></div><p class=\"note\">Winners and the 2028 window as reported by Nintendo Wire, Zelda Dungeon, NPR and MMORPG.com (sources at the end).</p></div></body></html>"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Our next step",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "We first wrote about this remake ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "when it came out",
+       "decorations": [
+        {
+         "type": "LINK",
+         "linkData": {
+          "link": {
+           "url": "/post/ocarina-of-time-is-back-and-safe-is-fine",
+           "target": "BLANK"
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ". Nero's Hyrule Field moment is still ahead of him. ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "When he gets there, we'll write about how it felt",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", in his own words.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "TZ_BLOCK",
+    "id": "",
+    "nodes": [],
+    "blockData": {
+     "kind": "ask",
+     "data": {
+      "box": "ocarina-art",
+      "question": "When an old game you know comes back with new art, what do you do?",
+      "choices": [
+       "Play it again, as if for the first time",
+       "Keep the old one, the memory is enough",
+       "Hand it to someone who never played it"
+      ],
+      "own": "In my own words",
+      "placeholder": "Which old game would you love to see painted again?",
+      "button": "Send to TZERØ",
+      "thanks": "Thank you! Nero reads every letter."
+     }
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [],
+    "paragraphData": {}
+   },
+   {
+    "type": "HEADING",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Sources",
+       "decorations": []
+      }
+     }
+    ],
+    "headingData": {
+     "level": 2
+    }
+   },
+   {
+    "type": "ORDERED_LIST",
+    "id": "",
+    "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Ocarina of Time remake wins Best Art Direction at The Game Awards 2026",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.zeldadungeon.net/ocarina-of-time-remake-wins-best-art-direction-at-the-game-awards-2026-falls-short-of-game-of-the-year/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Zelda Dungeon",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Nintendo thanks fans as Ocarina of Time wins Best Art Direction",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.nintendo-insider.com/the-legend-of-zelda-ocarina-of-time-wins-best-art-direction/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Nintendo Insider",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Game Awards 2026 winners include Ocarina of Time, Pokémon Pokopia, Mina the Hollower",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://nintendowire.com/news/2026/12/11/game-awards-2026-winners-include-ocarina-of-time-pokemon-pokopia-mina-the-hollower/",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", Nintendo Wire",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "What went down at the 2026 Game Awards",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.npr.org/2026/12/10/g-s1-158848/game-awards-2026-winners-nominees",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", NPR",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "The Witcher 4 gets 2028 launch window in new Game Awards cinematic trailer",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://www.mmorpg.com/news/the-witcher-4-gets-2028-launch-window-in-new-the-game-awards-cinematic-trailer-2000139470",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", MMORPG.com",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Ocarina of Time is back, and \"safe\" is fine",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "/post/ocarina-of-time-is-back-and-safe-is-fine",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", TZERØ, November 2026: Nero's answers quoted here",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     }
+    ],
+    "orderedListData": {
+     "indentation": 0
+    }
+   },
+   {
+    "type": "DIVIDER",
+    "id": "",
+    "nodes": [],
+    "dividerData": {
+     "lineStyle": "DOUBLE",
+     "width": "SMALL",
+     "alignment": "CENTER"
+    }
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio. Nero's words are quoted as he wrote them on 10 November 2026 for our first Ocarina article. Ocarina of Time key art: © Nintendo, from the official site.",
+       "decorations": [
+        {
+         "type": "ITALIC",
+         "italicData": true
+        }
+       ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   }
+  ]
+ },
+ "ache": {
+  "level": "cheer",
+  "title": "The news, in one line",
+  "note": "The Legend of Zelda: Ocarina of Time (2026) won Best Art Direction. Grand Theft Auto VI took Game of the Year.",
+  "lines": [
+   "a 1998 field, painted again, and the room clapped. i'd clap too if i had hands."
+  ],
+  "tip": "The Game Awards 2026, Los Angeles, 10 December 2026. Sources at the end."
+ }
+}
