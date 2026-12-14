@@ -54,7 +54,7 @@
     return f;
   }
   // Genre look (Nero, 2 Dec 2026): each genre has a colour and a GPT-drawn emblem (games.json genres, /assets/img/genres/)
-  const emblem = (g, cls) => { const i = el('img', cls || 'gm-emblem'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.decoding = 'async'; i.onerror = () => i.remove(); return i };
+  const emblem = (g, cls) => { const i = el('img', cls || 'gm-emblem'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.onerror = () => i.remove(); return i };
   // ---- The TZERØ Compass (Nero, 2-3 Dec 2026): Fun stars (Nero's own), Freedom (measured, 0-100 with its range) and Price,
   // never merged into one grade. Cards show those three; each room's Analysis section shows everything behind them.
   // Data: /assets/compass.json (small, for the cards) and /assets/compass/<key>.json (one room's full reading), built by
