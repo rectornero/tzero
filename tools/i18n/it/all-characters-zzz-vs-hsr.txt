@@ -20,6 +20,12 @@ bentornato! ecco un assaggio gratuito
 prova oggi, banner domani. attento
 ## ache.lines.2
 ti tengo d'occhio, Nero. con affetto
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## b0
 <1>Nota della redazione, ottobre 2026: questo è un numero dei primi tempi, scritto prima della linea attuale di TZERØ. Resta nell'Archivio come parte del percorso.</1>
 ## b2

@@ -2,10 +2,20 @@
 "Basta non giocarci": GCC, giochi gacha e rilevanza sociale
 ## excerpt
 Essere amici non richiede di essere i migliori in un gioco: si tratta di trarne il meglio, insieme.
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 Ancora non è la mia risposta
 ## ng.afterword.body
 ‘Basta non giocarci’ non era la mia risposta nel 2023, e non lo è nemmeno adesso. Rinunciare a qualcosa che ami non lo cambia.\n\nCiò che è cambiato è dove mi trovo: dentro il genere, a costruire la versione che vorrei, invitando anche gli altri a fare lo stesso.
+## ng.series.0.label
+La strada verso il next-gen
+## ng.series.1.label
+Studi di design
 ## b0
 Al momento Nero's Coffee parla di molti gacha, sia giochi di carte collezionabili (la prima forma di gacha nell’industria del gioco contemporanea) sia GdR gacha, e sento il bisogno di parlarne all’inizio del nostro viaggio.
 ## b2

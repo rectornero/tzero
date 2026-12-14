@@ -2,10 +2,6 @@
 Il vero problema di Shadowverse: Worlds Beyond
 ## excerpt
 Il lancio di Worlds Beyond è stato una delle polemiche più d'impatto che abbia mai visto nell'industria dei videogiochi (non che siano rare, oggigiorno: perfino Mario Kart sembra scatenare un putiferio), ma questa ha catturato in fretta il mio interesse. Il gioco è presto diventato il secondo peggio recensito su Steam, un'impresa niente male, se me lo chiedete, considerando che estetica, doppiaggio e gameplay del gioco di carte sono curati sotto ogni aspetto. Il problema stava nel sistema di monetizzazione, dicono,...
-## ng.then.title
-Quando un lancio ti dice tutto
-## ng.then.body
-Ho scritto di Shadowverse: Worlds Beyond quando il suo lancio è andato storto: un prezzo dei pacchetti cinque volte più alto e un sistema di creazione che teneva in ostaggio i tuoi doppioni. Il gioco in sé era curato e bellissimo.\n\nÈ stata una lezione chiara: i giocatori se ne accorgono quando l'economia gioca contro di loro. La soluzione è semplice da dire e difficile da fare: lascia che le carte che possiedi lavorino per te.
 ## b0
 Il lancio di Worlds Beyond è stato una delle polemiche più d'impatto che abbia mai visto nell'industria dei videogiochi (non che siano rare, oggigiorno: perfino Mario Kart sembra scatenare un putiferio), ma questa ha catturato in fretta il mio interesse.
 ## b2
@@ -70,6 +66,8 @@ Inoltre le nuove espansioni avranno il doppio del tempo che abbiamo ora, rendend
 Se vogliamo semplificare tutto, possiamo immaginare di <1>comprare pacchetti di carte digitali a 1€ l'uno, e una carta leggendaria a circa 2€, con un leader gratis in omaggio</1>. Non è granché, considerando che parliamo di pacchetti digitali.
 ## b40
 Se consideri il battle pass base, super ripetitivo, la metà del costo non sarà <1>molto</1> meglio, a meno che il gioco non ti piaccia così tanto che giocare così tante partite non sia un problema. Per me lo è, soprattutto perché non hai le risorse per giocare <2>molti</2> mazzi, e devono essere almeno decenti per essere abbastanza divertenti.
+## b42
+Conclusioni
 ## b43
 Il problema di Shadowverse: Worlds Beyond non sta nella monetizzazione dei pacchetti (<1>è</1> un problema, solo non il principale), ma nel sistema di ricompense, basato sul giocare tante partite per arrivare alla fonte di ricompense più facile, il battle pass, con lo svantaggio aggiuntivo di dover vincere per progredire molto meglio, il che rende la discesa ancora più scivolosa se giochi in modo casual.
 ## b45

@@ -20,10 +20,18 @@ nessun tetto ai punti, quindi il tetto lo metti tu
 suona le canzoni, salta la classifica
 ## ache.lines.2
 il ritmo continua. tu puoi fermarti
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 Canzoni gratis, classifiche a pagamento
 ## ng.afterword.body
 Amavo il modo in cui i rhythm gacha regalano le canzoni, eppure ho trovato la pressione nelle classifiche. Dovrebbe essere l'abilità a darti il posto in classifica. È un principio facile da scrivere e un design che vale la pena costruire.
+## ng.series.0.label
+Studi di design
 ## b4
 Cari viaggiatori,
 ## b5

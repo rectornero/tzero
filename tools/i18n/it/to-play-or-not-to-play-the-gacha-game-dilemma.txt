@@ -2,10 +2,20 @@
 "Giocare o non giocare": il dilemma dei gacha
 ## excerpt
 Gioco ai gacha dal lancio di Genshin Impact, e c'è sempre stata una domanda su di loro che mi ha perseguitato di continuo, qualunque fosse il gacha su cui ero concentrato in quel momento. A quale gioco dovrei continuare a giocare? È una domanda che sembra difficile per sua natura. Ho provato a rispondere molte volte, con risultati diversi. Perché trovo così difficile scegliere? Dopotutto dovrebbe essere facile capire se un gioco mi diverte. In...
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 Il dilemma, risolto per me
 ## ng.afterword.body
 'A quale gioco dovrei continuare a giocare?' Me lo sono chiesto per anni. La risposta onesta era: quello che mi lascia più libero dopo averlo chiuso.\n\nQuella frase è diventata l'indicatore di Libertà.
+## ng.series.0.label
+La strada verso il next-gen
+## ng.series.1.label
+Studi di design
 ## b0
 Gioco ai gacha dal lancio di Genshin Impact, e c'è sempre stata una domanda su di loro che mi ha perseguitato di continuo, qualunque fosse il gacha su cui ero concentrato in quel momento.
 ## b2.0

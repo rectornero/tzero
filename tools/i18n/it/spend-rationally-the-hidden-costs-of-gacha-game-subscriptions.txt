@@ -20,10 +20,20 @@ un regalo giornaliero per l'accesso è comunque un amo
 ha colto la sensazione presto. bravo ragazzo
 ## ache.lines.2
 non devi niente al gioco
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 Cosa non avevano previsto i conti sull'abbonamento
 ## ng.afterword.body
 Il mio piano del 2023 era attento: tre mesi per giudicare un gioco, 6 euro alla volta, un tetto di 60 euro. Quello che non poteva prevedere era l'accesso quotidiano che un abbonamento chiede in silenzio.\n\nIl limite non è il prezzo, è l'obbligo. Un abbonamento next-gen pagherebbe tutto per intero sia che tu entri ogni giorno sia una volta alla settimana.
+## ng.series.0.label
+La strada verso il next-gen
+## ng.series.1.label
+Studi di design
 ## b0
 Con l'uscita di Honkai: Star Rail ho pensato a come "spendere razionalmente", come dicono nel gioco. Così mi sono inventato una strategia.
 ## b2
@@ -108,6 +118,8 @@ La mia strategia
 <1>Beneficio: 190 pull extra su qualsiasi banner (30.000 shard).</1>
 ## b47
 Conoscendo le probabilità, sono circa 3 personaggi a 5* in più (che potrebbero essere doppioni) nell'arco di circa due anni, al prezzo di 60€.
+## b50
+Conclusioni
 ## b52
 <1>1. La mia strategia "ragionevole" è un modo "razionale" di sostenere il gioco?</1>
 ## b53

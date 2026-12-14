@@ -2,6 +2,14 @@
 Il paradosso dell'endgame infinito
 ## excerpt
 Volevo allargare i pensieri sulle mie nuove scelte oltre i confini dei gacha, per trovare un modo di giocare con lo stesso senso di meraviglia che avevo da bambino.
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
+## ng.series.0.label
+La strada verso il next-gen
 ## b0
 Ho sempre amato avere un legame con i miei giochi: ogni esperienza significava molto più che giocare. I giochi hanno sempre voluto dire esplorare un mondo nuovo, e finivo sempre per immergermi in qualsiasi cosa provassi. <1>Non si trattava del tempo che ci passavo</1>, però: si trattava sempre della sensazione che quelle esperienze mi lasciavano, di come mi ispiravano a crescere, creare e pensare.
 ## b2.cap

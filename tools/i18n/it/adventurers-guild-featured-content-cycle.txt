@@ -2,6 +2,12 @@
 Gilda degli Avventurieri: il ciclo dei contenuti in evidenza
 ## excerpt
 Da luglio 2024, Nero's Coffee è diventato la Gilda degli Avventurieri, con un nuovo insieme di valori da cui crescere, più concentrati sulla community che su di me come streamer, e un’offerta di contenuti completamente rivista, molto più mirata e orientata a un obiettivo!
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## b0
 Da luglio 2024, Nero's Coffee è diventato la Gilda degli Avventurieri, con un nuovo insieme di valori da cui crescere, più concentrati sulla community che su di me come streamer, e un’offerta di contenuti completamente rivista, molto più mirata e orientata a un obiettivo!
 ## b1.alt

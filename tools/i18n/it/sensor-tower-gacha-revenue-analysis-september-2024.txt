@@ -20,8 +20,12 @@ ogni barra di quel grafico erano i soldi di qualcuno
 chi incassa di più non è il gioco migliore
 ## ache.lines.2
 io classifico i giochi in base ai pisolini concessi
+## ng.then.title
+Dai miei anni di gacha
 ## ng.then.body
-[object Object]
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 Leggere i grafici dei ricavi in un altro modo
 ## ng.afterword.body

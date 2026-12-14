@@ -20,10 +20,18 @@ meno rischioso non vuol dire senza rischio
 il pity è un numero, non una gentilezza
 ## ache.lines.2
 ci è arrivato. lo sapevo
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 Un anno che ha mosso il genere
 ## ng.afterword.body
 Ho scritto questo all’inizio del 2026, elencando i cambiamenti che gli studi stavano facendo. Molti, come i selettori gratuiti e i rerun più completi, sono passi verso ciò che ora chiamo gacha next-gen.\n\nIl misuratore di Libertà sulla pagina di ogni gioco è il modo in cui terremo traccia del fatto che quel movimento continui.
+## ng.series.0.label
+Studi di design
 ## b0
 Arknights: Endfield e il primo vero cambiamento nei GdR gacha
 ## b1

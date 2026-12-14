@@ -20,10 +20,18 @@ essere ai 2/3 non è un motivo per finire
 un’abitudine con il cartellino del prezzo resta un’abitudine
 ## ache.lines.2
 ci è arrivato da solo. ...sono fiero di lui. un pochino
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## ng.afterword.title
 La trappola dei due terzi, con un nome
 ## ng.afterword.body
 Qui l’ho scoperta da solo: ai due terzi di un pass ti senti spinto a finirlo anche nei giorni in cui non hai voglia di giocare.\n\nIl rimedio è semplice da descrivere. Pass che non scadono mai, o che conservano i tuoi progressi per la stagione successiva, trasformano di nuovo la trappola in una ricompensa.
+## ng.series.0.label
+Studi di design
 ## b0
 Un mio amico mi ha parlato di una possibile soluzione per chi vuole sostenere un gacha spendendo una cifra ben precisa, cioè:
 ## b1.0.0
@@ -74,6 +82,8 @@ Vedi quegli extra come un pacchetto una tantum. Non vederli come il "frutto dei 
 Se vuoi spendere più del costo di un singolo battle pass, segui quello che suggeriamo nell’articolo precedente: compra un pacchetto di gemme in aggiunta. Fallo una sola volta e, se possibile, nello stesso momento in cui compri il battle pass, così da trasformarli in un unico (piccolo) pacchetto di risorse.
 ## b28.cap
 Avere una sola ricompensa extra è un bel di più. Nei gacha scegli sempre, non collezionare mai!
+## b30
+Conclusioni
 ## b31
 Comprare cose nei gacha, anche solo per sostenere il gioco, è sempre rischioso. Fallo sempre con estrema attenzione, e non farlo mai diventare un’abitudine.
 ## b32

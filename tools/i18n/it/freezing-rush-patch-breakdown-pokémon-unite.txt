@@ -18,11 +18,9 @@ nerfato non vuol dire inutile
 nuovo Pokémon, stesso te. vai benissimo
 ## ache.lines.2
 Darkrai può aspettare
-## ng.then.title
-Un gioco che ho amato, e che ho visto finire
-## ng.then.body
-Pokémon UNITE è il gioco di cui ho scritto di più, dal rango Master al giorno in cui ha annunciato la sua fine. Ho amato le partite, la community e i miei main.\n\nI post qui mostrano anche l'altro lato: biglietti che scadono, conti con le gemme, gacha delle skin, le mie monete sparite dopo una pausa. Erano scelte, non necessità. Un UNITE next-gen avrebbe tenuto tutto ciò che amavo e lasciato che ciò che avevo guadagnato restasse mio.
 ## ng.stamp.label
 Scritto a ottobre 2024
+## ng.stamp.text
+Il gioco è cambiato da allora; leggilo come un'istantanea del suo tempo.
 ## b2
 <1>Seguitemi mentre analizzo le ultime note della patch Freezing Rush di Pokémon Unite! Parleremo del discusso arrivo di Darkrai, dei buff a Ninetales e Machamp, dei nerf a Charizard e di come cambiano Armarouge e altri Pokémon. Scoprite quali Pokémon hanno avuto i cambiamenti migliori e peggiori con questo aggiornamento. Restate sintonizzati per i prossimi video di gameplay! </1>

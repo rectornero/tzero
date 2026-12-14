@@ -2,6 +2,12 @@
 Vi presentiamo TZERO: un team di tiering che ottimizza le risorse
 ## excerpt
 Sei un fan dei giochi ritmici come BanG Dream, ma fai fatica a ottenere posizioni alte negli eventi di tiering? Allora TZERO potrebbe essere la soluzione che cercavi. TZERO è un progetto di team di tiering che punta sull’ottimizzazione delle risorse e sul miglioramento delle abilità, incoraggiando al tempo stesso il senso di comunità tra i suoi membri.
+## ng.then.title
+Dai miei anni di gacha
+## ng.then.body
+L'ho scritto nei miei anni di gacha, da giocatore e autore di guide, e molto di questo l'ho amato: i team, i calcoli, le persone per cui scrivevo. Fa parte della mia storia, quindi resta.\n\nOggi lo rileggo con una domanda: cosa lo renderebbe ancora migliore, per tutti? Quella domanda è ciò che chiamo gacha next-gen.
+## ng.then.risk
+Se giocare o spendere ti pesa, non sei solo.
 ## b2
 <1>Sei un fan dei giochi ritmici come BanG Dream, ma fai fatica a ottenere posizioni alte negli eventi di tiering? Allora TZERO potrebbe essere la soluzione che cercavi. TZERO è un progetto di team di tiering che punta sull’ottimizzazione delle risorse e sul miglioramento delle abilità, incoraggiando al tempo stesso il senso di comunità tra i suoi membri.</1>
 ## b4
