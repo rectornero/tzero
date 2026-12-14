@@ -154,7 +154,7 @@ def compass():
     D = {d['key']: d for d in CP['dims']}
     b = hero('TZERØ · how we read games · method 0.1, draft', 'The <span>Compass</span>',
              'Three readings for every game, never merged into one grade: Fun, Freedom and Price. This page shows how each is made, so anyone can check it, argue with it, or borrow it.',
-             [('Three readings', '#three'), ('Freedom, measure by measure', '#freedom'), ('Not a judge', '#rules'), ('All readings', '#readings')])
+             [('Three readings', '#three'), ('Freedom, measure by measure', '#freedom'), ('Open workings', '#rules'), ('All readings', '#readings')])
     b += '<div class="shore"><div class="wrap ng-wrap">\n'
     b += ('<section class="ng-sec" id="three"><h2>Three readings, kept apart</h2>'
           '<div class="ng-cols"><div><h3>Fun · out of 10</h3><p>A score out of 10. Once Nero has rated a game it is his, signed and openly personal (“Nero’s score”): he rates after enough hours to mean it, answering seven questions taken from player-experience research '
@@ -189,14 +189,7 @@ def compass():
           '<li>Gacha prices are worked out exactly from the published odds and pity (a Markov chain, not a simulation), at the best regular pack, without first-purchase bonuses. Where a euro price isn’t confirmed we use the identical dollar tier and say so.</li>'
           '<li>Every measure says where it comes from: measured by us, from the publisher, worked out from the publisher’s numbers, reported by press or players, or our estimate.</li>'
           '<li>On each game’s page you can set your own weights; the cards then show your number, marked “your weights”. It stays in your browser.</li></ul></section>\n')
-    b += ('<section class="ng-sec" id="rules"><h2>Not a judge</h2><p class="ng-lead">We measure; you decide. These are the rules we hold ourselves to.</p><ul class="ng-rules">'
-          '<li>We describe, we don’t command: no “avoid”, no “must”. Calm colours, no red alarms.</li>'
-          '<li>The three readings stay separate, and the scale leaves headroom: no game we cover reaches 100.</li>'
-          '<li>The method comes before the readings and changes in the open, with a dated change log.</li>'
-          '<li>Our own games are measured by the same rules once playable, and their readings are checked by someone outside the studio.</li>'
-          '<li>Studios can answer: send us facts and we publish corrections with a dated note. No studio can pay to change a reading.</li>'
-          '<li>The AI is part of the process, in the open: Claude, the studio’s AI, gathers public facts and runs the maths; Nero reviews every reading and signs the Fun stars himself.</li>'
-          '<li>Every claim carries its evidence level and its sources, listed on the game’s page.</li></ul></section>\n')
+    b += ('<section class="ng-sec" id="rules"><h2>Open workings</h2><p class="ng-lead">The readings are here to be used your own way: borrow them, argue with them, set your own weights.</p><p>The method is written before the readings and changes in the open, with a dated change log. Fun, Freedom and Price stay separate, and the scale leaves headroom: no game we cover reaches 100. Our own games get the same readings once they are playable, checked by someone outside the studio. Studios can send us facts at any time, and corrections go up with a dated note.</p><p>Claude, the studio’s AI, gathers the public facts and runs the maths; Nero reviews every reading and signs his own Fun score. Each claim shows its evidence level and sources on the game’s page.</p></section>\n')
     b += '<section class="ng-sec" id="readings"><h2>All readings</h2>' + readings_table() + '</section>\n'
     b += ('<section class="ng-sec"><h2>Limits we know about</h2><ul class="ng-rules">'
           '<li>Much of the research on harm is cross-sectional and self-reported, mostly from Western samples. We weigh it, we don’t overstate it.</li>'
