@@ -136,7 +136,12 @@ async function render(post, rel) {
   const dom = new JSDOM(template, { url: SITE + '/post/' + encodeURIComponent(post.slug), runScripts: 'outside-only' });
   const w = dom.window;
   w.IntersectionObserver = class { observe() {} disconnect() {} };
-  w.fetch = async () => ({ ok: true, json: async () => CARD_PICS }); // WIX.card asks for assets/card-pics.json only
+  // the page's scripts ask for a few of the site's own data files (WIX.card: assets/card-pics.json; Nero's then-and-now
+  // note: assets/atlas.json, for "What inspires us at <studio>"): they are read from the repo; anything else is offline
+  w.fetch = async u => {
+    const m = /^(?:https:\/\/tzero\.live)?\/(assets\/[\w-]+\.json)$/.exec(String(u)), f = m && path.join(ROOT, m[1]);
+    return f && fs.existsSync(f) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(f, 'utf8')) } : { ok: false, json: async () => null };
+  };
   w.eval(js('wix.js')); w.eval(js('blocks.js')); w.eval(js('ricos.js'));
   w.WIX.bySlug = async () => post;
   w.WIX.live = async () => null;
