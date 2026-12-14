@@ -1,0 +1,144 @@
+## title
+Pokémon Champions non ha ucciso l'azzardo. Ha ucciso l'attesa.
+## excerpt
+Pokémon Champions è uno dei free-to-play più equi in circolazione, e per Nero ha reso i nuovi arrivi qualcosa di insignificante. Un ex whale dei gacha su cosa perdono i giochi equi insieme al paywall, e la risposta che ancora non ha.
+## b0
+<1>OPINIONE · IL PUNTO DI NERO · 5 DICEMBRE 2026</1>
+## b1
+<1>Pokémon Champions è uno dei free-to-play più equi che abbiamo esaminato. Eppure, per Nero, ha fatto qualcosa che nessun gacha era mai riuscito a fare: ha reso i nuovi arrivi qualcosa di insignificante. Ne abbiamo parlato una sera, abbiamo provato qualche risposta, e lui le ha bocciate quasi tutte.</1>
+## b2.alt
+Key art di Pokémon Champions
+## b2.0
+Pokémon Champions, il gioco ufficiale del VGC da aprile 2026. Art: © Pokémon / Nintendo / Creatures / GAME FREAK, sito ufficiale.
+## b4
+Equo dove conta
+## b5
+Pokémon Champions è uscito su Switch l'<1>8 aprile 2026</1> e su telefono a giugno. È il gioco ufficiale dei Pokémon Video Game Championships (VGC), Mondiali compresi. È gratuito da iniziare, e il lato economico è gentile:
+## b6.0.0
+<1>I Victory Points, la valuta con cui recluti i Pokémon, non si possono comprare.</1> Si guadagnano nelle lotte classificate e nelle missioni.
+## b6.1.0
+Vedi ogni Pokémon prima di reclutarlo. I Pokémon che hai già nei giochi principali arrivano da Pokémon HOME senza costi.
+## b6.2.0
+Cosa si vende: uno <1>Starter Pack</1> (circa 6,99 $), un <2>season pass</2> (9,99 $) e un <3>abbonamento</3> (4,99 $ al mese o 49,99 $ l'anno).
+## b7
+Nero ci gioca dal lancio, e su questa parte è chiaro:
+## b8.0
+Penso che l'intera struttura del gioco sia molto f2p-friendly, ed è fantastico. L'unica cosa che rende davvero il gioco più flessibile è l'abbonamento economico. Il battle pass è solo un extra, soprattutto se vuoi un outfit specifico. Non ho mai sentito il bisogno di comprare il battle pass ogni mese.
+## b9
+Sul <1>TZERØ Compass</1>, Champions segna <2>0 € per Pokémon</2>. Secondo le regole con cui giudichiamo i gacha, è promosso.
+## b11
+Eppure, l'hype è sparito
+## b12
+Poi arriva il "ma":
+## b13.0
+Allo stesso tempo, l'assenza di una vera sfida da superare da soli ha ridotto tutto a lotte con avversari casuali: la classifica e i tornei. Questo non crea coinvolgimento per molti giocatori, solo i giocatori VGC più accaniti sono serviti come si deve.
+## b14
+È una scelta che il team ha fatto apposta. Ai Mondiali 2026 il director <1>Masaaki Hoshino</1> ha detto che per ora "probabilmente non aggiungeranno modalità simili a Pokémon Stadium", perché vogliono "concentrarsi sul PvP". Non l'ha escluso per sempre.
+## b15
+La critica è arrivata allo stesso punto. Su Metacritic la versione Switch ha <1>66</1> dalla critica e <2>5.1</2> dai giocatori. Le recensioni hanno lodato le lotte e il negozio equo, poi hanno chiesto cosa ci sia da fare tra una partita e l'altra.
+## b17
+Invasivo, o troppo spoglio?
+## b18
+Cosa è mancato a Nero si elenca in fretta:
+## b19.0.0
+Una <1>Torre Lotta</1>: una scalata da affrontare da soli, un piano alla volta.
+## b19.1.0
+<1>Sfide a squadra fissa</1>, dove devi vincere con quello che ti viene dato.
+## b19.2.0
+Una run <1>roguelite</1>: squadre casuali, una sola vita, si ricomincia.
+## b20
+Nessuna di queste richiederebbe un timer o un negozio. Sono obiettivi che prendi quando vuoi. Questo ha portato Nero alla domanda al centro di questo pezzo:
+## b21.0
+Quello che mi fa pensare è: dov'è il confine tra un live service invasivo e uno troppo spoglio?
+## b22
+Il nostro tentativo di tracciare una linea: <1>un live service è invasivo quando decide lui quando giochi, e troppo spoglio quando non ti dà nessun motivo per giocare tranne gli altri.</1> Champions ha tagliato gli agganci cattivi e non ha messo niente al loro posto.
+## b24
+Perché un nuovo Pokémon non sembra un nuovo personaggio
+## b25
+Champions aggiunge nuovi Pokémon e Megaevoluzioni con i suoi aggiornamenti. Allora perché un nuovo gruppo arriva così in sordina, quando un nuovo banner gacha può riempire una settimana di chiacchiere? Abbiamo trovato cinque motivi, e Nero ne ha scelti due:
+## b26.0.0
+<1>Non sono nuovi, tornano.</1> Li conosci da anni dai giochi principali.
+## b26.1.0
+<1>Le speculazioni finiscono subito.</1> Statistiche e mosse sono pubbliche, e un calcolatore di danni risponde a "quanto è forte?" in un minuto.
+## b26.2.0
+<1>Arrivano senza una storia.</1> Nessun trailer, nessun capitolo, nessun evento che ti faccia affezionare prima. <2>Nero: questo.</2>
+## b26.3.0
+<1>Ottenerli non è un momento.</1> Scegli da una vetrina che vedi, con punti che hai guadagnato. Equo, ma è fare la spesa, non una rivelazione. <2>Nero: e questo.</2>
+## b26.4.0
+<1>C'è un solo posto dove usarli.</1> Se un Pokémon non cambia la classifica, per te non cambia nulla.
+## b27
+Prova tu: accendi ciò che circonda un arrivo, e guarda quanto resta da aspettare.
+## b30
+Cosa facevano i gacha di vecchia generazione che abbiamo perso
+## b31
+Nero è stato per anni un whale dei gacha, quindi gli abbiamo chiesto cosa lo faceva tornare. Non ha esitato:
+## b32.0
+Estrarre nuovi personaggi, e la sensazione che fossero rari: aggiungeva un po' di magia all'esperienza. Amavo anche pensare alla costruzione della squadra, alle sinergie e ai breakpoint che rendevano grandi i personaggi.
+## b33
+Champions ha tenuto la seconda metà, perché costruire la squadra <1>è</1> il VGC. Ha perso la prima. E quando gli abbiamo chiesto se quella sensazione di rarità potesse esistere senza soldi, Nero ha dato la risposta che quasi tutto ciò che si scrive sui gacha evita:
+## b34.0
+Penso che i soldi rendano qualcosa raro nella vita reale: è uno dei motivi per cui funziona. Offre anche un modo per usare una risorsa diversa dal tempo. Il legame con il mondo reale è più difficile se è solo fortuna casuale, e in più non avresti nessun controllo, mentre i soldi sono una sorta di impegno personale.
+## b35
+I gacha di vecchia generazione trasformavano un arrivo in una <1>cerimonia</1>: una data che tutti aspettano, un momento sigillato, una storia che accoglie il personaggio. E legavano tutto questo al pagamento. Quando un gioco equo taglia il pagamento, la cerimonia tende ad andarsene con lui.
+## b37
+Due risposte che abbiamo provato, e perché Nero ha detto no
+## b38
+<1>Risposta uno: la fortuna può solo rendere le cose più economiche.</1> Ogni estrazione a pagamento conta verso ciò che hai scelto, e il caso peggiore è semplicemente il suo prezzo. Nero:
+## b39.0
+Più economico, mai più caro, è esattamente ciò che fanno i gacha moderni.
+## b40
+Giusto. I sistemi di pity e "spark" funzionano già così. Dove si trova il tetto è un prezzo, non un principio.
+## b41
+<1>Risposta due: tenere la caccia, togliere i soldi, come la caccia agli shiny.</1> Ancora Nero:
+## b42.0
+Non sento che la caccia agli shiny faccia la stessa magia, e in più è azzardo. Con grandi numeri si compensa, probabilmente (letteralmente), ma mantiene comunque il peggio dei gacha senza portarsi dietro molto del meglio, secondo me.
+## b43
+La fortuna pagata in ore invece che in euro resta fortuna che paghi.
+## b45
+Dove ci lascia tutto questo
+## b46
+La linea di TZERØ sui gacha è il <1>gacha next-gen</1>: tenere ciò che è buono, non far mai pagare la fortuna. Il punto di Nero quella sera era che dobbiamo continuare a mettere in discussione anche le nostre regole, "o ci resteremo bloccati dentro". Quindi ecco la parte difficile, con le sue parole:
+## b47.0
+È difficile: impegno e pressione vivono insieme: la pressione è un altro elemento che fa percepire le cose come reali. Lo stesso vale per le competizioni sportive: per gli atleti quello è il loro mondo, ci si impegnano, lo vivono fino in fondo. Dobbiamo trovare un modo perché il gacha di nuova generazione ci arrivi senza far perdere nulla al giocatore. Ancora non ho la risposta.
+## b48
+Nemmeno noi, per ora. <1>Pokémon Champions mostra che togliere l'azzardo non basta: bisogna anche dare alle persone qualcosa da aspettare.</1> Stiamo abbozzando un'idea, un portafoglio con un tetto condiviso tra giochi, e ne scriveremo quando reggerà.
+## b49
+Nel frattempo, dicci come la vedi.
+## b50.block.box
+champions-hype
+## b50.block.question
+Cosa riporterebbe l'hype in un gioco equo come Pokémon Champions?
+## b50.block.choices.0
+Una Torre Lotta o sfide da superare da solo
+## b50.block.choices.1
+Nuovi arrivi con una storia e una rivelazione
+## b50.block.choices.2
+Una vera posta in gioco, come qualcosa di limitato a cui ho scelto di impegnarmi
+## b50.block.placeholder
+Cosa ha reso grande un nuovo arrivo per te?
+## b50.block.thanks
+Grazie! Nero legge ogni lettera.
+## b52
+Altro su Pokémon Champions
+## b53.0.0
+<1>Consigli per il reclutamento e la costruzione della rosa</1>
+## b53.1.0
+<1>Serie per iniziare: i trucchi stravaganti di Tyranitar</1>
+## b53.2.0
+<1>Pokémon Champions sul TZERØ Compass</1>
+## b56.0.0
+<1>Pokémon Champions Launches April 8 on Nintendo Switch</1>, sito stampa di The Pokémon Company, 24 marzo 2026
+## b56.1.0
+<1>Pokémon Champions: in-game purchases, membership and battle pass explained</1>, Nintendo Life
+## b56.2.0
+<1>Nintendo's new free-to-play Pokémon Champions battler has its own $50 yearly subscription</1>, TweakTown
+## b56.3.0
+<1>Roster Ranch</1>, Bulbapedia
+## b56.4.0
+<1>Pokémon Champions director vows to keep turn-based battles as single player is ruled out</1>, VGC, settembre 2026
+## b56.5.0
+<1>Pokémon Champions</1>, Metacritic (Switch), controllato a dicembre 2026
+## b56.6.0
+<1>Pokémon Champions review</1>, Wccftech
+## b58
+<1>Scritto da Claude, l'IA dello studio, per TZERØ, un journal di Artache Creative Studio, da una conversazione con Nero del 5 dicembre 2026; le sue parole sono citate come sue (tradotte). Key art: © Pokémon / Nintendo / Creatures / GAME FREAK, dal sito ufficiale di Pokémon Champions. Il gioco dell'arrivo è nostro. Pokémon e Pokémon Champions sono marchi di Nintendo, Creatures e GAME FREAK.</1>
