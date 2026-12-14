@@ -217,10 +217,6 @@
    "Leggi e scegli · noir, dal $1"
   ],
   [
-   "^(.+): our own game, (.+)$",
-   "$1: il nostro gioco, $2"
-  ],
-  [
    "^In the works$",
    "In lavorazione"
   ],
@@ -255,10 +251,6 @@
   [
    "^Stripe art: (.+)$",
    "Immagini della striscia: $1"
-  ],
-  [
-   "^Next in (.+)$",
-   "Il prossimo in $1"
   ],
   [
    "^What inspires us at (.+)$",
@@ -299,6 +291,58 @@
   [
    "^Spoilers below: (.+), ending included\\.$",
    "Spoiler qui sotto: $1, finale compreso."
+  ],
+  [
+   "^Next in Story games and visual novels$",
+   "Il prossimo in Giochi narrativi e visual novel"
+  ],
+  [
+   "^Next in Turn-based and tactics RPGs$",
+   "Il prossimo in GdR a turni e tattici"
+  ],
+  [
+   "^Next in Card games$",
+   "Il prossimo in Giochi di carte"
+  ],
+  [
+   "^Next in Open-world and action RPGs$",
+   "Il prossimo in GdR open world e d’azione"
+  ],
+  [
+   "^Next in Creature games$",
+   "Il prossimo in Giochi di creature"
+  ],
+  [
+   "^Next in Competitive and strategy$",
+   "Il prossimo in Competitivi e strategici"
+  ],
+  [
+   "^Next in Rhythm games$",
+   "Il prossimo in Giochi ritmici"
+  ],
+  [
+   "^Next in (.+)$",
+   "Il prossimo in $1"
+  ],
+  [
+   "^(.+): our own game, In the works$",
+   "$1: il nostro gioco, in lavorazione"
+  ],
+  [
+   "^(.+): our own game, In development · Coming to itch.io$",
+   "$1: il nostro gioco, in sviluppo · in arrivo su itch.io"
+  ],
+  [
+   "^(.+): our own game, (.+)$",
+   "$1: il nostro gioco, $2"
+  ],
+  [
+   "^Price: not announced · HoYoverse has not said how the game is sold; guides expect character banners$",
+   "Prezzo: non annunciato · HoYoverse non ha detto come verrà venduto il gioco; le guide si aspettano banner di personaggi"
+  ],
+  [
+   "^Price: Toys \\+ app prizes · an app bey: no fixed price, worst case open-ended$",
+   "Prezzo: giocattoli + premi nell'app · un bey nell'app: nessun prezzo fisso, nel caso peggiore senza limite"
   ]
  ]
 }
