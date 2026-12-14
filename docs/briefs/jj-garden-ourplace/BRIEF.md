@@ -28,11 +28,11 @@ Second line where a page needs one: "The only enemy in this garden is the garden
 
 **Short pitch (about 60 words).** Among the Skulled Ones, goat-skulled folk who think war is normal and gardening is shameful, you're Little Thirteen, a greenhorn with greening horns and a secret plot. Take your plants into card battles against the neighbours who run the Gardening Inquiry: clash them lane by lane, chain combos, and keep them alive long enough to become Plant Gods.
 
-**What you do (as built in 0.17.12, pitch of 14 Dec):**
+**What you do (lane clash rules from the 14 Dec grey-box; the port into the game is in progress):**
 - **The Greenhorn Trials.** The story campaign: stages against four rivals (Grimgor the Hoarder, Sister Vex, Kettlebrand, Mother Mildew), judged by Mother Vorga, one to three stars each. Win your name at the end.
-- **Lane clashes.** Play plant cards onto your side of the grid, press FIGHT and watch each lane clash. Brawlers hold the front row, shooters work from the back. Best of five rounds, with Easy, Normal and Hard rivals.
-- **Combos.** Plants of the same band boost each other (Overgrowth, Mosh, Choir, Blight), twins merge into something bigger, and two kinds fuse into a hybrid with both their skills.
-- **The climb to Plant God.** Survivors grow between rounds: grown, Titan, Colossus, Plant God. Keep a God alive on the Altar and its Overgod can win the match outright.
+- **Lane clashes.** Five lanes, four setup turns with a little more water each turn. You see the rival's plays before yours, except one hidden last move. Press FIGHT: each lane clashes front plant first, the next steps up when one falls. Win three lanes of five. Easy, Normal and Hard rivals.
+- **Combos.** Each band (Overgrowth, Mosh, Choir, Blight) has three marked combo pieces that pay off together, for example Mosh, Fuse and Circle Pit.
+- **The climb to Plant God.** Sow onto your own same-band plants to climb them: Seedling, Grown, Final, Colossus, God. A God on the Altar wins its lane, and if it survives, its Overgod wins the match outright.
 
 The Quiet Plot and the seed packets are no longer part of the game: don't show or mention them.
 
