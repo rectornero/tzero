@@ -34,4 +34,4 @@
   .at-pics{aspect-ratio:16/10}
 }
 @media (prefers-reduced-motion:reduce){.at-pics img{transform:none!important}}
-.at-k small{font:500 11px var(--mono);letter-spacing:.04em;text-transform:none;color:#8a90a6;margin-left:6px}
+.at-k small{font:500 12px var(--mono);letter-spacing:.04em;text-transform:none;color:#8a90a6;margin-left:6px}
