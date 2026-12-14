@@ -23,7 +23,7 @@
     { id: 'tapes', g: 'explore', name: 'All three tapes', hint: 'Open the Devlog, Studio and Archive lists. All three.', find: 'Side A, side B and the archive. You played every tape!', note: 'Three tapes: Devlog, Studio, Archive. You listened to all of them. Good ears.' },
     { id: 'last-save', g: 'explore', name: 'The last save', hint: 'Follow the story to its last save point.', find: 'The last save point! Well, the newest one. The story keeps going. So do we.', note: 'The newest save in our story. It glows. I polish it.' },
     { id: 'heartache', g: 'explore', name: 'Heart + ache', hint: 'Read the studio page to the end. That\'s where the name comes from.', find: 'Art plus heartache. You read the whole thing. That\'s my studio.', note: 'Art + heartache = Artache. The heart got a plaster. I applied it. Badly.' },
-    { id: 'receipt', g: 'explore', name: 'The fine print', hint: 'Read the Statement of Conduct to the bottom. Nobody reads to the bottom.', find: 'The bottom of the rules. Nobody reads to the bottom. You do. Good.', note: 'The fine print of our rules. There is no fine print. That\'s the point.' },
+    { id: 'receipt', g: 'explore', name: 'The fine print', hint: 'Read the Atlas to the bottom. Nobody reads to the bottom.', find: 'The bottom of the map. Nobody travels this far. You did. Good.', note: 'The fine print of the map. There is no fine print. That\'s the point.' },
     { id: 'free-pull', g: 'explore', name: 'The honest pull', hint: 'Read our next-gen pledge to the end.', find: 'You read the pledge. Rate for this sticker: 100%. The only rate I allow.', note: 'A book in an egg. No currency, no pity, no timer. Just the pledge, read to the end.' },
     // Ache's mischief: only when you let Ache out
     { id: 'caught', g: 'ache', name: 'Caught', hint: 'Let me out, then catch me. If you can. Click my star.', find: 'Fine, you caught me. Here. A sticker. Now let go of my point.', note: 'The day you caught me. I let you. Write that down.' },
@@ -99,19 +99,24 @@
     return true;
   }
   // the sticker pops up big, peels into view, then flies down into the scrapbook button
+  // On phones (640 px and under) the card is a slim toast (64 px at most) above the reading dock, not a big card in
+  // the middle of the screen (review fix 8, 7 Dec 2026)
+  const narrow = () => matchMedia('(max-width: 640px)').matches;
   function reveal() {
     const { s, from } = queue[0];
-    const pop = el('div', 'stk-pop' + (s.id === 'crown' ? ' gold' : ''));
+    const pop = el('div', 'stk-pop' + (s.id === 'crown' ? ' gold' : '') + (narrow() ? ' slim' : ''));
+    // never with Ache's first-visit greeting on screen at the same moment
+    const g = document.querySelector('.say.greet'); if (g) g.classList.remove('on');
     pop.setAttribute('role', 'status');
     const img = el('img'); img.src = IMG(s.id); img.alt = ''; img.width = 160; img.height = 160;
     const n = count();
     const txt = el('div', 'stk-pop-txt');
     txt.append(el('span', 'stk-pop-kick', s.id === 'crown' ? 'Scrapbook complete' : 'Sticker earned · ' + n + ' of ' + STICKERS.length), el('b', '', s.name));
-    const open = el('a', 'stk-pop-open', 'Open the scrapbook →'); open.href = '/scrapbook';
+    const open = el('a', 'stk-pop-open', narrow() ? 'Scrapbook →' : 'Open the scrapbook →'); open.href = '/scrapbook';
     txt.append(open);
     const x = el('button', 'stk-pop-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
     pop.append(img, txt, x);
-    if (from && from.getBoundingClientRect && !still()) {
+    if (from && from.getBoundingClientRect && !still() && !narrow()) {
       const r = from.getBoundingClientRect();
       pop.style.setProperty('--fx', (r.left + r.width / 2 - innerWidth / 2) + 'px');
       pop.style.setProperty('--fy', (r.top + r.height / 2 - innerHeight / 2) + 'px');
@@ -119,7 +124,8 @@
     }
     document.body.appendChild(pop);
     tz().sfx && tz().sfx(s.id === 'crown' ? 'win' : 'catch');
-    setTimeout(() => say(s.find, 3), 350);
+    // on a phone Ache's line keeps clear of the pinned menu and the heading too (the card is low, his line high)
+    setTimeout(() => { const b = document.querySelector('.say'); if (say(s.find, 3) && b && narrow()) greetSpot(b, s.find) }, 350);
     let gone = false;
     const done = () => {
       if (gone) return; gone = true; pop.classList.add('away');
@@ -170,7 +176,12 @@
         h1.after(st);
       }
       const check = () => {
-        const r = sheet.getBoundingClientRect(), total = r.height - innerHeight * .6;
+        // post.js can draw the article again (an edit from /admin arrives, a frozen page re-renders): measure the sheet
+        // on the page now, never a detached one, whose empty box read as "scrolled to the end" (bug fixed 7 Dec 2026)
+        const cur = (art.isConnected && art.querySelector('.post-sheet')) || document.querySelector('#article .post-sheet');
+        if (!cur || !cur.isConnected) return;
+        const r = cur.getBoundingClientRect(), total = r.height - innerHeight * .6;
+        if (!r.height) return;  // not drawn yet
         const v = Math.max(0, Math.min(1, (innerHeight * .4 - r.top) / Math.max(1, total)));
         if (done) return;
         if (v >= .97 || r.bottom < innerHeight * .9) {
@@ -179,11 +190,11 @@
           if (S.open && S.open.slug === slug) S.open = null;
           write(); emit('read', { slug, title, section });
           const n = Object.keys(S.read).length;
-          award('first-read', sheet);
-          if (n >= 5) award('bookworm', sheet);
-          if (n >= 10) award('polaroid', sheet);
-          if (/archive/i.test(section) || document.querySelector('.ache-note')) award('loop', sheet);
-          if (/devlog/i.test(section)) award('devlog', sheet);
+          award('first-read', cur);
+          if (n >= 5) award('bookworm', cur);
+          if (n >= 10) award('polaroid', cur);
+          if (/archive/i.test(section) || document.querySelector('.ache-note')) award('loop', cur);
+          if (/devlog/i.test(section)) award('devlog', cur);
         } else if (v > .08 && performance.now() - tick > 1500) {
           // remember the unfinished article so Ache can offer it next time
           tick = performance.now(); S = load(); S.open = { slug, t: title, p: Math.round(v * 100), at: Date.now() }; write();
@@ -224,7 +235,7 @@
       if (last && !S.stickers['last-save']) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => award('last-save', last), 900) } }, { threshold: .5 }).observe(last);
     }
     if (path === '/studio') readToEnd('heartache');
-    if (path === '/conduct') readToEnd('receipt');
+    if (path === '/atlas') readToEnd('receipt');
     if (path === '/next-gen') readToEnd('free-pull');
     if (path === '/redache') {
       document.addEventListener('click', e => {
@@ -321,9 +332,45 @@
     setTimeout(show, 1200);
   }
   function welcome() {
-    // the very first visit: no toast, just Ache noticing you, once
+    // the very first visit: no toast, just Ache noticing you, once. Since 7 Dec 2026 (review fix 8) it waits for the
+    // reader's first scroll or 15 seconds, never comes while a sticker card is up, and sits where it covers neither
+    // the heading nor the menu (greetSpot below), instead of over the first five seconds of the page.
     if (!firstEver || path === '/scrapbook') return;
-    setTimeout(() => say('A new reader! I started a save file for you. In your browser. Only yours. Read and explore, and I\'ll hand you stickers.', 3), 4000);
+    const line = 'A new reader! I started a save file for you. In your browser. Only yours. Read and explore, and I\'ll hand you stickers.';
+    let done = false, timer = 0;
+    const go = () => {
+      if (done) return;
+      if (document.querySelector('.stk-pop')) { clearTimeout(timer); timer = setTimeout(go, 1500); return }
+      done = true; clearTimeout(timer); removeEventListener('scroll', onScroll);
+      const b = document.querySelector('.say');
+      if (!say(line, 3) || !b) return;
+      greetSpot(b, line);
+    };
+    const onScroll = () => { if (scrollY > 24) { removeEventListener('scroll', onScroll); clearTimeout(timer); timer = setTimeout(go, 700) } };
+    addEventListener('scroll', onScroll, { passive: true });
+    timer = setTimeout(go, 15000);
+  }
+  // Where the greeting sits (and, on phones, Ache's line about a new sticker): under the pinned bar and under the page's
+  // heading when either is in view, at the right edge (site.css .say.greet). It follows the page while it is up, and
+  // lets go when Ache says something else.
+  function greetSpot(b, line) {
+    const avoid = ['header', '.main-nav', 'h1', '.mast-kick', '.mast-line'];
+    const place = () => {
+      let top = 8;
+      avoid.forEach(sel => document.querySelectorAll(sel).forEach(n => {
+        const r = n.getBoundingClientRect(); if (r.height && r.bottom > 0 && r.top < innerHeight * .6) top = Math.max(top, r.bottom + 10);
+      }));
+      // no room left above the fold: sit low on the screen instead, above Ache's dock and the reading dock
+      if (top + b.offsetHeight > innerHeight - 90) top = Math.max(8, innerHeight - b.offsetHeight - 90);
+      b.style.setProperty('--greet-top', Math.round(top) + 'px');
+    };
+    b.classList.add('greet'); place();
+    addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+    const mo = new MutationObserver(() => {
+      if (b.classList.contains('on') && b.textContent === line) return;
+      b.classList.remove('greet'); mo.disconnect(); removeEventListener('scroll', place); removeEventListener('resize', place);
+    });
+    mo.observe(b, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
   }
 
   window.TZSAVE = {

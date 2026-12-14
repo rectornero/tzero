@@ -7,8 +7,13 @@
 //  - _headers: written from the [[headers]] blocks of netlify.toml.
 //  - 404.html: a plain "not here" page (the Netlify catch-all sent unknown addresses to journal.tzero.live,
 //    which is being shut down).
+//  - Versioned scripts and styles: every local /assets/css/*.css and /assets/js/*.js that a page (or a script that
+//    loads another one, like scene.js) names gets ?v=<first 10 hex of its content's SHA-256>, so a release is
+//    fetched at a new address at once instead of after the browser's cached copy runs out. The headers stay as
+//    they are (Cloudflare's _headers can't tell a versioned request from a plain one).
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,6 +49,45 @@ for (const line of read('_redirects').split('\n')) {
   out.push(`${from} ${to} ${code}`);
 }
 write('_redirects', out.join('\n') + '\n');
+// Cloudflare Pages takes at most 2,000 static and 100 dynamic (splat or :placeholder) rules; past that it drops the rest
+const rules = out.map(l => l.trim()).filter(l => l && !l.startsWith('#')), dynamic = rules.filter(l => /[*:]/.test(l.split(/\s+/)[0])).length;
+if (dynamic > 100 || rules.length - dynamic > 2000) { console.error(`Too many rules for Cloudflare: ${dynamic} dynamic (max 100), ${rules.length - dynamic} static (max 2000)`); process.exit(1) }
+
+// ---- Versioned scripts and styles ----
+const SKIP = new Set(['node_modules', '.git', '.github', 'tools', 'docs', 'cloudflare', 'netlify', 'functions']);
+function files(dir, ext, list = []) {
+  for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const rel = dir ? dir + '/' + e.name : e.name;
+    if (e.isDirectory()) { if (!SKIP.has(e.name) && !e.name.startsWith('.')) files(rel, ext, list) }
+    else if (e.name.endsWith(ext)) list.push(rel);
+  }
+  return list;
+}
+// A reference to one of our scripts or styles inside quotes, with or without an older ?v= (so running twice is safe)
+const REF = /(["'`])(\/assets\/(?:js\/[\w.-]+\.js|css\/[\w.-]+\.css))(?:\?v=[0-9a-f]+)?(?=\1)/g;
+const version = {}, busy = new Set();
+// A script's own version covers the versions of the scripts it loads, so a change anywhere reaches the page
+function versionOf(url) {
+  if (url in version) return version[url];
+  const file = path.join(ROOT, url.slice(1));
+  if (!fs.existsSync(file) || busy.has(url)) return null;
+  busy.add(url);
+  let text = fs.readFileSync(file, 'utf8');
+  if (url.endsWith('.js')) {
+    text = stamp(text);
+    fs.writeFileSync(file, text);
+  }
+  busy.delete(url);
+  return (version[url] = crypto.createHash('sha256').update(text).digest('hex').slice(0, 10));
+}
+function stamp(text) {
+  return text.replace(REF, (m, q, url) => { const v = versionOf(url); return v ? q + url + '?v=' + v : m });
+}
+let stamped = 0;
+for (const f of files('', '.html')) {
+  const t = read(f), n = t.replace(/(<(?:link|script)\b[^>]*?\s(?:href|src)=)("[^"]*")/gi, (m, head, val) => head + stamp(val));
+  if (n !== t) { write(f, n); stamped++ }
+}
 
 const toml = read('netlify.toml'), blocks = toml.split(/^\[\[headers\]\]\s*$/m).slice(1).filter(b => b.includes('[headers.values]'));
 const headers = blocks.map(b => {
@@ -61,4 +105,4 @@ write('404.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta na
 <h1>This page isn't here</h1><p>It may have moved when the journal changed homes.</p>
 <p><a href="/">Go to the homepage</a> · <a href="/posts">All articles</a></p></html>
 `);
-console.log(`Cloudflare rules written: ${out.filter(l => l.trim() && !l.trim().startsWith('#')).length} redirects, ${headers.length} header blocks.`);
+console.log(`Cloudflare rules written: ${rules.length} redirects (${dynamic} dynamic), ${headers.length} header blocks; ${Object.keys(version).length} scripts and styles versioned in ${stamped} pages.`);

@@ -14,4 +14,7 @@ for (const f of fs.readdirSync(dir)) {
 }
 rows.sort((a, b) => b.d.localeCompare(a.d));
 fs.writeFileSync(path.join(ROOT, 'assets/search.json'), JSON.stringify(rows));
+// the homepage prints the count in its HTML (no search.json fetch on load): keep it in step
+const home = path.join(ROOT, 'index.html');
+fs.writeFileSync(home, fs.readFileSync(home, 'utf8').replace(/(Search <b>)\d+(<\/b> articles)/, '$1' + rows.length + '$2').replace(/(<b id="n-articles">)\d+(<\/b>)/, '$1' + rows.length + '$2'));
 console.log('search.json:', rows.length, 'posts');

@@ -110,7 +110,9 @@ for key, g in IN['games'].items():
          'dims': {d: None if v is None else round(v) for d, v in ds.items()}, 'ind': ind, 'clarity': g['clarity'],
          'price': price(g, x), 'fun': g.get('fun'), 'reception': reception(g), 'axes': g.get('axes'),
          'version': m.get('version', g.get('version', '')), 'asOf': m.get('asOf', g.get('asOf', IN['asOf'])), 'good': m.get('good', g.get('good', '')), 'gap': m.get('gap', g.get('gap', '')),
-         'facts': facts or g.get('facts', {}), 'sources': m.get('sources', g.get('sources', [])), 'draft': True}
+         'facts': facts or g.get('facts', {}), 'sources': m.get('sources', g.get('sources', [])),
+         # Nero signed off every reading on 7 Dec 2026: no longer a draft (the method itself stays 0.1, shown on /compass)
+         'draft': not g.get('signed', IN.get('signed')), 'signed': g.get('signed', IN.get('signed', ''))}
     if g.get('ended'): r['ended'] = g['ended']
     if solo:
         # audience: main-story hours (1 under 10 h, 2 under 25, 3 under 50, 4 under 80, 5 beyond) and how much skill and patience it asks (1-5), averaged
@@ -122,7 +124,8 @@ for key, g in IN['games'].items():
     for f in g.get('recheck', []): r['facts'].setdefault(f['dim'], []).append({'text': f['text'], 'src': f.get('src', [])})
     out['games'][key] = r
 # the cards need little: one small file for /games; each room loads its own full reading (bandwidth: Netlify credits)
-SUMMARY = ('kind', 'index', 'band', 'dims', 'price', 'fun', 'ended', 'solo', 'provisional')
+# asOf: the reading's own month, shown in the room's Compass panel header (7 Dec 2026 review: it showed the method's date)
+SUMMARY = ('kind', 'index', 'band', 'dims', 'price', 'fun', 'ended', 'solo', 'provisional', 'asOf')
 # the cards need only the stars of the reception estimate
 def slim(r):
     o = {f: r[f] for f in SUMMARY if f in r}

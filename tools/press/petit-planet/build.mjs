@@ -8,7 +8,7 @@ const CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', STUDIO = 'de8055a9-ce06-4
 const DATE = '2026-12-04T09:00:00Z';
 const slug = 'petit-planet-banners-what-an-outfit-costs';
 const title = 'Petit Planet’s banners: every neighbour is free, so what does an outfit cost?';
-const excerpt = 'Petit Planet sells no characters, only outfits and furniture by random draw. We read the Final Beta odds and the store prices: about €1.30 a call, about €10 for any featured piece, and much more for the one you want.';
+const excerpt = 'Petit Planet sells no characters, only outfits and furniture by random draw. We read HoYoverse’s launch odds and the shops: about €1.30 a call, about €10 for any featured piece, and about €175 for the dress.';
 const md = fs.readFileSync(path.join(HERE, 'article.md'), 'utf8');
 const [a, b] = md.split('<<SCENE>>');
 const ra = toRicos(a), rb = toRicos(b);
@@ -17,7 +17,7 @@ const nodes = [...ra.nodes, scene, ...rb.nodes];
 const richContent = { nodes }; const ache = ra.ache || rb.ache;
 const words = md.split(/\s+/).length;
 const post = {
-  id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: DATE,
+  id: 'own-' + slug, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: '2026-12-07T19:00:00Z',
   categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)),
   media: { wixMedia: { image: { url: '/assets/img/games/press/petit-planet.webp', width: 800, height: 450, altText: 'Petit Planet key visual' } }, displayed: true, custom: true },
   seoData: { tags: [{ type: 'title', children: 'Petit Planet banners: what an outfit costs | TZERØ', custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },

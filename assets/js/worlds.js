@@ -47,6 +47,9 @@ window.TZW = (() => {
   // pieces that belong to no one game. assets/game-of.json comes from tools/build-games.mjs.
   let GAMES = null, GAME = null;
   const games = () => GAMES || (GAMES = fetch('/assets/game-of.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  // known up front (12 Dec 2026, Nero: pages flashed the Archive look before a game's own): an article that wears a
+  // game never travels through the Archive's gates
+  let GOF = null; games().then(j => { GOF = j });
   const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
   function gameInfo() {
     const g = GAME || {};
@@ -148,8 +151,10 @@ window.TZW = (() => {
     store.sset('tz-travel', '');
     if (t && Date.now() - t.at < 15000 && t.href && new URL(t.href, location.href).pathname === location.pathname) {
       const k = t.to === 'tzero' ? '' : t.to;
-      if (k && /^[a-z0-9-]{1,40}$/.test(k)) { root.dataset.world = k; current = k }
-      if (!calm()) arrive(t.to);
+      // a page that declares its own world (a game's article or room) keeps it: no Archive colours first
+      const own = root.dataset.world;
+      if (!own && k && /^[a-z0-9-]{1,40}$/.test(k)) { root.dataset.world = k; current = k }
+      if (!calm()) arrive(own || t.to);
     }
   } catch (e) {}
   // The arrival (Nero, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
@@ -177,6 +182,7 @@ window.TZW = (() => {
     if (!a || a.target && a.target !== '_self' || a.hasAttribute('download') || a.origin !== location.origin) return;
     if (a.pathname === location.pathname && a.hash) return; // a jump inside this page
     if (!Object.keys(REG).length) return;
+    const gp = a.pathname.match(/^\/(?:post|p)\/([^/]+)/); if (gp && GOF && GOF.of && GOF.of[decodeURIComponent(gp[1])]) return;
     let to = destination(a); if (to === null) return;
     to = to === 'tzero' ? '' : to;
     if (to === (root.dataset.world || '')) return;
@@ -203,10 +209,14 @@ window.TZW = (() => {
     }).catch(() => ({}));
   }
 
+  // Keyboard (review fix 14, 7 Dec 2026): opening the atlas moves focus to its first world; Tab and Shift+Tab stay
+  // inside, the arrow keys (and Home/End) walk the list, Escape closes it and gives focus back to what opened it.
+  let opener = null;
   function openAtlas() {
     const c = document.getElementById('world-chip');
-    if (atlas) { closeAtlas(); return }
-    atlas = el('div', 'atlas'); atlas.setAttribute('role', 'dialog'); atlas.setAttribute('aria-label', 'Atlas of game worlds');
+    if (atlas) { closeAtlas(true); return }
+    const a0 = document.activeElement; opener = a0 && a0 !== document.body && (a0.id === 'portal' || a0 === c) ? a0 : c;
+    atlas = el('div', 'atlas'); atlas.setAttribute('role', 'dialog'); atlas.setAttribute('aria-label', 'Atlas of game worlds'); atlas.setAttribute('aria-modal', 'true');
     const s = stamps(), keys = Object.keys(REG).filter(k => !REG[k].hidden);
     const seen = keys.filter(k => s[k]).length;
     const head = el('div', 'atlas-head');
@@ -231,13 +241,29 @@ window.TZW = (() => {
     c.setAttribute('aria-expanded', 'true');
     setTimeout(() => addEventListener('pointerdown', outside), 0);
     addEventListener('keydown', esc);
+    const first = atlas.querySelector('.atlas-row[aria-current]') || atlas.querySelector('.atlas-row');
+    if (first) first.focus({ preventScroll: true });
   }
-  function outside(e) { if (atlas && !atlas.contains(e.target) && !e.target.closest('#world-chip')) closeAtlas() }
-  function esc(e) { if (e.key === 'Escape') closeAtlas() }
-  function closeAtlas() {
-    if (!atlas) return; atlas.remove(); atlas = null;
+  function outside(e) { if (atlas && !atlas.contains(e.target) && !e.target.closest('#world-chip, #portal')) closeAtlas() }
+  function esc(e) {
+    if (!atlas) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeAtlas(true); return }
+    const rows = [...atlas.querySelectorAll('.atlas-row')]; if (!rows.length) return;
+    const i = rows.indexOf(document.activeElement);
+    const to = k => { e.preventDefault(); rows[(k + rows.length) % rows.length].focus() };
+    if (e.key === 'Tab') to(i < 0 ? 0 : i + (e.shiftKey ? -1 : 1));
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to(i + 1);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to(i - 1);
+    else if (e.key === 'Home') to(0);
+    else if (e.key === 'End') to(rows.length - 1);
+  }
+  function closeAtlas(refocus) {
+    if (!atlas) return;
+    atlas.remove(); atlas = null;
     removeEventListener('pointerdown', outside); removeEventListener('keydown', esc);
     const c = document.getElementById('world-chip'); if (c) c.setAttribute('aria-expanded', 'false');
+    if (refocus && (opener || c)) (opener && opener.isConnected ? opener : c).focus({ preventScroll: true });
+    opener = null;
   }
 
   // The header's settings popover (skin, sound, motion) closes when the reader taps elsewhere

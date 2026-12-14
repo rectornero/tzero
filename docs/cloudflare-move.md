@@ -8,7 +8,7 @@ Netlify stays live and untouched until the Cloudflare copy is proven and Nero co
 | File | What it does |
 | --- | --- |
 | `functions/api/[[path]].js`, `functions/go/[[path]].js` | Cloudflare Pages Functions for `/api/*` and `/go/*` |
-| `cloudflare/app.mjs` | Runs the same handlers as `netlify/functions/*.mjs` (routes copied from `tools/tests/dev-server.mjs`) |
+| `cloudflare/app.mjs` | Runs the same handlers as `netlify/functions/*.mjs` (routes copied from `tools/tests/dev-server.mjs`), with the 60 s edge cache |
 | `cloudflare/blobs-d1.mjs` | The Netlify Blobs calls our code makes, kept in one Cloudflare D1 table (strongly consistent, conditional writes) |
 | `cloudflare/schema.sql` | That table. Paste it once into the D1 console |
 | `cloudflare/build.mjs` | Pages build command: rewrites `_redirects` for Cloudflare, writes `_headers` from `netlify.toml`, writes `404.html` |
@@ -21,8 +21,19 @@ Differences from Netlify, on purpose:
 - Cloudflare applies `_redirects` before files, so `build.mjs` adds a self-rewrite for each frozen `/post/<slug>.html`
   page (all 180 checked byte for byte) and drops the "everything else goes to journal.tzero.live" rule (the journal is
   being shut down); unknown addresses get a plain `404.html`.
-- No CDN caching of `/api/*` (Netlify purged by tag; Cloudflare's free cache can't). Every page view runs `/api/site`
-  once and reads about 4 rows from D1. Free plan: 100,000 function runs and 5 million rows read a day.
+- No CDN caching in front of `/api/*` (Netlify purged by tag; Cloudflare's free cache can't), so every page view runs
+  one function: `/api/site` (or `/api/site/<page>`), which since 7 Dec 2026 also carries the cards of everything
+  published from /admin (`cards`), so pages no longer call `/api/content` too. Inside the function, `app.mjs` keeps
+  `/api/site*`, `/api/people` and `/api/votes` 60 s in the edge cache (`caches.default`, per data centre, keyed by
+  path plus a version); a publish bumps the version (the publisher's data centre is fresh at once, the others within
+  60 s), a heart writes its new counts into the cache, and signed-in requests always skip it. A cache miss reads
+  about 4 rows from D1. Free plan: 100,000 function runs and 5 million rows read a day. On `*.pages.dev` the cache may
+  do nothing (`X-TZ-Edge: miss` every time); on tzero.live the second read shows `hit`.
+- `build.mjs` also adds `?v=<hash>` to every local `/assets/css/*.css` and `/assets/js/*.js` address in the pages and
+  in scripts that load others (scene.js, post.js, save.js, newsletter.js, embed-host.js), so a release is fetched at
+  once. Headers stay `max-age=0, must-revalidate` (`_headers` can't tell versioned requests apart).
+- `/post/<slug>.html` and `/post/<slug>/` answer 301 to `/post/<slug>` (`_redirects`). Cloudflare allows 100 dynamic
+  rules (splats, placeholders) and 2,000 static ones; `build.mjs` stops the deploy past either (11 dynamic now).
 - Pictures upload up to 1.9 MB (D1 rows hold 2 MB; Netlify allowed 2.0 MB).
 - GitHub sign-in to `/admin` works only on `tzero.live` (the GitHub app's callback address), so on `*.pages.dev`
   test the site, the AI desk and the public pages; test sign-in after the domain switch.
@@ -34,3 +45,11 @@ until 00:00 UTC; nothing is billed.
 
 ## Nero's steps
 Publishing: `.github/workflows/cloudflare.yml` runs `cloudflare/deploy.sh` (creates the D1 database and the Pages project, pushes the app secrets, builds, deploys to the production branch `main`). A commit message with `[cf-copy]` (or Run workflow → copy) first copies the content from Netlify. Click-by-click guide for Nero: `/mnt/project-files/netlify-credits/cloudflare-guide.md` (project files).
+
+## Idea Lab hearts after the move (checked 7 Dec 2026)
+Live `GET /api/votes` answers 200 with 0 for all 11 ideas, so the function and D1 work. The code path is the same on both
+sides (store `idea-votes`, key `counts`; copied and merged by `importOne`), and a test runs hearts through `app.mjs` on
+a D1 stand-in (`tools/tests/admin-api.test.mjs`). If Netlify held hearts, they were not copied: run the workflow's
+copy (`[cf-copy]` or Run workflow → copy) again; it merges counts, so hearts given on Cloudflare since are kept.
+The old Netlify deploy's `/api/votes` (its netlify.app address) shows what Netlify had. Cloudflare has no rate limit on
+hearts (Netlify's `rateLimit` config doesn't apply there); a free WAF rate-limiting rule on `/api/votes` would restore it.

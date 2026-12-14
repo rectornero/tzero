@@ -2,7 +2,7 @@
  "id": "ng-state-wuthering-waves",
  "slug": "state-of-wuthering-waves-2026",
  "title": "The state of the game in 2026 | Wuthering Waves",
- "excerpt": "## Where the game stands",
+ "excerpt": "Wuthering Waves is two and a half years old and, by most measures, settled: a game that ships on time, roughly every six weeks, and has a clear story arc.",
  "firstPublishedDate": "2026-11-29T12:00:00Z",
  "lastPublishedDate": "2026-11-29T12:00:00Z",
  "categoryIds": [
@@ -35,7 +35,7 @@
     "type": "meta",
     "props": {
      "name": "description",
-     "content": "## Where the game stands"
+     "content": "Wuthering Waves is two and a half years old and, by most measures, settled: a game that ships on time, roughly every six weeks, and has a clear story arc."
     },
     "custom": true
    }

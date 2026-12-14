@@ -2,7 +2,7 @@
  "id": "ng-state-aether-gazer",
  "slug": "state-of-aether-gazer-2026",
  "title": "The state of the game in 2026 | Aether Gazer",
- "excerpt": "## The short version",
+ "excerpt": "Aether Gazer is not shutting down, but it has stopped growing: 5.2 is the final content update, and the servers are planned to stay online until September 2031.",
  "firstPublishedDate": "2026-11-29T12:00:00Z",
  "lastPublishedDate": "2026-11-29T12:00:00Z",
  "categoryIds": [
@@ -35,7 +35,7 @@
     "type": "meta",
     "props": {
      "name": "description",
-     "content": "## The short version"
+     "content": "Aether Gazer is not shutting down, but it has stopped growing: 5.2 is the final content update, and the servers are planned to stay online until September 2031."
     },
     "custom": true
    }

@@ -1,6 +1,7 @@
 {
  "_about": "TZERØ Compass inputs (method draft 0.1; the study lives in the project files, ratings/STUDY.md). Raw measures per game; ranges mark what we are not sure of (evidence: estimated); measured lists indicators we measured ourselves; fun = Nero's signed stars, added only when he rates a game. Run: python3 tools/compass/build.py",
  "asOf": "2026-12-03",
+ "signed": "2026-12-07",
  "games": {
   "genshin-impact": {
    "kind": "gacha",

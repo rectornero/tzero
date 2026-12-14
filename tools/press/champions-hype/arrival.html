@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--gold:#8a6100}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f9fd}
+h3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.sub{margin:0 0 12px;color:#46506a;font-size:14px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer}
+.preset{font-weight:700;border:1.5px solid var(--navy);border-radius:999px;padding:7px 12px;font-size:14px;background:#fff;color:var(--navy)}
+.preset[aria-pressed=true]{background:var(--navy);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}
+@media (min-width:560px){ul{grid-template-columns:1fr 1fr}ul li:last-child{grid-column:1/-1}}
+.sw{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;color:var(--ink)}
+.sw .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.sw[aria-pressed=true]{border-color:var(--navy);background:var(--soft)}
+.sw[aria-pressed=true] .box{background:var(--navy)}
+.sw[aria-pressed=true] .box::after{content:"✓"}
+.sw b{display:block;color:var(--navy)}
+.sw small{display:block;color:#46506a;font-size:13px}
+.meter{height:16px;border-radius:999px;background:#dfe4ef;overflow:hidden;margin:4px 0 6px}
+.fill{height:100%;width:0;background:var(--red);transition:width .4s}
+.read{font-size:15px;min-height:3em;margin:0 0 10px}
+.read b{color:var(--navy)}
+.note{font-size:12.5px;color:#5a6378;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style></head>
+<body>
+<div class="wrap" role="group" aria-labelledby="t">
+<h3 id="t">What makes an arrival feel big?</h3>
+<p class="sub">Switch on what surrounds a new character, or load a preset.</p>
+<div class="presets" role="group" aria-label="Presets">
+<button class="preset" data-p="11111">A gacha banner</button>
+<button class="preset" data-p="00000">A new Champions set</button>
+<button class="preset" data-p="11110">What Nero is looking for</button>
+</div>
+<div class="meter" aria-hidden="true"><div class="fill" id="fill"></div></div>
+<p class="read" id="read" aria-live="polite"></p>
+<ul id="list"></ul>
+<p class="note">Our reading, not a measurement. The fifth switch is the one we'd like to drop.</p>
+</div>
+<script>
+const ITEMS=[
+['A new face','New look, new voice, a kit nobody has played.'],
+['Open questions','Days of wondering how strong they are.'],
+['A story welcome','A trailer or a chapter that makes you care.'],
+['A sealed moment','The glow, the half-second before you know.'],
+['Money at stake','It makes the moment feel real, and it is where the harm lives.']];
+const READS=[
+'Little left to wonder about: a new entry on a list.',
+'A little curiosity, quickly spent.',
+'Something to talk about for a day or two.',
+'A real arrival: people wait for it together.',
+'Full hype. People count down the days.',
+'Full hype, and the bill to go with it.'];
+const list=document.getElementById('list'),fill=document.getElementById('fill'),read=document.getElementById('read');
+const btns=ITEMS.map(([t,d],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.className='sw';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="box" aria-hidden="true"></span><span><b></b><small></small></span>';b.querySelector('b').textContent=t;b.querySelector('small').textContent=d;b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');clearPresets();show()};li.appendChild(b);list.appendChild(li);return b});
+const presets=[...document.querySelectorAll('.preset')];
+function clearPresets(){presets.forEach(p=>p.setAttribute('aria-pressed','false'))}
+presets.forEach(p=>p.onclick=()=>{[...p.dataset.p].forEach((c,i)=>btns[i].setAttribute('aria-pressed',c==='1'?'true':'false'));clearPresets();p.setAttribute('aria-pressed','true');show()});
+function show(){const on=btns.map(b=>b.getAttribute('aria-pressed')==='true'),n=on.filter(Boolean).length,first=on.slice(0,4).filter(Boolean).length;
+fill.style.width=(n/5*100)+'%';
+let r=READS[Math.min(first,4)];if(on[4]&&first===4)r=READS[5];else if(on[4]&&first<4)r+=' And you pay for the luck anyway.';
+read.innerHTML='<b>'+n+' of 5.</b> '+r}
+presets[1].click();
+</script>
+</body></html>

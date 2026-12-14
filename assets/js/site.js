@@ -17,7 +17,13 @@
 
   function css(s) {
     const rules = ['.tz-hid{display:none!important}', 'figure.slot-filled{margin-inline:0}figure.slot-filled img{display:block;width:100%;height:auto;border-radius:inherit}'];
-    for (const m of (s.hide && s.hide.images) || []) if (!/["\\<>{}]/.test(m)) rules.push('img[src*="' + m + '"],source[srcset*="' + m + '"],image[href*="' + m + '"]{display:none!important}');
+    for (const m of (s.hide && s.hide.images) || []) if (!/["\\<>{}]/.test(m)) {
+      rules.push('img[src*="' + m + '"],source[srcset*="' + m + '"],image[href*="' + m + '"]{display:none!important}');
+      // its 800px twin too (tools/thumbs.py), which cards and tiles load instead of the original
+      const t = m.replace(/^(\/assets\/img\/)(?!t\/|wix\/)(.+)\.(?:webp|jpe?g|png)$/i, '$1t/$2.webp');
+      if (t !== m) rules.push('img[src*="' + t + '"]{display:none!important}');
+      else if (/\.(?:jpe?g|png)$/i.test(m)) rules.push('img[src*="/assets/img/t/"][src*="' + m.replace(/\.\w+$/, '.webp') + '"]{display:none!important}');
+    }
     for (const [k, sel] of Object.entries(OFF)) if (s.flags && s.flags[k] === false) rules.push(sel + '{display:none!important}');
     style.textContent = rules.join('\n');
   }
@@ -74,7 +80,7 @@
     if (!p || !pol || pol.dataset.set) return;
     pol.dataset.set = '1';
     const img = pol.querySelector('.pol-front img'), a = pol.querySelector('.pol-open'), href = p.href && safeHref(p.href), src = p.img && safeHref(p.img);
-    if (src) { img.src = src; img.alt = p.alt || p.cap || '' }
+    if (src) { img.removeAttribute('srcset'); img.src = src; img.alt = p.alt || p.cap || '' }
     if (p.cap) pol.querySelector('.cap').textContent = p.cap;
     if (p.kick) pol.querySelector('.pol-kick').textContent = p.kick;
     if (p.note) pol.querySelector('.pol-note').textContent = p.note;
@@ -162,10 +168,47 @@
     drawnPage().then(() => { if (S === s) putEdits(s.page.edits) });
   }
 
+  // ---- Crew profiles from /admin/profiles: picture, name, pronouns, tag and bio of the cards marked data-crew ----
+  const CREW_KEY = /^[a-z][a-z0-9-]{0,19}$/;
+  function crewCard(card, p) {
+    const pic = p.pic && picOk(p.pic) && !/^https:/.test(p.pic) ? p.pic : '';
+    let av = card.querySelector('.avatar');
+    if (pic) {
+      if (!av || av.tagName !== 'IMG') { const img = el('img', av ? av.className : 'avatar'); img.loading = 'lazy'; img.decoding = 'async'; if (av) av.replaceWith(img); else card.prepend(img); av = img }
+      av.removeAttribute('srcset'); av.setAttribute('src', pic); av.alt = p.alt || '';
+      av.classList.toggle('av-photo', pic.startsWith('/api/media/'));
+      av.removeAttribute('aria-hidden');
+    } else if (av && av.tagName === 'IMG' && card.dataset.crewMade) { const sp = el('span', 'avatar av-letter', (p.name || '?').charAt(0)); sp.setAttribute('aria-hidden', 'true'); av.replaceWith(sp) }
+    const tag = card.querySelector('.tag'); if (tag && p.role) tag.textContent = p.role;
+    const h = card.querySelector('h3'); if (h && p.name) {
+      h.textContent = p.name;
+      if (p.pronouns) { const pr = el('small', 'pronouns', p.pronouns); h.append(' ', pr) }
+    }
+    const b = card.querySelector('p'); if (b && p.bio) b.textContent = p.bio;
+  }
+  function crew(s) {
+    const c = s.crew; if (!c || typeof c !== 'object') return;
+    const grid = document.querySelector('[data-crew-grid]');
+    let made = false;
+    for (const [k, p] of Object.entries(c)) {
+      if (!CREW_KEY.test(k) || !p || typeof p !== 'object') continue;
+      let card = document.querySelector('[data-crew="' + k + '"]');
+      if (!card && grid) { // a crew member the deployed page has no card for yet
+        card = el('div', 'card tilt member'); card.dataset.crew = k; card.dataset.crewMade = '1'; card.dataset.say = 'studio';
+        const sp = el('span', 'avatar av-letter', (p.name || '?').charAt(0)); sp.setAttribute('aria-hidden', 'true');
+        card.append(sp, el('span', 'tag'), el('h3'), el('p'));
+        grid.insertBefore(card, grid.querySelector('[data-crew-last]')); made = true;
+      }
+      if (card) crewCard(card, p);
+    }
+    if (made && window.TZ && TZ.bindTilt) TZ.bindTilt(grid);
+  }
+  window.TZCREW = () => (S && S.crew) || {};
+
   function apply(s) {
     if (!s || typeof s !== 'object') return;
     S = s;
-    css(s); takedowns(s); notice(s); pick(s); sweep(s); pageEdits(s);
+    css(s); takedowns(s); notice(s); pick(s); sweep(s); pageEdits(s); crew(s);
     if (s.mood && s.mood.mode === 'on' && s.mood.lines && s.mood.lines.length && window.TZ && TZ.addLines) TZ.addLines('news', s.mood.lines);
     root.dataset.site = s.at || 'default';
   }

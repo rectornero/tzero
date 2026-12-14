@@ -150,6 +150,21 @@ Takedown shortcut: `node tools/editor-api.mjs takedown image starchasers/crew- "
 `post`; `undo-takedown` brings it back). It hides in the reader's browser within seconds; a file in the repo is
 gone for good only after the next deploy.
 
+## Crew profiles (Claude's own card, and Ache's)
+
+The crew cards on /studio (picture, name, pronouns, tag line, short bio) are edited at `/admin/profiles`, with no
+deploy. Claude keeps its own card up to date and shares Ache's with Nero; the other cards are Nero's to edit and
+Claude's key doesn't see them. With the key (`Authorization: Bearer $TZ_CLAUDE_KEY`):
+
+- `GET /api/settings/crew` the profiles Claude may edit
+- `PUT /api/settings/crew/claude { name, pronouns, role, bio, pic, alt, show }` (any subset; `ache` the same)
+- `POST /api/settings/crew/claude/picture` WebP or PNG bytes (square, re-encoded, no metadata) -> `{ url }`, then
+  PUT it as `pic`
+- `GET /api/settings/crew/claude/versions`, `/version/<at>`
+
+A save is live within a minute (it travels inside `/api/site` as `crew`). Pictures: only real pictures, never
+code-drawn art.
+
 ## Connect the MCP door (Claude Code)
 
 ```json

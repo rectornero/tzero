@@ -61,7 +61,7 @@ http.createServer(async (req, res) => {
     if (file.endsWith('/')) file += 'index.html';
     let full = path.join(ROOT, file);
     if (!full.startsWith(ROOT)) { res.writeHead(403); res.end(); return }
-    if (!fs.existsSync(full) && fs.existsSync(full + '.html')) full += '.html';
+    if ((!fs.existsSync(full) || fs.statSync(full).isDirectory()) && fs.existsSync(full + '.html')) full += '.html';
     if (!fs.existsSync(full) || fs.statSync(full).isDirectory()) { res.writeHead(404); res.end('not found'); return }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(full).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     fs.createReadStream(full).pipe(res);

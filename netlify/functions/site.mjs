@@ -2,7 +2,9 @@
    Public, cached on Netlify's CDN and purged on every change (no polling, no schedule, no database):
    GET  /api/site                       -> what every page applies: notice bar, Ache's news moment, newsletter form,
                                            homepage pick, takedowns, switches, Ache's published lines, and posts: the
-                                           old articles edited in /admin since the last deploy (their pages load the edit).
+                                           old articles edited in /admin since the last deploy (their pages load the edit),
+                                           and cards: every item published from /admin, newest first (the list GET
+                                           /api/content gives, folded in here so a page view makes one function call).
                                            It replaces the old /api/lines request, so a page view costs no extra call.
    GET  /api/site/<page>                -> the same, plus page: the published edits of that hand-written page (one
                                            cached request per view, as before; ../lib/pages.mjs)
@@ -19,16 +21,24 @@
    PUT  /api/settings/page/<page>       -> { edits, publish? } saves the draft (and a version); publish puts it live
    POST /api/settings/page/<page>/unpublish  -> readers see the deployed page again (the draft stays)
    GET  /api/settings/page/<page>/versions, /version/<at>
+   GET  /api/settings/crew              -> the crew profiles this person may edit (/admin/profiles; ../lib/crew.mjs):
+                                           Nero all of them, Claude the shared ones, nobody else any
+   PUT  /api/settings/crew/<key>        -> { name, pronouns, role, bio, pic, alt, show } saves one and puts it live
+   POST /api/settings/crew/<key>/picture -> WebP bytes -> { url } (a picture for that card)
+   GET  /api/settings/crew/<key>/versions, /version/<at>
    GET  /api/settings/proposals         -> what Claude asked for and is waiting on Nero
    POST /api/settings/proposals/<id>    -> { action: "approve" | "decline", note? } (Nero and admins)
-   Estimated cost: GET /api/site is the one CDN-cached request per page view that /api/lines already was
-   (about 2 credits per 10,000 views); writes and short links are a handful of calls a day, well under 1 credit. */
+   Cost: GET /api/site (or /api/site/<page>) is the one function call a page view makes. On Cloudflare it is kept in
+   the edge cache for 60 s (cloudflare/app.mjs), and every publish here or in the editor starts a fresh copy; on
+   Netlify it was CDN-cached and purged by tag. Writes and short links are a handful of calls a day. */
 import { getStore } from '@netlify/blobs';
 import { purgeCache } from '@netlify/functions';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
 import { readSettings, writeSettings, publicView, merge, areas, log, readLog, propose, proposals, CLAUDE_AREAS, KNOWN_FLAGS, LINE_KEY } from '../lib/site.mjs';
 import { handle as content } from './content.mjs';
 import { PAGES, pagePath, checkEdits } from '../lib/pages.mjs';
+import { CREW, DOC as CREW_DOC, LIMITS as CREW_LIMITS, readCrew, writeProfile, publicCrew, mayEdit, visibleTo, picType } from '../lib/crew.mjs';
+import { randomBytes } from 'node:crypto';
 
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'site' };
 const defaultPurge = async (tags = ['site']) => { try { await purgeCache({ tags }) } catch (e) { console.log('purge', e.message) } };
@@ -47,7 +57,7 @@ export async function applySettings(store, me, patch, note, purge) {
   return { status: 200, body: { ok: true, settings: res.value } };
 }
 
-export async function handle(req, { store, auth, purge = defaultPurge, contentDeps }) {
+export async function handle(req, { store, auth, media, purge = defaultPurge, contentDeps }) {
   const url = new URL(req.url);
   const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
 
@@ -62,9 +72,12 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
   if (parts[1] === 'site' && req.method === 'GET') {
     const page = parts[2];
     if (page !== undefined && (parts.length > 3 || !pagePath(page))) return json({ error: 'not found' }, 404, CDN);
-    const [s, lines, idx, pub] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null]);
+    const [s, lines, idx, pub, crew] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null, store.get(CREW_DOC, { type: 'json' })]);
     // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
-    const out = { ...publicView(s, lines && lines.lines), posts: (idx || []).filter(p => p.imported && !(p.publishAt && Date.parse(p.publishAt) > Date.now())).map(p => p.slug) };
+    // cards: every item published from /admin (the list GET /api/content gives), so a page view needs no second call
+    const live = (idx || []).filter(p => !(p.publishAt && Date.parse(p.publishAt) > Date.now()));
+    // crew: the crew profiles saved in /admin/profiles and switched on (pictures and words of the crew cards)
+    const out = { ...publicView(s, lines && lines.lines), posts: live.filter(p => p.imported).map(p => p.slug), cards: live, crew: publicCrew(crew) };
     if (page) out.page = { key: page, at: (pub && pub.at) || null, edits: (pub && pub.edits) || [] };
     return json(out, 200, CDN);
   }
@@ -72,6 +85,49 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
   if (parts[1] !== 'settings') return json({ error: 'not found' }, 404);
   const me = claude(req) || await who(req, auth);
   if (!me) return json({ error: 'signed out' }, 401);
+
+  // Crew profiles (/admin/profiles): Nero, and Claude for the shared ones. Admins and collaborators never see them.
+  if (parts[2] === 'crew') {
+    if (me.role !== 'owner' && me.role !== 'claude') return json({ error: 'not found' }, 404);
+    if (me.role !== 'claude' && req.method !== 'GET' && !sameSite(req)) return json({ error: 'origin' }, 403);
+    const key = parts[3], sub = parts[4];
+    if (req.method === 'GET' && !key) {
+      const all = await readCrew(store);
+      return json({ limits: CREW_LIMITS, profiles: visibleTo(me).map(k => ({ key: k, label: CREW[k].label, where: CREW[k].where, shared: CREW[k].edit === 'shared', ...all[k] })) });
+    }
+    if (!key || !mayEdit(me, key)) return json({ error: 'not found' }, 404);
+    if (req.method === 'PUT' && !sub) {
+      const body = await req.json().catch(() => null);
+      if (!body || typeof body !== 'object') return json({ error: 'body' }, 400);
+      const res = await writeProfile(store, key, body, me.login || me.name);
+      if (res.errors) return json({ error: 'invalid', details: res.errors }, 400);
+      await purge(['site']);
+      // The log names the shared profiles only; Nero's own are "a crew profile"
+      await log(store, me, 'profile', CREW[key].edit === 'shared' ? 'crew profile ' + CREW[key].label : 'a crew profile');
+      return json({ ok: true, profile: res.value });
+    }
+    if (req.method === 'POST' && sub === 'picture') {
+      if (!media) return json({ error: 'no picture store' }, 500);
+      const type = (req.headers.get('content-type') || '').split(';')[0];
+      if (type !== 'image/webp' && type !== 'image/png') return json({ error: 'WebP or PNG only' }, 415);
+      const buf = await req.arrayBuffer();
+      if (!buf.byteLength || buf.byteLength > 1_900_000) return json({ error: 'size' }, 413);
+      const kind = picType(buf);
+      if (!kind || 'image/' + kind !== type) return json({ error: 'not a WebP or PNG picture' }, 415);
+      const id = randomBytes(12).toString('base64url') + '.' + kind;
+      await media.set(id, buf, { metadata: { type, by: 'profiles', at: new Date().toISOString() } });
+      return json({ url: '/api/media/' + id });
+    }
+    if (req.method === 'GET' && sub === 'versions') {
+      const { blobs } = await store.list({ prefix: 'crew-ver/' + key + '/' });
+      return json({ versions: blobs.map(x => x.key.split('/').pop()).sort().reverse().slice(0, 50) });
+    }
+    if (req.method === 'GET' && sub === 'version' && parts[5]) {
+      const v = await store.get('crew-ver/' + key + '/' + parts[5], { type: 'json', consistency: 'strong' });
+      return v ? json({ profile: v.profile, at: v.at }) : json({ error: 'not found' }, 404);
+    }
+    return json({ error: 'not found' }, 404);
+  }
   if (!can.everything(me.role) && me.role !== 'claude') return json({ error: 'The site desk is for Nero and the admins' }, 403);
   if (me.role !== 'claude' && req.method !== 'GET' && !sameSite(req)) return json({ error: 'origin' }, 403);
   const [, , a, b] = parts;
@@ -210,7 +266,7 @@ export async function handle(req, { store, auth, purge = defaultPurge, contentDe
   return json({ error: 'not found' }, 404);
 }
 
-export default req => handle(req, { store: getStore('site-content'), auth: getStore('admin-auth') });
+export default req => handle(req, { store: getStore('site-content'), auth: getStore('admin-auth'), media: getStore('site-media') });
 
 export const config = {
   path: ['/api/site', '/api/site/*', '/api/settings', '/api/settings/*', '/go/*'],

@@ -90,7 +90,7 @@
 .ng-step p{margin:0 0 8px;max-width:62ch;line-height:1.55}
 .ng-reads{margin:0;padding-left:18px;font-size:15px}
 .ng-reads a{color:var(--b3);text-decoration:underline;text-underline-offset:3px}
-.ng-reads small{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+.ng-reads small{font-family:var(--mono);font-size:12px;color:var(--soft)}
 
 @media (max-width:700px){
   .ng-hero{padding-block:48px 150px}
@@ -104,3 +104,28 @@
   .ng-item a{padding-left:50px}
   .ng-bar{width:64px}
 }
+/* phones (7 Dec 2026): the readings table fits the screen, so the price tags are no longer cut off at the right edge */
+@media (max-width:560px){
+  .ng-readings{min-width:0;font-size:14px}
+  .ng-readings th,.ng-readings td{padding:10px 6px}
+  .ng-readings th:first-child,.ng-readings td:first-child{padding-left:10px}
+  .ng-readings td:nth-child(2){white-space:normal}
+  .ng-readings .ng-bar{display:block;width:44px;margin:0 0 5px}
+  .ng-readings td:nth-child(3){white-space:nowrap}
+  .ng-readings td:last-child{font:13px/1.35 var(--body);hyphens:auto;padding-right:10px}
+  .ng-readings tbody th a{display:inline-block;padding-block:4px}
+}
+/* /compass: "How to read a card", a worked example from a real reading (7 Dec 2026 site review), in HTML, not a picture */
+.cp-ex{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px 32px;align-items:start;margin-top:16px}
+.cp-ex-card{background:#fffdf6;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 8%,transparent)}
+.cp-ex-name{margin:0 0 12px;display:flex;flex-direction:column;gap:2px}.cp-ex-name a{font:800 22px/1.15 var(--display);color:var(--ink);text-decoration:none}
+.cp-ex-name a:hover{text-decoration:underline}.cp-ex-name small{font-size:14px;color:var(--soft)}
+.cp-ex-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.cp-ex-three>div{border-top:2px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-top:8px}
+.cp-ex-three dt{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:6px}
+.cp-ex-three dd{margin:4px 0 0;display:flex;flex-direction:column}.cp-ex-three dd b{font:800 30px/1 var(--display);color:var(--ink);letter-spacing:-.02em}
+.cp-ex-three dd small{font-size:13px;line-height:1.3;color:var(--soft);margin-top:4px}
+.cp-ex-n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px var(--mono);letter-spacing:0}
+.cp-ex-notes{margin:0;padding-left:22px;display:grid;gap:10px}.cp-ex-notes li{font-size:16px;line-height:1.55}
+.cp-ex-notes a{color:var(--b3);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.cp-ex{grid-template-columns:1fr}}

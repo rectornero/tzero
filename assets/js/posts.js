@@ -1,8 +1,9 @@
 /* Post listings: /posts, /posts/categories/<slug> and /posts/tags/<slug> are served by posts.html
-   (same paths as the Wix blog, so old links keep working). Posts load live from Wix. */
+   (same paths as the Wix blog, so old links keep working). The lists come from the site's own data (WIX.list in
+   wix.js: post-data, search.json, games.json); only tag pages still ask Wix for their archive posts. */
 (() => {
   const m = /^\/posts(?:\/(categories|tags|worlds)\/([^/]+))?\/?$/.exec(location.pathname) || [];
-  const kind = m[1], slug = m[2] && decodeURIComponent(m[2]);
+  const kind = m[1]; let slug = m[2] && decodeURIComponent(m[2]);
   const grid = document.getElementById('shelf-grid');
   const status = document.getElementById('status');
   const btn = document.getElementById('more-btn');
@@ -18,6 +19,11 @@
   const PAGE = 24;
   let filter = {}, offset = 0, total = 0;
 
+  // An address with no shelf behind it is not a page for search engines
+  function noindex() {
+    if (document.querySelector('meta[name="robots"]')) return;
+    const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+  }
   function fail(msg) {
     grid.removeAttribute('aria-busy');
     status.hidden = false;
@@ -76,14 +82,18 @@
   btn.onclick = () => page().catch(() => { btn.disabled = false; btn.textContent = 'Try again' });
 
   const find = kind === 'categories' ? WIX.categoryBySlug(slug) : kind === 'tags' ? WIX.tagBySlug(slug)
-    : kind === 'worlds' ? (window.TZW ? TZW.ready.then(reg => reg[slug] && !reg[slug].hidden ? { label: reg[slug].name, world: reg[slug] } : null) : Promise.resolve(null))
+    : kind === 'worlds' ? (window.TZW ? TZW.ready.then(reg => { // a renamed world keeps its key in the code and lives at its home address (DeadenD -> LimOut: Lost Memories, 12 Dec 2026)
+        if (!reg[slug]) slug = Object.keys(reg).find(k => reg[k].home === '/posts/worlds/' + slug) || slug; return reg }).then(reg => reg[slug] && !reg[slug].hidden ? { label: reg[slug].name, world: reg[slug] } : null) : Promise.resolve(null))
     : Promise.resolve(null);
   find.then(found => {
     if (kind && !found) throw new Error('missing');
     if (kind === 'categories') { filter = { category: found.id }; show(found.label, 'Section', BLURBS[slug] || 'Posts in ' + found.label + '.', '/posts/categories/' + slug) }
     else if (kind === 'worlds') { TZW.enter(slug); show(found.label, 'World · ' + found.world.code, found.world.tagline, '') }
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }
-    else show('All posts', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
+    else show('Articles', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
     return page();
-  }).catch(() => fail(kind ? "This shelf didn't load from the nightly build." : "The nightly build didn't answer."));
+  }).catch(e => {
+    if (e && e.message === 'missing') { noindex(); document.title = 'Not here · TZERØ'; return fail('There is no shelf by that name.') }
+    fail(kind ? "This shelf didn't load. Try again in a minute." : "The articles didn't load. Try again in a minute.");
+  });
 })();

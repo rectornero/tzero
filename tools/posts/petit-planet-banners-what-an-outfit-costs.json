@@ -2,9 +2,9 @@
  "id": "own-petit-planet-banners-what-an-outfit-costs",
  "slug": "petit-planet-banners-what-an-outfit-costs",
  "title": "Petit Planet’s banners: every neighbour is free, so what does an outfit cost?",
- "excerpt": "Petit Planet sells no characters, only outfits and furniture by random draw. We read the Final Beta odds and the store prices: about €1.30 a call, about €10 for any featured piece, and much more for the one you want.",
+ "excerpt": "Petit Planet sells no characters, only outfits and furniture by random draw. We read HoYoverse’s launch odds and the shops: about €1.30 a call, about €10 for any featured piece, and about €175 for the dress.",
  "firstPublishedDate": "2026-12-04T09:00:00Z",
- "lastPublishedDate": "2026-12-04T09:00:00Z",
+ "lastPublishedDate": "2026-12-07T19:00:00Z",
  "categoryIds": [
   "de8055a9-ce06-426e-a47f-d860d026981f"
  ],
@@ -12,7 +12,7 @@
   "ee35b6d4-c6dc-490a-83cd-4cd17980a6bc"
  ],
  "memberId": "1c53b988-3af9-4c8b-b6d4-0db133c2b09c",
- "minutesToRead": 9,
+ "minutesToRead": 10,
  "media": {
   "wixMedia": {
    "image": {
@@ -36,7 +36,7 @@
     "type": "meta",
     "props": {
      "name": "description",
-     "content": "Petit Planet sells no characters, only outfits and furniture by random draw. We read the Final Beta odds and the store prices: about €1.30 a call, about €10 for any featured piece, and much more for the one you want."
+     "content": "Petit Planet sells no characters, only outfits and furniture by random draw. We read HoYoverse’s launch odds and the shops: about €1.30 a call, about €10 for any featured piece, and about €175 for the dress."
     },
     "custom": true
    }
@@ -53,7 +53,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "NEWS · LAUNCH WEEK · 3 DECEMBER 2026",
+       "text": "NEWS · LAUNCH WEEK · UPDATED 7 DECEMBER 2026",
        "decorations": [
         {
          "type": "BOLD",
@@ -87,13 +87,66 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Petit Planet opens on 4 December, and HoYoverse says nothing that changes play is for sale: every neighbour is free. The outfits and furniture are another story. We read the banners from the last beta test and the store listings, priced them in euros, and asked Nero what he makes of it.",
+       "text": "Petit Planet opens on 4 December, and HoYoverse says nothing that changes play is for sale: every neighbour is free. The outfits and furniture are another story. We read HoYoverse's launch odds and the shops, priced a call in euros, and asked Nero what he makes of it.",
        "decorations": [
         {
          "type": "ITALIC",
          "italicData": true
         }
        ]
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Updated 7 December:",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " the launch odds are out, and the pieces of an outfit are not equally rare. The piece most players want costs about ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "€175",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " on average, not the €95 we estimated from the beta. What changed is listed at the end.",
+       "decorations": []
       }
      }
     ],
@@ -276,7 +329,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "The draws live in a menu called Starsea Call. In the Final Beta it had two kinds of banner.",
+       "text": "The draws live in a menu called Starsea Call. It has two kinds of banner.",
        "decorations": []
       }
      }
@@ -419,7 +472,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Lucasprouts are the currency you earn by playing. Starberries are the paid one, and one Starberry turned into one Lucasprout. So whistles and Lucasprouts are two ways to pay for the same calls.",
+       "text": "Lucasprouts are the currency you earn by playing. Starberries are the paid one, and one Starberry turns into one Lucasprout. So whistles and Lucasprouts are two ways to pay for the same calls.",
        "decorations": []
       }
      }
@@ -509,7 +562,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "You can buy whistles directly in the stores. Before launch, the App Store listed these prices (US, checked 26 November; eurozone, 3 December):",
+       "text": "You can buy whistles directly in the stores. The App Store lists these prices (US, checked 26 November; eurozone, 3 December; unchanged at launch):",
        "decorations": []
       }
      }
@@ -825,7 +878,46 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": ". The official Top-Up Center opens with the game, with its own bundles, and we'll add those once we can read them.",
+       "text": " in the App Store.",
+       "decorations": []
+      }
+     }
+    ],
+    "paragraphData": {}
+   },
+   {
+    "type": "PARAGRAPH",
+    "id": "",
+    "nodes": [
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "The official ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "Top-Up Center",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": " sells Starberries instead, six bundles from 60 to 6,480, each doubled on your first purchase (Canada: CA$1.29 to CA$129.99; the launch offer adds 5% off the first order). A call is 80 Starberries, so the biggest bundle without the bonus works out at about $1.16 a call, the lowest price HoYoverse itself quotes. We use €1.30 below, the price most phone players see; the Top-Up Center takes roughly a tenth off.",
        "decorations": []
       }
      }
@@ -865,7 +957,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "In the Final Beta, the rules screen of the Galactic Dreamseeker banner said:",
+       "text": "HoYoverse's launch notice for the Galactic Dreamseeker banner (4 December to 13 January) says:",
        "decorations": []
       }
      }
@@ -912,7 +1004,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "13.57%",
+           "text": "13.5654%",
            "decorations": [
             {
              "type": "BOLD",
@@ -993,7 +1085,53 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "No pity for one specific piece. The guarantee is \"any piece of the set\", so the same boots can come back again and again.",
+           "text": "The ten featured pieces are ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "not equally likely",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ". The two Miracle pieces, the dress and the Star Cluster Tresses, are ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "0.035%",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " each at base. The staff, cape, eyes and beret are 0.6825% each; the boots, socks, gloves and earring 1.05% each.",
            "decorations": []
           }
          }
@@ -1015,7 +1153,52 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "The other 93% are small extras: socks, gloves, face paint, earrings, a tool skin.",
+           "text": "Counting the guarantee, HoYoverse puts one specific Miracle piece at about ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "0.41% a call",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ": roughly one call in 246.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "The other 93% are small extras: bows, glasses, loafers, an insect net, face paint, earrings.",
            "decorations": []
           }
          }
@@ -1061,7 +1244,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": ", which redeems pieces you're missing from that season's New Curios, and carries over to the next. And ",
+       "text": ": 20 for a Miracle piece, 15 or 10 for the others, 4 or 1 for an extra. Cloth redeems any piece you're missing from the season's New Curios and never expires. HoYoverse says that, counting the Cloth, a Miracle piece costs at most ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "$224.40",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ": about 193 calls at its lowest call price. And ",
        "decorations": []
       }
      },
@@ -1100,7 +1306,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Furniture works the same way. On Floradise, the top Miracle pieces came at 1.4% (2.71% with the guarantee) and Stellar pieces at 5.6% (10.85%).",
+       "text": "Furniture works the same way, and Floradise has no guarantee on a single item either.",
        "decorations": []
       }
      }
@@ -1120,7 +1326,7 @@
         "id": "",
         "nodes": [],
         "textData": {
-         "text": "Emiiary walks through every Starsea Call rules screen from the Final Beta, from 0:51. Everything in it is from the test build.",
+         "text": "Emiiary walks through every Starsea Call rules screen from the Final Beta, from 0:51. The set guarantee and Starsea's Grace survived into the launch.",
          "decorations": []
         }
        }
@@ -1174,7 +1380,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "We ran the beta rules 20,000 times, counting the ten featured pieces as equally likely and leaving Curio Cloth out.",
+       "text": "We took HoYoverse's own launch figures, 0.41% a call for a Miracle piece and a ceiling of about 193 calls, at €1.30 a call.",
        "decorations": []
       }
      }
@@ -1280,7 +1486,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "The one piece you want",
+           "text": "The dress",
            "decorations": [
             {
              "type": "BOLD",
@@ -1294,7 +1500,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": ", say the dress: 73 calls on average, about ",
+           "text": " (or the tresses): about 134 calls on average, about ",
            "decorations": []
           }
          },
@@ -1303,7 +1509,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "€95",
+           "text": "€175",
            "decorations": [
             {
              "type": "BOLD",
@@ -1317,7 +1523,30 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": ". Half the time it comes within 52 calls, about €68; one time in ten it takes more than 165, over €210.",
+           "text": ". Half the time it takes more than 170 calls, about €220. Almost one time in two (46%) you reach the ceiling, about ",
+           "decorations": []
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "€250",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", and Cloth buys it.",
            "decorations": []
           }
          }
@@ -1339,7 +1568,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "The whole set of ten:",
+           "text": "The whole set of ten",
            "decorations": [
             {
              "type": "BOLD",
@@ -1353,7 +1582,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": " 216 calls on average, about ",
+           "text": ", both Miracle pieces included: about 200 calls on average, about ",
            "decorations": []
           }
          },
@@ -1362,7 +1591,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "€280",
+           "text": "€260",
            "decorations": [
             {
              "type": "BOLD",
@@ -1376,7 +1605,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": ", or about €265 after Starsea's Grace.",
+           "text": ", and up to about €500 with bad luck.",
            "decorations": []
           }
          }
@@ -1399,7 +1628,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Curio Cloth brings these down, by an amount we can only measure on the live build. Try it yourself below, at no cost.",
+       "text": "Our first estimate, from the beta, treated all ten pieces as equally rare and put the dress at €95. The launch odds make it nearly twice that. Try it yourself below, at no cost.",
        "decorations": []
       }
      }
@@ -1420,7 +1649,7 @@
       },
       "alignment": "CENTER"
      },
-     "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>\n:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:640px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:#56607a;font-size:13px}\n.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\nbutton{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:var(--navy);color:#fff}\nbutton.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}\n.stat{background:var(--soft);border-radius:10px;padding:7px 8px;text-align:center}\n.stat b{display:block;font-size:19px;color:var(--navy)}\n.stat span{font-size:11px;color:#56607a}\n.set{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}\n.piece{border:1.5px dashed var(--line);border-radius:9px;padding:6px 3px;text-align:center;font-size:11.5px;color:#8a93a8;min-height:44px;display:flex;align-items:center;justify-content:center}\n.piece.got{border:1.5px solid var(--gold);background:#fff8e6;color:var(--ink);font-weight:700}\n.piece.new{animation:pop .5s}\n@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}\n.log{font-size:12.5px;color:#56607a;min-height:2.6em}\n.log b{color:var(--navy)}\n.note{font-size:11.5px;color:#7a8299;margin-top:8px}\n@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.set{grid-template-columns:repeat(5,1fr)}.piece{font-size:10px}}\n@media (prefers-reduced-motion:reduce){.piece.new{animation:none}}\n</style></head>\n<body>\n<div class=\"wrap\" role=\"group\" aria-label=\"Try the outfit banner with the Final Beta odds\">\n<h3>Try the banner, for free</h3>\n<p class=\"sub\">An outfit banner with the odds HoYoverse showed in the Final Beta: 7% a featured piece, one featured piece at least every 10 calls. Here it costs nothing.</p>\n<div class=\"row\">\n<button id=\"one\">Call ×1</button><button id=\"ten\">Call ×10</button><button id=\"full\" class=\"alt\">Call until the set is done</button><button id=\"reset\" class=\"alt\">Start over</button>\n</div>\n<div class=\"stats\" aria-live=\"polite\">\n<div class=\"stat\"><b id=\"calls\">0</b><span>calls</span></div>\n<div class=\"stat\"><b id=\"eur\">€0</b><span>at €1.30 a call</span></div>\n<div class=\"stat\"><b id=\"pieces\">0/10</b><span>featured pieces</span></div>\n<div class=\"stat\"><b id=\"refund\">0</b><span>Lucasprouts back</span></div>\n</div>\n<div class=\"set\" id=\"set\"></div>\n<div class=\"log\" id=\"log\" aria-live=\"polite\">Ten featured pieces to find. Everything else a call gives is a small extra.</div>\n<p class=\"note\">A model of the beta rules, not the game: we assume the ten pieces are equally likely, and leave out Curio Cloth, which lets you redeem missing pieces from duplicates. Lucasprouts back: Starsea's Grace at 5, 25, 60, 95 and 130 calls.</p>\n</div>\n<script>\nconst NAMES=['dress','hair','shoes','hat','staff','gloves','bag','earrings','socks','face paint'];\nconst GRACE={5:100,25:200,60:200,95:200,130:200};\nlet calls=0,since=0,refund=0,got=new Set();\nconst $=id=>document.getElementById(id);\nfunction draw(fresh){const s=$('set');s.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='piece'+(got.has(i)?' got':'')+(fresh&&fresh.has(i)?' new':'');d.textContent=got.has(i)?n:'?';s.appendChild(d)});\n$('calls').textContent=calls;$('eur').textContent='€'+Math.round(calls*1.299);$('pieces').textContent=got.size+'/10';$('refund').textContent=refund;}\nfunction call(){calls++;since++;if(GRACE[calls])refund+=GRACE[calls];if(Math.random()<0.07||since===10){since=0;return Math.floor(Math.random()*10)}return -1}\nfunction run(n){const fresh=new Set();let featured=0,dupes=0;for(let k=0;k<n;k++){const r=call();if(r>=0){featured++;if(got.has(r))dupes++;else{got.add(r);fresh.add(r)}}}\ndraw(fresh);const names=[...fresh].map(i=>NAMES[i]);$('log').innerHTML=(n===1?'One call: ':n+' calls: ')+(featured?'<b>'+featured+' featured</b>'+(names.length?' (new: '+names.join(', ')+')':'')+(dupes?', '+dupes+' duplicate'+(dupes>1?'s':''):''):'small extras only')+'.'+(got.size===10?' <b>Set complete.</b>':'')}\n$('one').onclick=()=>run(1);$('ten').onclick=()=>run(10);\n$('full').onclick=()=>{const start=calls,fresh=new Set();let guard=0;while(got.size<10&&guard<5000){const r=call();if(r>=0&&!got.has(r)){got.add(r);fresh.add(r)}guard++}draw(fresh);$('log').innerHTML='<b>'+(calls-start)+' more calls</b> to finish the set, about <b>€'+Math.round((calls-start)*1.299)+'</b> if every call were bought. Try again: the number swings a lot.'};\n$('reset').onclick=()=>{calls=0;since=0;refund=0;got=new Set();draw();$('log').textContent='Ten featured pieces to find. Everything else a call gives is a small extra.'};\ndraw();\n</script>\n</body></html>\n"
+     "html": "<!doctype html>\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>\n:root{--navy:#13224b;--red:#d7182a;--ink:#1d2433;--soft:#eef1f8;--line:#d5dbe8;--gold:#b8860b}\n*{box-sizing:border-box}\nbody{margin:0;font:15px/1.45 system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink);background:#fff}\n.wrap{max-width:640px;margin:0 auto;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#f7f9fd,#fff)}\nh3{margin:0 0 2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}\n.sub{margin:0 0 12px;color:#56607a;font-size:13px}\n.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}\nbutton{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:var(--navy);color:#fff}\nbutton.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}\nbutton:focus-visible{outline:3px solid var(--red);outline-offset:2px}\n.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}\n.stat{background:var(--soft);border-radius:10px;padding:7px 8px;text-align:center}\n.stat b{display:block;font-size:19px;color:var(--navy)}\n.stat span{font-size:11px;color:#56607a}\n.set{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}\n.piece{border:1.5px dashed var(--line);border-radius:9px;padding:6px 3px;text-align:center;font-size:11.5px;color:#8a93a8;min-height:44px;display:flex;align-items:center;justify-content:center}\n.piece.got{border:1.5px solid var(--gold);background:#fff8e6;color:var(--ink);font-weight:700}\n.piece.new{animation:pop .5s}\n@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}\n.log{font-size:12.5px;color:#56607a;min-height:2.6em}\n.log b{color:var(--navy)}\n.note{font-size:11.5px;color:#7a8299;margin-top:8px}\n@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.set{grid-template-columns:repeat(5,1fr)}.piece{font-size:10px}}\n@media (prefers-reduced-motion:reduce){.piece.new{animation:none}}\n</style></head>\n<body>\n<div class=\"wrap\" role=\"group\" aria-label=\"Try the outfit banner with the launch odds\">\n<h3>Try the banner, for free</h3>\n<p class=\"sub\">The Galactic Dreamseeker banner with HoYoverse's launch odds: one featured piece at least every 10 calls, and the dress at about 0.41% a call. You want the dress. Here it costs nothing.</p>\n<div class=\"row\">\n<button id=\"one\">Call ×1</button><button id=\"ten\">Call ×10</button><button id=\"full\" class=\"alt\">Call until the dress</button><button id=\"reset\" class=\"alt\">Start over</button>\n</div>\n<div class=\"stats\" aria-live=\"polite\">\n<div class=\"stat\"><b id=\"calls\">0</b><span>calls</span></div>\n<div class=\"stat\"><b id=\"eur\">€0</b><span>at €1.30 a call</span></div>\n<div class=\"stat\"><b id=\"pieces\">0/10</b><span>featured pieces</span></div>\n<div class=\"stat\"><b id=\"refund\">0</b><span>Lucasprouts back</span></div>\n</div>\n<div class=\"set\" id=\"set\"></div>\n<div class=\"log\" id=\"log\" aria-live=\"polite\">Ten featured pieces to find. The dress (★) is the rarest.</div>\n<p class=\"note\">A model of the launch rules, not the game. The two Miracle pieces (dress, tresses) come at about 0.41% a call each, as HoYoverse states; the other eight share the rest of the featured draws by their published weights. Duplicates give Curio Cloth (20, 15, 10; extras 4 or 1). HoYoverse puts the most a Miracle piece can cost at about 193 calls, so here Cloth buys the dress at call 193 if luck hasn't brought it (we don't know the Cloth price of each piece yet). Lucasprouts back: Starsea's Grace at 5, 25, 60, 95 and 130 calls.</p>\n</div>\n<script>\nconst NAMES=['dress ★','tresses','staff','cape','eyes','beret','boots','socks','gloves','earring'];\nconst CLOTH=[20,20,15,15,15,15,10,10,10,10];\nconst SH=(()=>{const m=0.030,r=(1-2*m)*0.6825/6.93,c=(1-2*m)*1.05/6.93;return [m,m,r,r,r,r,c,c,c,c]})();\nconst EXTRA=[[0.081375,4],[0.081375,4],[0.081375,4],[0.081375,4],[0.151125,1],[0.151125,1],[0.151125,1],[0.151125,1]];\nconst CEIL=193;\nconst GRACE={5:100,25:200,60:200,95:200,130:200};\nlet refund=0,calls=0,since=0,cloth=0,got=new Set(),ext=new Set(),bought=false;\nconst $=id=>document.getElementById(id);\nfunction pick(w){let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return w.length-1}\nfunction draw(fresh){const s=$('set');s.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.className='piece'+(got.has(i)?' got':'')+(fresh&&fresh.has(i)?' new':'');d.textContent=got.has(i)?n:(i===0?'★ ?':'?');s.appendChild(d)});\n$('calls').textContent=calls;$('eur').textContent='€'+Math.round(calls*1.299);$('pieces').textContent=got.size+'/10';$('refund').textContent=refund;}\nfunction call(fresh){calls++;since++;if(GRACE[calls])refund+=GRACE[calls];let r=-1;\nif(Math.random()<0.07||since===10){since=0;r=pick(SH);if(got.has(r))cloth+=CLOTH[r];else{got.add(r);fresh.add(r)}}\nelse{const e=pick(EXTRA.map(x=>x[0]));if(ext.has(e))cloth+=EXTRA[e][1];else ext.add(e)}\nif(calls>=CEIL&&!got.has(0)){got.add(0);fresh.add(0);bought=true}\nreturn r}\nfunction run(n){const fresh=new Set();let featured=0;const had=got.has(0);for(let k=0;k<n;k++){if(call(fresh)>=0)featured++}\ndraw(fresh);const names=[...fresh].map(i=>NAMES[i]);$('log').innerHTML=(n===1?'One call: ':n+' calls: ')+(featured?'<b>'+featured+' featured</b>'+(names.length?' (new: '+names.join(', ')+')':''):'small extras only')+'.'+(!had&&got.has(0)?(bought?' <b>Call '+CEIL+': your Cloth buys the dress.</b>':' <b>The dress!</b>'):'')}\n$('one').onclick=()=>run(1);$('ten').onclick=()=>run(10);\n$('full').onclick=()=>{if(got.has(0)){$('log').innerHTML='You already have the dress. Start over to try your luck again.';return}const start=calls,fresh=new Set();while(!got.has(0))call(fresh);draw(fresh);const n=calls-start;$('log').innerHTML='<b>'+n+' more calls</b> for the dress, about <b>€'+Math.round(n*1.299)+'</b> if every call were bought'+(bought?', and in the end <b>Cloth bought it</b> at the ceiling':'')+'. Try again: the number swings a lot.'};\n$('reset').onclick=()=>{refund=0;calls=0;since=0;cloth=0;got=new Set();ext=new Set();bought=false;draw();$('log').textContent='Ten featured pieces to find. The dress (★) is the rarest.'};\ndraw();\n</script>\n</body></html>\n"
     }
    },
    {
@@ -1630,7 +1859,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "That's 20 calls on a limited banner: on average, between two and three featured pieces.",
+       "text": "That's 20 calls on a limited banner: on average, between two and three featured pieces, and an 8% chance that one of them is the dress.",
        "decorations": []
       }
      }
@@ -1685,7 +1914,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "In other words: a free player can expect a few featured pieces each season, and with patience the occasional full outfit, mostly through Curio Cloth. Not every set.",
+       "text": "In other words: a free player can expect a few featured pieces each season, and about one chance in four at a Miracle piece from 77 calls. Not every set, and rarely the dress.",
        "decorations": []
       }
      }
@@ -1846,7 +2075,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "And the €95 for a chosen piece, €280 for a whole outfit? \"Huge,\" he says. \"Definitely worth getting by naturally playing, but it makes collecting them basically impossible or unhealthy for 99% of the playerbase, in my opinion.\"",
+       "text": "We showed him our beta estimate, €95 for a chosen piece and €280 for a whole outfit, before the launch odds made the dress dearer still. \"Huge,\" he says. \"Definitely worth getting by naturally playing, but it makes collecting them basically impossible or unhealthy for 99% of the playerbase, in my opinion.\"",
        "decorations": []
       }
      }
@@ -1987,7 +2216,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": " What's sold is still random. The piece you want has no guarantee of its own, and limited sets leave after a month or two.",
+       "text": " What's sold is still random. The piece you want is the rarest one, its only safety net is about 193 calls of Cloth, and limited sets leave after a month or two.",
        "decorations": []
       }
      }
@@ -2028,7 +2257,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Three small changes would make it next-gen in full: a pity on a piece you choose, a way to buy a limited piece directly at a stated price, and limited sets that come back on a calendar you can see.",
+       "text": "Three small changes would make it next-gen in full: a pity on a piece you choose that comes far sooner than 193 calls, a way to buy a limited piece directly at a stated price, and limited sets that come back on a calendar you can see.",
        "decorations": []
       }
      }
@@ -2044,7 +2273,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "On the TZERØ Compass, Petit Planet's price tag is ",
+       "text": "In TZERØ Compass terms: ",
        "decorations": []
       }
      },
@@ -2067,7 +2296,30 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": ". Its outfits get their own tag after we read the live shop.",
+       "text": ", and ",
+       "decorations": []
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": "about €175 per top outfit piece",
+       "decorations": [
+        {
+         "type": "BOLD",
+         "fontWeightValue": 700
+        }
+       ]
+      }
+     },
+     {
+      "type": "TEXT",
+      "id": "",
+      "nodes": [],
+      "textData": {
+       "text": ", by our estimate.",
        "decorations": []
       }
      }
@@ -2310,7 +2562,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "What we'll check after launch",
+       "text": "What we checked after launch",
        "decorations": []
       }
      }
@@ -2336,7 +2588,21 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "The Top-Up Center bundles and their Starberry prices.",
+           "text": "Odds:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " the 7%, the 13.5654% and the 10-call guarantee are the same as in the beta. The ten pieces are weighted, not equal, so the dress went from about €95 to about €175 on average. We updated the costs and the try-it banner.",
            "decorations": []
           }
          }
@@ -2358,7 +2624,21 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "Whether the 7%, the 10-call guarantee and Starsea's Grace survived the beta.",
+           "text": "Curio Cloth:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " it never expires, and HoYoverse now states a money ceiling for a Miracle piece ($224.40).",
            "decorations": []
           }
          }
@@ -2380,7 +2660,57 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": "How many Lucasprouts a normal day really pays.",
+           "text": "Top-Up Center:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " six Starberry bundles, doubled on the first purchase; App Store whistle prices unchanged.",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Still open:",
+           "decorations": [
+            {
+             "type": "BOLD",
+             "fontWeightValue": 700
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": " how many Lucasprouts a normal day really pays. We'll add it after a week of play.",
            "decorations": []
           }
          }
@@ -2393,22 +2723,6 @@
     "bulletedListData": {
      "indentation": 0
     }
-   },
-   {
-    "type": "PARAGRAPH",
-    "id": "",
-    "nodes": [
-     {
-      "type": "TEXT",
-      "id": "",
-      "nodes": [],
-      "textData": {
-       "text": "We'll update this piece with what we find, and say what changed.",
-       "decorations": []
-      }
-     }
-    ],
-    "paragraphData": {}
    },
    {
     "type": "PARAGRAPH",
@@ -2438,6 +2752,47 @@
     "type": "ORDERED_LIST",
     "id": "",
     "nodes": [
+     {
+      "type": "LIST_ITEM",
+      "id": "",
+      "nodes": [
+       {
+        "type": "PARAGRAPH",
+        "id": "",
+        "nodes": [
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": "Petit Planet \"Starsea Call\" Probability Details",
+           "decorations": [
+            {
+             "type": "LINK",
+             "linkData": {
+              "link": {
+               "url": "https://planet.hoyoverse.com/en-us/news?detail=165795",
+               "target": "BLANK"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "type": "TEXT",
+          "id": "",
+          "nodes": [],
+          "textData": {
+           "text": ", HoYoverse, 4 December 2026",
+           "decorations": []
+          }
+         }
+        ],
+        "paragraphData": {}
+       }
+      ]
+     },
      {
       "type": "LIST_ITEM",
       "id": "",
@@ -2552,7 +2907,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": ", NiaMeowDB (Final Beta rules screens from five creators' footage; launch rewards), checked 2 December 2026",
+           "text": ", NiaMeowDB (per-piece rates and Curio Cloth; launch rewards), checked 7 December 2026",
            "decorations": []
           }
          }
@@ -2621,7 +2976,7 @@
           "id": "",
           "nodes": [],
           "textData": {
-           "text": ", NiaMeowDB (App Store prices, 26 November to 3 December 2026)",
+           "text": ", NiaMeowDB (App Store prices, 26 November to 3 December 2026; Top-Up Center, Canada, at launch)",
            "decorations": []
           }
          }
@@ -2777,7 +3132,7 @@
       "id": "",
       "nodes": [],
       "textData": {
-       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, under Nero's commission, with Nero's answers from an interview on 3 December 2026; his words are quoted as his. Prices and odds are from the Final Beta and the store listings before launch; euro figures marked \"about\" are converted from the store's own tables. The cost model is ours. Key visual: © HoYoverse, from the official Petit Planet site. Garden and sea pictures: made with GPT Images for TZERØ, no game characters. Videos embedded from the official Petit Planet channel and from Emiiary on YouTube. Petit Planet is a trademark of HoYoverse (COGNOSPHERE).",
+       "text": "Written by Claude, the studio's AI, for TZERØ, a journal by Artache Creative Studio, under Nero's commission, with Nero's answers from an interview on 3 December 2026; his words are quoted as his. Odds are from HoYoverse's launch notice, prices from the App Store and the Top-Up Center; euro figures marked \"about\" are converted from the store's own tables. The cost model is ours; updated 7 December 2026 with the launch odds. Key visual: © HoYoverse, from the official Petit Planet site. Garden and sea pictures: made with GPT Images for TZERØ, no game characters. Videos embedded from the official Petit Planet channel and from Emiiary on YouTube. Petit Planet is a trademark of HoYoverse (COGNOSPHERE).",
        "decorations": [
         {
          "type": "ITALIC",
@@ -2794,13 +3149,13 @@
  "ache": {
   "level": "caution",
   "title": "Read before you top up",
-  "note": "Nothing that changes play is sold. Outfits and furniture on the limited banners are random draws, with no guarantee on the one piece you want.",
+  "note": "Nothing that changes play is sold. Outfits and furniture on the limited banners are random draws. The rarest piece, like the dress, comes 0.41% of the time.",
   "watch": [
-   "The numbers come from the last test build, and HoYoverse says that build's monetisation \"is not the final version\"."
+   "A Miracle piece can take up to 193 calls before your Curio Cloth buys it: HoYoverse itself puts that ceiling at $224.40."
   ],
   "lines": [
-   "neighbours free, outfits by luck. read the second half twice."
+   "neighbours free, outfits by luck. the dress is the rarest luck of all."
   ],
-  "tip": "Everything below is from the Final Beta (September 2026) and the store listings of 26 November to 3 December. We re-read the live shop after launch."
+  "tip": "Odds from HoYoverse's launch notice of 4 December 2026; prices from the App Store and the official Top-Up Center, read 4 to 7 December."
  }
 }
