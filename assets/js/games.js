@@ -20,8 +20,10 @@
   const SUB = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   const blank = l => { l.target = '_blank'; l.rel = 'noopener'; return l };
 
+  // 15 Dec 2026: the Freedom and price readings are off the site; Fun and the hours stay
+  const noFP = c => { if (c && typeof c === 'object') for (const k of ['index', 'band', 'dims', 'price', 'ind', 'clarity', 'axes', 'gap']) delete c[k]; return c };
   Promise.all([get('/assets/games.json'), get('/assets/nextgen.json'), get('/assets/compass.json'), get('/assets/atlas.json')]).then(([G, N, CP, AT]) => { ATL = AT;
-    if (CP && CP.games) C = CP;
+    if (CP && CP.games) { C = CP; Object.values(C.games).forEach(noFP) }
     // a room's static summary (games/<key>.html) stays when the data doesn't load
     if (!G) { root.querySelectorAll('.post-status').forEach(x => x.remove()); root.removeAttribute('aria-busy'); root.append(el('p', 'post-status', "The Games shelf didn't load. Try again in a moment.")); return }
     N = N || {};
@@ -329,7 +331,7 @@
     const l2 = (code((cg && cg.asOf) || '') + '<' + code(pr && pr.fig ? pr.fig.replace('€', 'EUR') : '') + '<<T0').padEnd(44, '<').slice(0, 44);
     mrz.append(l1, el('br'), l2); pp.append(mrz);
     box.append(pp);
-    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
+    const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun and the full analysis ↓'));
     // the owner's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
     // 15 Dec 2026: the road-to-next-gen page is hidden, so no link here
     box.append(f);
@@ -357,7 +359,7 @@
     w.append(ul);
     const fb = el('p', 'cp-launch-go'); fb.append(el('b', '', 'Follow the build: '), a('#letters', '', 'Get a letter when the next devlog lands'));
     w.append(fb);
-    const f = el('p', 'gm-mfoot'); f.append(a('/starchasers', '', 'About Starchasers →'), ' · ', a('/compass', '', 'How we measure →'));
+    const f = el('p', 'gm-mfoot'); f.append(a('/starchasers', '', 'About Starchasers →'));
     w.append(f); box.append(w);
   }
   const EV = { measured: 'measured', publisher: 'publisher', computed: 'worked out', reported: 'reported', estimated: 'estimate' };
@@ -366,14 +368,15 @@
   // what it offers, and how the reading was made. Descriptive words only: it measures a business model, not the game's worth.
   function fillAnalysis(box, r) {
     const head = el('div', 'cp-ahead');
-    head.append(el('span', 'gm-label', 'Analysis · the Compass'), el('h2', '', 'How ' + r.name + ' treats your money, time and attention'));
-    const you = el('p', 'cp-you'); you.append('These are measurements and one person\'s taste, kept apart on purpose, not a verdict on the game or on the people who play it. Weigh them your way. ', a('/compass', '', 'How the Compass works →'));
+    head.append(el('span', 'gm-label', 'Analysis · the Compass'), el('h2', '', 'How ' + r.name + ' plays'));
+    const you = el('p', 'cp-you'); you.append('These are measurements and one person\'s taste, kept apart on purpose, not a verdict on the game or on the people who play it. Weigh them your way.');
     head.append(you); box.append(head);
     if (r.ours) { box.append(el('p', 'cp-none', 'Our own games are measured by the same rules once they are playable, and their readings are checked by someone outside the studio.')); return }
     const wait = el('p', 'post-status', 'Opening the analysis…'); box.append(wait);
     // room is kept for the analysis while it loads, so the footer doesn't jump into view and away (CLS, 7 Dec 2026 review)
     box.setAttribute('aria-busy', 'true');
-    get('/assets/compass/' + encodeURIComponent(r.key) + '.json').then(d => {
+    get('/assets/compass/' + encodeURIComponent(r.key) + '.json').then(d => { noFP(d); if (d) { d.price = d.price || { fig: '', big: '', small: '', unit: '' }; d.ind = d.ind || {}; d.dims = d.dims || {}; d.clarity = d.clarity || {} } // the price box stays hidden (games.css)
+
       box.removeAttribute('aria-busy');
       if (!d) { wait.textContent = 'No reading for this game yet: it is in progress.'; return }
       wait.remove();
@@ -488,7 +491,7 @@
       // how it was made
       const how = el('section', 'cp-card cp-how');
       how.append(el('h3', '', 'How this reading was made'));
-      how.append(el('p', '', 'Claude, the studio\'s AI, gathered the public facts and ran the published maths; the studio reviews every reading before it counts. Each measure says where it comes from: measured by us, from the publisher, worked out from the publisher\'s numbers, reported by press or players, or our estimate. Estimates carry a range, and the range is in the Freedom band above.'));
+      how.append(el('p', '', 'Claude, the studio\'s AI, gathered the public facts and ran the published maths; the studio reviews every reading before it counts. Each measure says where it comes from: measured by us, from the publisher, worked out from the publisher\'s numbers, reported by press or players, or our estimate..'));
       how.append(el('p', '', 'No studio can pay to change a reading. Studios and readers can send us facts; we correct mistakes in the open, with a dated note.'));
       if (d.sources && d.sources.length) {
         const sd = el('details', 'gm-sources'); sd.append(el('summary', '', 'Sources (' + d.sources.length + ')'));
@@ -542,7 +545,7 @@
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
     crumbs.append(a('/', '', 'Artache'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', 'Single-player'));
     const rooms = Object.values(G.rooms).filter(r => r.solo).sort(byOrder);
-    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (our own score, or our estimate from critics, players and the stores until we rate it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more). No Freedom reading: a game you buy once leaves you free by design.');
+    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (our own score, or our estimate from critics, players and the stores until we rate it) · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more).');
     const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
     sec.querySelectorAll('h3.gm-title').forEach(h => { const n = el('h2', 'gm-title', h.textContent); h.replaceWith(n) }); // one level under the page title
     wrap.append(crumbs, sec, lg);
@@ -569,23 +572,18 @@
     // top of the page (the owner, 5 Dec 2026: "the Games page has a top part that is not content"); one click opens it.
     head.querySelectorAll('.cp-key').forEach(x => x.remove());
     const key = el('details', 'cp-key'); key.open = false;
-    const ks = el('summary', '', 'How to read a card: Fun, Freedom or Commitment, and Price');
-    ks.append(scale('both', 'Colours, Fun / Freedom'));
+    const ks = el('summary', '', 'How to read a card: Fun and Commitment');
     key.append(ks);
     const krow = el('div', 'cp-key-row');
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
     const fs = el('div', 'cp-key-scores'); [3.5, 5.2, 7.5, 8.8].forEach(v => fs.append(scoreMark(v))); fs.append(scoreMark(7.9, false, true));
-    item(fs, 'Fun, out of 10', 'One number with one decimal, red under 4, yellow 4 to 5.9, blue 6 to 7.9, green from 8. our own score once we sign it; until then, our estimate from critics, players and the stores, and the card says how many sources it rests on. A number from one source only is the weakest kind: it is shown hollow and marked "one source". Sources on each game\'s page.');
-    const sl = el('div', 'cp-key-seals'); [85, 70, 50, 25].forEach(v => sl.append(seal(v)));
-    item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading, in the same four colours: red under 40, yellow 40 to 59, blue 60 to 79, green from 80. Its likely range is in each game\'s Analysis.');
+    item(fs, 'Fun, out of 10', 'One number with one decimal, red under 4, yellow 4 to 5.9, blue 6 to 7.9, green from 8. Our own score once we sign it; until then, our estimate from critics, players and the stores, and the card says how many sources it rests on. A number from one source only is the weakest kind: it is shown hollow and marked "one source". Sources on each game\'s page.');
     const tg = el('span', 'cp-tag'); tg.append(el('i', 'cp-hole'), el('b', '', '€179'));
     const ka = el('div', 'cp-key-aud'); AUD.forEach((w, i) => { const x = el('span', 'cp-aud l' + (i + 1)); x.append(el('small', 'cp-aud-l', w)); ka.append(x) });
     const tgItem = () => item(tg, 'Price, as a real figure', 'What you pay for what you want: a full game\'s price with its DLC, or what a wanted character costs on average in a free game. The caption under the tag says what the figure buys.');
-    tgItem();
-    item(ka, 'Commitment, single-player games', 'In place of Freedom: the hours for the main story, big, with a word and a colour for how much the game asks of your days, from teal (Casual) to plum (Hardcore). Colour only tells the level apart; more hours is not better or worse.');
+    item(ka, 'Commitment, single-player games', 'The hours for the main story, big, with a word and a colour for how much the game asks of your days, from teal (Casual) to plum (Hardcore). Colour only tells the level apart; more hours is not better or worse.');
     key.append(krow);
-    const more = el('p', 'cp-key-more'); more.append('Measurements, kept apart, never one grade: you decide what matters. ', a('/compass', '', 'How we measure →'));
-    if (myWeights()) { const b = el('button', 'cp-reset', 'Freedom uses your weights · reset'); b.type = 'button'; b.onclick = () => { saveWeights(null); location.reload() }; more.append(' ', b) }
+    const more = el('p', 'cp-key-more'); more.append('Measurements, kept apart, never one grade: you decide what matters.');
     key.append(more);
     // Travel, not a dashboard (the owner, 12 Dec 2026): the colour key is gone from the top of the page; the postcard explains itself
     const parts = [];
@@ -712,7 +710,7 @@
     const g = G.genres.find(x => x.key === r.genre);
     const s = el('section', 'gm-sec gm-next'); s.id = 'next';
     s.append(el('h2', '', 'Next in ' + (g ? g.name : 'Games')));
-    s.append(el('p', 'gm-hint', same.length >= 3 ? (solo ? 'The closest in Commitment first.' : 'The closest in Freedom first.') : (solo ? 'Then the closest in Commitment from other genres.' : 'Then the closest in Freedom from other genres.')));
+    s.append(el('p', 'gm-hint', same.length >= 3 ? (solo ? 'The closest in Commitment first.' : 'The closest games first.') : (solo ? 'Then the closest in Commitment from other genres.' : 'Then the closest in Freedom from other genres.')));
     const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', 3);
     pick.forEach(x => grid.append(card(x, NG[x.key] || {}, G.genres.find(y => y.key === x.genre))));
     s.append(grid);

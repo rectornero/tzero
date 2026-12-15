@@ -704,3 +704,6 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .pp-mrz{grid-column:1/-1;margin:8px 0 0!important;padding-top:8px;border-top:1px dashed rgba(19,34,75,.2);font:500 12px/1.5 var(--mono)!important;letter-spacing:.12em;color:#7782a8!important;overflow:hidden;white-space:nowrap}
 @container (max-width:460px){.cp-panel.big .pp-page{grid-template-columns:1fr}.pp-visa{min-height:170px}}
 .cp-panel.big .pp-page{flex:1 1 auto}
+
+/* 15 Dec 2026: Freedom and price readings are off the site */
+.cp-free,.cp-price,.cp-freebox,.cp-pricebox,.pc-stamp,.cp-scale{display:none!important}

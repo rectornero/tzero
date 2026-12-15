@@ -127,7 +127,7 @@ for (const r of Object.values(G.rooms)) {
   const meta = [r.maker, shelf ? '' : genreName(r.genre), r.count ? plural(r.count, 'article') : ''].filter(Boolean).join(' · ');
   const body = crumbs(r.name) + `<h1>${esc(r.name)}</h1>` + (meta ? `<p class="gm-maker">${esc(meta)}</p>` : '') +
     (r.take || r.blurb ? `<p>${esc(r.take || r.blurb)}</p>` : '') +
-    (shelf ? '' : `<p>${esc(reading(r))} <a href="/compass">How the Compass works →</a></p>`) +
+    (shelf ? '' : `<p>${esc(reading(r))}</p>`) +
     `<p><a href="/games">← All games</a></p>`;
   write(r.key, page({ path: p, title: pageTitle(r.name), desc, image, imageAlt, data, body }));
 }
@@ -139,7 +139,7 @@ for (const r of Object.values(G.rooms)) {
   const lead = solo.find(r => r.key === 'persona-3-reload' && r.art) || solo.find(r => r.art && r.art.src);
   const body = crumbs('Single-player') + '<h1>Single-player games</h1><p>Bought once, played through: the ones we picked, apart from the games we keep coming back to.</p>' +
     '<ul>' + solo.map(r => `<li><a href="/games/${esc(r.key)}">${esc(r.name)}</a></li>`).join('') + '</ul>' +
-    '<p><a href="/compass">How the Compass works →</a> · <a href="/games">← All games</a></p>';
+    '<p><a href="/games">← All games</a></p>';
   const data = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Single-player games', description: desc, url: SITE + '/games/single-player',
     hasPart: solo.map(r => ({ '@type': 'VideoGame', name: r.name, url: SITE + '/games/' + r.key })) };
   write('single-player', page({ path: '/games/single-player', title: pageTitle('Single-player games'), desc, image: lead ? lead.art.src : null, imageAlt: lead ? lead.name + ' key art' : '', data, body }));
