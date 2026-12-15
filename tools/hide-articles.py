@@ -14,7 +14,8 @@ sm = open('sitemap.xml').read(); urls = re.findall(r'<url>.*?</url>', sm, re.S)
 keep = [u for u in urls if not any(urllib.parse.unquote(re.search(r'<loc>([^<]*)', u).group(1)).endswith('/post/' + x) for x in hp)]
 open('sitemap.xml', 'w').write(sm[:sm.index('<url>')] + '\n'.join(keep) + '\n</urlset>\n')
 r = open('_redirects').read(); i = r.index('/post/*                  /post.html')
-r = r[:i] + ''.join(f'/post/{s}  /posts  302\n/p/{s}  /posts  302\n' for s in new if f'/post/{s} ' not in r) + r[i:]
+q = lambda x: urllib.parse.quote(x, safe='-')  # Cloudflare drops every rule after a non-ASCII one: keep sources encoded
+r = r[:i] + ''.join(f'/post/{q(s)}  /posts  302\n/p/{q(s)}  /posts  302\n' for s in new if f'/post/{q(s)} ' not in r) + r[i:]
 open('_redirects', 'w').write(r)
 p = 'assets/js/wix.js'; w = open(p).read()
 w = re.sub(r"const HIDDEN = new Set\(\[.*?\]\);", "const HIDDEN = new Set(['contrary-quest-devlog-1', " + ', '.join("'" + x + "'" for x in H['posts']) + "]);", w, count=1)
