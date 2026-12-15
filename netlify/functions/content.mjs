@@ -42,6 +42,7 @@ import { purgeCache } from '@netlify/functions';
 import { randomBytes } from 'node:crypto';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
 import { readSettings, log } from '../lib/site.mjs';
+import { HIDDEN_POSTS, shownPost } from '../lib/hidden.mjs';
 
 // Author ids from the Wix days, still used by the site's bylines
 const CLAUDE_MEMBER = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', NERO_MEMBER = '38ba494c-02f6-400e-9e2d-5cb850448e7a';
@@ -133,9 +134,9 @@ export async function handle(req, { store, media, auth, purge = async (tags = ['
   if (req.method === 'GET' && area === 'content') {
     if (!a) {
       const idx = (await store.get('index', { type: 'json' })) || [];
-      return json({ posts: idx.filter(p => live(p)) }, 200, CDN);
+      return json({ posts: idx.filter(p => live(p) && shownPost(p)) }, 200, CDN);
     }
-    const p = SLUG.test(a) ? await store.get('pub/' + a, { type: 'json' }) : null;
+    const p = SLUG.test(a) && !HIDDEN_POSTS.has(a) ? await store.get('pub/' + a, { type: 'json' }) : null;
     return live(p) ? json(p, 200, CDN) : json({ error: 'not found' }, 404, { ...CDN, 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=60' });
   }
   if (req.method === 'GET' && area === 'media' && /^[\w-]{10,40}\.(webp|png|jpg|gif)$/.test(a || '')) {
