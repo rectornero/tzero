@@ -1,4 +1,4 @@
-/* /admin/site: the site desk. Nero (and admins) change the live site here without a deploy: the notice bar, Ache's
+/* /admin/site: the site desk. the owner (and admins) change the live site here without a deploy: the notice bar, Ache's
    news moment, the homepage pick, the newsletter form, switches, takedowns, short links, uploaded
    pictures; and everything about Claude's access: what it may do alone, its proposals, the activity log.
    Talks to /api/settings (netlify/functions/site.mjs) and /api/admin/media (content.mjs). Everything is drawn with
@@ -66,7 +66,7 @@
   });
 
   // 03 ---- Homepage pick ----
-  section('home', "Homepage: Nero's pick", "One thing you want everyone to see first on the front page: a picture, a title and a link. It shows as the first boarding ticket (the first polaroid on the older homepage). Off = the newest articles fill the page by themselves.", box => {
+  section('home', "Homepage: the owner's pick", "One thing you want everyone to see first on the front page: a picture, a title and a link. It shows as the first boarding ticket (the first polaroid on the older homepage). Off = the newest articles fill the page by themselves.", box => {
     const p = S.home.pick;
     const on = check('Use my pick', p.on, 'Off = the one built into the page');
     const img = input(p.img, { placeholder: '/assets/img/… or https://…' }), alt = input(p.alt, { maxLength: 200 }), cap = input(p.cap, { maxLength: 80, placeholder: 'Starchasers, setting sail' });
@@ -195,7 +195,7 @@
     const boxes = {}, rows = el('div', 'sd-list');
     for (const [k, label] of Object.entries(AREAS)) { const c = check(label, S.claude[k], S.claude[k] ? 'Claude does this alone (it is logged)' : 'Claude asks first'); boxes[k] = c.box; c.box.disabled = me.role !== 'owner'; rows.append(c) }
     box.append(el('h3', '', 'What Claude may do alone'), rows);
-    if (me.role !== 'owner') box.append(el('p', 'ad-note', 'Only Nero changes these.'));
+    if (me.role !== 'owner') box.append(el('p', 'ad-note', 'Only the owner changes these.'));
     const g = el('p', 'ad-note'); g.append('What Claude asks for shows at the top of this page. Its guide: ');
     const code = el('code', '', 'docs/ai-admin.md'); g.append(code, '.'); box.append(g);
     return () => ({ claude: Object.fromEntries(Object.entries(boxes).map(([k, b]) => [k, b.checked])) });
@@ -370,10 +370,10 @@
     $('gate').hidden = true; $('app').hidden = false; draw(); status('Looking around: nothing is saved');
   };
   fetch('/api/auth/me', { credentials: 'same-origin' }).then(async r => {
-    if (!r.ok) { try { localStorage.removeItem('tz-editor') } catch (e) {} const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'For Nero and the admins. Sign in with GitHub to open the desk.') }
+    if (!r.ok) { try { localStorage.removeItem('tz-editor') } catch (e) {} const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'For the owner and the admins. Sign in with GitHub to open the desk.') }
     me = await r.json();
     try { me.role === 'owner' ? localStorage.setItem('tz-editor', 'owner') : localStorage.removeItem('tz-editor') } catch (e) {} // "Edit article" on article pages (post.js)
-    if (me.role !== 'owner' && me.role !== 'admin') return gate('The site desk is for Nero and the admins.');
+    if (me.role !== 'owner' && me.role !== 'admin') return gate('The site desk is for the owner and the admins.');
     document.body.classList.add('role-' + me.role);
     $('gate').hidden = true; $('app').hidden = false;
     await load();

@@ -1,4 +1,4 @@
-/* Compact page tops (Nero, 5 Dec 2026: "the Games page has a top part that is not content").
+/* Compact page tops (the owner, 5 Dec 2026: "the Games page has a top part that is not content").
    Listing pages (/games, /posts) open with a slim title row and their filters, so the first cards sit in the first screen.
    Loaded after the page's own styles. Text stays at 12 px or more (accessibility first). */
 

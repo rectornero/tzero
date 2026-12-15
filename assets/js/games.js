@@ -1,4 +1,4 @@
-/* Games (/games and /games/<key>): one room per game, sorted by genre (Nero's desk answers, 29 Nov 2026).
+/* Games (/games and /games/<key>): one room per game, sorted by genre (the owner's desk answers, 29 Nov 2026).
    Data: /assets/games.json (tools/build-games.mjs), /assets/nextgen.json from the next-gen reorg (notes, calmer titles,
    kinds and version stamps; its values win) and /assets/compass.json + /assets/compass/<key>.json (the Compass readings).
    Static files only: no function, no database. Built with createElement/textContent. */
@@ -53,9 +53,9 @@
     }
     return f;
   }
-  // Genre look (Nero, 2 Dec 2026): each genre has a colour and a GPT-drawn emblem (games.json genres, /assets/img/genres/)
+  // Genre look (the owner, 2 Dec 2026): each genre has a colour and a GPT-drawn emblem (games.json genres, /assets/img/genres/)
   const emblem = (g, cls) => { const i = el('img', cls || 'gm-emblem'); i.src = '/assets/img/genres/' + g.key + '.webp'; i.alt = ''; i.decoding = 'async'; i.onerror = () => i.remove(); return i };
-  // ---- The TZERØ Compass (Nero, 2-3 Dec 2026): Fun stars (Nero's own), Freedom (measured, 0-100 with its range) and Price,
+  // ---- The TZERØ Compass (the owner, 2-3 Dec 2026): Fun stars (the owner's own), Freedom (measured, 0-100 with its range) and Price,
   // never merged into one grade. Cards show those three; each room's Analysis section shows everything behind them.
   // Data: /assets/compass.json (small, for the cards) and /assets/compass/<key>.json (one room's full reading), built by
   // tools/compass/build.py. Method: /compass. Readers can weigh the five Freedom dimensions their own way (kept in this browser).
@@ -82,13 +82,13 @@
     const w = myWeights(); const mine = w ? combine(cg.dims, w) : null;
     return mine != null && mine !== cg.index ? { v: mine, mine: true, band: cg.band } : { v: cg.index, band: cg.band };
   };
-  // the Freedom gauge (Nero, 4 Dec 2026: "the needle is hard to read"): a rounded half-circle that fills from 0 on the left to
+  // the Freedom gauge (the owner, 4 Dec 2026: "the needle is hard to read"): a rounded half-circle that fills from 0 on the left to
   // 100 on the right, with the reading as a big number in the gauge's own colour; tinted by how close it is to 100
-  // (Nero, 3-4 Dec 2026): red, yellow, blue, green in four steps (see tint). A data mark, not a picture.
-  // four steps (Nero, 4 Dec 2026: "red yellow blue green"): under 40 red, 40-59 yellow, 60-79 blue, 80 and up green
+  // (the owner, 3-4 Dec 2026): red, yellow, blue, green in four steps (see tint). A data mark, not a picture.
+  // four steps (the owner, 4 Dec 2026: "red yellow blue green"): under 40 red, 40-59 yellow, 60-79 blue, 80 and up green
   const tint = v => v == null ? 'none' : v >= 80 ? 'hi' : v >= 60 ? 'good' : v >= 40 ? 'mid' : 'lo';
   const TINT = { hi: 'a lot of room', good: 'good room', mid: 'some room', lo: 'little room', none: '' };
-  // The colour key as four chips (7 Dec 2026, Nero: "explain how to read it on the page"): the same four steps for Fun (out of 10)
+  // The colour key as four chips (7 Dec 2026, the owner: "explain how to read it on the page"): the same four steps for Fun (out of 10)
   // and Freedom (0 to 100), so a reader can match a card's colour without opening the explanation
   const STEPS = [['lo', 'red', 'under 4', 'under 40'], ['mid', 'yellow', '4 to 5.9', '40 to 59'], ['good', 'blue', '6 to 7.9', '60 to 79'], ['hi', 'green', '8 and up', '80 and up']];
   function scale(which, label) {
@@ -114,7 +114,7 @@
     const t = svg('text', { x: 50, y: 66, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'cp-seal-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
     return s;
   }
-  // Fun as five stars with halves, never a bare number (Nero, 3 Dec 2026). Round 5: rounded stars with a soft light on top
+  // Fun as five stars with halves, never a bare number (the owner, 3 Dec 2026). Round 5: rounded stars with a soft light on top
   // (an icon, the rounded star of Material Icons, Apache 2.0), gold from one shared gradient
   const STAR_D = 'M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z';
   function starDefs() {
@@ -130,10 +130,10 @@
     if (on) s.append(svg('ellipse', { cx: 9.8, cy: 8.9, rx: 2.2, ry: 1.15, transform: 'rotate(-28 9.8 8.9)', class: 'cp-st-l' }));
     return s;
   }
-  // Fun as a score out of 10 (Nero, 4 Dec 2026: "Star rating I can't really read"): a big number in ink, never in the
+  // Fun as a score out of 10 (the owner, 4 Dec 2026: "Star rating I can't really read"): a big number in ink, never in the
   // Freedom tints and never in a review site's colour bands
   function scoreMark(v, big, low) {
-    // Nero, 4 Dec 2026: "No /10, and colored", then "red yellow blue green": four steps, under 4 red, 4 to 5.9 yellow,
+    // the owner, 4 Dec 2026: "No /10, and colored", then "red yellow blue green": four steps, under 4 red, 4 to 5.9 yellow,
     // 6 to 7.9 blue, 8 and up green; never a review site's own colour bands (LIC-046)
     const ft = v == null ? 'none' : tint(v * 10);
     // one source only (7 Dec 2026 review): a hollow, outlined chip and the words "one source", never colour alone
@@ -157,9 +157,9 @@
   // commitment (was audience), for single-player games: main-story hours and a five-step word from Casual to Hardcore
   const AUD = ['Casual', 'Relaxed', 'Balanced', 'Committed', 'Hardcore'];
   function audienceMark(cg, big) {
-    // round 6 (Nero, 4 Dec 2026: bars "may get mixed up with popularity"): the column reads as Commitment, a big number of
+    // round 6 (the owner, 4 Dec 2026: bars "may get mixed up with popularity"): the column reads as Commitment, a big number of
     // hours for the main story (our estimate) with the level word under it, Casual to Hardcore
-    // colour-coded by level (Nero, 4 Dec 2026): a cool ramp from teal (Casual) to plum (Hardcore), kept apart from the
+    // colour-coded by level (the owner, 4 Dec 2026): a cool ramp from teal (Casual) to plum (Hardcore), kept apart from the
     // red-yellow-blue-green of Fun and Freedom so more hours never read as better or worse
     const lv = cg && cg.audience && cg.audience.level;
     const o = el('div', 'cp-obj cp-aud' + (lv ? ' l' + lv : '')); o.append(el('span', 'cp-k', 'Commitment'));
@@ -177,21 +177,21 @@
       fun.append(scoreMark(cg.fun.stars * 2, big), el('small', '', 'Our score'));
       fun.title = 'Fun: we give it ' + (cg.fun.stars * 2) + ' out of 10 (our own taste)';
     } else if (cg && cg.reception && cg.reception.stars) {
-      // until Nero rates it: our reception estimate from critics and players (Nero, 3 Dec 2026; sources on the game's page)
-      // round 5 (Nero: "critics" as a tag is unclear): the caption says where the stars come from, the tooltip says whose reviews
-      // round 6 (Nero, 4 Dec 2026): a score out of 10, our estimate from every platform we read; the caption says how many
+      // until the owner rates it: our reception estimate from critics and players (the owner, 3 Dec 2026; sources on the game's page)
+      // round 5 (the owner: "critics" as a tag is unclear): the caption says where the stars come from, the tooltip says whose reviews
+      // round 6 (the owner, 4 Dec 2026): a score out of 10, our estimate from every platform we read; the caption says how many
       // sources it rests on, or which one when there is only one (Licensing LIC-046)
       const rc = cg.reception, sc = rc.score != null ? rc.score : rc.stars * 2;
       fun.append(scoreMark(sc, big, rc.n === 1), el('small', '', rc.only ? rc.only + ' only' : 'our estimate, ' + rc.n + ' sources'));
       fun.title = 'Fun: ' + sc + ' out of 10, our estimate from ' + (rc.only ? rc.only + ' only (one source: low confidence)' : rc.n + ' sources (' + rc.of + ')') + '. Sources on the game\'s page';
     } else { fun.classList.add('none'); fun.append(scoreMark(null, big), el('small', '', r.ours ? 'not ours to rate' : 'not rated yet')); fun.title = 'Fun: not rated yet' }
-    // single-player games bought once: no Freedom scale, an audience mark instead (Nero, 3 Dec 2026)
+    // single-player games bought once: no Freedom scale, an audience mark instead (the owner, 3 Dec 2026)
     let fr;
     if (r.solo || (cg && cg.solo)) fr = audienceMark(cg, big);
     else {
       fr = el('div', 'cp-obj cp-free'); fr.append(el('span', 'cp-k', 'Freedom'));
       // the caption under the seal names the tint (a lot of room, some room, little room); the likely range is no longer
-      // on the row (Nero, 4 Dec 2026: "it's in the sheet anyways"), only in the tooltip and the room's Analysis
+      // on the row (the owner, 4 Dec 2026: "it's in the sheet anyways"), only in the tooltip and the room's Analysis
       const f = freedom(cg), mid = el('span', 'cp-fmid');
       mid.append(seal(f ? f.v : null, big));
       fr.append(mid);
@@ -202,7 +202,7 @@
     }
     const pr = el('div', 'cp-obj cp-price'); pr.append(el('span', 'cp-k', 'Price'));
     const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
-    // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
+    // round 5 (the owner: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
     if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
     else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
@@ -210,7 +210,7 @@
     return row;
   }
 
-  // Travel, not a dashboard (Nero, 12 Dec 2026: "our website is basically a dashboard of gauges… I want to travel!", and
+  // Travel, not a dashboard (the owner, 12 Dec 2026: "our website is basically a dashboard of gauges… I want to travel!", and
   // "the prices should stay, information should stay, but the way we're looking at it is bland"). The same three readings,
   // as the marks on a postcard: the price is the postage stamp, Freedom is the round postmark, Fun is an ink stamp.
   // Same numbers, same four colours (as inks), same captions and tooltips.
@@ -227,7 +227,7 @@
     const t = svg('text', { x: 50, y: 52, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'pc-pm-v' }); t.textContent = v == null ? '?' : String(v); s.append(t);
     return s;
   }
-  // Nero, 12 Dec 2026: "it's fine to keep numbers: I love numbers. A freedom meter is maybe too much, though. The fun meter
+  // the owner, 12 Dec 2026: "it's fine to keep numbers: I love numbers. A freedom meter is maybe too much, though. The fun meter
   // is so subjective too." So the postcard carries the hard numbers only: the stamp is the price, the postmark is the
   // time (weeks of free play for the same thing, the hours of a game you buy once, or the years we've been visiting).
   // Fun and Freedom stay in each game's Analysis, further down its page.
@@ -264,7 +264,7 @@
   }
   // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
   function card(r, ng, g, slim) {
-    // our own games are the highlighted ones: inverted, on a deep blue (Nero, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
+    // our own games are the highlighted ones: inverted, on a deep blue (the owner, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
     const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
     if (g && g.color) c.style.setProperty('--gc', g.color);
     // the title sits over the bottom of the card's art on a dark band (rounds 5-6); our highlighted cards also carry their
@@ -281,7 +281,7 @@
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     body.append(top);
-    // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
+    // three stats on the card (the owner, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
     if (!slim) { c.classList.add('pc'); body.append(postcardMarks(r, C.games[r.key])) }
     c.setAttribute('aria-label', cardLabel(r, C.games[r.key]));
     const said = [];
@@ -309,7 +309,7 @@
     // Starchasers (7 Dec 2026 review): no blank triad and colour key for numbers that don't exist yet, but what the Compass
     // will check at launch, from its public promise on /starchasers (no spoilers)
     if (r.key === 'starchasers') { box.classList.add('cp-launch'); launchChecks(box); return box }
-    // a passport page (Nero, 12 Dec 2026: "still a weak layout"): the stamps on the visa side, labelled fields beside them,
+    // a passport page (the owner, 12 Dec 2026: "still a weak layout"): the stamps on the visa side, labelled fields beside them,
     // a machine-readable line under both. The same figures as the card, never a verdict.
     const pp = el('div', 'pp-page'), visa = el('div', 'pp-visa'), dl = el('dl', 'pp-fields');
     visa.append(postcardMarks(r, cg, true)); pp.append(visa, dl);
@@ -330,19 +330,19 @@
     mrz.append(l1, el('br'), l2); pp.append(mrz);
     box.append(pp);
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
-    // Nero's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
+    // the owner's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
     // 15 Dec 2026: the road-to-next-gen page is hidden, so no link here
     box.append(f);
     const yt = ytLine(r); if (yt) box.append(yt);
     return box;
   }
-  // "Nero plays <Game> on YouTube → Subscribe on YouTube", only in rooms that have his videos or a playlist (7 Dec 2026)
+  // "the owner plays <Game> on YouTube → Subscribe on YouTube", only in rooms that have their videos or a playlist (7 Dec 2026)
   function ytLine(r) {
-    return null; // Nero, 15 Dec 2026: no channel ties on the site
+    return null; // the owner, 15 Dec 2026: no channel ties on the site
     if (!r.yt || !((r.yt.videos && r.yt.videos.length) || r.yt.list)) return null;
     const p = el('p', 'gm-ytline');
     const sub = blank(a(SUB, 'gm-sub', 'Subscribe on YouTube')); sub.append(el('span', 'sr-only', ' (opens in a new tab)'));
-    p.append(a('#channel', '', 'Nero plays ' + r.name + ' on YouTube →'), ' ', sub);
+    p.append(a('#channel', '', 'the owner plays ' + r.name + ' on YouTube →'), ' ', sub);
     return p;
   }
   function launchChecks(box) {
@@ -377,7 +377,7 @@
       box.removeAttribute('aria-busy');
       if (!d) { wait.textContent = 'No reading for this game yet: it is in progress.'; return }
       wait.remove();
-      // Nero signed off the readings on 7 Dec 2026: no "draft" line; the method's version is on /compass only
+      // the owner signed off the readings on 7 Dec 2026: no "draft" line; the method's version is on /compass only
       const stamp = el('p', 'cp-stamp', 'Read on ' + (d.version ? 'version ' + d.version : 'the current version') + ' · ' + month(d.asOf) + (d.draft ? ' · draft: checked before it counts' : d.signed ? ' · checked, ' + day(d.signed) : ''));
       box.append(stamp);
       if (d.ended) box.append(el('p', 'cp-ended', d.ended));
@@ -499,17 +499,17 @@
     });
   }
 
-  // single-player games bought once are another kind of game (Nero, 3 Dec 2026): their own showcase, /games/single-player,
+  // single-player games bought once are another kind of game (the owner, 3 Dec 2026): their own showcase, /games/single-player,
   // with no Freedom reading (the Compass cards show Fun, Price and an audience mark for them); each card keeps its genre's colour
   const SOLO = { key: 'solo', tag: 'SOLO', color: '#a8761a', pick: ['persona-3-reload', 'zelda-ocarina-of-time', 'metaphor-refantazio'], name: 'Single-player games', blurb: 'Bought once, played through: the ones we picked, apart from the games we keep coming back to.' };
   // the owner part of a key-art credit ("© HoYoverse · Steam store key art" -> "© HoYoverse"); our own art needs none
   const owner = r => r.art && r.art.credit && !r.ours && /^©/.test(r.art.credit) ? r.art.credit.split(' · ')[0] : '';
   // one genre: its stripe (colour, emblem, key art) and its cards; with "to", only the stripe, as a link there
-  // room order (Nero, 3 Dec 2026): the studio's own games, then the ones he's playing, then the ones he left; then Fun
+  // room order (the owner, 3 Dec 2026): the studio's own games, then the ones they's playing, then the ones they left; then Fun
   // (his stars, else the reception estimate), then how much we wrote, then the name
   const STAGE = r => r.ours ? 0 : r.status === 'playing' ? 1 : r.status === 'upcoming' || r.status === 'out' ? 2 : r.status === 'left' ? 3 : 4;
   const funOf = r => { const c = C.games[r.key] || {}; return (c.fun && c.fun.stars * 2) || (c.reception && (c.reception.score != null ? c.reception.score : c.reception.stars * 2)) || 0 };
-  // how much the Fun number rests on (7 Dec 2026 review: single-store numbers topped the list): Nero's score or two sources
+  // how much the Fun number rests on (7 Dec 2026 review: single-store numbers topped the list): the owner's score or two sources
   // or more first, a single source after them, then none
   const funWeight = r => { const c = C.games[r.key] || {}; return c.fun && c.fun.stars ? 2 : c.reception && c.reception.n >= 2 ? 2 : c.reception && c.reception.n === 1 ? 1 : 0 };
   const byOrder = (x, y) => (STAGE(x) - STAGE(y)) || (funWeight(y) - funWeight(x)) || (funOf(y) - funOf(x)) || (y.count - x.count) || x.name.localeCompare(y.name);
@@ -564,9 +564,9 @@
     jump.prepend(a('#artache', 'gm-more', '★ Made by Artache'));
     jump.append(a('#solo', 'gm-more', 'Single-player'), a('#shelves', 'gm-more', 'Beyond one game'));
     head.append(jump);
-    // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
+    // How to read a card (the owner, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
     // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
-    // top of the page (Nero, 5 Dec 2026: "the Games page has a top part that is not content"); one click opens it.
+    // top of the page (the owner, 5 Dec 2026: "the Games page has a top part that is not content"); one click opens it.
     head.querySelectorAll('.cp-key').forEach(x => x.remove());
     const key = el('details', 'cp-key'); key.open = false;
     const ks = el('summary', '', 'How to read a card: Fun, Freedom or Commitment, and Price');
@@ -587,7 +587,7 @@
     const more = el('p', 'cp-key-more'); more.append('Measurements, kept apart, never one grade: you decide what matters. ', a('/compass', '', 'How we measure →'));
     if (myWeights()) { const b = el('button', 'cp-reset', 'Freedom uses your weights · reset'); b.type = 'button'; b.onclick = () => { saveWeights(null); location.reload() }; more.append(' ', b) }
     key.append(more);
-    // Travel, not a dashboard (Nero, 12 Dec 2026): the colour key is gone from the top of the page; the postcard explains itself
+    // Travel, not a dashboard (the owner, 12 Dec 2026): the colour key is gone from the top of the page; the postcard explains itself
     const parts = [];
     if (missing) {
       parts.push(el('p', 'post-status', 'No room called "' + missing + '" yet. Here are all the games.'));
@@ -607,7 +607,7 @@
     [...G.genres, SOLO].forEach(g => {
       const rooms = Object.values(G.rooms).filter(r => !r.ours && (g === SOLO ? r.solo : r.genre === g.key && !r.solo)).sort(byOrder);
       if (!rooms.length) return;
-      // single-player games have their own showcase page (Nero, 3 Dec 2026): here only its stripe, as the way in
+      // single-player games have their own showcase page (the owner, 3 Dec 2026): here only its stripe, as the way in
       parts.push(g === SOLO ? genreSection(g, rooms, NG, '/games/single-player') : genreSection(g, rooms, NG));
       rooms.forEach(r => { const o = owner(r); if (o) allOwners.add(o) });
     });
@@ -628,7 +628,7 @@
     root.replaceChildren(...parts);
   }
 
-  // Article cards (Nero, 3 Dec 2026): every piece has the same shape, banner, title, description. The banner is the
+  // Article cards (the owner, 3 Dec 2026): every piece has the same shape, banner, title, description. The banner is the
   // article's own picture (never a video thumbnail, games.json "i"); without one, a different crop of the game's key art.
   const KIND = { review: 'Review', essay: 'Essay', news: 'News', guide: 'Guide', patch: 'Patch' };
   const CROPS = ['30% 25%', '85% 20%', '15% 80%', '75% 75%', '50% 45%', '10% 30%', '90% 55%', '45% 90%'];
@@ -672,12 +672,12 @@
     return ul;
   }
 
-  // Nero's videos on this game that have no article yet, and its playlist (games.json "yt", from his channel; 7 Dec 2026).
+  // the owner's videos on this game that have no article yet, and its playlist (games.json "yt", from their channel; 7 Dec 2026).
   // Same card shape as the articles; the thumbnail is the video's own (his channel, Licensing LIC-052).
   function videos(r) {
     const s = el('section', 'gm-sec gm-yt'); s.id = 'channel';
     const vs = r.yt.videos || [];
-    s.append(el('h2', '', 'On the channel '), el('p', 'gm-hint', vs.length ? 'Nero\'s videos on ' + r.name + ' that have no article here yet. They open on YouTube.' : 'Nero\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
+    s.append(el('h2', '', 'On the channel '), el('p', 'gm-hint', vs.length ? 'the owner\'s videos on ' + r.name + ' that have no article here yet. They open on YouTube.' : 'the owner\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
     if (vs.length) s.firstChild.append(el('small', '', String(vs.length)));
     if (vs.length) {
       const ul = el('ul', 'gm-arts');
@@ -742,17 +742,17 @@
     const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     if (r.take) info.append(el('p', 'gm-take big', r.take));
     if (r.home) info.append(a(r.home, 'btn gm-enter', 'Enter the world →'));
-    // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
+    // a shelf with its own picture (the owner, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
     if (r.cover) { head.classList.add('gm-covered'); head.style.setProperty('--cover', 'url("' + r.cover + '")'); if (r.blurb) info.append(el('p', 'gm-take big', r.blurb)) }
     head.append(info);
     if (!G.shelves.includes(r.key)) head.append(art(r, true));
     wrap.append(crumbs, head);
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
-      // the postcard first, the travel papers (the Compass) beside it (Nero, 12 Dec 2026: "I want to travel!")
+      // the postcard first, the travel papers (the Compass) beside it (the owner, 12 Dec 2026: "I want to travel!")
       if (false && ng.note) { // 15 Dec 2026: the first-person "Then and now" notes are hidden
- const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); side.append(n) }
-      // under Nero's lesson learned, what inspires us in the studio that makes it (Nero, 12 Dec 2026: "lesson learned first, then studios like HoYoverse under")
+ const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— the owner')); side.append(n) }
+      // under the owner's lesson learned, what inspires us in the studio that makes it (the owner, 12 Dec 2026: "lesson learned first, then studios like HoYoverse under")
       const stop = ATL && (ATL.studios || []).find(x => (x.games || []).includes(r.key));
       if (stop) {
         const col = el('div', 'pc-col'); if (side.lastChild) col.append(side.lastChild);
@@ -770,14 +770,14 @@
       else {
         // an empty room says what it does hold (7 Dec 2026: it used to say "No articles yet" twice over an empty band)
         const e = el('section', 'gm-empty'), what = [];
-        if (r.yt && r.yt.videos.length) what.push('Nero\'s ' + (r.yt.videos.length === 1 ? 'video' : 'videos') + ' on it');
+        if (r.yt && r.yt.videos.length) what.push('the owner\'s ' + (r.yt.videos.length === 1 ? 'video' : 'videos') + ' on it');
         if (r.rel && r.rel.length) what.push(r.rel.length === 1 ? 'an article where it comes up' : 'the articles where it comes up');
         what.push('the full Compass reading');
         e.append(el('h2', '', 'No article of its own yet'));
         const tx = el('p'); tx.append(r.status === 'upcoming' ? r.name + ' isn\'t out yet. ' : 'We haven\'t written a piece on ' + r.name + ' yet. ', 'Until then this room holds ' + (what.length > 1 ? what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] : what[0]) + '.');
         e.append(tx);
         const go = el('p', 'gm-empty-go'); if (r.yt && r.yt.videos.length) go.append(a('#channel', '', 'Videos ↓'), ' · '); if (r.rel && r.rel.length) go.append(a('#related', '', 'In other articles ↓'), ' · '); go.append(a('#analysis', '', 'The analysis ↓')); e.append(go);
-        // two ways back (7 Dec 2026): the channel, where the room has Nero's videos, and the letter when the first piece lands
+        // two ways back (7 Dec 2026): the channel, where the room has the owner's videos, and the letter when the first piece lands
         const yt = ytLine(r); if (yt) e.append(yt);
         const lt = el('p', 'gm-letter'); lt.append(a('#letters', '', 'Get the first one in your inbox')); e.append(lt);
         wrap.append(e);
@@ -816,7 +816,7 @@
     const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games'), ' · ', a('/posts/categories/archive', '', 'The full archive'));
     wrap.append(back);
     root.replaceChildren(wrap);
-    // a room of another studio's game wears that game, like its articles (Nero, 3 Dec 2026: not the Archive)
+    // a room of another studio's game wears that game, like its articles (the owner, 3 Dec 2026: not the Archive)
     if (window.TZW && TZW.enterGame && !r.ours && !G.shelves.includes(r.key) && r.art && r.art.src) {
       const g = G.genres.find(x => x.key === r.genre) || {};
       TZW.ready.then(() => TZW.enterGame({ key: r.key, n: r.name, a: r.accent, m: r.maker, art: r.art.src, pos: r.art.pos, code: r.tag || g.tag || '', g: g.name || '' }));

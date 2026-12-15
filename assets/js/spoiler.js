@@ -1,5 +1,5 @@
 /* Spoiler seals: each .spoiler block stays blurred under a frosted gacha pane, its images unloaded (data-spoiler-src),
-   until the reader breaks the seal. It takes HITS taps (Nero: "make it require a lot of touches"): each one cracks the glass
+   until the reader breaks the seal. It takes HITS taps (the owner: "make it require a lot of touches"): each one cracks the glass
    where you tapped and fills a pity counter; the last one shatters it into falling shards. Ache comments along the way.
    Breaking one opens all of them on this page and is remembered on this device; "Seal it again" undoes it. */
 (()=>{

@@ -28,7 +28,7 @@
     grid.removeAttribute('aria-busy');
     status.hidden = false;
     status.textContent = msg;
-    // (no links out to the old Wix journal any more: Nero, Nov 2026) the game rooms list every article from static data
+    // (no links out to the old Wix journal any more: the owner, Nov 2026) the game rooms list every article from static data
     const a = document.createElement('a'); a.textContent = ' Find it in the game rooms →'; a.href = '/games';
     status.appendChild(a);
   }

@@ -1,4 +1,4 @@
-/* /admin: Nero's editor. The sheet reuses the post styles (pages.css), so what you write looks like what readers see. */
+/* /admin: the owner's editor. The sheet reuses the post styles (pages.css), so what you write looks like what readers see. */
 body.admin{user-select:auto;-webkit-user-select:auto;background:linear-gradient(180deg,var(--sun),var(--sky) 140%) fixed}
 .admin [contenteditable],.admin input,.admin textarea{user-select:text;-webkit-user-select:text;cursor:text}
 .ad-top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sun) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(26,90,166,.15)}
@@ -123,7 +123,7 @@ body.admin{user-select:auto;-webkit-user-select:auto;background:linear-gradient(
 .ad-check{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.ad-check input{width:auto}
 .ad-tools select{width:auto}
 .ad-dlg .btn.small{align-self:flex-start}
-/* What each role sees: collaborators get the no-code tools only; People is Nero's */
+/* What each role sees: collaborators get the no-code tools only; People is the owner's */
 body:not(.role-admin):not(.role-owner) .for-admins{display:none!important}
 body:not(.role-owner) .for-owner{display:none!important}
 .ad-panels{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-bottom:1px solid rgba(26,90,166,.15)}

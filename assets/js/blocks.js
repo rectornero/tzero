@@ -1,4 +1,4 @@
-/* Interactive blocks Nero crafts visually in /admin, with no code: a mini visual novel, a hotspot picture, a
+/* Interactive blocks the owner crafts visually in /admin, with no code: a mini visual novel, a hotspot picture, a
    before/after slider, flip cards, story slides and the reader's choice box. They are stored as plain data (a TZ_BLOCK node: { kind, data }) and drawn
    here by the site's own code with createElement/textContent, so nothing in them is ever run or parsed as HTML. */
 window.TZBLOCKS = (() => {
@@ -160,7 +160,7 @@ window.TZBLOCKS = (() => {
     return box;
   }
 
-  /* Story slides (the Liminal Outliers making-of "notes" scene Nero loved): a picture per slide, a navy box along
+  /* Story slides (the Liminal Outliers making-of "notes" scene the owner loved): a picture per slide, a navy box along
      the bottom typing the text, red progress dashes, tap to go on.
      { slides: [{ img, label, who, red, quote, text }] }: who = speaker tag (empty = NOTES), red = speaker tag in red */
   function slides(d) {
@@ -245,7 +245,7 @@ window.TZBLOCKS = (() => {
     return box;
   }
 
-  /* Reader's choice (Nero, 2026-11-25): a question, three choices, a line of their own and Send, which reaches the
+  /* Reader's choice (the owner, 2026-11-25): a question, three choices, a line of their own and Send, which reaches the
      studio (/api/letters, read on /admin/site). { box, question, choices: [a, b, c], own, placeholder, button, thanks }.
      own: the label of a fourth "My own answer" choice that opens the text box (empty = no fourth choice).
      box names this box inside the article. Nothing about the reader is sent besides what they pick and write. */
@@ -290,7 +290,7 @@ window.TZBLOCKS = (() => {
     const thanks = () => {
       const t = el('div', 'ask-thanks');
       t.append(el('span', 'ache-star'), el('b', '', str(d.thanks, 200) || 'Got it! Thank you for writing to us.'));
-      // where the answers come back (Nero, 7 Dec 2026): the newsletter band at the foot of the page
+      // where the answers come back (the owner, 7 Dec 2026): the newsletter band at the foot of the page
       const next = el('p', 'ask-next'), a = el('a'); a.href = '#letters';
       a.textContent = 'We share what readers chose in the next Letter from the shore.'; next.append(a);
       box.replaceChildren(head, t, next); box.classList.add('sent');

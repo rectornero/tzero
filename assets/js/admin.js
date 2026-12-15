@@ -1,4 +1,4 @@
-/* /admin: Nero's WYSIWYG editor. Articles and pages are written on a sheet that looks like the published post and
+/* /admin: the owner's WYSIWYG editor. Articles and pages are written on a sheet that looks like the published post and
    saved through /api/admin (netlify/functions/content.mjs) as Ricos JSON, the format ricos.js already draws.
    Safety: the sheet's HTML is never saved. On save, and on every paste, it is read back node by node into plain
    Ricos (text, a few marks, safe links); anything else is dropped. Pictures, videos, scenes and crafted blocks are
@@ -16,7 +16,7 @@
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 
   let local = false;          // no server: drafts live in this browser only
-  let me = { role: 'owner', name: 'Nero', slug: 'nero' }; // who is signed in (from /api/auth/me)
+  let me = { role: 'owner', name: 'the owner', slug: 'nero' }; // who is signed in (from /api/auth/me)
   let doc = null;             // { slug, kind, published, savedAt }
   let dirty = false;
 
@@ -30,7 +30,7 @@
   }
   const status = (t, bad) => { const s = $('status'); s.textContent = t; s.classList.toggle('bad', Boolean(bad)) };
 
-  // ---- Fingerprint: the same 8 characters Claude posts with any code it gives Nero ----
+  // ---- Fingerprint: the same 8 characters Claude posts with any code it gives the owner ----
   async function fingerprint(code) {
     const norm = String(code).replace(/\r\n?/g, '\n').trim();
     const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(norm)));
@@ -590,7 +590,7 @@
     }
     list();
   }
-  // Article pages show "Edit article" only to Nero: they can't read the session cookie (HttpOnly), so the editor leaves
+  // Article pages show "Edit article" only to the owner: they can't read the session cookie (HttpOnly), so the editor leaves
   // this hint, and an article page that finds it asks /api/auth/me once before drawing the button (readers never ask)
   const hint = on => { try { on ? localStorage.setItem('tz-editor', 'owner') : localStorage.removeItem('tz-editor') } catch (e) {} };
   function become(who) {
@@ -606,7 +606,7 @@
     if (!r.ok) hint(false);
     if (r.ok) { become(await r.json()); $('who').textContent = 'Signed in as ' + me.login; $('signout').hidden = false; start(); return }
     const j = await r.json().catch(() => ({}));
-    gate(why === 'denied' ? 'That GitHub account is not on the team. Ask Nero for an invite.' : why ? 'Sign-in did not finish. Try again.' : j.ready === false ? 'GitHub sign-in is not set up yet. You can still try the editor here; drafts stay in this browser.' : '');
+    gate(why === 'denied' ? 'That GitHub account is not on the team. Ask the owner for an invite.' : why ? 'Sign-in did not finish. Try again.' : j.ready === false ? 'GitHub sign-in is not set up yet. You can still try the editor here; drafts stay in this browser.' : '');
   }).catch(() => gate('The editor\'s server is not reachable. You can still try it here; drafts stay in this browser.'));
 
   window.ADMIN = { atom, fingerprint, api, isLocal: () => local, changed, status, me: () => me, list,

@@ -1,7 +1,7 @@
 /* The reader save file and Ache's sticker scrapbook. scene.js loads this on every page.
    Everything lives in this browser only (localStorage "tz-save"): no accounts, nothing sent anywhere.
    House rules, from the studio's Statement of Conduct: stickers are EARNED by reading, exploring the rooms and playing
-   with Ache, never picked up from the page (Nero, 2 Dec 2026: no collectibles scattered on pages). No timers, no dailies,
+   with Ache, never picked up from the page (the owner, 2 Dec 2026: no collectibles scattered on pages). No timers, no dailies,
    no streaks, no random drops, no duplicates, nothing expires. Other features keep their own block in the same save
    through TZSAVE.get(ns) / TZSAVE.set(ns, obj), and can follow TZSAVE.on('read'|'sticker'|'visit', fn). */
 (() => {
@@ -207,7 +207,7 @@
   }
 
   /* ---------- earned stickers: rooms visited, pages read to the end ----------
-     Nothing is hidden on the pages any more (Nero, 2 Dec 2026). Stickers come from reading, walking through the rooms of
+     Nothing is hidden on the pages any more (the owner, 2 Dec 2026). Stickers come from reading, walking through the rooms of
      the journal and playing with Ache. Each one has an honest hint in the scrapbook. */
   const seen = p => !!S.pages[p] || !!S.pages[p + '.html'];
   // read a page to its end: the reader scrolled down to where the footer (or the newsletter band) shows

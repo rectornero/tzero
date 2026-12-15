@@ -1,8 +1,8 @@
-/* The front page, polished 29 Nov 2026 (Nero: the studio page, studio games and games we play matter most; news
+/* The front page, polished 29 Nov 2026 (the owner: the studio page, studio games and games we play matter most; news
    shouldn't be central; nothing should switch the interface on hover). The headings, texts and our five games are
    static HTML in index.html. This file only adds: the masthead lean,
    the search button, the Ø (opens the atlas), the "Games we play" shelf from /assets/games.json, the moving
-   "Latest" stripe (WIX.latest, Nero's pick from /admin/site first; on phones a still list of the three newest),
+   "Latest" stripe (WIX.latest, the owner's pick from /admin/site first; on phones a still list of the three newest),
    continue reading, the sticker count, and Caveat (Ache's handwriting) once Ache first says something.
    Nothing here previews a world; the only loop is the stripe's CSS animation. */
 (() => {
@@ -52,7 +52,7 @@
   const NOW = { playing: 1, paused: 1 };
   const games = fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null);
   const compass = fetch('/assets/compass.json').then(r => r.ok ? r.json() : null).catch(() => null);
-  // A picture on every entry (Nero, 30 Nov 2026): never a video thumbnail; a marked slot when there is none yet
+  // A picture on every entry (the owner, 30 Nov 2026): never a video thumbnail; a marked slot when there is none yet
   const noVideo = u => u && !/ytimg\.com|youtube\.com|img\.youtube/.test(u) ? u : '';
   const slotBox = (cls, id) => { const s = el('span', cls + ' pic-slot', 'picture soon'); s.dataset.slot = id; s.setAttribute('aria-hidden', 'true'); return s };
   // the smaller twins made for the homepage (assets/img/t/<width>/, same path as the original): 240 px for thumbnails,
@@ -65,12 +65,12 @@
     i.onerror = () => { if (i.srcset) { i.removeAttribute('srcset'); i.src = src; return } i.replaceWith(slotBox(cls, 'missing')) };
     return i;
   };
-  // Picture cards (Nero, 2 Dec 2026; bigger for readability, round 3): what's playing now as wide posters, the
+  // Picture cards (the owner, 2 Dec 2026; bigger for readability, round 3): what's playing now as wide posters, the
   // eight most written about as tiles, a "new" mark on a game
   // whose newest article is under three weeks old. Games we play now show even before their first article.
   const fresh = r => { const d = r.posts && r.posts[0] && r.posts[0].d; return d && (Date.now() - new Date(d)) < 21 * 864e5 };
-  // the genre frame and tab (Nero, round 4): colour, emblem and short name from games.json genres
-  // Short codes on the tabs (Nero, round 5: TRPG, VN, SIM, LCG, ARPG, ADV, RHY...), the full words in title and for screen readers
+  // the genre frame and tab (the owner, round 4): colour, emblem and short name from games.json genres
+  // Short codes on the tabs (the owner, round 5: TRPG, VN, SIM, LCG, ARPG, ADV, RHY...), the full words in title and for screen readers
   let GEN = {}, CODES = {};
   const tab = (r) => {
     const g = GEN[r.genre]; if (!g || !g.color) return null;
@@ -87,7 +87,7 @@
   const TINT = { hi: 'a lot of room', good: 'good room', mid: 'some room', lo: 'little room' };
   const tint = v => v >= 80 ? 'hi' : v >= 60 ? 'good' : v >= 40 ? 'mid' : 'lo';
   function chip(r) {
-    // Travel, not a dashboard (Nero, 12 Dec 2026): the shelf card's chip is a small postage stamp with the price, the
+    // Travel, not a dashboard (the owner, 12 Dec 2026): the shelf card's chip is a small postage stamp with the price, the
     // hard number he loves; Fun and Freedom live in each game's room
     const cg = CP[r.key]; if (!cg || !cg.price) return null;
     const fg = cg.price.fig || cg.price.big, unit = cg.price.unit || '';
@@ -129,7 +129,7 @@
     (G.genres || []).forEach(g => { GEN[g.key] = g }); CODES = G.codes || {};
     const all = Object.values(G.rooms).filter(r => r.genre && !r.ours);
     const byCount = (a, b) => b.count - a.count;
-    // single-player games bought once have their own showcase (Nero, 3 Dec 2026): the shelf shows the games we keep playing,
+    // single-player games bought once have their own showcase (the owner, 3 Dec 2026): the shelf shows the games we keep playing,
     // the eight we've written most about first; the rest are one click away on /games
     const ongoing = all.filter(r => !r.solo), solo = all.filter(r => r.solo);
     // the big posters only for games we play that already have an article or a video (review fix 4, 7 Dec 2026);
@@ -141,7 +141,7 @@
     if (now.length) { const p = el('div', 'posters' + (now.length <= 4 ? ' n' + now.length : '')); p.append(...now.map(r => card(r, true))); out.push(el('p', 'shelf-h', 'Playing now'), p) }
     if (also.length) { const row = el('div', 'cr-row'); row.append(...also.map(mini)); out.push(el('p', 'shelf-h', 'Also on the console'), row) }
     if (before.length) { const t = el('div', 'tiles'); t.append(...before.map(r => card(r, false))); out.push(el('p', 'shelf-h', 'Played and written about'), t) }
-    // single-player games we picked (Nero, 3 Dec 2026: "make it look like an awesome shelf"): a dark showcase band, the
+    // single-player games we picked (the owner, 3 Dec 2026: "make it look like an awesome shelf"): a dark showcase band, the
     // games standing like boxes on a shelf, the band lit by the first game's own art, blurred
     if (solo.length) {
       const pick = solo.slice().sort((a, b) => ((a.status === 'playing' ? 0 : 1) - (b.status === 'playing' ? 0 : 1)) || byCount(a, b)).filter(r => r.art && noVideo(r.art.src));
@@ -170,7 +170,7 @@
     const link = document.querySelector('#we-play .band-h > a'); if (link && all.length) link.textContent = 'All ' + all.length + ' games →';
   });
 
-  /* ---------- latest: the newest articles on a moving stripe (Nero, 2 Dec 2026: "bring back the stripe that moves") ----------
+  /* ---------- latest: the newest articles on a moving stripe (the owner, 2 Dec 2026: "bring back the stripe that moves") ----------
      A CSS transform loop on one track, written once; it pauses on hover and keyboard focus, and stands still (a row you
      can scroll) for reduced motion or Motion: Still. The copy that makes the loop seamless is hidden from readers. */
   const rows = $('latest-rows');
@@ -222,7 +222,7 @@
     // about 55 px a second, whatever the number of articles
     requestAnimationFrame(() => rows.style.setProperty('--tk-dur', Math.max(24, Math.round(rows.scrollWidth / 2 / 55)) + 's'));
   };
-  // "Nero's pick": set on the site desk (/admin/site, window.TZSITE from scene.js); it goes first in the log
+  // "the owner's pick": set on the site desk (/admin/site, window.TZSITE from scene.js); it goes first in the log
   function pinPick() {
     if (!window.TZSITE) return;
     Promise.resolve(window.TZSITE).then(s => {

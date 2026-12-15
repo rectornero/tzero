@@ -1,4 +1,4 @@
-/* The site desk, applied: what Nero sets at /admin/site reaches every page here, without a deploy.
+/* The site desk, applied: what the owner sets at /admin/site reaches every page here, without a deploy.
    scene.js starts the one request (window.TZSITE = GET /api/site, cached on Netlify's CDN) and loads this file.
    It draws the notice bar, hides what was taken down (pages, posts, pictures), turns switches off, swaps the
    homepage's first polaroid and tags the article of Ache's news moment. The last answer is remembered in this
@@ -74,7 +74,7 @@
     document.body.prepend(bar);
   }
 
-  // The homepage's first polaroid, when Nero set his own pick
+  // The homepage's first polaroid, when the owner set their own pick
   function pick(s) {
     const p = s.home && s.home.pick, pol = document.querySelector('.polaroid[data-pick="a"]');
     if (!p || !pol || pol.dataset.set) return;

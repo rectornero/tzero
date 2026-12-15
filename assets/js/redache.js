@@ -51,10 +51,10 @@
 
   /* Each numbered section is a block Ache can visit; blame says who wrote it */
   const BLOCKS = {
-    top: ['src-home', 'Ache · uncommitted'], who: ['src-who', 'Nero · 25 Oct'], body: ['src-body', 'Claude · 25 Oct'],
-    mind: ['sass', 'Ache · uncommitted'], studio: ['proud', 'Ache · 25 Oct, then 26, then 27'], fight: ['src-fight', 'Nero · 25 Oct · "SO HARD"'],
+    top: ['src-home', 'Ache · uncommitted'], who: ['src-who', 'the owner · 25 Oct'], body: ['src-body', 'Claude · 25 Oct'],
+    mind: ['sass', 'Ache · uncommitted'], studio: ['proud', 'Ache · 25 Oct, then 26, then 27'], fight: ['src-fight', 'the owner · 25 Oct · "SO HARD"'],
     therapy: ['src-power', 'the mouse · unpaid'], secrets: ['src-term', 'Ache · do not read'], history: ['src-lines', 'Ache · every day'],
-    power: ['src-power', 'Nero · 25 Oct'], home: ['src-home', 'Nero · 25 Oct'], window: ['src-term', 'Claude · 26 Oct'],
+    power: ['src-power', 'the owner · 25 Oct'], home: ['src-home', 'the owner · 25 Oct'], window: ['src-term', 'Claude · 26 Oct'],
     visit: ['src-visit', 'Ache · uncommitted'],
   };
   const live = { awake: true, skin: 'Summer', sound: 'off', mood: 'fine', linesKnown: 0 };

@@ -1,5 +1,5 @@
 /* The scrapbook page (/scrapbook): Ache's 24 stickers and the reader's save file. All data comes from save.js (window.TZSAVE),
-   which scene.js loads; nothing here talks to a server. Stickers are earned by reading, exploring and playing (Nero, 2 Dec 2026); once earned they stay stuck in their slot,
+   which scene.js loads; nothing here talks to a server. Stickers are earned by reading, exploring and playing (the owner, 2 Dec 2026); once earned they stay stuck in their slot,
    like a real album. Clicking one makes Ache talk about it. Empty slots show an honest hint and, where it counts, progress. */
 (() => {
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
