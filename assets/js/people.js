@@ -1,40 +1,32 @@
 /* /people: who writes TZERØ. /people/<slug>: one person's profile and their articles.
-   Profiles come from /api/people (kept 60 s in Cloudflare's edge cache); Nero edits his in /admin, and invites the others. */
+   Profiles come from /api/people (kept 60 s in Cloudflare's edge cache); the owner edits their in /admin, and invites the others. */
 (() => {
   const root = document.getElementById('people');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   const slug = decodeURIComponent(location.pathname.replace(/^\/people\/?/, '').replace(/\/$/, ''));
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
+  const MIST_PROFILE = { slug: 'mist', name: 'Mist', role: 'Lead · storyteller', avatar: '', bio: 'Leads the studio: brings the ideas, the stories and the final say. Writes the tales and the lore our games grow from.', links: [] };
   const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
-  const NERO_PIC = '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp';
   const avatarOf = p => {
     const a = el('span', 'pp-avatar');
-    // Nero's own portrait (the one on /studio) when his profile has no picture yet: no card without a picture (Nero, 3 Dec)
-    const av = p.avatar || (p.slug === 'nero' ? NERO_PIC : '');
+    // the owner's own portrait (the one on /studio) when their profile has no picture yet: no card without a picture (the owner, 3 Dec)
+    const av = p.avatar;
     const src = av && (av.startsWith('/') ? av : safe(av));
     if (src) { const i = el('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; a.append(i) } else a.textContent = (p.name || '?').charAt(0);
     return a;
   };
   const done = () => root.removeAttribute('aria-busy');
-  // Nero's profile when he hasn't written a bio yet (approved wording, 7 Dec 2026): why the channel exists, and where to follow
-  const WHY = 'Nero makes videos about collection games you can enjoy without being owned by the collection.';
-  const NERO_LINKS = [{ label: 'Subscribe on YouTube', url: 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1' }, { label: 'Ko-fi', url: 'https://ko-fi.com/neroatlas' }];
-  const withFallback = p => {
-    if (!p || (p.slug !== 'nero' && p.role !== 'Founder') || (p.bio || '').trim()) return p;
-    const have = new Set((p.links || []).map(l => (safe(l.url) || '').replace(/[?#].*$/, '')));
-    return { ...p, bio: WHY, links: (p.links || []).concat(NERO_LINKS.filter(l => !have.has(l.url.replace(/[?#].*$/, '')))) };
-  };
   // An address with nobody behind it is not a page for search engines
   const noindex = () => { if (!document.querySelector('meta[name="robots"]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m) } };
 
-  // Pictures set in /admin/profiles (the crew cards) win over the older ones: Nero's for the founder, Claude's for Claude
-  const crewPic = (crew, p) => { const c = crew && crew[p.role === 'Founder' ? 'nero' : p.slug === 'claude' ? 'claude' : '']; return c && c.pic ? c.pic : '' };
+  // Pictures set in /admin/profiles (the crew cards) win over the older ones: the owner's for the founder, Claude's for Claude
+  const crewPic = (crew, p) => { const c = crew && crew[p.slug === 'mist' ? 'mist' : p.slug === 'claude' ? 'claude' : '']; return c && c.pic ? c.pic : '' };
   Promise.all([fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })), Promise.resolve(window.TZSITE).catch(() => null)]).then(async ([{ people }, site]) => {
     const list = people || [];
-    // Nero shows up even before his first sign-in to the editor creates his profile
-    // Nero, 15 Dec 2026: the founder's profile is no longer shown (no persona on the site)
-    const all = list.filter(x => x.slug !== 'nero' && x.role !== 'Founder').concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
+    // the owner shows up even before their first sign-in to the editor creates their profile
+    // the owner, 15 Dec 2026: the founder's profile is no longer shown (no persona on the site)
+    const all = [MIST_PROFILE].concat(list.filter(x => x.slug !== 'nero' && x.slug !== 'mist' && x.role !== 'Founder')).concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
     if (!slug) {
       document.title = 'People · Artache';
       window.WIX && WIX.seo && WIX.seo('/people');
