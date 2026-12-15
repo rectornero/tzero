@@ -37,7 +37,7 @@
     box.append(el('p', 'tz-rest-k', 'Resting'), el('h1', '', 'This page is resting for now.'), el('p', '', note || 'We took it down for a while. It may come back redrawn.'));
     const a = el('a', 'btn', 'Back to the front page'); a.href = '/'; box.append(a);
     head.after(box);
-    document.title = 'Resting · TZERØ';
+    document.title = 'Resting · Artache';
     let m = document.querySelector('meta[name=robots]'); if (!m) { m = el('meta'); m.name = 'robots'; document.head.appendChild(m) } m.content = 'noindex';
   }
   function takedowns(s) {
@@ -191,7 +191,7 @@
     const grid = document.querySelector('[data-crew-grid]');
     let made = false;
     for (const [k, p] of Object.entries(c)) {
-      if (!CREW_KEY.test(k) || !p || typeof p !== 'object') continue;
+      if (!CREW_KEY.test(k) || !p || typeof p !== 'object' || k === 'nero') continue; // no founder card since 15 Dec 2026
       let card = document.querySelector('[data-crew="' + k + '"]');
       if (!card && grid) { // a crew member the deployed page has no card for yet
         card = el('div', 'card tilt member'); card.dataset.crew = k; card.dataset.crewMade = '1'; card.dataset.say = 'studio';

@@ -233,7 +233,7 @@
   // Show the real file: the same request the browser just made, normally straight from its cache
   fetch(location.pathname).then(r => r.ok ? r.text() : Promise.reject()).catch(() => '<!doctype html>\n' + root.outerHTML)
     .then(t => { SOURCE = t.replace(/\r/g, '').replace(/\n$/, ''); if (tab === 'html') renderSource() });
-  print(['TZERØ source shell. Ache is listening. Pick a command below.']);
+  print(['Artache source shell. Ache is listening. Pick a command below.']);
 
   fetch('/assets/lines.json').then(r => r.json()).then(d => { LINES = d; paintLive(); if (tab === 'json') renderJson() }).catch(() => {});
   (window.WIX ? WIX.news() : Promise.reject()).catch(() => fetch('/assets/news.json').then(r => r.json()))

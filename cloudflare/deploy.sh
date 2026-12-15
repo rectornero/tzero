@@ -22,6 +22,7 @@ $W pages project create "$P" --production-branch main >/dev/null 2>&1 || true
 secret() { if [ -n "${2:-}" ]; then printf '%s' "$2" | $W pages secret put "$1" --project-name "$P" >/dev/null; fi }
 publish() {
   rm -f _headers 404.html; git checkout -- _redirects
+  rm -rf hidden # unpublished pages and articles (tools/hidden.json) stay in git only
   CF_PAGES=1 node cloudflare/build.mjs
   $W pages deploy . --project-name "$P" --branch "$B" --commit-dirty=true | tee /tmp/deploy.log
 }

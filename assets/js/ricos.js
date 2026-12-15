@@ -213,7 +213,7 @@ window.RICOS = (() => {
           const watch = ytLink('https://www.youtube.com/watch?v=' + id, 'Watch on YouTube ↗');
           if (NERO.has(id)) {
             fig.dataset.nero = '';
-            line.append("Nero's video · ", watch, ' · ', ytLink(SUBSCRIBE, 'Subscribe', "Subscribe to Nero's channel on YouTube"));
+            line.append(watch);
           } else line.append(watch);
           const c = caption(n) || el('figcaption');
           c.appendChild(line); fig.appendChild(c);

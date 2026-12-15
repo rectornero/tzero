@@ -35,7 +35,7 @@
   const home = post => { const g = game(); return g ? { label: g.n, href: '/games/' + g.key } : { label: WIX.category(post).label, href: WIX.categoryUrl(post) } };
   function crumbs(post) {
     const nav = document.getElementById('crumbs'), g = game();
-    if (g) { // TZERØ / Games / <game>, without the page's default "Latest"
+    if (g) { // Artache / Games / <game>, without the page's default "Latest"
       const latest = nav.querySelector('a[href="/#latest"]'); if (latest) { const sep = latest.previousElementSibling; latest.remove(); if (sep && sep.tagName === 'SPAN') sep.remove() }
       const a = el('a', '', 'Games'); a.href = '/games'; nav.append(el('span', '', '/'), a);
     }
@@ -68,7 +68,7 @@
 
   // Share row under every article: plain links, no third-party scripts or trackers (and no Discord)
   function share(post) {
-    const url = 'https://tzero.live/post/' + post.slug, title = post.title + ' · TZERØ';
+    const url = 'https://tzero.live/post/' + post.slug, title = post.title + ' · Artache';
     const u = encodeURIComponent(url), t = encodeURIComponent(title), tu = encodeURIComponent(title + ' ' + url);
     const box = el('div', 'share'); box.dataset.say = 'share';
     box.append(el('span', 'share-label', 'Share this'));
@@ -109,6 +109,7 @@
   // Nero's own videos opens it with "Liked the video?".
   const SUBSCRIBE = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   function subscribeCard(hasVideo) {
+    return document.createDocumentFragment(); // Nero, 15 Dec 2026: no channel card on articles
     const box = el('aside', 'post-sub'); box.setAttribute('aria-label', 'Nero on YouTube');
     const copy = el('p', 'sub-why');
     if (hasVideo) copy.append(el('b', 'sub-lead', 'Liked the video?'), ' ');
@@ -372,7 +373,7 @@
   }) : post;
   source.then(withWorld).then(post => {
     if (!post) throw new Error('missing');
-    if (!document.documentElement.hasAttribute('data-frozen') && !document.querySelector('[data-frozen]')) document.title = post.title + ' · TZERØ';
+    if (!document.documentElement.hasAttribute('data-frozen') && !document.querySelector('[data-frozen]')) document.title = post.title + ' · Artache';
     if (!document.querySelector('link[rel=canonical]')) {
       const canon = document.createElement('link'); canon.rel = 'canonical'; canon.href = 'https://tzero.live/' + (post.kind === 'page' ? 'p/' : 'post/') + post.slug;
       document.head.appendChild(canon);
@@ -406,7 +407,7 @@
     const ng = post.ng || null;
     if (ng && ng.origTitle) head.append(el('p', 'ng-orig', 'First published as “' + ng.origTitle + '”'));
     if (ng && ng.stamp) head.append(stampLine(ng));
-    if (ng && ng.series && ng.series.length) head.append(seriesLine(ng));
+    // 15 Dec 2026: the next-gen series, notes and afterwords are hidden
     const body = el('div', 'post-body');
     body.appendChild(RICOS.render(post.richContent, { title: post.title }));
     // Standfirst from the excerpt, unless the article already opens with the same words
@@ -422,12 +423,12 @@
     const wk = window.TZW ? (game() ? 'game' : TZW.of(post)) : '';
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
-    if (ng && ng.then) sheet.append(thenNow(ng));
+
     if (post.spoilers) sheet.append(spoilerStop(post, body));
     if (post.ache) sheet.append(acheNote(post));
-    if (ng) margins(ng, body);
+    // 15 Dec 2026: no 2026 margin notes
     sheet.append(body);
-    if (ng && ng.afterword) sheet.append(afterword(ng));
+
     const end = el('div', 'post-end');
     end.append(foot, subscribeCard(Boolean(body.querySelector('figure.video[data-nero]'))), share(post));
     sheet.append(end);

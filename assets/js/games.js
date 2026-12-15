@@ -16,7 +16,7 @@
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const day = d => d && d.length >= 10 ? +d.slice(8, 10) + ' ' + month(d) : month(d);
   // a room's title, under 60 characters (the same rule as the static page, tools/build-game-pages.mjs)
-  const pageTitle = n => (n + ' | Games | TZERØ').length <= 60 ? n + ' | Games | TZERØ' : n + ' | TZERØ';
+  const pageTitle = n => (n + ' | Games | Artache').length <= 60 ? n + ' | Games | Artache' : n + ' | Artache';
   const SUB = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   const blank = l => { l.target = '_blank'; l.rel = 'noopener'; return l };
 
@@ -174,8 +174,8 @@
     const row = el('div', 'cp-three' + (big ? ' big' : ''));
     const fun = el('div', 'cp-obj cp-fun'); fun.append(el('span', 'cp-k', 'Fun'));
     if (cg && cg.fun && cg.fun.stars) {
-      fun.append(scoreMark(cg.fun.stars * 2, big), el('small', '', 'Nero\'s score'));
-      fun.title = 'Fun: Nero gives it ' + (cg.fun.stars * 2) + ' out of 10 (his own taste)';
+      fun.append(scoreMark(cg.fun.stars * 2, big), el('small', '', 'Our score'));
+      fun.title = 'Fun: we give it ' + (cg.fun.stars * 2) + ' out of 10 (our own taste)';
     } else if (cg && cg.reception && cg.reception.stars) {
       // until Nero rates it: our reception estimate from critics and players (Nero, 3 Dec 2026; sources on the game's page)
       // round 5 (Nero: "critics" as a tag is unclear): the caption says where the stars come from, the tooltip says whose reviews
@@ -331,13 +331,14 @@
     box.append(pp);
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
     // Nero's road to next-gen gacha, only where the game is a gacha (7 Dec 2026: it showed on OMORI and Monster Hunter too)
-    if (cg && cg.kind === 'gacha' && ROAD) f.append(' · ', a(ROAD, '', 'Nero\'s road to next-gen gacha →'));
+    // 15 Dec 2026: the road-to-next-gen page is hidden, so no link here
     box.append(f);
     const yt = ytLine(r); if (yt) box.append(yt);
     return box;
   }
   // "Nero plays <Game> on YouTube → Subscribe on YouTube", only in rooms that have his videos or a playlist (7 Dec 2026)
   function ytLine(r) {
+    return null; // Nero, 15 Dec 2026: no channel ties on the site
     if (!r.yt || !((r.yt.videos && r.yt.videos.length) || r.yt.list)) return null;
     const p = el('p', 'gm-ytline');
     const sub = blank(a(SUB, 'gm-sub', 'Subscribe on YouTube')); sub.append(el('span', 'sr-only', ' (opens in a new tab)'));
@@ -365,7 +366,7 @@
   // what it offers, and how the reading was made. Descriptive words only: it measures a business model, not the game's worth.
   function fillAnalysis(box, r) {
     const head = el('div', 'cp-ahead');
-    head.append(el('span', 'gm-label', 'Analysis · the TZERØ Compass'), el('h2', '', 'How ' + r.name + ' treats your money, time and attention'));
+    head.append(el('span', 'gm-label', 'Analysis · the Compass'), el('h2', '', 'How ' + r.name + ' treats your money, time and attention'));
     const you = el('p', 'cp-you'); you.append('These are measurements and one person\'s taste, kept apart on purpose, not a verdict on the game or on the people who play it. Weigh them your way. ', a('/compass', '', 'How the Compass works →'));
     head.append(you); box.append(head);
     if (r.ours) { box.append(el('p', 'cp-none', 'Our own games are measured by the same rules once they are playable, and their readings are checked by someone outside the studio.')); return }
@@ -377,27 +378,27 @@
       if (!d) { wait.textContent = 'No reading for this game yet: it is in progress.'; return }
       wait.remove();
       // Nero signed off the readings on 7 Dec 2026: no "draft" line; the method's version is on /compass only
-      const stamp = el('p', 'cp-stamp', 'Read on ' + (d.version ? 'version ' + d.version : 'the current version') + ' · ' + month(d.asOf) + (d.draft ? ' · draft: Nero reviews it before it counts' : d.signed ? ' · checked by Nero, ' + day(d.signed) : ''));
+      const stamp = el('p', 'cp-stamp', 'Read on ' + (d.version ? 'version ' + d.version : 'the current version') + ' · ' + month(d.asOf) + (d.draft ? ' · draft: checked before it counts' : d.signed ? ' · checked, ' + day(d.signed) : ''));
       box.append(stamp);
       if (d.ended) box.append(el('p', 'cp-ended', d.ended));
       if (d.provisional) box.append(el('p', 'cp-ended cp-prov', 'Provisional: ' + d.provisional));
       const grid = el('div', 'cp-grid');
       // Fun
-      const fun = el('section', 'cp-card cp-funbox'); fun.append(el('h3', '', 'Fun'), el('p', 'cp-what', 'How much fun it is, out of 10: Nero\'s own score once he signs it, until then our estimate from critics, players and the stores.'));
+      const fun = el('section', 'cp-card cp-funbox'); fun.append(el('h3', '', 'Fun'), el('p', 'cp-what', 'How much fun it is, out of 10: our own score once we sign it, until then our estimate from critics, players and the stores.'));
       if (d.fun && d.fun.stars) {
-        fun.append(scoreMark(d.fun.stars * 2, true), el('small', 'cp-sub', 'Nero\'s score'));
+        fun.append(scoreMark(d.fun.stars * 2, true), el('small', 'cp-sub', 'Our score'));
         if (d.fun.hours || d.fun.date) fun.append(el('small', 'cp-sub', [d.fun.hours ? d.fun.hours + ' hours played' : '', d.fun.date ? month(d.fun.date) : ''].filter(Boolean).join(' · ')));
         if (d.fun.note) fun.append(el('p', '', d.fun.note));
       } else if (d.reception) {
         const rc = d.reception, sc = rc.score != null ? rc.score : rc.stars * 2, n = rc.items.length;
-        fun.append(scoreMark(sc, true, n === 1), el('p', '', 'Until Nero rates it himself, this is our estimate from ' + (n === 1 ? 'one source only (' + rc.items[0].src + '), so it is the weakest kind: low confidence' : n + ' sources') +
+        fun.append(scoreMark(sc, true, n === 1), el('p', '', 'Until we rate it ourselves, this is our estimate from ' + (n === 1 ? 'one source only (' + rc.items[0].src + '), so it is the weakest kind: low confidence' : n + ' sources') +
           ': every score put on 0 to 100, critics and players as equal halves, read by hand in ' + month(rc.asOf.slice(0, 7) + '-01') + '. It is not any site\'s own score.'));
         const ul = el('ul', 'cp-plist cp-rec');
         // each source line: the platform note with its ratings count where the data has one (never invented), and the date read
         const read = rc.asOf ? 'read ' + (rc.asOf.length >= 10 ? day(rc.asOf) : month(rc.asOf + '-01')) : '';
         rc.items.forEach(i => { const li = el('li'), l = a(i.url, '', i.src + ' · ' + i.what); l.target = '_blank'; l.rel = 'noopener'; li.append(l, el('b', '', i.text)); const sm = [i.note, read].filter(Boolean).join(' · '); if (sm) li.append(el('small', '', sm)); ul.append(li) });
         fun.append(ul);
-      } else fun.append(el('p', 'cp-none', 'Not rated yet: there aren\'t enough reviews from critics, players or the stores to read, and Nero hasn\'t signed his score.'));
+      } else fun.append(el('p', 'cp-none', 'Not rated yet: there aren\'t enough reviews from critics, players or the stores to read, and we haven\'t signed our score.'));
       // Price
       const pr = el('section', 'cp-card cp-pricebox'); pr.append(el('h3', '', 'Price'));
       const tg = el('p', 'cp-tag big'); tg.append(el('i', 'cp-hole'), el('b', '', d.price.fig || d.price.big), el('small', '', d.price.unit || '')); pr.append(tg);
@@ -487,7 +488,7 @@
       // how it was made
       const how = el('section', 'cp-card cp-how');
       how.append(el('h3', '', 'How this reading was made'));
-      how.append(el('p', '', 'Claude, the studio\'s AI, gathered the public facts and ran the published maths; Nero reviews every reading before it counts. Each measure says where it comes from: measured by us, from the publisher, worked out from the publisher\'s numbers, reported by press or players, or our estimate. Estimates carry a range, and the range is in the Freedom band above.'));
+      how.append(el('p', '', 'Claude, the studio\'s AI, gathered the public facts and ran the published maths; the studio reviews every reading before it counts. Each measure says where it comes from: measured by us, from the publisher, worked out from the publisher\'s numbers, reported by press or players, or our estimate. Estimates carry a range, and the range is in the Freedom band above.'));
       how.append(el('p', '', 'No studio can pay to change a reading. Studios and readers can send us facts; we correct mistakes in the open, with a dated note.'));
       if (d.sources && d.sources.length) {
         const sd = el('details', 'gm-sources'); sd.append(el('summary', '', 'Sources (' + d.sources.length + ')'));
@@ -535,13 +536,13 @@
   }
   function drawSolo(G, NG) {
     document.title = pageTitle('Single-player games');
-    window.WIX && WIX.seo('/games/single-player', 'Single-player games TZERØ has written about, bought once: Fun, Freedom, price and the hours each one asks of you.');
+    window.WIX && WIX.seo('/games/single-player', 'Single-player games Artache has written about, bought once: Fun, Freedom, price and the hours each one asks of you.');
     const top = document.querySelector('.gm-intro'); if (top) top.hidden = true;
     const wrap = el('div', 'gm-solo');
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
-    crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', 'Single-player'));
+    crumbs.append(a('/', '', 'Artache'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', 'Single-player'));
     const rooms = Object.values(G.rooms).filter(r => r.solo).sort(byOrder);
-    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (Nero\'s own score, or our estimate from critics, players and the stores until he rates it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more). No Freedom reading: a game you buy once leaves you free by design.');
+    const lg = el('p', 'cp-legend'); lg.append(el('b', '', 'On each card: '), 'Fun out of 10 (our own score, or our estimate from critics, players and the stores until we rate it) · Price is the whole game, DLC included · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more). No Freedom reading: a game you buy once leaves you free by design.');
     const sec = genreSection(SOLO, rooms, NG), h2 = sec.querySelector('.gm-ght h2'); h2.replaceWith(el('h1', '', h2.textContent)); // the page's own title
     sec.querySelectorAll('h3.gm-title').forEach(h => { const n = el('h2', 'gm-title', h.textContent); h.replaceWith(n) }); // one level under the page title
     wrap.append(crumbs, sec, lg);
@@ -552,7 +553,7 @@
   }
 
   function drawIndex(G, NG, missing) {
-    document.title = 'Games | TZERØ';
+    document.title = 'Games | Artache';
     window.WIX && WIX.seo('/games');
     // The heading is in games.html (so it can be edited in /admin/pages); the genre chips join it here
     const head = document.getElementById('gm-head');
@@ -574,7 +575,7 @@
     const krow = el('div', 'cp-key-row');
     const item = (obj, title, text) => { const d = el('div', 'cp-key-i'); const t = el('div'); t.append(el('b', '', title), el('p', '', text)); d.append(obj, t); krow.append(d) };
     const fs = el('div', 'cp-key-scores'); [3.5, 5.2, 7.5, 8.8].forEach(v => fs.append(scoreMark(v))); fs.append(scoreMark(7.9, false, true));
-    item(fs, 'Fun, out of 10', 'One number with one decimal, red under 4, yellow 4 to 5.9, blue 6 to 7.9, green from 8. Nero\'s own score once he signs it; until then, our estimate from critics, players and the stores, and the card says how many sources it rests on. A number from one source only is the weakest kind: it is shown hollow and marked "one source". Sources on each game\'s page.');
+    item(fs, 'Fun, out of 10', 'One number with one decimal, red under 4, yellow 4 to 5.9, blue 6 to 7.9, green from 8. our own score once we sign it; until then, our estimate from critics, players and the stores, and the card says how many sources it rests on. A number from one source only is the weakest kind: it is shown hollow and marked "one source". Sources on each game\'s page.');
     const sl = el('div', 'cp-key-seals'); [85, 70, 50, 25].forEach(v => sl.append(seal(v)));
     item(sl, 'Freedom, 0 to 100', 'How much room a game leaves your money, time and attention. The gauge fills from 0 on the left to 100 on the right, and the big number is the reading, in the same four colours: red under 40, yellow 40 to 59, blue 60 to 79, green from 80. Its likely range is in each game\'s Analysis.');
     const tg = el('span', 'cp-tag'); tg.append(el('i', 'cp-hole'), el('b', '', '€179'));
@@ -597,7 +598,7 @@
     const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => (y.key === 'starchasers') - (x.key === 'starchasers') || byOrder(x, y));
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, from the studio that publishes TZERØ: the places we\'re building.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, from the studio that publishes Artache: the places we\'re building.'));
       const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', Math.min(ours.length, 5));
       ours.forEach(r => grid.append(card(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true)));
       s.append(h, grid); parts.push(s);
@@ -719,14 +720,14 @@
   }
   function drawRoom(G, r, ng, post, N) {
     document.title = pageTitle(r.name);
-    window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
+    window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on Artache: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
     const gmTop = document.querySelector('.gm-intro'); if (gmTop) gmTop.hidden = true;
     const posts = r.posts.map(post);
     const g = G.genres.find(x => x.key === r.genre);
     const wrap = el('div', 'gm-room' + (r.ours ? ' ours' : '')); wrap.style.setProperty('--acc', r.accent || 'var(--red)');
     if (g && g.color) wrap.style.setProperty('--gc', g.color);
     const crumbs = el('nav', 'crumbs'); crumbs.setAttribute('aria-label', 'Breadcrumb');
-    crumbs.append(a('/', '', 'TZERØ'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', r.name));
+    crumbs.append(a('/', '', 'Artache'), el('span', '', '/'), a('/games', '', 'Games'), el('span', '', '/'), el('span', '', r.name));
     const head = el('div', 'gm-roomhead');
     const info = el('div', 'gm-info');
     const top = el('div', 'gm-top');
@@ -749,7 +750,8 @@
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
       // the postcard first, the travel papers (the Compass) beside it (Nero, 12 Dec 2026: "I want to travel!")
-      if (ng.note) { const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); side.append(n) }
+      if (false && ng.note) { // 15 Dec 2026: the first-person "Then and now" notes are hidden
+ const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); side.append(n) }
       // under Nero's lesson learned, what inspires us in the studio that makes it (Nero, 12 Dec 2026: "lesson learned first, then studios like HoYoverse under")
       const stop = ATL && (ATL.studios || []).find(x => (x.games || []).includes(r.key));
       if (stop) {
@@ -772,7 +774,7 @@
         if (r.rel && r.rel.length) what.push(r.rel.length === 1 ? 'an article where it comes up' : 'the articles where it comes up');
         what.push('the full Compass reading');
         e.append(el('h2', '', 'No article of its own yet'));
-        const tx = el('p'); tx.append(r.status === 'upcoming' ? r.name + ' isn\'t out yet. ' : 'Nero hasn\'t written a piece on ' + r.name + ' yet. ', 'Until then this room holds ' + (what.length > 1 ? what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] : what[0]) + '.');
+        const tx = el('p'); tx.append(r.status === 'upcoming' ? r.name + ' isn\'t out yet. ' : 'We haven\'t written a piece on ' + r.name + ' yet. ', 'Until then this room holds ' + (what.length > 1 ? what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] : what[0]) + '.');
         e.append(tx);
         const go = el('p', 'gm-empty-go'); if (r.yt && r.yt.videos.length) go.append(a('#channel', '', 'Videos ↓'), ' · '); if (r.rel && r.rel.length) go.append(a('#related', '', 'In other articles ↓'), ' · '); go.append(a('#analysis', '', 'The analysis ↓')); e.append(go);
         // two ways back (7 Dec 2026): the channel, where the room has Nero's videos, and the letter when the first piece lands

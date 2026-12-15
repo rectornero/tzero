@@ -40,7 +40,7 @@ window.TZW = (() => {
     if (!post.own && (post.categoryIds || []).includes(ARCHIVE_CAT)) return 'archive';
     return '';
   }
-  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'TZERØ', code: 'TZ0', genre: '', tagline: '' };
+  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'Artache', code: 'TZ0', genre: '', tagline: '' };
 
   // Games from other studios (Nero, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
   // page; its colour; its name on the strip), not the Archive. The Archive look stays for old studio notes and
@@ -105,7 +105,7 @@ window.TZW = (() => {
     const A = info(to), F = info(from);
     const pass = el('div', 'pass');
     const top = el('div', 'pass-top');
-    top.append(el('span', '', 'TZERØ · travel log'), el('span', '', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })));
+    top.append(el('span', '', 'Artache · travel log'), el('span', '', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })));
     const route = el('div', 'pass-route');
     const a = el('div', 'pass-end'); a.append(el('small', '', 'from'), el('b', '', F.code), el('span', '', F.name));
     const b = el('div', 'pass-end'); b.append(el('small', '', 'to'), el('b', '', A.code), el('span', '', A.name));

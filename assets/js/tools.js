@@ -34,7 +34,7 @@
 
   /* ---------- bookmarks and continue reading ---------- */
   const marks = () => ls.get('tz-marks', []);
-  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, '').replace(/\.html$/, ''), title: document.title.replace(/ · TZERØ$/, ''), world: root.dataset.world || '' });
+  const here = () => ({ slug: location.pathname.replace(/^\/(post|p)\//, '').replace(/\.html$/, ''), title: document.title.replace(/ · Artache$/, ''), world: root.dataset.world || '' });
   function toggleMark() {
     const h = here(), m = marks(), i = m.findIndex(x => x.slug === h.slug);
     if (i >= 0) m.splice(i, 1); else m.unshift({ ...h, at: Date.now() });
@@ -149,10 +149,9 @@
   /* ---------- the search palette ---------- */
   let index = null, pal = null, palFrom = null;
   const PAGES = [
-    ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
-    ['Atlas of inspirations', '/atlas', 'The studios we learn from, and our Hourizon with each'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
-    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'], ['Channel', '/channel', 'Nero on YouTube: the games now, and then'],
+    ['Atlas of inspirations', '/atlas', 'The studios we learn from, and our Hourizon with each'], ['Artache Creative Studio', '/studio', 'Who we are and what we make'],
+    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'],
   ];
   function load() {
     if (index) return index;
@@ -180,7 +179,7 @@
   function actions() {
     const a = [];
     const r = ls.get('tz-resume'); if (r) a.push({ kind: 'Continue', title: r.title, sub: Math.round(r.p * 100) + '% read' + (r.world ? ' · ' + WNAME(r.world) : ''), go: () => { location.href = '/post/' + r.slug + '#resume' } });
-    marks().slice(0, 6).forEach(m => a.push({ kind: 'Bookmark', title: m.title, sub: m.world ? WNAME(m.world) : 'TZERØ', go: () => { location.href = '/post/' + m.slug } }));
+    marks().slice(0, 6).forEach(m => a.push({ kind: 'Bookmark', title: m.title, sub: m.world ? WNAME(m.world) : 'Artache', go: () => { location.href = '/post/' + m.slug } }));
     return a;
   }
   function commands() {
@@ -201,7 +200,7 @@
     // where focus goes back to on Escape (review fix 14, 7 Dec 2026): the button that opened it, else the header's search button
     const a0 = document.activeElement; palFrom = a0 && a0.tagName === 'BUTTON' ? a0 : null;
     pal = el('div', 'pal-wrap');
-    const box = el('div', 'pal'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Search TZERØ');
+    const box = el('div', 'pal'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Search Artache');
     const top = el('div', 'pal-top');
     const input = el('input', 'pal-in'); input.type = 'search'; input.placeholder = 'Search articles, worlds, pages and tools…'; input.setAttribute('aria-label', 'Search'); input.autocomplete = 'off';
     const hint = el('kbd', 'pal-esc', 'esc');

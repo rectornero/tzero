@@ -5,7 +5,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   const slug = decodeURIComponent(location.pathname.replace(/^\/people\/?/, '').replace(/\/$/, ''));
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
-  const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here with Nero, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
+  const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
   const NERO_PIC = '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp';
   const avatarOf = p => {
@@ -33,13 +33,13 @@
   Promise.all([fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })), Promise.resolve(window.TZSITE).catch(() => null)]).then(async ([{ people }, site]) => {
     const list = people || [];
     // Nero shows up even before his first sign-in to the editor creates his profile
-    if (!list.some(x => x.role === 'Founder')) list.unshift({ slug: 'nero', name: 'Nero', role: 'Founder', avatar: NERO_PIC, bio: '', links: [] });
-    const all = list.map(withFallback).concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
+    // Nero, 15 Dec 2026: the founder's profile is no longer shown (no persona on the site)
+    const all = list.filter(x => x.slug !== 'nero' && x.role !== 'Founder').concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
     if (!slug) {
-      document.title = 'People · TZERØ';
+      document.title = 'People · Artache';
       window.WIX && WIX.seo && WIX.seo('/people');
       const head = el('div', 'pp-head');
-      head.append(el('span', 'tag', 'The crew'), el('h1', '', 'The people behind TZERØ'), el('p', 'post-dek', 'Who writes here, and what they make. With AI. For People.'));
+      head.append(el('span', 'tag', 'The crew'), el('h1', '', 'The people behind Artache'), el('p', 'post-dek', 'Who writes here, and what they make. With AI. For People.'));
       const grid = el('div', 'pp-grid');
       all.forEach(p => {
         const a = el('a', 'pp-card tilt'); a.href = '/people/' + encodeURIComponent(p.slug);
@@ -51,8 +51,8 @@
       return;
     }
     const p = all.find(x => x.slug === slug);
-    if (!p) { noindex(); document.title = 'Not here · TZERØ'; root.replaceChildren(el('p', 'post-status', 'Nobody here by that name.')); done(); return }
-    document.title = p.name + ' · TZERØ';
+    if (!p) { noindex(); document.title = 'Not here · Artache'; root.replaceChildren(el('p', 'post-status', 'Nobody here by that name.')); done(); return }
+    document.title = p.name + ' · Artache';
     window.WIX && WIX.seo && WIX.seo('/people/' + encodeURIComponent(p.slug), p.bio);
     const card = el('div', 'pp-profile');
     const info = el('div');

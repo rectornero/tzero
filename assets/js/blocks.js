@@ -281,7 +281,7 @@ window.TZBLOCKS = (() => {
     note.placeholder = str(d.placeholder, 140) || 'Tell us why, or add your own idea (optional)';
     note.setAttribute('aria-label', note.placeholder);
     const trap = el('input', 'ask-trap'); trap.name = 'website'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true');
-    const foot = el('div', 'ask-foot'), send = el('button', 'ask-send', str(d.button, 40) || 'Send to TZERØ'), msg = el('small', 'ask-msg');
+    const foot = el('div', 'ask-foot'), send = el('button', 'ask-send', str(d.button, 40) || 'Send to Artache'), msg = el('small', 'ask-msg');
     send.type = 'submit';
     foot.append(send, msg);
     if (!post) msg.textContent = 'Preview: Send works on the published article.';

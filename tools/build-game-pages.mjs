@@ -16,7 +16,7 @@ const DIR = path.join(ROOT, 'games');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 // the same rules as games.js (pageTitle) and wix.js (seo: the description clipped at 160 characters)
-const pageTitle = n => (n + ' | Games | TZERØ').length <= 60 ? n + ' | Games | TZERØ' : n + ' | TZERØ';
+const pageTitle = n => (n + ' | Games | Artache').length <= 60 ? n + ' | Games | Artache' : n + ' | Artache';
 const clip = d => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d };
 const roomDesc = r => clip([r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
 

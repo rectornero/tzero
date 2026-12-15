@@ -315,7 +315,7 @@
     else if (days >= 30) line = 'Oh! You\'re back! The journal waited. Nothing here expires. Studio rule. I made it. I didn\'t make it.';
     else if (days >= 7) line = 'Welcome back! It\'s been ' + days + ' days. Not that I count. I count. No rush, though. There\'s no clock here.';
     else if (days >= 1) line = ['Save file loaded. Hi again!', 'Oh. You\'re back. I wasn\'t waiting. I was coiling. Near the door.', 'Welcome back. I dusted the departures board. With my face.'][S.visits % 3];
-    else line = ['Back already? I like you. Don\'t make it weird.', 'Twice in one day. You must really like my site. Nero\'s site. Our site.'][S.visits % 2];
+    else line = ['Back already? I like you. Don\'t make it weird.', 'Twice in one day. You must really like my site. The studio\'s site. Our site.'][S.visits % 2];
     setTimeout(() => say(line, 3), 2600);
 
     const t = el('div', 'stk-toast'); t.setAttribute('role', 'status');

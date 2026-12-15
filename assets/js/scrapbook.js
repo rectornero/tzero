@@ -8,7 +8,7 @@
     const say = t => TZ.speak && TZ.speak(t, 3);
     if (TZ.addLines) {
       TZ.addLines('scrapbook', ['My scrapbook. I curated it. With my face.', 'Every sticker is earned. Reading, looking around, bothering me. The hints are honest. I checked.', 'No timers in here. Take a year. Take ten. The stickers will wait.', 'Stuck for good. Real stickers don\'t move. Neither do I. Unless you let me out.', 'Empty slots aren\'t sad. They\'re suspense.', 'I lick every sticker before I hide it. Kidding. I don\'t have a mouth.']);
-      TZ.addLines('rules', ['House rules. I wrote them. Nero wrote them. The studio wrote them. Good rules.', 'No dailies. No streaks. If a game guilt-trips you, tell me. I\'ll have words with it.', 'Rewards from play. Not from clocks. Clocks are for walls.', 'Nothing expires here. Except my patience. Kidding. It\'s infinite. Mostly.']);
+      TZ.addLines('rules', ['House rules. I wrote them. The studio wrote them. Good rules.', 'No dailies. No streaks. If a game guilt-trips you, tell me. I\'ll have words with it.', 'Rewards from play. Not from clocks. Clocks are for walls.', 'Nothing expires here. Except my patience. Kidding. It\'s infinite. Mostly.']);
       TZ.addLines('savefile', ['Your save file. It lives in your browser. I live in the HTML. We\'re neighbours.', 'Nothing in here leaves your computer. I checked. I sniffed the network tab.', 'Delete it if you want. I\'ll pretend I don\'t know you. I\'ll remember. Emotionally.', 'A save code! Like the old games. Write it on a sticky note. Lose it. Classic.']);
       TZ.addLines('sticker', ['That one\'s mine. They\'re all mine. You\'re borrowing them.', 'Don\'t peel it. It\'s stuck for life. Like me to this site.', 'Earned. Not found. Earned. Big difference.']);
     }
@@ -113,7 +113,7 @@
     document.getElementById('load').onclick = () => {
       if (!code.value.trim()) { msg.textContent = 'Paste a save code in the box first.'; return }
       if (SV.importCode(code.value)) { msg.textContent = 'Save loaded!'; say('A save code! Welcome back, whoever you are. You look familiar.'); setTimeout(() => location.reload(), 1400) }
-      else msg.textContent = 'That code doesn\'t look like a TZERØ save. It should start with TZ1-.';
+      else msg.textContent = 'That code doesn\'t look like a Artache save. It should start with TZ1-.';
     };
     // two clicks to delete, no pop-up dialogs
     const wipe = document.getElementById('wipe'), wmsg = document.getElementById('wipe-msg');

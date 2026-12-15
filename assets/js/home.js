@@ -234,7 +234,10 @@
   const fill = posts => { list = posts.slice(); draw(); pinPick() };
   const fallback = () => index().then(idx => {
     // the nightly build didn't answer: the newest articles from the site's own index
-    const l = idx.filter(r => r.w !== 'archive').sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 8)
+    const newest = rs => rs.slice().sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 8);
+    // 15 Dec 2026: the newer articles are hidden for review, so the stripe falls back to the newest of the archive
+    let l = newest(idx.filter(r => r.w !== 'archive')); if (!l.length) l = newest(idx);
+    l = l
       .map(r => ({ slug: r.s, title: r.t, c: r.c, d: r.d, world: r.w || undefined }));
     if (!l.length) { if (rows) { const a = el('a', 'tk-item', 'The newest articles are on the journal'); a.href = '/posts'; rows.replaceChildren(a); rows.removeAttribute('aria-busy') } if (still) still.remove(); return }
     fill(l);
