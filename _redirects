@@ -3,7 +3,6 @@
 # (A ':slug.html' placeholder made Cloudflare drop every rule after it on 7 Dec: keep placeholders whole segments.)
 # Posts and listings render here (same paths as the Wix blog); the studio and Ache have their own pages.
 # Hidden 15 Dec 2026 (Nero: no channel, no Nero persona, no overcoming-gacha framing). Files in hidden/, list in tools/hidden.json.
-/hidden/*  /  302
 /youtube  /  302
 /people/nero  /people  302
 /channel  /  302
@@ -335,6 +334,8 @@
 /p/zhu-yuan-last-minute-impressions-zenless-zone-zero  /posts  302
 /post/pok%C3%A9mon-violet-blind-run  /posts  302
 /p/pok%C3%A9mon-violet-blind-run  /posts  302
+# Cloudflare treats static rules placed after any splat rule as dynamic (100 at most): keep the hidden list above this line
+/hidden/*  /  302
 /post/*                  /post.html     200
 /p/*                     /post.html     200
 /games                   /games.html    200
