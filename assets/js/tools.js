@@ -151,7 +151,7 @@
   const PAGES = [
     ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
     ['Atlas of inspirations', '/atlas', 'The studios we learn from, and our Hourizon with each'], ['Artache Creative Studio', '/studio', 'Who we are and what we make'],
-    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'],
+    ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"],
   ];
   function load() {
     if (index) return index;
