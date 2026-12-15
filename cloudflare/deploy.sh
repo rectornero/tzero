@@ -47,3 +47,20 @@ fi
 publish
 # Check the new deployment from outside (pages, all frozen articles, redirects, headers, API)
 node cloudflare/check.mjs "$(grep -oE 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' /tmp/deploy.log | head -1)" || true
+
+# The Artache address (Nero, 15 Dec 2026): main also goes to a second Pages project, "artache" (artache.pages.dev, or
+# artache-<suffix>.pages.dev if Cloudflare gives the name a suffix). Same files, same database and secrets. Sign-in to
+# /admin stays on tzero.live (the GitHub app knows only that address). A failure here never fails the main release.
+if [ "$B" = main ] && [ "${1:-deploy}" = deploy ]; then (
+  set +e
+  P=artache
+  $W pages project create "$P" --production-branch main >/dev/null 2>&1
+  sed -i 's/^name = "tzero"/name = "artache"/' wrangler.toml
+  secret TZ_CLAUDE_KEY "${TZ_CLAUDE_KEY:-}"
+  secret TZ_GITHUB_CLIENT_ID "${TZ_GITHUB_CLIENT_ID:-Iv23liAKITdgwIHpJ1L8}"
+  secret TZ_GITHUB_CLIENT_SECRET "${TZ_GITHUB_CLIENT_SECRET:-}"
+  secret TZ_SESSION_SECRET "${TZ_SESSION_SECRET:-}"
+  $W pages deploy . --project-name "$P" --branch main --commit-dirty=true | tee /tmp/deploy-artache.log
+  sed -i 's/^name = "artache"/name = "tzero"/' wrangler.toml
+  echo "Artache address: $($W pages project list 2>/dev/null | grep -o 'artache[a-z0-9-]*\.pages\.dev' | head -1)"
+) || true; fi
