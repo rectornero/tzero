@@ -343,3 +343,28 @@ dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 .signed .blank{height:30px}
 .book .page.inside{justify-content:flex-start;padding-top:120px}
 @media (max-width:640px){.book .page:not(.cover){font-size:19px;padding-top:60px;padding-left:30px;padding-right:16px}.book .page:not(.cover) h2{font-size:30px}.book .guesses li>span{font-size:18px}}
+
+/* the gift tag: it drops from above onto the heart, swings on its string, then settles; "from" is printed, the line is yours */
+.gift{position:absolute;z-index:40;width:220px;transform-origin:8px 0;animation:tagdrop .9s cubic-bezier(.3,.6,.4,1) both;pointer-events:auto}
+@keyframes tagdrop{0%{transform:translateY(-110vh) rotate(-14deg)}55%{transform:translateY(6px) rotate(7deg)}72%{transform:translateY(-2px) rotate(-4deg)}86%{transform:translateY(0) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.gift .string{position:absolute;left:-6px;top:-22px;width:40px;height:30px;overflow:visible}
+.gift.left .string{left:auto;right:-6px;transform:scaleX(-1)}
+.gift .string path{fill:none;stroke:#c9a27e;stroke-width:1.4;stroke-linecap:round}
+.gift .tag-card{position:relative;display:flex;align-items:baseline;gap:8px;padding:10px 16px 12px 30px;background:#efdcb8;
+  clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);filter:drop-shadow(0 4px 4px rgba(56,50,90,.25));
+  background-image:radial-gradient(circle at 14px 50%,transparent 4px,rgba(201,162,126,.9) 4px 5.4px,transparent 5.5px)}
+.gift .from{font:600 11px/1 Geist,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d6a4f}
+.gift input,.gift .wrote{flex:1;min-width:0;padding:0 4px;border:0;border-bottom:2px dotted #9c8768;background:transparent;font:500 24px/1.2 "Caveat",cursive;color:#4c4b6d;outline:none}
+.gift.fly{animation:tagfly .7s ease-in both}
+.gift.lift{animation:taglift .4s ease-in both}
+@keyframes taglift{to{transform:translateY(-60px) rotate(8deg);opacity:0}}
+@keyframes tagfly{to{transform:translate(-40vw,-30vh) rotate(-24deg) scale(.5);opacity:0}}
+/* names on the inside cover: each in its writer's own hand, on the rules */
+.signed li.theirs{font-family:"Caveat",cursive!important;font-size:28px!important;align-self:flex-start}
+.signed li.just{clip-path:inset(-6px 100% -6px 0)}
+.signed li.just.write{animation:writeon var(--dur,1.4s) linear forwards}
+@keyframes writeon{to{clip-path:inset(-6px 0 -6px 0)}}
+.book.held{cursor:progress}
+@media (prefers-reduced-motion:reduce){.gift,.gift.fly,.gift.lift{animation:none}.signed li.just{clip-path:none}}
+
+.hand{z-index:45}

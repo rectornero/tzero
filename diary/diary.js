@@ -242,7 +242,7 @@
     if (!inside) return;
     const list = inside.querySelector('.signed'); list.textContent = '';
     list.appendChild(el('li', 'mist', 'Mist'));
-    names.forEach(n => list.appendChild(el('li', '', n)));
+    names.forEach(n => { const li = list.appendChild(el('li', 'theirs', n)); if (fresh && n === me.name) li.classList.add('just'); });
     const blank = list.appendChild(el('li', 'blank'));
     if (me && !me.named) {
       const f = blank.appendChild(el('form', 'sign')); const inp = f.appendChild(el('input'));
@@ -269,22 +269,72 @@
     drawInside(names());
   }
 
-  // asking for a name without words: the pencil's blank tape faces you, and you write on it
-  function nameOnTape() {
+  // asking for a name without words: a gift tag hangs on what you were about to give, "from" printed on it, a blank line, the pencil on it.
+  // Write your name: the tag goes to the inside cover (the diary turns there by itself and back), and from then on your marks carry it.
+  let fresh = null, tagNow = null;
+  function nameOnTag(page, m) {
+    if (tagNow) tagNow.lift();   // only one tag at a time: a new try drops it again where you are
     return new Promise(res => {
-      const f = bookEl.appendChild(el('form', 'tape-in')); const inp = f.appendChild(el('input'));
-      inp.maxLength = 20; inp.setAttribute('aria-label', 'Your name'); penEls[pen].classList.add('turned'); inp.focus();
-      let fin = false; const done = async ok => { if (fin) return; fin = true; f.remove(); penEls[pen].classList.remove('turned'); res(ok && inp.value.trim() ? await signName(inp.value) : false); };
-      f.addEventListener('submit', ev => { ev.preventDefault(); done(true); });
-      inp.addEventListener('blur', () => done(true)); inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') done(false); });
+      const br = bookEl.getBoundingClientRect(), pr = page.getBoundingClientRect(), hr = hand.getBoundingClientRect();
+      const cx = m.type === 'heart' ? pr.left + m.x / 100 * pr.width : hr.left, cy = m.type === 'heart' ? pr.top + m.y / 100 * pr.height : hr.top;
+      const tag = bookEl.appendChild(el('div', 'gift'));
+      const left = cx + 230 > innerWidth - 8;
+      tag.classList.toggle('left', left);
+      tag.style.left = (cx - br.left + (left ? -224 : 4)) + 'px'; tag.style.top = (cy - br.top + 14) + 'px';
+      tag.innerHTML = '<svg class="string" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 2 C10 18 24 8 36 26"/></svg>';
+      const f = tag.appendChild(el('form', 'tag-card'));
+      f.appendChild(el('span', 'from', 'from'));
+      const inp = f.appendChild(el('input')); inp.maxLength = 20; inp.autocomplete = 'nickname'; inp.setAttribute('aria-label', 'From (your name)');
+      requestAnimationFrame(() => { inp.focus({ preventScroll: true }); setTimeout(() => { const r = inp.getBoundingClientRect(); handAt(r.left + 6, r.bottom - 4); }, still ? 0 : 900); });
+      let fin = false;
+      const me2 = { lift: () => { if (fin) return; fin = true; tagNow = null; tag.classList.add('lift'); setTimeout(() => tag.remove(), still ? 0 : 400); res(false); } };
+      tagNow = me2;
+      const done = async () => {
+        if (fin) return;
+        const v = inp.value.trim(); if (!v) return;
+        fin = true; tagNow = null; fresh = v;
+        if (!(await signName(v))) { tag.remove(); return res(false); }
+        inp.replaceWith(el('span', 'wrote', me.name)); tag.classList.add('fly');
+        setTimeout(() => tag.remove(), still ? 0 : 700);
+        res(true);
+      };
+      f.addEventListener('submit', ev => { ev.preventDefault(); done(); });
+      inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') me2.lift(); });
     });
   }
+  // after the first signature: the diary turns to the inside cover by itself, the pencil writes your name there,
+  // then it turns back and lets you go (nothing answers touches meanwhile)
+  function visitInside() {
+    const li = inside && inside.querySelector('.signed .just');
+    if (!li) return;
+    if (still) { li.classList.remove('just'); return; }
+    const back = cur, to = pages.indexOf(inside);
+    bookEl.inert = true; bookEl.classList.add('held');
+    const free = () => { bookEl.inert = false; bookEl.classList.remove('held'); };
+    setTimeout(() => {
+      _show(to, false);
+      setTimeout(() => {
+        const dur = 500 + li.textContent.length * 160;
+        li.style.setProperty('--dur', dur + 'ms'); li.classList.add('write');
+        const t0 = performance.now();
+        const step = now => {
+          const k = Math.min(1, (now - t0) / dur), r = li.getBoundingClientRect(), w = Math.min(r.width, li.textContent.length * 13 + 8);
+          handAt(r.left + 4 + (w - 8) * k, r.bottom - 8 - Math.sin(k * 40) * 3);
+          if (k < 1) return requestAnimationFrame(step);
+          setTimeout(() => { disarm(); li.classList.remove('just', 'write'); _show(back, false); setTimeout(free, 900); }, 600);
+        };
+        requestAnimationFrame(step);
+      }, 900);
+    }, 1200);
+  }
   async function ink(page, m, animate = true) {
-    if (!me.named && !(await nameOnTape())) return disarm();
+    let first = false;
+    if (!me.named) { if (!(await nameOnTag(page, m))) return disarm(); first = true; }
     const r = await fetch('/api/marks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...m, page: keyOf(page) }) }).catch(() => null);
     disarm();
     if (!r || !r.ok) return;
     const saved = await r.json(); allMarks.push(saved); drawMark(page, saved, animate);
+    if (first) visitInside();
   }
 
   holder.addEventListener('click', e => {
