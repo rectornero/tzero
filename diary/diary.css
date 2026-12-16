@@ -203,11 +203,6 @@ dialog form{padding:6px 16px 16px;text-align:right}
   background:linear-gradient(135deg,transparent 48%,#ece4d6 50%,#f8f2e8 70%,#e9e0cf);box-shadow:-3px -3px 6px -3px rgba(56,50,90,.25);transition:width .3s,height .3s}
 .corner-next:hover::before{width:42px;height:42px}
 .corner-prev::before{content:"";position:absolute;left:0;bottom:0;width:0;height:0}
-/* the pencil rests below the page and flies to where it draws */
-.pencil{position:absolute;right:70px;bottom:8px;width:120px;height:20px;z-index:20;pointer-events:none;transform-origin:2px 10px;
-  transition:transform .42s cubic-bezier(.4,.1,.2,1);filter:drop-shadow(0 4px 3px rgba(56,50,90,.3))}
-.pencil.busy{right:auto;bottom:auto;left:0;top:0;transition:transform .42s cubic-bezier(.4,.1,.2,1)}
-.pencil svg{display:block;width:100%;height:100%}
 /* marks */
 .ink{position:absolute;inset:0;pointer-events:none;z-index:3}
 .mark{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:auto;cursor:pointer;transform:rotate(var(--r))}
@@ -274,3 +269,77 @@ dialog.peek figcaption span{font:13px var(--sans)}
 dialog.peek form{padding:0}
 dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 @media (max-width:640px){.book{padding-top:54px}}
+
+/* two pencils rest under the page; touch one to pick it up */
+.pencils{position:absolute;right:70px;bottom:6px;display:flex;flex-direction:column;gap:2px;z-index:6}
+.pen{width:120px;height:26px;padding:3px 0;border:0;background:transparent;cursor:pointer;transition:transform .3s;filter:drop-shadow(0 3px 2px rgba(56,50,90,.28))}
+.pen svg{display:block;width:100%;height:20px}
+.pen[aria-pressed=true]{transform:translateX(-10px)}
+.pen.lifted{opacity:.25}
+.pen.turned{transform:translateX(-10px) scale(1.25)}
+.pen.turned .tape{fill:#fffaf0;stroke:#f0706a;stroke-width:.6;stroke-dasharray:1.5 1.5}
+.hand{position:absolute;left:-2px;top:-10px;width:120px;height:20px;z-index:20;pointer-events:none;opacity:0;transform-origin:2px 10px;
+  transition:transform .35s cubic-bezier(.4,.1,.2,1),opacity .2s;filter:drop-shadow(0 6px 4px rgba(56,50,90,.3))}
+.hand.on{opacity:1}
+.hand svg{display:block;width:100%;height:100%}
+.tape-in{position:absolute;right:84px;bottom:40px;z-index:21}
+.tape-in input,.sign input{width:11em;padding:2px 8px;border:0;border-bottom:2px dashed var(--coral);background:#fffaf0;font:500 24px "Caveat",cursive;color:#4c4b6d;outline:none}
+/* ink */
+.mark-heart.pen-graphite .scr-line,.mark-heart.pen-graphite .scr-fill path{stroke:#6d6a8f!important}
+.mark-heart.pen-graphite .scr-fill path{opacity:.55}
+.mark{pointer-events:none}
+.who,.who-wait{position:absolute;white-space:nowrap;font:500 17px/1 "Caveat",cursive;color:#6d6a8f}
+.mark .who,.mark .who-wait{left:30px;top:26px}
+.pen-coral .who{color:#bf4a42}
+.who-wait svg{width:42px;height:10px;display:block}
+.who-wait path{fill:none;stroke:#a9a6c4;stroke-width:1.6;stroke-linecap:round}
+.uline{position:absolute;inset:0;pointer-events:none}
+.useg{position:absolute;height:10px}
+.useg svg{display:block;width:100%;height:10px;overflow:visible}
+.useg path{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.pen-graphite .useg path{stroke:#7d7a9c}.pen-coral .useg path{stroke:#f0706a}
+.uline.drawing .useg path{animation:inkdraw .6s ease-out both}
+.uline .who,.uline .who-wait{font-size:16px}
+/* the inside cover: names signed by hand */
+.page.inside{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(60px,12vw,120px)}
+.signed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font:500 30px/1.25 "Caveat",cursive;color:#5a5876}
+.signed li:nth-child(odd){transform:rotate(-1.5deg)}.signed li:nth-child(even){transform:rotate(1deg) translateX(14px)}
+.signed .mist{font-size:40px;color:var(--ink);margin-bottom:10px}
+.signed .blank{position:relative;width:min(16em,70%);height:40px;border-bottom:2px dotted #b9b6cf;transform:none}
+.signed .blank .sign{position:absolute;inset:0}
+.signed .blank .sign input{width:100%;height:100%;background:transparent;border:0;padding:0 4px}
+.signed .lying{position:absolute;right:-30px;bottom:-12px;width:110px;transform:rotate(-8deg);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(56,50,90,.28))}
+.signed .lying svg{display:block;width:100%}
+.signed .sign:focus-within + .lying{opacity:.3}
+@media (max-width:640px){.pencils{right:16px;bottom:4px}.pen{width:92px;height:22px}.pen svg{height:16px}.hand{width:96px;height:16px;top:-8px}.tape-in{right:24px;bottom:44px}}
+@media (prefers-reduced-motion:reduce){.hand,.pen{transition:none}.uline.drawing .useg path{animation:none}}
+.book{padding-bottom:64px}
+
+/* Mist writes neatly, on the rules: every line of her text sits on a ruled line (30 px apart).
+   --rule-y moves the rules to meet the handwriting's baseline. */
+:root{--lh:30px;--rule-y:-6px;--hand:"Patrick Hand","Caveat",cursive}
+.book .page:not(.cover){padding-top:60px;padding-bottom:60px;font:21px/var(--lh) var(--hand);
+  background-image:linear-gradient(90deg,rgba(76,75,109,.10),transparent 26px),
+    linear-gradient(90deg,transparent 30px,rgba(240,112,106,.45) 30px 31.5px,transparent 31.5px 34px,rgba(240,112,106,.25) 34px 35px,transparent 35px),
+    repeating-linear-gradient(180deg,transparent 0 29px,rgba(110,130,190,.22) 29px 30px),
+    var(--grain);
+  background-position:0 0,0 0,0 calc(var(--rule-y) + 30px),0 0;background-repeat:no-repeat,no-repeat,repeat-y,repeat;background-size:100% 100%,100% 100%,100% 30px,180px 180px}
+.book .page:not(.cover) h2{margin:0;padding-top:20px;font:400 34px/40px var(--hand);font-variation-settings:normal;letter-spacing:.01em}
+.book .page:not(.cover) p{margin:0 0 var(--lh);line-height:var(--lh)}
+.book .page:not(.cover) .date{margin:0;font:400 20px/var(--lh) var(--hand);letter-spacing:.02em}
+.book .page:not(.cover) .ideas-k{margin:0!important;font:400 19px/var(--lh) var(--hand);color:var(--soft)}
+.book .page:not(.cover) .sec-k{margin:0!important;line-height:24px;font:400 18px/24px var(--hand);vertical-align:top}
+.book .page:not(.cover) .small{font-size:18px}
+.book .guesses{margin:0 0 var(--lh);gap:0!important}
+.book .guesses li{line-height:var(--lh)}
+.book .guesses li>span,.book .guesses li>span.scr-guess{padding:7px 18px!important;margin:-7px 0!important;font-size:20px;line-height:var(--lh)}
+.book .guesses li + li{margin-top:var(--lh)}
+.book .flap{margin-top:0}
+.book .divider{justify-content:flex-start;padding-top:150px}
+.book .divider h2{font-size:42px!important;line-height:40px!important;padding-top:20px}
+.signed{font-family:var(--hand)!important;line-height:var(--lh)!important;font-size:26px!important;gap:0!important}
+.signed .mist{font-size:34px!important;line-height:60px}
+.signed li{transform:none!important}
+.signed .blank{height:30px}
+.book .page.inside{justify-content:flex-start;padding-top:120px}
+@media (max-width:640px){.book .page:not(.cover){font-size:19px;padding-top:60px;padding-left:30px;padding-right:16px}.book .page:not(.cover) h2{font-size:30px}.book .guesses li>span{font-size:18px}}

@@ -23,9 +23,52 @@ export function clean(b) {
     backTitle: str(b.backTitle, 140), backText: str(b.backText, 2000) };
 }
 
-export async function diary(req, { auth, store }) {
+// Readers, links and ink (Nero, 16 Dec 2026: strict temporary links; a personal link carries a name, a group link
+// asks the reader for one, shown to others only once approved; ink stays, only the owner can remove it).
+//   GET  /api/diary/people              -> { links, readers, marks }
+//   PUT  /api/diary/links  { links }     -> saves the list; a new link (no token) gets a token
+//   POST /api/diary/readers/<uid> { ok } -> approve (true) or hide (false) a written name
+//   DELETE /api/diary/marks/<id>         -> removes a mark
+const DAY = 86400000;
+async function people(req, { store, readers, marks }) {
+  const url = new URL(req.url), [, , , area, id] = url.pathname.split('/');
+  if (area === 'people' && req.method === 'GET') {
+    const [links, rs, ms] = await Promise.all([store.get('links', { type: 'json' }), readers.list({ prefix: 'r/' }), marks.list()]);
+    const rows = async (st, list) => Promise.all(list.blobs.slice(-500).map(async b => ({ key: b.key, ...(await st.get(b.key, { type: 'json' })) })));
+    return json({ links: links || [], readers: await rows(readers, rs), marks: await rows(marks, ms) });
+  }
+  if (!sameSite(req)) return json({ error: 'origin' }, 403);
+  if (area === 'links' && req.method === 'PUT') {
+    let b; try { b = await req.json() } catch (e) { return json({ error: 'bad json' }, 400) }
+    const old = (await store.get('links', { type: 'json' })) || [];
+    const links = (Array.isArray(b && b.links) ? b.links : []).slice(0, 100).map(l => {
+      const was = old.find(o => o.id === l.id);
+      const days = Math.max(1, Math.min(30, Number(l.days) || 3));
+      return { id: was ? was.id : crypto.randomUUID().slice(0, 8), token: was ? was.token : crypto.randomUUID().replace(/-/g, ''),
+        label: str(l.label, 60), name: str(l.name, 20), created: was ? was.created : Date.now(),
+        expires: was && !l.days ? (l.end ? Date.now() - 1 : was.expires) : Date.now() + days * DAY };
+    });
+    await store.setJSON('links', links);
+    return json({ links });
+  }
+  if (area === 'readers' && req.method === 'POST' && /^[a-f0-9]{16}$/.test(id || '')) {
+    let b; try { b = await req.json() } catch (e) { return json({ error: 'bad json' }, 400) }
+    const r = await readers.get('r/' + id, { type: 'json' }); if (!r) return json({ error: 'not found' }, 404);
+    await readers.setJSON('r/' + id, { ...r, ok: b.ok === true, removed: b.ok === false });
+    return json({ ok: true });
+  }
+  if (area === 'marks' && req.method === 'DELETE' && /^[a-z0-9]{6,20}$/.test(id || '')) {
+    const m = await marks.get(id, { type: 'json' }); if (!m) return json({ error: 'not found' }, 404);
+    await marks.setJSON(id, { ...m, removed: true });
+    return json({ ok: true });
+  }
+  return json({ error: 'not found' }, 404);
+}
+
+export async function diary(req, { auth, store, readers, marks }) {
   const me = await who(req, auth);
   if (!me || me.role !== 'owner') return json({ error: 'signed out' }, 401);
+  if (new URL(req.url).pathname !== '/api/diary') return people(req, { store, readers, marks });
   if (req.method === 'GET') {
     const r = await store.getWithMetadata('book', { type: 'json' });
     return json({ book: r ? r.data : null, savedAt: r ? r.metadata.savedAt || null : null });

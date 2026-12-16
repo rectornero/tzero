@@ -42,6 +42,8 @@
   const section = (sec, label) => { const s = el('section', 'page'); s.dataset.sec = sec; s.setAttribute('aria-label', label); return s; };
 
   const holder = document.getElementById('pages'), back = holder.querySelector('.page.back');
+  { const ins = section('inside', 'Inside the cover'); ins.classList.add('inside');
+    ins.appendChild(el('ul', 'signed')); holder.insertBefore(ins, holder.querySelector('.page.cover').nextSibling); }
   const days = [...book.days].filter(d => d.date).sort((a, b) => a.date.localeCompare(b.date));
   const today = localDay();
   days.forEach((d, i) => {
@@ -144,31 +146,6 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
   });
 
-  // a little heart on every guess (kept on this device only)
-  const HK = 'mist-diary-hearts';
-  let hearts = {}; try { hearts = JSON.parse(localStorage.getItem(HK) || localStorage.getItem('mist-diary-metoo') || '{}'); } catch {}
-  document.querySelectorAll('.guesses li').forEach(li => {
-    const pg = li.closest('.page'), text = li.textContent;
-    const key = (pg.dataset.day || pg.getAttribute('aria-label')) + ':' + text.slice(0, 60);
-    const b = li.appendChild(el('button', 'heart')); b.type = 'button'; b.innerHTML = HEART;
-    b.setAttribute('aria-label', 'I like this guess');
-    b.setAttribute('aria-pressed', String(!!hearts[key]));
-    li.addEventListener('click', e => {
-      if (e.target.closest('.heart')) return;
-      e.stopPropagation();
-      const armed = li.classList.contains('phantom');
-      closeChooser();
-      if (armed) { li.classList.remove('phantom'); pencilTo(b, () => b.click()); return; }
-      document.querySelectorAll('.guesses li.phantom').forEach(x => x.classList.remove('phantom'));
-      li.classList.add('phantom');
-    });
-    b.addEventListener('click', () => {
-      if (hearts[key]) delete hearts[key]; else { hearts[key] = 1; b.classList.remove('draw'); void b.offsetWidth; b.classList.add('draw'); }
-      b.setAttribute('aria-pressed', String(!!hearts[key]));
-      try { localStorage.setItem(HK, JSON.stringify(hearts)); } catch {}
-    });
-  });
-
   const peek = document.getElementById('peek');
   document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
     b.classList.add('peeled'); peek.addEventListener('close', () => b.classList.remove('peeled'), { once: true });
@@ -183,87 +160,153 @@
     c.closest('.flap').classList.add('open'); c.setAttribute('aria-expanded', 'true');
   }));
 
-  // ---- the reader's pencil: touch a spot, see a phantom of what it could draw, touch again and the pencil draws it.
-  // Marks stay on this device only (localStorage), like writing in your own copy. Notes only if the reader writes one.
-  const MK = 'mist-diary-marks';
-  let marks = {}; try { marks = JSON.parse(localStorage.getItem(MK) || '{}'); } catch {}
-  const saveMarks = () => { try { localStorage.setItem(MK, JSON.stringify(marks)); } catch {} };
-  const SHAPES = {
-    heart: 'M20 33 C9 26 4.5 19.5 6.5 12.5 C8.5 6.5 16 5.5 20 12 C24 5.5 31.5 6.5 33.5 12.5 C35.5 19.5 31 26 20 33 Z',
-    star: 'M20 5 C21.5 11 23 14 29.5 14.8 C24.5 18.5 23.5 21 25.5 28 C20.5 24.5 19.5 24.5 14.5 28 C16.5 21 15.5 18.5 10.5 14.8 C17 14 18.5 11 20 5 Z',
-    note: 'M8 30 C14 27 26 27 33 30',
-  };
-  const svgShape = (type, cls) => {
-    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', cls); if (type === 'note' && cls === 'line') s.setAttribute('preserveAspectRatio', 'none');
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', SHAPES[type]); p.setAttribute('pathLength', '100'); s.appendChild(p);
-    return s;
-  };
+  // ---- ink on the shared diary (Nero, 16 Dec 2026). Two pencils rest under the page, graphite and coral.
+  // Touch a spot: the pencil comes close. Touch it again: a heart. Touch a phrase: the pencil comes to it; again: it
+  // underlines it. Ink stays, and every mark carries the reader's name (written on the inside cover once).
+  const PENS = { graphite: '#6d6a8f', coral: '#f0706a' };
+  let pen = 'graphite', me = null, armed = null, inkOn = false;
   const keyOf = p => p.dataset.day || p.getAttribute('aria-label');
-  const pencil = bookEl.appendChild(el('div', 'pencil'));
-  pencil.setAttribute('aria-hidden', 'true');
-  pencil.innerHTML = '<svg viewBox="0 0 120 20"><rect x="22" y="3" width="80" height="14" rx="5" fill="#fdd891"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fde7b8"/><rect x="96" y="3" width="16" height="14" rx="6" fill="#f0706a"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 L8 8.2 L8 11.8 Z" fill="#4c4b6d"/></svg>';
-  function pencilTo(target, done, pt) {
-    if (still) return done();
-    const br = bookEl.getBoundingClientRect(), r = target.getBoundingClientRect();
-    const x = pt ? pt.x : r.left + r.width / 2, y = pt ? pt.y : r.top + r.height / 2;
-    pencil.style.transform = `translate(${x - br.left}px, ${y - br.top - 18}px) rotate(-38deg)`;
-    pencil.classList.add('busy');
-    setTimeout(() => { done(); setTimeout(() => { pencil.classList.remove('busy'); pencil.style.transform = ''; }, 650); }, 420);
-  }
-  function drawMark(page, m, animate) {
-    const layer = page.querySelector('.ink') || page.appendChild(el('div', 'ink'));
-    const w = el('div', 'mark mark-' + m.type); w.style.left = m.x + '%'; w.style.top = m.y + '%'; w.style.setProperty('--r', (m.r || 0) + 'deg');
-    w.appendChild(svgShape(m.type, 'line'));
-    if (m.type === 'note') w.appendChild(el('span', '', m.text || ''));
-    if (animate) w.classList.add('drawing');
-    w.addEventListener('click', e => { e.stopPropagation(); openChooser(page, e, m, w); });
-    layer.appendChild(w); return w;
-  }
-  pages.forEach(p => (marks[keyOf(p)] || []).forEach(m => drawMark(p, m)));
+  const pencils = bookEl.appendChild(el('div', 'pencils'));
+  const pencilSvg = c => `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="22" y="3" width="80" height="14" rx="5" fill="${c === 'coral' ? '#f7a29d' : '#fdd891'}"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fff" opacity=".35"/><rect class="tape" x="44" y="2.5" width="30" height="15" rx="2" fill="#f4ecd9"/><rect x="96" y="3" width="16" height="14" rx="6" fill="${c === 'coral' ? '#f0706a' : '#f3b4ae'}"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 C4 9 6 8.6 8 8.2 L8 11.8 C6 11.4 4 11 2 10 Z" fill="${PENS[c]}"/></svg>`;
+  const penEls = {};
+  ['graphite', 'coral'].forEach(c => {
+    const b = pencils.appendChild(el('button', 'pen pen-' + c)); b.type = 'button'; b.innerHTML = pencilSvg(c);
+    b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil' : 'Graphite pencil'); b.setAttribute('aria-pressed', String(c === pen));
+    b.addEventListener('click', e => { e.stopPropagation(); pen = c; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
+    penEls[c] = b;
+  });
+  const hand = bookEl.appendChild(el('div', 'hand')); hand.setAttribute('aria-hidden', 'true');
+  const handAt = (x, y) => { const br = bookEl.getBoundingClientRect(); hand.innerHTML = pencilSvg(pen); hand.style.transform = `translate(${x - br.left}px, ${y - br.top}px) rotate(-40deg)`; hand.classList.add('on'); penEls[pen].classList.add('lifted'); };
+  function disarm() { armed = null; hand.classList.remove('on'); Object.values(penEls).forEach(x => x.classList.remove('lifted')); }
 
-  let chooser = null;
-  function closeChooser() { if (chooser) { chooser.remove(); chooser = null; } document.querySelectorAll('.guesses li.phantom').forEach(x => x.classList.remove('phantom')); }
-  function openChooser(page, e, existing, markEl) {
-    closeChooser();
-    const pr = page.getBoundingClientRect();
-    const x = existing ? existing.x : ((e.clientX - pr.left) / pr.width) * 100, y = existing ? existing.y : ((e.clientY - pr.top) / pr.height) * 100;
-    chooser = page.appendChild(el('div', 'chooser')); chooser.style.left = x + '%'; chooser.style.top = y + '%';
-    const opts = existing ? [['rub', 'Rub it out']] : [['heart', 'Draw a heart here'], ['star', 'Draw a star here'], ['note', 'Write a note here']];
-    opts.forEach(([type, label]) => {
-      const b = chooser.appendChild(el('button', 'ghost ghost-' + type)); b.type = 'button'; b.setAttribute('aria-label', label);
-      b.appendChild(type === 'rub' ? el('span', '', 'rub out') : svgShape(type === 'note' ? 'note' : type, 'line'));
-      if (type === 'note') b.appendChild(el('span', '', 'note'));
-      b.addEventListener('click', ev => {
-        ev.stopPropagation(); closeChooser();
-        const list = marks[keyOf(page)] = marks[keyOf(page)] || [];
-        if (type === 'rub') { pencilTo(markEl, () => { markEl.classList.add('rubbing'); setTimeout(() => markEl.remove(), 400); list.splice(list.indexOf(existing), 1); saveMarks(); }); return; }
-        const m = { type, x: +x.toFixed(1), y: +y.toFixed(1), r: Math.round(Math.random() * 16 - 8) };
-        if (type === 'note') return writeNote(page, m, list);
-        pencilTo(page, () => { drawMark(page, m, true); list.push(m); saveMarks(); }, { x: e.clientX, y: e.clientY });
-      });
+  // the words a phrase can be: paragraphs and guesses, addressed as p<i> / g<i> on their page
+  const units = page => [...page.querySelectorAll(':scope > p:not(.date):not(.ideas-k):not(.sec-k)')].map((e, i) => ['p' + i, e])
+    .concat([...page.querySelectorAll('.guesses li > span')].map((e, i) => ['g' + i, e]));
+  const texts = elm => { const w = document.createTreeWalker(elm, NodeFilter.SHOW_TEXT); const out = []; let n, at = 0; while ((n = w.nextNode())) { if (n.parentElement.closest('svg')) continue; out.push([n, at]); at += n.length; } return out; };
+  function rangeOf(elm, s, e) {
+    const ts = texts(elm), r = document.createRange(); let sOk = false;
+    for (const [n, at] of ts) {
+      if (!sOk && s <= at + n.length) { r.setStart(n, Math.max(0, s - at)); sOk = true; }
+      if (sOk && e <= at + n.length) { r.setEnd(n, Math.max(0, e - at)); return r; }
+    }
+    return null;
+  }
+  function sentenceAt(elm, x, y) {
+    let node, off;
+    if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); if (c) { node = c.offsetNode; off = c.offset; } }
+    else if (document.caretRangeFromPoint) { const c = document.caretRangeFromPoint(x, y); if (c) { node = c.startContainer; off = c.startOffset; } }
+    const ts = texts(elm), full = ts.map(t => t[0].data).join('');
+    let pos = 0; const hit = ts.find(t => t[0] === node); if (hit) pos = hit[1] + off;
+    let s = 0; const re = /[.!?…]+["”’)]*\s+/g; let m;
+    while ((m = re.exec(full))) { if (m.index + m[0].length <= pos) s = m.index + m[0].length; else break; }
+    re.lastIndex = s; const n2 = re.exec(full); let e = n2 ? n2.index + n2[0].trimEnd().length : full.length;
+    while (e > s && /\s/.test(full[e - 1])) e--;
+    return e > s ? { s, e } : null;
+  }
+
+  // drawing
+  const layerOf = page => page.querySelector('.ink') || page.appendChild(el('div', 'ink'));
+  const squiggle = () => { const s = el('span', 'who-wait'); s.setAttribute('aria-label', 'a name, soon'); s.innerHTML = '<svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 7 C6 2 9 11 13 6 S20 2 24 7 S31 11 35 6 S42 2 46 7 S53 10 58 5"/></svg>'; return s; };
+  const label = m => { const n = m.name ? el('span', 'who', m.name) : squiggle(); return n; };
+  function drawHeart(page, m, animate) {
+    const w = el('div', 'mark mark-heart pen-' + m.pen); w.style.left = m.x + '%'; w.style.top = m.y + '%';
+    w.style.setProperty('--r', ((Scribble.hash(m.id || 'x') % 17) - 8) + 'deg');
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'line');
+    w.appendChild(s); w.appendChild(label(m));
+    if (animate) w.classList.add('drawing');
+    layerOf(page).appendChild(w);
+  }
+  function drawUnderline(page, m, animate) {
+    const u = units(page).find(([k]) => k === m.ref.el); if (!u) return;
+    const r = rangeOf(u[1], m.ref.s, m.ref.e); if (!r) return;
+    const pr = page.getBoundingClientRect(), rects = [...r.getClientRects()].filter(x => x.width > 4);
+    const g = el('div', 'uline pen-' + m.pen); g.dataset.id = m.id || ''; g._m = m;
+    rects.forEach((x, i) => {
+      const seg = el('div', 'useg'); seg.style.left = (x.left - pr.left) + 'px'; seg.style.top = (x.bottom - pr.top - 3) + 'px'; seg.style.width = x.width + 'px';
+      const w = Math.round(x.width), rnd = Scribble.rng(Scribble.hash((m.id || '') + i));
+      let d = `M0 ${4 + rnd() * 2}`; for (let k = 1; k <= 4; k++) d += ` S${(w * k / 4 - w / 8).toFixed(1)} ${(3 + rnd() * 4).toFixed(1)} ${(w * k / 4).toFixed(1)} ${(3.5 + rnd() * 3).toFixed(1)}`;
+      seg.innerHTML = `<svg viewBox="0 0 ${w} 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="${d}"/></svg>`;
+      g.appendChild(seg);
+      if (i === rects.length - 1) { const n = label(m); n.style.left = (x.right - pr.left + 4) + 'px'; n.style.top = (x.bottom - pr.top - 12) + 'px'; g.appendChild(n); }
     });
-    chooser.querySelector('button').focus({ preventScroll: true });
+    if (animate) g.classList.add('drawing');
+    layerOf(page).appendChild(g);
   }
-  function writeNote(page, m, list) {
-    const box = page.appendChild(el('form', 'note-in')); box.style.left = m.x + '%'; box.style.top = m.y + '%';
-    const inp = box.appendChild(el('input')); inp.maxLength = 80; inp.placeholder = 'write here…'; inp.setAttribute('aria-label', 'Your note (only you will see it)');
-    inp.focus();
-    let fin = false;
-    const done = keep => { if (fin) return; fin = true; box.remove(); const t = inp.value.trim(); if (keep && t) { m.text = t; drawMark(page, m, true); list.push(m); saveMarks(); } };
-    box.addEventListener('submit', ev => { ev.preventDefault(); done(true); });
-    inp.addEventListener('blur', () => done(true));
-    inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') done(false); });
+  const drawMark = (page, m, animate) => m.type === 'underline' ? drawUnderline(page, m, animate) : drawHeart(page, m, animate);
+  let allMarks = [];
+  addEventListener('resize', () => { document.querySelectorAll('.uline').forEach(u => u.remove()); allMarks.filter(m => m.type === 'underline').forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawUnderline(p, m); }); });
+
+  // the inside cover: Mist's name, then everyone who signed, then one empty line with the pencil on it
+  const inside = pages.find(p => p.dataset.sec === 'inside');
+  function drawInside(names) {
+    if (!inside) return;
+    const list = inside.querySelector('.signed'); list.textContent = '';
+    list.appendChild(el('li', 'mist', 'Mist'));
+    names.forEach(n => list.appendChild(el('li', '', n)));
+    const blank = list.appendChild(el('li', 'blank'));
+    if (me && !me.named) {
+      const f = blank.appendChild(el('form', 'sign')); const inp = f.appendChild(el('input'));
+      inp.maxLength = 20; inp.setAttribute('aria-label', 'Your name'); inp.autocomplete = 'nickname';
+      const lay = blank.appendChild(el('span', 'lying')); lay.innerHTML = pencilSvg(pen); lay.setAttribute('aria-hidden', 'true');
+      f.addEventListener('submit', async ev => { ev.preventDefault(); await signName(inp.value); });
+    } else if (me && me.named) blank.remove();
   }
+  async function signName(v) {
+    const r = await fetch('/api/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v }) }).catch(() => null);
+    if (!r || !r.ok) return false;
+    me = { ...me, ...(await r.json()), named: true };
+    drawInside(names()); return true;
+  }
+  const names = () => { const s = new Set(); allMarks.forEach(m => { if (m.name) s.add(m.name); }); if (me && me.name) s.add(me.name); return [...s].slice(0, 40); };
+
+  async function inkUp() {
+    const r = await fetch('/api/me').catch(() => null);
+    if (!r || !r.ok) { pencils.hidden = true; drawInside([]); return; }
+    me = await r.json(); inkOn = true;
+    const mr = await fetch('/api/marks').catch(() => null);
+    allMarks = mr && mr.ok ? (await mr.json()).marks : [];
+    allMarks.forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawMark(p, m); });
+    drawInside(names());
+  }
+
+  // asking for a name without words: the pencil's blank tape faces you, and you write on it
+  function nameOnTape() {
+    return new Promise(res => {
+      const f = bookEl.appendChild(el('form', 'tape-in')); const inp = f.appendChild(el('input'));
+      inp.maxLength = 20; inp.setAttribute('aria-label', 'Your name'); penEls[pen].classList.add('turned'); inp.focus();
+      let fin = false; const done = async ok => { if (fin) return; fin = true; f.remove(); penEls[pen].classList.remove('turned'); res(ok && inp.value.trim() ? await signName(inp.value) : false); };
+      f.addEventListener('submit', ev => { ev.preventDefault(); done(true); });
+      inp.addEventListener('blur', () => done(true)); inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') done(false); });
+    });
+  }
+  async function ink(page, m, animate = true) {
+    if (!me.named && !(await nameOnTape())) return disarm();
+    const r = await fetch('/api/marks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...m, page: keyOf(page) }) }).catch(() => null);
+    disarm();
+    if (!r || !r.ok) return;
+    const saved = await r.json(); allMarks.push(saved); drawMark(page, saved, animate);
+  }
+
   holder.addEventListener('click', e => {
     const page = e.target.closest('.page');
-    if (!page || page !== pages[cur] || page.classList.contains('cover')) return;
-    if (e.target.closest('button,a,input,dialog,.flap,.photo,.guesses,.chooser,.note-in')) return;
-    if (holder.dataset.dragged) return;
-    if (chooser) return closeChooser();
-    openChooser(page, e);
+    if (!inkOn || !page || page !== pages[cur] || page.classList.contains('cover') || page === inside || holder.dataset.dragged) return;
+    if (e.target.closest('button,a,input,form,dialog,.flap,.photo')) return;
+    const unit = units(page).find(([, u]) => u.contains(e.target));
+    const pr = page.getBoundingClientRect();
+    if (unit) {
+      const sen = sentenceAt(unit[1], e.clientX, e.clientY); if (!sen) return;
+      const want = { type: 'underline', ref: { el: unit[0], ...sen }, pen };
+      if (armed && armed.type === 'underline' && armed.ref.el === want.ref.el && armed.ref.s === sen.s) { ink(page, { ...armed, x: 0, y: 0 }); return; }
+      const rr = rangeOf(unit[1], sen.s, sen.e), rc = rr && [...rr.getClientRects()].pop();
+      armed = want; handAt(rc ? rc.right : e.clientX, rc ? rc.bottom : e.clientY); return;
+    }
+    const x = ((e.clientX - pr.left) / pr.width) * 100, y = ((e.clientY - pr.top) / pr.height) * 100;
+    if (armed && armed.type === 'heart' && Math.hypot((armed.x - x) * pr.width / 100, (armed.y - y) * pr.height / 100) < 36) { ink(page, armed); return; }
+    armed = { type: 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen }; handAt(e.clientX, e.clientY);
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChooser(); });
-  const _show = show; show = (i, u) => { closeChooser(); _show(i, u); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') disarm(); });
+  const _show = show; show = (i, u) => { disarm(); _show(i, u); };
+  inkUp();
 
   // page corners: touch the bottom corners to turn (the arrows stay for keyboards and screen readers only)
   const cNext = bookEl.appendChild(el('button', 'corner corner-next')); cNext.type = 'button'; cNext.setAttribute('aria-hidden', 'true'); cNext.tabIndex = -1;
@@ -273,6 +316,6 @@
   let mx = null;
   holder.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') mx = e.clientX; });
   holder.addEventListener('pointerup', e => { if (mx === null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) > 90) { e.preventDefault(); show(cur + (dx < 0 ? 1 : -1)); holder.dataset.dragged = '1'; setTimeout(() => delete holder.dataset.dragged, 0); } });
-  window.diary = { pages, show: i => show(i), get cur() { return cur; }, pencilTo };
+  window.diary = { pages, show: i => show(i), get cur() { return cur; } };
   document.dispatchEvent(new CustomEvent('diary:ready'));
 })();
