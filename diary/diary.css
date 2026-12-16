@@ -1,0 +1,76 @@
+/* Mist's Diary (preview, 16 Dec 2026): the site rebuilt from scratch as a diary. One page of entries, newest first.
+   Polished and curved: round pages, soft shadows, no hard corners. Games are only small glimpses tucked behind an entry;
+   tap one to see it. Readability first: 18-19 px text on plain paper, dusky blue ink (7.8:1), coral only as an accent
+   (#bf4a42 for small text, 4.6:1), butter and periwinkle for soft fills. The coral line and its lanterns live in
+   diary.js behind everything. */
+:root{--ink:#4c4b6d;--soft:#625f82;--coral:#f0706a;--coral-ink:#bf4a42;--butter:#fdd891;--peri:#ababcf;--peri-soft:#e9e8f4;--paper:#fffdf9;--page:#fbf6ef;
+  --serif:"Fraunces",Georgia,serif;--sans:"Geist",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.7 var(--sans);background:
+  radial-gradient(80% 50% at 90% 0%,rgba(233,232,244,.9),transparent 70%),radial-gradient(70% 40% at 0% 30%,rgba(253,216,145,.22),transparent 70%),var(--page);
+  overflow-x:hidden}
+::selection{background:var(--butter);color:var(--ink)}
+#line{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:20;padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--coral-ink);outline-offset:3px;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the cover */
+.cover{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:clamp(48px,9vh,96px) 24px 28px;text-align:center}
+.cover-face{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px var(--butter),0 18px 40px -18px rgba(76,75,109,.6)}
+.cover-k{margin:18px 0 2px;font:500 15px var(--sans);color:var(--coral-ink);letter-spacing:.02em}
+.cover h1{margin:0;font:600 clamp(46px,8vw,78px)/1.02 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em}
+.cover-l{margin:14px auto 0;max-width:30em;font-size:19px;color:var(--soft)}
+
+/* the entries */
+.entries{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:10px 20px 40px;display:flex;flex-direction:column;gap:30px}
+.entry{position:relative;background:var(--paper);border-radius:32px;padding:30px clamp(22px,5vw,44px) 28px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 50px -30px rgba(76,75,109,.45),0 2px 6px -2px rgba(76,75,109,.12)}
+.entry:nth-child(even){transform:rotate(.35deg)}.entry:nth-child(odd){transform:rotate(-.3deg)}
+.date{margin:0;font:600 14px var(--sans);color:var(--coral-ink);letter-spacing:.02em}
+.entry h2{margin:2px 0 10px;font:600 clamp(26px,4vw,32px)/1.15 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72}
+.entry p{margin:0 0 12px;max-width:34em}
+
+/* guesses: soft round chips; "me too" stays on this device only */
+.guesses{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.guesses li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guesses li>span{position:relative;padding:8px 16px 9px 38px;border-radius:22px;background:var(--peri-soft);font-size:17px;line-height:1.45}
+.guesses li>span::before{content:"?";position:absolute;left:10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--butter);color:var(--ink);font:700 13px/20px var(--sans);text-align:center}
+.metoo{font:600 14px var(--sans);color:var(--soft);background:transparent;border:1.5px solid #d9d7ea;border-radius:99px;padding:5px 12px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.metoo:hover{border-color:var(--coral)}
+.metoo[aria-pressed=true]{background:#fde3df;border-color:var(--coral);color:var(--coral-ink)}
+
+/* Ache in the margin */
+.margin{margin:18px 0 0 auto;max-width:22em;padding:10px 16px 11px;border-radius:20px 20px 6px 20px;background:#fdeceb;color:#6b3a3a;font-size:16px;line-height:1.5;transform:rotate(-1deg)}
+.margin b{display:inline-flex;align-items:center;gap:5px;margin-right:6px;color:var(--coral-ink)}
+.margin b::before{content:"";width:12px;height:12px;background:var(--coral-ink);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+
+/* a game, almost hidden: a small round picture tucked behind the page's corner */
+.glimpse{position:absolute;right:-14px;top:-18px;width:88px;height:88px;padding:0;border:4px solid #fff;border-radius:50%;overflow:hidden;cursor:pointer;
+  background:var(--peri-soft);box-shadow:0 10px 24px -10px rgba(76,75,109,.55);transform:rotate(8deg);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.glimpse img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.glimpse:hover,.glimpse:focus-visible{transform:rotate(0) scale(1.08)}
+@media (prefers-reduced-motion:reduce){.glimpse{transition:none}.entry{transform:none!important}}
+
+/* the picture, opened */
+.peek{border:0;padding:0;border-radius:28px;max-width:min(720px,calc(100vw - 32px));background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(40,30,60,.6)}
+.peek::backdrop{background:rgba(76,75,109,.45);backdrop-filter:blur(3px)}
+.peek figure{margin:0}
+.peek img{display:block;width:100%;height:auto}
+.peek figcaption{padding:14px 20px 4px;font-size:16px}.peek figcaption span{color:var(--soft);font-size:14px}
+.peek form{padding:6px 16px 16px;text-align:right}
+.close{font:600 15px var(--sans);color:#fff;background:var(--ink);border:0;border-radius:99px;padding:9px 18px;cursor:pointer}
+
+/* the back of the diary */
+.back{position:relative;z-index:1;max-width:680px;margin:20px auto 0;padding:24px 24px 60px;text-align:center;color:var(--soft);font-size:16px}
+.back b{color:var(--ink)}
+.credits{font-size:13.5px;margin:6px 0 0}
+
+@media (max-width:640px){
+  body{font-size:17.5px}
+  .entries{padding-left:22px;padding-right:14px;gap:24px}
+  .entry{border-radius:26px}
+  .glimpse{width:70px;height:70px;right:-6px;top:-16px}
+}
