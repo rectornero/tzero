@@ -1,65 +1,133 @@
-// Mist's Diary: the ring notebook. Pages are stacked oldest first (cover, the days, then Playing and Making behind
-// their bookmarks). On landing the cover opens and the notebook leafs forward to today, the last written page.
+// Mist's Diary: the ring notebook. The pages come from /api/book (what Mist publishes from the editor) or, before
+// the first save, the seed /book.json. They stack oldest first: cover, the days, then Playing and Making behind
+// their bookmarks, then the last page. On landing the cover opens and the notebook leafs forward to the newest day.
 // Turning back a page goes one day back; the calendar jumps to any written day.
-(() => {
-  const book = document.getElementById('book');
-  const pages = [...document.querySelectorAll('#pages > .page')];
+(async () => {
+  const PICS = {
+    'zenless-zone-zero': { name: 'Zenless Zone Zero', credit: '© HoYoverse', src: '/img/games/zenless-zone-zero' },
+    'pokemon-legends-z-a': { name: 'Pokémon Legends: Z-A', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK', src: '/img/games/pokemon-legends-z-a' },
+    'pokemon-champions': { name: 'Pokémon Champions', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK', src: '/img/games/pokemon-champions' },
+    'stella-sora': { name: 'Stella Sora', credit: '© Yostar', src: '/img/games/stella-sora' },
+    'starchasers': { alt: 'A lantern-lit canal market on a musical planet', src: '/img/ours/starchasers' },
+    'liminal-outliers': { alt: 'A girl in a red scarf holding a cup, in front of a white block of flats', src: '/img/ours/liminal-outliers' },
+    'ai-ice': { alt: 'A girl with blue hair underwater, among glowing fish', src: '/img/ours/ai-ice' },
+    'overgame': { alt: 'A hooded figure holding a lantern', src: '/img/ours/overgame' },
+    'deadend': { alt: 'A girl with long pale hair at night', src: '/img/ours/deadend' },
+  };
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="64" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+
+  let book = null;
+  for (const u of ['/api/book', '/book.json']) {
+    try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) { book = await r.json(); if (book && Array.isArray(book.days)) break; book = null; } } catch {}
+  }
+  if (!book) return;
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const paras = (page, text) => String(text || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).forEach(t => page.appendChild(el('p', '', t)));
+  const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const longDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const ideas = (page, list) => {
+    list = (list || []).filter(Boolean); if (!list.length) return;
+    page.appendChild(el('p', 'ideas-k', 'My guesses'));
+    const ul = page.appendChild(el('ul', 'guesses'));
+    list.forEach(t => { const li = ul.appendChild(el('li')); li.appendChild(el('span', '', t)); });
+  };
+  const photo = (page, key) => {
+    const p = PICS[key]; if (!p || !p.name) return;
+    const b = page.appendChild(el('button', 'photo')); b.type = 'button';
+    Object.assign(b.dataset, { big: p.src + '.webp', name: p.name, credit: p.credit });
+    const i = b.appendChild(el('img')); i.src = p.src + '-small.webp'; i.alt = ''; i.width = 150; i.height = 84;
+    b.appendChild(el('span', 'sr', 'Open the picture: ' + p.name));
+  };
+  const section = (sec, label) => { const s = el('section', 'page'); s.dataset.sec = sec; s.setAttribute('aria-label', label); return s; };
+
+  const holder = document.getElementById('pages'), back = holder.querySelector('.page.back');
+  const days = [...book.days].filter(d => d.date).sort((a, b) => a.date.localeCompare(b.date));
+  const today = localDay();
+  days.forEach((d, i) => {
+    const s = section('days', longDate(d.date)); s.dataset.day = d.date;
+    const date = s.appendChild(el('p', 'date', longDate(d.date)));
+    if (d.date === today) date.appendChild(el('span', 'today', 'today'));
+    photo(s, d.pic);
+    s.appendChild(el('h2', '', d.title || ''));
+    paras(s, d.text); ideas(s, d.ideas);
+    if (i === days.length - 1 && days.length > 1) s.appendChild(el('p', 'hint', '← Turn back a page to go back a day'));
+    holder.insertBefore(s, back);
+  });
+  [['playing', 'Playing', book.playingIntro, book.playing, false], ['making', 'Making', book.makingIntro, book.making, true]].forEach(([sec, label, intro, list, shy]) => {
+    const dv = section(sec, label); dv.classList.add('divider');
+    dv.appendChild(el('p', 'sec-k', label));
+    dv.appendChild(el('h2', '', (intro && intro.title) || label));
+    paras(dv, intro && intro.text);
+    holder.insertBefore(dv, back);
+    (list || []).forEach(g => {
+      const s = section(sec, g.name || g.title || label);
+      s.appendChild(el('p', 'date', g.name || ''));
+      if (!shy) photo(s, g.pic);
+      s.appendChild(el('h2', '', g.title || ''));
+      paras(s, g.text); ideas(s, g.ideas);
+      const p = PICS[g.pic];
+      if (shy && p) {
+        const f = s.appendChild(el('div', 'flap'));
+        const i = f.appendChild(el('img')); i.src = p.src + '.webp'; i.alt = p.alt || ''; i.loading = 'lazy';
+        const c = f.appendChild(el('button', 'flap-cover', 'Lift the flap?')); c.type = 'button'; c.setAttribute('aria-expanded', 'false');
+      }
+      holder.insertBefore(s, back);
+    });
+  });
+  if (book.backTitle) document.getElementById('back-t').textContent = book.backTitle;
+  if (book.backText) document.getElementById('back-p').textContent = book.backText;
+
+  // ---- the notebook ----
+  const bookEl = document.getElementById('book');
+  const pages = [...holder.querySelectorAll(':scope > .page')];
   const prev = document.getElementById('prev'), next = document.getElementById('next');
   const pno = document.getElementById('pno'), lampsBox = document.getElementById('lamps');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) book.classList.add('still');
-  const days = pages.filter(p => p.dataset.day);
-  const todayIdx = pages.indexOf(days[days.length - 1]);
+  if (still) bookEl.classList.add('still');
+  const dayPages = pages.filter(p => p.dataset.day);
+  const lastIdx = dayPages.length ? pages.indexOf(dayPages[dayPages.length - 1]) : 1;
   let cur = 0;
 
-  // lamps: one per written day, lit once you have read it (kept on this device only)
   const SEEN = 'mist-diary-seen';
   let seen = []; try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]'); } catch {}
-  const lamps = days.map(() => lampsBox.appendChild(document.createElement('i')));
-
-  const fmt = p => p.dataset.day ? p.getAttribute('aria-label') : p.dataset.sec === 'cover' ? 'The cover'
-    : p.classList.contains('back') ? 'The last page' : p.getAttribute('aria-label');
+  const lamps = dayPages.slice(-14).map(() => lampsBox.appendChild(document.createElement('i')));
+  const lampDays = dayPages.slice(-14);
 
   function show(i, fromUser = true) {
     cur = Math.max(0, Math.min(pages.length - 1, i));
     pages.forEach((p, k) => {
       p.classList.toggle('gone', k < cur);
       p.classList.toggle('under', k > cur);
+      p.classList.toggle('deep', k > cur + 1);
       p.style.zIndex = pages.length - k;
       const here = k === cur;
       p.inert = !here; p.setAttribute('aria-hidden', String(!here));
     });
     const p = pages[cur];
     prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
-    const d = days.indexOf(p);
-    prev.setAttribute('aria-label', d > 0 ? 'Turn back a page (a day earlier)' : 'Turn back a page');
-    pno.textContent = fmt(p);
-    if (p.dataset.day && !seen.includes(p.dataset.day)) {
-      seen.push(p.dataset.day); try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch {}
-    }
-    lamps.forEach((l, k) => { l.classList.toggle('lit', seen.includes(days[k].dataset.day)); l.classList.toggle('here', k === d); });
+    prev.setAttribute('aria-label', p.dataset.day && dayPages.indexOf(p) > 0 ? 'Turn back a page (a day earlier)' : 'Turn back a page');
+    pno.textContent = p.getAttribute('aria-label');
+    if (p.dataset.day && !seen.includes(p.dataset.day)) { seen.push(p.dataset.day); try { localStorage.setItem(SEEN, JSON.stringify(seen.slice(-400))); } catch {} }
+    lamps.forEach((l, k) => { l.classList.toggle('lit', seen.includes(lampDays[k].dataset.day)); l.classList.toggle('here', lampDays[k] === p); });
     document.querySelectorAll('.marks button').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === p.dataset.sec)));
     if (fromUser) {
-      const h = p.dataset.day || (p.dataset.sec !== 'days' && p.classList.contains('divider') ? p.dataset.sec : '');
+      const h = p.dataset.day || (p.classList.contains('divider') ? p.dataset.sec : '');
       history.replaceState(null, '', h ? '#' + h : location.pathname);
     }
   }
-
-  // landing: closed cover, then it opens and leafs forward to the target page
   function leafTo(target) {
     if (still) return show(target);
     show(0, false);
     let k = 0;
-    const step = () => { if (k >= target) return show(target); k++; show(k, false); setTimeout(step, k === 1 ? 520 : 150); };
+    const step = () => { if (k >= target) return show(target, false); k++; show(k, false); setTimeout(step, k === 1 ? 520 : 140); };
     setTimeout(step, 650);
   }
   const fromHash = () => {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (!h) return todayIdx;
-    const byDay = pages.findIndex(p => p.dataset.day === h);
-    if (byDay >= 0) return byDay;
-    const bySec = pages.findIndex(p => p.dataset.sec === h);
-    return bySec >= 0 ? bySec : todayIdx;
+    if (!h) return lastIdx;
+    const i = pages.findIndex(p => p.dataset.day === h || (p.classList.contains('divider') && p.dataset.sec === h));
+    return i >= 0 ? i : lastIdx;
   };
   leafTo(fromHash());
 
@@ -70,59 +138,68 @@
     if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
   });
-  // swipe: right-to-left turns forward, left-to-right turns back
   let sx = null, sy = 0;
-  book.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  book.addEventListener('touchend', e => {
+  bookEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  bookEl.addEventListener('touchend', e => {
     if (sx === null) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
   });
-
-  // bookmarks: Days opens today, the others their first page
   document.querySelectorAll('.marks button').forEach(b => b.addEventListener('click', () =>
-    show(b.dataset.go === 'days' ? todayIdx : pages.findIndex(p => p.dataset.sec === b.dataset.go))));
+    show(b.dataset.go === 'days' ? lastIdx : pages.findIndex(p => p.dataset.sec === b.dataset.go))));
 
-  // calendar: written days are buttons
+  // calendar: one month at a time, written days are buttons
   const cal = document.getElementById('cal'), grid = document.getElementById('cal-grid');
+  const months = [...new Set(dayPages.map(p => p.dataset.day.slice(0, 7)))];
+  let month = months[months.length - 1] || today.slice(0, 7);
   function drawCal() {
     grid.textContent = '';
-    ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => { const s = grid.appendChild(document.createElement('span')); s.className = 'dow'; s.textContent = d; s.setAttribute('aria-hidden', 'true'); });
-    const first = new Date(2026, 11, 1), lead = (first.getDay() + 6) % 7;
-    for (let i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
-    const last = days[days.length - 1].dataset.day;
-    for (let d = 1; d <= 31; d++) {
-      const key = `2026-12-${String(d).padStart(2, '0')}`;
+    const [y, m] = month.split('-').map(Number);
+    document.getElementById('cal-h').textContent = new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const mi = months.indexOf(month);
+    document.getElementById('cal-pm').disabled = mi <= 0;
+    document.getElementById('cal-nm').disabled = mi < 0 || mi >= months.length - 1;
+    ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => { const s = grid.appendChild(el('span', 'dow', d)); s.setAttribute('aria-hidden', 'true'); });
+    const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, len = new Date(y, m, 0).getDate();
+    for (let i = 0; i < lead; i++) grid.appendChild(el('span'));
+    for (let d = 1; d <= len; d++) {
+      const key = `${month}-${String(d).padStart(2, '0')}`;
       const idx = pages.findIndex(p => p.dataset.day === key);
-      let el;
+      let c;
       if (idx >= 0) {
-        el = document.createElement('button'); el.type = 'button';
-        el.setAttribute('aria-label', pages[idx].getAttribute('aria-label') + ': ' + pages[idx].querySelector('h2').textContent);
-        if (key === last) el.classList.add('is-today');
-        if (idx === cur) el.setAttribute('aria-current', 'true');
-        el.addEventListener('click', () => { cal.close(); show(idx); });
-      } else { el = document.createElement('span'); el.className = 'd'; }
-      el.textContent = d; grid.appendChild(el);
+        c = el('button', '', String(d)); c.type = 'button';
+        c.setAttribute('aria-label', pages[idx].getAttribute('aria-label') + ': ' + pages[idx].querySelector('h2').textContent);
+        if (key === today) c.classList.add('is-today');
+        if (idx === cur) c.setAttribute('aria-current', 'true');
+        c.addEventListener('click', () => { cal.close(); show(idx); });
+      } else c = el('span', 'd', String(d));
+      grid.appendChild(c);
     }
   }
-  document.getElementById('cal-btn').addEventListener('click', () => { drawCal(); cal.showModal(); });
+  document.getElementById('cal-pm').addEventListener('click', () => { month = months[Math.max(0, months.indexOf(month) - 1)]; drawCal(); });
+  document.getElementById('cal-nm').addEventListener('click', () => { month = months[Math.min(months.length - 1, months.indexOf(month) + 1)]; drawCal(); });
+  document.getElementById('cal-btn').addEventListener('click', () => {
+    const p = pages[cur]; if (p.dataset.day) month = p.dataset.day.slice(0, 7);
+    drawCal(); cal.showModal();
+  });
 
-  // me too, on every guess (kept on this device only)
-  const ME = 'mist-diary-metoo';
-  let me = {}; try { me = JSON.parse(localStorage.getItem(ME) || '{}'); } catch {}
-  document.querySelectorAll('.guesses li').forEach((li, i) => {
-    const key = (li.closest('.page').dataset.day || li.closest('.page').getAttribute('aria-label')) + ':' + i;
-    const b = li.appendChild(document.createElement('button'));
-    b.type = 'button'; b.className = 'metoo'; b.textContent = 'me too';
-    b.setAttribute('aria-pressed', String(!!me[key]));
+  // a little heart on every guess (kept on this device only)
+  const HK = 'mist-diary-hearts';
+  let hearts = {}; try { hearts = JSON.parse(localStorage.getItem(HK) || localStorage.getItem('mist-diary-metoo') || '{}'); } catch {}
+  document.querySelectorAll('.guesses li').forEach(li => {
+    const pg = li.closest('.page'), text = li.textContent;
+    const key = (pg.dataset.day || pg.getAttribute('aria-label')) + ':' + text.slice(0, 60);
+    const b = li.appendChild(el('button', 'heart')); b.type = 'button'; b.innerHTML = HEART;
+    b.setAttribute('aria-label', 'I like this guess');
+    b.setAttribute('aria-pressed', String(!!hearts[key]));
+    li.addEventListener('click', e => { if (!e.target.closest('.heart')) b.click(); });
     b.addEventListener('click', () => {
-      me[key] = !me[key]; if (!me[key]) delete me[key];
-      b.setAttribute('aria-pressed', String(!!me[key]));
-      try { localStorage.setItem(ME, JSON.stringify(me)); } catch {}
+      if (hearts[key]) delete hearts[key]; else { hearts[key] = 1; b.classList.remove('draw'); void b.offsetWidth; b.classList.add('draw'); }
+      b.setAttribute('aria-pressed', String(!!hearts[key]));
+      try { localStorage.setItem(HK, JSON.stringify(hearts)); } catch {}
     });
   });
 
-  // little photos open big
   const peek = document.getElementById('peek');
   document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
     const img = document.getElementById('peek-img');
@@ -132,9 +209,7 @@
     peek.showModal();
   }));
   [peek, cal].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-
-  // our games: lift the flap (and put it back)
   document.querySelectorAll('.flap-cover').forEach(c => c.addEventListener('click', () => {
-    const f = c.closest('.flap'); f.classList.add('open'); c.setAttribute('aria-expanded', 'true');
+    c.closest('.flap').classList.add('open'); c.setAttribute('aria-expanded', 'true');
   }));
 })();

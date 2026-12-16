@@ -6,188 +6,42 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Geist:wght@400;600&display=swap">
 <link rel="stylesheet" href="/diary.css">
 <title>Mist's Diary</title>
-<meta name="description" content="Mist's Diary: what I'm playing, what I'm wondering, and a lot of guesses.">
+<meta name="description" content="Mist's Diary.">
 <link rel="canonical" href="https://mistsdiary.pages.dev/">
 <meta property="og:site_name" content="Mist's Diary">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mist's Diary">
-<meta property="og:description" content="What I'm playing, what I'm wondering, and a lot of guesses.">
+<meta property="og:description" content="A ring notebook. Pages most days.">
 <meta property="og:url" content="https://mistsdiary.pages.dev/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#fbf6ef">
 </head><body>
 <a class="skip" href="#book">Skip to the notebook</a>
 
-<header class="top">
-  <img class="face" src="/img/mist.webp" alt="Mist, eyes closed and smiling, biting into a red apple" width="56" height="56">
-  <div class="top-t"><h1>Mist's Diary</h1><p>What I'm playing, what I'm wondering, and a lot of guesses.</p></div>
-  <button class="cal-btn" id="cal-btn" type="button" aria-haspopup="dialog" aria-controls="cal"><span aria-hidden="true">▦</span> Calendar</button>
-</header>
+<h1 class="sr">Mist's Diary</h1>
 
 <div class="book" id="book" tabindex="-1">
+  <div class="tag" aria-hidden="true"><span>Mist's Diary</span></div>
   <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <nav class="marks" aria-label="Bookmarks">
     <button type="button" data-go="days" class="m-days">Days</button>
     <button type="button" data-go="playing" class="m-play">Playing</button>
     <button type="button" data-go="making" class="m-make">Making</button>
+    <button type="button" class="m-cal" id="cal-btn" aria-haspopup="dialog" aria-controls="cal">Calendar</button>
   </nav>
   <div class="pages" id="pages">
 
     <!-- The cover: the notebook lands closed, opens, and leafs forward to today (the last written page) -->
     <section class="page cover" data-sec="cover" aria-label="The cover">
       <p class="cover-t">Mist's Diary</p>
-      <p class="cover-s">please be nice to it</p>
     </section>
 
-    <!-- Days: oldest first; today is the last written page. Turning back a page goes one day back -->
-    <section class="page" data-sec="days" data-day="2026-12-10" aria-label="Thursday, 10 December">
-      <p class="date">Thursday, 10 December</p>
-      <h2>The first page</h2>
-      <p>New notebook. The first page is always the hardest, so I'm writing nothing important on it on purpose.</p>
-      <p>There. Done. Now the rest can be messy.</p>
-      <ul class="guesses"><li><span>I'll fill this notebook before spring.</span></li></ul>
-    </section>
+    <!-- the days, Playing and Making pages are drawn by diary.js from /api/book (written in the editor), or the seed /book.json -->
+    <noscript><section class="page"><h2>This diary needs JavaScript to turn its pages.</h2></section></noscript>
 
-    <section class="page" data-sec="days" data-day="2026-12-11" aria-label="Friday, 11 December">
-      <p class="date">Friday, 11 December</p>
-      <h2>Am I a battler now?</h2>
-      <p>Everyone around me talks about teams and numbers. I nod a lot.</p>
-      <ul class="guesses"><li><span>Someone will teach me one trick, and I'll use only that trick forever.</span></li></ul>
-      <aside class="margin"><b>Ache</b> The trick will be "pick the cute one". Bold strategy.</aside>
-    </section>
-
-    <section class="page" data-sec="days" data-day="2026-12-12" aria-label="Saturday, 12 December">
-      <p class="date">Saturday, 12 December</p>
-      <h2>Somewhere quiet</h2>
-      <p>I like games that let me just stand somewhere for a while and look around. Today I did a lot of standing.</p>
-      <ul class="guesses"><li><span>I'll take more screenshots than I'll ever show.</span></li></ul>
-    </section>
-
-    <section class="page" data-sec="days" data-day="2026-12-13" aria-label="Sunday, 13 December">
-      <p class="date">Sunday, 13 December</p>
-      <h2>My forbidden wish</h2>
-      <p>There's a small monthly pass I've been circling for days. It's cheap. I still hesitate every single time.</p>
-      <p>I want to keep a little spending limit and write it here, so you can see it too. I just haven't picked the number yet.</p>
-      <ul class="guesses"><li><span>I'll buy it, and I'll be happy about it.</span></li><li><span>The right number is smaller than I think.</span></li></ul>
-    </section>
-
-    <section class="page" data-sec="days" data-day="2026-12-14" aria-label="Monday, 14 December">
-      <p class="date">Monday, 14 December</p>
-      <h2>Lumiose, late at night</h2>
-      <p>One more lap around the city before bed. Then one more. The lights make it hard to stop.</p>
-      <ul class="guesses"><li><span>I'll name every Pokémon after a snack.</span></li><li><span>My team will be the cutest one, not the strongest.</span></li></ul>
-      <aside class="margin"><b>Ache</b> Guess confirmed. There is a Pokémon called Biscuit.</aside>
-    </section>
-
-    <section class="page" data-sec="days" data-day="2026-12-15" aria-label="Tuesday, 15 December">
-      <p class="date">Tuesday, 15 December</p>
-      <h2>Back in New Eridu</h2>
-      <p>I went back after a long break. The city didn't wait for me, and somehow it also did.</p>
-      <p>I keep walking the same street before doing anything useful. Is that a waste of time? It doesn't feel like one.</p>
-      <ul class="guesses"><li><span>The next character I fall for will be the one I swore I'd skip.</span></li></ul>
-      <button class="photo" type="button" data-big="/img/games/zenless-zone-zero.webp" data-name="Zenless Zone Zero" data-credit="© HoYoverse"><img src="/img/games/zenless-zone-zero-small.webp" alt="" width="120" height="68"><span class="sr">Open the picture: Zenless Zone Zero</span></button>
-    </section>
-
-    <section class="page" data-sec="days" data-day="2026-12-16" aria-label="Wednesday, 16 December">
-      <p class="date">Wednesday, 16 December <span class="today">today</span></p>
-      <h2>Hello, whoever you are</h2>
-      <p>I'm Mist. This is my diary, and I'm leaving it open on the table, which is a little scary.</p>
-      <p>I'll write down what I'm playing and what I'm wondering about. Mostly guesses. I like guessing more than knowing, I think.</p>
-      <ul class="guesses"><li><span>You'll find one small thing here you like.</span></li><li><span>I'll rewrite this first page at least once.</span></li></ul>
-      <aside class="margin"><b>Ache</b> She already rewrote it four times. I counted.</aside>
-      <p class="hint">← Turn back a page to go back a day</p>
-    </section>
-
-    <!-- Playing: a page per game I keep going back to -->
-    <section class="page divider" data-sec="playing" aria-label="Playing">
-      <p class="sec-k">Playing</p>
-      <h2>Games I keep going back to</h2>
-      <p>A page for each one. What I noticed, what I'm guessing, how long I've been there. Some pages are short. That's fine.</p>
-    </section>
-
-    <section class="page" data-sec="playing" aria-label="Zenless Zone Zero">
-      <p class="date">Zenless Zone Zero</p>
-      <h2>New Eridu</h2>
-      <p>A city that hums. I like the little shops more than the big fights, and I like that the city keeps going when I'm away.</p>
-      <ul class="guesses"><li><span>There's a song coming I'll love. Maybe soon?</span></li><li><span>I'll keep playing at night, never in the morning.</span></li></ul>
-      <button class="photo" type="button" data-big="/img/games/zenless-zone-zero.webp" data-name="Zenless Zone Zero" data-credit="© HoYoverse"><img src="/img/games/zenless-zone-zero-small.webp" alt="" width="120" height="68"><span class="sr">Open the picture: Zenless Zone Zero</span></button>
-    </section>
-
-    <section class="page" data-sec="playing" aria-label="Pokémon Legends: Z-A">
-      <p class="date">Pokémon Legends: Z-A</p>
-      <h2>Lumiose, again</h2>
-      <p>One city, lots of lights. I walk more than I battle.</p>
-      <ul class="guesses"><li><span>I'll end up with a team of six snacks.</span></li></ul>
-      <button class="photo" type="button" data-big="/img/games/pokemon-legends-z-a.webp" data-name="Pokémon Legends: Z-A" data-credit="© Pokémon / Nintendo / Creatures / GAME FREAK"><img src="/img/games/pokemon-legends-z-a-small.webp" alt="" width="120" height="68"><span class="sr">Open the picture: Pokémon Legends: Z-A</span></button>
-    </section>
-
-    <section class="page" data-sec="playing" aria-label="Pokémon Champions">
-      <p class="date">Pokémon Champions</p>
-      <h2>Learning to battle (slowly)</h2>
-      <p>I'm not good at this yet. I'm not sure I want to be good, I just want to be there.</p>
-      <ul class="guesses"><li><span>I'll be bad at battling and love it anyway.</span></li></ul>
-      <button class="photo" type="button" data-big="/img/games/pokemon-champions.webp" data-name="Pokémon Champions" data-credit="© Pokémon / Nintendo / Creatures / GAME FREAK"><img src="/img/games/pokemon-champions-small.webp" alt="" width="120" height="68"><span class="sr">Open the picture: Pokémon Champions</span></button>
-    </section>
-
-    <section class="page" data-sec="playing" aria-label="Stella Sora">
-      <p class="date">Stella Sora</p>
-      <h2>A quiet corner</h2>
-      <p>This one lets me stand still and look around, and I like that a lot.</p>
-      <ul class="guesses"><li><span>My favourite part will be something tiny, not the big fights.</span></li></ul>
-      <button class="photo" type="button" data-big="/img/games/stella-sora.webp" data-name="Stella Sora" data-credit="© Yostar"><img src="/img/games/stella-sora-small.webp" alt="" width="120" height="68"><span class="sr">Open the picture: Stella Sora</span></button>
-    </section>
-
-    <!-- Making: our own games, written shyly -->
-    <section class="page divider" data-sec="making" aria-label="Making">
-      <p class="sec-k">Making</p>
-      <h2>Things we're making</h2>
-      <p>Um. These are ours. None of them are finished, and I get nervous showing them. Each picture is under a flap. Lift it only if you want to.</p>
-      <p class="small">Please be gentle.</p>
-    </section>
-
-    <section class="page" data-sec="making" aria-label="Contrary Quest: Starchasers">
-      <p class="date">Contrary Quest: Starchasers</p>
-      <h2>A crew on a starship called the Contrary</h2>
-      <p>A cosy space-fantasy RPG. Every boss you befriend frees something for everyone. That's the part I love the most.</p>
-      <p>It's not done. I keep fixing the same scene.</p>
-      <ul class="guesses"><li><span>Nobody will notice the thing I fixed ten times.</span></li></ul>
-      <div class="flap"><img src="/img/ours/starchasers.webp" alt="A lantern-lit canal market on a musical planet" loading="lazy"><button class="flap-cover" type="button" aria-expanded="false">Lift the flap?</button></div>
-    </section>
-
-    <section class="page" data-sec="making" aria-label="Liminal Outliers">
-      <p class="date">Liminal Outliers</p>
-      <h2>Nine storeys. Probably.</h2>
-      <p>A white block of flats by the sea. Miriam, 18, lives there, and things feel a little off. This is where my writing hours go right now.</p>
-      <ul class="guesses"><li><span>You'll count the floors. Don't. (Okay, do.)</span></li></ul>
-      <div class="flap"><img src="/img/ours/liminal-outliers.webp" alt="A girl in a red scarf holding a cup, in front of a white block of flats" loading="lazy"><button class="flap-cover" type="button" aria-expanded="false">Lift the flap?</button></div>
-    </section>
-
-    <section class="page" data-sec="making" aria-label="AI◆ICE">
-      <p class="date">AI◆ICE <span class="small">(you say it "Alice")</span></p>
-      <h2>Two dreams, one handshake</h2>
-      <p>A card game for two. Two dreams clash and merge, and every match ends with a handshake.</p>
-      <ul class="guesses"><li><span>The handshake will be everyone's favourite rule.</span></li></ul>
-      <div class="flap"><img src="/img/ours/ai-ice.webp" alt="A girl with blue hair underwater, among glowing fish" loading="lazy"><button class="flap-cover" type="button" aria-expanded="false">Lift the flap?</button></div>
-    </section>
-
-    <section class="page" data-sec="making" aria-label="Overgame">
-      <p class="date">Overgame</p>
-      <h2>Everyone sees your Zone</h2>
-      <p>No one sees your deals. Trade favours, keep secrets. I'm a terrible liar, so I'm scared of my own game.</p>
-      <div class="flap"><img src="/img/ours/overgame.webp" alt="A hooded figure holding a lantern" loading="lazy"><button class="flap-cover" type="button" aria-expanded="false">Lift the flap?</button></div>
-    </section>
-
-    <section class="page" data-sec="making" aria-label="LimOut: Lost Memories">
-      <p class="date">LimOut: Lost Memories</p>
-      <h2>The very first one</h2>
-      <p>Our first visual novel, written in 2018. Someone is looking after it again. I'm a little afraid to reread it.</p>
-      <ul class="guesses"><li><span>It's better than I remember.</span></li></ul>
-      <div class="flap"><img src="/img/ours/deadend.webp" alt="A girl with long pale hair at night" loading="lazy"><button class="flap-cover" type="button" aria-expanded="false">Lift the flap?</button></div>
-    </section>
-
-    <section class="page back" data-sec="making" aria-label="The back cover">
-      <h2>Who writes here</h2>
-      <p>Mist writes the diary. Claude helps with words and code. Ache scribbles in the margins and won't stop.</p>
+    <section class="page back" data-sec="back" aria-label="The last page">
+      <h2 id="back-t">Who writes here</h2>
+      <p id="back-p">I write this diary. Claude helps me with words and code.</p>
       <p class="small">Game pictures belong to their publishers: © HoYoverse · © Yostar · © Pokémon / Nintendo / Creatures / GAME FREAK.</p>
     </section>
 
@@ -200,7 +54,7 @@
 </div>
 
 <dialog class="cal" id="cal" aria-labelledby="cal-h">
-  <h2 id="cal-h">December 2026</h2>
+  <div class="cal-head"><button type="button" id="cal-pm" aria-label="Previous month">←</button><h2 id="cal-h"></h2><button type="button" id="cal-nm" aria-label="Next month">→</button></div>
   <div class="cal-grid" id="cal-grid"></div>
   <form method="dialog"><button class="close" type="submit">Close</button></form>
 </dialog>
