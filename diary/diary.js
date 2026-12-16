@@ -47,11 +47,9 @@
   days.forEach((d, i) => {
     const s = section('days', longDate(d.date)); s.dataset.day = d.date;
     const date = s.appendChild(el('p', 'date', longDate(d.date)));
-    if (d.date === today) date.appendChild(el('span', 'today', 'today'));
     photo(s, d.pic);
     s.appendChild(el('h2', '', d.title || ''));
     paras(s, d.text); ideas(s, d.ideas);
-    if (i === days.length - 1 && days.length > 1) s.appendChild(el('p', 'hint', '← Turn back a page to go back a day'));
     holder.insertBefore(s, back);
   });
   [['playing', 'Playing', book.playingIntro, book.playing, false], ['making', 'Making', book.makingIntro, book.making, true]].forEach(([sec, label, intro, list, shy]) => {
@@ -111,7 +109,6 @@
     pno.textContent = p.getAttribute('aria-label');
     if (p.dataset.day && !seen.includes(p.dataset.day)) { seen.push(p.dataset.day); try { localStorage.setItem(SEEN, JSON.stringify(seen.slice(-400))); } catch {} }
     lamps.forEach((l, k) => { l.classList.toggle('lit', seen.includes(lampDays[k].dataset.day)); l.classList.toggle('here', lampDays[k] === p); });
-    document.querySelectorAll('.marks button').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === p.dataset.sec)));
     if (fromUser) {
       const h = p.dataset.day || (p.classList.contains('divider') ? p.dataset.sec : '');
       history.replaceState(null, '', h ? '#' + h : location.pathname);
@@ -146,43 +143,6 @@
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
   });
-  document.querySelectorAll('.marks button').forEach(b => b.addEventListener('click', () =>
-    show(b.dataset.go === 'days' ? lastIdx : pages.findIndex(p => p.dataset.sec === b.dataset.go))));
-
-  // calendar: one month at a time, written days are buttons
-  const cal = document.getElementById('cal'), grid = document.getElementById('cal-grid');
-  const months = [...new Set(dayPages.map(p => p.dataset.day.slice(0, 7)))];
-  let month = months[months.length - 1] || today.slice(0, 7);
-  function drawCal() {
-    grid.textContent = '';
-    const [y, m] = month.split('-').map(Number);
-    document.getElementById('cal-h').textContent = new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-    const mi = months.indexOf(month);
-    document.getElementById('cal-pm').disabled = mi <= 0;
-    document.getElementById('cal-nm').disabled = mi < 0 || mi >= months.length - 1;
-    ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => { const s = grid.appendChild(el('span', 'dow', d)); s.setAttribute('aria-hidden', 'true'); });
-    const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, len = new Date(y, m, 0).getDate();
-    for (let i = 0; i < lead; i++) grid.appendChild(el('span'));
-    for (let d = 1; d <= len; d++) {
-      const key = `${month}-${String(d).padStart(2, '0')}`;
-      const idx = pages.findIndex(p => p.dataset.day === key);
-      let c;
-      if (idx >= 0) {
-        c = el('button', '', String(d)); c.type = 'button';
-        c.setAttribute('aria-label', pages[idx].getAttribute('aria-label') + ': ' + pages[idx].querySelector('h2').textContent);
-        if (key === today) c.classList.add('is-today');
-        if (idx === cur) c.setAttribute('aria-current', 'true');
-        c.addEventListener('click', () => { cal.close(); show(idx); });
-      } else c = el('span', 'd', String(d));
-      grid.appendChild(c);
-    }
-  }
-  document.getElementById('cal-pm').addEventListener('click', () => { month = months[Math.max(0, months.indexOf(month) - 1)]; drawCal(); });
-  document.getElementById('cal-nm').addEventListener('click', () => { month = months[Math.min(months.length - 1, months.indexOf(month) + 1)]; drawCal(); });
-  document.getElementById('cal-btn').addEventListener('click', () => {
-    const p = pages[cur]; if (p.dataset.day) month = p.dataset.day.slice(0, 7);
-    drawCal(); cal.showModal();
-  });
 
   // a little heart on every guess (kept on this device only)
   const HK = 'mist-diary-hearts';
@@ -211,13 +171,14 @@
 
   const peek = document.getElementById('peek');
   document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
+    b.classList.add('peeled'); peek.addEventListener('close', () => b.classList.remove('peeled'), { once: true });
     const img = document.getElementById('peek-img');
     img.src = b.dataset.big; img.alt = b.dataset.name;
     document.getElementById('peek-name').textContent = b.dataset.name;
     document.getElementById('peek-credit').textContent = b.dataset.credit;
     peek.showModal();
   }));
-  [peek, cal].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  [peek].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
   document.querySelectorAll('.flap-cover').forEach(c => c.addEventListener('click', () => {
     c.closest('.flap').classList.add('open'); c.setAttribute('aria-expanded', 'true');
   }));
