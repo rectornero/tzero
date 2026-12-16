@@ -15,10 +15,10 @@ meta = f'''<title>Atlas of inspirations | TZERØ</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atlas of inspirations | TZERØ">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="https://tzero.live/assets/img/share/artache.jpg">
+<meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Artache logo over art from our own games">
+<meta property="og:image:alt" content="The TZERØ logo, The Videogame Journal, over art from our own games">
 <meta name="twitter:card" content="summary_large_image">
 </head><body class="reading games-page atlas-page">
 '''
