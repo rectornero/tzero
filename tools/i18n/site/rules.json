@@ -409,7 +409,7 @@
    "Letto sulla versione $1 · dic $2 · verificato, $3"
   ],
   [
-   "^(\\d+) out of (\\d+), from one source only \\(low confidence\\)$",
+   "^([\\d.,]+) out of (\\d+), from one source only \\(low confidence\\)$",
    "$1 su $2, da una sola fonte (bassa affidabilità)"
   ],
   [
@@ -451,6 +451,46 @@
   [
    "^about (\\d+) hours · Hardcore$",
    "circa $1 ore · Hardcore"
+  ],
+  [
+   "^Creature battlers$",
+   "Lotte tra creature"
+  ],
+  [
+   "^Il prossimo in Creature battlers$",
+   "Il prossimo in Lotte tra creature"
+  ],
+  [
+   "^(© .+) · official site key visual$",
+   "$1 · key visual dal sito ufficiale"
+  ],
+  [
+   "^(© .+) · official site art$",
+   "$1 · immagine dal sito ufficiale"
+  ],
+  [
+   "^(© .+) · Steam store art$",
+   "$1 · immagine dallo store di Steam"
+  ],
+  [
+   "^(© .+) · Nintendo eShop art$",
+   "$1 · immagine dal Nintendo eShop"
+  ],
+  [
+   "^(© .+) · Google Play store art$",
+   "$1 · immagine dallo store di Google Play"
+  ],
+  [
+   "^(© .+) · key art, Epic Games Store$",
+   "$1 · key art, Epic Games Store"
+  ],
+  [
+   "^(© .+) · launch key visual from (.+)$",
+   "$1 · key visual di lancio da $2"
+  ],
+  [
+   "^(.*)read (\\d+) dic (\\d+)$",
+   "$1letto il $2 dic $3"
   ]
  ]
 }
