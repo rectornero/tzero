@@ -25,7 +25,11 @@ export async function onRequest(ctx) {
     }
   }
   const r = db && await reader(request, db);
-  if (r) { ctx.data.reader = r; const res = await next(); const h = new Headers(res.headers); h.set('Cache-Control', 'no-store'); h.set('X-Robots-Tag', 'noindex'); return new Response(res.body, { status: res.status, headers: h }); }
+  if (r) {
+    ctx.data.reader = r; const res = await next(); const h = new Headers(res.headers); h.set('Cache-Control', 'no-store'); h.set('X-Robots-Tag', 'noindex');
+    if (r.cexp !== r.exp) h.append('Set-Cookie', `${COOKIE}=${await sign(db, { uid: r.uid, lid: r.lid, exp: r.exp })}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(r.exp).toUTCString()}`);
+    return new Response(res.body, { status: res.status, headers: h });
+  }
   if (url.pathname.startsWith('/api/')) return new Response('{"error":"closed"}', { status: 403, headers: { 'Content-Type': 'application/json' } });
   return new Response(CLOSED, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }

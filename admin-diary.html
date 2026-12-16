@@ -40,13 +40,17 @@ nav .add{margin-top:4px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .gate{max-width:460px;margin:80px auto;text-align:center;background:var(--paper);padding:30px;border-radius:26px}
 .help{margin:0 0 18px;color:var(--soft);font-size:15px}
+.sheet h3{margin:28px 0 8px;font:600 18px Fraunces,Georgia,serif}
+.lrow{padding:12px 14px;margin:0 0 8px;background:#fff;border-radius:14px;border:1.5px solid #ece9f4}
+.lrow small{display:block;color:var(--soft);font-size:14px}
+.lrow.ended{opacity:.65}
 @media (max-width:760px){.wrap{grid-template-columns:1fr}.sheet{padding:20px 16px}}
 </style>
 </head><body>
 <div class="bar">
   <h1>Write in the diary</h1>
   <span class="status" id="status" role="status" aria-live="polite"></span>
-  <a class="btn" href="https://mistsdiary.pages.dev/" target="_blank" rel="noopener">Open the diary</a>
+  <a class="btn" id="open" href="https://mistsdiary.pages.dev/" target="_blank" rel="noopener">Open the diary</a>
   <button class="btn main" id="save" type="button" disabled>Publish</button>
 </div>
 <section class="gate" id="gate" hidden><h2>Sign in first</h2><p id="gate-msg">This page is only for the diary's owner.</p><a class="btn main" href="/api/auth/login">Sign in with GitHub</a></section>
