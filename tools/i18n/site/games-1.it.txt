@@ -1,0 +1,380 @@
+## 1
+TZERØ · Giochi
+## 2
+Giochi
+## 3
+Ogni gioco di cui il giornale ha scritto, una stanza ciascuno, ordinati per genere. I nostri giochi stanno tra loro, segnati con una stella.
+## 4
+Generi
+## 5
+<1><2/>GdR open world e d’azione</1><3><4/>GdR a turni e tattici</3><5><6/>Giochi di carte</5><7><8/>Giochi di creature</7><9><10/>Competitivi e strategici</9><11><12/>Giochi narrativi e visual novel</11><13><14/>Giochi ritmici</13><15>Giocatore singolo</15><16>Oltre un singolo gioco</16>
+## 6
+Come leggere una scheda: Divertimento, Libertà o Impegno, e Prezzo
+## 7
+Il prezzo, come cifra reale
+## 8
+Quanto paghi per ciò che vuoi: il prezzo di un gioco completo con i suoi DLC, o quanto costa in media un personaggio desiderato in un gioco gratuito. La didascalia sotto l’etichetta dice cosa compra la cifra.
+## 9
+<1><2>Leggero</2></1><3><4>Rilassato</4></3><5><6>Equilibrato</6></5><7><8>Impegnato</8></7><9><10>Hardcore</10></9>
+## 10
+Impegno, giochi per giocatore singolo
+## 11
+Al posto della Libertà: le ore per la storia principale, in grande, con una parola e un colore per quanto il gioco chiede alle tue giornate, dal verde acqua (Leggero) al prugna (Hardcore). Il colore distingue solo il livello; più ore non è meglio né peggio.
+## 12
+Misure tenute separate, mai un unico voto: decidi tu cosa conta. <1>Come misuriamo →</1>
+## 13
+GdR open world e d’azione
+## 14
+Mondi grandi, combattimenti in tempo reale, personaggi da collezionare.
+## 15
+Arte della fascia: © Hotta Studio / Perfect World Games · © Hypergryph / GRYPHLINE · © Yostar
+## 17
+<1>In gioco</1>
+## 18
+Prezzo
+## 19
+per S-rank
+## 20
+Un open world di vita cittadina con le sue idee su cosa può regalare un gacha.
+## 22
+per Agente S-rank
+## 25
+Un GdR d’azione luminoso costruito su partite brevi.
+## 27
+per Operativo limitato
+## 28
+Uno sparatutto di squadra in terza persona.
+## 30
+per Battle Imagine top
+## 31
+Un GdR online anime, tornato dalla prima vita di Blue Protocol.
+## 32
+<1>Lasciato</1>
+## 33
+per Modifier S-rank
+## 35
+Seguito dal lancio: un gioco di combattimento affilato che ha sistemato molto con la prima patch.
+## 36
+Il gioco che ha riportato dentro Nero, e quello che ha imparato a mettere giù.
+## 38
+Monster Hunter con i filacaccia, più veloce e leggero, fatto per giocare insieme.
+## 39
+Cacciare insieme: mostri grandi, armi più grandi, amici a portata di chiamata.
+## 40
+GdR a turni e tattici
+## 41
+Squadre, turni e griglie: giochi che pianifichi più di quanto schivi.
+## 42
+Arte della fascia: © Bluepoch · © HoYoverse
+## 44
+<1>★ Artache</1><2>In lavorazione</2>
+## 45
+Divertimento: non ancora valutato
+## 46
+non valutato
+## 47
+<1>Divertimento</1><2><3>–</3></2><4>non tocca a noi valutarlo</4>
+## 48
+Libertà: ancora nessuna lettura
+## 49
+<1>Libertà</1><2><3><4/><5>?</5></3></2><6>al lancio</6>
+## 50
+quando esce
+## 51
+Il nostro GdR fantasy spaziale, dove ogni boss che fai amico rompe per sempre una meccanica gacha.
+## 53
+Viaggi nel tempo a turni attraverso il Novecento.
+## 54
+Il gioco che il giornale conosceva meglio, dalle guide sul meta al perché Nero continuava a tornarci.
+## 56
+per personaggio SSR
+## 58
+per Elite Doll
+## 59
+Tattica a turni su griglia, seguita al lancio globale.
+## 61
+<1>Divertimento</1><2><3>–</3></2><4>non ancora valutato</4>
+## 62
+Tattica in tempo reale con un sistema di build profondo, spiegato dalle basi.
+## 63
+Mazzi, bustine e la matematica di una buona mano.
+## 64
+Arte della fascia: © Pokémon / Nintendo / Creatures / GAME FREAK · © Pokémon / Nintendo / Creatures / GAME FREAK / DeNA
+## 65
+Il nostro gioco di carte per due, nostalgia dello spazio profondo.
+## 67
+per Combattente limitato
+## 68
+Un deckbuilder roguelite cupo, giocato una partita alla volta.
+## 70
+per mazzo, guadagnato giocando
+## 71
+Il gioco di carte Pokémon completo, su PC e telefono.
+## 73
+per mazzo top
+## 74
+Carte Pokémon tascabili: guide ai mazzi dei primi mesi del meta.
+## 76
++ set di carte
+## 77
+Quanto dovrebbe costare un simulatore di giochi di carte, e la polemica che lo ha chiesto.
+## 78
+Giochi di creature
+## 79
+Cattura, allena, combatti.
+## 80
+Arte della fascia: © Pokémon / Nintendo / Creatures / GAME FREAK · © Crema / Humble Games
+## 82
+Lotte Pokémon in tempo reale, tutte dentro Luminopoli.
+## 84
+<1>In arrivo</1>
+## 85
+<1>Libertà</1><2><3><4/><5>?</5></3></2><6>troppi pochi dati</6>
+## 86
+non annunciato · HoYoverse non ha detto come sarà venduto il gioco; le guide si aspettano banner di personaggi
+## 87
+non ancora annunciato
+## 89
+tutto incluso
+## 90
+L’acchiappacreature online, dalla panoramica alla recensione.
+## 91
+per Pokémon, guadagnato giocando
+## 92
+Lotte Pokémon e basta: costruzione del roster e strategie iniziali.
+## 93
+Una partita alla cieca attraverso Paldea.
+## 94
+Competitivi e strategici
+## 95
+Code classificate, scontri di squadra e giochi mentali.
+## 96
+Arte della fascia: © Takara Tomy / Bandai Namco
+## 97
+Il nostro gioco di strategia sociale: tutti vedono la tua Zona, nessuno vede i tuoi accordi.
+## 100
+Giocattoli + premi nell’app · una trottola dell’app: nessun prezzo fisso, nel caso peggiore senza limite
+## 101
+nessun prezzo fisso
+## 102
+Trottole, prese sul serio.
+## 103
+Giochi narrativi e visual novel
+## 104
+Giochi che ricordi per ciò che vi è successo.
+## 105
+Arte della fascia: © HoYoverse
+## 106
+La nostra visual novel di mistero: un condominio bianco in riva al mare.
+## 108
+per vicino · abiti a estrazione
+## 109
+Giochi ritmici
+## 110
+Note, band e tempismo.
+## 111
+Arte della fascia: © BanG Dream! Project © Craft Egg Inc. © bushiroad All Rights Reserved. · © SEGA / © Colorful Palette Inc. / © Crypton Future Media, INC. www.piapro.net · © Happy Elements
+## 113
+Il gioco di band con cui BanG Dream! è cresciuto, ancora attivo.
+## 115
+Miku e cinque unità, una canzone alla volta.
+## 117
+Unità di idol su un palco tutto loro.
+## 118
+per membro SSR
+## 119
+Il nuovo gioco ritmico di BanG Dream!, appena iniziato.
+## 120
+Giochi per giocatore singolo
+## 121
+Comprati una volta, giocati fino in fondo: quelli che abbiamo scelto, a parte i giochi a cui continuiamo a tornare.
+## 122
+Arte della fascia: © ATLUS / SEGA · © Nintendo
+## 123
+<1>Crediti delle immagini. </1>© Hotta Studio / Perfect World Games · © HoYoverse · © Hypergryph / GRYPHLINE · © Yostar · © Seasun · © Bandai Namco Entertainment / A PLUS JAPAN / Shanghai BOKURA · © Kuro Games · © CAPCOM · © Bluepoch · © XD · © Sunborn · © Neocraft · © Smilegate · © Pokémon / Nintendo / Creatures / GAME FREAK · © Pokémon / Nintendo / Creatures / GAME FREAK / DeNA · © Bushiroad · © Crema / Humble Games · © Takara Tomy / Bandai Namco · © BanG Dream! Project © Craft Egg Inc. © bushiroad All Rights Reserved. · © SEGA / © Colorful Palette Inc. / © Crypton Future Media, INC. www.piapro.net · © Happy Elements · © BanG Dream! Project © FROMTOKYO © Bushiroad · © Nintendo · © OMOCAT · © ATLUS / SEGA · © IO Interactive · © Square Enix · © Sony Interactive Entertainment / Insomniac Games · © TRAGsoft / indie.io. Le key art appartengono all’editore di ciascun gioco; la stanza di ogni gioco ne cita la fonte.
+## 124
+Oltre un singolo gioco
+## 125
+Tra i giochi
+## 126
+Pezzi sul gacha e sui giochi in generale: spesa, design, industria.
+## 128
+Recensioni dei primi anni del giornale.
+## 130
+Da dove viene TZERØ: programmi, retroscena, svolte.
+## 131
+Altri giochi
+## 132
+Giochi che non hanno più una stanza tutta loro: Pokémon UNITE, Shadowverse: Worlds Beyond, Overwatch.
+## 133
+Cerchi la lista semplice, dal più vecchio al più nuovo? <1>L’archivio completo</1>.
+## 134
+Chiudi
+## 135
+Giochi | TZERØ
+## 136
+Ogni gioco di cui TZERØ ha scritto, una stanza ciascuno, ordinati per genere: recensioni, saggi, guide e storia delle patch, con i nostri giochi tra loro.
+## 137
+# su #
+## 138
+Divertimento, su #
+## 139
+Un numero con un decimale, rosso sotto #, giallo da # a #, blu da # a #, verde da #. Il voto di Nero quando lo firma; fino ad allora, la nostra stima da critica, giocatori e store, e la scheda dice su quante fonti si basa. Le fonti sono nella pagina di ogni gioco.
+## 140
+Libertà, da # a #
+## 141
+Quanto spazio un gioco lascia ai tuoi soldi, al tuo tempo e alla tua attenzione. L’indicatore si riempie da # a sinistra a # a destra, e il numero grande è la lettura, negli stessi quattro colori: rosso sotto #, giallo da # a #, blu da # a #, verde da #. L’intervallo probabile è nell’Analisi di ogni gioco.
+## 142
+ARPG · # giochi
+## 143
+Divertimento: # su #, nostra stima da # fonti (critica e giocatori). Fonti nella pagina del gioco
+## 144
+<1>Divertimento</1><2><3>#</3></2><4>nostra stima, # fonti</4>
+## 145
+Libertà # su # (un po’ di spazio), probabilmente tra # e #
+## 146
+<1>Libertà</1><2><3><4/><5/><6/><7>#</7></3></2><8>un po’ di spazio</8>
+## 147
+Gratis per iniziare · personaggio S-rank desiderato: € # o circa # settimane di gioco gratuito
+## 148
+Divertimento: # su #, nostra stima da # fonti (critica). Fonti nella pagina del gioco
+## 149
+Libertà # su # (poco spazio), probabilmente tra # e #
+## 150
+<1>Libertà</1><2><3><4/><5/><6/><7>#</7></3></2><8>poco spazio</8>
+## 151
+Gratis per iniziare · Agente S-rank desiderato: € # o circa # settimane di gioco gratuito
+## 152
+Il gacha preferito di Nero nel #: prima lo stile, e generoso dove gli altri non lo sono.
+## 153
+Gratis per iniziare · Operatore #★ desiderato: € # o circa # settimane di gioco gratuito
+## 154
+per Operatore #★
+## 155
+Arknights in #D: combattimenti in tempo reale e una base da costruire.
+## 156
+Divertimento: # su #, nostra stima solo dai giocatori dell’App Store. Fonti nella pagina del gioco
+## 157
+<1>Divertimento</1><2><3>#</3></2><4>solo giocatori App Store</4>
+## 158
+Gratis per iniziare · Trekker #★ desiderato: € # o circa # settimane di gioco gratuito
+## 159
+per Trekker #★
+## 160
+Divertimento: # su #, nostra stima solo dai giocatori di Steam. Fonti nella pagina del gioco
+## 161
+<1>Divertimento</1><2><3>#</3></2><4>solo giocatori Steam</4>
+## 162
+Gratis per iniziare · Operativo limitato desiderato: € # o circa # settimane di gioco gratuito
+## 163
+Gratis per iniziare · Battle Imagine top desiderata: € # o circa # settimane di gioco gratuito
+## 164
+Divertimento: # su #, nostra stima solo dai giocatori di Google Play. Fonti nella pagina del gioco
+## 165
+<1>Divertimento</1><2><3>#</3></2><4>solo giocatori Google Play</4>
+## 166
+Gratis per iniziare · Modifier S-rank desiderato: € # o circa # settimane di gioco gratuito
+## 167
+Un gioco d’azione veloce che il giornale ha seguito fino al suo # anniversario.
+## 168
+Divertimento: # su #, nostra stima solo dalla critica di Metacritic. Fonti nella pagina del gioco
+## 169
+<1>Divertimento</1><2><3>#</3></2><4>solo critica Metacritic</4>
+## 170
+Gratis per iniziare · Resonator #★ desiderato: € # o circa # settimane di gioco gratuito
+## 171
+per Resonator #★
+## 172
+Gratis per iniziare · personaggio #★ desiderato: € # o circa # settimane di gioco gratuito
+## 173
+per personaggio #★
+## 174
+Libertà # su # (molto spazio), probabilmente tra # e #
+## 175
+<1>Libertà</1><2><3><4/><5/><6/><7>#</7></3></2><8>molto spazio</8>
+## 176
+€ # · + circa € # per l’espansione Sunbreak; armature stratificate e abiti dei compagni sono estetici a pagamento facoltativi
+## 177
++ € # Sunbreak
+## 178
+€ # · + circa € # per l’espansione Iceborne; armature stratificate e gesti sono estetici a pagamento facoltativi
+## 179
++ € # Iceborne
+## 180
+TRPG · # giochi
+## 181
+Gratis per iniziare · Arcanista #✦ desiderato: € # o circa # settimane di gioco gratuito
+## 182
+per Arcanista #✦
+## 183
+Gratis per iniziare · personaggio SSR desiderato: € # o circa # settimane di gioco gratuito
+## 184
+Un GdR tattico con l’occhio di un pittore, seguito personaggio per personaggio nel #.
+## 185
+Gratis per iniziare · Elite Doll desiderata: € # o circa # settimane di gioco gratuito
+## 186
+Gratis per iniziare · Echomancer #★ desiderato: € # o circa # settimane di gioco gratuito
+## 187
+per Echomancer #★
+## 188
+CCG · # giochi
+## 189
+Gratis per iniziare · Combattente limitato desiderato: € # o circa # settimane di gioco gratuito
+## 190
+€ # per mazzo · nell’app nulla è venduto per soldi veri: le carte arrivano dal gioco, dal crafting e dal battle pass, più le carte codice dei prodotti fisici
+## 191
+Gratis per iniziare · carte chiave di un mazzo desiderato: € # o circa # settimane di gioco gratuito
+## 192
+€ # · + circa € # per ogni nuovo set di carte, mai a caso
+## 193
+MON · # giochi
+## 194
+€ # · + circa € # per l’espansione Mega Dimension, mai a caso
+## 195
++ € # espansione
+## 196
+Il GdR open world di HoYoverse per catturare creature, previsto per la primavera #.
+## 197
+€ # · shop chiuso nel #: non c’è più niente da comprare
+## 198
+€ # per Pokémon · reclutati con Punti Vittoria gratuiti, Biglietti Compagno o una prova giornaliera gratuita, o trasferiti da HOME; pass, abbonamento e spazio sono gli extra a pagamento
+## 199
+€ # · + € # per il DLC, mai a caso
+## 200
++ € # DLC
+## 201
+PVP · # giochi
+## 202
+ADV · # giochi
+## 203
+La nostra visual novel noir, in lavorazione dal #.
+## 204
+Libertà # su # (molto spazio), probabilmente tra # e #. Provvisoria: letta prima del lancio da ciò che lo studio ha detto
+## 205
+<1>Libertà</1><2><3><4/><5/><6/><7>#</7></3></2><8>provvisoria</8>
+## 206
+€ # per vicino · ogni vicino e la sua storia sono gratis, parola dello studio; le estrazioni vendono abiti e decorazioni, e il loro prezzo si legge sulla versione di lancio
+## 207
+Il simulatore di vita accogliente di HoYoverse su un piccolo pianeta, in uscita il # dicembre #.
+## 208
+RHY · # giochi
+## 209
+Gratis per iniziare · membro #★ in evidenza desiderato: circa € # (nostra stima) o circa # settimane di gioco gratuito
+## 210
+per #★ in evidenza
+## 211
+Gratis per iniziare · carta #★ in evidenza desiderata: circa € # (nostra stima) o circa # settimane di gioco gratuito
+## 212
+Gratis per iniziare · carta #★ desiderata: circa € # (nostra stima) o circa # settimane di gioco gratuito
+## 213
+per carta #★
+## 214
+Gratis per iniziare · membro SSR desiderato: circa € # (nostra stima) o circa # settimane di gioco gratuito
+## 215
+SOLO · # giochi
+## 221
+Tutti i # articoli →
+## 237
+<1>L’album di Ache · #/#</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Dove vive Ache</5> · <6>Tutti gli articoli</6> · <7>Giochi</7> · <8>Next-gen</8> · <9>Lavora con noi</9> · <10>Cronologia</10> · <11>Archivio</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ è una pubblicazione di Artache Creative Studio, #
+## 238
+<1>Adesivo ottenuto · # su #</1><2>Ogni stanza</2><3>Apri l’album →</3>

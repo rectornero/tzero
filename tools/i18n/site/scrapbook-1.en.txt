@@ -1,0 +1,174 @@
+## 1
+Ache's scrapbook
+## 2
+Stickers you <1>earn</1>
+## 3
+The scrapbook
+## 4
+Reading
+## 5
+Empty slot. How to earn it: Read an article to the end. Any one.
+## 6
+<1>?</1><2>Read an article to the end. Any one.</2>
+## 7
+Empty slot. How to earn it: Read five articles to the end. No rush. They don't expire.
+## 8
+Empty slot. How to earn it: Read ten articles to the end. I'll take a photo.
+## 9
+Empty slot. How to earn it: Read a Devlog to the end. That's where games get made.
+## 10
+<1>?</1><2>Read a Devlog to the end. That's where games get made.</2>
+## 11
+Empty slot. How to earn it: Read one of the old gacha-years articles to the end. They have a note on top.
+## 12
+<1>?</1><2>Read one of the old gacha-years articles to the end. They have a note on top.</2>
+## 13
+Exploring the journal
+## 14
+Empty slot. How to earn it: Walk through every room in the menu: Games, Story, the studio and all posts.
+## 15
+Empty slot. How to earn it: Open the rooms of three different games on the Games page.
+## 16
+Empty slot. How to earn it: Open the Devlog, Studio and Archive lists. All three.
+## 17
+Empty slot. How to earn it: Follow the story to its last save point.
+## 18
+<1>?</1><2>Follow the story to its last save point.</2>
+## 19
+Empty slot. How to earn it: Read the studio page to the end. That's where the name comes from.
+## 20
+<1>?</1><2>Read the studio page to the end. That's where the name comes from.</2>
+## 21
+Empty slot. How to earn it: Read the Statement of Conduct to the bottom. Nobody reads to the bottom.
+## 22
+<1>?</1><2>Read the Statement of Conduct to the bottom. Nobody reads to the bottom.</2>
+## 23
+Empty slot. How to earn it: Read our next-gen pledge to the end.
+## 24
+<1>?</1><2>Read our next-gen pledge to the end.</2>
+## 25
+Ache's mischief
+## 26
+Empty slot. How to earn it: Let me out, then catch me. If you can. Click my star.
+## 27
+<1>?</1><2>Let me out, then catch me. If you can. Click my star.</2>
+## 28
+Empty slot. How to earn it: My bed is the star in the header. Tuck me in.
+## 29
+<1>?</1><2>My bed is the star in the header. Tuck me in.</2>
+## 30
+Empty slot. How to earn it: Catch me and ask me to stay somewhere. I'll hate it.
+## 31
+<1>?</1><2>Catch me and ask me to stay somewhere. I'll hate it.</2>
+## 32
+Empty slot. How to earn it: Catch me and offer me something nice. I like nice things.
+## 33
+<1>?</1><2>Catch me and offer me something nice. I like nice things.</2>
+## 34
+Empty slot. How to earn it: Catch me and ask for a secret.
+## 35
+<1>?</1><2>Catch me and ask for a secret.</2>
+## 36
+Empty slot. How to earn it: Catch me and pick a fight. Then win it.
+## 37
+<1>?</1><2>Catch me and pick a fight. Then win it.</2>
+## 38
+Empty slot. How to earn it: Beat me on the hardest setting. The one with the book.
+## 39
+<1>?</1><2>Beat me on the hardest setting. The one with the book.</2>
+## 40
+Empty slot. How to earn it: Lose a fight against me. Proudly.
+## 41
+<1>?</1><2>Lose a fight against me. Proudly.</2>
+## 42
+Odd corners
+## 43
+Empty slot. How to earn it: Where I live there's a terminal. Ask it for a secret.
+## 44
+<1>?</1><2>Where I live there's a terminal. Ask it for a secret.</2>
+## 45
+Empty slot. How to earn it: Where I live, try to delete me. Go on. Try.
+## 46
+<1>?</1><2>Where I live, try to delete me. Go on. Try.</2>
+## 47
+Empty slot. How to earn it: I change clothes with the seasons. Make me change them. The Skin button.
+## 48
+<1>?</1><2>I change clothes with the seasons. Make me change them. The Skin button.</2>
+## 49
+Empty slot. How to earn it: An old arcade code still works here. Up, up…
+## 50
+<1>?</1><2>An old arcade code still works here. Up, up…</2>
+## 51
+The last page
+## 52
+<1>Every empty slot says how to earn it. Click a sticker and Ache tells you about it.</1>
+## 53
+House rules
+## 54
+No clock in here
+## 55
+Every sticker is earned by reading, exploring or playing. Nothing to hunt for on the pages.
+## 56
+No timers, no dailies, no streaks, no login rewards. Nothing expires.
+## 57
+No random drops and no duplicates: you always know what earns what.
+## 58
+Every empty slot tells you how to earn it, and how far along you are.
+## 59
+It's how Artache wants games to work: rewards from play, time that stays yours.
+## 60
+Your save file
+## 61
+What this browser remembers
+## 62
+No account. Your save file lives only in this browser and is never sent anywhere. It remembers the articles you've finished, where you stopped, and your stickers, so Ache can say hi when you come back.
+## 63
+Save started
+## 64
+Visits
+## 65
+Articles finished
+## 66
+Pages seen
+## 67
+Stickers
+## 68
+Articles you finished
+## 69
+None yet. Read one to the end and it shows up here (and Ache has a sticker for you).
+## 70
+Save code
+## 71
+Carry your save to another browser: copy the code here, paste it there.
+## 72
+Copy my save code
+## 73
+Load this code
+## 74
+Start over
+## 75
+Deletes the save file in this browser: articles, stickers, everything. Ache will pretend not to know you.
+## 76
+Delete my save file
+## 77
+Ache's scrapbook · TZERØ
+## 78
+# stickers, and none of them is hidden on a page. You earn them by reading articles to the end, walking through the rooms of the journal and playing with me. Each one sticks here for good. I'll comment on each one. Obviously.
+## 79
+of # earned
+## 80
+<1>?</1><2>Read five articles to the end. No rush. They don't expire.</2><3><4># / #</4></3>
+## 81
+<1>?</1><2>Read ten articles to the end. I'll take a photo.</2><3><4># / #</4></3>
+## 82
+<1>?</1><2>Walk through every room in the menu: Games, Story, the studio and all posts.</2><3><4># / #</4></3>
+## 83
+<1>?</1><2>Open the rooms of three different games on the Games page.</2><3><4># / #</4></3>
+## 84
+<1>?</1><2>Open the Devlog, Studio and Archive lists. All three.</2><3><4># / #</4></3>
+## 85
+There's one more sticker. It shows up here when the other # are found. # to go. No rush. Really.
+## 86
+# dic #
+## 87
+Ache's sticker scrapbook: # stickers you earn by reading and exploring TZERØ. No timers, no dailies, no random drops. Your save file stays in your browser.

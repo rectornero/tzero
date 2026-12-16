@@ -1,0 +1,132 @@
+## 1
+Artache, thinking out loud
+## 2
+Idea <1>Lab</1>
+## 3
+Small ideas for the games we're making. Each one comes with a toy you can play in thirty seconds, no install. Heart the ones you want: one ❤ per idea, and the most loved becomes the next devlog or prototype.
+## 4
+<1>Tap ❤ on the ones you want</1>
+## 5
+The ideas
+## 6
+<1>Liminal Outliers</1><2>Follow the warm light</2>
+## 7
+<1>AI◆ICE</1><2>Read the dream</2>
+## 8
+<1>Overgame</1><2>A solo night on Soul Street</2>
+## 9
+<1>DeadenD</1><2>Dead ends that teach</2>
+## 10
+<1>Most loved right now</1><2>Hearts open soon.</2>
+## 11
+Liminal Outliers <1>mystery visual novel · in the works</1>
+## 12
+A dark apartment hall at night; warm light from the porter's lodge spills across the floor toward the stairs
+## 13
+Hints
+## 14
+Follow the warm light
+## 15
+No sparkles and no question marks. The only hint in the building is the warm light from the porter's lodge, leaking toward what matters. You learn to read light the way the tenants do.
+## 16
+<1>▶</1><2>The hall at night</2><3>Find three things</3>
+## 17
+Heart this idea
+## 18
+Move your torch. Find three things the light points at.
+## 19
+<1>From the game</1> Screens from the prologue build. Backgrounds AI-generated (ChatGPT) under Nero's art direction; interface built in Ren'Py.
+## 20
+A rusty white railing on a rocky seafront at sunset, with a calm sea and a small coastal town in the distance. The text band reads: "This is the first time I don't lean on the fence by myself."
+## 21
+Main menu of Liminal Outliers: a brass building intercom holds the menu buttons, in front of the glass entrance of a white seaside apartment building in late-afternoon sun.
+## 22
+ContraryQuest <1>a very short RPG · behind the tape</1>
+## 23
+Say no to the quest · tap to turn over ↻
+## 24
+Choices · paused
+## 25
+Say no to the quest
+## 26
+The toy is resting while the whole village is redrawn. The idea stays: every quest can be turned down, and turning it down is a real choice.
+## 27
+AI-ICE <1>a two-player card game · said "Alice" · work in progress</1>
+## 28
+AIs try to remember a lost mankind: its dreams, hearts and memories. A match is a fight for discovery, and it ends with both players shaking hands. No dice, no boards.
+## 29
+Two glowing dreams, one of music notes and one of leaves and stars, meeting in a burst of light
+## 30
+Card play
+## 31
+Read the dream
+## 32
+Your rival's dream hides a meaning: Music, Fate or Nature. Every card you play makes the dream give away a little hint. Guess it right and its Essence fills faster. Then it fills yours, out of kindness.
+## 33
+<1>▶</1><2>Two dreams meet</2><3>Discover what the other one means</3>
+## 34
+Fill their Essence. Watch the hints.
+## 35
+<1>From the game</1> <2>Work in progress.</2> AI◆ICE is in development; cards, box and art will change. Card art AI-generated; card frame designed with Claude.
+## 36
+AI◆ICE card "Aqua Beat", a Music Entity: a cheerful blue-haired girl in a sailor cap plays a blue drum kit while fish and dolphins swim around her. Work in progress.
+## 37
+AI◆ICE card "Star's Reach", a Fate Relic with a gold frame: a dark longbow shaped like a crescent moon against a starry night. Work in progress.
+## 38
+AI◆ICE card "Prima, Keeper of Fate", an Ultra Rare Fate Entity: a tiny cloaked figure looks up at a vast spired castle beneath a starry sky. Work in progress.
+## 39
+Overgame <1>a social strategy game that lasts weeks · <2>play on Soul Street</2></1>
+## 40
+Trade favours, sign Contracts, betray, and stay out of the Red Zone. <1>Everyone sees your Zone. No one sees your deals.</1> The toy uses simplified rules, not the real ones.
+## 41
+Two hooded figures shaking hands on a wet night street, each hiding a card; the street glows red at the far end
+## 42
+Practice
+## 43
+A solo night on Soul Street
+## 44
+A full game lasts weeks and needs a whole community. This would be a short solo night against three street regulars, to learn how a deal feels before you play with people. Same rules, nobody real to betray.
+## 45
+<1>▶</1><2>Soul Street, after dark</2><3>Three nights, three deals</3>
+## 46
+Three nights, three deals. Stay out of the red.
+## 47
+<1>From the game</1> Screenshots of the Soul Street web app in a demo game. Every name shown is invented; no real player appears.
+## 48
+Overgame's General Ranking screen: six players with hexagon sigil portraits, five in the Green Zone and one in the Red Zone.
+## 49
+Overgame's "Sign a Pact" screen: five pact cards in a row above a menu to choose a player and a "Send the offer" button.
+## 50
+Where the thrillers started. <1>Some memories are better left forgotten.</1> The toy is a made-up case, so nothing here touches the real one.
+## 51
+A dark corridor ending at a bricked-up door, under one bulb, with red VHS tracking lines
+## 52
+Choices
+## 53
+Dead ends that teach
+## 54
+A dead end isn't a game over, it's a lesson. Rewind the tape one step and keep what you learned: a code, a name, a door you now know is locked. Failing is how you find the way out.
+## 55
+<1>▶</1><2>A made-up case</2><3>Get out of the building</3>
+## 56
+Get out of the building. You may have to die first.
+## 57
+DeadenD logo: the word DEADEND in bold white capitals, with the final D in red and a short red line underneath.
+## 58
+How the votes work
+## 59
+Hearts are counted on this site, one number per idea. We don't track you: your browser only remembers which ideas you hearted, so the button stays lit. Counts can take a minute to catch up. Hearts aren't a promise. If the most loved idea turns out not to work, we'll say so in the devlog, and why.
+## 60
+Every idea follows our one rule: <1>games that respect your time</1>.
+## 61
+Idea Lab | TZERØ
+## 62
+Small ideas for Artache's games, each with a toy you can play in thirty seconds. Tap the heart on the ones you want: the most loved idea becomes the next devlog or prototype.
+## 63
+Miriam, #, lives in a white nine-storey block of flats in a seaside town. Things there feel surreal, uncanny, slightly off. The toy uses a stand-in room, not the story.
+## 64
+DeadenD <1>noir visual novel · Nero's first, #</1>
+## 65
+<1>From the game</1> The # wordmark, typeset in DejaVu Sans. Screens with the new # characters come later. Made with Ren'Py.
+## 66
+<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Idea Lab</5> · <6>Where Ache lives</6> · <7>All posts</7> · <8>Games</8> · <9>Next-gen</9> · <10>Work with us</10> · <11>Timeline</11> · <12>Archive</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>TZERØ is a publication of Artache Creative Studio, #

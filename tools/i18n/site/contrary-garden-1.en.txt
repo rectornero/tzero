@@ -1,0 +1,102 @@
+## 1
+A Skulled One gardener tends metal flowers under a blood moon
+## 2
+An Artache Jam Jar · in development · coming to itch.io
+## 3
+Contrary Garden: My Grass Looks Darker
+## 4
+Metal plants that sing sugary J-pop, in a garden where gardening is taboo.
+## 5
+The only enemy in this garden is the gardener.
+## 6
+Android
+## 7
+Rating to be confirmed
+## 8
+The pitch
+## 9
+Among the <1>Skulled Ones</1>, goat-skulled folk who think war is normal and gardening is shameful, you're <2>Little Thirteen</2>, a greenhorn with greening horns and a secret plot. Merge thistles and roses up to Titans, Colossi and Plant Gods, fuse them into hybrids, and take them into grid card battles against the neighbours who run the Gardening Inquiry.
+## 10
+What you do
+## 11
+The Quiet Plot
+## 12
+A merge garden. Sow, then drag a plant onto its twin to climb the ladder: grown, final, Titan, Colossus, Plant God. Fuse two kinds on the Fusion Tree. Petals and sap fly on every merge. There's no stamina and no timer: time away fills <1>Night Dew</1>, which never decays.
+## 13
+The Card Run
+## 14
+A grid auto-battler. Plant your cards on a five by three grid, press <1>FIGHT</1> and watch about fifteen seconds of plants fighting, best of five; survivors grow. Pick a band: Overgrowth merges and tanks, Mosh fuses for power, Choir swarms, Blight disrupts. Keep a Plant God alive and its Overgod rises for another way to win.
+## 15
+The Greenhorn Trials
+## 16
+The Merch Stand
+## 17
+A free parody gacha. Seed packets for plants and outfits, ten at a time if you like, paid only in in-game Mulch, with the odds printed and nothing for sale. Weekly banners can be unchained from their dates.
+## 18
+The world
+## 19
+Mother Vorga, judge of the Trials, knitting
+## 20
+Mother Vorga judges the Trials. She knits through all of them.
+## 21
+The Skulled Ones aren't evil, just metal. A hard fight is good manners, and keeping something alive on purpose is the most scandalous thing you can do. <1>Greenhorn</1> is the worst word in town: horns stained green from leaning over leaves.
+## 22
+The plants look like album covers and sing like J-pop idols. The lyrics are blunt metal lyrics; all the sugar is in the music. Expect dark jokes, and no gore beyond plant sap.
+## 23
+The Merch Stand at night: seed packets on a thorny wooden counter under purple curtains and a blood moon
+## 24
+The Merch Stand, behind every banner
+## 25
+The Plant God of the daisy ladder
+## 26
+A Plant God, the top of the daisy ladder (art in progress)
+## 27
+From the test build
+## 28
+Card Run: placing a Fern against Sister Vex's Choir band
+## 29
+Card battle
+## 30
+The Quiet Plot with merged giants and the action bar
+## 31
+A five-star pull: Gala Diva, the rose outfit
+## 32
+Choose your band: Overgrowth, Mosh, Choir, Blight
+## 33
+Choose your band
+## 34
+Story: Grimgor greets a greenhorn at his fence
+## 35
+Grimgor in the story
+## 36
+Victory
+## 37
+Status and what's next
+## 38
+<1>Get a letter when it's out</1> <2>All games</2>
+## 39
+Our rules, and who made it
+## 40
+Free parody gachas, with the odds printed
+## 41
+No timers and no streaks
+## 42
+An "Unchain time" button next to every date
+## 43
+Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <1>With AI. For People.</1> <2>Artache Creative Studio</2>
+## 44
+Contrary Garden: My Grass Looks Darker | TZERØ
+## 45
+Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache's Jam Jars, in development for Android.
+## 46
+Test build #
+## 47
+The story: # stages and # stars against four rivals, Grimgor the Hoarder, Sister Vex, Kettlebrand and Mother Mildew, judged by Mother Vorga. Win, and you win your name.
+## 48
+#★ Gala Diva
+## 49
+Victory, #-# against Grimgor
+## 50
+Real screens from the # Android test build.
+## 51
+<1>In sviluppo.</1> The current Android test build is #. Contrary Garden is coming to itch.io as a one-time purchase, with Google Play later. The store link goes here once the page exists.

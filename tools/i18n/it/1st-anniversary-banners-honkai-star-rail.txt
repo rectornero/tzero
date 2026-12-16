@@ -1,0 +1,26 @@
+## title
+I banner del primo anniversario | Honkai: Star Rail
+## ache.title
+Buon compleanno, Star Rail! Ache ha fatto una torta
+## ache.note
+I banner del primo anniversario di Star Rail. Gli anniversari sono una festa che giocatori e studi condividono, ed è bellissimo. Quell'atmosfera però fa sembrare ogni banner una festa a cui dovresti partecipare. Il regalo di compleanno migliore è quello che non devi comprare.
+## ache.watch.0
+il clima di spesa “festeggia con noi”
+## ache.watch.1
+banner da grande evento uno sopra l'altro
+## ache.watch.2
+l'entusiasmo di chi è ancora dentro il giro
+## ache.tip
+Festeggia giocando. Se prima dell'evento non avevi in mente di spendere, non devi farlo adesso.
+## ache.lines.0
+è il compleanno del gioco, non il tuo
+## ache.lines.1
+i cappellini da festa non rendono i pull più economici
+## ache.lines.2
+lui era gasato. io sono il dopo sbornia
+## ng.then.title
+Il gioco a cui ho dato di più
+## ng.then.body
+Star Rail è dove ho dato di più: due account, tier list, piani per i banner, e i 1.500 euro su The Herta che mi hanno fatto fermare. Non rimpiango le guide. Alla gente sono state utili, e io ho imparato come funziona questo design dall'interno.\n\nRileggendole oggi, vedo un gioco bellissimo la cui potenza dipende sempre di più dai duplicati e dai nuovi arrivi. È un problema risolvibile. Scelte più poche e più chiare, e una potenza che non scappa via, lascerebbero respirare tutto ciò che Star Rail fa bene.
+## ng.stamp.label
+Scritto a marzo 2024

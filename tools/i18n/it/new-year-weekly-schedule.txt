@@ -1,0 +1,90 @@
+## title
+Il calendario settimanale per il nuovo anno
+## excerpt
+Ciao, lettori di RectorNews! Oggi abbiamo grandi notizie per voi: è stato fissato un nuovo calendario di pubblicazione per questo sito! Avrete un nuovo articolo ogni giorno, e ogni giorno sarà dedicato a uno dei temi principali di RectorNews!
+## b0
+Ciao, lettori di <1>RectorNews</1>! Oggi abbiamo grandi notizie per voi: è stato fissato un nuovo calendario di pubblicazione per questo sito!
+## b1
+Avrete un nuovo articolo ogni giorno, e ogni giorno sarà dedicato a uno dei temi principali di <1>RectorNews</1>!
+## b2
+Tutto questo partirà da domani, sarà testato durante dicembre e proseguirà per tutto il 2018 (con le dovute modifiche, se servirà).
+## b3
+Vediamo insieme come funziona.
+## b4
+Lunedì – Recensioni anime
+## b6
+Ogni lunedì troverete qui un <1>anime nuovo di zecca recensito</1>!
+## b7
+Abbiamo <1>migliorato</1> la struttura delle recensioni, così da avere una <2>parte senza spoiler</2> che potete leggere anche prima di guardare l’anime. Faremo del nostro meglio per aiutarvi a esplorare il mondo degli anime e rendere comodo il vostro viaggio.
+## b8
+Copriremo tutti i titoli inclusi nella splendida <1>/r/anime recommendation chart 6.0</1>, pubblicata su Reddit da <2>lukeatlook</2>, aggiungendo anche molti altri titoli.
+## b9
+Ovviamente vi daremo presto una pagina per navigare tra tutte le recensioni.
+## b10
+Siete pronti a iniziare con noi questo lungo viaggio tra gli anime?
+## b11
+Martedì – Analisi di videogiochi
+## b13
+Lunedì è il giorno in cui ci tufferemo in alcuni <1>aspetti specifici dei videogiochi più famosi del nostro tempo</1>.
+## b14
+Ne avete già visto un primo esempio nella serie di articoli “Overwatch Hero UX”, già in pubblicazione.
+## b15
+Per ora, aspettatevi un’<1>esperienza molto più ampia, che abbraccia più giochi e più aspetti dei giochi</1>.
+## b16
+Mercoledì – Rassegna stampa
+## b18
+È un tipo di notizie completamente nuovo per questo sito: raccoglieremo articoli dai siti di notizie anime e gaming più rilevanti e vi presenteremo le <1>tendenze e i temi emergenti della settimana</1>.
+## b19
+Giovedì – Analisi di anime
+## b20
+Il giovedì analizzeremo in profondità qualche <1>aspetto di anime specifici o temi ricorrenti e rilevanti</1>.
+## b21
+Quando analizzeremo anime specifici, ci concentreremo sul messaggio delle loro storie, o su un tema specifico che portano avanti.
+## b22
+Quando analizzeremo dei temi, studieremo come vengono sviluppati da anime diversi, facendo parallelismi e mettendo in luce i rimandi. In questo caso, un tema può essere anche l’estetica, l’arte o la colonna sonora di un anime.
+## b23
+Venerdì – Pillole di game design
+## b25
+Un altro aggiornamento importante riguarda il nostro nuovo tema, qui su <1>RectorNews</1>: il game design.  È per chiunque sia curioso di <2>come si fanno i videogiochi</2>, di quali siano i <3>principi che li rendono interessanti</3> e attraenti e i <4>pilastri su cui si costruiscono i capolavori</4>.
+## b26
+E non è tutto: vi guideremo anche attraverso i <1>framework più semplici per il game design indie</1>, così che anche se siete nuovi al game design possiate mettere le mani sulla materia vera, e perfino creare i vostri primi prototipi!
+## b27
+Il venerdì troverete tutti questi principi e tutorial spiegati in <1>articoli facili da leggere</1>.
+## b28
+Sabato – Recensioni di videogiochi
+## b30
+Il sabato è il giorno delle recensioni di videogiochi: dopo le ore di coinvolgimento approfondito che i giochi in questione richiedono, condividiamo con voi le nostre impressioni appena sono pronte.
+## b31
+Come per le recensioni anime, anche quelle dei videogiochi sono state migliorate con una <1>sezione senza spoiler</1>, che potrete leggere per valutare se giocare o meno un gioco.
+## b32
+Copriremo titoli per <1>PC, PS4, PSVita, Nintendo Switch, Nintendo 3DS</1>, sia dalla <2>scena commerciale sia da quella indie</2>.
+## b33
+Speriamo che vi sia utile nelle vostre <1>scelte di gioco</1> e che sia uno spazio per discutere delle opere che avete amato, o anche odiato!
+## b34
+Domenica – L’angolo dei giochi
+## b36
+Visto che il mondo del gioco non è fatto solo di videogiochi, parliamo anche di <1>giochi da tavolo e altri giochi da tavolo, come i GdR carta e penna</1>.
+## b37
+La domenica troverete <1>recensioni, articoli e notizie</1> da questo mondo!
+## b38
+Ultimo ma non meno importante: seguite i flussi di FB e Patreon!
+## b39
+Ci sono tre tipi di notizie che non vengono condivise su questo blog:
+## b40
+Notizie flash
+## b41
+Le notizie flash sono informazioni in tempo reale su anime, videogiochi e game design. Le trovate:
+## b42.0.0
+sulla nostra <1>pagina Facebook</1>
+## b42.1.0
+sul nostro <1>canale Telegram</1>
+## b43
+Contenuti di RectorStudio
+## b44
+Tutto ciò che riguarda specificamente lo studio e i suoi prodotti/servizi sarà sempre disponibile su <1>https://rectornero.com</1>
+## b45
+Contenuti Patreon
+## b46
+Tutto, e quando dico “tutto” intendo <1>tutto</1>, è sempre presente sulla nostra nuovissima <2>pagina Patreon</2>. Lì troverete anche <3>contenuti riservati ai Patron</3>, quindi <4>pensate di sostenere RectorStudio se vi interessa mettere le mani su corsi e tutorial avanzati</4> sui nostri temi di interesse!
+## b49
+<1>Su Patreon si sta rinnovando tutto: restate sintonizzati per gli aggiornamenti in diretta!</1>

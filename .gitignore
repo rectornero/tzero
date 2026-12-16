@@ -2,3 +2,5 @@ node_modules/
 __pycache__/
 .dev.vars
 .wrangler/
+tools/i18n/en/
+tools/i18n/missing.json

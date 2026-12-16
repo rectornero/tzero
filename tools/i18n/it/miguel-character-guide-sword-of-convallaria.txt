@@ -1,0 +1,24 @@
+## title
+Miguel: guida al personaggio | Sword of Convallaria
+## excerpt
+In questo episodio propongo una guida dettagliata a Miguel di Sword of Convallaria, come richiesto da @Im_song_09. Usando informazioni prese dal sito cinese Gamekee e tradotte per chiarezza, spiego talenti, passive, abilità normali e attive di Miguel, oltre alle build e alle strategie consigliate sia per il PvP sia per il PvM. Commento anche le animazioni delle sue abilità, compresa la sua impressionante ultimate a fuoco di sbarramento. Questa guida vuole aiutare i giocatori a ottimizzare...
+## ache.title
+È la grande ultimate di Miguel a fare la vendita
+## ache.note
+Nero ha tradotto il kit di Miguel dal sito cinese Gamekee e si entusiasma per la sua ultimate a “fuoco di sbarramento”. Due esche insieme: informazioni da server più avanti dei tuoi, così pianifichi le estrazioni in anticipo, e un’animazione spettacolare fatta per essere rivista. Ottimizzare un’unità che non possiedi ancora è in realtà pianificare una spesa.
+## ache.watch.0
+pianificare sui server più avanti dei tuoi
+## ache.watch.1
+una ultimate costruita per stupire
+## ache.watch.2
+“ottimizzare” prima di averlo
+## ache.tip
+Goditi l’animazione su YouTube. Guardarla è gratis, ed è esattamente la stessa animazione.
+## ache.lines.0
+quella ultimate è una pubblicità con le esplosioni
+## ache.lines.1
+guardare è gratis. estrarre no
+## ache.lines.2
+server futuri, portafoglio presente
+## b2
+<1>In questo episodio propongo una guida dettagliata a Miguel di Sword of Convallaria, come richiesto da @Im_song_09. Usando informazioni prese dal sito cinese Gamekee e tradotte per chiarezza, spiego talenti, passive, abilità normali e attive di Miguel, oltre alle build e alle strategie consigliate sia per il PvP sia per il PvM. Commento anche le animazioni delle sue abilità, compresa la sua impressionante ultimate a fuoco di sbarramento. Questa guida vuole aiutare i giocatori a ottimizzare le prestazioni di Miguel nel gioco. </1>

@@ -1,0 +1,72 @@
+## 1
+Sound: On
+## 2
+Ache: On
+## 3
+Motion: Light
+## 4
+Motion: Still
+## 5
+Background animation: Light
+## 6
+Background animation: Still
+## 7
+Look: Summer
+## 8
+Look: Autumn
+## 9
+Look: Winter
+## 10
+Look: Spring
+## 11
+Summer
+## 12
+Autumn
+## 13
+Winter
+## 14
+Spring
+## 15
+Old skins, from the first site
+## 16
+Copy link
+## 17
+Link copied
+## 18
+Keep reading
+## 19
+Fresh from the journal
+## 20
+Everything on this game →
+## 21
+Then and now
+## 22
+Where to find help
+## 23
+Ache’s note
+## 24
+Ache’s tip
+## 25
+Heads up
+## 26
+Part of
+## 27
+Part of a series
+## 28
+Afterword, 2026
+## 29
+a note from 2026
+## 30
+Close this notice
+## 31
+Open
+## 32
+Resting
+## 33
+This page is resting for now.
+## 34
+We took it down for a while. It may come back redrawn.
+## 35
+Back to the front page
+## 36
+Notice

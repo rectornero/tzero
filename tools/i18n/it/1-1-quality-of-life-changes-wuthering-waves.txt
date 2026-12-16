@@ -1,0 +1,18 @@
+## title
+1.1, le modifiche quality of life | Wuthering Waves
+## ache.title
+Patch quality of life! Anche la qualità della vita di Ache migliora
+## ache.note
+Niente testo qui, solo un video sulle modifiche quality of life della 1.1 di Wuthering Waves. Le novità QoL sono il tipo di post sulle patch più amichevole, e anche la scusa perfetta per reinstallare e fare login “solo per dare un'occhiata”. Menu più comodi sono una bella cosa. Rendono anche il giro più facile da non abbandonare.
+## ache.watch.0
+le novità delle patch come motivo per tornare a fare login
+## ache.watch.1
+un giro più fluido resta un giro
+## ache.tip
+Se un gioco è diventato più gradevole, bene. Controlla che ti manchi davvero prima di reinstallarlo per le note della patch.
+## ache.lines.0
+niente testo qui. solo un video e un'atmosfera
+## ache.lines.1
+menu comodi, stessi banner
+## ache.lines.2
+le note delle patch si possono leggere senza giocare

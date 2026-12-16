@@ -1,0 +1,82 @@
+## title
+Lo stato del gioco nel 2026 | Ash Echoes
+## excerpt
+Se hai giocato ad Ash Echoes e poi ti sei allontanato, la notizia più importante è semplice: la versione globale non c’è più. Neocraft ha annunciato il 6 maggio 2026 la fine del servizio globale, e i server hanno chiuso il 18 giugno 2026, meno di due anni dopo il lancio.
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Ash Echoes a novembre 2026. Indice di Libertà della Bussola: 40/100 (probabile 33–47), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Ash Echoes su TZERØ</4>
+## b2
+<1>I server globali hanno chiuso a giugno 2026: questo è uno sguardo indietro.</1>
+## b3.alt
+Una città in rovina sotto una pioggia di cenere cristallina e frammenti di eco luminosi
+## b4
+Se hai giocato ad Ash Echoes e poi ti sei allontanato, la notizia più importante è semplice: <1>la versione globale non c’è più</1>. Neocraft ha annunciato il 6 maggio 2026 che il GdR tattico in tempo reale avrebbe chiuso il servizio globale, e i server hanno chiuso il 18 giugno 2026, meno di due anni dopo il lancio di novembre 2024 [8][9][16]. Questo articolo guarda a cosa faceva il gioco, cosa faceva bene e cosa dice la sua fine sui limiti del modello. La sua lettura sulla Bussola di TZERØ è 40 su 100, probabilmente tra 33 e 47, misurata sugli ultimi mesi di attività. Diversi numeri non si sono potuti confermare e sono segnati come stime sulla pagina del gioco.
+## b7
+Ash Echoes è uscito a livello globale a novembre 2024 su iOS, Android e PC, dopo una prima uscita in Cina [16]. Nel corso del 2025 il gioco ha seguito gli aggiornamenti della versione cinese, e la patch del primo anniversario cinese, che la versione globale avrebbe dovuto ricevere in anticipo, ha potenziato i vecchi personaggi standard e aggiunto un fondo di crescita legato alla progressione [13].
+## b9
+A gennaio 2026 la versione cinese, chiamata Bai Jing Hui Lang, ha annunciato che avrebbe <1>smesso di aggiungere nuovi personaggi dal 26 febbraio 2026</1>, mantenendo i rerun, passando a un ciclo di contenuti di 28 giorni e dando ai giocatori un selettore 6 stelle gratuito come compensazione [14]. Sul wiki cinese risultavano ancora eventi a luglio e agosto 2026 [15].
+## b10
+Il 6 maggio 2026 è stata annunciata la fine globale. Il gioco ha lasciato gli store e ha interrotto gli acquisti in app il 7 maggio, lo stesso giorno in cui è arrivato l’ultimo capitolo 9 della storia principale [8][9][11]. Neocraft ha offerto il trasferimento degli account in altri due suoi giochi, Tree of Saviour: Neo e Tales of Wind: Radiant Rebirth, con una compensazione per gli acquisti, ma non abbiamo trovato una politica di rimborso in denaro né un motivo dichiarato per la chiusura [8][10][11]. Non esiste una versione offline, e <1>i dati dei giocatori sono stati cancellati alla chiusura dei server</1> [10]. Un articolo indica il 17 giugno come data di spegnimento dei server, probabilmente per una differenza di fuso orario [12].
+## b11
+Cosa faceva bene
+## b12
+Ash Echoes era, per diversi aspetti, più gentile dei suoi simili. In <1>Nessun orologio su ciò che ami</1> il suo design era forte: i personaggi 6 stelle in evidenza non erano davvero limitati e passavano al pool permanente dopo circa due versioni [2]. Chi perdeva un banner di solito aveva un modo per recuperare.
+## b13
+Il suo pity era chiaro. La probabilità di un 6 stelle era dell’1,2 per cento, cresceva del 6 per cento a pull dopo il 60°, con un 6 stelle garantito entro il pull 77, e il pity si trasferiva tra banner Targeted e Standard [1][3]. Il banner delle Memory Trace permetteva di scegliere su quale Trace SSR sarebbe caduta una garanzia [3]. È un buon risultato in <1>Probabilità e pity, alla luce del sole</1>.
+## b14.0
+Ash Echoes era, per diversi aspetti, più gentile dei suoi simili.
+## b15
+Il <1>Percorso gratuito</1> partiva in modo generoso, con selettori 6 stelle gratuiti a 30 e 300 evocazioni, un 6 stelle gratuito dai primi progressi della storia e una Trace SSR per ogni capitolo della storia principale [4]. Sia la stampa sia le guide della community definivano generose le prime ricompense [17]. Non siamo riusciti a confermare una cifra mensile costante.
+## b16
+Il <1>Costo di un personaggio desiderato</1> era probabilmente un po’ sotto la norma del genere. Un pull costava 300 X Particles, e una garanzia completa da 77 pull ne costava 23.100 [5][6]. Dalla curva pubblicata, un personaggio in evidenza richiedeva in media circa 68 pull, con un caso peggiore di 154 [1][2]. Non siamo riusciti ad abbinare con certezza i pacchetti del negozio agli X Crystals [7], quindi la cifra in dollari, circa 140-170 dollari in media, è una stima.
+## b18
+Dove limitava i giocatori
+## b19
+La <1>Casualità a pagamento</1> arrivava su due livelli. Personaggi e Memory Trace avevano ciascuno il proprio banner casuale, e le Trace erano centrali per la forza di un personaggio [4]. Prydwen osservava che questo rendeva il gioco meno amichevole per chi non spendeva, pur facendo notare che le Trace più usate erano gratuite [4]. Due gacha sovrapposti alzano la pressione anche quando ciascuno è equo da solo.
+## b20
+È la fine a pesare di più sulla lettura. In <1>Nessun orologio su ciò che ami</1> e <2>Controllo del giocatore e ritorno</2>, una fine del servizio è l’orologio più duro che esista. Tutto ciò che un giocatore globale aveva guadagnato o comprato, personaggi, Trace, oggetti estetici e salvataggi della storia, non è più raggiungibile [10]. L’offerta di trasferimento sposta il valore in giochi diversi invece di conservare quello che le persone avevano scelto. Fermare gli acquisti sei settimane prima della chiusura è stato un passo corretto in <3>Tutele</3>, ma non sostituisce un modo per continuare a giocare [8][9].
+## b21
+Non abbiamo trovato dati solidi per <1>Power creep e pressione del meta</1> o <2>Obbligo quotidiano</2>, quindi hanno un punteggio a metà scala e sono segnati come stime.
+## b23
+Sui server globali non c’è niente a cui tornare. Se avevi un account, la finestra per il trasferimento in Tree of Saviour: Neo o Tales of Wind: Radiant Rebirth era legata al periodo della chiusura, e non siamo riusciti a confermare se resti aperta qualche via di trasferimento [8][11]. La versione cinese a metà 2026 aveva ancora eventi in corso ma ha smesso di aggiungere personaggi [14][15], ed è un sistema di account separato.
+## b24
+Se cerchi un’esperienza simile, la lezione utile è cosa controllare prima di investire tempo: se i personaggi tornano, se il pity si trasferisce, e cosa promette l’editore se il servizio finisce.
+## b25.0
+Un design next-gen non venderebbe niente di casuale e pianificherebbe la fine dal primo giorno, con una build offline, un’esportazione dei salvataggi o un archivio, così che ciò che i giocatori amano non sparisca con i server.
+## b26
+Riepilogo
+## b27
+Ash Echoes ha fatto bene diverse cose che un gacha next-gen terrebbe: personaggi che tornavano, un pity che si trasferiva e la scelta di quale Trace avrebbe dato una garanzia. I suoi limiti erano due sistemi casuali a pagamento sovrapposti e, soprattutto, una fine che ha cancellato ogni account globale. Un design next-gen non venderebbe niente di casuale e pianificherebbe la fine dal primo giorno, con una build offline, un’esportazione dei salvataggi o un archivio, così che ciò che i giocatori amano non sparisca con i server.
+## b29.0.0
+<1>How to Unlock the Gacha in Ash Echoes</1>, GameLeap
+## b29.1.0
+<1>Ash Echoes Version 1.1 Banner Dates and Characters</1>, GameLeap
+## b29.2.0
+<1>Ash Echoes banners and gacha system guide</1>, Sportskeeda
+## b29.3.0
+<1>Ash Echoes beginner guide</1>, Prydwen
+## b29.4.0
+<1>Ash Echoes X Particles Guide: How to Get and Use</1>, GameLeap
+## b29.5.0
+<1>How to Get Resonance Clue in Ash Echoes</1>, GameLeap
+## b29.6.0
+<1>Ash Echoes Global (in-app purchases)</1>, Apple App Store (US)
+## b29.7.0
+<1>Ash Echoes is shutting down less than two years after launch</1>, TechloMedia, 2026-05
+## b29.8.0
+<1>Ash Echoes to cease operations on June 18, 2026</1>, GameHaunt, 2026-05
+## b29.9.0
+<1>Ash Echoes shuts down June 18</1>, Notebookcheck, 2026-05
+## b29.10.0
+<1>Ash Echoes to sunset on June 18, 2026</1>, GamingonPhone, 2026-05
+## b29.11.0
+<1>Ash Echoes closes on 17 June (RU)</1>, GoHa.ru, 2026-05
+## b29.12.0
+<1>Ash Echoes CN - 1st Anniversary Preview</1>, Prydwen blog
+## b29.13.0
+<1>Bai Jing Hui Lang (Ash Echoes CN) to stop character updates from 26 Feb 2026 (CN)</1>, 17173, 2026-01-14
+## b29.14.0
+<1>Bai Jing Hui Lang event list (CN)</1>, BWIKI (Bilibili)
+## b29.15.0
+<1>Ash Echoes out now on iOS and Android</1>, Pocket Gamer, 2024-11
+## b29.16.0
+<1>Ash Echoes tier list</1>, Pocket Gamer

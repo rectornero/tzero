@@ -1,0 +1,80 @@
+## title
+Lo stato del gioco nel 2026 | Sword of Convallaria
+## excerpt
+Sword of Convallaria, il GdR tattico in pixel art di XD, ha compiuto due anni nell’estate 2026 ed è ancora attivo su PC e mobile. Se te ne sei allontanato durante il primo anno, il gioco a cui torneresti è più grande e ha un nuovo arco narrativo in corso.
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Sword of Convallaria a novembre 2026. Indice di Libertà della Bussola: 39/100 (probabile 33–48), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Sword of Convallaria su TZERØ</4>
+## b2.alt
+Una griglia tattica su un’isola montuosa e erbosa, con stendardi ai bordi
+## b3
+Sword of Convallaria, il GdR tattico in pixel art di XD, ha compiuto due anni nell’estate 2026 ed è ancora attivo su PC e mobile. Se te ne sei allontanato durante il primo anno, il gioco a cui torneresti è più grande, ha un nuovo arco narrativo in corso e mantiene la maggior parte delle abitudini che lo facevano spiccare tra i gacha. Mantiene anche i limiti di qualsiasi gioco le cui unità si vendono tramite pull casuali. Ecco uno sguardo calmo a entrambi, misurato sulla Bussola di TZERØ (39 su 100, probabilmente tra 33 e 48, perché diversi numeri si basano su guide della community).
+## b6
+Il primo anniversario, il 1° agosto 2025, ha portato l’espansione "For This World of Peace", che <1>ha chiuso la prima lunga trama di Spiral of Destinies</1>, e nuove unità tra cui una versione SP di Inanna [10][15]. Sono seguiti due crossover. Delicious in Dungeon è durato dal 29 agosto al 25 settembre 2025 [11], e la collaborazione con The Witcher 3: Wild Hunt, realizzata con CD Projekt Red, è durata dal 28 novembre 2025 al 22 gennaio 2026 con Geralt, Yennefer, Triss e Ciri come personaggi giocabili; <2>Ciri era gratis per ogni giocatore</2> che accedeva durante l’evento [8][9].
+## b8
+Il secondo anniversario è arrivato a fine luglio 2026. XD ha aperto un nuovo arco, <1>la Tundra di Luccia</1>, con il capitolo di Spiral of Destinies "Frozen Path of Blood", ha aggiunto nuove modalità strategiche e roguelike, e il 1° agosto ha mandato a ogni giocatore un regalo d’anniversario gratuito nella posta [6][7]. Un wiki della community indica che l’evento dell’arco "Sagas of Ice and Blood" dura fino al 17 dicembre 2026 [14].
+## b9
+Sul fronte del business, XD non pubblica i ricavi del gioco. I suoi risultati annuali 2025 dicono solo che il titolo "<1>continua a operare in modo stabile</1>" [13]. Non abbiamo trovato una stima dei ricavi affidabile di terze parti.
+## b11
+Il punto più forte è ciò che succede alle unità normali dopo il loro debutto. Le guide descrivono il banner Standard come contenitore di tutte le unità Leggendarie, e le unità più vecchie tornano nei banner "Destined" a due unità [1]. Questo conta per la dimensione <1>Permanenza</1> della Bussola: perdere un debutto non è la fine della strada per la maggior parte dei personaggi.
+## b12
+Anche il pity è più gentile della media in un aspetto specifico. Una Leggendaria è garantita entro il pull 100 su qualsiasi banner, e l’unità in evidenza è garantita entro il pull 180. Quel contatore si azzera solo quando ottieni davvero l’unità in evidenza, e si trasferisce al banner in evidenza successivo [1][2]. In <1>Probabilità e pity, alla luce del sole</1>, un contatore che non si azzera mai di nascosto è un vero punto di forza.
+## b13
+Chi torna a giocare ora è trattato come un gruppo per cui vale la pena progettare. Dal secondo anniversario, chiunque sia stato via più di 45 giorni riceve al primo accesso un’evocazione "Vow of Reunion" e sceglie due eroi con probabilità aumentata, e gli eventi di supporto per giocatori nuovi e di ritorno sono stati ampliati [6][7]. È la parte migliore del suo punteggio in <1>Controllo del giocatore e ritorno</1>.
+## b14.0
+Chi torna a giocare ora è trattato come un gruppo per cui vale la pena progettare.
+## b16
+La <1>Casualità a pagamento</1> è la lacuna più grande, come nella maggior parte del genere. Quasi tutto ciò che puoi comprare finisce in pull dall’esito incerto. Esistono oggetti a prezzo fisso, come la tessera mensile (300 Hope Luxite subito più 80 al giorno per 30 giorni, circa 5 dollari) [3][17], ma non c’è un modo generale per comprare l’unità specifica che vuoi.
+## b17
+Il <1>Costo di un personaggio desiderato</1> è nella norma del genere, anche se la nostra cifra deve essere una stima. Un pull costa 150 Hope Luxite [18]. Il pacchetto più grande che abbiamo trovato è di 6.480 Astral Gems a circa 100 dollari [5], ma non siamo riusciti a confermare come gli Astral Gems si convertano in Luxite. Se il rapporto è uno a uno, un’unità in evidenza costa in media circa 196 dollari e circa 416 nel caso peggiore. Lo segniamo come non confermato.
+## b19
+Le collaborazioni sono l’unico posto in cui l’orologio ritorna. Le unità di Delicious in Dungeon non vengono aggiunte al banner normale [12], e le unità di The Witcher erano ottenibili solo fino al 22 gennaio 2026 [8]. Per chi ama un personaggio di un crossover, quella finestra è definitiva.
+## b20
+Sul <1>Percorso gratuito</1>, le stime della community indicano entrate gratuite costanti di circa 50-80 pull al mese [4], il che significa due mesi e mezzo o tre di gioco gratuito per essere sicuri di un’unità in evidenza. È vicino alla norma del genere, non sopra.
+## b21
+Non abbiamo trovato dati solidi per <1>Power creep e pressione del meta</1>, <2>Obbligo quotidiano</2> o <3>Tutele</3>, quindi sono segnati come stime con intervalli ampi sulla pagina del gioco.
+## b23
+Se sei stato via più di 45 giorni, l’evocazione di ritorno ti aspetta al primo accesso, quindi vale la pena leggerne le condizioni prima di fare qualsiasi altra cosa [6]. I personaggi che ti sei perso al debutto molto probabilmente ora sono nel pool permanente [1]. I personaggi delle collaborazioni che ti sei perso non torneranno tramite il banner normale [12].
+## b24
+Il tuo contatore del pity in evidenza, se l’avevi lasciato a metà, dovrebbe essere ancora dove l’hai lasciato, perché si trasferisce tra i banner in evidenza [2]. Controlla la pagina delle probabilità nel gioco prima di pullare, perché è l’unica fonte garantita come aggiornata.
+## b25
+La storia è passata a un nuovo arco, e i capitoli precedenti restano giocabili, quindi puoi rimetterti in pari con i tuoi tempi.
+## b26.0
+Unità che tornano, un pity che non si azzera alle tue spalle, e un’accoglienza vera per chi ritorna.
+## b28
+Sword of Convallaria mantiene le meccaniche che la gente apprezza in un gacha ammorbidendone alcuni spigoli: unità che tornano, un pity che non si azzera alle tue spalle, e un’accoglienza vera per chi ritorna. I limiti che restano, pull a pagamento casuali e unità delle collaborazioni che spariscono, sono quelli che un gacha next-gen può superare lasciando che i giocatori comprino direttamente ciò che vogliono e dando a ogni unità una via di ritorno.
+## b30.0.0
+<1>List of Available Banners - Gacha and Pity System Guide</1>, GameWith
+## b30.1.0
+<1>Reroll/Basic Tips/Tier list/Best in Slot equips/Destiny guide</1>, Steam Community guide
+## b30.2.0
+<1>Sword of Convallaria spender's guide</1>, Loot and Waifus, 2024-07
+## b30.3.0
+<1>F2P currency income</1>, Loot and Waifus
+## b30.4.0
+<1>Sword of Convallaria top-up (6480 Astral Gems)</1>, Lapakgaming, 2026-08
+## b30.5.0
+<1>'Sword of Convallaria' Marks 2nd Anniversary with 'Frozen Path of Blood' Chapter Update</1>, Inven Global, 2026-07-30
+## b30.6.0
+<1>Sword of Convallaria Reveals 2nd Anniversary Celebration and Teases Next Story Arc</1>, Final Weapon, 2026-07-24
+## b30.7.0
+<1>Sword of Convallaria X The Witcher 3: Wild Hunt collaboration begins on November 28</1>, RPG Site, 2025-11
+## b30.8.0
+<1>Sword of Convallaria Launches The Witcher 3: Wild Hunt Collaboration on November 28</1>, Final Weapon, 2025-11-21
+## b30.9.0
+<1>Sword of Convallaria For This World of Peace expansion revealed, anniversary update detailed</1>, RPG Site, 2025-07
+## b30.10.0
+<1>Sword of Convallaria x Delicious in Dungeon crossover now live until September 25</1>, GamerBraves, 2025-08-29
+## b30.11.0
+<1>Delicious in Dungeon (Dungeon Meshi) x SoC Collab Guide</1>, GameWith, 2025-08
+## b30.12.0
+<1>XD Inc. annual results / annual report for the year ended 31 December 2025</1>, XD Inc. via HKEXnews, 2026-04-29
+## b30.13.0
+<1>List of All Available Events</1>, GameWith
+## b30.14.0
+<1>Sword of Convallaria celebrates its one year anniversary with new features, modes, characters, and more</1>, RPG Site, 2025-08
+## b30.15.0
+<1>Sword of Convallaria pity explained</1>, The Escapist
+## b30.16.0
+<1>How to Get and Farm Hope Luxites</1>, GameWith
+## b30.17.0
+<1>Sword of Convallaria gacha guide</1>, BlueStacks

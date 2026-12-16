@@ -1,0 +1,24 @@
+## title
+Tier list per focus su Acheron / Nichilismo (v. 2.1) | Honkai: Star Rail
+## excerpt
+Con l'arrivo ormai vicinissimo di Acheron, volevo parlare di questo archetipo speciale! È molto particolare, ha tante sinergie interne, ma finisce per essere piuttosto specifico. Pullerete per Acheron? Come sarà la squadra che avete in mente? Fatemelo sapere nei commenti!
+## ache.title
+Classificare Acheron prima che arrivasse. Nero il viaggiatore nel tempo
+## ache.note
+Acheron non era ancora uscita e la tier list chiedeva già se avresti pullato. Nero nota che il suo archetipo “finisce per essere piuttosto specifico”, quindi vuole un'intera squadra attorno a sé. Gli archetipi sono un bel design. Quando ognuno ha bisogno di quattro nuovi amici, il divertimento diventa caro.
+## ache.watch.0
+l'hype prima ancora che apra il banner
+## ache.watch.1
+un archetipo che ha bisogno di unità in più
+## ache.watch.2
+“come sarà la squadra che hai in mente?”
+## ache.tip
+Aspetta che un personaggio sia uscito e di averlo visto nel tuo gioco. L'hype è rumoroso; il tuo gusto è più silenzioso, e migliore.
+## ache.lines.0
+non è nemmeno uscita. respira
+## ache.lines.1
+una Acheron, tre amici “obbligatori”
+## ache.lines.2
+la squadra che hai in mente può essere quella che hai già
+## b3
+<1>Con l'arrivo ormai vicinissimo di Acheron, volevo parlare di questo archetipo speciale! È molto particolare, ha tante sinergie interne, ma finisce per essere piuttosto specifico. Pullerete per Acheron? Come sarà la squadra che avete in mente? Fatemelo sapere nei commenti!</1>

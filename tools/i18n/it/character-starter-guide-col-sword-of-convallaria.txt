@@ -1,0 +1,24 @@
+## title
+Guida iniziale al personaggio: Col | Sword of Convallaria
+## excerpt
+Seguimi mentre approfondisco l’unità limitata Col, uno dei personaggi più brillanti di Sword of Convallaria. Parlerò di tutto, dalla sua disponibilità nei banner Destined ai suoi tratti e abilità unici, fino all’albero dei ranghi e alle prestazioni nel gioco. Che tu voglia accaparrartela nei banner o sia solo curioso delle sue meccaniche, questa guida completa ti copre. In più, mostrerò le sue incredibili capacità di combattimento in una demo dal vivo, mettendo in luce le sue tecniche di assassinio e...
+## ache.title
+Col: un personaggio, tre borse della spesa
+## ache.note
+Col è limitata, con una skin esclusiva e un mini battle pass. Tre richieste accatastate su un’unità, tutte a tempo. Il suo design è adorabile; l’accatastamento è la parte che uno shop next-gen scioglierebbe in un unico prezzo chiaro e permanente.
+## ache.watch.0
+un’unità limitata con un banner che ticchetta
+## ache.watch.1
+una skin esclusiva in più
+## ache.watch.2
+un mini battle pass legato a lei
+## ache.tip
+Se un personaggio arriva con tre modi di pagare, non sceglierne nessuno e guarda come ti senti la settimana dopo.
+## ache.lines.0
+un personaggio, tre cartellini. sospetto
+## ache.lines.1
+“accaparrarsela” è solo estrarre con un nome figo
+## ache.lines.2
+limitato vuol dire pressione. non valore
+## b4
+<1>Seguimi mentre approfondisco l’unità limitata Col, uno dei personaggi più brillanti di Sword of Convallaria. Parlerò di tutto, dalla sua disponibilità nei banner Destined ai suoi tratti e abilità unici, fino all’albero dei ranghi e alle prestazioni nel gioco. Che tu voglia accaparrartela nei banner o sia solo curioso delle sue meccaniche, questa guida completa ti copre. In più, mostrerò le sue incredibili capacità di combattimento in una demo dal vivo, mettendo in luce le sue tecniche di assassinio e sopravvivenza. Non perderti i consigli per massimizzare il suo potenziale e le informazioni sulla sua skin esclusiva e sul mini battle pass.</1>

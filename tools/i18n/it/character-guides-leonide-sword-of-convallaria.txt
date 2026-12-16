@@ -1,0 +1,22 @@
+## title
+Guide ai personaggi: Leonide | Sword of Convallaria
+## excerpt
+In questo episodio approfondisco abilità e build di Leonide, un’unità molto richiesta di Sword of Convallaria. Parlerò sia della build passiva da tank sia di quella attiva incentrata sulla carica, spiegando nel dettaglio ogni abilità e come massimizzarne l’efficacia sia nel PvP sia nel PvM. Parlo anche delle meccaniche, dei talenti e delle strategie per trasformare Leonide in un DPS esplosivo o in un DPS costante. Seguimi mentre analizzo tutto ciò che c’è da sapere...
+## ache.title
+Due build di Leonide vogliono dire il doppio del grind
+## ache.note
+Questa guida divide Leonide in una build passiva da tank e una build esplosiva incentrata sulla carica, per PvP e PvM. Le build sono divertenti da teorizzare, ma due build vogliono dire in silenzio il doppio dei materiali e il doppio dei motivi per farmare. Scegli quella che ti piace e lascia che l’altra resti un’idea divertente.
+## ache.watch.0
+due build, il doppio del farming
+## ache.watch.1
+la pressione del PvP a ottimizzarle entrambe
+## ache.tip
+Scegli una build che ti piace e fermati lì. Il divertimento non ha bisogno di un secondo set di risorse.
+## ache.lines.0
+una build basta e avanza. promesso col mignolo
+## ache.lines.1
+teorizza gratis, farma solo per divertimento
+## ache.lines.2
+le voleva entrambe. ovvio
+## b2
+<1>In questo episodio approfondisco abilità e build di Leonide, un’unità molto richiesta di Sword of Convallaria. Parlerò sia della build passiva da tank sia di quella attiva incentrata sulla carica, spiegando nel dettaglio ogni abilità e come massimizzarne l’efficacia sia nel PvP sia nel PvM. Parlo anche delle meccaniche, dei talenti e delle strategie per trasformare Leonide in un DPS esplosivo o in un DPS costante. Seguimi mentre analizzo tutto ciò che c’è da sapere su questo personaggio versatile e divertente!</1>

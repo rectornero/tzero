@@ -1,0 +1,26 @@
+## title
+Catersaur EX: il più piccolo contendente del meta | Pokémon TCG Pocket
+## excerpt
+In questo episodio racconto la storia straordinaria di un mazzo Pokémon unico, costruito attorno a un Caterpie che si rifiuta di evolversi e preferisce vivere felice con i suoi amici. Questo mazzo ‘Catersaur’ usa con strategia l’attacco ‘Trova un amico’ di Caterpie per radunare Pokémon Erba e si affida a Venusaur EX per vincere.
+## ache.title
+Un Caterpie che si rifiuta di evolversi? Lo adoro
+## ache.note
+Questo è quello tenero: un Caterpie che non vuole evolversi, usa ‘Trova un amico’ per radunare Pokémon Erba, e Venusaur EX chiude la partita. Nero mostra un mazzo di bassa rarità che tiene testa a tutti, ed è questa la lezione: non ti servono le carte rare da inseguire. Si appoggia comunque a un EX, quindi non lasciare che quell’unica carta diventi una maratona di bustine.
+## ache.watch.0
+l’unico EX su cui si appoggia ancora
+## ache.watch.1
+i discorsi sul meta che ti tirano verso mazzi più rari
+## ache.tip
+Ama il mazzo di bassa rarità. Quando il meta chiede carte più rare, resta con il Caterpie.
+## ache.lines.0
+Caterpie si rifiuta di evolversi. comportamento da icona
+## ache.lines.1
+bassa rarità, cuore grande
+## ache.lines.2
+sii il Caterpie. resta piccolo, resta felice
+## ng.then.title
+Carte che ho aperto con gli occhi di un bambino
+## ng.then.body
+TCG Pocket mi ha ridato la sensazione di aprire bustine da bambino, e i mazzi di cui ho scritto erano spesso quelli economici e strani che amavo di più, come un Caterpie che non voleva evolversi.\n\nQui le bustine sono il gacha, avvolto nella nostalgia. Un gioco di carte next-gen manterrebbe il brivido dell’apertura e ti lascerebbe comunque costruire il mazzo dei tuoi sogni senza inseguire stampe rare.
+## b2
+\n<1>In questo episodio racconto la storia straordinaria di un mazzo Pokémon unico, costruito attorno a un Caterpie che si rifiuta di evolversi e preferisce vivere felice con i suoi amici. Questo mazzo ‘Catersaur’ usa con strategia l’attacco ‘Trova un amico’ di Caterpie per radunare Pokémon Erba e si affida a Venusaur EX per vincere. Guarda come questo mazzo di bassa rarità ottiene risultati incredibili in lotta, resistendo ad avversari tosti con cure e mosse strategiche. Unisciti a me, Nero Atlas, mentre entriamo nei dettagli del mazzo Catersaur e del suo gameplay.</1>

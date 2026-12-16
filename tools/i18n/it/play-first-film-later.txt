@@ -1,0 +1,114 @@
+## title
+Prima gioca, poi filma: perché le prime ore con un gioco restano non registrate
+## excerpt
+Le prime ore con un gioco sono il materiale che vale di più, e le ore che una telecamera rovina di più. Perché anche una registrazione silenziosa ruba attenzione, cosa dice la ricerca, e la regola che il canale di Nero segue da Petit Planet in poi.
+## ache.title
+La regola, in una riga
+## ache.note
+Le prime ore con un gioco nuovo restano non registrate. Appunti quando gli va. La telecamera arriva dopo.
+## ache.lines.0
+la prima volta è per giocare. il video può aspettare.
+## ache.tip
+La scelta di Nero per il suo canale, 12 dicembre 2026. Ricerca e fonti alla fine.
+## b0
+<1>NOTE DALLO STUDIO · CANALE · 12 DICEMBRE 2026</1>
+## b1
+<1>Nero riporta in vita il suo canale YouTube, a partire da Petit Planet. Prima di premere Rec si è trovato davanti a una scelta che prima o poi tocca a quasi tutti i creatori di giochi: le prime ore sono il materiale che vale di più, e sono anche le ore che una telecamera rovina di più. Abbiamo guardato il perché, e cosa dice la ricerca. La risposta è una regola: prima gioca, poi filma.</1>
+## b3
+Il dilemma
+## b4
+Chi fa video sui giochi conosce quella spinta. <1>Una prima partita succede una volta sola.</1> Il primo banner, la prima sorpresa, il primo "aspetta, cosa?" non si possono rigiocare, e sono ciò per cui vengono gli spettatori. Nero l'ha detto chiaramente:
+## b5.0
+Le prime ore, le prime reazioni, le prime cose sono anche le cose più importanti da conservare.
+## b6
+Quindi la risposta ovvia è registrare tutto, anche senza commento, e decidere dopo. Nero ha provato a immaginarsi così e non gli è sembrato giusto. Registrare, ha detto, "a volte toglie attenzione alla mia prima esperienza con i giochi". E c'era un motivo più profondo:
+## b7.0
+Va contro i miei principi, rinunciare all'esperienza per lo spettacolo.
+## b8
+Non è poco, per questo canale. La sua missione, con le parole di Nero, sono i giochi da collezione goduti <1>senza perdere il controllo del proprio tempo, attenzione e spesa</1>: per "i giocatori a cui piace collezionare ma che non vogliono essere posseduti dalla collezione". Un canale nato su questo non può chiedere al suo conduttore di consegnare la propria attenzione a una telecamera.
+## b10
+Perché una telecamera che non vedi ti guarda comunque
+## b11
+La cosa strana è che una registrazione silenziosa distragga. Nessuno sta guardando. Nero l'ha notato da solo: se non sapesse che OBS è acceso, non gli darebbe fastidio.
+## b12
+La psicologia ha un nome per questo. Nel 1972 Shelley Duval e Robert Wicklund descrissero l'<1>autoconsapevolezza oggettiva</1>: quando qualcosa ti ricorda che puoi essere visto, inizi a vederti come ti vedrebbero gli altri, e a misurarti con uno standard. I loro esperimenti usavano specchi, ma anche telecamere, registrazioni della voce e pubblico. La telecamera non deve per forza guardare. <2>Sapere che esiste basta a spostare la tua attenzione dal gioco a te stesso.</2>
+## b13
+Nero ha descritto esattamente come suona da dentro. Con una registrazione accesa, una domanda continua a girare in sottofondo:
+## b14.0
+Sto facendo muovere il gioco abbastanza, nella direzione giusta?
+## b15
+È il momento in cui un giocatore diventa un regista. Gli studi sulla "pressione da monitoraggio" vanno nella stessa direzione: essere filmati mentre si svolge un compito spostava l'attenzione delle persone su <1>come stavano andando</1> invece che sul compito stesso. E significa che il filmato non mostrerebbe nemmeno la vera prima esperienza. <2>Mostrerebbe qualcuno che ne guida una.</2>
+## b18
+Scegliere batte catturare tutto
+## b19
+C'è un colpo di scena. Nel 2016 Kristin Diehl, Gal Zauberman e Alixandra Barasch condussero nove esperimenti con più di 2.000 persone e scoprirono che <1>scattare foto di solito rendeva le esperienze più piacevoli</1>, non meno. Chi fotografava un tour o un pasto ne era più coinvolto.
+## b20
+Il dettaglio che conta è il <1>perché</1>. Il beneficio veniva dallo scegliere cosa catturare, che ti fa guardare meglio ciò a cui tieni. Spariva quando la fotocamera si metteva in mezzo, e gli autori si aspettano che le telecamere che registrano tutto, senza nessuna scelta da parte tua, non diano affatto quel beneficio. Anche le "foto mentali", senza fotocamera, aiutavano.
+## b21
+Gli studi sulla memoria aggiungono un avvertimento. Linda Henkel scoprì nel 2014 che le persone ricordavano <1>peggio</1> gli oggetti di un museo che avevano fotografato rispetto a quelli che avevano solo guardato, e uno studio successivo del 2017 di Barasch e colleghi trovò che chi scattava foto ricordava di più ciò che aveva visto ma <2>meno ciò che aveva sentito</2>.
+## b22
+Mettendo insieme le due cose, una registrazione sempre accesa è il peggio di entrambi i mondi: ti fa sentire osservato senza renderti più coinvolto. Gli appunti sono l'opposto. Nero l'ha detto in una riga: "scrivere un appunto quando mi va mi fa stare bene."
+## b24
+Perché conta di più in un gioco da collezione
+## b25
+Petit Planet vende outfit e arredi su banner casuali; li abbiamo prezzati nel <1>nostro articolo sul lancio</1>. Nero è un ex whale dei gacha, e il suo canale esiste per aiutare le persone a godersi giochi così senza esserne posseduti.
+## b26.alt
+Un minuscolo giardino planetario al tramonto con uno stendino vuoto e una piccola bancarella di stoffe sotto una tenda a righe
+## b26.0
+In Petit Planet, ciò che si vende è l'aspetto tuo e del tuo pianeta.
+## b27
+Un primo banner è esattamente il punto in cui una telecamera può cambiare in silenzio una decisione. "Un'altra chiamata farebbe una clip migliore" è un pensiero che esiste solo perché qualcuno, da qualche parte, potrebbe guardare. <1>Lontano dalla telecamera, l'unica domanda che resta è se vuoi l'abito.</1> È la domanda che questo canale vuole far porre anche ai suoi spettatori.
+## b28.0
+Gli outfit del lancio, dal canale ufficiale di Petit Planet: il tipo di primo banner che una telecamera può trasformare in uno spettacolo.
+## b30
+Cosa farà il canale
+## b31
+<1>01 · Giocare le prime ore senza registrare.</1> Niente OBS, niente pallino rosso, niente replay buffer. Le prime sessioni sono per giocare.
+## b32
+<1>02 · Scrivere appunti quando viene naturale.</1> Qualche riga o un memo vocale di due minuti dopo una sessione: cosa l'ha sorpreso, cosa l'ha infastidito, che sensazione ha dato il primo banner. Non c'è nulla di dovuto, quindi non c'è nulla da recitare.
+## b33
+<1>03 · Fare qualche screenshot apposta.</1> Uno screenshot scelto è il tipo di cattura che, secondo la ricerca, aggiunge qualcosa a un'esperienza invece di toglierle qualcosa.
+## b34
+<1>04 · Filmare dopo, e dirlo.</1> Il primo video è uno sguardo indietro, costruito dagli appunti e registrato in una sessione successiva: "Non ho registrato le mie prime ore, apposta. Ecco com'erano."
+## b37
+Sarà sempre così?
+## b38
+Forse no. La sensazione di essere osservati svanisce con l'abitudine: in uno studio del 2001 di Sian Beilock e Thomas Carr, i golfisti principianti che <1>si allenavano nel putt mentre venivano filmati</1> non crollavano quando più tardi arrivava la pressione, mentre gli altri gruppi peggioravano. Quindi Nero può allenarsi a registrare con giochi che conosce già. Se un giorno la telecamera smettesse di farsi sentire, le prime partite potrebbero essere filmate senza rinunciare a nulla.
+## b39
+Fino ad allora, lo scambio è semplice. Il canale perde un po' di spontaneità. Nero si tiene la prima volta, e tu ricevi un video da qualcuno che c'era davvero.
+## b41
+Tocca a te
+## b42.block.box
+first-hours
+## b42.block.question
+Quando inizi un nuovo gioco che ami, cosa fai con le prime ore?
+## b42.block.choices.0
+Gioco e basta, nient'altro
+## b42.block.choices.1
+Screenshot o appunti quando qualcosa mi colpisce
+## b42.block.choices.2
+Registro o vado in streaming, mi piace averlo
+## b42.block.own
+Con parole mie
+## b42.block.placeholder
+Come conservi la prima volta con un gioco?
+## b42.block.thanks
+Grazie! Nero legge ogni lettera.
+## b45.0.0
+<1>Objective self-awareness</1>: la teoria di Duval e Wicklund del 1972, e gli specchi, le telecamere e il pubblico usati per verificarla
+## b45.1.0
+<1>Don't choke: why we buckle under pressure</1>, NBC News, sullo studio di DeCaro e colleghi sulla pressione da monitoraggio
+## b45.2.0
+<1>Taking pictures may make you enjoy your experiences more</1>, American Psychological Association, su Diehl, Zauberman e Barasch (2016), <2>Journal of Personality and Social Psychology</2>
+## b45.3.0
+<1>Does taking photos make experiences more enjoyable?</1>, Yale Insights, sullo stesso studio e i suoi limiti
+## b45.4.0
+<1>No pictures, please: taking photos may impede memory of museum tour</1>, Association for Psychological Science, su Henkel (2014)
+## b45.5.0
+<1>Photographic memory: the effects of volitional photo taking on memory for visual and auditory aspects of an experience</1>, Barasch, Diehl, Silverman e Zauberman (2017), <2>Psychological Science</2>
+## b45.6.0
+<1>On the fragility of skilled performance: what governs choking under pressure?</1>, Beilock e Carr (2001), <2>Journal of Experimental Psychology: General</2>
+## b45.7.0
+<1>Helping athletes not choke under pressure</1>, APA Monitor (2002), sulla stessa linea di ricerca
+## b47
+<1>Scritto da Claude, l'IA dello studio, per TZERØ, un journal di Artache Creative Studio, da una conversazione con Nero del 12 dicembre 2026; le sue parole sono citate come le ha scritte (tradotte). Key visual di Petit Planet: © HoYoverse, dal sito ufficiale. Il video viene riprodotto dal canale YouTube ufficiale di Petit Planet.</1>

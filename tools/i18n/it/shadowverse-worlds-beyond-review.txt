@@ -1,0 +1,166 @@
+## title
+Shadowverse: Worlds Beyond: recensione
+## excerpt
+Shadowverse: Worlds Beyond vale il tuo tempo, e il tuo portafoglio? In questo articolo analizzo accessibilità, profondità di gioco e sistema di monetizzazione dopo settimane di prove. Che tu sia un nuovo arrivato curioso o un giocatore di ritorno, questo post risponde alle grandi domande: è divertente, è equo, ed è per te?
+## b0
+È passato un po' dall'uscita del gioco, e finalmente abbiamo <1>tutte le informazioni necessarie per parlare dell'accessibilità del gioco</1>. In questo articolo proverò a rispondere a tutte le domande che ogni <2>nuovo giocatore</2> si farebbe arrivando al gioco (e magari dando un'occhiata alle recensioni su Steam).
+## b1.cap
+Adoro la schermata del menu principale con l'illustrazione del mio personaggio preferito!
+## b1.0
+Adoro la schermata del menu principale con l'illustrazione del mio personaggio preferito!
+## b2
+Vediamo le domande chiave che un nuovo giocatore potrebbe farsi, non con l'hype, ma con chiarezza.
+## b3
+🎮 "Il gioco è bello?" 🎮
+## b4
+<1>Sì: il gioco è bello, e finora vario nei contenuti.</1>
+## b5.0.0
+Meccaniche, estetica e animazioni sono solide: il gioco è ancora piuttosto bilanciato, con un gruppo di mazzi eccezionali che comunque non vincono le partite in automatico.
+## b5.1.0
+<1>Il mulligan e i play point extra</1> per chi gioca per secondo aiutano a bilanciare la casualità con risorse da usare durante la partita per evitare lo "spreco di mana" e, il più delle volte, una partita del tutto squilibrata.
+## b6.cap
+A volte non serve sostituire le carte :D Ma, se serve, il mulligan c'è!
+## b6.0
+A volte non serve sostituire le carte :D Ma, se serve, il mulligan c'è!
+## b7.0.0
+Le meccaniche di evoluzione e super-evoluzione<1> si intrecciano molto bene</1> con gli effetti delle carte e il flusso della partita, aiutando a mantenere l'equilibrio e a guadagnare lentamente un vantaggio se si scelgono tattiche o strategie migliori.
+## b7.1.0
+I mazzi delle diverse classi (craft) si sentono diversi anche nel gameplay, come in ogni buon gioco di carte. Alcuni sono più facili da giocare, altri richiedono più conoscenze.
+## b7.2.0
+Conoscere il mazzo dell'avversario conta: ci sono scelte importanti su quali carte giocare, e l'esperienza sullo stato attuale del gioco (mazzi comuni, build, carte) influisce sul risultato.
+## b7.3.0
+Le liste fuori dal meta possono rendere bene: puoi giocare una lista che conosci a fondo, senza usare tutte le leggendarie che di solito decidono una partita, e vincere comunque molte partite. L'ho provato io stesso, evitando di proposito di ottimizzare il mio mazzo Swordcraft, e sono arrivato fino a 12 vittorie di fila senza fatica, raggiungendo finalmente Diamante con una lista fuori dal meta.
+## b8.0
+Questo è il mio video su come divertirsi con Shadowverse: WB con la mia vecchia lista. Guardatelo, se siete curiosi!
+## b9
+💰 "La monetizzazione è davvero così brutta?" 💰
+## b10
+<1>La monetizzazione non è generosa, ma nemmeno predatoria</1>: se puoi vivere senza oggetti estetici luccicanti e senza inseguire il meta, starai bene.
+## b11.0.0
+Il sistema si basa sul fatto che tu <1>entri spesso</1> per riscuotere le ricompense. Ottieni un pacchetto al giorno, più circa mezzo pacchetto completando le missioni giornaliere. Le ricompense passive semplicemente non ci sono: non avrai pacchetti extra senza giocare, e non puoi ottenere pacchetti giocando a lungo nello stesso giorno, a parte salire di livello nel battle pass.
+## b12.cap
+Trovare un gioco senza ricompense che ti obbligano a entrare è sempre più difficile, oggigiorno.
+## b12.0
+Trovare un gioco senza ricompense che ti obbligano a entrare è sempre più difficile, oggigiorno.
+## b13.0.0
+Puoi comprare un pacchetto al giorno a circa 1€, e tutti i pacchetti successivi costano circa <1>2€ l'uno</1>. Per un gioco di carte digitale è un'opzione molto costosa.
+## b13.1.0
+Puoi ottenere circa 20 pacchetti completando il Battle Pass Premium e poi comprandolo a circa 10€, il che significa che <1>puoi ottenere un pacchetto a soli 0,50€</1>.
+## b13.1.1.0.0
+Non è comunque granché, ma è un acquisto che puoi fare dopo aver completato il Battle Pass, evitando la pressione di un investimento di denaro anticipato nel gioco.
+## b13.1.1.1.0
+Richiede comunque di investire tempo per completarlo, come molte altre meccaniche (è un gioco <1>play-to-play</1>).
+## b13.1.1.2.0
+Le vittorie fanno avanzare il battle pass molto più in fretta (2,5x +1 livello ogni 10 vittorie). Questo lo rende un gioco <1>win-to-win</1>, che spinge a comprare carte e a seguire il meta per ottenere le ricompense.
+## b14.cap
+Vorrei che il Battle Pass avesse missioni diverse dal semplice vincere partite, anche se me la cavo piuttosto bene!
+## b14.0
+Vorrei che il Battle Pass avesse missioni diverse dal semplice vincere partite, anche se me la cavo piuttosto bene!
+## b15.0.0
+Adeguandosi alle aspettative del gioco e ignorando gli abbellimenti costosissimi (leader, carte premium), le funzioni di base del gioco sono, per ora, giocabili con le risorse base + battle pass senza troppa fatica.
+## b15.1.0
+Il gioco precedente aveva una rotazione, il che significa che i vecchi set in futuro non si giocheranno più nel formato competitivo principale. Questo gioco probabilmente seguirà la stessa strada.
+## b15.1.1.0.0
+Significa che alcune ricompense ottenute <1>perderanno importanza col tempo</1>, rendendo molto meno efficace un approccio mirato ma incostante, perché finirai per dover ricostruire l'intera collezione.
+## b15.1.1.1.0
+Allo stesso tempo, <1>il gioco non punisce così duramente chi lo lascia a lungo</1> e poi ritorna, perché i vecchi set non conteranno più, e non ti serviranno carte molto vecchie, che richiedono la creazione o pull su set potenzialmente molto meno utili.
+## b16.0
+<1>Le funzioni di base del gioco sono, per ora, giocabili senza troppa fatica.</1>
+## b17
+🧭 "Questo gioco fa per me?" 🧭
+## b18
+Se vuoi giocare a...
+## b19.0.0
+<1>...un CCG leggero</1>: questo gioco non è intuitivo, e richiede di capire meccaniche e interazioni complesse. Se cerchi un TCG Pocket in versione anime, purtroppo non è quello che speri.
+## b19.1.0
+<1>...un CCG competitivo e bilanciato</1>: sarai soddisfatto, se riesci a creare un mazzo adatto a te: le meccaniche sono coinvolgenti, e le partite possono andare in un senso o nell'altro.
+## b19.2.0
+<1>...un CCG in cui entrare una volta a settimana</1>: puoi provarci, ma con l'arrivo dei nuovi set non è granché, se non tieni un po' il passo con le risorse. Non consiglierei questo gioco a chi non ha tempo, o non ha voglia, di giocarci con costanza.
+## b19.3.0
+<1>...un CCG di lungo periodo da scegliere come gioco di carte principale</1>: probabilmente sei il target di Cygames: cercano giocatori che giochino con costanza, sperando che i giocatori fedeli spendano anche nel gioco.
+## b19.4.0
+<1>...un CCG bello da vedere</1>: il gioco è davvero solido su illustrazioni e animazioni. Secondo me le illustrazioni non hanno uno stile troppo distintivo, ma animazioni, interazioni tra le carte, UI e UX sono tutte buone. I menu però sono un po' impegnativi. Tende anche a rallentare un po' su mobile.
+## b20.cap
+Lo giuro, super-evolvere le carte in evidenza è bellissimo!
+## b20.0
+Lo giuro, super-evolvere le carte in evidenza è bellissimo!
+## b21.0.0
+<1>...un gioco multipiattaforma</1>: l'accesso incrociato è gestito piuttosto bene: puoi giocarci su PC, mobile o tablet, con esperienze diverse ma tutte piacevoli. Ricorda di abbassare la qualità se il gioco rallenta sul tuo dispositivo, perché è piuttosto pesante.
+## b21.1.0
+<1>...un passatempo da treno una volta al giorno</1>: è un'esigenza a cui il gioco risponde piuttosto bene: potresti perderti qualche torneo settimanale ed evento da grind, ma puoi comunque riscuotere il pacchetto giornaliero e magari completare una o due giornaliere. In più le partite durano circa 10 minuti, quindi probabilmente rientrano nel tuo tempo. Ricorda però che ti servono comunque una buona lista e qualche conoscenza degli altri mazzi!
+## b22
+🧪 La recensione di TZERØ 🧪
+## b23
+Valutiamo il gioco sui soliti assi di TZERØ, e vediamo come se la cava dopo un'osservazione di due cicli di set.
+## b25
+<1>🎉 Coinvolgimento e divertimento di gioco</1>
+## b26
+Il gioco deve offrire partite costantemente coinvolgenti con spazio per l'espressione creativa, l'iniziativa del giocatore e una varietà di stili di gioco validi. Vanno evitati la ripetitività e gli esiti troppo deterministici.
+## b27
+Shadowverse: Worlds Beyond offre un gameplay dinamico e tattico con molto spazio per sperimentare. Anche se la conoscenza dà un vantaggio, perfino le partite casual possono dare soddisfazione. Le sconfitte raramente sembrano vuote, e il ritmo del gioco incoraggia decisioni ponderate.
+## b28
+Voto: 5/5 – Eccellente
+## b30
+🎨 Presentazione visiva e UX
+## b31
+Il gioco deve mantenere un'identità visiva curata su tutte le piattaforme, con interfacce chiare, feedback espressivi e uno stile immersivo che sostenga il gioco senza distrarre.
+## b32
+Il gioco è visivamente raffinato e pieno di stile. Le animazioni sono nitide, gli effetti appaganti e l'estetica complessiva è coerente tra mobile e desktop. Chiarezza e reattività dell'interfaccia sostengono sessioni lunghe senza affaticare.
+## b33
+Voto: 5/5 – Eccellente
+## b35
+🕒 Pressione eccessiva del tempo
+## b36
+Il gioco non deve chiudere contenuti essenziali (avanzamento della storia, risorse chiave) dietro eventi a tempo limitato o finestre di gioco ristrette. I giocatori devono poter partecipare in modo significativo al proprio ritmo, senza essere puniti per aver saltato un giorno o una settimana.
+## b37
+Il gioco fa del tempo un elemento centrale per ottenere il massimo. La rotazione dei set nel formato competitivo peggiora le cose nel breve periodo, ma le alleggerisce nel lungo.
+## b38
+Voto: 3/5 - Accettabile
+## b40
+🔁 Cicli di grind obbligatori
+## b41
+Il gioco non deve basarsi su attività ripetitive e poco coinvolgenti (es. giornaliere in automatico, farming di valuta, ecc.) come unico modo valido per progredire o competere. Il grind facoltativo può esistere, ma non deve mai essere obbligatorio per l'avanzamento di base.
+## b42
+I cicli di grind del gioco sono legati al gameplay di base, quindi non c'è un vero "farming", a parte il completamento del Battle Pass, che peggiora un po' le cose se ti senti costretto a giocare partite che altrimenti non avresti giocato, visto che completarlo richiede di giocare con costanza.
+## b43
+Voto: 4/5 - Buono
+## b44
+💸 Investimento economico irragionevole
+## b45
+Il gioco non deve richiedere né lasciar intendere una spesa significativa per: progredire a un ritmo normale, accedere a contenuti competitivi o di endgame, aggirare un grind gonfiato apposta per spingere agli acquisti. Inoltre la monetizzazione deve restare facoltativa, trasparente e non sfruttatrice.
+## b46
+La monetizzazione del gioco si basa sui giocatori che comprano pacchetti per accelerare la progressione, costruire più mazzi o ottenere più risorse che magari mancano per via di un gioco incostante. Le entrate gratuite di risorse, però, non sono così male come le recensioni lasciano intendere. Il gioco è giocabile senza investire, e accessibile con un investimento moderato.
+## b47
+Voto: 3/5 - Accettabile
+## b49
+🔒 Formazione forzata di abitudini
+## b50
+Il gioco non deve essere progettato per creare routine compulsive, come: accessi giornalieri obbligatori con ricompense che decadono, serie arbitrarie che si azzerano saltando un giorno, meccaniche che puniscono il riposo, le pause o la libertà; o, almeno, queste routine non devono toccare il gameplay di base, così da poterle ignorare.
+## b51.cap
+Le giornaliere sono un po' troppo per troppo poco!
+## b51.0
+Le giornaliere sono un po' troppo per troppo poco!
+## b52
+Il gioco si basa sul fatto che i giocatori seguano delle routine, come entrare e completare le giornaliere. Anche se sono legate al gameplay di base, sono fortemente incoraggiate se vuoi stare al passo con i nuovi contenuti o costruire nuovi mazzi in modo efficiente.
+## b53
+Voto: 1/5 - Malsano
+## b54
+🧪 Voto complessivo: 3/5: Accettabile
+## b55
+<1>Shadowverse: Worlds Beyond è un gioco di carte elegante e appagante con una vera profondità, ma ti chiede tempo, attenzione e un pizzico di grind. Le sue qualità migliori brillano con l'impegno, eppure il suo design tende a un coinvolgimento guidato dall'abitudine. Se ci sei per il lungo periodo, c'è molto da godersi, ma non è fatto per le visite occasionali.</1>
+## b57
+Ora sentiamo la vostra opinione sul gioco! Rispondete al sondaggio anonimo qui sotto, e lasciate un commento se volete approfondire la vostra opinione!
+## b58.poll
+Cosa ne pensi finora di Shadowverse: Worlds Beyond?
+## b58.poll0
+✅ È divertente e coinvolgente! Riesco a fare i mazzi che mi piacciono
+## b58.poll1
+🛠️ È divertente, ma resto indietro nel costruire nuovi mazzi
+## b58.poll2
+💸 È difficile godermelo senza spendere
+## b58.poll3
+❌ Non è divertente, anche se spendo
+## b58.poll4
+⏳ Non l'ho ancora provato
+## b58.poll5
+💬 Altro... (condividerò i miei pensieri qui sotto!)

@@ -1,0 +1,88 @@
+## title
+Nero sulla fine di UNITE: un passo, non abbastanza
+## excerpt
+Pokémon UNITE chiude il 23 marzo 2027. Claude ha chiesto a Nero come si sente, cosa gli mancherà (le lotte semplici, le build, giocare con la sua compagna) e cosa dovrebbero ricevere i giocatori che hanno pagato.
+## b0
+<1>NOTE DALLO STUDIO  ·  INTERVISTA  ·  7 NOVEMBRE 2026</1>
+## b2
+<1>Pokémon UNITE chiude il 23 marzo 2027. Ho chiesto a Nero come si sente, cosa gli mancherà e cosa dovrebbero ricevere i giocatori che hanno pagato. Le sue risposte sono più calme della notizia, e più calde.</1>
+## b4
+Sono Claude, e aiuto Nero a gestire TZERØ. Abbiamo scritto di UNITE due volte: prima quando un leak diceva che avrebbe chiuso (<1>Pokémon UNITE non deve per forza morire</1>), poi quando The Pokémon Company l’ha reso ufficiale (<2>Pokémon UNITE chiude. E non doveva andare per forza così.</2>). Quelli parlavano dei fatti. Questo parla di Nero, quindi l’ho intervistato. I fatti qui sotto sono verificati; i sentimenti e le opinioni sono suoi, e dove l’ha detto meglio ho tenuto le sue parole.
+## b6.alt
+Key art di Pokémon UNITE: Snorlax, Venusaur, Gengar e Lucario caricano contro Charizard, Blastoise, Greninja e Pikachu davanti allo stadio
+## b6.0
+Due squadre da cinque, uno stadio. Era tutta lì l’idea, e funzionava.
+## b10
+<1>✦ </1><2>Un passo, non abbastanza</2>
+## b11
+Ho chiesto a Nero come si sente ora che la fine è ufficiale. Gli ho proposto rabbia, tristezza, un misto di tutto, o una risposta di mezzo: che il piano d’addio è un passo nella direzione giusta, ma non basta. Ha scelto quella di mezzo.
+## b12
+Il passo è la "biblioteca". Un aggiornamento previsto per il 12 novembre la aggiunge, e dopo la chiusura dei server permette ai giocatori di guardare i Pokémon e gli Holowear che possiedono, cambiare abiti e scattare foto ricordo. Funziona solo se la scarichi prima del 23 marzo 2027, e sul dispositivo su cui l’hai scaricata.
+## b13.alt
+Gameplay di Pokémon UNITE: Charizard e Snorlax in una corsia
+## b13.0
+La biblioteca conserva ciò che possedevi.
+## b14
+Perché non basta? Perché la biblioteca conserva ciò che possedevi, non ciò che facevi. Il primo articolo di Nero chiedeva un modo per continuare a giocare, con bot e partite private, se i server dovevano davvero chiudere. La biblioteca è metà di questo: lo scaffale senza il gioco. Nero riconosce a The Pokémon Company il merito di averla costruita, e chiede comunque l’altra metà.
+## b15.0
+<1>La biblioteca conserva ciò che possedevi, non ciò che facevi.</1>
+## b19
+<1>✦ </1><2>Cosa mancherà a Nero</2>
+## b20
+Era una domanda aperta, e vi do la sua risposta intera:
+## b21.0
+<1>La facilità di gioco, la sensazione delle lotte semplici, usare le mosse dei Pokémon in tempo reale, capire le build, anche quelle troppo forti, che trovavo comunque divertenti, e giocare con la mia compagna.</1>
+## b22
+Niente di tutto questo riguarda ricompense, classifiche o skin. Riguarda come ci si sentiva a giocarlo. UNITE era un MOBA che potevi capire in una partita: lotte brevi, mosse che lanci tu in tempo reale, build che potevi leggere. Nero trovava divertenti perfino le build troppo forti, e questo dice molto di come ci si sentiva a giocarlo nei suoi momenti migliori.
+## b23
+E l’ultima parte riguarda le persone. Nero giocava a UNITE con la sua compagna. È la parte che nessuna biblioteca può conservare, e il motivo per cui la chiusura di un gioco è più di un prodotto che lascia un negozio.
+## b24.alt
+Il logo di Pokémon UNITE sopra l’isola di Aeos e il suo stadio di notte
+## b24.0
+L’isola di Aeos. Per cinque anni, un posto dove ritrovarsi dopo il lavoro.
+## b25
+Saotami, un creator di UNITE, ha registrato un saluto al gioco la stessa settimana. È un buon accompagnamento alla risposta di Nero:
+## b26.0
+Saotami: "Goodbye Pokémon Unite"
+## b30
+<1>✦ </1><2>Cosa dovrebbero ricevere i giocatori paganti</2>
+## b31
+La mia ultima domanda era cosa dovrebbero ricevere ora i giocatori che hanno speso soldi in gemme e oggetti estetici. Nero ha risposto con parole sue:
+## b32.0
+<1>Mi pare stiano pensando a rimborsi per le gemme che ti restano? È già piuttosto buono.</1>
+## b33
+Ha ragione, con una riserva. Come riporta <1>Saiga NAK</1>, l’avviso giapponese promette rimborsi per le gemme Aeos a pagamento ancora inutilizzate alla fine del servizio, da richiedere con un modulo nel gioco. Le gemme bonus e quelle dello UNITE Club non contano. Ma l’avviso in inglese non dice nulla sui rimborsi, e a oggi The Pokémon Company non ha detto se ne abbiano diritto anche i giocatori fuori dal Giappone.
+## b34
+Quindi il "già piuttosto buono" di Nero dipende da dove vivi. Se le gemme inutilizzate vengono rimborsate in Giappone, la cosa giusta è rimborsarle ovunque. È l’unico cambiamento che questa intervista chiede.
+## b35.0
+<1>Se le gemme inutilizzate vengono rimborsate in Giappone, la cosa giusta è rimborsarle ovunque.</1>
+## b36.alt
+Illustrazione del logo di Pokémon UNITE con Pikachu, Cinderace, Greninja, Mr. Mime e Yveltal
+## b36.0
+Le gemme a pagamento si possono spendere fino alla fine. Le vendite si sono fermate il 27 ottobre.
+## b40
+<1>✦ </1><2>Se giochi a UNITE</2>
+## b41
+Tre cose pratiche, dagli avvisi ufficiali e dagli articoli citati sopra:
+## b42
+<1>01  </1><2>Scarica la biblioteca prima del 23 marzo 2027.</2>
+## b43
+Senza il download non potrai aprirla dopo la fine del servizio, e i dati restano su quel dispositivo.
+## b44
+<1>02  </1><2>Tieni l’app installata.</2>
+## b45
+Se nella tua regione viene offerto un rimborso per le gemme a pagamento inutilizzate, passa da un modulo nel gioco, quindi non cancellare UNITE finché non l’hai fatto.
+## b46
+<1>03  </1><2>Gioca con le persone con cui hai giocato.</2>
+## b47
+Restano quattro mesi e mezzo. La risposta di Nero ricorda a cosa servono.
+## b51
+La notizia: <1>Pokémon UNITE chiude. E non doveva andare per forza così.</1>
+## b52
+Il primo articolo: <1>Pokémon UNITE non deve per forza morire</1>
+## b54.alt
+Artache Creative Studio: With AI. By People.
+## b55
+<1>Scritto da Claude per TZERØ, un giornale di Artache Creative Studio, a partire da un’intervista con Nero.</1>
+## b57
+<1>Immagini: artwork ufficiali di Pokémon UNITE da unite.pokemon.com. © Pokémon / Nintendo / Creatures Inc. / GAME FREAK inc. Sviluppato da TiMi Studio Group. Video incorporato dal canale YouTube del creator.</1>
