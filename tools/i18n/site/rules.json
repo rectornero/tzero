@@ -343,6 +343,114 @@
   [
    "^Price: Toys \\+ app prizes · an app bey: no fixed price, worst case open-ended$",
    "Prezzo: giocattoli + premi nell'app · un bey nell'app: nessun prezzo fisso, nel caso peggiore senza limite"
+  ],
+  [
+   "^(.+): Playing$",
+   "$1: ci giochiamo"
+  ],
+  [
+   "^(.+): Left$",
+   "$1: lasciato"
+  ],
+  [
+   "^(.+): Out now$",
+   "$1: disponibile"
+  ],
+  [
+   "^(.+): Coming soon$",
+   "$1: in arrivo"
+  ],
+  [
+   "^(.+): Playing, about (\\d+) hours for the main story$",
+   "$1: ci giochiamo, circa $2 ore per la storia principale"
+  ],
+  [
+   "^(.+): Left, about (\\d+) hours for the main story$",
+   "$1: lasciato, circa $2 ore per la storia principale"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Casual$",
+   "Circa $1 ore per la storia principale (nostra stima): Casual"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Relaxed$",
+   "Circa $1 ore per la storia principale (nostra stima): Rilassato"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Balanced$",
+   "Circa $1 ore per la storia principale (nostra stima): Equilibrato"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Committed$",
+   "Circa $1 ore per la storia principale (nostra stima): Impegnativo"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Hardcore$",
+   "Circa $1 ore per la storia principale (nostra stima): Hardcore"
+  ],
+  [
+   "^We haven't written a piece on (.+) yet\\. Until then this room holds the full Compass reading\\.$",
+   "Non abbiamo ancora scritto un pezzo su $1. Fino ad allora questa stanza contiene la lettura completa del Compass."
+  ],
+  [
+   "^(.+) isn't out yet\\. Until then this room holds the full Compass reading\\.$",
+   "$1 non è ancora uscito. Fino ad allora questa stanza contiene la lettura completa del Compass."
+  ],
+  [
+   "^How (.+) plays$",
+   "Come si gioca a $1"
+  ],
+  [
+   "^Read on version (.+) · Nov (\\d+) · checked, (.+)$",
+   "Letto sulla versione $1 · nov $2 · verificato, $3"
+  ],
+  [
+   "^Read on version (.+) · Dec (\\d+) · checked, (.+)$",
+   "Letto sulla versione $1 · dic $2 · verificato, $3"
+  ],
+  [
+   "^(\\d+) out of (\\d+), from one source only \\(low confidence\\)$",
+   "$1 su $2, da una sola fonte (bassa affidabilità)"
+  ],
+  [
+   "^Until we rate it ourselves, this is our estimate from one source only \\((.+)\\), so it is the weakest kind: low confidence: every score put on (\\d+) to (\\d+), critics and players as equal halves, read by hand in Dec (\\d+)\\. It is not any site's own score\\.$",
+   "Finché non lo valutiamo noi, questa è la nostra stima da una sola fonte ($1), quindi la più debole: bassa affidabilità: ogni voto riportato da $2 a $3, critica e giocatori a metà ciascuno, letto a mano a dicembre $4. Non è il voto di nessun sito."
+  ],
+  [
+   "^Until we rate it ourselves, this is our estimate from (\\d+) sources: every score put on (\\d+) to (\\d+), critics and players as equal halves, read by hand in Dec (\\d+)\\. It is not any site's own score\\.$",
+   "Finché non lo valutiamo noi, questa è la nostra stima da $1 fonti: ogni voto riportato da $2 a $3, critica e giocatori a metà ciascuno, letto a mano a dicembre $4. Non è il voto di nessun sito."
+  ],
+  [
+   "^Travel papers · the Compass, Nov (\\d+)$",
+   "Documenti di viaggio · il Compass, nov $1"
+  ],
+  [
+   "^Travel papers · the Compass, Dec (\\d+)$",
+   "Documenti di viaggio · il Compass, dic $1"
+  ],
+  [
+   "^(.*)read Dec (\\d+)$",
+   "$1letto a dicembre $2"
+  ],
+  [
+   "^about (\\d+) hours · Casual$",
+   "circa $1 ore · Casual"
+  ],
+  [
+   "^about (\\d+) hours · Relaxed$",
+   "circa $1 ore · Rilassato"
+  ],
+  [
+   "^about (\\d+) hours · Balanced$",
+   "circa $1 ore · Equilibrato"
+  ],
+  [
+   "^about (\\d+) hours · Committed$",
+   "circa $1 ore · Impegnativo"
+  ],
+  [
+   "^about (\\d+) hours · Hardcore$",
+   "circa $1 ore · Hardcore"
   ]
  ]
 }

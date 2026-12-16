@@ -1,0 +1,78 @@
+## 1
+Un accogliente GdR gacha space-fantasy in cui l'equipaggio dell'astronave <1>Contrary</1> parte per liberare il gacha stesso, un boss alla volta.
+## 2
+<1>Cosa arriva <2>→</2></1> <3>Guarda Sonnet</3>
+## 3
+Ogni boss di cui l'equipaggio diventa amico libera per sempre una meccanica gacha, per ogni giocatore.
+## 4
+Un boss alla volta, l'equipaggio parte per liberare il gacha stesso.
+## 5
+Geni diligenti che in segreto sono pigri in modo geniale. Ognuno di loro è stato ridisegnato da zero per Starchasers.
+## 6
+Un mercato sul canale di Sonnet di notte: bancarelle illuminate da lanterne, musicisti che suonano su un ponte di pietra, barche di frutta e strumenti sull'acqua.
+## 7
+Una nuova partita si apre su Sonnet, il pianeta musicale. Percorri la Stazione con la sua biblioteca e il suo negozio, la città di Chestra, il porto, un grande transatlantico con la sua sala da ballo e la sala concerti, con abitanti con cui parlare e piccole creature in giro.
+## 8
+Tre giorni
+## 9
+Il tuo tempo su Sonnet arriva a fasce. Le spendi camminando dove vuoi essere, così ogni giorno è una piccola scelta su chi e cosa viene prima.
+## 10
+Tattica su griglia al centro, più Grid-Break, il nostro marchio: quando l'indicatore si riempie, la griglia sparisce e la squadra combatte in tempo reale.
+## 11
+Dialoghi
+## 12
+Un nuovo aspetto per parlare
+## 13
+Fumetti sulle mappe, figure in piedi in scene illustrate e un riquadro incorniciato sopra le grandi immagini della storia.
+## 14
+Il nuovo cast
+## 15
+Ogni immagine dell'equipaggio nel gioco è il redesign, disegnato solo per Starchasers.
+## 16
+Ancora a bordo
+## 17
+Le modalità di prima
+## 18
+Pensato per il telefono e leggibile
+## 19
+Pulsanti grandi con etichetta, posta nel gioco e testo che ora resta dentro le sue cornici su ogni schermata.
+## 20
+I Giardini dei Limoni su Sonnet: pergolati bianchi di limoni e gelsomino, pietre per attraversare una vasca, un palazzo di vetro sulla collina.
+## 21
+I giardini
+## 22
+Il porto di Sonnet di giorno: un transatlantico bianco ormeggiato a una banchina di pietra, una ragazza in abito bianco vicino all'acqua, gabbiani e gru.
+## 23
+Il porto
+## 24
+Una sala concerti vuota illuminata d'oro: file di poltrone di velluto blu, un organo a canne dietro il palco, stendardi con chiavi di violino.
+## 25
+La sala concerti
+## 26
+Il ponte di un grande transatlantico di notte: lanterne, sdraio e alberi di limone, la luna su un mare calmo, ballerini dietro le finestre della sala da ballo.
+## 27
+Sul transatlantico
+## 28
+Un grande transatlantico che naviga su un fiume di luce lungo il bordo di un mare che precipita in cascate in un cielo stellato, una città dorata all'orizzonte.
+## 29
+Dove il mare cade nelle stelle
+## 30
+Immagini di Sonnet dal gioco stesso, dipinte per i suoi luoghi.
+## 31
+Altro da Artache
+## 32
+=
+## 33
+Un accogliente GdR gacha space-fantasy in cui l'equipaggio dell'astronave Contrary parte per liberare il gacha stesso, un boss alla volta. Pixel art, realizzato in Godot, per Android e PC. In sviluppo da Artache.
+## 34
+<1>Capitolo #</1><2>Benvenuti su Sonnet</2><3>Un pianeta musicale di canali, giardini e sale da concerto, dove ora comincia la storia dell'equipaggio.</3>
+## 35
+Nell'ultima build <1><2/>#, in prova</1>
+## 36
+Starchasers è ripartito a fine novembre con una build pulita: <1>#, "Welcome to Sonnet"</1>, poi la <2>#</2> con le correzioni di un playtest completo. La prossima versione è in lavorazione.
+## 37
+Capitolo # su Sonnet
+## 38
+Il roguelite Starchase (run da # a # minuti dove i potenziamenti sono meccaniche gacha rotte), l'evento estivo Halcyon Days, lo Story Pass e i Pianeti Forgia, che si aprono man mano che Sonnet va avanti.
+## 39
+Prima tappa: Sonnet <1>capitolo #</1>

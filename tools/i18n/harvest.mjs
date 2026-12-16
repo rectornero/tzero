@@ -17,9 +17,8 @@ const base = (args.find(a => /^https?:/.test(a)) || 'http://localhost:8787').rep
 const nPosts = +(args[args.indexOf('--posts') + 1] || 0) || (args.includes('--posts') ? 0 : 4);
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(ROOT, 'tools/i18n/missing.json');
 const games = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/games.json'), 'utf8'));
-const pages = ['/', '/posts', '/posts/categories/devlog', '/posts/categories/studio', '/studio', '/lab', '/conduct', '/redache', '/scrapbook', '/story', '/people',
-  '/starchasers', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/games/single-player', '/compass',
-  ...Object.keys(games.rooms).map(k => '/games/' + k)];
+const pages = ['/', '/games', '/games/single-player', '/studio', '/lab', '/redache', '/scrapbook', '/starchasers', '/people', '/atlas', '/contrary-garden', '/our-place',
+  ...Object.keys(games.rooms).map(k => '/games/' + k)]; // the public pages since the 15 Dec 2026 rebrand (hidden ones: tools/hidden.json)
 const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data/index.json'), 'utf8')).slice(0, nPosts).map(p => '/post/' + p.slug);
 
 function collect(extra) {
