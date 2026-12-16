@@ -18,18 +18,16 @@
 </head><body>
 <a class="skip" href="#book">Skip to the notebook</a>
 
-<header class="top">
-  <img class="face" src="/img/mist.webp" alt="Mist, eyes closed and smiling, biting into a red apple" width="56" height="56">
-  <div class="top-t"><h1>Mist's Diary</h1></div>
-  <button class="cal-btn" id="cal-btn" type="button" aria-haspopup="dialog" aria-controls="cal"><span aria-hidden="true">▦</span> Calendar</button>
-</header>
+<h1 class="sr">Mist's Diary</h1>
 
 <div class="book" id="book" tabindex="-1">
+  <div class="tag" aria-hidden="true"><span>Mist's Diary</span></div>
   <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <nav class="marks" aria-label="Bookmarks">
     <button type="button" data-go="days" class="m-days">Days</button>
     <button type="button" data-go="playing" class="m-play">Playing</button>
     <button type="button" data-go="making" class="m-make">Making</button>
+    <button type="button" class="m-cal" id="cal-btn" aria-haspopup="dialog" aria-controls="cal">Calendar</button>
   </nav>
   <div class="pages" id="pages">
 

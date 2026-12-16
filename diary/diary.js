@@ -14,7 +14,7 @@
     'overgame': { alt: 'A hooded figure holding a lantern', src: '/img/ours/overgame' },
     'deadend': { alt: 'A girl with long pale hair at night', src: '/img/ours/deadend' },
   };
-  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="64" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 
   let book = null;
   for (const u of ['/api/book', '/book.json']) {
@@ -192,8 +192,9 @@
     const b = li.appendChild(el('button', 'heart')); b.type = 'button'; b.innerHTML = HEART;
     b.setAttribute('aria-label', 'I like this guess');
     b.setAttribute('aria-pressed', String(!!hearts[key]));
+    li.addEventListener('click', e => { if (!e.target.closest('.heart')) b.click(); });
     b.addEventListener('click', () => {
-      if (hearts[key]) delete hearts[key]; else { hearts[key] = 1; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+      if (hearts[key]) delete hearts[key]; else { hearts[key] = 1; b.classList.remove('draw'); void b.offsetWidth; b.classList.add('draw'); }
       b.setAttribute('aria-pressed', String(!!hearts[key]));
       try { localStorage.setItem(HK, JSON.stringify(hearts)); } catch {}
     });
