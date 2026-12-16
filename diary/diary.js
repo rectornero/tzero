@@ -1,92 +1,140 @@
-/* Mist's Diary (preview, 16 Dec 2026). Three small things:
-   1. The coral line: one soft line runs down beside the entries, with a lantern at each entry. A lantern glows on the first
-      time you reach its entry. The line is lazy: when your pointer rests for 0.8 s it leans gently toward it, and drifts
-      back when you move on (the homepage rule, kept). A few short curls branch off it. Abstract motion only, no pictures.
-   2. Guesses: each one gets a "me too" button. It's remembered on this device only (localStorage), nothing is sent.
-   3. Glimpses: a game's small round picture opens big in a dialog. */
+// Mist's Diary: the ring notebook. Pages are stacked oldest first (cover, the days, then Playing and Making behind
+// their bookmarks). On landing the cover opens and the notebook leafs forward to today, the last written page.
+// Turning back a page goes one day back; the calendar jumps to any written day.
 (() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const cv = document.getElementById('line'), g = cv.getContext('2d');
-  const entries = [...document.querySelectorAll('.entry')];
-  let dpr = 1, W = 0, H = 0, t = 0, px = -1, py = -1, moved = 0, lx = 0, ly = 0, k = 0, raf = 0;
-  const lit = new Map(); // entry -> time it lit
-  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; draw() }
-  addEventListener('resize', size);
-  addEventListener('scroll', () => { if (calm.matches) draw() }, { passive: true });
-  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; moved = performance.now() }, { passive: true });
-  document.addEventListener('pointerleave', () => { px = py = -1 });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !lit.has(e.target)) { lit.set(e.target, performance.now()); if (calm.matches) draw() } }), { threshold: .35 });
-  entries.forEach(e => io.observe(e));
+  const book = document.getElementById('book');
+  const pages = [...document.querySelectorAll('#pages > .page')];
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const pno = document.getElementById('pno'), lampsBox = document.getElementById('lamps');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) book.classList.add('still');
+  const days = pages.filter(p => p.dataset.day);
+  const todayIdx = pages.indexOf(days[days.length - 1]);
+  let cur = 0;
 
-  function anchors() {
-    const col = document.querySelector('.entries').getBoundingClientRect();
-    const phone = W < 760;
-    const baseX = phone ? 7 : Math.max(28, col.left - 50);
-    const pts = [{ x: baseX, y: -40, e: null }];
-    entries.forEach((e, i) => { const r = e.getBoundingClientRect(); pts.push({ x: baseX + (phone ? 0 : i % 2 ? 26 : -18), y: r.top + 34, e, i }) });
-    pts.push({ x: baseX, y: Math.max(H + 40, pts[pts.length - 1].y + 400), e: null });
-    return { pts, phone };
-  }
-  function lantern(x, y, on, i) {
-    const r = 6;
-    if (on > 0) {
-      const R = r * (5.2 + (calm.matches ? 0 : Math.sin(t * 1.6 + i) * .45)) * on;
-      let gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, `rgba(253,206,130,${.75 * on})`); gr.addColorStop(1, 'rgba(253,206,130,0)');
-      g.fillStyle = gr; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
+  // lamps: one per written day, lit once you have read it (kept on this device only)
+  const SEEN = 'mist-diary-seen';
+  let seen = []; try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]'); } catch {}
+  const lamps = days.map(() => lampsBox.appendChild(document.createElement('i')));
+
+  const fmt = p => p.dataset.day ? p.getAttribute('aria-label') : p.dataset.sec === 'cover' ? 'The cover'
+    : p.classList.contains('back') ? 'The last page' : p.getAttribute('aria-label');
+
+  function show(i, fromUser = true) {
+    cur = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach((p, k) => {
+      p.classList.toggle('gone', k < cur);
+      p.classList.toggle('under', k > cur);
+      p.style.zIndex = pages.length - k;
+      const here = k === cur;
+      p.inert = !here; p.setAttribute('aria-hidden', String(!here));
+    });
+    const p = pages[cur];
+    prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+    const d = days.indexOf(p);
+    prev.setAttribute('aria-label', d > 0 ? 'Turn back a page (a day earlier)' : 'Turn back a page');
+    pno.textContent = fmt(p);
+    if (p.dataset.day && !seen.includes(p.dataset.day)) {
+      seen.push(p.dataset.day); try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch {}
     }
-    g.strokeStyle = 'rgba(191,74,66,.7)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y - r * 2); g.lineTo(x, y - r * 1.1); g.stroke();
-    g.fillStyle = on > 0 ? `rgb(255,${Math.round(250 - 26 * on)},${Math.round(240 - 92 * on)})` : '#fffdf9';
-    g.beginPath(); g.ellipse(x, y, r, r * 1.15, 0, 0, 7); g.fill();
-    g.lineWidth = 1.4; g.strokeStyle = 'rgba(240,112,106,.95)'; g.stroke();
+    lamps.forEach((l, k) => { l.classList.toggle('lit', seen.includes(days[k].dataset.day)); l.classList.toggle('here', k === d); });
+    document.querySelectorAll('.marks button').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === p.dataset.sec)));
+    if (fromUser) {
+      const h = p.dataset.day || (p.dataset.sec !== 'days' && p.classList.contains('divider') ? p.dataset.sec : '');
+      history.replaceState(null, '', h ? '#' + h : location.pathname);
+    }
   }
-  function draw() {
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const { pts, phone } = anchors();
-    // lazy lean toward a resting pointer
-    const rest = px >= 0 && performance.now() - moved > 800 && !calm.matches;
-    if (rest) { if (k < .02) { lx = px; ly = py } else { lx += (px - lx) * .02; ly += (py - ly) * .02 } k += (1 - k) * .01 } else k += (0 - k) * .015;
-    const lean = p => { if (k < .01 || phone) return p.x; const d = (p.y - ly) / 220, inf = k * Math.exp(-d * d); return p.x + Math.max(-60, Math.min(60, (lx - p.x) * .25)) * inf };
-    const P = pts.map(p => ({ x: lean(p) + (calm.matches ? 0 : Math.sin(t * .6 + p.y * .01) * 3), y: p.y, e: p.e, i: p.i }));
-    // curls branching off, under the line
-    g.lineCap = 'round';
-    P.forEach((p, j) => { if (!p.e || j % 2) return; const sw = calm.matches ? 0 : Math.sin(t * .7 + j) * 3, dir = j % 4 ? 1 : -1;
-      g.strokeStyle = 'rgba(240,112,106,.4)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(p.x, p.y + 40);
-      g.bezierCurveTo(p.x + dir * 18, p.y + 46, p.x + dir * 30 + sw, p.y + 64, p.x + dir * 22 + sw, p.y + 80); g.stroke();
-      g.fillStyle = 'rgba(240,112,106,.5)'; g.beginPath(); g.arc(p.x + dir * 22 + sw, p.y + 80, 2.4, 0, 7); g.fill() });
-    // the line: a soft glow, then the coral stroke
-    const path = () => { g.beginPath(); g.moveTo(P[0].x, P[0].y); for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], m = (a.y + b.y) / 2; g.bezierCurveTo(a.x, m, b.x, m, b.x, b.y) } };
-    path(); g.strokeStyle = 'rgba(240,112,106,.16)'; g.lineWidth = 9; g.stroke();
-    path(); g.strokeStyle = phone ? 'rgba(240,112,106,.7)' : '#f0706a'; g.lineWidth = phone ? 1.6 : 2.2; g.stroke();
-    // lanterns
-    const now = performance.now();
-    P.forEach(p => { if (!p.e || p.y < -40 || p.y > H + 40) return; const at = lit.get(p.e); let on = 0;
-      if (at != null) { const q = calm.matches ? 1 : Math.min(1, (now - at) / 1800); on = q * q * (3 - 2 * q) }
-      lantern(p.x, p.y + 8, on, p.i) });
-  }
-  function loop() { t += .016; draw(); raf = requestAnimationFrame(loop) }
-  function start() { cancelAnimationFrame(raf); if (calm.matches) draw(); else loop() }
-  calm.addEventListener && calm.addEventListener('change', start);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else start() });
-  size(); start();
 
-  // "me too" on guesses, kept on this device only
-  const KEY = 'mist-diary-metoo'; let mine = {}; try { mine = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
-  document.querySelectorAll('.entry').forEach(e => e.querySelectorAll('.guesses li').forEach((li, i) => {
-    const id = e.id + '-' + i, b = document.createElement('button');
+  // landing: closed cover, then it opens and leafs forward to the target page
+  function leafTo(target) {
+    if (still) return show(target);
+    show(0, false);
+    let k = 0;
+    const step = () => { if (k >= target) return show(target); k++; show(k, false); setTimeout(step, k === 1 ? 520 : 150); };
+    setTimeout(step, 650);
+  }
+  const fromHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return todayIdx;
+    const byDay = pages.findIndex(p => p.dataset.day === h);
+    if (byDay >= 0) return byDay;
+    const bySec = pages.findIndex(p => p.dataset.sec === h);
+    return bySec >= 0 ? bySec : todayIdx;
+  };
+  leafTo(fromHash());
+
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]') || e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+  });
+  // swipe: right-to-left turns forward, left-to-right turns back
+  let sx = null, sy = 0;
+  book.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  book.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
+  });
+
+  // bookmarks: Days opens today, the others their first page
+  document.querySelectorAll('.marks button').forEach(b => b.addEventListener('click', () =>
+    show(b.dataset.go === 'days' ? todayIdx : pages.findIndex(p => p.dataset.sec === b.dataset.go))));
+
+  // calendar: written days are buttons
+  const cal = document.getElementById('cal'), grid = document.getElementById('cal-grid');
+  function drawCal() {
+    grid.textContent = '';
+    ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(d => { const s = grid.appendChild(document.createElement('span')); s.className = 'dow'; s.textContent = d; s.setAttribute('aria-hidden', 'true'); });
+    const first = new Date(2026, 11, 1), lead = (first.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+    const last = days[days.length - 1].dataset.day;
+    for (let d = 1; d <= 31; d++) {
+      const key = `2026-12-${String(d).padStart(2, '0')}`;
+      const idx = pages.findIndex(p => p.dataset.day === key);
+      let el;
+      if (idx >= 0) {
+        el = document.createElement('button'); el.type = 'button';
+        el.setAttribute('aria-label', pages[idx].getAttribute('aria-label') + ': ' + pages[idx].querySelector('h2').textContent);
+        if (key === last) el.classList.add('is-today');
+        if (idx === cur) el.setAttribute('aria-current', 'true');
+        el.addEventListener('click', () => { cal.close(); show(idx); });
+      } else { el = document.createElement('span'); el.className = 'd'; }
+      el.textContent = d; grid.appendChild(el);
+    }
+  }
+  document.getElementById('cal-btn').addEventListener('click', () => { drawCal(); cal.showModal(); });
+
+  // me too, on every guess (kept on this device only)
+  const ME = 'mist-diary-metoo';
+  let me = {}; try { me = JSON.parse(localStorage.getItem(ME) || '{}'); } catch {}
+  document.querySelectorAll('.guesses li').forEach((li, i) => {
+    const key = (li.closest('.page').dataset.day || li.closest('.page').getAttribute('aria-label')) + ':' + i;
+    const b = li.appendChild(document.createElement('button'));
     b.type = 'button'; b.className = 'metoo'; b.textContent = 'me too';
-    const set = on => { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'me too ♥' : 'me too' };
-    set(!!mine[id]);
-    b.addEventListener('click', () => { mine[id] = !mine[id]; if (!mine[id]) delete mine[id]; set(!!mine[id]); try { localStorage.setItem(KEY, JSON.stringify(mine)) } catch (e) {} });
-    li.append(b);
-  }));
+    b.setAttribute('aria-pressed', String(!!me[key]));
+    b.addEventListener('click', () => {
+      me[key] = !me[key]; if (!me[key]) delete me[key];
+      b.setAttribute('aria-pressed', String(!!me[key]));
+      try { localStorage.setItem(ME, JSON.stringify(me)); } catch {}
+    });
+  });
 
-  // glimpses open big
-  const dlg = document.getElementById('peek'), img = document.getElementById('peek-img');
-  document.querySelectorAll('.glimpse').forEach(b => b.addEventListener('click', () => {
-    img.src = b.dataset.src; img.alt = b.dataset.name;
+  // little photos open big
+  const peek = document.getElementById('peek');
+  document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
+    const img = document.getElementById('peek-img');
+    img.src = b.dataset.big; img.alt = b.dataset.name;
     document.getElementById('peek-name').textContent = b.dataset.name;
-    document.getElementById('peek-credit').textContent = b.dataset.credit || '';
-    if (dlg.showModal) dlg.showModal(); else window.open(b.dataset.src, '_blank');
+    document.getElementById('peek-credit').textContent = b.dataset.credit;
+    peek.showModal();
   }));
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() });
+  [peek, cal].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+  // our games: lift the flap (and put it back)
+  document.querySelectorAll('.flap-cover').forEach(c => c.addEventListener('click', () => {
+    const f = c.closest('.flap'); f.classList.add('open'); c.setAttribute('aria-expanded', 'true');
+  }));
 })();
