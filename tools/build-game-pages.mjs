@@ -115,8 +115,8 @@ const genreName = k => (G.genres.find(g => g.key === k) || {}).name || '';
 
 for (const r of Object.values(G.rooms)) {
   const shelf = G.shelves.includes(r.key), p = '/games/' + r.key, desc = roomDesc(r);
-  const image = (r.art && r.art.src) || r.cover || '/assets/img/share/artache.jpg';
-  const imageAlt = r.art && r.art.src ? r.name + (r.ours ? ', art by Artache' : ' key art') : r.cover ? r.name : 'The Artache logo over art from our own games';
+  const image = (r.art && r.art.src) || r.cover || '/assets/img/share/tzero.jpg';
+  const imageAlt = r.art && r.art.src ? r.name + (r.ours ? ', art by Artache' : ' key art') : r.cover ? r.name : 'The TZERØ logo, The Videogame Journal, over art from our own games';
   const plat = platforms(r);
   const data = shelf
     ? { '@context': 'https://schema.org', '@type': 'CollectionPage', name: r.name, description: desc, url: SITE + p, image: SITE + image, isPartOf: { '@type': 'WebSite', name: 'TZERØ', url: SITE + '/' } }

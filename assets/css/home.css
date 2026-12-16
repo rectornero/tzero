@@ -345,37 +345,3 @@
 .cmp-chip.cmp-stamp::before{display:none}
 .cmp-chip.cmp-stamp b{font:800 14px var(--display);color:#13224b}
 @media (prefers-reduced-motion:reduce){.cmp-chip.cmp-stamp{transform:none}}
-
-/* ---------- Mist's look (16 Dec 2026): the Artache logo instead of the capital letters, a soft morning fog
-   (periwinkle, cream, pastel yellow) behind the opening, and a postcard of Mist, the studio's lead ---------- */
-.mark-logo{display:block;width:min(620px,100%);line-height:0;letter-spacing:0}
-.mark-logo img{display:block;width:100%;height:auto}
-.mark-logo .logo-night{display:none}
-:root[data-dark] .mark-logo .logo-day{display:none}
-:root[data-dark] .mark-logo .logo-night{display:block}
-.home2 .mast{flex-wrap:nowrap;align-items:center}
-.home2 .mast .mark-logo{flex:1 1 auto;width:auto;max-width:600px;min-width:0}
-.home2 .mast .mast-side{flex:0 1 450px}
-.home2 .open::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  radial-gradient(45% 70% at 12% 30%,rgba(173,167,205,.40),transparent 72%),
-  radial-gradient(40% 65% at 88% 40%,rgba(251,212,153,.34),transparent 72%),
-  radial-gradient(50% 60% at 55% 8%,rgba(250,231,219,.55),transparent 75%)}
-:root[data-dark] .home2 .open::before{opacity:.35}
-.mist-card{display:flex;align-items:center;gap:14px;margin-top:4px;padding:10px 14px 10px 10px;border-radius:18px;
-  background:color-mix(in srgb,var(--peri-soft) 78%,#fff);border:1px solid color-mix(in srgb,var(--peri) 60%,transparent);
-  box-shadow:0 14px 30px -24px rgba(19,34,75,.5)}
-.mist-card img{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--butter)}
-.mc-in{min-width:0}
-.mist-card p{margin:0;color:#13224b}
-.mc-k{font:800 17px/1.2 var(--display)}.mc-k small{font:400 13px var(--body);color:#47648c;margin-left:4px}
-.mc-l{font-size:14.5px;line-height:1.4;margin-top:2px!important}
-.mc-go{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px!important;font-size:14px;font-weight:600}
-.mc-go a{color:#13224b;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
-.mc-go a:hover{color:var(--red)}
-:root[data-dark] .mist-card{background:#2a2c48;border-color:#4a4870}
-:root[data-dark] .mist-card p,:root[data-dark] .mc-go a{color:#f3f1fb}:root[data-dark] .mc-k small{color:#c9c6e6}
-@media (max-width:900px){.home2 .mast{flex-wrap:wrap}.home2 .mast .mast-side{flex:1 1 100%}}
-@media (max-width:640px){
-  .home2 .mast .mark-logo{width:min(92vw,420px)}
-  .mist-card img{width:60px;height:60px}
-}

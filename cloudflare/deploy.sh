@@ -19,11 +19,22 @@ $W d1 execute tzero --remote --file cloudflare/schema.sql >/dev/null
 # The Pages project (direct upload, production branch main)
 $W pages project create "$P" --production-branch main >/dev/null 2>&1 || true
 
+# Mist's Diary (Nero, 16 Dec 2026: "Rename the domain to mistsdiary.pages.dev"; the diary goes on separately from Artache):
+# the static folder diary/ is its own Pages project, "mistsdiary" (no functions, no database). main publishes
+# mistsdiary.pages.dev (or mistsdiary-<suffix>.pages.dev if Cloudflare adds one); other branches a preview there.
+# A failure here never stops the Artache release.
+( set +e
+  rm -rf /tmp/mistsdiary && cp -r diary /tmp/mistsdiary
+  $W pages project create mistsdiary --production-branch main >/dev/null 2>&1
+  (cd /tmp/mistsdiary && $W pages deploy . --project-name mistsdiary --branch "$B" --commit-dirty=true | tee /tmp/deploy-mistsdiary.log)
+  echo "Mist's Diary: $(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' /tmp/deploy-mistsdiary.log | tail -1)"
+) || true
+
 secret() { if [ -n "${2:-}" ]; then printf '%s' "$2" | $W pages secret put "$1" --project-name "$P" >/dev/null; fi }
 publish() {
   rm -f _headers 404.html; git checkout -- _redirects
   # unpublished pages and articles (tools/hidden.json), build tools, notes and docs stay in git only, off the site
-  rm -rf hidden tools docs .github CLAUDE.md NEWSROOM.md README.md
+  rm -rf hidden tools docs diary .github CLAUDE.md NEWSROOM.md README.md
   CF_PAGES=1 node cloudflare/build.mjs
   $W pages deploy . --project-name "$P" --branch "$B" --commit-dirty=true | tee /tmp/deploy.log
 }
