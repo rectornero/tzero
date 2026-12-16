@@ -383,7 +383,31 @@
 /p/the-real-problem-with-shadowverse-worlds-beyond  /posts  302
 /post/vanguard-dear-days-cost-model  /posts  302
 /p/vanguard-dear-days-cost-model  /posts  302
+# Mist's Diary (Nero, 16 Dec 2026: "Rebuild everything from scratch. It's a diary... Kick all the rest"): every other page
+# points home to the diary. The files stay in the repo; delete this block (and the splat block below) to bring them back.
+/games  /  302
+/studio  /  302
+/lab  /  302
+/atlas  /  302
+/starchasers  /  302
+/contrary-garden  /  302
+/our-place  /  302
+/people  /  302
+/redache  /  302
+/ache  /  302
+/scrapbook  /  302
+/stickers  /  302
+/posts  /  302
+/artache  /  302
+/idealab  /  302
+/idea-lab  /  302
 # Cloudflare treats static rules placed after any splat rule as dynamic (100 at most): keep the hidden list above this line
+# Mist's Diary, the rest of the old site (see the block above the hidden list)
+/games/*  /  302
+/people/*  /  302
+/posts/*  /  302
+/post/*  /  302
+/p/*  /  302
 /hidden/*  /  302
 /post/*                  /post.html     200
 /p/*                     /post.html     200
