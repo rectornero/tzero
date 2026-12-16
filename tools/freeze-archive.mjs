@@ -198,7 +198,7 @@ function sharePic(post, cover) {
   const k = roomOf(post), art = k && ROOMS[k].art && ROOMS[k].art.src;
   if (art) return { url: art, alt: 'Key art of ' + ROOMS[k].name, from: 'room' };
   if (CARD_PICS[post.slug]) return { url: CARD_PICS[post.slug], alt: post.title, from: 'card' };
-  return { url: '/assets/img/share/tzero.jpg', alt: 'TZERØ, the videogame journal', from: 'default' };
+  return { url: '/assets/img/share/artache.jpg', alt: 'TZERØ, the videogame journal', from: 'default' };
 }
 // A WebP of the site's own gets a JPG twin in assets/img/share/t/ (made once with ImageMagick; WebP is weak on LinkedIn)
 const TWINS = 'assets/img/share/t';

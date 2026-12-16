@@ -1,6 +1,6 @@
 /* Layout: a living seascape. Sunlit sky over waves that swell under the cursor; TZERØ floats on the water in red. Below, the shore: light yellow sand with blue cards. Single bright look by choice. */
 :root{
-  --sun:#fff6cf; --sand:#fdf0bf; --sky:#cfeaff; --b1:#8cc8f2; --b2:#3d8fd6; --b3:#1a5aa6; --abyss:#13224b; --red:#d7182a; --ink:#13224b; --soft:#47648c;
+  --sun:#fff6cf; --sand:#fdf0bf; --sky:#cfeaff; --b1:#8cc8f2; --b2:#3d8fd6; --b3:#1a5aa6; --abyss:#13224b; --red:#c4404a; --coral:#f15e63; --peri:#ada7cd; --peri-soft:#e6e4f3; --butter:#fbd499; --cream:#fae7db; --ink:#13224b; --soft:#47648c;
   --display:"Geist",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
   color-scheme:light;
 }
