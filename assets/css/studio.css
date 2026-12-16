@@ -20,7 +20,7 @@
 .eq-op{color:var(--soft);font-weight:300}
 .eq-result{padding:0 14px 4px;border-radius:12px;background:var(--abyss);color:var(--sun)}
 .eq-result i{color:var(--b1)}
-.equation:hover .eq-word i{color:#fc5c65} /* the old Wix coral, warmer than the brand red (the owner, 4 Dec 2026) */
+.equation:hover .eq-word i{color:#f0706a} /* the old Wix coral, warmer than the brand red (the owner, 4 Dec 2026) */
 .eq-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin-top:22px;font-size:18px;color:var(--soft);max-width:860px}
 .eq-notes p{margin:0}
 .eq-notes em{font-family:"Caveat",cursive;font-style:normal;font-size:1.45em;color:var(--ink)}
@@ -71,7 +71,7 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 @media (max-width:760px){.method{grid-template-columns:minmax(0,1fr)}.m-ai,.m-people{min-height:240px}}
 
 /* The criterion: games that respect your time */
-.respect{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;border-radius:14px;padding:clamp(22px,4vw,40px);background:linear-gradient(135deg,var(--b3),var(--abyss));color:var(--sky);box-shadow:0 24px 50px -30px rgba(19,34,75,.7)}
+.respect{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;border-radius:14px;padding:clamp(22px,4vw,40px);background:linear-gradient(135deg,var(--b3),var(--abyss));color:var(--sky);box-shadow:0 24px 50px -30px rgba(76,75,109,.7)}
 .respect .tag{color:var(--b1)}
 .respect h3{font-family:var(--display);font-size:clamp(28px,4.4vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px;color:var(--sun)}
 .respect p{margin:0;max-width:52ch}
@@ -160,7 +160,7 @@ nav a[aria-current=page]{color:var(--red)}
 .wb-wide{grid-row:span 2}
 .wb-wip{grid-column:span 3}
 .wb-wip .wip{flex:1}
-.wbc{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#13224b;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.wbc{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#4c4b6d;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .wbc::before{content:"";position:absolute;inset:0;z-index:3;border:4px solid var(--gc);border-radius:inherit;pointer-events:none}
 .wbc-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .wbc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,52,0) 30%,rgba(13,22,52,.62) 60%,rgba(13,22,52,.94))}
@@ -193,9 +193,9 @@ nav a[aria-current=page]{color:var(--red)}
 .member[data-crew="mist"]{background:linear-gradient(160deg,color-mix(in srgb,var(--peri-soft) 80%,#fff),#fff 60%,color-mix(in srgb,var(--butter) 22%,#fff))}
 .member[data-crew="mist"] .avatar{border:3px solid #fff;box-shadow:0 0 0 2px var(--butter)}
 .crew-links{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0}
-.crew-links a{display:inline-block;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--peri) 75%,transparent);color:#13224b;font-size:13.5px;font-weight:600;text-decoration:none}
+.crew-links a{display:inline-block;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--peri) 75%,transparent);color:#4c4b6d;font-size:13.5px;font-weight:600;text-decoration:none}
 .crew-links a:hover{border-color:var(--coral);color:var(--red)}
-.crew-handle{margin:8px 0 0;font:500 13px var(--mono);color:#47648c}
+.crew-handle{margin:8px 0 0;font:500 13px var(--mono);color:#625f82}
 :root[data-dark] .member[data-crew="mist"]{background:#262840}
 :root[data-dark] .crew-links a{background:#1c1e33;color:#f3f1fb;border-color:#4a4870}
 :root[data-dark] .crew-handle{color:#c9c6e6}

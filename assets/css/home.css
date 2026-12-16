@@ -32,11 +32,11 @@
 .mast-line{margin:0;font-size:16px;line-height:1.5;color:var(--page-ink);text-wrap:pretty}
 .mast-line b{color:var(--red);font-weight:700}.mast-line a{text-decoration:underline;text-underline-offset:3px}
 :root[data-dark] .mast-line b{color:var(--w-accent)}
-.open-search{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--b2) 35%,transparent);background:#fff;color:#13224b;font:15px var(--body);text-align:left;cursor:text;box-shadow:0 14px 30px -24px rgba(19,34,75,.5)}
+.open-search{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--b2) 35%,transparent);background:#fff;color:#4c4b6d;font:15px var(--body);text-align:left;cursor:text;box-shadow:0 14px 30px -24px rgba(76,75,109,.5)}
 .open-search:hover{border-color:var(--b2)}
-.open-search svg{width:20px;height:20px;flex:none;color:#47648c}
-.os-ph{flex:1;color:#47648c}.os-ph b{color:#13224b}
-.open-search kbd{font:12px "Geist Mono",monospace;padding:2px 8px;border-radius:6px;border:1px solid #c9d3e3;color:#47648c}
+.open-search svg{width:20px;height:20px;flex:none;color:#625f82}
+.os-ph{flex:1;color:#625f82}.os-ph b{color:#4c4b6d}
+.open-search kbd{font:12px "Geist Mono",monospace;padding:2px 8px;border-radius:6px;border:1px solid #c9d3e3;color:#625f82}
 
 
 /* ---------- round 2 (the owner's review, 2 Dec 2026): pictures are the cards. One card style for the whole page: the picture
@@ -51,7 +51,7 @@
 .home2 footer{position:relative;z-index:1}
 
 /* the shared picture card */
-.pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;background:#13224b;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;border-radius:16px;overflow:hidden;isolation:isolate;color:#fff;background:#4c4b6d;box-shadow:0 20px 40px -28px rgba(10,14,40,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .pc-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,22,52,0) 28%,rgba(13,22,52,.62) 58%,rgba(13,22,52,.94))}
 .pc:hover,.pc:focus-visible{transform:translateY(-3px);box-shadow:0 26px 46px -26px rgba(10,14,40,.85)}
@@ -62,13 +62,13 @@
 .pc-in b{font:800 clamp(19px,1.9vw,24px)/1.08 var(--display);letter-spacing:-.02em}
 .pc-in>span,.door .dd{font-family:var(--body)}
 .pc-in>span{font-size:14px;line-height:1.4;color:rgba(255,255,255,.88);max-width:44ch}
-.go{align-self:flex-start;margin-top:8px;padding:7px 14px;border-radius:99px;background:#fff;color:#13224b;font:600 13px var(--display)}
+.go{align-self:flex-start;margin-top:8px;padding:7px 14px;border-radius:99px;background:#fff;color:#4c4b6d;font:600 13px var(--display)}
 .go.red{background:var(--red);color:#fff}
 
 /* 1. the three doors as a game's title menu (round 3: the fanned hand read as unorderly). The Starchasers cast is the
    screen, three menu rows sit on the left, games first. The red cursor marks the row under the pointer or keyboard;
    nothing else on the page changes. */
-.doors.menu{position:relative;display:grid;grid-template-columns:minmax(0,560px);align-content:center;gap:10px;min-height:440px;padding:30px;border-radius:26px;overflow:hidden;isolation:isolate;background:#13224b;box-shadow:0 30px 60px -36px rgba(10,14,40,.9)}
+.doors.menu{position:relative;display:grid;grid-template-columns:minmax(0,560px);align-content:center;gap:10px;min-height:440px;padding:30px;border-radius:26px;overflow:hidden;isolation:isolate;background:#4c4b6d;box-shadow:0 30px 60px -36px rgba(10,14,40,.9)}
 .menu-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
 .doors.menu::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,22,52,.94) 0%,rgba(13,22,52,.8) 34%,rgba(13,22,52,.25) 58%,rgba(13,22,52,0) 72%)}
 .menu-h{margin:0 0 4px 4px;font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a}
@@ -86,13 +86,13 @@
 .menu .door .dd{font-size:14px;line-height:1.35;color:rgba(255,255,255,.85)}
 .menu .door.d-ours b{font-size:27px}
 .menu .door.d-ours .door-th{height:88px}
-.door-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#13224b;font:700 17px var(--display)}
+.door-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#4c4b6d;font:700 17px var(--display)}
 .d-ours .door-arrow{background:var(--red);color:#fff}
 
 /* 2. the studio: one badge with the Artache logo and one button. The navy lets the studio picture through. */
 .badge{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:20px 40px;padding:clamp(24px,3.4vw,40px);border-radius:32px;overflow:hidden;isolation:isolate;color:#fbf8f1}
 .badge-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.badge::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(19,34,75,.84) 0%,rgba(19,34,75,.66) 55%,rgba(19,34,75,.5) 100%)}
+.badge::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(76,75,109,.84) 0%,rgba(76,75,109,.66) 55%,rgba(76,75,109,.5) 100%)}
 .badge-logo{margin:0}.badge-logo img{display:block;width:100%;max-width:480px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
 .badge-lede{margin:0 0 14px;font-size:clamp(17px,1.5vw,19px);line-height:1.45;max-width:38ch}
 /* two plain facts, each with its own small icon (round 3: the chips were too many and too busy) */
@@ -101,7 +101,7 @@
 .badge-facts svg{width:34px;height:34px;flex:none;padding:7px;border-radius:10px;background:rgba(251,248,241,.14);color:#ffd27a}
 .badge-facts b{font:800 20px var(--display);margin-right:2px}
 .badge-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0}
-.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;background:var(--red);color:#fff;font:700 17px var(--display);box-shadow:0 12px 26px -12px rgba(215,24,42,.9);transition:gap .2s,transform .2s}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;background:var(--red);color:#fff;font:700 17px var(--display);box-shadow:0 12px 26px -12px rgba(191,74,66,.9);transition:gap .2s,transform .2s}
 .cta:hover{gap:16px;transform:translateY(-1px)}
 .cta2{font:600 14px var(--mono);color:#fbf8f1;text-decoration:underline;text-underline-offset:4px}
 
@@ -150,10 +150,10 @@
 .pc .playing{align-self:flex-start;padding:2px 10px;border-radius:99px;background:#2fbf71;color:#05220f;font:600 12px var(--mono)}
 .pc .new{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:5px;background:var(--red);color:#fff;font:700 12px var(--mono);letter-spacing:.06em;vertical-align:3px}
 .shelf-h{font-size:12.5px}
-.pc.no-art{background:linear-gradient(135deg,var(--acc,#13224b),#13224b)}
+.pc.no-art{background:linear-gradient(135deg,var(--acc,#4c4b6d),#4c4b6d)}
 .shelf-credit{margin:2px 0 0;font-size:12px;color:var(--soft)}
 /* the Latest stripe: one full-width moving band (round 3). Label and "All posts" stay put, the articles roll between. */
-.ticker{position:relative;z-index:1;display:grid;padding:0;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;margin-top:clamp(30px,4vw,48px);background:#13224b;color:#fbf8f1;box-shadow:0 18px 40px -30px rgba(10,14,40,.9)}
+.ticker{position:relative;z-index:1;display:grid;padding:0;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;margin-top:clamp(30px,4vw,48px);background:#4c4b6d;color:#fbf8f1;box-shadow:0 18px 40px -30px rgba(10,14,40,.9)}
 /* round 4: no red block (it pulled the eye); a quiet label at the very left, the articles run across the full width */
 .tk-h{position:relative;z-index:2;display:flex;align-items:center;gap:9px;margin:0;padding:0 18px 0 max(16px,env(safe-area-inset-left,0px));font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffd27a;border-right:1px solid rgba(251,248,241,.14)}
 .tk-dot{width:7px;height:7px;border-radius:50%;background:#ff6b6b;animation:tkblink 1.6s ease-in-out infinite}
@@ -168,7 +168,7 @@
 .tk-item:hover .tk-t,.tk-item:focus-visible .tk-t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
 .tk-item:focus-visible{outline:2px solid #ffd27a;outline-offset:-4px}
 .tk-code{font:700 12px var(--mono);font-style:normal;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:rgba(251,248,241,.14);color:#ffd27a}
-.tk-item.pick .tk-code{background:#ffd27a;color:#13224b}
+.tk-item.pick .tk-code{background:#ffd27a;color:#4c4b6d}
 .tk-t{font-weight:600}
 .tk-d{font:13px var(--mono);color:#9fb3d6}
 .tk-all{display:flex;align-items:center;gap:8px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 18px;font:600 13px var(--mono);color:#ffd27a;white-space:nowrap;border-left:1px solid rgba(251,248,241,.14)}
@@ -178,7 +178,7 @@
 :root[data-motion="2"] .tk-track{animation:none}:root[data-motion="2"] .tk-copy{display:none}:root[data-motion="2"] .tk-view{overflow-x:auto}:root[data-motion="2"] .tk-dot{animation:none}
 
 /* 6. continue reading (unchanged colours) and three equal extras */
-.story-strip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;align-content:center;margin-top:clamp(30px,4vw,48px);padding:16px 26px 16px 16px;border-radius:99px;background:#13224b;color:#fff;overflow:hidden;transition:transform .25s}
+.story-strip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:2px 22px;align-items:center;align-content:center;margin-top:clamp(30px,4vw,48px);padding:16px 26px 16px 16px;border-radius:99px;background:#4c4b6d;color:#fff;overflow:hidden;transition:transform .25s}
 .story-strip:hover{transform:translateY(-2px)}
 .ss-pic{grid-row:1/3;align-self:center;width:104px;height:68px;border-radius:14px;object-fit:cover;display:block;background:#0b1430;color:transparent;font-size:0;overflow:hidden}
 .story-strip .tk{grid-row:1/3;align-self:center;grid-column:2;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd27a}
@@ -192,7 +192,7 @@
 .pc-stickers::after{background:linear-gradient(180deg,rgba(13,22,52,0) 30%,rgba(13,22,52,.55) 52%,rgba(13,22,52,.92))}
 .stk-pile{position:absolute;inset:0;z-index:-2}
 /* the stickers keep to the top of the card, so none of them sits under the words (7 Dec 2026) */
-.stk-pile img{position:absolute;width:18%;max-width:64px;filter:drop-shadow(0 6px 10px rgba(19,34,75,.25))}
+.stk-pile img{position:absolute;width:18%;max-width:64px;filter:drop-shadow(0 6px 10px rgba(76,75,109,.25))}
 .stk-pile img:nth-child(1){left:8%;top:6%;transform:rotate(-10deg)}.stk-pile img:nth-child(2){left:34%;top:3%;transform:rotate(6deg)}
 .stk-pile img:nth-child(3){right:26%;top:9%;transform:rotate(-4deg)}.stk-pile img:nth-child(4){right:5%;top:2%;transform:rotate(12deg)}
 .bar{display:block;max-width:180px;height:6px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
@@ -210,7 +210,7 @@
 @media (max-width:760px){
   .doors.menu{grid-template-columns:minmax(0,1fr);min-height:0;padding:min(52vw,250px) 12px 12px;border-radius:20px;gap:8px}
   .menu-bg{height:min(60vw,290px);object-position:50% 30%}
-  .doors.menu::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,0) min(30vw,150px),#13224b min(60vw,290px))}
+  .doors.menu::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,0) min(30vw,150px),#4c4b6d min(60vw,290px))}
   .menu .door{grid-template-columns:84px minmax(0,1fr) auto;gap:12px;padding:8px 12px 8px 8px}
   .menu .door:hover,.menu .door:focus-visible{transform:none}
   .menu .door::before{display:none}
@@ -291,8 +291,8 @@
 .shelf-grid[aria-busy=true]{min-height:1150px}
 /* a card and its Compass chip: the chip is a small link under the card, the reading in words (colour is only a hint) */
 .cmp-box{display:flex;flex-direction:column;gap:7px;min-width:0}
-.cmp-chip{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 11px 3px 9px;border-radius:99px;background:#fff;color:#13224b;font:600 13px/1.2 var(--mono);border:1px solid rgba(19,34,75,.16);box-shadow:0 6px 14px -10px rgba(19,34,75,.6)}
-.cmp-chip::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--cc,#47648c)}
+.cmp-chip{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 11px 3px 9px;border-radius:99px;background:#fff;color:#4c4b6d;font:600 13px/1.2 var(--mono);border:1px solid rgba(76,75,109,.16);box-shadow:0 6px 14px -10px rgba(76,75,109,.6)}
+.cmp-chip::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--cc,#625f82)}
 .cmp-chip::after{content:"";position:absolute;inset:-8px -4px}
 .cmp-chip.t-hi{--cc:#22673a}.cmp-chip.t-good{--cc:#1d6a9e}.cmp-chip.t-mid{--cc:#b07d00}.cmp-chip.t-lo{--cc:#b0413e}
 .cmp-chip:hover{border-color:var(--red)}
@@ -305,8 +305,8 @@
 .posters.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.posters.n4 .pc-in b{font-size:21px}.posters.n4 .pc-in{padding:14px 15px 15px}
 /* "Also on the console": the games we play that have no article or video yet, small, each with its picture */
 .cr-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.cr-item{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;min-height:54px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;color:#13224b;border:1px solid rgba(19,34,75,.14);box-shadow:0 8px 18px -14px rgba(19,34,75,.6)}
-.cr-pic{width:72px;height:42px;border-radius:8px;object-fit:cover;display:block;background:#13224b}
+.cr-item{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;min-height:54px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;color:#4c4b6d;border:1px solid rgba(76,75,109,.14);box-shadow:0 8px 18px -14px rgba(76,75,109,.6)}
+.cr-pic{width:72px;height:42px;border-radius:8px;object-fit:cover;display:block;background:#4c4b6d}
 .cr-item b{font:700 15.5px/1.2 var(--display);letter-spacing:-.01em}
 .cr-item:hover{border-color:var(--red)}
 .cr-item:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -318,7 +318,7 @@
   /* the art behind the doors is shorter, so the doors and Latest reach the first screen */
   .doors.menu{padding-top:min(36vw,150px)}
   .menu-bg{height:min(48vw,200px)}
-  .doors.menu::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,0) min(18vw,80px),#13224b min(48vw,200px))}
+  .doors.menu::after{background:linear-gradient(180deg,rgba(13,22,52,0) 0,rgba(13,22,52,0) min(18vw,80px),#4c4b6d min(48vw,200px))}
   .door-sub{font-size:14px}
   .shelf-grid[aria-busy=true]{min-height:2000px}
   .posters.n1,.posters.n2,.posters.n4{grid-template-columns:minmax(0,1fr)}.posters.n1 .pc{aspect-ratio:2/1}.posters.n4 .pc-in b{font-size:22px}
@@ -341,9 +341,9 @@
 }
 @media (max-width:560px){.ss-row>.cmp-box{flex:0 0 42%;scroll-snap-align:start}.ss-row>.cmp-box>.ss-box{flex:none}}
 /* Travel (the owner, 12 Dec 2026): the shelf chip is a little postage stamp with the price */
-.cmp-chip.cmp-stamp{border-radius:2px;background:#fffaf0;border:1px dashed rgba(19,34,75,.45);outline:3px solid #fffaf0;box-shadow:0 0 0 4px rgba(19,34,75,.14),0 6px 14px -10px rgba(19,34,75,.6);transform:rotate(-1.5deg);font:500 12px/1.2 var(--body,"Geist"),system-ui,sans-serif;margin-top:4px}
+.cmp-chip.cmp-stamp{border-radius:2px;background:#fffaf0;border:1px dashed rgba(76,75,109,.45);outline:3px solid #fffaf0;box-shadow:0 0 0 4px rgba(76,75,109,.14),0 6px 14px -10px rgba(76,75,109,.6);transform:rotate(-1.5deg);font:500 12px/1.2 var(--body,"Geist"),system-ui,sans-serif;margin-top:4px}
 .cmp-chip.cmp-stamp::before{display:none}
-.cmp-chip.cmp-stamp b{font:800 14px var(--display);color:#13224b}
+.cmp-chip.cmp-stamp b{font:800 14px var(--display);color:#4c4b6d}
 @media (prefers-reduced-motion:reduce){.cmp-chip.cmp-stamp{transform:none}}
 
 /* ---------- Mist's look (16 Dec 2026): the Artache logo instead of the capital letters, a soft morning fog
@@ -363,14 +363,14 @@
 :root[data-dark] .home2 .open::before{opacity:.35}
 .mist-card{display:flex;align-items:center;gap:14px;margin-top:4px;padding:10px 14px 10px 10px;border-radius:18px;
   background:color-mix(in srgb,var(--peri-soft) 78%,#fff);border:1px solid color-mix(in srgb,var(--peri) 60%,transparent);
-  box-shadow:0 14px 30px -24px rgba(19,34,75,.5)}
+  box-shadow:0 14px 30px -24px rgba(76,75,109,.5)}
 .mist-card img{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--butter)}
 .mc-in{min-width:0}
-.mist-card p{margin:0;color:#13224b}
-.mc-k{font:800 17px/1.2 var(--display)}.mc-k small{font:400 13px var(--body);color:#47648c;margin-left:4px}
+.mist-card p{margin:0;color:#4c4b6d}
+.mc-k{font:800 17px/1.2 var(--display)}.mc-k small{font:400 13px var(--body);color:#625f82;margin-left:4px}
 .mc-l{font-size:14.5px;line-height:1.4;margin-top:2px!important}
 .mc-go{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px!important;font-size:14px;font-weight:600}
-.mc-go a{color:#13224b;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+.mc-go a{color:#4c4b6d;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
 .mc-go a:hover{color:var(--red)}
 :root[data-dark] .mist-card{background:#2a2c48;border-color:#4a4870}
 :root[data-dark] .mist-card p,:root[data-dark] .mc-go a{color:#f3f1fb}:root[data-dark] .mc-k small{color:#c9c6e6}

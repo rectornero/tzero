@@ -19,7 +19,7 @@ let TH=null,w,h,W,H,t=0,mx=-1,my=-1,px=-1,py=-1,energy=0,gust=0,lastX=null,lastP
    lattice keeps opening paths (AI) and one red thread picks the best through them, following your hand (people).
    The four season skins of the first site (Summer sea, Autumn, Winter, Spring) stay as options in the settings menu.
    A viewer's pick is remembered; picking Thread again goes back to the default. */
-const SKINS={thread:'Thread',sea:'Summer',autumn:'Autumn',winter:'Winter',spring:'Spring'},ORDER=['thread','sea','autumn','winter','spring'];
+const SKINS={thread:'Coral',sea:'Summer',autumn:'Autumn',winter:'Winter',spring:'Spring'},ORDER=['thread','sea','autumn','winter','spring'];
 const SEASON='thread';
 /* 29 Nov 2026 (the owner: no code-drawn pictures): the four old season skins draw their scenery in code, so they are off
    until GPT art arrives (slots skin-summer, skin-autumn, skin-winter, skin-spring). Set OLD_SKINS=true to bring them back. */
@@ -182,35 +182,54 @@ function spring(){const wind=.5+Math.sin(t*.35)*.3+gust;gust*=.965;
   for(let k=scenePetals.length-1;k>=0;k--){const P=scenePetals[k];P.x+=(1.1*wind+P.z*.5)*dpr*.8;P.y+=(.6+Math.sin(t*2+P.r)*.5)*dpr;P.r+=P.vr*wind+.01;P.flip+=.06*wind;
     if(mx>=0){const dx=P.x-mx,dy=P.y-my,d=Math.hypot(dx,dy)||1,R=(110+60*energy)*dpr;if(d<R){P.x+=dx/d*(R-d)*.08;P.y+=dy/d*(R-d)*.08}}
     if(P.x>w+30*dpr||P.x<-30*dpr||P.y>h){if(scenePetals.length>30){scenePetals.splice(k,1);continue}P.x=gust<-.3?w+20*dpr:-20*dpr;P.y=Math.random()*h*.6}drawPetal(x,P)}}
-/* scene: Thread. The lattice is drawn once per size into a sprite; each frame only moves a few pulses, the red thread
-   and its knots, so it costs less than the sea. */
-
+/* scene: Coral and lanterns (preview 16 Dec 2026; was the red Thread). A faint periwinkle lattice of paths; one soft coral
+   line picks its way through them and sends out small curved branches that sway; lanterns hang on the line. One more
+   lantern glows on with every page you travel to in this visit (sessionStorage tz-lanterns), so the line fills with
+   light as you move around. The lattice is drawn once per size into a sprite; each frame moves the line, its branches,
+   a few drifting sparks and the lantern glow. Everything curved, soft and moderate. */
+let LANTERNS=1;try{LANTERNS=Math.min(99,(+sessionStorage.getItem('tz-lanterns')||0)+1);sessionStorage.setItem('tz-lanterns',LANTERNS)}catch(e){}
+const LIT_AT=performance.now();
 function bz(a,b,p){const m=(a.x+b.x)/2,q=1-p;return{x:q*q*q*a.x+3*q*q*p*m+3*q*p*p*m+p*p*p*b.x,y:q*q*q*a.y+3*q*q*p*a.y+3*q*p*p*b.y+p*p*p*b.y}}
 function threadBuild(){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const tall=h>w*1.1,cols=Math.max(5,Math.round(w/((tall?95:150)*dpr))),rows=Math.max(4,Math.round(h/((tall?120:105)*dpr)));const nodes=[];
   for(let i=0;i<=cols;i++){const col=[];for(let j=0;j<rows;j++)col.push({x:i/cols*w+(i&&i<cols?(R()-.5)*w/cols*.5:0),y:h*.08+(j+.5)/rows*h*.84+(R()-.5)*h/rows*.55});nodes.push(col)}
   const edges=[];for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const a=nodes[i][j],k=[j];if(R()<.55&&j>0)k.push(j-1);if(R()<.55&&j<rows-1)k.push(j+1);if(R()<.2)k.push(Math.floor(R()*rows));k.forEach(q=>edges.push([a,nodes[i+1][q]]))}
-  g.lineWidth=1*dpr;g.strokeStyle='rgba(61,92,140,.2)';g.beginPath();edges.forEach(([a,b])=>{const m=(a.x+b.x)/2;g.moveTo(a.x,a.y);g.bezierCurveTo(m,a.y,m,b.y,b.x,b.y)});g.stroke();
-  g.fillStyle='rgba(61,92,140,.38)';nodes.flat().forEach(n=>{g.beginPath();g.arc(n.x,n.y,1.7*dpr,0,7);g.fill()});
-  // the "best" path when nobody points: a calm line across the middle
+  g.lineWidth=1*dpr;g.strokeStyle='rgba(171,171,207,.28)';g.beginPath();edges.forEach(([a,b])=>{const m=(a.x+b.x)/2;g.moveTo(a.x,a.y);g.bezierCurveTo(m,a.y,m,b.y,b.x,b.y)});g.stroke();
+  g.fillStyle='rgba(140,138,190,.32)';nodes.flat().forEach(n=>{g.beginPath();g.arc(n.x,n.y,1.6*dpr,0,7);g.fill()});
+  // the calm path when nobody points: a soft line across the middle
   const best=nodes.map((col,i)=>{let bj=0,bd=1e9;const ty=h*(.55+.12*Math.sin(i*.9));col.forEach((n,j)=>{const d=Math.abs(n.y-ty);if(d<bd){bd=d;bj=j}});return bj});
-  TH={cv,nodes,edges,best,ys:nodes.map((c,i)=>c[best[i]].y),pulses:Array.from({length:LITE?7:14},()=>({e:edges[Math.floor(R()*edges.length)],p:R(),v:.004+R()*.007})),w,h}}
+  // branches: a few columns send a short curve up or down; lanterns: every other column (one more on wide screens is fine)
+  const branches=[];for(let i=1;i<cols;i++)if(R()<.45)branches.push({i,up:R()<.5,len:(28+R()*36)*dpr,bend:(R()<.5?-1:1)*(10+R()*14)*dpr,ph:R()*6.28,bud:R()<.6});
+  const lanterns=[];for(let i=1;i<cols;i+=(cols>8?2:1))lanterns.push(i);
+  TH={cv,nodes,edges,best,branches,lanterns,ys:nodes.map((c,i)=>c[best[i]].y),pulses:Array.from({length:LITE?4:8},()=>({e:edges[Math.floor(R()*edges.length)],p:R(),v:.003+R()*.005})),w,h}}
+function lantern(X,Y,on,k){/* a small round paper lantern: soft glow when lit, a quiet ring when not */
+  const r=5.6*dpr;if(on>0){glowAt(X,Y,r*(5+Math.sin(t*1.7+k)*.4)*on,'rgba(253,200,120,'+(.7*on)+')');glowAt(X,Y,r*2.4*on,'rgba(240,112,106,'+(.4*on)+')')}
+  x.strokeStyle='rgba(191,74,66,.75)';x.lineWidth=1*dpr;x.beginPath();x.moveTo(X,Y-r*1.9);x.lineTo(X,Y-r*1.05);x.stroke();
+  x.fillStyle=on>0?'rgb('+Math.round(255-2*on)+','+Math.round(248-28*on)+','+Math.round(236-86*on)+')':'#fbf8f1';x.beginPath();x.ellipse(X,Y,r,r*1.12,0,0,7);x.fill();
+  x.lineWidth=1.3*dpr;x.strokeStyle=on>0?'rgba(240,112,106,.95)':'rgba(240,112,106,.6)';x.stroke()}
 function thread(){if(!w||!h)return;if(!TH||TH.w!==w||TH.h!==h)threadBuild();x.drawImage(TH.cv,0,0);
-  // AI: pulses running along the paths
-  x.fillStyle='rgba(61,143,214,.85)';TH.pulses.forEach(P=>{P.p+=P.v*(1+energy);if(P.p>=1){const nx=TH.edges.filter(e=>e[0]===P.e[1]);P.e=nx.length?nx[Math.floor(Math.random()*nx.length)]:TH.edges[Math.floor(Math.random()*TH.edges.length)];P.p=0}
-    const q=bz(P.e[0],P.e[1],P.p);x.globalAlpha=.25;x.beginPath();x.arc(q.x,q.y,5*dpr,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(q.x,q.y,1.8*dpr,0,7);x.fill()});
-  // people: the red thread leans toward where your hand rests. Lazy follow (the owner, 29 Nov 2026, it distracted them when
-  // it chased the cursor): while the cursor moves nothing changes; once it has rested for 0.8 s the thread drifts there
-  // very slowly, and when the cursor leaves it drifts back to its calm line across the middle.
+  // little sparks drifting along the paths (butter, fewer and slower than the old pulses)
+  TH.pulses.forEach(P=>{P.p+=P.v*(1+energy*.5);if(P.p>=1){const nx=TH.edges.filter(e=>e[0]===P.e[1]);P.e=nx.length?nx[Math.floor(Math.random()*nx.length)]:TH.edges[Math.floor(Math.random()*TH.edges.length)];P.p=0}
+    const q=bz(P.e[0],P.e[1],P.p);glowAt(q.x,q.y,7*dpr,'rgba(253,216,145,.55)');x.fillStyle='rgba(236,150,80,.7)';x.beginPath();x.arc(q.x,q.y,1.4*dpr,0,7);x.fill()});
+  // the coral line leans toward where your hand rests. Lazy follow (the owner, 29 Nov 2026, it distracted them when
+  // it chased the cursor): while the cursor moves nothing changes; once it has rested for 0.8 s the line drifts there
+  // very slowly, and when the cursor leaves it drifts back to its calm path across the middle.
   const rest=mx>=0&&my>=0&&my<=h&&performance.now()-lastPtr>800;
   if(TH.k===undefined){TH.k=0;TH.lx=0;TH.ly=0}
   if(rest){if(TH.k<.02){TH.lx=mx;TH.ly=my}else{TH.lx+=(mx-TH.lx)*.012;TH.ly+=(my-TH.ly)*.012}TH.k+=(1-TH.k)*.006}
   else if(mx<0)TH.k+=(0-TH.k)*.01;
   const on=TH.k>.01,pts=TH.nodes.map((col,i)=>{let tj=TH.best[i];if(on){const inf=TH.k*Math.exp(-Math.pow((col[0].x-TH.lx)/(w*.28),2)),ty=TH.ys[i]*(1-inf)+TH.ly*inf;let bd=1e9;col.forEach((n,j)=>{const d=Math.abs(n.y-ty);if(d<bd){bd=d;tj=j}})}
-    const n=col[tj];TH.ys[i]+=(n.y-TH.ys[i])*.03;return{x:n.x,y:TH.ys[i]+Math.sin(t*1.3+i)*1.5*dpr,n}});
-  x.lineCap='round';x.strokeStyle='rgba(215,24,42,.18)';x.lineWidth=7*dpr;x.beginPath();pts.forEach((p,i)=>{if(!i)return x.moveTo(p.x,p.y);const a=pts[i-1],m=(a.x+p.x)/2;x.bezierCurveTo(m,a.y,m,p.y,p.x,p.y)});x.stroke();
-  x.strokeStyle='#d7182a';x.lineWidth=2.2*dpr;x.stroke();
-  pts.forEach(p=>{if(Math.abs(p.y-p.n.y)>3*dpr)return;x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,4.6*dpr,0,7);x.fill();x.fillStyle='#d7182a';x.beginPath();x.arc(p.x,p.y,2.8*dpr,0,7);x.fill()})}
+    const n=col[tj];TH.ys[i]+=(n.y-TH.ys[i])*.03;return{x:n.x,y:TH.ys[i]+Math.sin(t*1.1+i)*1.6*dpr,n}});
+  x.lineCap='round';
+  // branches first, under the line: soft curves that sway a little, some ending in a small bud
+  TH.branches.forEach(B=>{const p=pts[B.i];if(!p)return;const sw=Math.sin(t*.8+B.ph)*4*dpr,dy=(B.up?-1:1)*B.len,ex=p.x+B.bend+sw,ey=p.y+dy;
+    x.strokeStyle='rgba(240,112,106,.45)';x.lineWidth=1.4*dpr;x.beginPath();x.moveTo(p.x,p.y);x.quadraticCurveTo(p.x+B.bend*.1,p.y+dy*.75,ex,ey);x.stroke();
+    if(B.bud){x.fillStyle='rgba(240,112,106,.55)';x.beginPath();x.arc(ex,ey,2.2*dpr,0,7);x.fill()}});
+  x.strokeStyle='rgba(240,112,106,.16)';x.lineWidth=8*dpr;x.beginPath();pts.forEach((p,i)=>{if(!i)return x.moveTo(p.x,p.y);const a=pts[i-1],m=(a.x+p.x)/2;x.bezierCurveTo(m,a.y,m,p.y,p.x,p.y)});x.stroke();
+  x.strokeStyle='#f0706a';x.lineWidth=2.2*dpr;x.stroke();
+  // lanterns: one more lit for every page of this visit; the newest one glows on over two seconds
+  const lit=Math.min(TH.lanterns.length,LANTERNS),grow=Math.min(1,(performance.now()-LIT_AT)/2000);
+  TH.lanterns.forEach((i,k)=>{const p=pts[i];if(!p)return;const o=k<lit-1?1:k===lit-1?(still||LEVEL===2?1:grow*grow*(3-2*grow)):0;lantern(p.x,p.y+7*dpr,o,k)})}
 const SCENES={thread,sea:summer,autumn,winter,spring};
 /* scenes for the game worlds (worlds.js sets <html data-world>). Each world has two forms: a wide one for
    desktops and landscape tablets, and a tall one for phones and portrait screens, composed for that shape
@@ -298,7 +317,7 @@ const sparks=[];
 function worldScene(){return WORLD_SCENES[root.dataset.world]}
 let halfF=false,lastWorld=root.dataset.world;function worldTick(){if(root.dataset.world!==lastWorld){lastWorld=root.dataset.world;stillDrawn=false}}
 
-const GLOW={thread:['rgba(215,24,42,.08)','rgba(61,92,140,'],sea:['rgba(140,200,242,.45)','rgba(61,143,214,'],autumn:['rgba(232,137,106,.30)','rgba(196,101,43,'],winter:['rgba(205,230,255,.6)','rgba(110,160,215,'],spring:['rgba(247,185,204,.40)','rgba(78,163,109,']};
+const GLOW={thread:['rgba(253,216,145,.16)','rgba(240,112,106,'],sea:['rgba(140,200,242,.45)','rgba(61,143,214,'],autumn:['rgba(232,137,106,.30)','rgba(196,101,43,'],winter:['rgba(205,230,255,.6)','rgba(110,160,215,'],spring:['rgba(247,185,204,.40)','rgba(78,163,109,']};
 
 /* page-wide fx layer */
 function drawFx(){fx.clearRect(0,0,W,H);bx.clearRect(0,0,W,H);const glow=WORLD_GLOW[root.dataset.world]||GLOW[skin]||GLOW.sea;

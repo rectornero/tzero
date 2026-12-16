@@ -40,7 +40,7 @@ window.TZW = (() => {
     if (!post.own && (post.categoryIds || []).includes(ARCHIVE_CAT)) return 'archive';
     return '';
   }
-  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'Artache', code: 'TZ0', genre: '', tagline: '' };
+  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'Artache', code: 'ART', genre: '', tagline: '' };
 
   // Games from other studios (the owner, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
   // page; its colour; its name on the strip), not the Archive. The Archive look stays for old studio notes and
@@ -110,7 +110,7 @@ window.TZW = (() => {
     const a = el('div', 'pass-end'); a.append(el('small', '', 'from'), el('b', '', F.code), el('span', '', F.name));
     const b = el('div', 'pass-end'); b.append(el('small', '', 'to'), el('b', '', A.code), el('span', '', A.name));
     route.append(a, el('i', 'pass-plane', '✦'), b);
-    const foot = el('div', 'pass-foot', to ? A.genre : 'welcome back to the journal');
+    const foot = el('div', 'pass-foot', to ? A.genre : 'welcome home');
     const st = el('div', 'pass-stamp'); st.append(el('span', '', fresh ? 'first visit' : 'arrived'), el('b', '', A.code));
     pass.append(top, route, foot, st);
     box.append(el('div', 'gate gate-l'), el('div', 'gate gate-r'), pass);

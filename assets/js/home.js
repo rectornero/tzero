@@ -175,7 +175,7 @@
      can scroll) for reduced motion or Motion: Still. The copy that makes the loop seamless is hidden from readers. */
   const rows = $('latest-rows');
   const worldOf = p => (W ? W.of(p) : '') || 'tzero';
-  const code = k => (W ? W.info(k).code : '') || 'TZ0';
+  const code = k => (W ? W.info(k).code : '') || 'ART';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const day = d => { const t = d && new Date(d); return t && !isNaN(t) ? t.getDate() + ' ' + MON[t.getMonth()] : '' };
   const say = (a, p) => { try { if (window.WIX && p.categoryIds) a.dataset.say = WIX.lineKey(p) } catch (e) {} };

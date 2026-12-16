@@ -2,31 +2,31 @@
    Pictures are the publishers' key art, laid like postcards on a table; a dashed route joins the stops. */
 .at-map{padding-bottom:40px}
 .at-head{margin:28px 0 26px;max-width:62ch}
-.at-head h1{font:800 clamp(40px,6vw,72px)/1 var(--display);letter-spacing:-.03em;margin:4px 0 12px;color:#13224b}
+.at-head h1{font:800 clamp(40px,6vw,72px)/1 var(--display);letter-spacing:-.03em;margin:4px 0 12px;color:#4c4b6d}
 .at-head .sub{font-size:18px;line-height:1.5}
 .at-place{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;align-items:center;margin:0 0 64px}
 .at-place:nth-of-type(odd){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .at-place:nth-of-type(odd) .at-pics{order:2}
-.at-place:not(:nth-last-of-type(2))::after{content:"";position:absolute;left:50%;bottom:-52px;height:40px;border-left:2px dashed rgba(215,24,42,.45)}
+.at-place:not(:nth-last-of-type(2))::after{content:"";position:absolute;left:50%;bottom:-52px;height:40px;border-left:2px dashed rgba(191,74,66,.45)}
 .at-pics{position:relative;aspect-ratio:4/3}
-.at-pics img{position:absolute;width:72%;aspect-ratio:16/10;object-fit:cover;border:7px solid #fffdf7;border-bottom-width:22px;border-radius:3px;box-shadow:0 14px 30px -12px rgba(19,34,75,.45);background:#fffdf7}
+.at-pics img{position:absolute;width:72%;aspect-ratio:16/10;object-fit:cover;border:7px solid #fffdf7;border-bottom-width:22px;border-radius:3px;box-shadow:0 14px 30px -12px rgba(76,75,109,.45);background:#fffdf7}
 .at-pics.n1 img{width:88%;left:6%;top:10%;transform:rotate(-2deg)}
 .at-pics.n2 img:nth-child(1){left:0;top:4%;transform:rotate(-4deg)}
 .at-pics.n2 img:nth-child(2){right:0;bottom:4%;transform:rotate(3deg)}
 .at-pics.n3 img:nth-child(1){left:0;top:0;transform:rotate(-5deg)}
 .at-pics.n3 img:nth-child(2){right:0;top:16%;transform:rotate(4deg)}
 .at-pics.n3 img:nth-child(3){left:12%;bottom:0;transform:rotate(-1deg)}
-.at-txt{background:#fffdf7 repeating-linear-gradient(transparent 0 29px,rgba(19,34,75,.06) 29px 30px);border:1px solid rgba(19,34,75,.12);border-radius:8px;padding:22px 26px 20px;box-shadow:0 12px 30px -18px rgba(19,34,75,.4)}
-.at-n{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d7182a;margin:0}
-.at-txt h2{font:800 clamp(26px,3vw,36px)/1.05 var(--display);letter-spacing:-.02em;color:#13224b;margin:6px 0 12px}
+.at-txt{background:#fffdf7 repeating-linear-gradient(transparent 0 29px,rgba(76,75,109,.06) 29px 30px);border:1px solid rgba(76,75,109,.12);border-radius:8px;padding:22px 26px 20px;box-shadow:0 12px 30px -18px rgba(76,75,109,.4)}
+.at-n{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#bf4a42;margin:0}
+.at-txt h2{font:800 clamp(26px,3vw,36px)/1.05 var(--display);letter-spacing:-.02em;color:#4c4b6d;margin:6px 0 12px}
 .at-k{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5b6380;margin:14px 0 4px}
 .at-in{font-size:17px;line-height:1.55;color:var(--ink);margin:0}
 .at-to{font:600 25px/1.2 "Caveat",cursive;color:#23305e;margin:0}
 .at-games{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
-.at-games a{display:inline-block;font:500 13px var(--body,"Geist"),system-ui,sans-serif;padding:4px 10px;border-radius:99px;border:1px solid rgba(19,34,75,.2);background:#fff;color:#13224b;text-decoration:none}
-.at-games a:hover,.at-games a:focus-visible{border-color:#d7182a;color:#d7182a}
+.at-games a{display:inline-block;font:500 13px var(--body,"Geist"),system-ui,sans-serif;padding:4px 10px;border-radius:99px;border:1px solid rgba(76,75,109,.2);background:#fff;color:#4c4b6d;text-decoration:none}
+.at-games a:hover,.at-games a:focus-visible{border-color:#bf4a42;color:#bf4a42}
 .at-end{max-width:62ch;margin:20px auto 0;text-align:center}
-.at-end h2{font:800 32px var(--display);color:#13224b;margin:0 0 8px}
+.at-end h2{font:800 32px var(--display);color:#4c4b6d;margin:0 0 8px}
 .at-end p{font-size:17px;line-height:1.55}
 @media (max-width:760px){
   .at-place,.at-place:nth-of-type(odd){grid-template-columns:1fr;gap:14px}

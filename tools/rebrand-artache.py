@@ -19,7 +19,7 @@ ORG = '{"@type":"Organization","@id":"https://tzero.live/#studio","name":"Artach
 for f in files:
     s0 = s = open(f, encoding='utf8').read()
     # header: name and menu
-    s = S(s, r'<span>TZER<b>Ø</b></span>', '<span>Artache</span>', 'brand')
+    s = S(s, r'<span>TZER<b>Ø</b></span>', '<span>Art<b>ache</b></span>', 'brand')
     s = S(s, r'<a href="/channel"[^>]*>Channel</a>', '', 'nav-channel')
     s = S(s, r'<a href="/story"[^>]*>Story</a>', '', 'nav-story')
     s = S(s, r'(<a href="/studio"[^>]*>)Artache(</a></nav>)', r'\1Studio\2', 'nav-studio')
