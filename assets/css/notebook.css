@@ -1,0 +1,46 @@
+/* Mist's notebook (preview, 16 Dec 2026): the homepage reads like the first pages of her notebook. Soft paper, rounded
+   page tabs, a shy "peek?" note on our own games, and the experiments tucked into the back pages. The games themselves
+   stay big and bright: the paper frames them, it never covers them. Readability first: text sits on plain paper or on the
+   existing dark picture veils, never on ruled lines. Colours: dusky blue ink, coral accent, butter and periwinkle tabs. */
+
+/* today's page */
+.mast-kick{font:600 13px var(--mono);letter-spacing:.06em;text-transform:none;color:var(--soft)}
+.nb-date{color:var(--red)}
+.nb-today{font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--ink);padding:2px 0 8px;
+  background:linear-gradient(transparent calc(100% - 3px),rgba(253,216,145,.9) 0) 0 100%/100% 100% no-repeat}
+
+/* the two big doors read as today's pages */
+.home2 .menu-h{letter-spacing:.12em}
+
+/* every section is a page with a tab */
+.home2 .band{position:relative}
+.home2 .band-h .eyebrow{display:inline-block;padding:5px 14px 6px;margin-bottom:10px;border-radius:12px 12px 12px 4px;
+  font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:none;color:#4c4b6d;background:#fdd891}
+#we-play .band-h .eyebrow{background:#e1e0f1}
+.home2 .band h2{color:#4c4b6d}
+
+/* our games: a little sticky note on each one, curling up when you come close */
+.og .pc{overflow:hidden}
+.peek{position:absolute;top:16px;left:16px;z-index:4;pointer-events:none}
+.peek span{display:block;padding:7px 12px 8px;border-radius:10px 10px 10px 3px;background:#fffaf0;color:#4c4b6d;
+  font:600 13px var(--body);box-shadow:0 6px 16px -6px rgba(40,30,60,.45);transform:rotate(-3deg);transform-origin:10% 10%;
+  transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .45s}
+.peek span::before{content:"";position:absolute;left:50%;top:-7px;width:34px;height:12px;margin-left:-17px;border-radius:3px;
+  background:rgba(240,112,106,.55);transform:rotate(-4deg)}
+.og .pc:hover .peek span,.og .pc:focus-visible .peek span{transform:rotate(-10deg) translate(-2px,-6px);opacity:.95}
+@media (prefers-reduced-motion:reduce){.peek span{transition:none}}
+:root[data-motion="2"] .peek span{transition:none}
+
+/* the crew corner on the studio band */
+.nb-crew{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nb-crew li{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:rgba(255,250,240,.94);color:#4c4b6d;font-size:14px}
+.nb-crew img,.nb-ache{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.nb-ache{display:grid;place-items:center;background:#fae7db}
+.nb-ache svg{width:18px;height:18px;fill:#bf4a42}
+.nb-crew b{font-weight:700}
+
+/* back pages: quieter, smaller, after everything else */
+.nb-back-h{margin:clamp(34px,5vw,60px) auto 0;font-size:15px;color:var(--soft)}
+.nb-back-h span{display:inline-block;margin-right:8px;padding:4px 12px 5px;border-radius:12px 12px 12px 4px;background:#e1e0f1;color:#4c4b6d;font:600 12.5px var(--mono);letter-spacing:.08em}
+.nb-back .pc{min-height:150px;filter:saturate(.85)}
+.nb-back .pc:hover,.nb-back .pc:focus-visible{filter:none}

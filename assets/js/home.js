@@ -24,6 +24,10 @@
     open.addEventListener('pointerleave', () => { mark.style.setProperty('--px', 0); mark.style.setProperty('--py', 0) });
   }
 
+  /* ---------- Mist's notebook (preview 16 Dec 2026): today's date at the top of the page, in the reader's own language ---------- */
+  const nbd = $('nb-date');
+  if (nbd) try { nbd.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }) } catch (e) {}
+
   /* ---------- search and the Ø ---------- */
   const os = $('open-search');
   if (os) os.addEventListener('click', () => window.TZTOOLS ? TZTOOLS.palette() : ($('search-btn') && $('search-btn').click()));
