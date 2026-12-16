@@ -88,13 +88,14 @@
   const dayPages = pages.filter(p => p.dataset.day);
   const lastIdx = dayPages.length ? pages.indexOf(dayPages[dayPages.length - 1]) : 1;
   let cur = 0;
+  let show;
 
   const SEEN = 'mist-diary-seen';
   let seen = []; try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]'); } catch {}
   const lamps = dayPages.slice(-14).map(() => lampsBox.appendChild(document.createElement('i')));
   const lampDays = dayPages.slice(-14);
 
-  function show(i, fromUser = true) {
+  show = function (i, fromUser = true) {
     cur = Math.max(0, Math.min(pages.length - 1, i));
     pages.forEach((p, k) => {
       p.classList.toggle('gone', k < cur);
@@ -192,7 +193,15 @@
     const b = li.appendChild(el('button', 'heart')); b.type = 'button'; b.innerHTML = HEART;
     b.setAttribute('aria-label', 'I like this guess');
     b.setAttribute('aria-pressed', String(!!hearts[key]));
-    li.addEventListener('click', e => { if (!e.target.closest('.heart')) b.click(); });
+    li.addEventListener('click', e => {
+      if (e.target.closest('.heart')) return;
+      e.stopPropagation();
+      const armed = li.classList.contains('phantom');
+      closeChooser();
+      if (armed) { li.classList.remove('phantom'); pencilTo(b, () => b.click()); return; }
+      document.querySelectorAll('.guesses li.phantom').forEach(x => x.classList.remove('phantom'));
+      li.classList.add('phantom');
+    });
     b.addEventListener('click', () => {
       if (hearts[key]) delete hearts[key]; else { hearts[key] = 1; b.classList.remove('draw'); void b.offsetWidth; b.classList.add('draw'); }
       b.setAttribute('aria-pressed', String(!!hearts[key]));
@@ -212,4 +221,97 @@
   document.querySelectorAll('.flap-cover').forEach(c => c.addEventListener('click', () => {
     c.closest('.flap').classList.add('open'); c.setAttribute('aria-expanded', 'true');
   }));
+
+  // ---- the reader's pencil: touch a spot, see a phantom of what it could draw, touch again and the pencil draws it.
+  // Marks stay on this device only (localStorage), like writing in your own copy. Notes only if the reader writes one.
+  const MK = 'mist-diary-marks';
+  let marks = {}; try { marks = JSON.parse(localStorage.getItem(MK) || '{}'); } catch {}
+  const saveMarks = () => { try { localStorage.setItem(MK, JSON.stringify(marks)); } catch {} };
+  const SHAPES = {
+    heart: 'M20 33 C9 26 4.5 19.5 6.5 12.5 C8.5 6.5 16 5.5 20 12 C24 5.5 31.5 6.5 33.5 12.5 C35.5 19.5 31 26 20 33 Z',
+    star: 'M20 5 C21.5 11 23 14 29.5 14.8 C24.5 18.5 23.5 21 25.5 28 C20.5 24.5 19.5 24.5 14.5 28 C16.5 21 15.5 18.5 10.5 14.8 C17 14 18.5 11 20 5 Z',
+    note: 'M8 30 C14 27 26 27 33 30',
+  };
+  const svgShape = (type, cls) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', cls); if (type === 'note' && cls === 'line') s.setAttribute('preserveAspectRatio', 'none');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', SHAPES[type]); p.setAttribute('pathLength', '100'); s.appendChild(p);
+    return s;
+  };
+  const keyOf = p => p.dataset.day || p.getAttribute('aria-label');
+  const pencil = bookEl.appendChild(el('div', 'pencil'));
+  pencil.setAttribute('aria-hidden', 'true');
+  pencil.innerHTML = '<svg viewBox="0 0 120 20"><rect x="22" y="3" width="80" height="14" rx="5" fill="#fdd891"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fde7b8"/><rect x="96" y="3" width="16" height="14" rx="6" fill="#f0706a"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 L8 8.2 L8 11.8 Z" fill="#4c4b6d"/></svg>';
+  function pencilTo(target, done, pt) {
+    if (still) return done();
+    const br = bookEl.getBoundingClientRect(), r = target.getBoundingClientRect();
+    const x = pt ? pt.x : r.left + r.width / 2, y = pt ? pt.y : r.top + r.height / 2;
+    pencil.style.transform = `translate(${x - br.left}px, ${y - br.top - 18}px) rotate(-38deg)`;
+    pencil.classList.add('busy');
+    setTimeout(() => { done(); setTimeout(() => { pencil.classList.remove('busy'); pencil.style.transform = ''; }, 650); }, 420);
+  }
+  function drawMark(page, m, animate) {
+    const layer = page.querySelector('.ink') || page.appendChild(el('div', 'ink'));
+    const w = el('div', 'mark mark-' + m.type); w.style.left = m.x + '%'; w.style.top = m.y + '%'; w.style.setProperty('--r', (m.r || 0) + 'deg');
+    w.appendChild(svgShape(m.type, 'line'));
+    if (m.type === 'note') w.appendChild(el('span', '', m.text || ''));
+    if (animate) w.classList.add('drawing');
+    w.addEventListener('click', e => { e.stopPropagation(); openChooser(page, e, m, w); });
+    layer.appendChild(w); return w;
+  }
+  pages.forEach(p => (marks[keyOf(p)] || []).forEach(m => drawMark(p, m)));
+
+  let chooser = null;
+  function closeChooser() { if (chooser) { chooser.remove(); chooser = null; } document.querySelectorAll('.guesses li.phantom').forEach(x => x.classList.remove('phantom')); }
+  function openChooser(page, e, existing, markEl) {
+    closeChooser();
+    const pr = page.getBoundingClientRect();
+    const x = existing ? existing.x : ((e.clientX - pr.left) / pr.width) * 100, y = existing ? existing.y : ((e.clientY - pr.top) / pr.height) * 100;
+    chooser = page.appendChild(el('div', 'chooser')); chooser.style.left = x + '%'; chooser.style.top = y + '%';
+    const opts = existing ? [['rub', 'Rub it out']] : [['heart', 'Draw a heart here'], ['star', 'Draw a star here'], ['note', 'Write a note here']];
+    opts.forEach(([type, label]) => {
+      const b = chooser.appendChild(el('button', 'ghost ghost-' + type)); b.type = 'button'; b.setAttribute('aria-label', label);
+      b.appendChild(type === 'rub' ? el('span', '', 'rub out') : svgShape(type === 'note' ? 'note' : type, 'line'));
+      if (type === 'note') b.appendChild(el('span', '', 'note'));
+      b.addEventListener('click', ev => {
+        ev.stopPropagation(); closeChooser();
+        const list = marks[keyOf(page)] = marks[keyOf(page)] || [];
+        if (type === 'rub') { pencilTo(markEl, () => { markEl.classList.add('rubbing'); setTimeout(() => markEl.remove(), 400); list.splice(list.indexOf(existing), 1); saveMarks(); }); return; }
+        const m = { type, x: +x.toFixed(1), y: +y.toFixed(1), r: Math.round(Math.random() * 16 - 8) };
+        if (type === 'note') return writeNote(page, m, list);
+        pencilTo(page, () => { drawMark(page, m, true); list.push(m); saveMarks(); }, { x: e.clientX, y: e.clientY });
+      });
+    });
+    chooser.querySelector('button').focus({ preventScroll: true });
+  }
+  function writeNote(page, m, list) {
+    const box = page.appendChild(el('form', 'note-in')); box.style.left = m.x + '%'; box.style.top = m.y + '%';
+    const inp = box.appendChild(el('input')); inp.maxLength = 80; inp.placeholder = 'write here…'; inp.setAttribute('aria-label', 'Your note (only you will see it)');
+    inp.focus();
+    let fin = false;
+    const done = keep => { if (fin) return; fin = true; box.remove(); const t = inp.value.trim(); if (keep && t) { m.text = t; drawMark(page, m, true); list.push(m); saveMarks(); } };
+    box.addEventListener('submit', ev => { ev.preventDefault(); done(true); });
+    inp.addEventListener('blur', () => done(true));
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') done(false); });
+  }
+  holder.addEventListener('click', e => {
+    const page = e.target.closest('.page');
+    if (!page || page !== pages[cur] || page.classList.contains('cover')) return;
+    if (e.target.closest('button,a,input,dialog,.flap,.photo,.guesses,.chooser,.note-in')) return;
+    if (holder.dataset.dragged) return;
+    if (chooser) return closeChooser();
+    openChooser(page, e);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChooser(); });
+  const _show = show; show = (i, u) => { closeChooser(); _show(i, u); };
+
+  // page corners: touch the bottom corners to turn (the arrows stay for keyboards and screen readers only)
+  const cNext = bookEl.appendChild(el('button', 'corner corner-next')); cNext.type = 'button'; cNext.setAttribute('aria-hidden', 'true'); cNext.tabIndex = -1;
+  const cPrev = bookEl.appendChild(el('button', 'corner corner-prev')); cPrev.type = 'button'; cPrev.setAttribute('aria-hidden', 'true'); cPrev.tabIndex = -1;
+  cNext.addEventListener('click', () => show(cur + 1)); cPrev.addEventListener('click', () => show(cur - 1));
+  // mouse drag to turn, like a swipe
+  let mx = null;
+  holder.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') mx = e.clientX; });
+  holder.addEventListener('pointerup', e => { if (mx === null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) > 90) { e.preventDefault(); show(cur + (dx < 0 ? 1 : -1)); holder.dataset.dragged = '1'; setTimeout(() => delete holder.dataset.dragged, 0); } });
+  window.diary = { pages, show: i => show(i), get cur() { return cur; }, pencilTo };
+  document.dispatchEvent(new CustomEvent('diary:ready'));
 })();

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Geist:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Geist:wght@400;600&family=Caveat:wght@500;600&display=swap">
 <link rel="stylesheet" href="/diary.css">
 <title>Mist's Diary</title>
 <meta name="description" content="Mist's Diary.">
@@ -27,7 +27,7 @@
     <button type="button" data-go="days" class="m-days">Days</button>
     <button type="button" data-go="playing" class="m-play">Playing</button>
     <button type="button" data-go="making" class="m-make">Making</button>
-    <button type="button" class="m-cal" id="cal-btn" aria-haspopup="dialog" aria-controls="cal">Calendar</button>
+    <button type="button" class="m-cal" id="cal-btn" aria-haspopup="dialog" aria-controls="cal" aria-label="Calendar"><span class="cal-w">Calendar</span><span class="cal-i" aria-hidden="true">◷</span></button>
   </nav>
   <div class="pages" id="pages">
 
@@ -63,5 +63,9 @@
   <figure><img id="peek-img" alt=""><figcaption><b id="peek-name"></b> <span id="peek-credit"></span></figcaption></figure>
   <form method="dialog"><button class="close" type="submit">Close</button></form>
 </dialog>
+<link rel="stylesheet" href="/parts/binding.css">
+<link rel="stylesheet" href="/parts/scribble.css">
+<script src="/parts/scribble.js"></script>
+<script src="/parts/binding.js" defer></script>
 <script src="/diary.js" defer></script>
 </body></html>
