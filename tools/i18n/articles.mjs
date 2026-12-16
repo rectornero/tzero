@@ -9,7 +9,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DATA = path.join(ROOT, 'post-data'), EN = path.join(ROOT, 'tools/i18n/en'), IT = path.join(ROOT, 'tools/i18n/it'), OUT = path.join(DATA, 'it');
+const EN = path.join(ROOT, 'tools/i18n/en'), IT = path.join(ROOT, 'tools/i18n/it');
+// Unpublished articles (tools/hidden.json) live in hidden/post-data, and their Italian copies in hidden/post-data/it:
+// nothing under hidden/ is deployed, so a hidden article never leaks through its Italian copy.
+const LIVE = path.join(ROOT, 'post-data'), HID = path.join(ROOT, 'hidden/post-data');
+const dataDir = s => fs.existsSync(path.join(LIVE, s + '.json')) ? LIVE : HID;
+const src = s => path.join(dataDir(s), s + '.json'), dst = s => path.join(dataDir(s), 'it', s + '.json');
+const OUT = path.join(LIVE, 'it');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '\\n');
 const unesc = s => String(s).replace(/\\n/g, '\n').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -67,13 +73,13 @@ function pieces(post) {
 const dump = ps => ps.map(p => '## ' + p.id + '\n' + p.en).join('\n') + '\n';
 const parse = txt => { const m = new Map(); let id = null; for (const l of txt.split('\n')) { const h = /^## (\S+)\s*$/.exec(l); if (h) { id = h[1]; m.set(id, '') } else if (id != null && l.trim()) m.set(id, (m.get(id) ? m.get(id) + '\\n' : '') + l) } return m };
 const tags = s => (s.match(/<\/?\d+>/g) || []).sort().join('');
-const slugs = () => fs.readdirSync(DATA).filter(f => f.endsWith('.json') && f !== 'index.json').map(f => f.slice(0, -5));
+const slugs = () => [LIVE, HID].filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d).filter(f => f.endsWith('.json') && f !== 'index.json').map(f => f.slice(0, -5)));
 
 // Pieces already translated in another article (the next-gen notes repeat per game): English -> Italian
 function memory() {
   const m = new Map();
   for (const f of fs.existsSync(IT) ? fs.readdirSync(IT).filter(f => f.endsWith('.txt')) : []) {
-    const file = path.join(DATA, f.slice(0, -4) + '.json'); if (!fs.existsSync(file)) continue;
+    const file = src(f.slice(0, -4)); if (!fs.existsSync(file)) continue;
     const it = parse(fs.readFileSync(path.join(IT, f), 'utf8'));
     for (const p of pieces(read(file))) if (it.get(p.id) != null && tags(it.get(p.id)) === tags(p.en)) m.set(p.en, it.get(p.id));
   }
@@ -83,12 +89,12 @@ const [cmd, ...rest] = process.argv.slice(2);
 if (cmd === 'export') {
   fs.mkdirSync(EN, { recursive: true });
   const mem = memory(); // pieces translated before are left out: build fills them in
-  for (const s of rest[0] === '--all' ? slugs() : rest) { const ps = pieces(read(path.join(DATA, s + '.json'))).filter(p => !mem.has(p.en)); fs.writeFileSync(path.join(EN, s + '.txt'), dump(ps)); console.log(s, ps.length + ' pieces', ps.reduce((a, p) => a + p.en.split(/\s+/).length, 0) + ' words') }
+  for (const s of rest[0] === '--all' ? slugs() : rest) { const ps = pieces(read(src(s))).filter(p => !mem.has(p.en)); fs.writeFileSync(path.join(EN, s + '.txt'), dump(ps)); console.log(s, ps.length + ' pieces', ps.reduce((a, p) => a + p.en.split(/\s+/).length, 0) + ' words') }
 } else if (cmd === 'build') {
-  fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(OUT, { recursive: true }); if (fs.existsSync(HID)) fs.mkdirSync(path.join(HID, 'it'), { recursive: true });
   const index = {}, mem = memory(); let bad = 0, n = 0;
   for (const f of fs.existsSync(IT) ? fs.readdirSync(IT).filter(f => f.endsWith('.txt')) : []) {
-    const s = f.slice(0, -4), file = path.join(DATA, s + '.json');
+    const s = f.slice(0, -4), file = src(s);
     if (!fs.existsSync(file)) { console.error('✗ ' + s + ': no such article'); bad++; continue }
     const post = structuredClone(read(file)), it = parse(fs.readFileSync(path.join(IT, f), 'utf8')), ps = pieces(post);
     const errs = [];
@@ -103,15 +109,15 @@ if (cmd === 'export') {
     for (const p of ps) p.set(it.get(p.id));
     const copy = { from: post.lastPublishedDate || '', title: post.title, excerpt: post.excerpt, richContent: post.richContent };
     if (post.ache) copy.ache = post.ache; if (post.ng) copy.ng = post.ng; if (post.spoilers) copy.spoilers = post.spoilers;
-    fs.writeFileSync(path.join(OUT, s + '.json'), JSON.stringify(copy));
-    { const src = read(file); index[s] = { title: post.title, excerpt: post.excerpt, en: src.title, enx: src.excerpt } } n++;
+    fs.writeFileSync(dst(s), JSON.stringify(copy));
+    if (dataDir(s) === LIVE) { const en = read(file); index[s] = { title: post.title, excerpt: post.excerpt, en: en.title, enx: en.excerpt } } n++;
   }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index));
   console.log(n + ' Italian articles built' + (bad ? ', ' + bad + ' with problems' : ''));
   process.exit(bad ? 1 : 0);
 } else if (cmd === 'status') {
-  const have = new Set(fs.existsSync(OUT) ? fs.readdirSync(OUT).map(f => f.slice(0, -5)) : []);
+  const have = new Set(slugs().filter(s => fs.existsSync(dst(s))));
   const miss = slugs().filter(s => !have.has(s));
-  const old = slugs().filter(s => have.has(s) && read(path.join(OUT, s + '.json')).from !== (read(path.join(DATA, s + '.json')).lastPublishedDate || ''));
+  const old = slugs().filter(s => have.has(s) && read(dst(s)).from !== (read(src(s)).lastPublishedDate || ''));
   console.log((slugs().length - miss.length) + '/' + slugs().length + ' articles in Italian'); if (miss.length) console.log('missing: ' + miss.join(' ')); if (old.length) console.log('outdated: ' + old.join(' '));
 } else console.log('export <slug>… | --all · build · status');

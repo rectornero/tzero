@@ -1,4 +1,4 @@
-/* Italian mode (Nero, 6 Dec 2026: "Make an Italian mode for the website"). Loaded in <head> of every page,
+/* Italian mode (6 Dec 2026). Loaded in <head> of every page,
    before anything is drawn, so an Italian reader never sees the English page flash first.
    - The language is ?lang=it|en (then remembered), else the reader's earlier choice in this browser, else Italian
      when the browser's first language is Italian, else English.
