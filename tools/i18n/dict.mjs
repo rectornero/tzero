@@ -52,7 +52,7 @@ if (cmd === 'todo') {
   // it.json is public: since the 15 Dec 2026 rebrand it carries no old brand and no owner's name (text that only hidden pages used)
   const OLD = /Nero\b|neroatlas|TZER[ØO0]/i;
   // ...and nothing that places the studio or its lead in a country (Mist's privacy, 16 Dec 2026)
-  const WHERE = /\bin Italy\b|seaside town in Italy|by the sea in Italy|^Italya seaside|Italians say|\bitaliani\b|d’Italia|d'Italia/i;
+  const WHERE = /\bin Italy\b|seaside town in Italy|by the sea in Italy|^Italya seaside|\bitaliani\b|d’Italia|d'Italia/i;
   for (const k of Object.keys(t)) if (OLD.test(k) || OLD.test(t[k]) || WHERE.test(k) || WHERE.test(t[k])) delete t[k];
   const keepOut = keep.filter(k => !OLD.test(k) && !WHERE.test(k));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
