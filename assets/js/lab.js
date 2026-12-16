@@ -318,7 +318,7 @@
   const mine = read(localStorage, MINE) || {};
   let counts = null;
 
-  // After a heart (Nero, 7 Dec 2026): where the winner is announced. One polite line per idea, shown while it is hearted.
+  // After a heart (the owner, 7 Dec 2026): where the winner is announced. One polite line per idea, shown while it is hearted.
   function nextLine(a, on) {
     const foot = a.querySelector('.idea-foot'); if (!foot) return;
     let n = foot.querySelector('.heart-next');

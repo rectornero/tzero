@@ -270,7 +270,7 @@ const askNodes = toRicos(askMd).nodes;
 ok('ask block from markdown', askNodes[0].blockData.kind === 'ask' && askNodes[0].blockData.data.choices[2] === 'A festival harbour' && askNodes[0].blockData.data.own === 'My own answer');
 ok('ask block round trip', toMarkdown({ nodes: askNodes }).trim() === askMd);
 // --- old articles (only on the deployed site) are editable ---
-const OLD = { id: 'wix-1', url: 'https://journal.tzero.live/post/dark-dark-darkrai-pokémon-unite', slug: 'dark-dark-darkrai-pokémon-unite', title: 'Dark dark Darkrai', excerpt: 'Old', firstPublishedDate: '2024-10-01T10:00:00.000Z', categoryIds: ['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'], tagIds: [], memberId: '38ba494c-02f6-400e-9e2d-5cb850448e7a', ache: { lines: ['old-gen'] },
+const OLD = { id: 'wix-1', url: 'https://journal.tzero.live/post/an-old-archive-article', slug: 'an-old-archive-article', title: 'Dark dark Darkrai', excerpt: 'Old', firstPublishedDate: '2024-10-01T10:00:00.000Z', categoryIds: ['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'], tagIds: [], memberId: '38ba494c-02f6-400e-9e2d-5cb850448e7a', ache: { lines: ['old-gen'] },
   richContent: { nodes: [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'Darkrai is back', decorations: [{ type: 'CUT' }] } }] }, { type: 'POLL', nodes: [] }] } };
 d.frozen = async s => s === OLD.slug ? JSON.parse(JSON.stringify(OLD)) : null;
 const oldAt = '/api/admin/item/' + encodeURIComponent(OLD.slug);

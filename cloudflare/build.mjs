@@ -100,7 +100,7 @@ write('_headers', headers.join('\n\n') + '\n');
 // journal.tzero.live is being shut down (Nero, 2026-12-04), so unknown addresses get a plain "not here" page
 // instead of being sent to the old Wix journal.
 write('404.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Not here · TZERØ</title>
+<meta name="robots" content="noindex"><title>Not here · Artache</title>
 <style>body{font:18px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#1d1d1f;background:#fbfaf7}a{color:#c0392b}</style>
 <h1>This page isn't here</h1><p>It may have moved when the journal changed homes.</p>
 <p><a href="/">Go to the homepage</a> · <a href="/posts">All articles</a></p></html>

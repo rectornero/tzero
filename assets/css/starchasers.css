@@ -121,7 +121,7 @@ section h2 small{font-weight:400}
 @media (max-width:640px){.sc-promises li{padding:12px 16px}}
 
 /* 2 Dec 2026 upgrade (thread "Upgrade the neglected site pages"): the new cast's art replaces the "coming soon"
-   emblems (LIC-042: cast key visual + chapter 1 CGs, Nero lifted the crew art ban for the new cast). Picture cards
+   emblems (LIC-042: cast key visual + chapter 1 CGs, the owner lifted the crew art ban for the new cast). Picture cards
    carry their text on a dark band, like the homepage's game cards. */
 .sc-key img{aspect-ratio:16/9}
 .sc-key figcaption em{font-style:italic;color:#fff6cf}

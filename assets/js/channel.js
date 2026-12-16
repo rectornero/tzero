@@ -1,8 +1,8 @@
-/* /channel: Nero's YouTube channel (Nero, 5 Dec 2026).
+/* /channel: the owner's YouTube channel (the owner, 5 Dec 2026).
    "Now": the games the journal's rooms mark as playing or coming soon, and the newest video articles.
    "Switch to the past": the games we used to cover (rooms marked left), with a time-travel transition, and why coverage changed.
    Data: /assets/games.json only (tools/build-games.mjs). A video article is a post whose card picture is its YouTube
-   thumbnail (Nero's own videos, Licensing LIC-052); game pictures are publisher key art from the rooms (LIC-041).
+   thumbnail (the owner's own videos, Licensing LIC-052); game pictures are publisher key art from the rooms (LIC-041).
    The headings and the "why" text are static HTML in channel.html, so they stay readable and editable in /admin/pages. */
 (() => {
   const $ = id => document.getElementById(id);

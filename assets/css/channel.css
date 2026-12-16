@@ -1,13 +1,13 @@
-/* /channel (Nero, 5 Dec 2026): the games we cover now, a switch to the past with a time-travel transition, and why.
+/* /channel (the owner, 5 Dec 2026): the games we cover now, a switch to the past with a time-travel transition, and why.
    Accessibility first: text 12 px or more, AA contrast on every label, the switch is a real button (aria-pressed),
-   reduced motion or Motion: Still swaps eras at once. Pictures: publisher key art (rooms) and Nero's own video thumbnails. */
+   reduced motion or Motion: Still swaps eras at once. Pictures: publisher key art (rooms) and the owner's own video thumbnails. */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ch{max-width:1180px;margin:0 auto;padding-top:18px;padding-bottom:48px}
 .ch-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px;row-gap:12px;margin:0 0 18px}
 .ch-head h1{font:800 clamp(30px,3.4vw,40px)/1 var(--display);letter-spacing:-.03em;margin:0;color:var(--ink)}
 .ch-sub{flex:1 1 420px;margin:0;font-size:15px;line-height:1.45;color:var(--soft);max-width:70ch}
 .ch-actions{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}
-/* the one main ask (Nero, 7 Dec 2026): Subscribe, in the dark primary style, with why next to it; the era switch is secondary */
+/* the one main ask (the owner, 7 Dec 2026): Subscribe, in the dark primary style, with why next to it; the era switch is secondary */
 .ch-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;flex:1 1 420px}
 .ch-why-line{margin:0;flex:1 1 260px;max-width:52ch;font-size:15px;line-height:1.45;color:var(--ink)}
 .ch-yt,.ch-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px var(--body);text-decoration:none;cursor:pointer}

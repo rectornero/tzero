@@ -51,10 +51,10 @@
 
   /* Each numbered section is a block Ache can visit; blame says who wrote it */
   const BLOCKS = {
-    top: ['src-home', 'Ache · uncommitted'], who: ['src-who', 'Nero · 25 Oct'], body: ['src-body', 'Claude · 25 Oct'],
-    mind: ['sass', 'Ache · uncommitted'], studio: ['proud', 'Ache · 25 Oct, then 26, then 27'], fight: ['src-fight', 'Nero · 25 Oct · "SO HARD"'],
+    top: ['src-home', 'Ache · uncommitted'], who: ['src-who', 'the owner · 25 Oct'], body: ['src-body', 'Claude · 25 Oct'],
+    mind: ['sass', 'Ache · uncommitted'], studio: ['proud', 'Ache · 25 Oct, then 26, then 27'], fight: ['src-fight', 'the owner · 25 Oct · "SO HARD"'],
     therapy: ['src-power', 'the mouse · unpaid'], secrets: ['src-term', 'Ache · do not read'], history: ['src-lines', 'Ache · every day'],
-    power: ['src-power', 'Nero · 25 Oct'], home: ['src-home', 'Nero · 25 Oct'], window: ['src-term', 'Claude · 26 Oct'],
+    power: ['src-power', 'the owner · 25 Oct'], home: ['src-home', 'the owner · 25 Oct'], window: ['src-term', 'Claude · 26 Oct'],
     visit: ['src-visit', 'Ache · uncommitted'],
   };
   const live = { awake: true, skin: 'Summer', sound: 'off', mood: 'fine', linesKnown: 0 };
@@ -233,7 +233,7 @@
   // Show the real file: the same request the browser just made, normally straight from its cache
   fetch(location.pathname).then(r => r.ok ? r.text() : Promise.reject()).catch(() => '<!doctype html>\n' + root.outerHTML)
     .then(t => { SOURCE = t.replace(/\r/g, '').replace(/\n$/, ''); if (tab === 'html') renderSource() });
-  print(['TZERØ source shell. Ache is listening. Pick a command below.']);
+  print(['Artache source shell. Ache is listening. Pick a command below.']);
 
   fetch('/assets/lines.json').then(r => r.json()).then(d => { LINES = d; paintLive(); if (tab === 'json') renderJson() }).catch(() => {});
   (window.WIX ? WIX.news() : Promise.reject()).catch(() => fetch('/assets/news.json').then(r => r.json()))

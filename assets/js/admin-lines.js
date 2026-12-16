@@ -1,5 +1,5 @@
-/* /admin/lines: Ache's script editor, for Nero only. It starts from /assets/lines.json (every set Ache can say) and
-   lays Nero's saved draft on top. Only the sets he touches are saved, through /api/admin/lines (content.mjs);
+/* /admin/lines: Ache's script editor, for the owner only. It starts from /assets/lines.json (every set Ache can say) and
+   lays the owner's saved draft on top. Only the sets they touches are saved, through /api/admin/lines (content.mjs);
    Publish puts them live at once, no deploy: scene.js reads /api/lines over lines.json.
    Lines are plain text everywhere (the site only puts them in textContent). */
 (() => {
@@ -145,7 +145,7 @@
       [base, mine] = await Promise.all([fetch('/assets/lines.json', { cache: 'no-store' }).then(r => r.json()), api('/api/admin/lines')]);
     } catch (e) {
       if (e.status === 401) return gate('Sign in with GitHub first, then come back here.');
-      if (e.status === 403) return gate('Ache\'s lines are Nero\'s. This page is his.');
+      if (e.status === 403) return gate('Ache\'s lines are the owner\'s. This page is theirs.');
       return gate('Couldn\'t load the lines: ' + e.message);
     }
     published = mine.published;

@@ -152,7 +152,7 @@ window.CRAFTS = (() => {
   }
 
   // ---- Scene code: the Embed lab ----
-  // What the code tries to do, in plain words. The box blocks all of these anyway; this is so Nero knows.
+  // What the code tries to do, in plain words. The box blocks all of these anyway; this is so the owner knows.
   const SCAN = [
     [/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/, 'Talks to the internet', 'blocked by the box'],
     [/<script[^>]+src\s*=\s*["']?(https?:)?\/\//i, 'Loads code from another site', 'blocked by the box'],
@@ -205,7 +205,7 @@ window.CRAFTS = (() => {
     }, node ? 'Save' : 'Insert', true);
   }
 
-  // ---- Crafted blocks: a form on the left, the real block on the right, updating as Nero types ----
+  // ---- Crafted blocks: a form on the left, the real block on the right, updating as the owner types ----
   function crafted(kind, titleText, data, form) {
     return open(titleText, box => {
       const grid = el('div', 'ad-craft'), left = el('div', 'ad-craft-form'), right = el('div', 'ad-craft-view');

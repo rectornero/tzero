@@ -1,5 +1,5 @@
 /* Spoiler seals: each .spoiler block stays blurred under a frosted gacha pane, its images unloaded (data-spoiler-src),
-   until the reader breaks the seal. It takes HITS taps (Nero: "make it require a lot of touches"): each one cracks the glass
+   until the reader breaks the seal. It takes HITS taps (the owner: "make it require a lot of touches"): each one cracks the glass
    where you tapped and fills a pity counter; the last one shatters it into falling shards. Ache comments along the way.
    Breaking one opens all of them on this page and is remembered on this device; "Seal it again" undoes it. */
 (()=>{
@@ -11,7 +11,7 @@
     hover:["Sealed. I sealed it. Some of us like surprises.","That glass is load-bearing. Please don't.","There are spoilers in there. I've read them. I'm not telling.","Gameplay secrets behind frosted glass. Very tasteful. My idea."],
     hit:["Hey! That's a spoiler seal, not bubble wrap.","You're really doing this.","Tap, tap, tap. Very mature.","Pity counter's climbing. I built it that way. You're welcome.","Okay, it's cracking. Are you SURE?","Fine, keep going. I'll look away."],
     last:["One more and I'm not responsible.","Last chance to stay surprised!"],
-    open:["Fine! Spoiled. Don't come crying to me at the boss fight.","There. You broke a gacha seal. Nero would be proud.","Spoilers everywhere now. I'm sweeping this up later."],
+    open:["Fine! Spoiled. Don't come crying to me at the boss fight.","There. You broke a gacha seal. The studio would be proud.","Spoilers everywhere now. I'm sweeping this up later."],
     reseal:["Sealed again. I'll pretend you never saw anything.","Good as new. Mostly."],
     near:["Psst. The frosted bits are spoilers: how the game plays. Break them only if you want to know.","Heads up: spoiler seals ahead. I'd leave them. You won't."]};
   const pick=a=>a[Math.floor(Math.random()*a.length)];
