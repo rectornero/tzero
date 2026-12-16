@@ -188,3 +188,14 @@ nav a[aria-current=page]{color:var(--red)}
 @media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}
 /* in a dark world every .btn takes the accent: the secondary ones stay outlined, so the letters stay the one main ask */
 :root[data-dark] .follow-links .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
+
+/* Mist's card (16 Dec 2026): her picture, and where to find her, @mistsdiary everywhere */
+.member[data-crew="mist"]{background:linear-gradient(160deg,color-mix(in srgb,var(--peri-soft) 80%,#fff),#fff 60%,color-mix(in srgb,var(--butter) 22%,#fff))}
+.member[data-crew="mist"] .avatar{border:3px solid #fff;box-shadow:0 0 0 2px var(--butter)}
+.crew-links{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0}
+.crew-links a{display:inline-block;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--peri) 75%,transparent);color:#13224b;font-size:13.5px;font-weight:600;text-decoration:none}
+.crew-links a:hover{border-color:var(--coral);color:var(--red)}
+.crew-handle{margin:8px 0 0;font:500 13px var(--mono);color:#47648c}
+:root[data-dark] .member[data-crew="mist"]{background:#262840}
+:root[data-dark] .crew-links a{background:#1c1e33;color:#f3f1fb;border-color:#4a4870}
+:root[data-dark] .crew-handle{color:#c9c6e6}
