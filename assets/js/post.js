@@ -109,10 +109,10 @@
   // Nero's own videos opens it with "Liked the video?".
   const SUBSCRIBE = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   function subscribeCard(hasVideo) {
-    const box = el('aside', 'post-sub'); box.setAttribute('aria-label', 'Nero on YouTube');
+    const box = el('aside', 'post-sub'); box.setAttribute('aria-label', 'Rain Atlas on YouTube');
     const copy = el('p', 'sub-why');
     if (hasVideo) copy.append(el('b', 'sub-lead', 'Liked the video?'), ' ');
-    copy.append('Nero makes videos about collection games you can enjoy without being owned by the collection.');
+    copy.append('Rain Atlas makes videos about collection games you can enjoy without being owned by the collection.');
     const btn = el('a', 'btn sub-btn', 'Subscribe on YouTube'); btn.href = SUBSCRIBE; btn.target = '_blank'; btn.rel = 'noopener';
     const mail = el('p', 'sub-letters'), a = el('a', '', 'Letters from the shore'); a.href = '#letters';
     mail.append('Rather read it? One letter a month: ', a);
