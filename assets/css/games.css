@@ -726,3 +726,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-strip .cp-obj{min-width:0;align-items:center;text-align:center}
 .gm-room .gm-takes{padding:14px 16px}
 .gm-strip .cp-low{display:none}
+/* Compact room head (Nero, 17 Dec 2026): picture first, small grey italic take under it */
+.gm-take-cap{margin:8px 2px 0;font-size:13px;font-style:italic;line-height:1.4;color:#6b7a94}
+.gm-roomhead .gm-stats .gm-maker{font:inherit;color:inherit;margin:0}
+.gm-roomhead .gm-info h1{margin:6px 0 2px}
+@media (max-width:640px){.gm-roomhead{gap:12px;padding:12px}.gm-roomhead h1{font-size:30px}}
+.gm-artbox{min-width:0}

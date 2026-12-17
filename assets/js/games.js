@@ -786,14 +786,14 @@
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
-    if (r.maker) info.append(el('p', 'gm-maker', r.maker));
+    // compact head (Nero, 17 Dec 2026): picture first, maker and counts on one line, the take in small grey under the picture
     const nv = VIDS.length;
-    const st = el('p', 'gm-stats'); st.append(...(posts.length ? [el('span', '', plural(posts.length, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
-    if (r.take) info.append(el('p', 'gm-take big', r.take));
+    const st = el('p', 'gm-stats'); if (r.maker) st.append(el('span', 'gm-maker', r.maker)); st.append(...(posts.length ? [el('span', '', plural(posts.length, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
     if (r.cover) { head.classList.add('gm-covered'); head.style.setProperty('--cover', 'url("' + r.cover + '")'); if (r.blurb) info.append(el('p', 'gm-take big', r.blurb)) }
+    if (!G.shelves.includes(r.key)) { const box = el('div', 'gm-artbox'); box.append(art(r, true)); if (r.take) box.append(el('p', 'gm-take-cap', r.take)); head.append(box) }
+    else if (r.take) info.append(el('p', 'gm-take big', r.take));
     head.append(info);
-    if (!G.shelves.includes(r.key)) head.append(art(r, true));
     wrap.append(crumbs, head);
     let NOTE = null;
     if (!G.shelves.includes(r.key)) {
