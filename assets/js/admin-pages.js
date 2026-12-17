@@ -211,7 +211,7 @@
   const gate = msg => { $('app').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = msg };
   (async () => {
     try { await loadPages(decodeURIComponent(location.hash.slice(1))) }
-    catch (e) { return gate(e.status === 401 ? 'Sign in with GitHub first, then come back here.' : e.status === 403 ? 'Site pages are for Nero and the admins.' : 'The editor\'s server is not reachable: ' + e.message) }
+    catch (e) { return gate(e.status === 401 ? 'Sign in first.' : e.status === 403 ? 'Site pages are for Nero and the admins.' : 'The editor\'s server is not reachable: ' + e.message) }
     $('gate').hidden = true; $('app').hidden = false;
     open($('page').value).catch(e => status('The page did not open: ' + e.message, true));
   })();

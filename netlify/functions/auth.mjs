@@ -5,11 +5,82 @@
    GET  /api/auth/me        -> { login } or 401
    POST /api/auth/logout    -> clears this browser's session
    POST /api/auth/everywhere -> Nero only: signs out every browser of everyone (new generation)
+   Name + password sign-in (17 Dec 2026), for anyone who may sign in (any role); they set it up once while signed in:
+   POST   /api/auth/password -> { name, password }: signs in (5 wrong tries lock that name for 15 minutes)
+   GET    /api/auth/password -> { name } my sign-in name, or null when I have none yet
+   PUT    /api/auth/password -> { name, password }: sets or changes mine
+   DELETE /api/auth/password -> removes mine (GitHub sign-in keeps working)
    Needs TZ_GITHUB_CLIENT_ID and TZ_GITHUB_CLIENT_SECRET (a GitHub App's user sign-in). The GitHub token is
    used once to read who signed in, then dropped; nothing from GitHub is stored. */
 import { getStore } from '@netlify/blobs';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { ADMIN_ID, json, cookies, issue, clear, who, sameSite, secrets, people, editPeople, roleOf, slugify } from '../lib/admin.mjs';
+import { hashPassword, checkPassword, problem, ITERATIONS } from '../lib/passwords.mjs';
+
+const TRIES = 5, LOCK = 15 * 60e3;
+const WRONG = 'Wrong name or password';
+// The sign-in names: { [name]: { id, salt, iter, hash, set } } in admin-auth/logins
+const logins = async auth => (await auth.get('logins', { type: 'json', consistency: 'strong' })) || {};
+async function editLogins(auth, fn) {
+  for (let i = 0; i < 6; i++) {
+    const cur = await auth.getWithMetadata('logins', { type: 'json', consistency: 'strong' });
+    const next = fn((cur && cur.data) || {});
+    const res = cur ? await auth.setJSON('logins', next, { onlyIfMatch: cur.etag }) : await auth.setJSON('logins', next, { onlyIfNew: true });
+    if (res.modified !== false) return next;
+  }
+  throw new Error('logins busy');
+}
+const nameOf = (all, id) => Object.keys(all).find(n => String(all[n].id) === String(id)) || null;
+
+async function password(req, auth) {
+  if (req.method !== 'GET' && !sameSite(req)) return json({ error: 'origin' }, 403);
+  const body = req.method === 'GET' || req.method === 'DELETE' ? {} : await req.json().catch(() => ({}));
+  const name = String(body.name || '').trim().toLowerCase(), pass = typeof body.password === 'string' ? body.password : '';
+
+  if (req.method === 'POST') {
+    if (!name || !pass || pass.length > 200) return json({ error: WRONG }, 401);
+    const all = await logins(auth), rec = all[name];
+    const failKey = 'fail/' + name, fail = rec ? (await auth.get(failKey, { type: 'json', consistency: 'strong' })) : null;
+    if (fail && fail.until > Date.now()) return json({ error: 'Too many wrong tries. Wait 15 minutes, or sign in with GitHub.' }, 429);
+    const good = await checkPassword(pass, rec || { salt: 'AAAAAAAAAAAAAAAAAAAAAA', hash: 'x', iter: ITERATIONS }); // same work either way
+    const team = await people(auth);
+    if (!good || !roleOf(rec.id, team)) {
+      if (rec) {
+        const fresh = fail && Date.now() - fail.first < LOCK ? fail : { n: 0, first: Date.now() };
+        const n = fresh.n + 1;
+        await auth.setJSON(failKey, { n, first: fresh.first, until: n >= TRIES ? Date.now() + LOCK : 0 });
+      }
+      return json({ error: WRONG }, 401);
+    }
+    if (fail) await auth.delete(failKey);
+    if ((rec.iter || 0) < ITERATIONS) { const h = await hashPassword(pass); await editLogins(auth, a => { if (a[name]) a[name] = { ...a[name], ...h }; return a }) }
+    const p = team[rec.id] || {};
+    await editPeople(auth, t => { if (t[rec.id]) t[rec.id] = { ...t[rec.id], lastSeen: new Date().toISOString() }; return t });
+    return json({ ok: true, login: p.login || name }, 200, { 'Set-Cookie': await issue(auth, { id: rec.id, login: p.login || name }) });
+  }
+
+  const me = await who(req, auth);
+  if (!me) return json({ error: 'signed out' }, 401);
+  if (req.method === 'GET') return json({ name: nameOf(await logins(auth), me.id) });
+  if (req.method === 'DELETE') {
+    await editLogins(auth, a => { const n = nameOf(a, me.id); if (n) delete a[n]; return a });
+    return json({ ok: true, name: null });
+  }
+  if (req.method !== 'PUT') return json({ error: 'method' }, 405);
+  const why = problem(name, pass);
+  if (why) return json({ error: why }, 400);
+  const h = await hashPassword(pass);
+  let taken = false;
+  await editLogins(auth, a => {
+    if (a[name] && String(a[name].id) !== String(me.id)) { taken = true; return a }
+    for (const n of Object.keys(a)) if (String(a[n].id) === String(me.id)) delete a[n]; // one name per person
+    a[name] = { id: me.id, ...h, set: new Date().toISOString() };
+    return a;
+  });
+  if (taken) return json({ error: 'That name is taken' }, 409);
+  await auth.delete('fail/' + name);
+  return json({ ok: true, name });
+}
 
 const STATE = '__Host-tz_state';
 const BACK = '__Host-tz_back';
@@ -55,6 +126,8 @@ export async function handle(req, auth, gh = fetch) {
     res.headers.append('Set-Cookie', `${STATE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
     return res;
   }
+
+  if (step === 'password') return password(req, auth);
 
   if (step === 'me') {
     const me = await who(req, auth);

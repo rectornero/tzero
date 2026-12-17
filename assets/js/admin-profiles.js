@@ -208,7 +208,7 @@
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = '' } });
 
   fetch('/api/auth/me', { credentials: 'same-origin' }).then(async r => {
-    if (!r.ok) { const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'Sign in with GitHub to open your profiles.') }
+    if (!r.ok) { const j = await r.json().catch(() => ({})); return gate(j.ready === false ? 'GitHub sign-in is not set up yet.' : 'Sign in to open your profiles.') }
     const me = await r.json();
     if (me.role !== 'owner') { $('signin').hidden = true; return gate('This menu is only for the site owner.') }
     const j = await api('/api/settings/crew');

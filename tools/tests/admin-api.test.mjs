@@ -436,4 +436,47 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   ok('Claude cannot read owner versions', (await call(site, 'GET', '/api/settings/crew/mist/versions', undefined, KEY)).status === 404);
   ok('unknown profile', (await call(site, 'PUT', '/api/settings/crew/zed', { name: 'Z' }, NERO)).status === 404);
 }
+
+// --- name + password sign-in (17 Dec 2026) ---
+{
+  const { handle: authHandle } = await import('../../netlify/functions/auth.mjs');
+  const A = req => authHandle(req, d.auth);
+  const H = { 'x-tz': '1' };
+  const sid = r => (r.headers.get('set-cookie') || '').split(';')[0];
+  ok('no password yet', (await call(A, 'GET', '/api/auth/password', undefined, NERO)).body.name === null);
+  ok('setting one needs sign-in', (await call(A, 'PUT', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' }, H)).status === 401);
+  ok('setting one needs the site header', (await call(A, 'PUT', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' }, { cookie })).status === 403);
+  ok('a short password is refused', (await call(A, 'PUT', '/api/auth/password', { name: 'nero', password: 'short' }, NERO)).status === 400);
+  ok('a bad name is refused', (await call(A, 'PUT', '/api/auth/password', { name: 'N e', password: 'a long enough sentence' }, NERO)).status === 400);
+  r = await call(A, 'PUT', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' }, NERO);
+  ok('Nero sets his name and password', r.status === 200 && r.body.name === 'nero');
+  const stored = JSON.stringify(await d.auth.get('logins', { type: 'json' }));
+  ok('the password itself is never stored', !stored.includes('long enough') && stored.includes('"iter"'));
+  ok('the name is his', (await call(A, 'GET', '/api/auth/password', undefined, NERO)).body.name === 'nero');
+  const helper = { cookie: (await issue(d.auth, { id: 4242, login: 'helper' })).split(';')[0], 'x-tz': '1' };
+  ok('someone else cannot take his name', (await call(A, 'PUT', '/api/auth/password', { name: 'nero', password: 'another long sentence' }, helper)).status === 409);
+  ok('sign-in needs the site header', (await call(A, 'POST', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' })).status === 403);
+  r = await call(A, 'POST', '/api/auth/password', { name: 'Nero ', password: 'a long enough sentence' }, H);
+  ok('Nero signs in with it (name in any case)', r.status === 200 && sid(r).startsWith('__Host-tz_admin='));
+  r = await call(A, 'GET', '/api/auth/me', undefined, { cookie: sid(r) });
+  ok('the session is his, as owner', r.status === 200 && r.body.role === 'owner' && r.body.id === 34218910);
+  ok('an unknown name gets the same answer', (await call(A, 'POST', '/api/auth/password', { name: 'nobody', password: 'a long enough sentence' }, H)).body.error === 'Wrong name or password');
+  for (let i = 0; i < 4; i++) await call(A, 'POST', '/api/auth/password', { name: 'nero', password: 'wrong guess ' + i }, H);
+  r = await call(A, 'POST', '/api/auth/password', { name: 'nero', password: 'wrong guess 5' }, H);
+  ok('wrong password refused', r.status === 401 && !r.headers.get('set-cookie'));
+  r = await call(A, 'POST', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' }, H);
+  ok('after 5 wrong tries the name is locked, even with the right password', r.status === 429 && !r.headers.get('set-cookie'));
+  const f = await d.auth.get('fail/nero', { type: 'json' }); await d.auth.setJSON('fail/nero', { ...f, until: Date.now() - 1, first: Date.now() - 16 * 60e3 });
+  ok('the lock ends after 15 minutes', (await call(A, 'POST', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' }, H)).status === 200 && !(await d.auth.get('fail/nero', { type: 'json' })));
+  r = await call(A, 'PUT', '/api/auth/password', { name: 'helper', password: 'quiet river at dawn' }, helper);
+  ok('an admin sets one too (any role)', r.status === 200);
+  r = await call(A, 'POST', '/api/auth/password', { name: 'helper', password: 'quiet river at dawn' }, H);
+  ok('and gets their own role', r.status === 200 && (await call(A, 'GET', '/api/auth/me', undefined, { cookie: sid(r) })).body.role === 'admin');
+  await d.auth.setJSON('people', { ...(await d.auth.get('people', { type: 'json' })), 4242: { id: 4242, login: 'helper', role: 'admin', active: false } });
+  ok('someone removed from the team cannot sign in with a password', (await call(A, 'POST', '/api/auth/password', { name: 'helper', password: 'quiet river at dawn' }, H)).status === 401);
+  r = await call(A, 'PUT', '/api/auth/password', { name: 'rector', password: 'a new long sentence!' }, NERO);
+  ok('changing the name drops the old one', r.status === 200 && (await call(A, 'POST', '/api/auth/password', { name: 'nero', password: 'a long enough sentence' }, H)).status === 401
+    && (await call(A, 'POST', '/api/auth/password', { name: 'rector', password: 'a new long sentence!' }, H)).status === 200);
+  ok('removing it works', (await call(A, 'DELETE', '/api/auth/password', undefined, NERO)).status === 200 && (await call(A, 'POST', '/api/auth/password', { name: 'rector', password: 'a new long sentence!' }, H)).status === 401);
+}
 console.log('all', n, 'checks passed');
