@@ -160,6 +160,9 @@ header .wrap{flex-wrap:nowrap}
 .arrival[data-to=ai-ice]{--wc:#0f2140;--wg:#ffcf9a}
 .arrival[data-to=archive]{--wc:#3a2616;--wg:#e0a86a}
 .arrival[data-to=tzero]{--wc:#13224b;--wg:#d7182a}
+.arrival[data-to=contrary-garden]{--wc:#1d4a2a;--wg:#9be37a}
+.arrival[data-to=our-place]{--wc:#7a2552;--wg:#ffb6d3}
+.arrival[data-to=survivathon]{--wc:#2a2e38;--wg:#c9d1dc}
 .gate{position:absolute;top:0;bottom:0;width:50.5%;background:var(--wc);animation:gate-in .38s cubic-bezier(.7,0,.3,1) both}
 .gate-l{left:0;transform-origin:left}.gate-r{right:0;transform-origin:right}
 .gate::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--wg);opacity:.8}

@@ -70,7 +70,7 @@
     const list = mk('h2', 'art-all-h', 'All articles'); sec.after(list);
     WIX.allPosts().then(all => {
       const by = Object.fromEntries(all.map(p => [p.slug, p]));
-      const ranked = (p, n) => { const box = mk('div', 'art-six-card'), tags = mk('div', 'art-six-tags'), r = mk('span', 'art-rank', String(n));
+      const ranked = (p, n) => { const box = mk('div', 'art-six-card'), tags = mk('div', 'art-six-tags'), r = mk('span', 'art-rank rk'); r.dataset.rk = n; r.innerHTML = '<i aria-hidden="true"></i>' + n;
         r.setAttribute('aria-label', 'Number ' + n); tags.append(r); box.append(tags, WIX.card(p)); return box };
       const fronts = TOP.map(s => by[s]), backs = MORE.map(s => by[s]);
       const pairs = [];
