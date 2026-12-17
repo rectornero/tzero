@@ -3,8 +3,8 @@
    Short interface sounds only: no music, no voices, nothing plays on page load.
    - Every sound is synthesized here with Web Audio: no audio files, nothing downloaded, nothing licensed, no AI audio
      (Licensing LIC-049, own-made).
-   - OFF by default. "Sound: Off / On" in page settings (the sliders button) switches it, remembered in this browser
-     (localStorage tz-sfx). The sound of 2 Dec and before used tz-sound; that key is ignored so everyone starts silent.
+   - ON for everyone (Nero, 17 Dec 2026: the page settings menu is gone). Was off by default with a switch until then
+     (localStorage tz-sfx, now cleared). The older tz-sound key is ignored.
    - Autoplay rules: the audio engine is only created after a real click, tap or key press. After a reload with sound on,
      it waits for the first one; hover ticks before that are skipped, never queued.
    - No open audio channel while quiet (Nero, 4 Dec 2026: his speakers buzz while a page holds the sound card open):
@@ -16,8 +16,9 @@
 (() => {
   if (window.TZSFX) return;
   const KEY = 'tz-sfx', root = document.documentElement;
-  let on = false, ac = null, out = null, noiseBuf = null, lastHover = 0, hoverEl = null, quietUntil = 0, idle = null;
-  try { on = localStorage.getItem(KEY) === '1' } catch (e) {}
+  let on = true, ac = null, out = null, noiseBuf = null, lastHover = 0, hoverEl = null, quietUntil = 0, idle = null;
+  // Sound effects are on for everyone (Nero, 17 Dec 2026: no settings menu, "leave sound effects on")
+  try { localStorage.removeItem(KEY) } catch (e) {}
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === '2';
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const live = () => ac && ac.state === 'running';

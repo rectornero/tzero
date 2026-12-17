@@ -382,7 +382,7 @@
     const sel = $('f-world'), cur = sel.value;
     WORLDS = worlds || {};
     for (const [key, w] of Object.entries(worlds || {})) {
-      if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(key) || [...sel.options].some(o => o.value === key)) continue;
+      if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(key) || (w && w.page) || [...sel.options].some(o => o.value === key)) continue;
       const o = el('option', '', ((w && w.name) || key) + (w && w.hidden ? ' (hidden for now)' : '')); o.value = key; o.disabled = Boolean(w && w.hidden);
       sel.append(o);
     }

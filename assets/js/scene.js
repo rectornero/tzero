@@ -8,7 +8,8 @@ window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers'
 window.TZSITE=window.TZSITE||fetch('/api/site'+(window.TZPAGEKEY?'/'+window.TZPAGEKEY:'')).then(r=>r.ok?r.json():{}).catch(()=>({}));
 (()=>{['/assets/js/site.js','/assets/js/sfx.js'].forEach(u=>{const s=document.createElement('script');s.src=u;document.head.appendChild(s)})})();
 const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
-let MODE='auto';try{const m=localStorage.getItem('tz-motion');if(m==='light'||m==='still')MODE=m}catch(e){}
+/* Motion is always Auto (Nero, 17 Dec 2026: no settings menu): the device's reduced-motion setting and speed decide */
+let MODE='auto';try{localStorage.removeItem('tz-motion')}catch(e){}
 function autoLevel(){const n=navigator,cores=n.hardwareConcurrency||8,mem=n.deviceMemory||8,save=n.connection&&n.connection.saveData;if(LITE&&(cores<=2||mem<=1))return 2;return LITE||save?1:0}
 let LEVEL=MODE==='still'?2:MODE==='light'?1:autoLevel(),stillDrawn=false;
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(devicePixelRatio||1,LEVEL?1:1.5),root=document.documentElement;
