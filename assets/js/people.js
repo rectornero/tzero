@@ -5,7 +5,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   const slug = decodeURIComponent(location.pathname.replace(/^\/people\/?/, '').replace(/\/$/, ''));
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
-  const RAIN_PROFILE = { slug: 'rain', name: 'Rain', role: 'Director', avatar: '', bio: 'Runs Artache and signs off every release. Does not give interviews.', links: [] };
+  const RAIN_PROFILE = { slug: 'rain', name: 'Rain', role: 'Director', avatar: '', bio: 'Runs Artache. Has studied every studio worth studying and kept the lessons. Signs off every release himself. Does not give interviews.', links: [] };
   const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
   const avatarOf = p => {
