@@ -77,7 +77,7 @@ function route(p) {
   if (/^\/api\/auth\//.test(p)) return (r, d) => auth(r, d.auth);
   if (/^\/api\/(people|me|team)(\/|$)/.test(p)) return (r, d) => people(r, d);
   if (p === '/api/votes') return (r, d) => votes(r, d.votes);
-  if (/^\/api\/diary(\/|$)/.test(p)) return (r, d) => diary(r, { auth: d.auth, store: d.diary, readers: d.s('mist-diary-readers'), marks: d.s('mist-diary-marks') });
+  if (/^\/api\/diary(\/|$)/.test(p)) return (r, d) => diary(r, { auth: d.auth, store: d.diary, readers: d.s('mist-diary-readers'), marks: d.s('mist-diary-marks'), photos: d.s('mist-diary-photos') });
   if (/^\/api\/(content|media|lines|admin)(\/|$)/.test(p)) return (r, d) => content(r, d);
   return null;
 }

@@ -39,6 +39,15 @@
     const i = b.appendChild(el('img')); i.src = p.src + '-small.webp'; i.alt = ''; i.width = 150; i.height = 84;
     b.appendChild(el('span', 'sr', 'Open the picture: ' + p.name));
   };
+  // polaroids Mist glued on the page: the glue spot is the anchor, the photo hangs from it and covers whatever is under it
+  const polaroids = (page, list) => (list || []).forEach(p => {
+    const b = page.appendChild(el('button', 'polaroid')); b.type = 'button';
+    b.style.left = p.x + '%'; b.style.top = p.y + '%'; b.style.width = p.w + '%'; b.style.setProperty('--r', (p.r || 0) + 'deg');
+    const f = b.appendChild(el('span', 'shot')); const img = f.appendChild(el('img'));
+    img.src = p.src.startsWith('d1:') ? '/api/photo/' + p.src.slice(3) : p.src; img.alt = p.cap || 'A photo'; img.loading = 'lazy';
+    b.appendChild(el('span', 'cap', p.cap || ''));
+    b.appendChild(el('span', 'glue')).setAttribute('aria-hidden', 'true');
+  });
   const section = (sec, label) => { const s = el('section', 'page'); s.dataset.sec = sec; s.setAttribute('aria-label', label); return s; };
 
   const holder = document.getElementById('pages'), back = holder.querySelector('.page.back');
@@ -51,7 +60,7 @@
     const date = s.appendChild(el('p', 'date', longDate(d.date)));
     photo(s, d.pic);
     s.appendChild(el('h2', '', d.title || ''));
-    paras(s, d.text); ideas(s, d.ideas);
+    paras(s, d.text); ideas(s, d.ideas); polaroids(s, d.stuck);
     holder.insertBefore(s, back);
   });
   [['playing', 'Playing', book.playingIntro, book.playing, false], ['making', 'Making', book.makingIntro, book.making, true]].forEach(([sec, label, intro, list, shy]) => {
@@ -65,7 +74,7 @@
       s.appendChild(el('p', 'date', g.name || ''));
       if (!shy) photo(s, g.pic);
       s.appendChild(el('h2', '', g.title || ''));
-      paras(s, g.text); ideas(s, g.ideas);
+      paras(s, g.text); ideas(s, g.ideas); polaroids(s, g.stuck);
       const p = PICS[g.pic];
       if (shy && p) {
         const f = s.appendChild(el('div', 'flap'));
@@ -340,7 +349,7 @@
   holder.addEventListener('click', e => {
     const page = e.target.closest('.page');
     if (!inkOn || !page || page !== pages[cur] || page.classList.contains('cover') || page === inside || holder.dataset.dragged) return;
-    if (e.target.closest('button,a,input,form,dialog,.flap,.photo')) return;
+    if (zoomed || e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid')) return;
     const unit = units(page).find(([, u]) => u.contains(e.target));
     const pr = page.getBoundingClientRect();
     if (unit) {
@@ -358,13 +367,36 @@
   const _show = show; show = (i, u) => { disarm(); _show(i, u); };
   inkUp();
 
+  // a closer look: touch a polaroid and the view leans in on it; drag to look around; touch again (or Escape) to lean back
+  let zoomed = null, zx = 0, zy = 0, zk = 1, drag = null, moved = false;
+  const zset = () => { bookEl.style.transform = zoomed ? `translate(${zx}px, ${zy}px) scale(${zk})` : ''; };
+  function zoomIn(b) {
+    const br = bookEl.getBoundingClientRect(), r = b.getBoundingClientRect();
+    zk = Math.min(3.4, Math.max(1.8, Math.min(innerWidth, innerHeight) * 0.82 / Math.max(r.width, r.height)));
+    const cx = r.left + r.width / 2 - br.left, cy = r.top + r.height / 2 - br.top;
+    zx = innerWidth / 2 - br.left - zk * cx; zy = innerHeight / 2 - br.top - zk * cy;
+    zoomed = b; disarm(); document.body.classList.add('closer'); zset();
+  }
+  function zoomOut() { if (!zoomed) return; const b = zoomed; zoomed = null; document.body.classList.remove('closer'); zset(); b.focus({ preventScroll: true }); }
+  holder.addEventListener('click', e => {
+    const b = e.target.closest('.polaroid');
+    if (moved) { moved = false; return; }
+    if (zoomed) { e.stopPropagation(); zoomOut(); return; }
+    if (b) { e.stopPropagation(); zoomIn(b); }
+  }, true);
+  addEventListener('pointerdown', e => { if (zoomed) { drag = [e.clientX, e.clientY, zx, zy]; moved = false; } });
+  addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.hypot(dx, dy) > 6) { moved = true; document.body.classList.add('panning'); } zx = drag[2] + dx; zy = drag[3] + dy; zset(); });
+  addEventListener('pointerup', () => { drag = null; document.body.classList.remove('panning'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zoomOut(); });
+  addEventListener('resize', zoomOut);
+
   // page corners: touch the bottom corners to turn (the arrows stay for keyboards and screen readers only)
   const cNext = bookEl.appendChild(el('button', 'corner corner-next')); cNext.type = 'button'; cNext.setAttribute('aria-hidden', 'true'); cNext.tabIndex = -1;
   const cPrev = bookEl.appendChild(el('button', 'corner corner-prev')); cPrev.type = 'button'; cPrev.setAttribute('aria-hidden', 'true'); cPrev.tabIndex = -1;
   cNext.addEventListener('click', () => show(cur + 1)); cPrev.addEventListener('click', () => show(cur - 1));
   // mouse drag to turn, like a swipe
   let mx = null;
-  holder.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') mx = e.clientX; });
+  holder.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !zoomed) mx = e.clientX; });
   holder.addEventListener('pointerup', e => { if (mx === null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) > 90) { e.preventDefault(); show(cur + (dx < 0 ? 1 : -1)); holder.dataset.dragged = '1'; setTimeout(() => delete holder.dataset.dragged, 0); } });
   window.diary = { pages, show: i => show(i), get cur() { return cur; } };
   document.dispatchEvent(new CustomEvent('diary:ready'));

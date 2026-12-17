@@ -72,6 +72,10 @@
     const rb = el('button', { type: 'button' }, ['Links, names and marks', el('small', { textContent: 'Who can open the diary' })]);
     rb.setAttribute('aria-current', String(sel.list === 'people'));
     rb.addEventListener('click', () => { sel = { list: 'people', i: 0 }; draw(); });
+    const pb = el('button', { type: 'button' }, ['Polaroid collection', el('small', { textContent: 'Your photos, ready to glue' })]);
+    pb.setAttribute('aria-current', String(sel.list === 'photos'));
+    pb.addEventListener('click', () => { sel = { list: 'photos', i: 0 }; draw(); });
+    nav.append(el('div', {}, [el('h2', { textContent: 'Photos' }), el('ul', {}, [el('li', {}, [pb])])]));
     nav.append(el('div', {}, [el('h2', { textContent: 'Readers' }), el('ul', {}, [el('li', {}, [rb])])]));
   }
 
@@ -79,6 +83,7 @@
   function drawSheet() {
     const s = $('sheet'); s.textContent = '';
     if (sel.list === 'people') return drawPeople(s);
+    if (sel.list === 'photos') return drawCollection(s);
     const bind = (obj, key, input, conv = v => v) => { input.value = key === 'ideas' ? (obj.ideas || []).join('\n') : (obj[key] || ''); input.addEventListener('input', () => { obj[key] = conv(input.value); touch(); if (key !== 'text') drawNav(); }); return input; };
     if (['playingIntro', 'makingIntro', 'back'].includes(sel.list)) {
       const o = sel.list === 'back' ? book : book[sel.list];
@@ -97,6 +102,7 @@
     s.append(field('Title', '', bind(p, 'title', el('input', { className: 'title' }))));
     s.append(field('Words', 'Leave an empty line to start a new paragraph.', bind(p, 'text', el('textarea'))));
     s.append(field('My guesses', 'One per line. Readers can leave a little heart on each.', bind(p, 'ideas', el('textarea', { className: 'ideas' }), v => v.split('\n').map(t => t.trim()).filter(Boolean))));
+    s.append(gluePanel(p));
     const pics = el('div', { className: 'pics' });
     PICS.filter(([k, , dir]) => !dir || (sel.list === 'making' ? dir === 'ours' : dir === 'games')).forEach(([k, name, dir]) => {
       const b = el('button', { type: 'button' });
@@ -199,6 +205,103 @@
       box.append(el('div', { className: 'lrow' }, [el('b', { textContent: (m.type === 'underline' ? 'Underline' : 'Heart') + ' · ' + m.pen + ' · ' + who }),
         el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), el('div', { className: 'row' }, [rm])]));
     });
+  }
+
+  // Polaroids (Nero, 16 Dec 2026): screenshots become a collection of polaroids; Mist glues them on a page with a
+  // glue spot (the anchor), small (up to half the page). Readers lean in to look closer.
+  let collection = null;
+  const photoUrl = src => src.startsWith('d1:') ? '/api/diary/photos/' + src.slice(3) : 'https://mistsdiary.pages.dev/' + src;
+  async function loadCollection(force) {
+    if (collection && !force) return collection;
+    const [up, repo] = await Promise.all([api('photos').catch(() => ({ photos: [] })), fetch('/assets/diary-photos.json').then(r => r.ok ? r.json() : []).catch(() => [])]);
+    collection = [...(up.photos || []).map(x => ({ src: 'd1:' + x.id, at: x.at })), ...repo.map(x => ({ src: x.src, cap: x.cap || '' }))];
+    return collection;
+  }
+  // a photo shrunk in this browser to at most 1400 px, saved as webp
+  async function upload(file) {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let type = 'image/webp', url = c.toDataURL(type, .86);
+    if (!url.startsWith('data:image/webp')) { type = 'image/jpeg'; url = c.toDataURL(type, .86); }
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await api('photos/' + id, { method: 'PUT', body: JSON.stringify({ data: url.split(',')[1], type, w: c.width, h: c.height }) });
+    return id;
+  }
+  async function drawCollection(s) {
+    s.append(el('h2', { textContent: 'Polaroid collection', className: 'title' }),
+      el('p', { className: 'help', textContent: 'Add screenshots here. Then open a page and glue one on it.' }));
+    const add = el('input', { type: 'file', accept: 'image/*', multiple: true });
+    add.addEventListener('change', async () => {
+      for (const f of add.files) { status('Developing ' + f.name + '…'); try { await upload(f); } catch (e) { status('Not added: ' + e.message); } }
+      status('Added to the collection.'); await loadCollection(true); drawSheet();
+    });
+    s.append(field('Add photos', 'Screenshots work best. They are made smaller here before they go up.', add));
+    const grid = el('div', { className: 'shelf' }); s.append(grid);
+    const list = await loadCollection(true).catch(() => []);
+    if (sel.list !== 'photos') return;
+    if (!list.length) grid.append(el('p', { className: 'help', textContent: 'No photos yet.' }));
+    list.forEach(ph => {
+      const card = el('div', { className: 'pola' }, [el('img', { src: photoUrl(ph.src), alt: '' })]);
+      if (ph.src.startsWith('d1:')) {
+        const rm = el('button', { type: 'button', className: 'btn danger', textContent: 'Take out' });
+        rm.addEventListener('click', async () => {
+          if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Click again'; return; }
+          try { await api('photos/' + ph.src.slice(3), { method: 'DELETE' }); await loadCollection(true); drawSheet(); } catch (e) { status(e.message); }
+        });
+        card.append(rm);
+      }
+      grid.append(card);
+    });
+  }
+  // on a page: the photos glued there, and a small copy of the page to choose where the glue goes
+  function gluePanel(p) {
+    p.stuck = p.stuck || [];
+    const box = el('div', { className: 'glue-panel' }, [el('b', { textContent: 'Polaroids on this page' }),
+      el('span', { className: 'help', textContent: ' Pick one, then click the page where the glue goes.' })]);
+    const mini = el('div', { className: 'mini' }), tools = el('div', { className: 'row' });
+    let pick = null;
+    const redraw = () => {
+      mini.textContent = '';
+      mini.append(el('div', { className: 'mini-text', textContent: (p.title || '') + '\n' + (p.text || '').slice(0, 400) }));
+      p.stuck.forEach((x, i) => {
+        const d = el('button', { type: 'button', className: 'mini-pola', title: 'Selected photo' }, [el('img', { src: photoUrl(x.src), alt: '' }), el('i')]);
+        Object.assign(d.style, { left: x.x + '%', top: x.y + '%', width: x.w + '%' }); d.style.setProperty('--r', x.r + 'deg');
+        d.setAttribute('aria-pressed', String(pick === i));
+        d.addEventListener('click', e => { e.stopPropagation(); pick = i; redraw(); });
+        mini.append(d);
+      });
+      tools.textContent = '';
+      if (pick !== null && p.stuck[pick]) {
+        const x = p.stuck[pick];
+        const size = el('input', { type: 'range', min: 18, max: 50, value: x.w });
+        size.addEventListener('input', () => { x.w = +size.value; touch(); redraw(); });
+        const cap = el('input', { value: x.cap || '', maxLength: 60, placeholder: 'Written under it (optional)' });
+        cap.addEventListener('input', () => { x.cap = cap.value; touch(); });
+        const un = el('button', { type: 'button', className: 'btn danger', textContent: 'Unglue' });
+        un.addEventListener('click', () => { p.stuck.splice(pick, 1); pick = null; touch(); redraw(); });
+        tools.append(field('Size', 'Small to half the page', size), field('Under the photo', '', cap), un);
+      }
+    };
+    mini.addEventListener('click', e => {
+      if (pick === null) return;
+      const r = mini.getBoundingClientRect(), x = p.stuck[pick];
+      x.x = +(((e.clientX - r.left) / r.width) * 100).toFixed(1); x.y = +(((e.clientY - r.top) / r.height) * 100).toFixed(1);
+      touch(); redraw();
+    });
+    const shelf = el('div', { className: 'shelf small' });
+    loadCollection().then(list => list.forEach(ph => {
+      const b = el('button', { type: 'button', className: 'pola' }, [el('img', { src: photoUrl(ph.src), alt: '' })]);
+      b.addEventListener('click', () => {
+        if (p.stuck.length >= 6) return status('Six photos on one page is the most.');
+        p.stuck.push({ src: ph.src, x: 50, y: 55, w: 34, r: +((Math.random() * 10) - 5).toFixed(1), cap: ph.cap || '' });
+        pick = p.stuck.length - 1; touch(); redraw();
+      });
+      shelf.append(b);
+    })).catch(() => {});
+    redraw();
+    box.append(shelf, mini, tools);
+    return box;
   }
   // the diary is closed without a link, so "Open the diary" uses the newest open one
   $('open').addEventListener('click', async e => {

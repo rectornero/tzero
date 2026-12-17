@@ -368,3 +368,19 @@ dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 @media (prefers-reduced-motion:reduce){.gift,.gift.fly,.gift.lift{animation:none}.signed li.just{clip-path:none}}
 
 .hand{z-index:45}
+
+/* polaroids glued on the page: white frame, deeper at the bottom; a glossy glue spot at the top is what holds it */
+.polaroid{position:absolute;z-index:6;margin:0;padding:0;border:0;background:none;cursor:zoom-in;transform:translate(-50%,-12px) rotate(var(--r,0deg));transform-origin:50% 12px;
+  filter:drop-shadow(0 6px 6px rgba(56,50,90,.22)) drop-shadow(0 1px 1px rgba(56,50,90,.2))}
+.polaroid .shot{display:block;padding:6% 6% 0;background:#fdfcf8;border-radius:2px}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e9e7ef;filter:saturate(.92) contrast(.97)}
+.polaroid .cap{display:block;min-height:1.6em;padding:4% 6% 7%;background:#fdfcf8;border-radius:0 0 2px 2px;font:400 15px/1.3 var(--hand);color:#4c4b6d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.polaroid .glue{position:absolute;left:50%;top:4px;width:18px;height:14px;margin-left:-9px;border-radius:50% 46% 52% 48%;
+  background:radial-gradient(60% 50% at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),rgba(236,232,214,.55);box-shadow:inset 0 -1px 2px rgba(120,110,80,.25)}
+.polaroid:focus-visible{outline:3px solid var(--coral-ink,#bf4a42);outline-offset:4px}
+.book{transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-origin:0 0}
+body.closer{overflow:hidden;touch-action:none}
+body.closer .book{cursor:grab}
+body.closer .polaroid{cursor:zoom-out}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
+body.panning .book{transition:none}

@@ -6,8 +6,14 @@ import { json, who, sameSite } from '../netlify/lib/admin.mjs';
 
 const str = (v, max) => typeof v === 'string' ? v.replace(/\r/g, '').trim().slice(0, max) : '';
 const PIC = /^[a-z0-9-]{0,40}$/;
+// Polaroids Mist glued on a page (Nero, 16 Dec 2026): a photo from the collection, glued at x/y (% of the page, the glue spot),
+// w = width in % of the page (small, up to half), r = tilt in degrees. src: "d1:<id>" (uploaded) or "img/photos/<file>" (in the repo).
+const SRC = /^(d1:[a-z0-9]{6,24}|img\/photos\/[a-z0-9-]{1,60}\.(webp|jpg|png))$/;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
+const stuck = l => (Array.isArray(l) ? l : []).filter(x => x && SRC.test(x.src)).slice(0, 6)
+  .map(x => ({ src: x.src, x: +clamp(x.x, 0, 100).toFixed(1), y: +clamp(x.y, 0, 100).toFixed(1), w: +clamp(x.w || 34, 18, 50).toFixed(1), r: +clamp(x.r, -9, 9).toFixed(1), cap: str(x.cap, 60) }));
 const page = (p, withDate) => {
-  const o = { title: str(p && p.title, 140), text: str(p && p.text, 8000), ideas: (Array.isArray(p && p.ideas) ? p.ideas : []).map(i => str(i, 240)).filter(Boolean).slice(0, 8), pic: PIC.test(p && p.pic || '') ? (p.pic || '') : '' };
+  const o = { stuck: stuck(p && p.stuck), title: str(p && p.title, 140), text: str(p && p.text, 8000), ideas: (Array.isArray(p && p.ideas) ? p.ideas : []).map(i => str(i, 240)).filter(Boolean).slice(0, 8), pic: PIC.test(p && p.pic || '') ? (p.pic || '') : '' };
   if (withDate) o.date = /^\d{4}-\d{2}-\d{2}$/.test(p && p.date) ? p.date : '';
   else o.name = str(p && p.name, 80);
   return o;
@@ -30,8 +36,9 @@ export function clean(b) {
 //   POST /api/diary/readers/<uid> { ok } -> approve (true) or hide (false) a written name
 //   DELETE /api/diary/marks/<id>         -> removes a mark
 const DAY = 86400000;
-async function people(req, { store, readers, marks }) {
+async function people(req, { store, readers, marks, photos }) {
   const url = new URL(req.url), [, , , area, id] = url.pathname.split('/');
+  if (area === 'photos') return photoRoute(req, photos, id);
   if (area === 'people' && req.method === 'GET') {
     const [links, rs, ms] = await Promise.all([store.get('links', { type: 'json' }), readers.list({ prefix: 'r/' }), marks.list()]);
     const rows = async (st, list) => Promise.all(list.blobs.slice(-500).map(async b => ({ key: b.key, ...(await st.get(b.key, { type: 'json' })) })));
@@ -65,10 +72,41 @@ async function people(req, { store, readers, marks }) {
   return json({ error: 'not found' }, 404);
 }
 
-export async function diary(req, { auth, store, readers, marks }) {
+// The polaroid collection: photos Mist uploads in the editor (resized there to 1400 px webp).
+//   GET /api/diary/photos -> { photos: [{ id, w, h, at }] }   GET /api/diary/photos/<id> -> the picture
+//   PUT /api/diary/photos/<id> { data (base64), type, w, h }  DELETE /api/diary/photos/<id> -> out of the collection (kept)
+async function photoRoute(req, photos, id) {
+  const okId = /^[a-z0-9]{6,24}$/.test(id || '');
+  if (req.method === 'GET' && !id) {
+    const { blobs } = await photos.list({ prefix: 'm/' });
+    const list = (await Promise.all(blobs.map(async b => ({ id: b.key.slice(2), ...(await photos.get(b.key, { type: 'json' })) })))).filter(x => !x.hidden);
+    return json({ photos: list.sort((a, b) => b.at - a.at) });
+  }
+  if (!okId) return json({ error: 'not found' }, 404);
+  if (req.method === 'GET') {
+    const d = await photos.get('d/' + id, { type: 'json' }); if (!d) return json({ error: 'not found' }, 404);
+    return new Response(Uint8Array.from(atob(d.data), c => c.charCodeAt(0)), { headers: { 'Content-Type': d.type, 'Cache-Control': 'private, max-age=86400' } });
+  }
+  if (!sameSite(req)) return json({ error: 'origin' }, 403);
+  if (req.method === 'PUT') {
+    let b; try { b = await req.json() } catch (e) { return json({ error: 'bad json' }, 400) }
+    if (!b || typeof b.data !== 'string' || !/^image\/(webp|jpeg|png)$/.test(b.type) || b.data.length > 1400000) return json({ error: 'picture too big or not a picture' }, 400);
+    await photos.setJSON('d/' + id, { data: b.data, type: b.type });
+    await photos.setJSON('m/' + id, { w: clamp(b.w, 1, 4000), h: clamp(b.h, 1, 4000), at: Date.now() });
+    return json({ ok: true, id });
+  }
+  if (req.method === 'DELETE') {
+    const m = await photos.get('m/' + id, { type: 'json' }); if (!m) return json({ error: 'not found' }, 404);
+    await photos.setJSON('m/' + id, { ...m, hidden: true });
+    return json({ ok: true });
+  }
+  return json({ error: 'method' }, 405);
+}
+
+export async function diary(req, { auth, store, readers, marks, photos }) {
   const me = await who(req, auth);
   if (!me || me.role !== 'owner') return json({ error: 'signed out' }, 401);
-  if (new URL(req.url).pathname !== '/api/diary') return people(req, { store, readers, marks });
+  if (new URL(req.url).pathname !== '/api/diary') return people(req, { store, readers, marks, photos });
   if (req.method === 'GET') {
     const r = await store.getWithMetadata('book', { type: 'json' });
     return json({ book: r ? r.data : null, savedAt: r ? r.metadata.savedAt || null : null });
