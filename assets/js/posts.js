@@ -87,6 +87,12 @@
     : kind === 'worlds' ? (window.TZW ? TZW.ready.then(reg => { // a renamed world keeps its key in the code and lives at its home address (DeadenD -> LimOut: Lost Memories, 12 Dec 2026)
         if (!reg[slug]) slug = Object.keys(reg).find(k => reg[k].home === '/posts/worlds/' + slug) || slug; return reg }).then(reg => reg[slug] && !reg[slug].hidden ? { label: reg[slug].name, world: reg[slug] } : null) : Promise.resolve(null))
     : Promise.resolve(null);
+  // Article counts on the tabs (underline + counts, Nero 17 Dec 2026)
+  document.querySelectorAll('.shelf-tabs a').forEach(a => {
+    const h = a.getAttribute('href'), k = (/\/posts\/categories\/([^/]+)$/.exec(h) || [])[1];
+    const q = !k ? Promise.resolve({}) : k === 'games' ? Promise.resolve({ games: true }) : WIX.categoryBySlug(k).then(c => c ? { category: c.id } : null);
+    q.then(f => f && WIX.list({ ...f, limit: 0 })).then(r => { if (r && r.total) { const s = document.createElement('sup'); s.textContent = r.total; a.append(s) } }).catch(() => {});
+  });
   find.then(found => {
     if (kind && !found) throw new Error('missing');
     if (found && found.games) { filter = { games: true }; show('Games', 'Section', BLURBS.games, '/posts/categories/games') }
