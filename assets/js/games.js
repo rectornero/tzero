@@ -682,25 +682,26 @@
 
   // Nero's videos on this game that have no article yet, and its playlist (games.json "yt", from his channel; 7 Dec 2026).
   // Same card shape as the articles; the thumbnail is the video's own (his channel, Licensing LIC-052).
-  function videos(r) {
+  function videos(r, vs) {
     const s = el('section', 'gm-sec gm-yt'); s.id = 'channel';
-    const vs = r.yt.videos || [];
-    s.append(el('h2', '', 'On the channel '), el('p', 'gm-hint', vs.length ? 'Nero\'s videos on ' + r.name + ' that have no article here yet. They open on YouTube.' : 'Nero\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
+    s.append(el('h2', '', 'On the channel '), el('p', 'gm-hint', vs.length ? 'Nero\'s videos on ' + r.name + ', newest first. They open on YouTube.' : 'Nero\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
     if (vs.length) s.firstChild.append(el('small', '', String(vs.length)));
     if (vs.length) {
-      const ul = el('ul', 'gm-arts');
-      vs.forEach(v => {
+      // six on show, the rest one tap away (a long room was a wall of thumbnails)
+      const ul = el('ul', 'gm-arts'), more = el('ul', 'gm-arts');
+      vs.forEach((v, i) => {
         const li = el('li'), c = a('https://www.youtube.com/watch?v=' + encodeURIComponent(v.id), 'gm-art-card'); c.target = '_blank'; c.rel = 'noopener';
         const fig = el('figure', 'gm-ban'), img = el('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
         img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg'; img.onerror = () => img.remove();
         fig.append(img, el('span', 'gm-kind', '▶ Video'));
         const body = el('div', 'gm-art-body'); body.append(el('h3', '', v.t), el('small', '', 'YouTube ↗' + (v.d ? ' · ' + month(v.d) : v.ago ? ' · ' + v.ago : '')));
         body.append(el('span', 'sr-only', '(opens in a new tab)')); // named by its visible words (title, ▶ Video, YouTube)
-        c.append(fig, body); li.append(c); ul.append(li);
+        c.append(fig, body); li.append(c); (i < 6 ? ul : more).append(li);
       });
       s.append(ul);
+      if (more.children.length) { const d = el('details', 'gm-more-vids'); const sm = el('summary', 'gm-yt-btn', 'Show ' + more.children.length + ' more videos'); d.append(sm, more); s.append(d) }
     }
-    if (r.yt.list) { const p = el('p', 'gm-yt-list'); const l = a('https://www.youtube.com/playlist?list=' + encodeURIComponent(r.yt.list.id), 'gm-yt-btn', 'The whole ' + r.name + ' playlist ↗'); l.target = '_blank'; l.rel = 'noopener'; p.append(l); s.append(p) }
+    if (r.yt && r.yt.list) { const p = el('p', 'gm-yt-list'); const l = a('https://www.youtube.com/playlist?list=' + encodeURIComponent(r.yt.list.id), 'gm-yt-btn', 'The whole ' + r.name + ' playlist ↗'); l.target = '_blank'; l.rel = 'noopener'; p.append(l); s.append(p) }
     return s;
   }
 
@@ -730,7 +731,15 @@
     document.title = pageTitle(r.name);
     window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
     const gmTop = document.querySelector('.gm-intro'); if (gmTop) gmTop.hidden = true;
-    const posts = r.posts.map(post);
+    // Videos first, then only the articles that are not a video's written twin (Nero, 17 Dec 2026): an article whose
+    // picture is its YouTube thumbnail joins the video list and leaves the article lists
+    const vidId = p => (/ytimg\.com\/vi\/([^/]+)\//.exec(p.i || '') || [])[1];
+    const allPosts = r.posts.map(post), posts = allPosts.filter(p => !vidId(p));
+    const agoDays = t => { const m = /(\d+)\s*(d|wk|mo|yr)/.exec(t || ''); return m ? +m[1] * { d: 1, wk: 7, mo: 30, yr: 365 }[m[2]] : 9999 };
+    const VIDS = [];
+    ((r.yt && r.yt.videos) || []).forEach(v => VIDS.push({ id: v.id, t: v.t, ago: v.ago, at: Date.now() - agoDays(v.ago) * 864e5 }));
+    allPosts.forEach(p => { const id = vidId(p); if (id && !VIDS.some(v => v.id === id)) VIDS.push({ id, t: p.t, d: p.d, at: Date.parse(p.d) || 0 }) });
+    VIDS.sort((a, b) => b.at - a.at);
     const g = G.genres.find(x => x.key === r.genre);
     const wrap = el('div', 'gm-room' + (r.ours ? ' ours' : '')); wrap.style.setProperty('--acc', r.accent || 'var(--red)');
     if (g && g.color) wrap.style.setProperty('--gc', g.color);
@@ -746,8 +755,8 @@
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
     if (r.maker) info.append(el('p', 'gm-maker', r.maker));
-    const nv = (r.yt && r.yt.videos.length) || 0;
-    const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
+    const nv = VIDS.length;
+    const st = el('p', 'gm-stats'); st.append(...(posts.length ? [el('span', '', plural(posts.length, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     if (r.take) info.append(el('p', 'gm-take big', r.take));
     // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
     if (r.cover) { head.classList.add('gm-covered'); head.style.setProperty('--cover', 'url("' + r.cover + '")'); if (r.blurb) info.append(el('p', 'gm-take big', r.blurb)) }
@@ -772,10 +781,11 @@
       side.append(scoreStrip(r, C.games[r.key]));
       wrap.append(side);
     }
+    if (VIDS.length || (r.yt && r.yt.list)) wrap.append(videos(r, VIDS));
     if (!posts.length) {
       if (r.ours) wrap.append(el('p', 'post-status', 'No articles about this one yet. The first is on its way.'));
       // a room with Nero's videos or mentions leads with them, no empty-room card (Nero, 17 Dec 2026: wasted space)
-      else if (!((r.yt && r.yt.videos.length) || (r.rel && r.rel.length))) {
+      else if (!(VIDS.length || (r.rel && r.rel.length))) {
         // an empty room says what it does hold (7 Dec 2026: it used to say "No articles yet" twice over an empty band)
         const e = el('section', 'gm-empty'), what = [];
         if (r.yt && r.yt.videos.length) what.push('Nero\'s ' + (r.yt.videos.length === 1 ? 'video' : 'videos') + ' on it');
@@ -811,7 +821,6 @@
     }
     // the screenshots on the article cards are the publisher's: credited once, here (Licensing, LIC-047)
     if (posts.length && r.shots && r.shots.credit) { const c = el('p', 'gm-shot-credit', 'Card pictures: '); const l = a(r.shots.href || '#', '', r.shots.credit); l.target = '_blank'; l.rel = 'noopener'; c.append(l); wrap.append(c) }
-    if (r.yt && (r.yt.videos.length || r.yt.list)) wrap.append(videos(r));
     if (r.rel && r.rel.length) {
       const s = el('section', 'gm-sec gm-rel'); s.id = 'related';
       s.append(el('h2', '', 'Also in the journal '), el('p', 'gm-hint', 'Articles filed elsewhere where ' + r.name + ' comes up.'));
