@@ -29,7 +29,7 @@ export const CREW = {
   ache: {
     label: 'Ache', edit: 'shared', show: true,
     where: 'The crew on /studio. Shared: you and Claude both edit it',
-    card: { name: 'Ache', pronouns: '', role: 'Self-appointed boss', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '', alt: '' },
+    card: { name: 'Ache', pronouns: '', role: 'Self-appointed boss', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '/assets/img/people/ache-400.webp', alt: 'Ache, drawn as a red four-pointed star with one cheeky eye and a red thread (portrait made with AI)' },
   },
   claude: {
     label: 'Claude', edit: 'shared', show: false,
