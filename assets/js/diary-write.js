@@ -269,9 +269,9 @@
     drawGlued();
   });
 
-  // ---- stickers (Nero, 17 Dec 2026): Mist's own set, listed in mistsdiary.pages.dev/img/stickers/stickers.json ----
+  // ---- stickers (Nero, 17 Dec 2026): Mist's own set, listed in /assets/diary-stickers.json, pictures in diary/img/stickers ----
   let stickers = [];
-  fetch('https://mistsdiary.pages.dev/img/stickers/stickers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(l => {
+  fetch('/assets/diary-stickers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(l => {
     stickers = (Array.isArray(l) ? l : []).filter(x => /^[a-z0-9-]{1,60}\.(webp|png)$/.test(x.file || ''));
     $('stk-btn').hidden = !stickers.length;
     const box = $('picks'); box.textContent = '';
