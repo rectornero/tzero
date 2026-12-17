@@ -732,3 +732,8 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-roomhead .gm-info h1{margin:6px 0 2px}
 @media (max-width:640px){.gm-roomhead{gap:12px;padding:12px}.gm-roomhead h1{font-size:30px}}
 .gm-artbox{min-width:0}
+.gm-strip-foot{flex:1 1 100%;margin:2px 0 0;text-align:center;font-size:13px}
+.gm-strip-foot a{color:#6b7a94}
+.gm-yt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gm-yt-head h2{margin:0}
+.gm-sub-sm{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#d7182a;color:#fff;font-weight:600;text-decoration:none}

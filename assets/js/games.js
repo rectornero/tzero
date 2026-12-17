@@ -341,8 +341,8 @@
     const box = el('div', 'gm-meter cp-panel gm-strip'); box.id = 'meter';
     if (r.key === 'starchasers') { box.classList.add('cp-launch'); launchChecks(box); return box }
     box.append(three(r, cg, true));
-    const f = el('p', 'gm-mfoot'); f.append(a('/compass', '', 'How we measure →')); box.append(f);
-    const yt = ytLine(r); if (yt) box.append(yt);
+    // one small grey link (Nero, 17 Dec 2026: the links took too much space; Subscribe moved to the videos)
+    const f = el('p', 'gm-strip-foot'); f.append(a('/compass', '', 'How we measure')); box.append(f);
     return box;
   }
   // Takes (Nero, 17 Dec 2026): one line each from Nero (his own note), Rain (only the Compass numbers), Mist and Claude
@@ -716,8 +716,9 @@
   // Same card shape as the articles; the thumbnail is the video's own (his channel, Licensing LIC-052).
   function videos(r, vs) {
     const s = el('section', 'gm-sec gm-yt'); s.id = 'channel';
-    s.append(el('h2', '', 'On the channel '), el('p', 'gm-hint', vs.length ? 'Nero\'s videos on ' + r.name + ', newest first. They open on YouTube.' : 'Nero\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
-    if (vs.length) s.firstChild.append(el('small', '', String(vs.length)));
+    const sb = blank(a(SUB, 'gm-sub gm-sub-sm', 'Subscribe')); sb.append(el('span', 'sr-only', ' on YouTube (opens in a new tab)'));
+    const h2 = el('h2', '', 'On the channel '), hd = el('div', 'gm-yt-head'); hd.append(h2, sb); s.append(hd, el('p', 'gm-hint', vs.length ? 'Nero\'s videos on ' + r.name + ', newest first. They open on YouTube.' : 'Nero\'s videos on ' + r.name + ' are in its playlist on YouTube.'));
+    if (vs.length) h2.append(el('small', '', String(vs.length)));
     if (vs.length) {
       // six on show, the rest one tap away (a long room was a wall of thumbnails)
       const ul = el('ul', 'gm-arts'), more = el('ul', 'gm-arts');
