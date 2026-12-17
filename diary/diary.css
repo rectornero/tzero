@@ -462,3 +462,60 @@ body.panning .book{transition:none}
 /* room for Mist's note under the page */
 .book{padding-bottom:172px}.corner-next,.corner-prev{bottom:162px}.rings{bottom:180px}
 @media (max-width:640px){.book{padding-bottom:196px}.corner-next,.corner-prev{bottom:188px}.rings{bottom:204px}.pen-note{right:132px}}
+
+/* PC fixes (Nero, 17 Dec 2026 evening): turning pages pass UNDER Mist's note and the pencils, never over them;
+   each tool's mark sits right at its pencil's tip, however worn the pencil is */
+.pen-note{z-index:30}.pencils{z-index:31}
+.pen .what{left:calc(120px * (1 - var(--wear,1)) - 20px)}
+@media (max-width:640px){.pen .what{left:calc(92px * (1 - var(--wear,1)) - 18px)}}
+.pen[aria-pressed=true]{transform:translateX(-10px) rotate(-4deg)}
+.pen-note .tired{display:none;margin-top:4px;color:var(--coral-ink);opacity:1}
+.pen-note.is-tired .tired{display:block}
+
+/* glued flat (Nero, 17 Dec 2026: "if you glue something very well, it sticks to the page"; no glue drips, she is exact):
+   no shadow, no glue spot; a polaroid keeps only a hairline edge. Stickers have no frame. Drawings sit on the paper. */
+.polaroid{filter:none;transform:translate(-50%,0) rotate(var(--r,0deg));transform-origin:50% 50%}
+.polaroid .shot,.polaroid .cap{box-shadow:none}
+.polaroid:not(.sticker){outline:1px solid rgba(76,75,109,.12);outline-offset:0}
+.polaroid .glue{display:none}
+.polaroid.sticker{cursor:default;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.polaroid.sticker img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:none;filter:none}
+.drawn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+.drawn path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* a free line after each title (Nero, 17 Dec 2026, on trial) */
+.book .page:not(.cover) h2{margin-bottom:var(--lh)}
+/* what the tool in hand will do (Nero: "it feels like you don't have any way to tell what you're doing"): the other
+   tools rest further back, and on a computer a faint mark of the tool follows the pointer over the page */
+.pen[aria-pressed=false]{opacity:.55}
+.ghost{position:absolute;z-index:44;pointer-events:none;font:400 30px/1 var(--hand);opacity:0;transform:translate(-50%,-60%);transition:opacity .15s}
+.ghost.on{opacity:.35}
+.book[data-pen=coral] .ghost{color:#f0706a}.book[data-pen=yellow] .ghost{color:#d9a234}.book[data-pen=ink] .ghost{color:#3f3d66;font-size:22px}
+
+/* Mist's thoughts: a tiny cloud of her handwriting */
+.thought{position:absolute;z-index:60;margin:0;padding:8px 14px 9px;border-radius:18px 18px 18px 6px;background:#fffdf6;color:var(--ink);
+  font:400 17px/1.25 var(--hand);box-shadow:0 8px 18px -10px rgba(56,50,90,.55),0 0 0 1px rgba(171,171,207,.45);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.thought.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.thought{transition:none}}
+/* the ♥ ★ Aa beside the pencils are gone (Nero, 17 Dec 2026: "that must go"): the lifted pencil, the pointer and Mist's thoughts say it */
+.pen .what{display:none}
+.pen-note.is-tired .tired{display:none!important}
+
+/* the wheel (Nero, 17 Dec 2026): three round tokens fan out around the tap */
+.wheel{position:absolute;z-index:58;width:0;height:0}
+.wheel[hidden]{display:none}
+.wheel button{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  font:400 26px/1 var(--hand);background:#fffdf6;box-shadow:0 8px 16px -8px rgba(56,50,90,.6),0 0 0 1.5px rgba(171,171,207,.55);transition:transform .22s cubic-bezier(.3,1.4,.5,1),opacity .2s;opacity:0}
+.wheel .w-coral{color:#f0706a}.wheel .w-yellow{color:#d9a234}.wheel .w-ink{color:#3f3d66;font-size:21px}
+.wheel.on button{opacity:1}
+.wheel.on .w-coral{transform:translate(-58px,-34px)}.wheel.on .w-yellow{transform:translate(0,-66px)}.wheel.on .w-ink{transform:translate(58px,-34px)}
+.wheel button:hover,.wheel button:focus-visible{box-shadow:0 8px 16px -8px rgba(56,50,90,.6),0 0 0 3px currentColor}
+@media (prefers-reduced-motion:reduce){.wheel button{transition:none}}
+/* the pencils no longer shrink as a whole: their tips do */
+.pen svg{transform:none!important}
+/* the name after written words sits after them on the same line, never over them */
+.mark-words .who,.mark-words .who-wait{position:static;left:auto;top:auto;margin-left:2px}
+/* Mist's note under the tools is gone (Nero, 17 Dec 2026: "the note must go"); the wheel and her thoughts explain */
+.pen-note{display:none!important}
+.book{padding-bottom:64px}.corner-next,.corner-prev{bottom:56px}.rings{bottom:104px}
+@media (max-width:640px){.book{padding-bottom:92px}.corner-next,.corner-prev{bottom:84px}.rings{bottom:104px}}
