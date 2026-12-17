@@ -398,7 +398,7 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   ok('profiles need sign-in', (await call(site, 'GET', '/api/settings/crew')).status === 401);
   ok('an admin does not see profiles', (await call(site, 'GET', '/api/settings/crew', undefined, helper)).status === 404);
   r = await call(site, 'GET', '/api/settings/crew', undefined, NERO);
-  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,claude,rain,ache');
+  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,claude,rain,mist,ache');
   r = await call(site, 'GET', '/api/settings/crew', undefined, KEY);
   ok('Claude sees only the shared ones', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'claude,ache');
   ok('Claude may not edit an owner profile', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'X' }, KEY)).status === 404);
