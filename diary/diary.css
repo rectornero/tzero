@@ -94,7 +94,9 @@ button{font:inherit;color:inherit}
 
 
 /* a game, almost hidden: a little photo taped into the corner */
-.photo{position:absolute;right:22px;top:22px;width:150px;padding:5px;border:0;border-radius:18px;cursor:pointer;background:#fff;
+.pbox{position:absolute;right:22px;top:22px;width:150px;z-index:2}
+.pcredit{display:block;margin-top:9px;font:12px/1.3 var(--sans);color:var(--soft);text-align:right;text-decoration:underline;text-underline-offset:2px}
+.photo{position:relative;display:block;width:100%;padding:5px;border:0;border-radius:18px;cursor:pointer;background:#fff;
   box-shadow:0 10px 22px -10px rgba(76,75,109,.6);transform:rotate(4deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border-radius:13px;background:var(--peri-soft)}
 .photo:hover,.photo:focus-visible{transform:rotate(0) scale(1.07)}
@@ -128,7 +130,7 @@ dialog{border:0;padding:0;border-radius:28px;background:var(--paper);color:var(-
 dialog::backdrop{background:rgba(76,75,109,.45);backdrop-filter:blur(3px)}
 .peek{max-width:min(720px,calc(100vw - 32px))}
 .peek figure{margin:0}.peek img{display:block;width:100%;height:auto}
-.peek figcaption{padding:14px 20px 4px;font-size:16px}.peek figcaption span{color:var(--soft);font-size:14px}
+.peek figcaption{padding:14px 20px 4px;font-size:16px}.peek figcaption a{color:var(--soft);font-size:14px}
 dialog form{padding:6px 16px 16px;text-align:right}
 .close{font:600 15px var(--sans);color:#fff;background:var(--ink);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;min-height:44px}
 .cal{width:min(380px,calc(100vw - 32px));padding-top:18px}
@@ -154,7 +156,9 @@ dialog form{padding:6px 16px 16px;text-align:right}
   .marks button{writing-mode:horizontal-tb;transform:translateY(8px);border-radius:16px 16px 0 0;padding:8px 14px 16px}
   .marks button:hover,.marks button[aria-current=true]{transform:translateY(0)}
   .page{min-height:520px;padding:26px 18px 26px 30px;border-radius:6px 22px 22px 6px;background-image:linear-gradient(90deg,transparent 16px,rgba(240,112,106,.22) 16px 17.5px,transparent 17.5px)}
-  .photo{position:relative;right:auto;top:auto;display:block;width:150px;margin:2px 0 14px;transform:rotate(-2deg)}
+  .pbox{position:relative;right:auto;top:auto;width:150px;margin:0;height:calc(var(--lh) * 6)}
+  .pcredit{text-align:left}
+  .photo{transform:rotate(-2deg)}
   .page:has(.photo) h2,.page:has(.photo) .date{padding-right:0}
   .hint{position:static;margin-top:14px!important}
   .cover-t{font-size:24px;padding:12px 22px 14px;margin-right:30px!important}
@@ -265,7 +269,7 @@ dialog form{padding:6px 16px 16px;text-align:right}
 dialog.peek{background:#fff;padding:12px 12px 14px;border-radius:8px;transform:rotate(-1.5deg);box-shadow:0 40px 80px -30px rgba(40,30,60,.7)}
 dialog.peek img{border-radius:4px}
 dialog.peek figcaption{padding:10px 6px 0;font:500 22px/1.2 "Caveat",cursive;color:#5a5876}
-dialog.peek figcaption span{font:13px var(--sans)}
+dialog.peek figcaption a{font:13px var(--sans);color:var(--soft)}
 dialog.peek form{padding:0}
 dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 @media (max-width:640px){.book{padding-top:54px}}
@@ -317,14 +321,14 @@ dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 
 /* Mist writes neatly, on the rules: every line of her text sits on a ruled line (30 px apart).
    --rule-y moves the rules to meet the handwriting's baseline. */
-:root{--lh:30px;--rule-y:-6px;--hand:"Patrick Hand","Caveat",cursive}
-.book .page:not(.cover){padding-top:60px;padding-bottom:60px;font:21px/var(--lh) var(--hand);
+:root{--lh:30px;--rule-y:-6px;--h2lh:40px;--hand:"Patrick Hand","Caveat",cursive}
+.book .page:not(.cover){padding-top:calc(var(--lh) * 2);padding-bottom:calc(var(--lh) * 2);font:21px/var(--lh) var(--hand);
   background-image:linear-gradient(90deg,rgba(76,75,109,.10),transparent 26px),
     linear-gradient(90deg,transparent 30px,rgba(240,112,106,.45) 30px 31.5px,transparent 31.5px 34px,rgba(240,112,106,.25) 34px 35px,transparent 35px),
-    repeating-linear-gradient(180deg,transparent 0 29px,rgba(110,130,190,.22) 29px 30px),
+    repeating-linear-gradient(180deg,transparent 0 calc(var(--lh) - 1px),rgba(110,130,190,.22) calc(var(--lh) - 1px) var(--lh)),
     var(--grain);
-  background-position:0 0,0 0,0 calc(var(--rule-y) + 30px),0 0;background-repeat:no-repeat,no-repeat,repeat-y,repeat;background-size:100% 100%,100% 100%,100% 30px,180px 180px}
-.book .page:not(.cover) h2{margin:0;padding-top:20px;font:400 34px/40px var(--hand);font-variation-settings:normal;letter-spacing:.01em}
+  background-position:0 0,0 0,0 calc(var(--rule-y) + var(--lh)),0 0;background-repeat:no-repeat,no-repeat,repeat-y,repeat;background-size:100% 100%,100% 100%,100% var(--lh),180px 180px}
+.book .page:not(.cover) h2{margin:0;padding-top:calc(var(--lh) * 2 - var(--h2lh));font:400 34px/var(--h2lh) var(--hand);font-variation-settings:normal;letter-spacing:.01em}
 .book .page:not(.cover) p{margin:0 0 var(--lh);line-height:var(--lh)}
 .book .page:not(.cover) .date{margin:0;font:400 20px/var(--lh) var(--hand);letter-spacing:.02em}
 .book .page:not(.cover) .ideas-k{margin:0!important;font:400 19px/var(--lh) var(--hand);color:var(--soft)}
@@ -335,14 +339,15 @@ dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 .book .guesses li>span,.book .guesses li>span.scr-guess{padding:7px 18px!important;margin:-7px 0!important;font-size:20px;line-height:var(--lh)}
 .book .guesses li + li{margin-top:var(--lh)}
 .book .flap{margin-top:0}
-.book .divider{justify-content:flex-start;padding-top:150px}
-.book .divider h2{font-size:42px!important;line-height:40px!important;padding-top:20px}
+.book .divider{justify-content:flex-start;padding-top:calc(var(--lh) * 5)}
+.book .divider h2{font-size:42px!important}
 .signed{font-family:var(--hand)!important;line-height:var(--lh)!important;font-size:26px!important;gap:0!important}
-.signed .mist{font-size:34px!important;line-height:60px}
+.signed .mist{font-size:34px!important;line-height:calc(var(--lh) * 2)}
 .signed li{transform:none!important}
-.signed .blank{height:30px}
+.signed .blank{height:var(--lh)}
 .book .page.inside{justify-content:flex-start;padding-top:120px}
-@media (max-width:640px){.book .page:not(.cover){font-size:19px;padding-top:60px;padding-left:30px;padding-right:16px}.book .page:not(.cover) h2{font-size:30px}.book .guesses li>span{font-size:18px}}
+/* phones: narrower rules (Nero, 17 Dec 2026: "rules look a little bit tall") */
+@media (max-width:640px){:root{--lh:25px;--h2lh:34px;--rule-y:-4px}.book .page:not(.cover){font-size:18px;padding-left:48px;padding-right:16px}.book .page:not(.cover) h2{font-size:27px}.book .page:not(.cover) .date{font-size:17px}.book .my-guesses li{font-size:17px}.book .page:not(.cover) .ideas-k{font-size:16px}.signed{font-size:22px!important}.signed .mist{font-size:28px!important}.book .divider h2{font-size:34px!important}}
 
 /* the gift tag: it drops from above onto the heart, swings on its string, then settles; "from" is printed, the line is yours */
 .gift{position:absolute;z-index:40;width:220px;transform-origin:8px 0;animation:tagdrop .9s cubic-bezier(.3,.6,.4,1) both;pointer-events:auto}
@@ -388,7 +393,7 @@ body.panning .book{transition:none}
 /* Mist's guesses: plain neat lines, a small dash in front */
 .book .my-guesses{list-style:none;margin:0 0 var(--lh);padding:0}
 .book .my-guesses li{position:relative;padding-left:22px;line-height:var(--lh);font-size:20px}
-.book .my-guesses li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:1.6px;border-radius:2px;background:#8b88ad}
+.book .my-guesses li::before{content:"";position:absolute;left:4px;top:calc(var(--lh) / 2);width:10px;height:1.6px;border-radius:2px;background:#8b88ad}
 /* the ink pen: stars with an ink outline and a butter fill; its underlines and words in ink */
 .mark-star.pen-ink .scr-line{stroke:#3f3d66!important}
 .pen-ink .useg path{stroke:#3f3d66}
@@ -406,3 +411,15 @@ body.panning .book{transition:none}
 @media (prefers-reduced-motion:reduce){.mark-words.drawing .words,.pen.dry{animation:none}}
 .mark-words .who,.mark-words .who-wait{position:static!important;transform:none!important;margin:0}
 .mark-words .who-wait svg{width:100%;height:12px}
+@media (max-width:640px){.book .my-guesses li{font-size:17px}.book .my-guesses li::before{top:calc(var(--lh) / 2)}}
+
+/* the yellow pencil: stars, and soft shading over a phrase */
+.uline.shade .useg{border-radius:4px 7px 5px 6px;background:repeating-linear-gradient(-62deg,rgba(246,196,83,.55) 0 2.5px,rgba(253,216,145,.38) 2.5px 5px);mix-blend-mode:multiply}
+.uline.shade.drawing .useg{animation:shadein .6s ease-out both}
+@keyframes shadein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.mark-star.pen-yellow .scr-line{stroke:#d9a234!important}
+@media (prefers-reduced-motion:reduce){.uline.shade.drawing .useg{animation:none}}
+/* three tools in the tray under the page */
+.book{padding-bottom:96px}
+.corner-next{bottom:86px}.corner-prev{bottom:86px}
+@media (max-width:640px){.book{padding-bottom:92px}.corner-next,.corner-prev{bottom:84px}}

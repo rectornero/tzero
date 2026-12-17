@@ -1,7 +1,7 @@
 // Server tests for the diary editor's owner routes (cloudflare/diary.mjs), stores faked in memory.
 //   node tools/tests/diary-api.test.mjs
 import assert from 'node:assert/strict';
-const { diary } = await import('../../cloudflare/diary.mjs');
+const { diary, clean } = await import('../../cloudflare/diary.mjs');
 const { issue } = await import('../../netlify/lib/admin.mjs');
 function fakeStore() {
   const m = new Map();
@@ -31,4 +31,5 @@ ok((await call('PUT', '/api/diary/links', { links: [] }, { cookie })).status ===
 r = await call('PUT', '/api/diary/links', { links: [{ id: l.id, label: l.label, name: '' }, { label: 'You', name: '', view: true, days: 30 }] }); ok(r.body.links[1].view === true && r.body.links[0].view === false, 'look-only link');
 r = await call('PUT', '/api/diary/photos/abc1234', { data: 'AAAA', type: 'image/webp', w: 10, h: 10 }); ok(r.status === 200, 'photo up');
 r = await call('GET', '/api/diary/photos'); ok(r.body.photos.length === 1 && r.body.photos[0].id === 'abc1234', 'collection');
+const kept = clean({ days: [], nothingHidden: { title: 'Nothing hidden', text: 'Words.' } }); ok(kept.nothingHidden.text === 'Words.' && kept.nothingHidden.title === 'Nothing hidden', 'Nothing hidden note kept');
 console.log('all', n, 'diary checks passed');

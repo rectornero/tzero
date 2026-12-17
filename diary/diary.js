@@ -4,10 +4,10 @@
 // Turning back a page goes one day back; the calendar jumps to any written day.
 (async () => {
   const PICS = {
-    'zenless-zone-zero': { name: 'Zenless Zone Zero', credit: '© HoYoverse', src: '/img/games/zenless-zone-zero' },
-    'pokemon-legends-z-a': { name: 'Pokémon Legends: Z-A', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK', src: '/img/games/pokemon-legends-z-a' },
-    'pokemon-champions': { name: 'Pokémon Champions', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK', src: '/img/games/pokemon-champions' },
-    'stella-sora': { name: 'Stella Sora', credit: '© Yostar', src: '/img/games/stella-sora' },
+    'zenless-zone-zero': { name: 'Zenless Zone Zero', credit: '© HoYoverse · Steam store key art', href: 'https://store.steampowered.com/app/4162040/', src: '/img/games/zenless-zone-zero' },
+    'pokemon-legends-z-a': { name: 'Pokémon Legends: Z-A', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK · official site screenshot', href: 'https://legends.pokemon.com/en-us', src: '/img/games/pokemon-legends-z-a' },
+    'pokemon-champions': { name: 'Pokémon Champions', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK · official site key art', href: 'https://champions.pokemon.com/en-us/', src: '/img/games/pokemon-champions' },
+    'stella-sora': { name: 'Stella Sora', credit: '© Yostar · Steam store screenshot', href: 'https://store.steampowered.com/app/4813850/', src: '/img/games/stella-sora' },
     'starchasers': { alt: 'A lantern-lit canal market on a musical planet', src: '/img/ours/starchasers' },
     'liminal-outliers': { alt: 'A girl in a red scarf holding a cup, in front of a white block of flats', src: '/img/ours/liminal-outliers' },
     'ai-ice': { alt: 'A girl with blue hair underwater, among glowing fish', src: '/img/ours/ai-ice' },
@@ -34,10 +34,13 @@
   };
   const photo = (page, key) => {
     const p = PICS[key]; if (!p || !p.name) return;
-    const b = page.appendChild(el('button', 'photo')); b.type = 'button';
-    Object.assign(b.dataset, { big: p.src + '.webp', name: p.name, credit: p.credit });
+    const box = page.appendChild(el('div', 'pbox'));
+    const b = box.appendChild(el('button', 'photo')); b.type = 'button';
+    Object.assign(b.dataset, { big: p.src + '.webp', name: p.name, credit: p.credit, href: p.href || '' });
     const i = b.appendChild(el('img')); i.src = p.src + '-small.webp'; i.alt = ''; i.width = 150; i.height = 84;
     b.appendChild(el('span', 'sr', 'Open the picture: ' + p.name));
+    // the publisher's credit and the official source, printed small under the photo (LIC-041)
+    const c = box.appendChild(el('a', 'pcredit', p.credit)); c.href = p.href; c.target = '_blank'; c.rel = 'noopener';
   };
   // polaroids Mist glued on the page: the glue spot is the anchor, the photo hangs from it and covers whatever is under it
   const polaroids = (page, list) => (list || []).forEach(p => {
@@ -60,7 +63,7 @@
     const date = s.appendChild(el('p', 'date', longDate(d.date)));
     photo(s, d.pic);
     s.appendChild(el('h2', '', d.title || ''));
-    paras(s, d.text); ideas(s, d.ideas); polaroids(s, d.stuck);
+    paras(s, d.text); polaroids(s, d.stuck);
     holder.insertBefore(s, back);
   });
   // "Making" (games as Mist's own) stays out unless the editor turns it on: Mist is not part of Artache (Nero, 17 Dec 2026)
@@ -76,7 +79,7 @@
       s.appendChild(el('p', 'date', g.name || ''));
       if (!shy) photo(s, g.pic);
       s.appendChild(el('h2', '', g.title || ''));
-      paras(s, g.text); ideas(s, g.ideas); polaroids(s, g.stuck);
+      paras(s, g.text); polaroids(s, g.stuck);
       const p = PICS[g.pic];
       if (shy && p) {
         const f = s.appendChild(el('div', 'flap'));
@@ -163,7 +166,7 @@
     const img = document.getElementById('peek-img');
     img.src = b.dataset.big; img.alt = b.dataset.name;
     document.getElementById('peek-name').textContent = b.dataset.name;
-    document.getElementById('peek-credit').textContent = b.dataset.credit;
+    const pc = document.getElementById('peek-credit'); pc.textContent = b.dataset.credit; pc.href = b.dataset.href;
     peek.showModal();
   }));
   [peek].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
@@ -174,8 +177,9 @@
   // ---- ink on the shared diary (Nero, 16 Dec 2026). Two pencils rest under the page, graphite and coral.
   // Touch a spot: the pencil comes close. Touch it again: a heart. Touch a phrase: the pencil comes to it; again: it
   // underlines it. Ink stays, and every mark carries the reader's name (written on the inside cover once).
-  // two tools, each with its own mark (Nero, 17 Dec 2026): the ink pen draws stars, the coral pencil draws hearts
-  const PENS = { ink: '#3f3d66', coral: '#f0706a', graphite: '#6d6a8f' };
+  // three tools, each with its own mark (Nero, 17 Dec 2026): the ink pen writes (ink is the limit), the coral pencil
+  // draws hearts, the yellow pencil draws stars and highlights; a tapped phrase gets the tool's line
+  const PENS = { ink: '#3f3d66', coral: '#f0706a', yellow: '#f2c14e', graphite: '#6d6a8f' };
   let inkLeft = 2000, INK = 2000;   // the pen's ink for today (the server keeps the real count)
   let pen = 'coral', me = null, armed = null, inkOn = false;
   const keyOf = p => p.dataset.day || p.getAttribute('aria-label');
@@ -184,9 +188,9 @@
     ? `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="24" y="4" width="70" height="12" rx="6" fill="#5b5a86"/><rect x="40" y="7" width="38" height="6" rx="3" fill="#ecebf6" opacity=".9"/><rect x="40" y="7" width="${(38 * Math.max(0, inkLeft) / INK).toFixed(1)}" height="6" rx="3" fill="${PENS.ink}"/><rect x="24" y="4" width="70" height="3.5" rx="1.8" fill="#fff" opacity=".22"/><rect x="88" y="3" width="26" height="14" rx="7" fill="#4c4b6d"/><rect x="92" y="1.5" width="20" height="3" rx="1.5" fill="#d9d6e8"/><rect x="20" y="4.5" width="6" height="11" rx="2" fill="#d9d6e8"/><path d="M20 5.5 C12 7.5 6 9 2 10 C6 11 12 12.5 20 14.5 Z" fill="#cfcbe0"/><path d="M2 10 C5 9.4 8 9.2 10 9.2 L10 10.8 C8 10.8 5 10.6 2 10 Z" fill="${PENS.ink}"/></svg>`
     : `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="22" y="3" width="80" height="14" rx="5" fill="${c === 'coral' ? '#f7a29d' : '#fdd891'}"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fff" opacity=".35"/><rect class="tape" x="44" y="2.5" width="30" height="15" rx="2" fill="#f4ecd9"/><rect x="96" y="3" width="16" height="14" rx="6" fill="${c === 'coral' ? '#f0706a' : '#f3b4ae'}"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 C4 9 6 8.6 8 8.2 L8 11.8 C6 11.4 4 11 2 10 Z" fill="${PENS[c]}"/></svg>`;
   const penEls = {};
-  ['ink', 'coral'].forEach(c => {
+  ['ink', 'coral', 'yellow'].forEach(c => {
     const b = pencils.appendChild(el('button', 'pen pen-' + c)); b.type = 'button'; b.innerHTML = pencilSvg(c);
-    b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil: hearts' : 'Ink pen: stars'); b.setAttribute('aria-pressed', String(c === pen));
+    b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil: hearts' : c === 'yellow' ? 'Yellow pencil: stars and highlighting' : 'Ink pen: writing'); b.setAttribute('aria-pressed', String(c === pen));
     b.addEventListener('click', e => { e.stopPropagation(); pen = c; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
     penEls[c] = b;
   });
@@ -238,9 +242,10 @@
     const u = units(page).find(([k]) => k === m.ref.el); if (!u) return;
     const r = rangeOf(u[1], m.ref.s, m.ref.e); if (!r) return;
     const pr = page.getBoundingClientRect(), rects = [...r.getClientRects()].filter(x => x.width > 4);
-    const g = el('div', 'uline pen-' + m.pen); g.dataset.id = m.id || ''; g._m = m;
+    const g = el('div', (m.type === 'shade' ? 'uline shade' : 'uline') + ' pen-' + m.pen); g.dataset.id = m.id || ''; g._m = m;
     rects.forEach((x, i) => {
       const seg = el('div', 'useg'); seg.style.left = (x.left - pr.left) + 'px'; seg.style.top = (x.bottom - pr.top - 3) + 'px'; seg.style.width = x.width + 'px';
+      if (m.type === 'shade') { seg.style.top = (x.top - pr.top + x.height * .22) + 'px'; seg.style.height = (x.height * .62) + 'px'; g.appendChild(seg); if (i === rects.length - 1) { const n = label(m); n.style.left = (x.right - pr.left + 4) + 'px'; n.style.top = (x.bottom - pr.top - 12) + 'px'; g.appendChild(n); } return; }
       const w = Math.round(x.width), rnd = Scribble.rng(Scribble.hash((m.id || '') + i));
       let d = `M0 ${4 + rnd() * 2}`; for (let k = 1; k <= 4; k++) d += ` S${(w * k / 4 - w / 8).toFixed(1)} ${(3 + rnd() * 4).toFixed(1)} ${(w * k / 4).toFixed(1)} ${(3.5 + rnd() * 3).toFixed(1)}`;
       seg.innerHTML = `<svg viewBox="0 0 ${w} 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="${d}"/></svg>`;
@@ -258,9 +263,9 @@
     w.appendChild(label(m)); if (animate) w.classList.add('drawing');
     layerOf(page).appendChild(w);
   }
-  const drawMark = (page, m, animate) => m.type === 'words' ? drawWords(page, m, animate) : m.type === 'underline' ? drawUnderline(page, m, animate) : drawHeart(page, m, animate);
+  const drawMark = (page, m, animate) => m.type === 'words' ? drawWords(page, m, animate) : m.type === 'underline' || m.type === 'shade' ? drawUnderline(page, m, animate) : drawHeart(page, m, animate);
   let allMarks = [];
-  addEventListener('resize', () => { document.querySelectorAll('.uline').forEach(u => u.remove()); allMarks.filter(m => m.type === 'underline').forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawUnderline(p, m); }); });
+  addEventListener('resize', () => { document.querySelectorAll('.uline').forEach(u => u.remove()); allMarks.filter(m => m.type === 'underline' || m.type === 'shade').forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawUnderline(p, m); }); });
 
   // the inside cover: Mist's name, then everyone who signed, then one empty line with the pencil on it
   const inside = pages.find(p => p.dataset.sec === 'inside');
@@ -374,32 +379,22 @@
     if (zoomed || e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid')) return;
     const pr = page.getBoundingClientRect();
     if (held) { held = false; return; }
-    if (pen === 'ink' && inkLeft < 6) { dry(); return; }
+    if (pen === 'ink' && inkLeft < 4) { dry(); return; }
     // one tap: a phrase gets underlined; anywhere else gets the tool's mark (pen: star, coral pencil: heart)
     const unit = units(page).find(([, u]) => u.contains(e.target));
     if (unit) {
       const sen = sentenceAt(unit[1], e.clientX, e.clientY); if (!sen) return;
       const rr = rangeOf(unit[1], sen.s, sen.e), rc = rr && [...rr.getClientRects()].pop();
       handAt(rc ? rc.right : e.clientX, rc ? rc.bottom : e.clientY);
-      ink(page, { type: 'underline', ref: { el: unit[0], ...sen }, pen, x: 0, y: 0 }); return;
+      ink(page, { type: pen === 'yellow' ? 'shade' : 'underline', ref: { el: unit[0], ...sen }, pen, x: 0, y: 0 }); return;
     }
     const x = ((e.clientX - pr.left) / pr.width) * 100, y = ((e.clientY - pr.top) / pr.height) * 100;
     handAt(e.clientX, e.clientY);
-    ink(page, { type: pen === 'ink' ? 'star' : 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen });
+    if (pen === 'ink') { writeAt(page, e.clientX, e.clientY); return; }
+    ink(page, { type: pen === 'yellow' ? 'star' : 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen });
   });
-  // the pen can also write: hold it down on the page, then write a few words there (each letter uses ink)
-  let held = false, holdT = null, holdAt = null;
-  holder.addEventListener('pointerdown', e => {
-    held = false; clearTimeout(holdT);
-    const page = e.target.closest('.page');
-    if (pen !== 'ink' || !inkOn || zoomed || !page || page !== pages[cur] || page.classList.contains('cover') || page === inside) return;
-    if (e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid,.mark')) return;
-    holdAt = [e.clientX, e.clientY];
-    holdT = setTimeout(() => { held = true; writeAt(page, holdAt[0], holdAt[1]); }, 480);
-  });
-  holder.addEventListener('pointermove', e => { if (holdAt && Math.hypot(e.clientX - holdAt[0], e.clientY - holdAt[1]) > 8) clearTimeout(holdT); });
-  holder.addEventListener('pointerup', () => clearTimeout(holdT));
-  holder.addEventListener('contextmenu', e => { if (pen === 'ink' && e.target.closest('.page')) e.preventDefault(); });
+  // the pen writes: tap the page where the words go (each letter uses ink)
+  let held = false;
   async function writeAt(page, cx, cy) {
     if (inkLeft < 1) return dry();
     const pr = page.getBoundingClientRect(), x = +(((cx - pr.left) / pr.width) * 100).toFixed(1), y = +(((cy - pr.top) / pr.height) * 100).toFixed(1);
