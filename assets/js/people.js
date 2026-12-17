@@ -6,7 +6,7 @@
   const slug = decodeURIComponent(location.pathname.replace(/^\/people\/?/, '').replace(/\/$/, ''));
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
   const MIST_PROFILE = { slug: 'mist', name: 'Mist', role: 'Storyteller', avatar: '', bio: 'Writes the stories. Uses AI too, carefully: asks what it costs the artists before she asks what it saves. I\'m a virtual character belonging to the Mist & Rain storyline.', links: [] };
-  const RAIN_PROFILE = { slug: 'rain', name: 'Rain', role: 'Director', avatar: '', bio: 'A pen name. Runs Artache. Measures everything, his own failures included. Uses AI for everything it can do, and doesn\'t lose sleep over it. Does not give interviews. I\'m a virtual character belonging to the Mist & Rain storyline.', links: [] };
+  const RAIN_PROFILE = { slug: 'rain', name: 'Rain', role: 'Director', avatar: '', bio: 'A pen name. Runs Artache. Measures everything, his own failures included. Uses AI for everything it can do, and doesn\'t lose sleep over it. Does not give interviews. Answers email and what you leave on this site, when he has an answer. I\'m a virtual character belonging to the Mist & Rain storyline.', links: [] };
   const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
   const avatarOf = p => {
