@@ -4,10 +4,10 @@
 // Turning back a page goes one day back; the calendar jumps to any written day.
 (async () => {
   const PICS = {
-    'zenless-zone-zero': { name: 'Zenless Zone Zero', credit: '© HoYoverse', src: '/img/games/zenless-zone-zero' },
-    'pokemon-legends-z-a': { name: 'Pokémon Legends: Z-A', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK', src: '/img/games/pokemon-legends-z-a' },
-    'pokemon-champions': { name: 'Pokémon Champions', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK', src: '/img/games/pokemon-champions' },
-    'stella-sora': { name: 'Stella Sora', credit: '© Yostar', src: '/img/games/stella-sora' },
+    'zenless-zone-zero': { name: 'Zenless Zone Zero', credit: '© HoYoverse · Steam store key art', href: 'https://store.steampowered.com/app/4162040/', src: '/img/games/zenless-zone-zero' },
+    'pokemon-legends-z-a': { name: 'Pokémon Legends: Z-A', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK · official site screenshot', href: 'https://legends.pokemon.com/en-us', src: '/img/games/pokemon-legends-z-a' },
+    'pokemon-champions': { name: 'Pokémon Champions', credit: '© Pokémon / Nintendo / Creatures / GAME FREAK · official site key art', href: 'https://champions.pokemon.com/en-us/', src: '/img/games/pokemon-champions' },
+    'stella-sora': { name: 'Stella Sora', credit: '© Yostar · Steam store screenshot', href: 'https://store.steampowered.com/app/4813850/', src: '/img/games/stella-sora' },
     'starchasers': { alt: 'A lantern-lit canal market on a musical planet', src: '/img/ours/starchasers' },
     'liminal-outliers': { alt: 'A girl in a red scarf holding a cup, in front of a white block of flats', src: '/img/ours/liminal-outliers' },
     'ai-ice': { alt: 'A girl with blue hair underwater, among glowing fish', src: '/img/ours/ai-ice' },
@@ -34,10 +34,13 @@
   };
   const photo = (page, key) => {
     const p = PICS[key]; if (!p || !p.name) return;
-    const b = page.appendChild(el('button', 'photo')); b.type = 'button';
-    Object.assign(b.dataset, { big: p.src + '.webp', name: p.name, credit: p.credit });
+    const box = page.appendChild(el('div', 'pbox'));
+    const b = box.appendChild(el('button', 'photo')); b.type = 'button';
+    Object.assign(b.dataset, { big: p.src + '.webp', name: p.name, credit: p.credit, href: p.href || '' });
     const i = b.appendChild(el('img')); i.src = p.src + '-small.webp'; i.alt = ''; i.width = 150; i.height = 84;
     b.appendChild(el('span', 'sr', 'Open the picture: ' + p.name));
+    // the publisher's credit and the official source, printed small under the photo (LIC-041)
+    const c = box.appendChild(el('a', 'pcredit', p.credit)); c.href = p.href; c.target = '_blank'; c.rel = 'noopener';
   };
   // polaroids Mist glued on the page: the glue spot is the anchor, the photo hangs from it and covers whatever is under it
   const polaroids = (page, list) => (list || []).forEach(p => {
@@ -163,7 +166,7 @@
     const img = document.getElementById('peek-img');
     img.src = b.dataset.big; img.alt = b.dataset.name;
     document.getElementById('peek-name').textContent = b.dataset.name;
-    document.getElementById('peek-credit').textContent = b.dataset.credit;
+    const pc = document.getElementById('peek-credit'); pc.textContent = b.dataset.credit; pc.href = b.dataset.href;
     peek.showModal();
   }));
   [peek].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
