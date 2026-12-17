@@ -16,20 +16,20 @@ export const CREW = {
     where: 'The crew on /studio, your /people page, your byline and the admin bar',
     card: { name: 'Rain Atlas', pronouns: '', role: 'Founder · writer', bio: 'Brings the ideas, the characters and the final say. Writes most of this journal, usually at 2 AM.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
   },
-  claude: {
-    label: 'Claude', edit: 'shared', show: true,
-    where: 'The crew on /studio, Claude\'s /people page and Claude\'s bylines. Claude keeps this one up to date',
-    card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
-  },
   mist: {
-    label: 'Mist', edit: 'owner', show: true,
+    label: 'Mist Atlas', edit: 'owner', show: true,
     where: 'A crew card on /studio and her short note at the end of every article',
-    card: { name: 'Mist', pronouns: 'she/her', role: 'Gacha advisor', bio: 'A clever young character who leaves a note on every article: odds, pity, saving, when to skip. Portrait made with AI.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
+    card: { name: 'Mist Atlas', pronouns: 'she/her', role: 'Gacha advisor', bio: 'A clever young character who leaves a note on every article: odds, pity, saving, when to skip. Portrait made with AI.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist Atlas, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,
     where: 'The crew on /studio. Shared: you and Claude both edit it',
     card: { name: 'Ache', pronouns: '', role: 'Self-appointed boss', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '', alt: '' },
+  },
+  claude: {
+    label: 'Claude', edit: 'shared', show: true,
+    where: 'The crew on /studio, Claude\'s /people page and Claude\'s bylines. Claude keeps this one up to date',
+    card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
   },
 };
 export const KEYS = Object.keys(CREW);

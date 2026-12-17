@@ -398,9 +398,9 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   ok('profiles need sign-in', (await call(site, 'GET', '/api/settings/crew')).status === 401);
   ok('an admin does not see profiles', (await call(site, 'GET', '/api/settings/crew', undefined, helper)).status === 404);
   r = await call(site, 'GET', '/api/settings/crew', undefined, NERO);
-  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,claude,mist,ache');
+  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,mist,ache,claude');
   r = await call(site, 'GET', '/api/settings/crew', undefined, KEY);
-  ok('Claude sees only the shared ones', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'claude,ache');
+  ok('Claude sees only the shared ones', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'ache,claude');
   ok('Claude may not edit an owner profile', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'X' }, KEY)).status === 404);
   ok('Claude may not edit the other owner profile', (await call(site, 'PUT', '/api/settings/crew/mist', { name: 'X' }, KEY)).status === 404);
   ok('writes need the site header', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'Nero' }, { cookie })).status === 403);
@@ -428,7 +428,7 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   r = await call(site, 'PUT', '/api/settings/crew/mist', { show: true }, NERO);
   r = await call(site, 'GET', '/api/site');
   ok('switched on, it is public', r.body.crew.mist && r.body.crew.mist.bio === 'Small tales');
-  ok('crew order', Object.keys(r.body.crew).join() === 'nero,claude,mist');
+  ok('crew order', Object.keys(r.body.crew).join() === 'nero,mist,claude');
   r = await call(site, 'GET', '/api/settings/crew/mist/versions', undefined, NERO);
   ok('versions kept', r.body.versions.length === 2);
   r = await call(site, 'GET', '/api/settings/crew/mist/version/' + r.body.versions[1], undefined, NERO);
