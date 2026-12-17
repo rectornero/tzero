@@ -764,7 +764,8 @@
     }
     if (!posts.length) {
       if (r.ours) wrap.append(el('p', 'post-status', 'No articles about this one yet. The first is on its way.'));
-      else {
+      // a room with Nero's videos or mentions leads with them, no empty-room card (Nero, 17 Dec 2026: wasted space)
+      else if (!((r.yt && r.yt.videos.length) || (r.rel && r.rel.length))) {
         // an empty room says what it does hold (7 Dec 2026: it used to say "No articles yet" twice over an empty band)
         const e = el('section', 'gm-empty'), what = [];
         if (r.yt && r.yt.videos.length) what.push('Nero\'s ' + (r.yt.videos.length === 1 ? 'video' : 'videos') + ' on it');
