@@ -4,9 +4,16 @@ import { getJ, sign, unsign, reader, cookie, COOKIE, CLOSED } from './_lib.js';
 
 const OPEN = /^\/(img\/|parts\/|diary\.(css|js)$|favicon|robots\.txt$|nothing-hidden\/?$)/; // the Nothing hidden sheet is for everyone
 
+// ARCHIVED (Nero, 17 Dec 2026: "Archive the diary"): closed to everyone, timed links and the Nothing hidden sheet
+// included. Code, D1 data (book, links, readers, marks, photos) and the editor stay. Set to false to bring it back.
+const ARCHIVED = true;
+
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
+  if (ARCHIVED) return url.pathname.startsWith('/api/')
+    ? new Response('{"error":"closed"}', { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+    : new Response(CLOSED, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   if (OPEN.test(url.pathname)) return next();
   const db = env.DB;
   const k = url.searchParams.get('k');
