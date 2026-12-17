@@ -220,7 +220,7 @@
     const copy = items.map(a => { const c = a.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); c.classList.add('tk-copy'); return c });
     rows.replaceChildren(...items, ...copy); rows.removeAttribute('aria-busy');
     // about 55 px a second, whatever the number of articles
-    requestAnimationFrame(() => rows.style.setProperty('--tk-dur', Math.max(24, Math.round(rows.scrollWidth / 2 / 55)) + 's'));
+    requestAnimationFrame(() => rows.style.setProperty('--tk-dur', Math.max(24, Math.round(rows.scrollWidth / 2 / 38)) + 's'));
   };
   // "Nero's pick": set on the site desk (/admin/site, window.TZSITE from scene.js); it goes first in the log
   function pinPick() {

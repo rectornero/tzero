@@ -10,14 +10,15 @@
     "fonts": ""
   },
   "starchasers": {
-    "name": "Contrary Quest: Starchasers",
+    "name": "Contrary Quest",
     "code": "SC1",
     "genre": "space-fantasy RPG",
     "tagline": "A starship called Contrary, a route of small planets, a crew that's being redrawn.",
     "accent": "#ffd27a",
     "dark": true,
     "home": "/starchasers",
-    "fonts": "family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@500;700"
+    "fonts": "family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@500;700",
+    "rank": 1
   },
   "liminal-outliers": {
     "name": "Liminal Outliers",
@@ -26,7 +27,8 @@
     "tagline": "A white block of flats by the sea. Nine storeys. Probably.",
     "accent": "#8cc63f",
     "home": "/posts/worlds/liminal-outliers",
-    "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&family=IBM+Plex+Mono:wght@400"
+    "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&family=IBM+Plex+Mono:wght@400",
+    "rank": 2
   },
   "deadend": {
     "name": "LimOut: Lost Memories",
@@ -36,7 +38,8 @@
     "accent": "#ffb347",
     "dark": true,
     "home": "/posts/worlds/limout-lost-memories",
-    "fonts": "family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Courier+Prime:wght@400;700"
+    "fonts": "family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Courier+Prime:wght@400;700",
+    "atlas": false
   },
   "overgame": {
     "name": "Overgame",
@@ -46,7 +49,8 @@
     "accent": "#ff3b4e",
     "dark": true,
     "home": "/posts/worlds/overgame",
-    "fonts": "family=Bebas+Neue&family=JetBrains+Mono:wght@400;600"
+    "fonts": "family=Bebas+Neue&family=JetBrains+Mono:wght@400;600",
+    "rank": 5
   },
   "ai-ice": {
     "name": "Contrary Cards",
@@ -56,7 +60,8 @@
     "accent": "#ffcf9a",
     "dark": true,
     "home": "/posts/worlds/ai-ice",
-    "fonts": "family=Unbounded:wght@400;700&family=Outfit:wght@300;500"
+    "fonts": "family=Unbounded:wght@400;700&family=Outfit:wght@300;500",
+    "rank": 3
   },
   "contrary-garden": {
     "name": "Contrary Garden",
@@ -64,7 +69,8 @@
     "genre": "merge garden and card battles",
     "accent": "#9a5bd0",
     "home": "/contrary-garden",
-    "page": true
+    "page": true,
+    "rank": 6
   },
   "our-place": {
     "name": "Contrary Quest: Our Place",
@@ -72,7 +78,8 @@
     "genre": "dating sim for adults (18+)",
     "accent": "#c8604a",
     "home": "/our-place",
-    "page": true
+    "page": true,
+    "atlas": false
   },
   "archive": {
     "name": "The Archive",
@@ -81,7 +88,8 @@
     "tagline": "Old pages under warm light: reviews, guides and the gacha years, kept as they were.",
     "accent": "#b5652b",
     "home": "/posts/categories/archive",
-    "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Special+Elite"
+    "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Special+Elite",
+    "atlas": false
   },
   "contrary-quest": {
     "name": "Contrary Quest",
@@ -92,5 +100,14 @@
     "hidden": true,
     "home": "/studio",
     "fonts": ""
+  },
+  "survivathon": {
+    "name": "The Survivathon",
+    "code": "SRV",
+    "genre": "a Contrary Quest game, planned",
+    "accent": "#3a55c4",
+    "home": "/games/survivathon",
+    "page": true,
+    "rank": 4
   }
 }

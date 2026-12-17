@@ -192,3 +192,11 @@ figure.sc-pic .slot-what{font-size:12.5px}
 /* Readability floor (quality round 1, 4 Dec 2026): small print outside the tape cases at 12 px. The cases keep their sizes: there is no room inside them. */
 .back .tape-score,.rc-foot,.rc-row small,.pile-bars b,.banner-rates,.slot-state{font-size:12px}
 .st-wip .wip-body h3,.wip-body h3{font-size:1em} /* was an h4 (heading order, 5 Dec 2026): same size as before */
+/* Videos from each save (Nero, 17 Dec 2026): what the channel was posting at that time */
+.save-vids{margin:12px 0 0}
+.save-vids-h{margin:0 0 6px;font-size:13px;font-weight:700;color:#5b6170;letter-spacing:.02em}
+.save-vids ul{list-style:none;margin:0;padding:0 0 4px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.save-vids li{flex:0 0 150px;scroll-snap-align:start}
+.save-vids a{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none;font-size:12.5px;line-height:1.3;font-weight:600}
+.save-vids img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#13224b}
+.save-vids a:hover span{color:var(--red);text-decoration:underline}

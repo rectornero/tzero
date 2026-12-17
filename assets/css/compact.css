@@ -63,3 +63,10 @@
   .art-six-grid::-webkit-scrollbar{display:none}
   .art-six-grid > *{flex:0 0 78%;scroll-snap-align:start}
 }
+/* Page tops (Nero, 17 Dec 19:05): the short grey line sits UNDER the title, never beside it */
+.games-page .gm-head,.shelf-page .shelf-head{row-gap:6px}
+.games-page .gm-head .sub{flex:1 1 100%;max-width:none;order:2}
+.games-page .gm-head .gm-cp-line{order:3}
+.shelf-page .shelf-head p{flex:1 1 100%;max-width:none;order:2;color:var(--soft)}
+.shelf-page .shelf-head .shelf-tabs{order:1;margin-left:auto}
+.games-page .gm-head .gm-jump{order:3;flex-basis:100%}

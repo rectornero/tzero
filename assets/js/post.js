@@ -240,7 +240,7 @@
   function mistNote(line) {
     const box = el('aside', 'mist-note');
     box.setAttribute('aria-label', "Mist's note on this article");
-    const pic = el('img', 'mist-face'); pic.src = '/assets/img/people/mist-160.webp'; pic.alt = ''; pic.width = 56; pic.height = 56; pic.loading = 'lazy'; pic.decoding = 'async';
+    const pic = el('img', 'mist-face'); pic.src = '/assets/img/people/mist-2-160.webp'; pic.alt = ''; pic.width = 56; pic.height = 56; pic.loading = 'lazy'; pic.decoding = 'async';
     const main = el('div', 'mist-main');
     main.append(el('span', 'mist-kicker', 'Mist’s note'), el('p', 'mist-line', line));
     const sign = el('span', 'mist-sign');

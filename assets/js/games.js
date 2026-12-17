@@ -267,7 +267,7 @@
   const playHref = r => !r.ours && r.status !== 'upcoming' && (r.play || (r.art && r.art.href)) && !/bluestacks\.com/.test(r.play || r.art.href) ? (r.play || r.art.href) : '';
   function playBtn(r) {
     const h = playHref(r); if (!h) return null;
-    const b = blank(a(h, 'gm-play', '⏻')); const label = (r.status === 'upcoming' ? 'Official page of ' : 'Play ') + r.name + ' (official page, opens in a new tab)';
+    const b = blank(a(h, 'gm-play', '▶ Play')); const label = (r.status === 'upcoming' ? 'Official page of ' : 'Play ') + r.name + ' (official page, opens in a new tab)';
     b.setAttribute('aria-label', label); b.title = r.status === 'upcoming' ? 'Official page' : 'Play it'; return b;
   }
   function cardBox(r, ng, g, slim) {
@@ -299,12 +299,14 @@
       if (fv) bits.push(['Fun', (Math.round(fv * 10) / 10).toFixed(1)]);
       if (fr) bits.push(['Freedom', fr.v + '/100']); else if (cg.audience && cg.audience.hours) bits.push(['Story', cg.audience.hours + 'h']);
       if (cg.price && cg.price.fig && cg.price.fig !== '€?') bits.push(['Price', cg.price.fig]);
-      if (bits.length) { const sl = el('p', 'gm-scores'); bits.forEach(([k, v]) => { const sp = el('span'); sp.append(el('small', '', k), el('b', '', v)); sl.append(sp) }); body.append(sl) } }
+      // the same gauges as inside the rooms (Nero, 17 Dec 2026 19:10: "why don't we have the gauge thing on the front?")
+      if (bits.length && !slim) { const t3 = three(r, cg, false); t3.classList.add('mini'); body.append(t3) }
+      else if (bits.length) { const sl = el('p', 'gm-scores'); bits.forEach(([k, v]) => { const sp = el('span'); sp.append(el('small', '', k), el('b', '', v)); sl.append(sp) }); body.append(sl) } }
     // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
     if (!slim) { c.classList.add('pc'); body.append(postcardMarks(r, C.games[r.key])) }
     c.setAttribute('aria-label', cardLabel(r, C.games[r.key]));
     const said = [];
-    if (r.take) { const t = el('p', 'gm-take', r.take); t.id = 'gm-d' + (++cardN); said.push(t.id); body.append(t) }
+    // no take line on cards (Nero, 17 Dec 2026: it made every card long); the room page still shows it under the picture
     // what the room holds (7 Dec 2026), so a reader can tell a full room from one that only has its Compass reading
     if (!r.ours) {
       const v = (r.yt && r.yt.videos.length) || 0, bits = [];
@@ -387,7 +389,7 @@
     const nero = first(ng && ng.note);
     if (nero) rows.push(['Nero', 'Creative director', '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', nero]);
     const rl = rainLine(cg, r); if (rl) rows.push(['Rain', 'Mechanics analyst', '/assets/img/people/rain-160.webp', rl]);
-    if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Family friend', '/assets/img/people/mist-160.webp', t.mist]);
+    if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Family friend', '/assets/img/people/mist-2-160.webp', t.mist]);
     if (t.claude) rows.push(['Claude', 'AI collaborator', '/assets/img/claude.png', t.claude]);
     if (!rows.length) return null;
     const s = el('section', 'gm-takes'); s.setAttribute('aria-label', 'Takes on ' + r.name);
@@ -622,7 +624,7 @@
     head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
     // three stops (Nero, 17 Dec 2026): what we play, what we make, everything else
-    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', '★ Made by Artache'), a('#all', 'gm-more', 'All games'));
+    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', 'Made by Artache'), a('#all', 'gm-more', 'All games'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
     // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
@@ -661,10 +663,10 @@
     const BACK = (G.sometimes || []).map(k => G.rooms[k]).filter(Boolean);
     if (SHOW.length) {
       const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
-      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s six, ranked. Tap ⏻ to play one yourself.');
+      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s six, ranked. Tap Play to try one yourself.');
       h.append(t, sub);
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
-      const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank', String(i + 1)); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
+      const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
       const backs = [];
       SHOW.forEach((r, i) => {
         const slot = el('div', 'gm-flip'), inner = el('div', 'gm-flip-in');
@@ -704,7 +706,7 @@
       ours.forEach((r, i) => {
         const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
         const b = el('div', 'gm-cardbox'); b.append(card(rr, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true));
-        const n = el('span', 'gm-rank', String(i + 1)); n.setAttribute('aria-label', 'Number ' + (i + 1));
+        const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1));
         const top = b.querySelector('.gm-top'); (top || b).prepend(n);
         const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
       });
@@ -721,26 +723,16 @@
     // the archive: every other game, one tap away, nothing deleted; a hash link to a genre opens it
     if (arch.length) {
       const n = Object.values(G.rooms).filter(r => !r.ours && !G.shelves.includes(r.key)).length;
-      const d = el('details', 'gm-archive'); d.id = 'all'; const sm = el('summary'); sm.append(el('span', '', 'All games we\'ve written about'), el('small', '', String(n))); d.append(sm);
-      const jump = el('nav', 'gm-ajump'); jump.setAttribute('aria-label', 'Genres'); arch.forEach(sec => { if (sec.id) jump.append(a('#' + sec.id, '', (sec.querySelector('h2') || {}).textContent || sec.id)) }); d.append(jump, ...arch);
+      const d = el('details', 'gm-archive'); d.id = 'all'; const sm = el('summary'); sm.append(el('span', '', 'All games we\'ve written about')); d.append(sm);
+      // no genre pills (Nero, 17 Dec 2026): the big genre banners divide the list on their own
+      d.append(...arch);
       const openFor = () => { const h = location.hash.replace(/[^#\w-]/g, ''); if (h === '#all' || (h.length > 1 && d.querySelector(h))) { d.open = true; setTimeout(() => { const t = document.querySelector(h); t && t.scrollIntoView() }, 50) } };
       openFor(); addEventListener('hashchange', openFor);
       parts.push(d);
     }
     // every publisher whose key art appears on this page, at its foot (Licensing): each room credits and links its source
     if (allOwners.size) { const f = el('p', 'gm-credits'); f.append(el('b', '', 'Art credits. '), [...allOwners].join(' · ') + '. Key art belongs to each game\'s publisher; every game\'s room names its source.'); parts.push(f) }
-    const sh = el('section', 'gm-shelves'); sh.id = 'shelves';
-    sh.append(el('h2', '', 'Beyond one game'));
-    const row = el('div', 'gm-shelf-row');
-    G.shelves.forEach(k => {
-      const r = G.rooms[k]; const b = el('div', 'gm-shelf');
-      b.append(el('h3', '', r.name), el('p', '', r.blurb));
-      const ul = el('ul'); r.posts.slice(0, 5).forEach(p => { const li = el('li'); li.append(a('/post/' + p.s, '', p.t), el('small', '', month(p.d))); ul.append(li) });
-      b.append(ul, a('/games/' + k, 'gm-all', 'All ' + plural(r.count, 'article') + ' →'));
-      row.append(b);
-    });
-    sh.append(row, el('p', 'gm-foot')); sh.lastChild.append('Looking for the plain list, oldest to newest? ', a('/posts/categories/archive', '', 'The full archive'), '.');
-    parts.push(sh);
+    // "Beyond one game" (anime, across games, journal) is gone from this page (Nero, 17 Dec 2026: no pictures, unclear)
     root.replaceChildren(...parts);
   }
 

@@ -232,3 +232,5 @@ nav a[aria-current=page]{color:var(--red)}
 /* GPT Images card, same form as Claude's */
 .member .av-tool{display:grid;place-items:center;background:#eef2f8;border-radius:50%}
 .member .av-tool svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wb-rk{align-self:flex-start;margin:0 0 6px}
+.wb-lead .wb-rk,.wb-wide .wb-rk{font-size:16px;padding:4px 11px 4px 6px}.wb-lead .wb-rk i,.wb-wide .wb-rk i{width:22px;height:22px}
