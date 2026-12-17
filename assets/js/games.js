@@ -264,7 +264,7 @@
   }
   // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
   // Play (Nero, 17 Dec 2026): a power button to the game's official page or store, for the games we play (never ours yet)
-  const playHref = r => !r.ours && (r.play || (r.art && r.art.href)) && !/bluestacks\.com/.test(r.play || r.art.href) ? (r.play || r.art.href) : '';
+  const playHref = r => !r.ours && r.status !== 'upcoming' && (r.play || (r.art && r.art.href)) && !/bluestacks\.com/.test(r.play || r.art.href) ? (r.play || r.art.href) : '';
   function playBtn(r) {
     const h = playHref(r); if (!h) return null;
     const b = blank(a(h, 'gm-play', '⏻')); const label = (r.status === 'upcoming' ? 'Official page of ' : 'Play ') + r.name + ' (official page, opens in a new tab)';
