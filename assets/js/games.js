@@ -291,7 +291,14 @@
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
+    if ((G0.fresh || []).includes(r.key)) top.prepend(el('span', 'gm-new', 'New'));
     body.append(top);
+    // Fun, Freedom and Price as one plain line (Nero, 17 Dec 2026: the cards had lost Fun and Freedom)
+    if (!r.ours) { const cg = C.games[r.key] || {}, bits = [], fv = funOf(r), fr = freedom(cg);
+      if (fv) bits.push(['Fun', (Math.round(fv * 10) / 10).toFixed(1)]);
+      if (fr) bits.push(['Freedom', fr.v + '/100']); else if (cg.audience && cg.audience.hours) bits.push(['Story', cg.audience.hours + 'h']);
+      if (cg.price && cg.price.fig && cg.price.fig !== '€?') bits.push(['Price', cg.price.fig]);
+      if (bits.length) { const sl = el('p', 'gm-scores'); bits.forEach(([k, v]) => { const sp = el('span'); sp.append(el('small', '', k), el('b', '', v)); sl.append(sp) }); body.append(sl) } }
     // three stats on the card (Nero, 2 Dec 2026): Fun, Freedom and Price as three objects (look A); the rest is in the room's Analysis
     if (!slim) { c.classList.add('pc'); body.append(postcardMarks(r, C.games[r.key])) }
     c.setAttribute('aria-label', cardLabel(r, C.games[r.key]));
@@ -613,9 +620,8 @@
     head.parentNode.hidden = false;
     head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
-    G.genres.forEach(g => { const j = a('#' + g.key, '', ''); if (g.color) j.style.setProperty('--gc', g.color); j.append(emblem(g, 'gm-jemb'), g.name); jump.append(j) });
-    jump.prepend(a('#artache', 'gm-more', '★ Made by Artache'));
-    jump.append(a('#solo', 'gm-more', 'Single-player'), a('#shelves', 'gm-more', 'Beyond one game'));
+    // three stops (Nero, 17 Dec 2026): what we play, what we make, everything else
+    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', '★ Made by Artache'), a('#all', 'gm-more', 'All games'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
     // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
@@ -648,7 +654,17 @@
       if (!document.querySelector('meta[name="robots"]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m) }
     }
     // Made by Artache (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
-    const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => (y.key === 'starchasers') - (x.key === 'starchasers') || byOrder(x, y));
+    // Six on show (Nero, 17 Dec 2026): the games he plays now, the newest first; everything else in "All games" below
+    const SHOW = (G.showcase || []).map(k => G.rooms[k]).filter(Boolean);
+    if (SHOW.length) {
+      const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Games we play'), el('p', '', 'What Nero is playing now. Tap ⏻ to play it yourself.'));
+      const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', 3);
+      SHOW.forEach(r => grid.append(cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre))));
+      s.append(h, grid); parts.push(s);
+    }
+    const OO = G.oursOrder || [];
+    const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => ((OO.indexOf(x.key) + 1 || 99) - (OO.indexOf(y.key) + 1 || 99)) || byOrder(x, y));
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made'); s.id = 'artache';
       const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, from the studio that publishes TZERØ: the places we\'re building.'));
@@ -656,14 +672,23 @@
       ours.forEach(r => grid.append(card(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true)));
       s.append(h, grid); parts.push(s);
     }
-    const allOwners = new Set();
+    const allOwners = new Set(), arch = [];
     [...G.genres, SOLO].forEach(g => {
       const rooms = Object.values(G.rooms).filter(r => !r.ours && (g === SOLO ? r.solo : r.genre === g.key && !r.solo)).sort(byOrder);
       if (!rooms.length) return;
       // single-player games have their own showcase page (Nero, 3 Dec 2026): here only its stripe, as the way in
-      parts.push(g === SOLO ? genreSection(g, rooms, NG, '/games/single-player') : genreSection(g, rooms, NG));
+      arch.push(g === SOLO ? genreSection(g, rooms, NG, '/games/single-player') : genreSection(g, rooms, NG));
       rooms.forEach(r => { const o = owner(r); if (o) allOwners.add(o) });
     });
+    // the archive: every other game, one tap away, nothing deleted; a hash link to a genre opens it
+    if (arch.length) {
+      const n = Object.values(G.rooms).filter(r => !r.ours && !G.shelves.includes(r.key)).length;
+      const d = el('details', 'gm-archive'); d.id = 'all'; const sm = el('summary'); sm.append(el('span', '', 'All games we\'ve written about'), el('small', '', String(n))); d.append(sm);
+      const jump = el('nav', 'gm-ajump'); jump.setAttribute('aria-label', 'Genres'); arch.forEach(sec => { if (sec.id) jump.append(a('#' + sec.id, '', (sec.querySelector('h2') || {}).textContent || sec.id)) }); d.append(jump, ...arch);
+      const openFor = () => { const h = location.hash.replace(/[^#\w-]/g, ''); if (h === '#all' || (h.length > 1 && d.querySelector(h))) { d.open = true; setTimeout(() => { const t = document.querySelector(h); t && t.scrollIntoView() }, 50) } };
+      openFor(); addEventListener('hashchange', openFor);
+      parts.push(d);
+    }
     // every publisher whose key art appears on this page, at its foot (Licensing): each room credits and links its source
     if (allOwners.size) { const f = el('p', 'gm-credits'); f.append(el('b', '', 'Art credits. '), [...allOwners].join(' · ') + '. Key art belongs to each game\'s publisher; every game\'s room names its source.'); parts.push(f) }
     const sh = el('section', 'gm-shelves'); sh.id = 'shelves';

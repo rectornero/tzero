@@ -46,7 +46,7 @@ const GAMES = [
   G('starchasers', 'Contrary Quest: Starchasers', 'tactics', { maker: 'Artache', ours: true, status: 'making', accent: '#8a6ad6', world: 'starchasers', home: '/starchasers', art: { src: '/assets/img/starchasers/sonnet-canal-market.webp', credit: 'Artache' }, take: 'Our space-fantasy RPG, where every boss you befriend frees one gacha mechanic for everyone.' }),
   G('pokemon-tcg-pocket', 'Pokémon TCG Pocket', 'cards', { art: { src: '/assets/img/games/press/pokemon-tcg-pocket.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK / DeNA · official site art", href: 'https://tcgpocket.pokemon.com/en-us/' }, maker: 'Creatures / DeNA', status: 'left', accent: '#e8c43c', match: /tcg pocket/i, start: 'global-launch-tips-gameplay-and-what-to-expect-pokémon-tcg-pocket', take: 'Pocket-sized Pokémon cards: deck guides from the first months of the meta.' }),
   G('vanguard-dear-days', 'Cardfight!! Vanguard Dear Days', 'cards', { art: { src: '/assets/img/games/press/vanguard-dear-days.webp', credit: "© Bushiroad · Steam store key art", href: 'https://store.steampowered.com/app/1881420/' }, maker: 'Bushiroad', status: 'left', accent: '#c2485a', match: /vanguard/i, take: 'What a card-game simulator should cost, and the controversy that asked it.' }),
-  G('ai-ice', 'AI-ICE', 'cards', { tag: 'LCG', maker: 'Artache', ours: true, status: 'making', accent: '#7fd6e0', world: 'ai-ice', home: '/posts/worlds/ai-ice', art: { src: '/assets/img/games/og-ai-ice.webp', credit: 'Artache' }, take: 'Our two-player card game of deep-space nostalgia.' }),
+  G('ai-ice', 'Contrary Cards', 'cards', { tag: 'LCG', maker: 'Artache', ours: true, status: 'making', label: 'In the works', accent: '#7fd6e0', world: 'ai-ice', home: '/posts/worlds/ai-ice', art: { src: '/assets/img/games/og-ai-ice.webp', credit: 'Artache' }, take: 'Our two-player card game of deep-space nostalgia.' }),
   G('pokemon-champions', 'Pokémon Champions', 'creatures', { art: { src: '/assets/img/games/press/pokemon-champions.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK · official site key art", href: 'https://champions.pokemon.com/en-us/' }, maker: 'The Pokémon Company', status: 'left', accent: '#e0574a', match: /pokémon champions/i, start: 'recruitment-tips-roster-building-pokémon-champions', take: 'Pokémon battles on their own: roster building and starter strategies.' }),
   G('pokemon-violet', 'Pokémon Violet', 'creatures', { art: { src: '/assets/img/games/press/pokemon-violet.webp', credit: "© Pokémon / Nintendo / Creatures / GAME FREAK · Nintendo eShop art", href: 'https://www.nintendo.com/us/store/products/pokemon-violet-switch/' }, maker: 'Game Freak', status: 'left', accent: '#8e5ac8', match: /pokémon violet/i, take: 'A blind run through Paldea.' }),
   G('coromon', 'Coromon', 'creatures', { solo: true, art: { src: '/assets/img/games/press/coromon.webp', credit: "© TRAGsoft / indie.io · Steam store key art", href: 'https://store.steampowered.com/app/1218210/' }, maker: 'TRAGsoft', status: 'left', accent: '#4fb08a', match: /^coromon/i, take: 'An indie monster tamer, reviewed.' }),
@@ -253,7 +253,12 @@ for (const g of GAMES) {
     .map(({ r, n }) => ({ s: r.s, t: r.t.replace(/\s*\|\s*[^|]+$/, '').trim() || r.t, d: r.d, n }));
 }
 
-const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), rooms: {} };
+// The Games page (Nero, 17 Dec 2026): six games on show, the two newest tagged New; our games by how soon you can play them
+const SHOWCASE = ['petit-planet', 'bang-dream-our-notes', 'neverness-to-everness', 'zenless-zone-zero', 'pokemon-champions'];
+const FRESH = ['petit-planet', 'bang-dream-our-notes'];
+const OURS_ORDER = ['contrary-garden', 'our-place', 'starchasers', 'ai-ice', 'liminal-outliers', 'overgame', 'limout-lost-memories'];
+const LABELS = { 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
+const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, fresh: FRESH, oursOrder: OURS_ORDER, rooms: {} };
 for (const room of Object.values(rooms)) {
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
@@ -261,6 +266,7 @@ for (const room of Object.values(rooms)) {
   if (!meta.art) { const pic = picture(posts); if (pic) meta.art = pic }
   if (relOf[room.key] && relOf[room.key].length) meta.rel = relOf[room.key];
   if (channelOf[room.key]) meta.yt = channelOf[room.key];
+  if (LABELS[room.key]) meta.label = LABELS[room.key];
   out.rooms[room.key] = { ...meta, draft: !room.ours && !SHELVES.includes(room), count: posts.length,
     years: years.length ? [Math.min(...years), Math.max(...years)] : null, posts };
 }
