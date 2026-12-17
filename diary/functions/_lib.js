@@ -1,0 +1,52 @@
+// Shared helpers for the diary's functions. Everything lives in the tzero D1 table "blobs":
+//   store "mist-diary"          key "book" (pages), "links" (timed links from the editor), "secret" (cookie key)
+//   store "mist-diary-readers"  key "r/<uid>"  { name, ok }   names written by readers of group links (ok = approved)
+//   store "mist-diary-marks"    key "<id>"     { page, type, x, y, pen, ref, uid, at }   ink: it stays
+export const json = (b, s = 200, h = {}) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } });
+const dec = d => typeof d === 'string' ? d : new TextDecoder().decode(d instanceof ArrayBuffer ? d : new Uint8Array(d));
+export async function getJ(db, store, key) {
+  const r = await db.prepare('SELECT data FROM blobs WHERE store = ? AND key = ?').bind(store, key).first();
+  return r ? JSON.parse(dec(r.data)) : null;
+}
+export async function putJ(db, store, key, v) {
+  const b = new TextEncoder().encode(JSON.stringify(v));
+  await db.prepare('INSERT INTO blobs (store, key, data, meta, etag) VALUES (?, ?, ?, ?, ?) ON CONFLICT (store, key) DO UPDATE SET data = excluded.data, etag = excluded.etag')
+    .bind(store, key, b, '{}', crypto.randomUUID()).run();
+}
+export async function listJ(db, store, prefix = '') {
+  const { results } = await db.prepare('SELECT key, data FROM blobs WHERE store = ? AND substr(key, 1, ?) = ? ORDER BY key').bind(store, prefix.length, prefix).all();
+  return results.map(r => ({ key: r.key, ...JSON.parse(dec(r.data)) }));
+}
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function key(db) {
+  let s = await getJ(db, 'mist-diary', 'secret');
+  if (!s) { s = { k: b64u(crypto.getRandomValues(new Uint8Array(32))) }; await putJ(db, 'mist-diary', 'secret', s); s = await getJ(db, 'mist-diary', 'secret'); }
+  return crypto.subtle.importKey('raw', fromB64u(s.k), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+export async function sign(db, payload) {
+  const data = b64u(new TextEncoder().encode(JSON.stringify(payload)));
+  return data + '.' + b64u(await crypto.subtle.sign('HMAC', await key(db), new TextEncoder().encode(data)));
+}
+export async function unsign(db, raw) {
+  if (!raw || raw.indexOf('.') < 0) return null;
+  const [data, sig] = raw.split('.');
+  try {
+    const ok = await crypto.subtle.verify('HMAC', await key(db), fromB64u(sig), new TextEncoder().encode(data));
+    return ok ? JSON.parse(new TextDecoder().decode(fromB64u(data))) : null;
+  } catch (e) { return null }
+}
+export const COOKIE = 'md_r';
+export const cookie = (req, name) => { const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)')); return m ? m[1] : null; };
+// The reader behind this request, or null: a signed cookie from a link that still exists and hasn't run out
+export async function reader(req, db) {
+  const p = await unsign(db, cookie(req, COOKIE));
+  if (!p || !p.uid) return null;   // the link decides how long: extending it in the editor extends every reader
+  const links = (await getJ(db, 'mist-diary', 'links')) || [];
+  const link = links.find(l => l.id === p.lid && l.expires > Date.now());
+  if (!link) return null;
+  let name = link.name || '', ok = Boolean(link.name);
+  if (!name) { const r = await getJ(db, 'mist-diary-readers', 'r/' + p.uid); if (r && !r.removed) { name = r.name; ok = Boolean(r.ok); } }
+  return { uid: p.uid, lid: p.lid, exp: link.expires, cexp: p.exp, name, ok, personal: Boolean(link.name) };
+}
+export const cleanName = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);

@@ -1,0 +1,16 @@
+// Who is holding the pencil. A personal link carries its name; on a group link the reader writes a name once
+// (it shows to others only after Nero approves it; the reader always sees it).
+import { json, getJ, putJ, cleanName } from '../_lib.js';
+export async function onRequestGet({ data }) {
+  const r = data.reader; return json({ name: r.name || '', named: Boolean(r.name), personal: r.personal, until: r.exp });
+}
+export async function onRequestPost({ request, env, data }) {
+  const r = data.reader;
+  if (r.name) return json({ error: 'already named', name: r.name }, 409);
+  let b; try { b = await request.json() } catch (e) { return json({ error: 'bad' }, 400) }
+  const name = cleanName(b && b.name);
+  if (name.length < 1) return json({ error: 'empty' }, 400);
+  if (await getJ(env.DB, 'mist-diary-readers', 'r/' + r.uid)) return json({ error: 'already named' }, 409);
+  await putJ(env.DB, 'mist-diary-readers', 'r/' + r.uid, { name, ok: false, at: Date.now(), lid: r.lid });
+  return json({ name, named: true });
+}

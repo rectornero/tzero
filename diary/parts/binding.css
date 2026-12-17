@@ -1,0 +1,12 @@
+/* The binding (parts/binding.js draws it): each ring is an inline SVG wire through a punched hole in the paper; the
+   name tag hangs from the top ring on a soft string. Loads before diary.css, so rules here use #book to win. */
+#book .rings i::before,#book .rings i::after{display:none}
+#book .rings i svg.wire{position:absolute;display:block;overflow:visible;pointer-events:none}
+
+/* the tag lies above the notebook, tied to the top ring; it turns around its eyelet */
+#book .tag{--tilt:-7deg;left:2px;top:20px;transform:rotate(var(--tilt));transform-origin:18px 50%}
+#book .tag::before{display:none}
+#book .tag-string{position:absolute;z-index:8;overflow:visible;pointer-events:none}
+@media (max-width:640px){
+  #book .tag{--tilt:-6deg;left:8px;top:10px}
+}

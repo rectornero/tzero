@@ -37,6 +37,7 @@ publish() {
   rm -f _headers 404.html; git checkout -- _redirects
   # unpublished pages and articles (tools/hidden.json), build tools, notes and docs stay in git only, off the site
   cp diary/book.json assets/diary-seed.json # the editor's starting pages before the first publish
+  cp diary/photos.json assets/diary-photos.json # polaroids kept in the repo (diary/img/photos/), listed in the editor
   rm -rf hidden tools docs diary .github CLAUDE.md NEWSROOM.md README.md
   CF_PAGES=1 node cloudflare/build.mjs
   $W pages deploy . --project-name "$P" --branch "$B" --commit-dirty=true | tee /tmp/deploy.log

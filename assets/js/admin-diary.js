@@ -58,6 +58,11 @@
     nav.append(el('div', {}, [el('h2', { textContent: 'Days' }), add, ul]));
     ['playing', 'making'].forEach(list => {
       const name = list === 'playing' ? 'Playing' : 'Making';
+      if (list === 'making') {
+        const t = el('input', { type: 'checkbox', checked: book.makingShown === true });
+        t.addEventListener('change', () => { book.makingShown = t.checked; touch(); });
+        nav.append(el('label', { className: 'help' }, [t, ' Show the Making pages in the diary']));
+      }
       group(name, list, p => p.name || '(no name)', p => p.title || '', `+ New ${name} page`, () => {
         book[list].push({ name: '', title: '', text: '', ideas: [], pic: '' }); sel = { list, i: book[list].length - 1 }; touch(); draw();
       });
@@ -69,11 +74,21 @@
       other.append(el('li', {}, [b]));
     });
     nav.append(el('div', {}, [el('h2', { textContent: 'Other pages' }), other]));
+    const rb = el('button', { type: 'button' }, ['Links, names and marks', el('small', { textContent: 'Who can open the diary' })]);
+    rb.setAttribute('aria-current', String(sel.list === 'people'));
+    rb.addEventListener('click', () => { sel = { list: 'people', i: 0 }; draw(); });
+    const pb = el('button', { type: 'button' }, ['Polaroid collection', el('small', { textContent: 'Your photos, ready to glue' })]);
+    pb.setAttribute('aria-current', String(sel.list === 'photos'));
+    pb.addEventListener('click', () => { sel = { list: 'photos', i: 0 }; draw(); });
+    nav.append(el('div', {}, [el('h2', { textContent: 'Photos' }), el('ul', {}, [el('li', {}, [pb])])]));
+    nav.append(el('div', {}, [el('h2', { textContent: 'Readers' }), el('ul', {}, [el('li', {}, [rb])])]));
   }
 
   const field = (label, hint, input) => el('label', {}, [label, hint ? el('span', { textContent: hint }) : '', input]);
   function drawSheet() {
     const s = $('sheet'); s.textContent = '';
+    if (sel.list === 'people') return drawPeople(s);
+    if (sel.list === 'photos') return drawCollection(s);
     const bind = (obj, key, input, conv = v => v) => { input.value = key === 'ideas' ? (obj.ideas || []).join('\n') : (obj[key] || ''); input.addEventListener('input', () => { obj[key] = conv(input.value); touch(); if (key !== 'text') drawNav(); }); return input; };
     if (['playingIntro', 'makingIntro', 'back'].includes(sel.list)) {
       const o = sel.list === 'back' ? book : book[sel.list];
@@ -92,6 +107,7 @@
     s.append(field('Title', '', bind(p, 'title', el('input', { className: 'title' }))));
     s.append(field('Words', 'Leave an empty line to start a new paragraph.', bind(p, 'text', el('textarea'))));
     s.append(field('My guesses', 'One per line. Readers can leave a little heart on each.', bind(p, 'ideas', el('textarea', { className: 'ideas' }), v => v.split('\n').map(t => t.trim()).filter(Boolean))));
+    s.append(gluePanel(p));
     const pics = el('div', { className: 'pics' });
     PICS.filter(([k, , dir]) => !dir || (sel.list === 'making' ? dir === 'ours' : dir === 'games')).forEach(([k, name, dir]) => {
       const b = el('button', { type: 'button' });
@@ -117,6 +133,191 @@
     });
     row.append(del); s.append(row);
   }
+
+  // Readers: the diary opens only through a timed link. A link with a name is personal (every mark carries that name);
+  // a link without one is for a group (each reader writes a name once; it shows to others after you approve it).
+  const DIARY = 'https://mistsdiary.pages.dev/';
+  const api = (path, opt = {}) => fetch('/api/diary/' + path, { ...opt, headers: { 'Content-Type': 'application/json', 'X-TZ': '1' } }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; });
+  const when = t => new Date(t).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  async function drawPeople(s) {
+    s.append(el('h2', { textContent: 'Links, names and marks', className: 'title' }));
+    const box = el('div', { textContent: 'Loading…' }); s.append(box);
+    let data; try { data = await api('people'); } catch (e) { box.textContent = 'Could not load: ' + e.message; return; }
+    if (sel.list !== 'people') return;
+    box.textContent = '';
+    const links = data.links || [];
+    const save = async list => { status('Saving links…'); try { const j = await api('links', { method: 'PUT', body: JSON.stringify({ links: list }) }); status('Links saved.'); return j.links; } catch (e) { status('Links not saved: ' + e.message); return null; } };
+    const keep = l => ({ id: l.id, label: l.label, name: l.name });
+
+    // a new link
+    const lab = el('input', { placeholder: 'Who it is for (only you see this)', maxLength: 60 });
+    const nm = el('input', { placeholder: 'Their name, for a personal link (leave empty for a group)', maxLength: 20 });
+    const days = el('select'); [1, 2, 3, 7, 14, 30].forEach(d => days.append(el('option', { value: d, textContent: d === 1 ? '1 day' : d + ' days', selected: d === 3 })));
+    const make = el('button', { type: 'button', className: 'btn main', textContent: 'Make a link' });
+    make.addEventListener('click', async () => {
+      const list = await save([...links.map(keep), { label: lab.value.trim(), name: nm.value.trim(), days: +days.value }]);
+      if (list) { const n = list[list.length - 1]; try { await navigator.clipboard.writeText(DIARY + '?k=' + n.token); status('Link made and copied.'); } catch {} drawSheet(); }
+    });
+    box.append(el('h3', { textContent: 'New link' }), field('For', '', lab), field('Name', 'A personal link signs every mark with this name.', nm), field('Open for', '', days), make);
+
+    // live and ended links
+    box.append(el('h3', { textContent: 'Links' }));
+    if (!links.length) box.append(el('p', { className: 'help', textContent: 'No links yet. Without one, the diary stays closed.' }));
+    [...links].reverse().forEach(l => {
+      const live = l.expires > Date.now(), url = DIARY + '?k=' + l.token;
+      const row = el('div', { className: 'lrow' + (live ? '' : ' ended') }, [
+        el('b', { textContent: l.label || '(no label)' }),
+        el('small', { textContent: (l.name ? 'Personal: ' + l.name : 'Group link') + ' · ' + (live ? 'open until ' + when(l.expires) : 'ended') })]);
+      const acts = el('div', { className: 'row' });
+      if (live) {
+        const cp = el('button', { type: 'button', className: 'btn', textContent: 'Copy link' });
+        cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); status('Copied.'); } catch { prompt('Copy this link', url); } });
+        const end = el('button', { type: 'button', className: 'btn danger', textContent: 'Close it now' });
+        end.addEventListener('click', async () => { if (await save(links.map(x => x.id === l.id ? { ...keep(x), end: true } : keep(x)))) drawSheet(); });
+        acts.append(cp, end);
+      }
+      const more = el('button', { type: 'button', className: 'btn', textContent: live ? '+3 days' : 'Open again for 3 days' });
+      more.addEventListener('click', async () => { const left = Math.max(0, l.expires - Date.now()) / 864e5; if (await save(links.map(x => x.id === l.id ? { ...keep(x), days: Math.min(30, Math.ceil(left) + 3) } : keep(x)))) drawSheet(); });
+      acts.append(more); row.append(acts); box.append(row);
+    });
+
+    // names waiting
+    const readers = (data.readers || []).filter(r => r.name);
+    const waiting = readers.filter(r => !r.ok && !r.removed);
+    box.append(el('h3', { textContent: 'Names waiting (' + waiting.length + ')' }),
+      el('p', { className: 'help', textContent: 'Others see a squiggle until you let a name show. The reader always sees their own.' }));
+    waiting.forEach(r => {
+      const uid = r.key.slice(2);
+      const ok = el('button', { type: 'button', className: 'btn main', textContent: 'Let it show' });
+      const no = el('button', { type: 'button', className: 'btn danger', textContent: 'Keep it hidden' });
+      const act = v => async () => { try { await api('readers/' + uid, { method: 'POST', body: JSON.stringify({ ok: v }) }); drawSheet(); } catch (e) { status('Not saved: ' + e.message); } };
+      ok.addEventListener('click', act(true)); no.addEventListener('click', act(false));
+      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: r.name }), el('small', { textContent: 'signed ' + when(r.at) }), el('div', { className: 'row' }, [ok, no])]));
+    });
+
+    // marks, newest first
+    const names = Object.fromEntries(readers.map(r => [r.key.slice(2), r.name]));
+    const linkName = Object.fromEntries(links.map(l => [l.id, l.name]));
+    const marks = (data.marks || []).filter(m => !m.removed).sort((a, b) => b.at - a.at);
+    box.append(el('h3', { textContent: 'Marks (' + marks.length + ')' }), el('p', { className: 'help', textContent: 'Ink stays for readers. Only you can take a mark away.' }));
+    marks.slice(0, 80).forEach(m => {
+      const rm = el('button', { type: 'button', className: 'btn danger', textContent: 'Take away' });
+      rm.addEventListener('click', async () => {
+        if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Click again'; return; }
+        try { await api('marks/' + m.key, { method: 'DELETE' }); drawSheet(); } catch (e) { status('Not removed: ' + e.message); }
+      });
+      const who = linkName[m.lid] || names[m.uid] || 'someone';
+      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: (m.type === 'underline' ? 'Underline' : 'Heart') + ' · ' + m.pen + ' · ' + who }),
+        el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), el('div', { className: 'row' }, [rm])]));
+    });
+  }
+
+  // Polaroids (Nero, 16 Dec 2026): screenshots become a collection of polaroids; Mist glues them on a page with a
+  // glue spot (the anchor), small (up to half the page). Readers lean in to look closer.
+  let collection = null;
+  const photoUrl = src => src.startsWith('d1:') ? '/api/diary/photos/' + src.slice(3) : 'https://mistsdiary.pages.dev/' + src;
+  async function loadCollection(force) {
+    if (collection && !force) return collection;
+    const [up, repo] = await Promise.all([api('photos').catch(() => ({ photos: [] })), fetch('/assets/diary-photos.json').then(r => r.ok ? r.json() : []).catch(() => [])]);
+    collection = [...(up.photos || []).map(x => ({ src: 'd1:' + x.id, at: x.at })), ...repo.map(x => ({ src: x.src, cap: x.cap || '' }))];
+    return collection;
+  }
+  // a photo shrunk in this browser to at most 1400 px, saved as webp
+  async function upload(file) {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let type = 'image/webp', url = c.toDataURL(type, .86);
+    if (!url.startsWith('data:image/webp')) { type = 'image/jpeg'; url = c.toDataURL(type, .86); }
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await api('photos/' + id, { method: 'PUT', body: JSON.stringify({ data: url.split(',')[1], type, w: c.width, h: c.height }) });
+    return id;
+  }
+  async function drawCollection(s) {
+    s.append(el('h2', { textContent: 'Polaroid collection', className: 'title' }),
+      el('p', { className: 'help', textContent: 'Add screenshots here. Then open a page and glue one on it.' }));
+    const add = el('input', { type: 'file', accept: 'image/*', multiple: true });
+    add.addEventListener('change', async () => {
+      for (const f of add.files) { status('Developing ' + f.name + '…'); try { await upload(f); } catch (e) { status('Not added: ' + e.message); } }
+      status('Added to the collection.'); await loadCollection(true); drawSheet();
+    });
+    s.append(field('Add photos', 'Screenshots work best. They are made smaller here before they go up.', add));
+    const grid = el('div', { className: 'shelf' }); s.append(grid);
+    const list = await loadCollection(true).catch(() => []);
+    if (sel.list !== 'photos') return;
+    if (!list.length) grid.append(el('p', { className: 'help', textContent: 'No photos yet.' }));
+    list.forEach(ph => {
+      const card = el('div', { className: 'pola' }, [el('img', { src: photoUrl(ph.src), alt: '' })]);
+      if (ph.src.startsWith('d1:')) {
+        const rm = el('button', { type: 'button', className: 'btn danger', textContent: 'Take out' });
+        rm.addEventListener('click', async () => {
+          if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Click again'; return; }
+          try { await api('photos/' + ph.src.slice(3), { method: 'DELETE' }); await loadCollection(true); drawSheet(); } catch (e) { status(e.message); }
+        });
+        card.append(rm);
+      }
+      grid.append(card);
+    });
+  }
+  // on a page: the photos glued there, and a small copy of the page to choose where the glue goes
+  function gluePanel(p) {
+    p.stuck = p.stuck || [];
+    const box = el('div', { className: 'glue-panel' }, [el('b', { textContent: 'Polaroids on this page' }),
+      el('span', { className: 'help', textContent: ' Pick one, then click the page where the glue goes.' })]);
+    const mini = el('div', { className: 'mini' }), tools = el('div', { className: 'row' });
+    let pick = null;
+    const redraw = () => {
+      mini.textContent = '';
+      mini.append(el('div', { className: 'mini-text', textContent: (p.title || '') + '\n' + (p.text || '').slice(0, 400) }));
+      p.stuck.forEach((x, i) => {
+        const d = el('button', { type: 'button', className: 'mini-pola', title: 'Selected photo' }, [el('img', { src: photoUrl(x.src), alt: '' }), el('i')]);
+        Object.assign(d.style, { left: x.x + '%', top: x.y + '%', width: x.w + '%' }); d.style.setProperty('--r', x.r + 'deg');
+        d.setAttribute('aria-pressed', String(pick === i));
+        d.addEventListener('click', e => { e.stopPropagation(); pick = i; redraw(); });
+        mini.append(d);
+      });
+      tools.textContent = '';
+      if (pick !== null && p.stuck[pick]) {
+        const x = p.stuck[pick];
+        const size = el('input', { type: 'range', min: 18, max: 50, value: x.w });
+        size.addEventListener('input', () => { x.w = +size.value; touch(); redraw(); });
+        const cap = el('input', { value: x.cap || '', maxLength: 60, placeholder: 'Written under it (optional)' });
+        cap.addEventListener('input', () => { x.cap = cap.value; touch(); });
+        const un = el('button', { type: 'button', className: 'btn danger', textContent: 'Unglue' });
+        un.addEventListener('click', () => { p.stuck.splice(pick, 1); pick = null; touch(); redraw(); });
+        tools.append(field('Size', 'Small to half the page', size), field('Under the photo', '', cap), un);
+      }
+    };
+    mini.addEventListener('click', e => {
+      if (pick === null) return;
+      const r = mini.getBoundingClientRect(), x = p.stuck[pick];
+      x.x = +(((e.clientX - r.left) / r.width) * 100).toFixed(1); x.y = +(((e.clientY - r.top) / r.height) * 100).toFixed(1);
+      touch(); redraw();
+    });
+    const shelf = el('div', { className: 'shelf small' });
+    loadCollection().then(list => list.forEach(ph => {
+      const b = el('button', { type: 'button', className: 'pola' }, [el('img', { src: photoUrl(ph.src), alt: '' })]);
+      b.addEventListener('click', () => {
+        if (p.stuck.length >= 6) return status('Six photos on one page is the most.');
+        p.stuck.push({ src: ph.src, x: 50, y: 55, w: 34, r: +((Math.random() * 10) - 5).toFixed(1), cap: ph.cap || '' });
+        pick = p.stuck.length - 1; touch(); redraw();
+      });
+      shelf.append(b);
+    })).catch(() => {});
+    redraw();
+    box.append(shelf, mini, tools);
+    return box;
+  }
+  // the diary is closed without a link, so "Open the diary" uses the newest open one
+  $('open').addEventListener('click', async e => {
+    e.preventDefault();
+    const w = window.open('about:blank', '_blank');
+    try {
+      const l = ((await api('people')).links || []).filter(x => x.expires > Date.now()).pop();
+      if (l) { w.location = DIARY + '?k=' + l.token; return; }
+    } catch {}
+    w.close(); status('The diary is closed: make a link first (Readers, below).'); sel = { list: 'people', i: 0 }; draw();
+  });
   const draw = () => { drawNav(); drawSheet(); };
 
   $('save').addEventListener('click', async () => {

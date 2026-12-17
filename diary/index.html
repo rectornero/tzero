@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Geist:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Geist:wght@400;600&family=Caveat:wght@500;600&family=Patrick+Hand&display=swap">
 <link rel="stylesheet" href="/diary.css">
 <title>Mist's Diary</title>
 <meta name="description" content="Mist's Diary.">
@@ -23,12 +23,6 @@
 <div class="book" id="book" tabindex="-1">
   <div class="tag" aria-hidden="true"><span>Mist's Diary</span></div>
   <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <nav class="marks" aria-label="Bookmarks">
-    <button type="button" data-go="days" class="m-days">Days</button>
-    <button type="button" data-go="playing" class="m-play">Playing</button>
-    <button type="button" data-go="making" class="m-make">Making</button>
-    <button type="button" class="m-cal" id="cal-btn" aria-haspopup="dialog" aria-controls="cal">Calendar</button>
-  </nav>
   <div class="pages" id="pages">
 
     <!-- The cover: the notebook lands closed, opens, and leafs forward to today (the last written page) -->
@@ -53,15 +47,14 @@
   </div>
 </div>
 
-<dialog class="cal" id="cal" aria-labelledby="cal-h">
-  <div class="cal-head"><button type="button" id="cal-pm" aria-label="Previous month">←</button><h2 id="cal-h"></h2><button type="button" id="cal-nm" aria-label="Next month">→</button></div>
-  <div class="cal-grid" id="cal-grid"></div>
-  <form method="dialog"><button class="close" type="submit">Close</button></form>
-</dialog>
 
 <dialog class="peek" id="peek" aria-labelledby="peek-name">
   <figure><img id="peek-img" alt=""><figcaption><b id="peek-name"></b> <span id="peek-credit"></span></figcaption></figure>
-  <form method="dialog"><button class="close" type="submit">Close</button></form>
+  <form method="dialog"><button class="close sr-f" type="submit">Put it back</button></form>
 </dialog>
+<link rel="stylesheet" href="/parts/binding.css">
+<link rel="stylesheet" href="/parts/scribble.css">
+<script src="/parts/scribble.js"></script>
+<script src="/parts/binding.js" defer></script>
 <script src="/diary.js" defer></script>
 </body></html>

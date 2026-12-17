@@ -77,7 +77,7 @@ function route(p) {
   if (/^\/api\/auth\//.test(p)) return (r, d) => auth(r, d.auth);
   if (/^\/api\/(people|me|team)(\/|$)/.test(p)) return (r, d) => people(r, d);
   if (p === '/api/votes') return (r, d) => votes(r, d.votes);
-  if (p === '/api/diary') return (r, d) => diary(r, { auth: d.auth, store: d.diary });
+  if (/^\/api\/diary(\/|$)/.test(p)) return (r, d) => diary(r, { auth: d.auth, store: d.diary, readers: d.s('mist-diary-readers'), marks: d.s('mist-diary-marks'), photos: d.s('mist-diary-photos') });
   if (/^\/api\/(content|media|lines|admin)(\/|$)/.test(p)) return (r, d) => content(r, d);
   return null;
 }
@@ -137,7 +137,7 @@ export async function onRequest(context) {
   const fn = route(path);
   if (!fn) return new Response(JSON.stringify({ error: 'not found' }), { status: 404, headers: { 'Content-Type': 'application/json' } });
   const s = n => d1Store(env.DB, n);
-  const d = { store: s('site-content'), media: s('site-media'), auth: s('admin-auth'), letters: s('reader-letters'), votes: s('idea-votes'), diary: s('mist-diary'), purge: () => edgePurge(cache, origin) };
+  const d = { store: s('site-content'), media: s('site-media'), auth: s('admin-auth'), letters: s('reader-letters'), votes: s('idea-votes'), diary: s('mist-diary'), s, purge: () => edgePurge(cache, origin) };
   d.contentDeps = d;
   const res = await edgeCached(request, cache, async () => {
     let r = await fn(request, d);
