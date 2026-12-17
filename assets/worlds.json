@@ -42,7 +42,7 @@
     "atlas": false
   },
   "overgame": {
-    "name": "Overgame",
+    "name": "LimOut: Overgame",
     "code": "OVG",
     "genre": "social strategy game",
     "tagline": "Everyone sees your Zone. No one sees your deals.",
@@ -82,8 +82,8 @@
     "atlas": false
   },
   "archive": {
-    "name": "The Archive",
-    "code": "ARC",
+    "name": "The Journal",
+    "code": "JRN",
     "genre": "TZERØ's early issues, 2017 to 2026",
     "tagline": "Old pages under warm light: reviews, guides and the gacha years, kept as they were.",
     "accent": "#b5652b",
@@ -102,7 +102,7 @@
     "fonts": ""
   },
   "survivathon": {
-    "name": "The Survivathon",
+    "name": "Contrary Quest: Conquest",
     "code": "SRV",
     "genre": "a Contrary Quest game, planned",
     "accent": "#3a55c4",

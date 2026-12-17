@@ -9,7 +9,7 @@ window.WIX = (() => {
   const CATEGORIES = {
     '986847d2-3b96-464b-8b8b-338e07845d9c': { label: 'Devlog', key: 'devlog' },
     'de8055a9-ce06-426e-a47f-d860d026981f': { label: 'Studio', key: 'studio' },
-    '6fecd53b-e26c-46ca-a508-d8b36cda3c3b': { label: 'Archive', key: 'archive' },
+    '6fecd53b-e26c-46ca-a508-d8b36cda3c3b': { label: 'Journal', key: 'archive' },
   };
   const AUTHORS = {
     '38ba494c-02f6-400e-9e2d-5cb850448e7a': 'Nero',
@@ -290,13 +290,15 @@ window.WIX = (() => {
         img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
         img.onerror = () => { if (img.src !== new URL(full, location.href).href && small !== full) { img.src = full; return } img.remove(); a.classList.remove('has-pic') };
         // YouTube answers a removed video with a 120px grey stand-in instead of an error
-        img.onload = () => img.naturalWidth <= 120 && img.onerror();
+        // a tall picture (a card scan, a poster) shows whole instead of being cut (Nero, 17 Dec 2026)
+        img.onload = () => { if (img.naturalWidth <= 120) return img.onerror(); if (img.naturalHeight > img.naturalWidth * 1.05) img.classList.add('tall') };
         a.prepend(img);
         a.classList.add('has-pic');
       };
       const c = cover(post);
       if (c) pic(c.url);
-      else cardPics().then(m => m[post.slug] && pic(m[post.slug]));
+      // no picture at all: the TZERØ share picture, so the grid keeps its shape (Nero, 17 Dec 2026)
+      else cardPics().then(m => pic(m[post.slug] || '/assets/img/share/tzero.jpg'));
       return a;
     },
   };

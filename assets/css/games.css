@@ -812,3 +812,10 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-three.mini .cp-sticker small,.cp-three.mini .cp-sticker span:not(:first-child){display:none}
 .cp-three.mini .cp-tag{padding:3px 8px 3px 16px}
 .cp-three.mini .cp-tag b{font-size:14px}
+/* Nero, 17 Dec 19:30: card Fun numbers uniform: no "one source" chip on cards (the room keeps it; aria-label still says it) */
+.cp-three.mini .cp-score.low{border:0;padding:0;background:none}
+.cp-three.mini .cp-low{display:none}
+.cp-three.mini .cp-obj{justify-content:center}
+/* Made by Artache (Nero, 17 Dec 19:30): faces stay in the picture; no Artache chip inside the Artache section */
+.gm-card.ours .gm-art img{object-position:50% 22%}
+.gm-made .gm-ours{display:none}
