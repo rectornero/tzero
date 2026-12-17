@@ -61,7 +61,9 @@ export async function onRequestPost({ request, env, data }) {
   if (used + c > INK) return json({ error: 'dry', inkLeft: INK - used, left: CAP - done }, 429);
   await Promise.all([putJ(env.DB, 'mist-diary-readers', ck, { n: done + 1 }), putJ(env.DB, 'mist-diary-readers', nk, { n: ((net && net.n) || 0) + 1, names: (net && net.names) || 0 }),
     c ? putJ(env.DB, 'mist-diary-readers', inkKey(me.uid), { used: used + c }) : null]);
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  // the browser names the mark so it can draw it before the answer comes (same shape after a reload)
+  let id = /^[a-z0-9]{8,20}$/.test(String(b.id || '')) ? String(b.id) : '';
+  if (!id || await getJ(env.DB, 'mist-diary-marks', id)) id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const m = { page: String(b.page), type, x: num(b.x), y: num(b.y), pen, ref, uid: me.uid, lid: me.lid, at: Date.now(), ...(type === 'words' ? { text, ok: false } : {}) };
   await putJ(env.DB, 'mist-diary-marks', id, m);
   return json({ id, page: m.page, type, x: m.x, y: m.y, pen, ref, name: me.name, mine: true, inkLeft: INK - used - c, left: CAP - done - 1, ...(text ? { text, len: text.length } : {}) });

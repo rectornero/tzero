@@ -12,6 +12,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { ADMIN_ID, json, cookies, issue, clear, who, sameSite, secrets, people, editPeople, roleOf, slugify } from '../lib/admin.mjs';
 
 const STATE = '__Host-tz_state';
+const BACK = '__Host-tz_back';
 const go = (to, cookie) => new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store', ...(cookie ? { 'Set-Cookie': cookie } : {}) } });
 
 export async function handle(req, auth, gh = fetch) {
@@ -24,7 +25,10 @@ export async function handle(req, auth, gh = fetch) {
     if (!id) return json({ error: 'GitHub sign-in is not set up yet' }, 503);
     const state = randomBytes(18).toString('base64url');
     const to = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({ client_id: id, redirect_uri: back, state, allow_signup: 'false' });
-    return go(to, `${STATE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+    // ?to=write: come back to the diary writing app afterwards (17 Dec 2026); any other value goes to /admin
+    const res = go(to, `${STATE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+    res.headers.append('Set-Cookie', `${BACK}=${url.searchParams.get('to') === 'write' ? 'write' : ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+    return res;
   }
 
   if (step === 'callback') {
@@ -46,7 +50,7 @@ export async function handle(req, auth, gh = fetch) {
       team[user.id] = { ...p, login: user.login, avatar: p.avatarCustom ? p.avatar : user.avatar_url, lastSeen: new Date().toISOString() };
       return team;
     });
-    const res = go('/admin');
+    const res = go(cookies(req)[BACK] === 'write' ? '/write' : '/admin');
     res.headers.append('Set-Cookie', await issue(auth, user));
     res.headers.append('Set-Cookie', `${STATE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
     return res;

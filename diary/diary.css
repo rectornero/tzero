@@ -424,3 +424,41 @@ body.panning .book{transition:none}
 .book{padding-bottom:96px}
 .corner-next{bottom:86px}.corner-prev{bottom:86px}
 @media (max-width:640px){.book{padding-bottom:92px}.corner-next,.corner-prev{bottom:84px}}
+
+/* which tool is in hand (Nero, 17 Dec 2026: "it's not apparent you are about to do so"): the chosen tool shows its
+   mark beside it, and on a computer the pointer over the page becomes that tool */
+.pen{position:relative}
+.pen .what{position:absolute;left:-24px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;font:600 17px/1 var(--hand);transition:opacity .2s,transform .2s;pointer-events:none}
+.pen-coral .what{color:#f0706a}.pen-yellow .what{color:#d9a234}.pen-ink .what{color:#3f3d66;font-size:15px}
+.pen[aria-pressed=true] .what{opacity:1;transform:translateY(-50%) scale(1)}
+.pen[aria-pressed=true]{transform:translateX(-16px) rotate(-4deg)}
+.pen[aria-pressed=false]{opacity:.8}
+@media (hover:hover) and (pointer:fine){
+  .book[data-pen=coral] .page:not(.cover){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate%28-45 14 14%29'%3E%3Crect x='9' y='11' width='16' height='6' rx='2' fill='%23f7a29d' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M9 11 L2 14 L9 17 Z' fill='%23f4ecd9' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M2 14 L4.5 13 L4.5 15 Z' fill='%23f0706a'/%3E%3C/g%3E%3C/svg%3E") 4 24,crosshair}
+  .book[data-pen=yellow] .page:not(.cover){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate%28-45 14 14%29'%3E%3Crect x='9' y='11' width='16' height='6' rx='2' fill='%23fdd891' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M9 11 L2 14 L9 17 Z' fill='%23f4ecd9' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M2 14 L4.5 13 L4.5 15 Z' fill='%23d9a234'/%3E%3C/g%3E%3C/svg%3E") 4 24,crosshair}
+  .book[data-pen=ink] .page:not(.cover){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate%28-45 14 14%29'%3E%3Crect x='9' y='11' width='16' height='6' rx='2' fill='%235b5a86' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M9 11 L2 14 L9 17 Z' fill='%23f4ecd9' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M2 14 L4.5 13 L4.5 15 Z' fill='%233f3d66'/%3E%3C/g%3E%3C/svg%3E") 4 24,text}
+}
+.mark.fading,.uline.fading{opacity:0;transition:opacity .5s}
+
+/* formatting Mist writes with the writing app (Nero, 17 Dec 2026: "format things properly"): still her handwriting */
+.page strong{font-weight:700}
+.page em{font-style:italic}
+.page u{text-decoration:underline 1.5px var(--coral);text-underline-offset:4px}
+.page s{text-decoration:line-through 1.6px;text-decoration-color:rgba(76,75,109,.8)}
+.page mark{color:inherit;background:linear-gradient(100deg,transparent .2em,rgba(253,216,145,.85) .35em,rgba(253,216,145,.7) calc(100% - .35em),transparent calc(100% - .2em));padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.book .page:not(.cover) p.hd{font-size:27px;color:var(--coral-ink)}
+.page p.list span{display:block;padding-left:1.1em;position:relative}
+.page p.list span::before{content:"";position:absolute;left:.25em;top:calc(var(--lh,30px) / 2 - 3px);width:6px;height:6px;border-radius:50%;background:var(--coral)}
+
+/* Mist's note under the tools: a paper slip beside the pencils; the tool in hand gets its line inked darker */
+.pen-note{position:absolute;right:210px;bottom:4px;z-index:5;width:min(330px,calc(100% - 300px));padding:7px 14px 8px;background:#fffdf6;border-radius:3px 10px 4px 12px;
+  transform:rotate(-1.2deg);box-shadow:0 6px 12px -8px rgba(56,50,90,.45),0 1px 2px rgba(56,50,90,.12);font:400 15px/1.25 var(--hand);color:var(--soft)}
+.pen-note p{margin:0 0 2px;opacity:.62;transition:opacity .25s,color .25s}
+.pen-note p:last-child{margin:0;font-size:14px}
+.book[data-pen=ink] .pen-note .for-ink,.book[data-pen=coral] .pen-note .for-coral,.book[data-pen=yellow] .pen-note .for-yellow{opacity:1;color:var(--ink)}
+.book[data-pen=coral] .pen-note .for-coral{color:var(--coral-ink)}
+.pencils[hidden]~.pen-note{display:none}
+@media (max-width:640px){.pen-note{right:118px;left:22px;width:auto;font-size:13.5px;line-height:1.2;padding:6px 10px 7px}.pen-note p:last-child{font-size:12.5px}}
+/* room for Mist's note under the page */
+.book{padding-bottom:172px}.corner-next,.corner-prev{bottom:162px}.rings{bottom:180px}
+@media (max-width:640px){.book{padding-bottom:196px}.corner-next,.corner-prev{bottom:188px}.rings{bottom:204px}.pen-note{right:132px}}

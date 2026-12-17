@@ -1,0 +1,17 @@
+{
+  "name": "Mist's Diary · write",
+  "short_name": "Diary",
+  "description": "Write Mist's Diary pages.",
+  "id": "/write",
+  "start_url": "/write",
+  "scope": "/write",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efe6",
+  "theme_color": "#8fc7c1",
+  "icons": [
+    { "src": "/assets/img/write-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/write-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/write-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
