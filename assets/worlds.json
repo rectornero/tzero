@@ -1,7 +1,7 @@
 {
-  "_about": "The game worlds the journal travels to. An article picks one with a top-level \"world\": \"<key>\" field in its post data (empty = the Artache hub). Colours and scenes live in assets/css/worlds.css and assets/js/scene.js under the same key; names, codes and fonts live here. \"hidden\": true keeps a world off the menus (the editor greys it out). No character art anywhere: worlds are drawn with colour, type and scenery only.",
+  "_about": "The game worlds the journal travels to. An article picks one with a top-level \"world\": \"<key>\" field in its post data (empty = the TZERØ hub). Colours and scenes live in assets/css/worlds.css and assets/js/scene.js under the same key; names, codes and fonts live here. \"hidden\": true keeps a world off the menus (the editor greys it out). No character art anywhere: worlds are drawn with colour, type and scenery only.",
   "tzero": {
-    "name": "Artache",
+    "name": "TZERØ",
     "code": "TZ0",
     "genre": "the journal's home port",
     "tagline": "Where every trip starts and ends: studio notes, news and the journal itself.",
@@ -61,7 +61,7 @@
   "archive": {
     "name": "The Archive",
     "code": "ARC",
-    "genre": "The early issues, 2017 to 2026",
+    "genre": "TZERØ's early issues, 2017 to 2026",
     "tagline": "Old pages under warm light: reviews, guides and the gacha years, kept as they were.",
     "accent": "#b5652b",
     "home": "/posts/categories/archive",

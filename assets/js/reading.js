@@ -130,7 +130,7 @@ window.TZREAD = (() => {
     if (text.length < 8 || text.length > 700) return null;
     return { text, rect: r.getBoundingClientRect() };
   }
-  const quoteCard = t => '“' + t + '”\n— ' + ART.post.title + ', Artache\n' + pageUrl() + fragment(t);
+  const quoteCard = t => '“' + t + '”\n— ' + ART.post.title + ', TZERØ\n' + pageUrl() + fragment(t);
   function copyQuote() {
     const q = picked(); const t = q ? q.text : qText; if (!t) return;
     copy(quoteCard(t)).then(() => toast('Quote copied, with a link to it'), () => toast('Copying is blocked in this browser'));
@@ -146,7 +146,7 @@ window.TZREAD = (() => {
       if (navigator.share) {
         const s = el('button', 'qb-btn'); s.type = 'button'; s.innerHTML = svg('share'); s.append(el('span', '', 'Share…'));
         s.onmousedown = e => e.preventDefault();
-        s.onclick = () => { const t = qText; hideQuote(); navigator.share({ title: ART.post.title + ' · Artache', text: '“' + t + '”', url: pageUrl() + fragment(t) }).catch(() => {}) };
+        s.onclick = () => { const t = qText; hideQuote(); navigator.share({ title: ART.post.title + ' · TZERØ', text: '“' + t + '”', url: pageUrl() + fragment(t) }).catch(() => {}) };
         qbar.append(s);
       } else {
         const a = el('a', 'qb-btn'); a.innerHTML = svg('share'); a.append(el('span', '', 'Bluesky')); a.target = '_blank'; a.rel = 'noopener noreferrer';

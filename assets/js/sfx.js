@@ -1,5 +1,5 @@
 // LIC-049: all sounds synthesized here, no samples or audio files. A recorded or AI sound needs its own register entry.
-/* Sound effects (the owner, 3 Dec 2026: "bring back the audio, in the form of sound effects").
+/* Sound effects (Nero, 3 Dec 2026: "bring back the audio, in the form of sound effects").
    Short interface sounds only: no music, no voices, nothing plays on page load.
    - Every sound is synthesized here with Web Audio: no audio files, nothing downloaded, nothing licensed, no AI audio
      (Licensing LIC-049, own-made).
@@ -7,7 +7,7 @@
      (localStorage tz-sfx). The sound of 2 Dec and before used tz-sound; that key is ignored so everyone starts silent.
    - Autoplay rules: the audio engine is only created after a real click, tap or key press. After a reload with sound on,
      it waits for the first one; hover ticks before that are skipped, never queued.
-   - No open audio channel while quiet (the owner, 4 Dec 2026: their speakers buzz while a page holds the sound card open):
+   - No open audio channel while quiet (Nero, 4 Dec 2026: his speakers buzz while a page holds the sound card open):
      with sound off nothing is ever created, and with sound on the engine is CLOSED 3 s after the last sound and
      opened again for the next one. So the device is only in use for a few seconds around each sound.
    - Reduced motion or Motion: Still = no hover ticks and no travel sequence (the click still answers, once).

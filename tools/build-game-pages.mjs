@@ -16,7 +16,7 @@ const DIR = path.join(ROOT, 'games');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 // the same rules as games.js (pageTitle) and wix.js (seo: the description clipped at 160 characters)
-const pageTitle = n => (n + ' | Games | Artache').length <= 60 ? n + ' | Games | Artache' : n + ' | Artache';
+const pageTitle = n => (n + ' | Games | TZERØ').length <= 60 ? n + ' | Games | TZERØ' : n + ' | TZERØ';
 const clip = d => { d = String(d || '').replace(/\s+/g, ' ').trim(); return d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d };
 const roomDesc = r => clip([r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
 
@@ -127,7 +127,7 @@ for (const r of Object.values(G.rooms)) {
   const meta = [r.maker, shelf ? '' : genreName(r.genre), r.count ? plural(r.count, 'article') : ''].filter(Boolean).join(' · ');
   const body = crumbs(r.name) + `<h1>${esc(r.name)}</h1>` + (meta ? `<p class="gm-maker">${esc(meta)}</p>` : '') +
     (r.take || r.blurb ? `<p>${esc(r.take || r.blurb)}</p>` : '') +
-    (shelf ? '' : `<p>${esc(reading(r))}</p>`) +
+    (shelf ? '' : `<p>${esc(reading(r))} <a href="/compass">How the Compass works →</a></p>`) +
     `<p><a href="/games">← All games</a></p>`;
   write(r.key, page({ path: p, title: pageTitle(r.name), desc, image, imageAlt, data, body }));
 }
@@ -139,7 +139,7 @@ for (const r of Object.values(G.rooms)) {
   const lead = solo.find(r => r.key === 'persona-3-reload' && r.art) || solo.find(r => r.art && r.art.src);
   const body = crumbs('Single-player') + '<h1>Single-player games</h1><p>Bought once, played through: the ones we picked, apart from the games we keep coming back to.</p>' +
     '<ul>' + solo.map(r => `<li><a href="/games/${esc(r.key)}">${esc(r.name)}</a></li>`).join('') + '</ul>' +
-    '<p><a href="/games">← All games</a></p>';
+    '<p><a href="/compass">How the Compass works →</a> · <a href="/games">← All games</a></p>';
   const data = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Single-player games', description: desc, url: SITE + '/games/single-player',
     hasPart: solo.map(r => ({ '@type': 'VideoGame', name: r.name, url: SITE + '/games/' + r.key })) };
   write('single-player', page({ path: '/games/single-player', title: pageTitle('Single-player games'), desc, image: lead ? lead.art.src : null, imageAlt: lead ? lead.name + ' key art' : '', data, body }));

@@ -30,12 +30,12 @@
     status.appendChild(a);
   }
 
-  // Where the article lives: the game it is about (the owner, 3 Dec 2026: game articles leave the Archive), else its category
+  // Where the article lives: the game it is about (Nero, 3 Dec 2026: game articles leave the Archive), else its category
   const game = () => window.TZW && document.documentElement.dataset.world === 'game' ? TZW.game : null;
   const home = post => { const g = game(); return g ? { label: g.n, href: '/games/' + g.key } : { label: WIX.category(post).label, href: WIX.categoryUrl(post) } };
   function crumbs(post) {
     const nav = document.getElementById('crumbs'), g = game();
-    if (g) { // Artache / Games / <game>, without the page's default "Latest"
+    if (g) { // TZERØ / Games / <game>, without the page's default "Latest"
       const latest = nav.querySelector('a[href="/#latest"]'); if (latest) { const sep = latest.previousElementSibling; latest.remove(); if (sep && sep.tagName === 'SPAN') sep.remove() }
       const a = el('a', '', 'Games'); a.href = '/games'; nav.append(el('span', '', '/'), a);
     }
@@ -68,7 +68,7 @@
 
   // Share row under every article: plain links, no third-party scripts or trackers (and no Discord)
   function share(post) {
-    const url = 'https://tzero.live/post/' + post.slug, title = post.title + ' · Artache';
+    const url = 'https://tzero.live/post/' + post.slug, title = post.title + ' · TZERØ';
     const u = encodeURIComponent(url), t = encodeURIComponent(title), tu = encodeURIComponent(title + ' ' + url);
     const box = el('div', 'share'); box.dataset.say = 'share';
     box.append(el('span', 'share-label', 'Share this'));
@@ -105,15 +105,14 @@
     return box;
   }
 
-  // The end card (the owner, 7 Dec 2026): why to subscribe, the button, and the letters. An article that embeds one of
-  // the owner's own videos opens it with "Liked the video?".
+  // The end card (Nero, 7 Dec 2026): why to subscribe, the button, and the letters. An article that embeds one of
+  // Nero's own videos opens it with "Liked the video?".
   const SUBSCRIBE = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1';
   function subscribeCard(hasVideo) {
-    return document.createDocumentFragment(); // the owner, 15 Dec 2026: no channel card on articles
-    const box = el('aside', 'post-sub'); box.setAttribute('aria-label', 'the owner on YouTube');
+    const box = el('aside', 'post-sub'); box.setAttribute('aria-label', 'Nero on YouTube');
     const copy = el('p', 'sub-why');
     if (hasVideo) copy.append(el('b', 'sub-lead', 'Liked the video?'), ' ');
-    copy.append('the owner makes videos about collection games you can enjoy without being owned by the collection.');
+    copy.append('Nero makes videos about collection games you can enjoy without being owned by the collection.');
     const btn = el('a', 'btn sub-btn', 'Subscribe on YouTube'); btn.href = SUBSCRIBE; btn.target = '_blank'; btn.rel = 'noopener';
     const mail = el('p', 'sub-letters'), a = el('a', '', 'Letters from the shore'); a.href = '#letters';
     mail.append('Rather read it? One letter a month: ', a);
@@ -143,7 +142,9 @@
   // The author's picture from /admin/profiles (a crew profile with the author's name and a picture), in place of the letter
   function authorPic(post, span) {
     Promise.resolve(window.TZSITE).then(s => {
-      const name = WIX.author(post), c = s && s.crew && Object.values(s.crew).find(p => p && p.name === name && p.pic);
+      const name = WIX.author(post);
+      // Claude has no crew card (not a character), but its bylines keep its picture
+      const c = (s && s.crew && Object.values(s.crew).find(p => p && p.name === name && p.pic)) || (name === 'Claude' ? { pic: '/assets/img/claude.png' } : null);
       if (!c || !/^\/(api\/media|assets)\/[\w./-]+$/.test(c.pic)) return;
       const img = el('img'); img.src = c.pic; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       span.replaceChildren(img); span.classList.add('has-pic');
@@ -209,7 +210,7 @@
     aside.hidden = false;
   }
 
-  // Ache's note on an old gacha post: fun and irreverent, never judging (the owner, Nov 2026) (written per article, frozen with it)
+  // Ache's note on an old gacha post: fun and irreverent, never judging (Nero, Nov 2026) (written per article, frozen with it)
   const LEVELS = { warning: 'Ache’s note · been there', caution: 'Ache’s note · confession', cheer: 'Ache’s note · proud of you' };
   function acheNote(post) {
     const a = post.ache;
@@ -232,11 +233,29 @@
     return box;
   }
 
-  // Next-gen reorg (the owner, Nov 2026): an old gacha post carries post.ng, frozen with it from assets/nextgen.json
-  // by tools/freeze-archive.mjs: a "Then and now" note per game (the owner's words), a version stamp, the original title
+  // Mist's note (Nero, 17 Dec 2026): Mist, the site's young, clever gacha advisor (careful with AI too), leaves one short line at the end of every
+  // article (assets/mist.json, keyed by slug). Ache stays the irreverent, gacha-wary one. Mist is a character; her
+  // portrait is made with AI, and the note says so. One small static file, fetched once per article view.
+  const MIST = fetch('/assets/mist.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  function mistNote(line) {
+    const box = el('aside', 'mist-note');
+    box.setAttribute('aria-label', "Mist's note on this article");
+    const pic = el('img', 'mist-face'); pic.src = '/assets/img/people/mist-160.webp'; pic.alt = ''; pic.width = 56; pic.height = 56; pic.loading = 'lazy'; pic.decoding = 'async';
+    const main = el('div', 'mist-main');
+    main.append(el('span', 'mist-kicker', 'Mist’s note'), el('p', 'mist-line', line));
+    const sign = el('span', 'mist-sign');
+    const who = el('a', '', 'Mist'); who.href = '/studio#people';
+    sign.append('— ', who, ', Rain’s sister and a friend of the studio · a character, portrait made with AI');
+    main.append(sign);
+    box.append(pic, main);
+    return box;
+  }
+
+  // Next-gen reorg (Nero, Nov 2026): an old gacha post carries post.ng, frozen with it from assets/nextgen.json
+  // by tools/freeze-archive.mjs: a "Then and now" note per game (Nero's words), a version stamp, the original title
   // of a retitled post, margin notes next to old spending advice, a 2026 afterword and the series it belongs to.
   const NG = '/next-gen';
-  // Every "next-gen" in the text links to the page that defines it (the owner: "link it each time we use the term")
+  // Every "next-gen" in the text links to the page that defines it (Nero: "link it each time we use the term")
   function linkNextGen(root) {
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /next-gen/i.test(n.data) && !n.parentNode.closest('a, h1, h2, h3, button, figure') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     const hits = []; while (walk.nextNode()) hits.push(walk.currentNode);
@@ -251,14 +270,14 @@
   const para = text => text.split(/\n\n+/).map(t => el('p', '', t));
   function thenNow(ng) {
     const t = ng.then, box = el('aside', 'then-now');
-    box.setAttribute('aria-label', 'Then and now: a note from the owner, 2026'); box.dataset.say = 'then-now';
+    box.setAttribute('aria-label', 'Then and now: a note from Nero, 2026'); box.dataset.say = 'then-now';
     const head = el('div', 'tn-head');
     head.append(el('span', 'tn-kicker', 'Then and now'), el('span', 'tn-when', t.game ? t.game + ' · a note from 2026' : 'A note from 2026'));
     box.append(head); if (t.title) box.append(el('h2', '', t.title)); box.append(...para(t.body));
-    // no Compass pill here any more (the owner, 12 Dec 2026): the note is a postcard, the numbers live in the room
-    const sign = el('p', 'tn-sign', '— the owner');
+    // no Compass pill here any more (Nero, 12 Dec 2026): the note is a postcard, the numbers live in the room
+    const sign = el('p', 'tn-sign', '— Nero');
     box.append(sign);
-    // under the lesson learned, what inspires us at the studio that makes the game (the owner, 12 Dec 2026)
+    // under the lesson learned, what inspires us at the studio that makes the game (Nero, 12 Dec 2026)
     const gk = t.meter && (String(t.meter.href || '').match(/\/games\/([^#/?]+)/) || [])[1];
     if (gk) fetch('/assets/atlas.json').then(x => x.ok ? x.json() : null).then(A => {
       const s = A && (A.studios || []).find(x => (x.games || []).includes(gk)); if (!s) return;
@@ -284,7 +303,7 @@
   }
   function afterword(ng) {
     const box = el('section', 'ng-after'); box.setAttribute('aria-label', 'Afterword, 2026');
-    box.append(el('span', 'tn-kicker', 'Afterword, 2026'), el('h2', '', ng.afterword.title), ...para(ng.afterword.body), el('p', 'tn-sign', '— the owner'));
+    box.append(el('span', 'tn-kicker', 'Afterword, 2026'), el('h2', '', ng.afterword.title), ...para(ng.afterword.body), el('p', 'tn-sign', '— Nero'));
     return box;
   }
   function seriesLine(ng) {
@@ -293,7 +312,7 @@
     return nav;
   }
 
-  // Spoiler stop (the owner, 12 Dec 2026): an article that gives away a film or a game (post.spoilers = { work, note })
+  // Spoiler stop (Nero, 12 Dec 2026): an article that gives away a film or a game (post.spoilers = { work, note })
   // opens with a big stop sign, and its text stays folded until the reader says they've seen it. Remembered per
   // article; a link straight to a section counts as a yes. Without JavaScript the article shows as normal.
   function spoilerStop(post, body) {
@@ -324,7 +343,7 @@
   }
 
   // A page: its title and blocks on the white sheet, nothing else
-  // "Edit article" for the owner only: the editor leaves a hint in this browser when they signs in (admin.js), and the button
+  // "Edit article" for Nero only: the editor leaves a hint in this browser when he signs in (admin.js), and the button
   // is drawn only after /api/auth/me confirms he is still signed in as owner. Readers have no hint and ask nothing.
   // The editor opens any article from /admin#<slug>, old frozen ones included (first save imports them).
   function editButton(head, post) {
@@ -373,7 +392,7 @@
   }) : post;
   source.then(withWorld).then(post => {
     if (!post) throw new Error('missing');
-    if (!document.documentElement.hasAttribute('data-frozen') && !document.querySelector('[data-frozen]')) document.title = post.title + ' · Artache';
+    if (!document.documentElement.hasAttribute('data-frozen') && !document.querySelector('[data-frozen]')) document.title = post.title + ' · TZERØ';
     if (!document.querySelector('link[rel=canonical]')) {
       const canon = document.createElement('link'); canon.rel = 'canonical'; canon.href = 'https://tzero.live/' + (post.kind === 'page' ? 'p/' : 'post/') + post.slug;
       document.head.appendChild(canon);
@@ -407,7 +426,7 @@
     const ng = post.ng || null;
     if (ng && ng.origTitle) head.append(el('p', 'ng-orig', 'First published as “' + ng.origTitle + '”'));
     if (ng && ng.stamp) head.append(stampLine(ng));
-    // 15 Dec 2026: the next-gen series, notes and afterwords are hidden
+    if (ng && ng.series && ng.series.length) head.append(seriesLine(ng));
     const body = el('div', 'post-body');
     body.appendChild(RICOS.render(post.richContent, { title: post.title }));
     // Standfirst from the excerpt, unless the article already opens with the same words
@@ -423,13 +442,14 @@
     const wk = window.TZW ? (game() ? 'game' : TZW.of(post)) : '';
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
-
+    if (ng && ng.then) sheet.append(thenNow(ng));
     if (post.spoilers) sheet.append(spoilerStop(post, body));
     if (post.ache) sheet.append(acheNote(post));
-    // 15 Dec 2026: no 2026 margin notes
+    if (ng) margins(ng, body);
     sheet.append(body);
-
+    if (ng && ng.afterword) sheet.append(afterword(ng));
     const end = el('div', 'post-end');
+    MIST.then(m => { const line = m && m[post.slug]; if (line && !sheet.querySelector('.mist-note')) end.before(mistNote(line)) });
     end.append(foot, subscribeCard(Boolean(body.querySelector('figure.video[data-nero]'))), share(post));
     sheet.append(end);
     linkNextGen(sheet);

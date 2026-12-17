@@ -147,7 +147,7 @@
 .st-empty h4,.st-empty h3{color:var(--soft)}
 .st-empty .slot-state{background:transparent;border:1px dashed var(--b2)}
 a.slot-card h4::after,a.slot-card h3::after{content:" →";color:var(--b2)}
-/* every slot has a picture (the owner, 30 Nov 2026): Artache art for our games, Ache on the empty one, a marked slot where none exists */
+/* every slot has a picture (Nero, 30 Nov 2026): Artache art for our games, Ache on the empty one, a marked slot where none exists */
 .slot-card{overflow:hidden}
 .sc-pic{display:block;margin:-20px -20px 6px;aspect-ratio:16/10;overflow:hidden;background:#13224b}
 .sc-pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -161,7 +161,7 @@ figure.sc-pic .slot-what{font-size:12.5px}
 .wip.wip-slot .wip-front .slot-box{min-height:96px;padding:10px}
 .wip.wip-slot .wip-front .slot-what{font-size:12.5px}
 
-/* The receipt: what the loop cost, in the owner's own numbers */
+/* The receipt: what the loop cost, in Nero's own numbers */
 .receipt{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:center}
 @media (max-width:760px){.receipt{grid-template-columns:minmax(0,1fr)}}
 .rc-paper{position:relative;background:#fffef8;padding:26px 22px 30px;font-family:var(--mono);font-size:13px;color:#2b2b2b;transform:rotate(-1.5deg);box-shadow:0 22px 40px -24px rgba(19,34,75,.55);
@@ -187,7 +187,7 @@ figure.sc-pic .slot-what{font-size:12.5px}
 .polaroid img.whole{aspect-ratio:auto;height:auto;max-height:300px;object-fit:contain;background:#f3eee2}
 /* a save whose polaroid is on hold (Licensing, 3 Dec 2026) uses the whole card for its text */
 .save-card:not(:has(.save-pic)){grid-template-columns:minmax(0,1fr)}
-/* the owner, 3 Dec 2026: the cover faces out; the first tap turns the case to its back (data), the second plays it */
+/* Nero, 3 Dec 2026: the cover faces out; the first tap turns the case to its back (data), the second plays it */
 
 /* Readability floor (quality round 1, 4 Dec 2026): small print outside the tape cases at 12 px. The cases keep their sizes: there is no room inside them. */
 .back .tape-score,.rc-foot,.rc-row small,.pile-bars b,.banner-rates,.slot-state{font-size:12px}

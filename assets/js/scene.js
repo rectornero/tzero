@@ -1,7 +1,7 @@
 /* TZERØ living page: season scene, page glow, click effects, the red thread and its critter.
    Ported from the approved "Tide and Thread" mockup. */
 (()=>{
-/* The site desk: one CDN-cached request for everything the owner sets at /admin/site (and Ache's published lines), shared
+/* The site desk: one CDN-cached request for everything Nero sets at /admin/site (and Ache's published lines), shared
    with site.js, newsletter.js and home.js through window.TZSITE. It replaced the /api/lines request. */
 /* A hand-written page asks for its own edits in the same request (/api/site/<page>, made in /admin/pages). */
 window.TZPAGEKEY=window.TZPAGEKEY||{'/':'home','/studio':'studio','/starchasers':'starchasers','/games':'games','/lab':'lab','/story':'story','/channel':'channel','/redache':'redache','/atlas':'atlas','/scrapbook':'scrapbook','/people':'people','/posts':'posts','/next-gen':'next-gen','/partners':'partners','/timeline':'timeline','/road-to-next-gen':'road-to-next-gen','/design-studies':'design-studies','/compass':'compass'}[location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/').replace(/(.)\/+$/,'$1')]||((location.pathname.match(/^\/games\/([a-z0-9][a-z0-9-]{0,59})\/?$/)||[])[1]?'game-'+location.pathname.match(/^\/games\/([a-z0-9][a-z0-9-]{0,59})/)[1]:'');
@@ -15,13 +15,13 @@ let still=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(de
 const sea=document.querySelector('.sea'),c=document.getElementById('waves')||document.createElement('canvas'),x=c.getContext('2d');
 const f=document.getElementById('fx'),fx=f.getContext('2d'),b=document.getElementById('bg'),bx=b.getContext('2d');let cx=-1,cy=-1;
 let TH=null,w,h,W,H,t=0,mx=-1,my=-1,px=-1,py=-1,energy=0,gust=0,lastX=null,lastPtr=0;
-/* skins. Default since 11 Nov 2026 (the owner: a homepage that feels "With AI. For People."): Thread, where a fine blue
+/* skins. Default since 11 Nov 2026 (Nero: a homepage that feels "With AI. For People."): Thread, where a fine blue
    lattice keeps opening paths (AI) and one red thread picks the best through them, following your hand (people).
    The four season skins of the first site (Summer sea, Autumn, Winter, Spring) stay as options in the settings menu.
    A viewer's pick is remembered; picking Thread again goes back to the default. */
 const SKINS={thread:'Thread',sea:'Summer',autumn:'Autumn',winter:'Winter',spring:'Spring'},ORDER=['thread','sea','autumn','winter','spring'];
 const SEASON='thread';
-/* 29 Nov 2026 (the owner: no code-drawn pictures): the four old season skins draw their scenery in code, so they are off
+/* 29 Nov 2026 (Nero: no code-drawn pictures): the four old season skins draw their scenery in code, so they are off
    until GPT art arrives (slots skin-summer, skin-autumn, skin-winter, skin-spring). Set OLD_SKINS=true to bring them back. */
 const OLD_SKINS=false;
 let skin=SEASON;try{const s=localStorage.getItem('tz-skin');if(SKINS[s]&&(OLD_SKINS||s===SEASON))skin=s}catch(e){}
@@ -199,7 +199,7 @@ function thread(){if(!w||!h)return;if(!TH||TH.w!==w||TH.h!==h)threadBuild();x.dr
   // AI: pulses running along the paths
   x.fillStyle='rgba(61,143,214,.85)';TH.pulses.forEach(P=>{P.p+=P.v*(1+energy);if(P.p>=1){const nx=TH.edges.filter(e=>e[0]===P.e[1]);P.e=nx.length?nx[Math.floor(Math.random()*nx.length)]:TH.edges[Math.floor(Math.random()*TH.edges.length)];P.p=0}
     const q=bz(P.e[0],P.e[1],P.p);x.globalAlpha=.25;x.beginPath();x.arc(q.x,q.y,5*dpr,0,7);x.fill();x.globalAlpha=1;x.beginPath();x.arc(q.x,q.y,1.8*dpr,0,7);x.fill()});
-  // people: the red thread leans toward where your hand rests. Lazy follow (the owner, 29 Nov 2026, it distracted them when
+  // people: the red thread leans toward where your hand rests. Lazy follow (Nero, 29 Nov 2026, it distracted him when
   // it chased the cursor): while the cursor moves nothing changes; once it has rested for 0.8 s the thread drifts there
   // very slowly, and when the cursor leaves it drifts back to its calm line across the middle.
   const rest=mx>=0&&my>=0&&my<=h&&performance.now()-lastPtr>800;
@@ -214,13 +214,13 @@ function thread(){if(!w||!h)return;if(!TH||TH.w!==w||TH.h!==h)threadBuild();x.dr
 const SCENES={thread,sea:summer,autumn,winter,spring};
 /* scenes for the game worlds (worlds.js sets <html data-world>). Each world has two forms: a wide one for
    desktops and landscape tablets, and a tall one for phones and portrait screens, composed for that shape
-   rather than shrunk (the owner, 11 Nov: the world morphs with the screen). Scenery only, no characters. */
+   rather than shrunk (Nero, 11 Nov: the world morphs with the screen). Scenery only, no characters. */
 function rnd(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let q=Math.imul(s^s>>>15,1|s);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296}}
 const tallForm=()=>h>w*1.1;
 /* reading moves the world: how far down the page the reader is (0 to 1) */
 const prog=()=>{const d=document.documentElement;return Math.min(1,Math.max(0,scrollY/Math.max(1,d.scrollHeight-innerHeight)))};
 const WSTARS=(()=>{const r=rnd(7);return Array.from({length:120},()=>({x:r(),y:r(),z:.25+r()*.75,p:r()*6.28}))})();
-/* GPT backdrop pictures (the owner, 29 Nov 2026: pictures come from GPT Images, not code). One wide and one tall
+/* GPT backdrop pictures (Nero, 29 Nov 2026: pictures come from GPT Images, not code). One wide and one tall
    picture per world in assets/img/worlds/, loaded only when that world is shown; the moving sky, rain, fog and
    glows stay on top. */
 const BD={};function backdrop(key,al){const k=key+(tallForm()?'-tall':'-wide');let im=BD[k];if(!im){im=BD[k]=new Image();im.decoding='async';im.onload=()=>{stillDrawn=false};im.src='/assets/img/worlds/'+k+'.webp'}
@@ -386,7 +386,7 @@ function seek(){if(scene){const tl=pts[N-1];let tx,ty;
   if(d<70&&NEWS&&target.dataset.say===NEWS.key&&!caught&&!scene&&newsStage<2){if(newsStage===0){startScene(target);return}newsStage=2;said=target;until=tt+1.6;setMood('sad',10);fsay("I'm okay now. mostly. go read it, it's a good article. a GREAT article. a good one.",2600);return}
   if(d<70&&said!==target&&tt>cool&&!caught){said=target;const ms=speak(nextLine(['artache','studio','motto','cover','devlog'].includes(target.dataset.say)&&Math.random()<.5?'proud':target.dataset.say),1);if(ms){cool=tt+ms/1000+4;until=Math.max(until,tt+ms/1000+1.5)}}}
 addEventListener('scroll',()=>{if(target&&target.getBoundingClientRect().bottom<0)pick()},{passive:true});
-/* curious about the arrow (the owner, 2026-11-28): with no thread showing, when the arrow rests for a few seconds Ache drifts over,
+/* curious about the arrow (Nero, 2026-11-28): with no thread showing, when the arrow rests for a few seconds Ache drifts over,
    hovers next to where it rests and says something to it. He stays put a few seconds and doesn't dodge: the easy moment to catch him. */
 let visit=null,visitCool=6;
 function visitArrow(){if(TOUCH||hx===null||thA>.5||therapy){visit=null;return false}
@@ -398,7 +398,7 @@ function visitArrow(){if(TOUCH||hx===null||thA>.5||therapy){visit=null;return fa
   return true}
 
 /* 100+ lines per item, shuffled; no repeats until the whole bag is used */
-/* Ache's lines: lines.json, with the sets the owner changed in the script editor (/admin/lines) laid on top. Sets that live
+/* Ache's lines: lines.json, with the sets Nero changed in the script editor (/admin/lines) laid on top. Sets that live
    in this file (fights, chat, stake, sleep, therapy, the news scene) keep their text here as the default.
    L(key, default) is a set to pick from; LF(key, default) is a fixed set where each place keeps its own line. */
 let LINES={};Promise.all([fetch('/assets/lines.json').then(r=>r.json()),window.TZSITE]).then(([d,o])=>{LINES=Object.assign(d,o&&o.lines||{});for(const k in bags)delete bags[k]}).catch(()=>{});const bags={};
@@ -406,11 +406,11 @@ const L=(k,d)=>{const a=LINES[k];return Array.isArray(a)&&a.length?a:d},LF=(k,d)
 const XLINES={'arrow':['hey, arrow. you okay? you stopped moving','psst. arrow. blink twice if the reader is still there','so THIS is what pushes me around all day. you\'re smaller up close','I\'m not lost. I came to check on you. as the manager','arrow, buddy, take a break. but not a long one','you look tired. want me to read this page for you? no? fine','is it nice, being pointy? I\'m pointy too. five times','you can click me, you know. I\'m right here. I won\'t run. probably'],'season-thread':['AI opens paths. You pick one. I approve. Usually.','see the red line? that\'s you. choosing. very human of you','blue is the machine guessing. red is a person deciding. I\'m red. obviously','With AI. For People. I\'m the "people" part. the best part','click anywhere. paths open. one of them is yours']};function nextLine(k){const L=LINES[k]||XLINES[k];if(!L||!L.length)return '';if(!bags[k]||!bags[k].length){bags[k]=L.slice();for(let i=bags[k].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bags[k][i],bags[k][j]]=[bags[k][j],bags[k][i]]}}return bags[k].pop()}
 /* catch the critter and talk to it */
 let caught=null;const chat=document.createElement('div');chat.className='chat';chat.hidden=true;document.body.appendChild(chat);
-const secrets=['the 9th floor has a 10th floor. probably','I was drawn with AI help, then fixed by people','every season I change clothes. try the Skin button','click the sky. it does things','I\'ve read all 158 old letters','the Ø is my cousin','my full name is Redache. Ache for short','the studio named me. I pretend I picked it','I don\'t sleep. I coil','I steal one pixel from every page. nobody noticed','I\'m why the cursor glows. you\'re welcome','I could dodge every click. I\'m just nice'];let si=0;
+const secrets=['the 9th floor has a 10th floor. probably','I was drawn with AI help, then fixed by people','every season I change clothes. try the Skin button','click the sky. it does things','I\'ve read all 158 old letters','the Ø is my cousin','my full name is Redache. Ache for short','Nero named me. I pretend I picked it','TZERØ means the moment things start','the Ø on the front page is a portal. poke it','Nero plays with me like a cat. I pretend not to notice','I don\'t sleep. I coil','I steal one pixel from every page. nobody noticed','I\'m why the cursor glows. you\'re welcome','I could dodge every click. I\'m just nice'];let si=0;
 const TREAT=['A treat? Only the premium red yarn. The imported kind. From the studio. The best studio.','Obviously. I\'ve been SO good. I only bugged the site once. Twice.','Put it on the stake. No, on a pillow. A silk pillow. Thank you.','I deserve three treats. One for each section. Four, counting me.'],CAUGHT=['Ugh. Fine. You caught me. Welcome to Artache, best studio on Earth. In this building.','Ugh. Fine. You caught me.','Hey! Hands off the points!','Okay, okay, lucky click.','Caught? I let you catch me.','Rude. Impressive, but rude.','Unhand me, I\'m a star!'];
 function talk(text,opts){chat.innerHTML='';const p=document.createElement('p');p.textContent=text;chat.appendChild(p);const row=document.createElement('div');row.className='opts';
   opts.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=e=>{e.stopPropagation();fn()};row.appendChild(b)});chat.appendChild(row)}
-function menu(text){talk(text,[['Who are you?',()=>talk("A four-point star on a string, obviously. The studio's logo is a star like me, so technically I'm the boss here. The name's Ache. Full name Redache. Only friends call me Ache. You may call me Ache.",back)],
+function menu(text){talk(text,[['Who are you?',()=>talk("A four-point star on a string, obviously. Nero's nickname comes from a star like me, so technically I'm the boss here. The name's Ache. Full name Redache. Only friends call me Ache. You may call me Ache.",back)],
   ['What should I read?',()=>{const c=[...document.querySelectorAll('.card[data-say]')];if(!c.length){talk('The fresh stuff is on the front page. Follow me.',[['Take me',()=>{location.href='/#latest'}],['Maybe later',()=>menu('Suit yourself. Anything else?')]]);return}const pick=c[Math.floor(Math.random()*c.length)];talk('Try "'+pick.querySelector('h4').textContent+'". I\'ll show you!',[['Show me',()=>{release();pick.scrollIntoView({behavior:'smooth',block:'center'});target=pick;until=tt+8;said=null}],['Maybe later',()=>menu('Okay! Anything else?')]])}],
   ['Want a treat?',()=>(setMood('satisfied',12),talk)(anyOf(L('chat-treat',TREAT)),back)],
   ['What\'s Artache?',()=>talk(nextLine('proud'),[['Really?',()=>talk(nextLine('proud'),back)],['Back',()=>menu('Where was I? Oh right, the best studio. A good studio.')]])],
@@ -455,7 +455,7 @@ function starPath(g,R){const pts=[];for(let k=0;k<8;k++){const r=k%2?R*body.inne
   g.beginPath();if(body.round<.02){pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();return}
   const m=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
   for(let i=0;i<8;i++){const p=pts[i],t=i%2?body.round*.5:body.round*.32,a=m(p,pts[(i+7)%8],t),b=m(p,pts[(i+1)%8],t);i?g.lineTo(...a):g.moveTo(...a);g.quadraticCurveTo(...p,...b)}g.closePath()}
-/* the dodge: they runs off; if their thread is showing they trips on it, lies there a moment, gets up (no thread, no trip: the owner 2026-11-28) */
+/* the dodge: he runs off; if his thread is showing he trips on it, lies there a moment, gets up (no thread, no trip: Nero 2026-11-28) */
 let flee=null,daze=0;
 function fleeStep(){const tl=pts[N-1],f=flee;f.t+=.016;
   if(f.ph==='run'){const sp=9*Math.max(.35,1-f.t/1.1);f.dx+=(Math.random()-.5)*.08;f.dy+=(Math.random()-.5)*.08;const n=Math.hypot(f.dx,f.dy)||1;f.dx/=n;f.dy/=n;
@@ -592,7 +592,7 @@ function goSleep(){if(fight)return;sfx('sleep');caught=null;chat.hidden=true;sta
 function wakeAche(){sfx('wake');const sp=slotPos();home=false;sleeping=false;slot.classList.remove('full');bedLabel();pts.forEach(q=>{q.x=q.px=sp.x;q.y=q.py=sp.y});pick();setMood('sleepy',7);
   setTimeout(()=>fsay(L('sleep',sleepLines)[sli2++%L('sleep',sleepLines).length],1800,3),400);try{localStorage.setItem('ache-awake','1');localStorage.removeItem('ache-asleep')}catch(e){}}
 slot.addEventListener('click',e=>{e.stopPropagation();home?wakeAche():goSleep()});
-/* opt-in (the owner, 2026-11-17): Ache and their red thread start docked (asleep in the bed) on every page. The reader switches them on
+/* opt-in (Nero, 2026-11-17): Ache and his red thread start docked (asleep in the bed) on every page. The reader switches him on
    with "Ache's thread" in page settings or a click on the bed; the choice is remembered on this browser until they switch him off. */
 /* the specific option: "Ache's thread: Off / On" in page settings (the bed in the header does the same) */
 const ACHEBTN=(()=>{const pop=document.querySelector('.tweaks-pop');if(!pop)return null;const b=document.createElement('button');b.className='skin';b.id='ache-toggle';b.type='button';
@@ -639,7 +639,7 @@ function scrambleAll(on){const els=[...document.querySelectorAll('h2,h4,.card h3
 function collapse(on){document.querySelectorAll('.card,.cassette,.polaroid,.motto,.coverlink,h2,.kicker,.sub').forEach((el,i)=>{
   if(on){el.style.transition=`transform 1.3s cubic-bezier(.5,0,.85,.35) ${i*90}ms`;el.style.transform=`translateY(${40+Math.random()*140}px) rotate(${(Math.random()-.5)*(el.classList.contains('polaroid')?70:30)}deg)`}
   else{el.style.transition=`transform .9s cubic-bezier(.2,1.4,.4,1) ${i*40}ms`;el.style.transform='';setTimeout(()=>{el.style.transition=''},1500)}})}
-function errPopup(){const d=document.createElement('div');d.className='err';d.innerHTML='<b>Artache — System</b><p></p><span>OK</span>';d.querySelector('p').textContent=anyOf(L('breakdown-errors',ERRS));
+function errPopup(){const d=document.createElement('div');d.className='err';d.innerHTML='<b>TZERØ — System</b><p></p><span>OK</span>';d.querySelector('p').textContent=anyOf(L('breakdown-errors',ERRS));
   d.style.left=Math.random()*(innerWidth-280)+'px';d.style.top=70+Math.random()*(innerHeight-200)+'px';document.body.appendChild(d)}
 const NS0=['…wait. UNITE?','no. no no no. NO. I did not approve this.','*pats the card* there, there, little card. I\'ll protect you. I\'m very important here.','lights. LIGHTS. I need less of them. I run this place.','ERR_SADNESS_OVERFLOW','EVERYTHING IS FALLING APART. LITERALLY.','I BROKE IT. I BROKE THE WHOLE SITE. I\'M THE MANAGER, I\'M ALLOWED.','doc? are you there? it\'s so dark. who turned off the lights. oh. me.','Plugging you back in. Don\'t get used to being powered.','…okay. lights on. I\'m okay. the studio wrote a great article about it. a good article. let\'s keep going.'];let NS=NS0;
 async function startScene(card){NS=LF('news-scene',NS0);newsStage=1;try{localStorage.setItem('tz-news-seen',NEWS.topic)}catch(e){}scene={card,mode:'card',cry:false,detached:true};document.body.classList.add('scene');dim.classList.add('on','block');unplug.hidden=false;say.classList.remove('on');let w;
@@ -682,9 +682,9 @@ function acheLoop(){if(fight||sleeping){tx_.clearRect(0,0,tc.width,tc.height);tt
   for(let k=0;k<5;k++)for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d<=seg)continue;const df=(d-seg)/d;
     if(i===1&&!(scene&&scene.detached)){b.x-=dx*df;b.y-=dy*df}else{a.x+=dx*df*.5;a.y+=dy*df*.5;b.x-=dx*df*.5;b.y-=dy*df*.5}}
   const g=tx_;g.clearRect(0,0,tc.width,tc.height);g.lineCap=g.lineJoin='round';
-  /* the thread is a lot to look at (the owner, 2026-11-28): even with Ache on it stays hidden and only shows while you've caught them
+  /* the thread is a lot to look at (Nero, 2026-11-28): even with Ache on it stays hidden and only shows while you've caught him
      (his options menu) or staked him to the page. Before that it showed by default and faded after 20 quiet seconds.
-     The 'arrow wifi' arcs and the low-battery spark that rode on them are off since 2026-11-17 (the owner: too distracting); WIFI=true brings them back. */
+     The 'arrow wifi' arcs and the low-battery spark that rode on them are off since 2026-11-17 (Nero: too distracting); WIFI=true brings them back. */
   const WIFI=false;
   thA+=((caught||stake?1:0)-thA)*.08;const tl0=pts[N-1];
   /* low battery: now and then the arrow goes dark and Ache sends a spark over the wifi to recharge it (desktop only) */
@@ -717,14 +717,14 @@ function acheLoop(){if(fight||sleeping){tx_.clearRect(0,0,tc.width,tc.height);tt
     g.fillStyle='#6b4325';g.fillRect(-5*dpr,-18*dpr,10*dpr,3*dpr);g.strokeStyle='#d7182a';g.lineWidth=2*dpr;g.beginPath();g.ellipse(0,-6*dpr,5.5*dpr,2.2*dpr,0,0,7);g.stroke();g.restore()}
   placeSay(tl.x,tl.y,18);
   threadGo()}acheLoop();
-/* Polaroids are taped down: they don't move (the owner, 2 Dec 2026: "impossible to move" read as broken). A pick still flips on tap. */
+/* Polaroids are taped down: they don't move (Nero, 2 Dec 2026: "impossible to move" read as broken). A pick still flips on tap. */
 document.querySelectorAll('.polaroid.pick').forEach(p=>p.addEventListener('click',e=>{if(e.target.closest('a,button'))return;p.classList.toggle('flipped')}));
 /* memories on click */
 const mem=['the first save file','summer 2004, a borrowed console','blowing on a cartridge','a soundtrack you still hum','the 9th floor, lights flickering','one more level before bed','player two on the couch','the smell of a new game manual'];let mi=0;
 function memory(e){const d=document.createElement('div');d.className='memory';d.textContent=L('memories',mem)[mi++%L('memories',mem).length];d.style.left=e.clientX+'px';d.style.top=e.clientY-24+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),3700)}
 
 /* sound: everything is synthesized live with Web Audio (no files, no licences). Off by default, toggle in the header */
-/* No music and no voices (the owner, 2 Dec 2026: "really just annoying"). Short sound effects came back on 3 Dec 2026, off until the
+/* No music and no voices (Nero, 2 Dec 2026: "really just annoying"). Short sound effects came back on 3 Dec 2026, off until the
    reader switches them on: assets/js/sfx.js (window.TZSFX) plays the ones it knows and ignores the rest. */
 const SND={voice(){},fx(k){if(window.TZSFX)TZSFX.fx(k)},play(){},stop(){},state:()=>({on:false,pick:null}),watch(){},phase(){}};
 

@@ -144,7 +144,7 @@
 @media (prefers-reduced-motion:reduce){.heart[aria-pressed=true] .h,.t-rewind .dead h4{animation:none}}
 .from-game a{color:inherit}
 @media (pointer:coarse){.heart{min-height:44px}}
-/* the owner, 7 Dec 2026: "Most loved" waits for the first heart; after a heart, where the winner is announced; the letters ask */
+/* Nero, 7 Dec 2026: "Most loved" waits for the first heart; after a heart, where the winner is announced; the letters ask */
 .lab-board[hidden]{display:none}
 .idea-foot{flex-wrap:wrap}
 .heart-next:empty{display:none}

@@ -7,14 +7,14 @@ const ok = (cond, msg) => { if (!cond) bad++; console.log((cond ? 'ok   ' : 'FAI
 const get = (p, o = {}) => fetch(B + p, { redirect: 'manual', ...o });
 const title = t => (t.match(/<title>([^<]*)/) || [])[1] || '';
 
-for (const [p, want] of [['/', 'Artache'], ['/studio', 'Artache Creative Studio'], ['/games', 'Games'], ['/games/genshin-impact', 'Genshin Impact'],
-  ['/admin', 'Editor'], ['/admin/site', 'Site desk'], ['/embed', 'Scene'], ['/post/not-frozen-slug', 'Artache']]) {
+for (const [p, want] of [['/', 'The Videogame Journal'], ['/studio', 'Artache Creative Studio'], ['/games', 'Games'], ['/games/genshin-impact', 'Genshin Impact'],
+  ['/posts/tags/x', 'Articles'], ['/channel', 'Channel'], ['/admin', 'Editor'], ['/admin/site', 'Site desk'], ['/embed', 'Scene'], ['/compass', ''], ['/post/not-frozen-slug', 'TZERØ']]) {
   const r = await get(p), t = await r.text();
   ok(r.status === 200 && title(t).includes(want), `${p} ${r.status} "${title(t)}"`);
 }
 { const r = await get('/games/abc'); ok(r.status === 404, `/games/abc should be 404, got ${r.status}`) }
 const one = fs.readdirSync('post').find(f => f.endsWith('.html')).slice(0, -5);
-for (const [p, to] of [['/channel', '/'], ['/posts/tags/x', '/games'], ['/compass', '/games'], ['/story', '/'], ['/hidden/story.html', '/'], ['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio']]) {
+for (const [p, to] of [['/artache', '/studio'], ['/post/contrary-quest-devlog-1', '/studio'], ['/studio.html', '/studio']]) {
   const r = await get(p); ok([301, 302, 308].includes(r.status) && (r.headers.get('location') || '').endsWith(to), `${p} -> ${r.headers.get('location')}`);
 }
 // /post/<slug>.html and /post/<slug>/ answer 200 (the reader shell, or the article); no rule

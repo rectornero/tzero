@@ -270,7 +270,7 @@ const askNodes = toRicos(askMd).nodes;
 ok('ask block from markdown', askNodes[0].blockData.kind === 'ask' && askNodes[0].blockData.data.choices[2] === 'A festival harbour' && askNodes[0].blockData.data.own === 'My own answer');
 ok('ask block round trip', toMarkdown({ nodes: askNodes }).trim() === askMd);
 // --- old articles (only on the deployed site) are editable ---
-const OLD = { id: 'wix-1', url: 'https://journal.tzero.live/post/an-old-archive-article', slug: 'an-old-archive-article', title: 'Dark dark Darkrai', excerpt: 'Old', firstPublishedDate: '2024-10-01T10:00:00.000Z', categoryIds: ['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'], tagIds: [], memberId: '38ba494c-02f6-400e-9e2d-5cb850448e7a', ache: { lines: ['old-gen'] },
+const OLD = { id: 'wix-1', url: 'https://journal.tzero.live/post/dark-dark-darkrai-pokémon-unite', slug: 'dark-dark-darkrai-pokémon-unite', title: 'Dark dark Darkrai', excerpt: 'Old', firstPublishedDate: '2024-10-01T10:00:00.000Z', categoryIds: ['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'], tagIds: [], memberId: '38ba494c-02f6-400e-9e2d-5cb850448e7a', ache: { lines: ['old-gen'] },
   richContent: { nodes: [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'Darkrai is back', decorations: [{ type: 'CUT' }] } }] }, { type: 'POLL', nodes: [] }] } };
 d.frozen = async s => s === OLD.slug ? JSON.parse(JSON.stringify(OLD)) : null;
 const oldAt = '/api/admin/item/' + encodeURIComponent(OLD.slug);
@@ -398,9 +398,9 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   ok('profiles need sign-in', (await call(site, 'GET', '/api/settings/crew')).status === 401);
   ok('an admin does not see profiles', (await call(site, 'GET', '/api/settings/crew', undefined, helper)).status === 404);
   r = await call(site, 'GET', '/api/settings/crew', undefined, NERO);
-  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,claude,mist,ache');
+  ok('Nero sees every profile', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'nero,mist,rain,ache,claude');
   r = await call(site, 'GET', '/api/settings/crew', undefined, KEY);
-  ok('Claude sees only the shared ones', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'claude,ache');
+  ok('Claude sees only the shared ones', r.status === 200 && r.body.profiles.map(p => p.key).join() === 'ache,claude');
   ok('Claude may not edit an owner profile', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'X' }, KEY)).status === 404);
   ok('Claude may not edit the other owner profile', (await call(site, 'PUT', '/api/settings/crew/mist', { name: 'X' }, KEY)).status === 404);
   ok('writes need the site header', (await call(site, 'PUT', '/api/settings/crew/nero', { name: 'Nero' }, { cookie })).status === 403);
@@ -414,13 +414,13 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   pr = await site(new Request('https://t.local/api/settings/crew/nero/picture', { method: 'POST', headers: { ...NERO, 'content-type': 'image/webp' }, body: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) }), d);
   ok('not-a-picture is refused', pr.status === 415);
   r = await call(site, 'PUT', '/api/settings/crew/nero', { pic, alt: '', pronouns: 'he/him', bio: 'New words' }, NERO);
-  ok('Nero saves his profile', r.status === 200 && r.body.profile.pic === pic && r.body.profile.name === 'Nero' && r.body.profile.role === 'Founder · writer');
-  r = await call(site, 'PUT', '/api/settings/crew/mist', { bio: 'Small tales', pronouns: 'she/her' }, NERO);
-  ok('an owner profile starts off the site', r.status === 200 && r.body.profile.show === false);
+  ok('Nero saves his profile', r.status === 200 && r.body.profile.pic === pic && r.body.profile.name === 'Nero' && r.body.profile.role === 'Creative director');
+  r = await call(site, 'PUT', '/api/settings/crew/mist', { bio: 'Small tales', pronouns: 'she/her', show: false }, NERO);
+  ok('Nero can switch her off', r.status === 200 && r.body.profile.show === false);
   r = await call(site, 'PUT', '/api/settings/crew/claude', { bio: 'Claude keeps this' }, KEY);
   ok('Claude saves its own profile', r.status === 200);
   r = await call(site, 'GET', '/api/site');
-  ok('public crew: saved and switched on only', r.body.crew.nero && r.body.crew.claude && !r.body.crew.mist && !r.body.crew.ache);
+  ok('public crew: saved and switched on only', r.body.crew.nero && !r.body.crew.claude && !r.body.crew.mist && !r.body.crew.ache);
   ok('public crew carries only the card', Object.keys(r.body.crew.nero).sort().join() === 'alt,bio,name,pic,pronouns,role' && r.body.crew.nero.pic === pic);
   const logs = (await call(site, 'GET', '/api/settings/log?limit=20', undefined, NERO)).body.log.filter(l => l.action === 'profile');
   ok('the log names shared profiles only', logs.length === 3 && logs.filter(l => l.what === 'a crew profile').length === 2 && logs.some(l => l.what === 'crew profile Claude'));
@@ -428,7 +428,7 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   r = await call(site, 'PUT', '/api/settings/crew/mist', { show: true }, NERO);
   r = await call(site, 'GET', '/api/site');
   ok('switched on, it is public', r.body.crew.mist && r.body.crew.mist.bio === 'Small tales');
-  ok('crew order', Object.keys(r.body.crew).join() === 'nero,claude,mist');
+  ok('crew order', Object.keys(r.body.crew).join() === 'nero,mist');
   r = await call(site, 'GET', '/api/settings/crew/mist/versions', undefined, NERO);
   ok('versions kept', r.body.versions.length === 2);
   r = await call(site, 'GET', '/api/settings/crew/mist/version/' + r.body.versions[1], undefined, NERO);
