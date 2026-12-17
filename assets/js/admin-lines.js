@@ -144,7 +144,7 @@
     try {
       [base, mine] = await Promise.all([fetch('/assets/lines.json', { cache: 'no-store' }).then(r => r.json()), api('/api/admin/lines')]);
     } catch (e) {
-      if (e.status === 401) return gate('Sign in with GitHub first, then come back here.');
+      if (e.status === 401) return gate('Sign in first.');
       if (e.status === 403) return gate('Ache\'s lines are Nero\'s. This page is his.');
       return gate('Couldn\'t load the lines: ' + e.message);
     }
