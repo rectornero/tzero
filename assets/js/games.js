@@ -283,11 +283,14 @@
     if (r.ours && r.art && r.art.src) c.style.setProperty('--art', 'url("' + r.art.src + '")');
     // round 7: the title and the developer sit inside the picture's own bottom edge, so the band meets the white body exactly
     const fig = art(r), cap = el('div', 'gm-cap');
-    cap.append(el('h3', 'gm-title', r.name)); if (r.maker) cap.append(el('p', 'gm-dev', r.maker));
+    // a long own-game name splits at its colon so every card keeps one title line (Nero, 17 Dec 2026)
+    const cut = r.ours && r.name.length > 28 && r.name.indexOf(': ');
+    if (cut > 0) cap.append(el('h3', 'gm-title', r.name.slice(0, cut)), el('p', 'gm-dev', r.name.slice(cut + 2)));
+    else { cap.append(el('h3', 'gm-title', r.name)); if (r.maker) cap.append(el('p', 'gm-dev', r.maker)) }
     fig.append(cap); c.append(fig);
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
-    if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
+    if (r.ours) top.append(el('span', 'gm-ours', 'Artache'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
@@ -849,7 +852,7 @@
     const head = el('div', 'gm-roomhead');
     const info = el('div', 'gm-info');
     const top = el('div', 'gm-top');
-    if (r.ours) top.append(el('span', 'gm-ours', '★ Artache'));
+    if (r.ours) top.append(el('span', 'gm-ours', 'Artache'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
