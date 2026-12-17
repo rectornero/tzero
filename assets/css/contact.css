@@ -1,7 +1,7 @@
 /* /contact: pick who opens your letter, then write it on a sheet of paper (Nero, 17 Dec 2026). */
 .ct-hero{min-height:400px;align-content:end}
-.ct-sec{margin:44px 0}
-.ct-sec:first-child{margin-top:28px}
+.ct-sec{margin:0;padding-block:36px}
+.ct-sec:first-child{padding-top:24px}
 .ct-step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font:800 20px var(--display);flex:none;align-self:center}
 
 /* 1. Recipients: postcards with a portrait and an in-character line */
@@ -70,3 +70,10 @@
 @media (prefers-reduced-motion:reduce){.ct-card,.ct-way{transition:none}.ct-card:hover,.ct-way:hover{transform:none}}
 .contact-page .ptitle-hero{padding-bottom:28px}
 @media (max-width:760px){.contact-page .ptitle-hero{padding-bottom:20px}}
+/* Centred column (Nero, 17 Dec): the letter, the promise and the section titles sit in the middle of the page */
+#letter h2,#serious h2,#other h2{justify-content:center;text-align:center}
+.ct-paper,.ct-promise>div{margin-inline:auto}
+.ct-promise>div{text-align:center}
+.ct-note{text-align:center}
+#who h2{justify-content:center;text-align:center}
+#who h2 small{flex-basis:100%;justify-content:center}
