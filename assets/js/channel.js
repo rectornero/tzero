@@ -105,7 +105,39 @@
   btn.addEventListener('click', () => travel(main.dataset.era === 'past' ? 'now' : 'past'));
   if (location.hash === '#past') set('past', false);
 
+  // Nero's best videos (17 Dec 2026): his twelve, ranked on a call from the channel's view counts; 1-6 in front, a button flips
+  // to 7-12 on computers, two swipe rows on phones. Views read from the public channel page that day (a snapshot, not live).
+  const BEST = [['9acFZJDnVJo', 'My Greatest Mistake', 'Honkai: Star Rail', '2.1K'], ['KHZ1a6fMPqA', 'Herta E2 Powercreep: The Future', 'Honkai: Star Rail', '4.3K'],
+    ['2K4cewBClbI', 'Meowchamp EX', 'Pokémon TCG Pocket', '1.9K'], ['PCKsqw65Nx8', 'Ultimate Guide: Nexus', 'Ash Echoes', '1.3K'],
+    ['BqSZgwZKMVk', 'March 2024 Meta Account Building', 'Honkai: Star Rail', '3.7K'], ['7Y1Us0OBfcc', 'Overexplained Guide: Momo', 'Sword of Convallaria', '5.7K'],
+    ['NRrSHRXC6mc', 'First Impressions & Early Review', 'Zenless Zone Zero', '2.1K'], ['gTxdnr56zI0', '1.0 Metagame Analysis', 'Zenless Zone Zero', '1.8K'],
+    ['-286Ih2IeJk', 'Eidolon 1 & 2 Tierlist', 'Honkai: Star Rail', '2.5K'], ['nMd2-XN8s1o', '5.0 Changes Discussion', 'Genshin Impact', '1.4K'],
+    ['k4XZ60IGvwY', 'Character Starter Guide: Maitha', 'Sword of Convallaria', '3.2K'], ['LL49-95DmHU', 'Starter Series: Tyranitar', 'Pokémon Champions', '780']];
+  function best(G) {
+    const art = {};
+    if (G && G.rooms) Object.values(G.rooms).forEach(r => (r.posts || []).forEach(p => { const v = vidId(p); if (v) art[v] = '/post/' + p.s }));
+    const vcard = ([id, t, game, views], n) => {
+      const a = el('a', 'ch-vcard'); a.href = art[id] || 'https://www.youtube.com/watch?v=' + id; if (!art[id]) { a.target = '_blank'; a.rel = 'noopener' }
+      const fig = el('span', 'ch-vthumb'), img = el('img'); img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; fig.append(img);
+      const r = el('span', 'ch-rank', String(n)); r.setAttribute('aria-label', 'Number ' + n); fig.append(r);
+      const body = el('span', 'ch-vbody'); body.append(el('span', 'ch-vtitle', t), el('span', 'ch-vmeta', game + ' · ' + views + ' views'));
+      a.append(fig, body); return a;
+    };
+    const g = $('ch-best-grid'), more = $('ch-best-more'), pairs = [];
+    BEST.slice(0, 6).forEach((v, i) => {
+      const slot = el('div', 'ch-flip'), inner = el('div', 'ch-flip-in'), f = el('div', 'ch-face ch-front'); f.append(vcard(v, i + 1)); inner.append(f);
+      const b = el('div', 'ch-face ch-back'); b.append(vcard(BEST[i + 6], i + 7)); b.inert = true; inner.append(b); pairs.push([f, b]);
+      slot.append(inner); g.append(slot);
+    });
+    BEST.slice(6).forEach((v, i) => more.append(vcard(v, i + 7)));
+    const btn = el('button', 'ch-flipbtn', '↻ Show 7 to 12'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => { const on = !g.classList.contains('is-flipped'); g.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '↻ Back to 1 to 6' : '↻ Show 7 to 12'; pairs.forEach(([f, b]) => { f.inert = on; b.inert = !on }) });
+    document.querySelector('.ch-best-head').append(btn);
+  }
+
   fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null).then(G => {
+    best(G);
     if (G && G.rooms) return draw(G);
     $('ch-now-grid').replaceChildren(el('p', 'post-status', "The game rooms didn't load. Try again in a moment, or open "));
     const p = $('ch-now-grid').firstChild, l = el('a', '', 'Games'); l.href = '/games'; p.append(l, '.');
