@@ -170,7 +170,7 @@
 
     // live and ended links
     box.append(el('h3', { textContent: 'Links' }));
-    if (!links.length) box.append(el('p', { className: 'help', textContent: 'No links yet. Without one, the diary stays closed.' }));
+    if (!links.length) box.append(el('p', { className: 'help', textContent: 'No links yet. You don\'t need one: the diary is open to everyone. A personal link puts a name on a reader for good.' }));
     [...links].reverse().forEach(l => {
       const live = l.expires > Date.now(), url = DIARY + '?k=' + l.token;
       const row = el('div', { className: 'lrow' + (live ? '' : ' ended') }, [
@@ -206,9 +206,13 @@
     // marks, newest first
     const names = Object.fromEntries(readers.map(r => [r.key.slice(2), r.name]));
     const linkName = Object.fromEntries(links.map(l => [l.id, l.name]));
+    // a page shows its newest 60 marks (SHOWN in diary/functions/api/marks.js); older ones wait in the archive, never lost
     const marks = (data.marks || []).filter(m => !m.removed).sort((a, b) => b.at - a.at);
-    box.append(el('h3', { textContent: 'Marks (' + marks.length + ')' }), el('p', { className: 'help', textContent: 'Ink stays for readers. Only you can take a mark away.' }));
-    marks.slice(0, 80).forEach(m => {
+    const seen = {}; marks.forEach(m => { seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
+    const onPages = marks.filter(m => !m.archived), archived = marks.filter(m => m.archived);
+    box.append(el('h3', { textContent: 'Marks on the pages (' + onPages.length + ')' }), el('p', { className: 'help', textContent: 'Ink stays for readers. Only you can take a mark away. Each reader can make 20 marks a day once they have a name. A page shows its newest 60; older ones move to the archive below.' }));
+    const arch = el('details', {}, [el('summary', { textContent: 'The archive (' + archived.length + ')' })]);
+    const row = (m, into) => {
       const rm = el('button', { type: 'button', className: 'btn danger', textContent: 'Take away' });
       rm.addEventListener('click', async () => {
         if (rm.dataset.sure !== '1') { rm.dataset.sure = '1'; rm.textContent = 'Click again'; return; }
@@ -223,9 +227,13 @@
       }
       acts.append(rm);
       const kind = m.type === 'words' ? 'Words: "' + m.text + '"' + (m.ok ? '' : ' (others see a squiggle)') : m.type === 'underline' ? 'Underline' : m.type === 'shade' ? 'Shading' : m.type === 'star' ? 'Star' : m.type === 'spark' ? 'Spark' : 'Heart';
-      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: kind + ' · ' + m.pen + ' · ' + who }),
+      into.append(el('div', { className: 'lrow' }, [el('b', { textContent: kind + ' · ' + m.pen + ' · ' + who }),
         el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), acts]));
-    });
+    };
+    onPages.slice(0, 120).forEach(m => row(m, box));
+    if (onPages.length > 120) box.append(el('p', { className: 'help', textContent: (onPages.length - 120) + ' older marks on the pages are not listed here.' }));
+    archived.forEach(m => row(m, arch));
+    box.append(arch);
   }
 
   // Polaroids (Nero, 16 Dec 2026): screenshots become a collection of polaroids; Mist glues them on a page with a

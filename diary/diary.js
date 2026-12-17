@@ -181,6 +181,7 @@
   // draws hearts, the yellow pencil draws stars and highlights; a tapped phrase gets the tool's line
   const PENS = { ink: '#3f3d66', coral: '#f0706a', yellow: '#f2c14e', graphite: '#6d6a8f' };
   let inkLeft = 2000, INK = 2000;   // the pen's ink for today (the server keeps the real count)
+  let left = 20, CAP = 20;           // scribbles left today: the pencils wear down as they are used (Nero, 17 Dec 2026)
   let pen = 'coral', me = null, armed = null, inkOn = false;
   const keyOf = p => p.dataset.day || p.getAttribute('aria-label');
   const pencils = bookEl.appendChild(el('div', 'pencils'));
@@ -197,6 +198,8 @@
   // the pen's little window shows how much ink is left
   const refreshPen = (left = inkLeft) => { const keep = inkLeft; inkLeft = left; penEls.ink.innerHTML = pencilSvg('ink'); if (pen === 'ink' && hand.classList.contains('on')) hand.innerHTML = pencilSvg('ink'); inkLeft = keep; };
   const dry = () => { const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
+  const wear = () => Object.values(penEls).forEach(b => b.style.setProperty('--wear', (0.4 + 0.6 * Math.max(0, left) / CAP).toFixed(3)));
+  const tired = () => Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); });
   const hand = bookEl.appendChild(el('div', 'hand')); hand.setAttribute('aria-hidden', 'true');
   const handAt = (x, y) => { const br = bookEl.getBoundingClientRect(); hand.innerHTML = pencilSvg(pen); hand.style.transform = `translate(${x - br.left}px, ${y - br.top}px) rotate(-40deg)`; hand.classList.add('on'); penEls[pen].classList.add('lifted'); };
   function disarm() { armed = null; hand.classList.remove('on'); Object.values(penEls).forEach(x => x.classList.remove('lifted')); }
@@ -295,6 +298,7 @@
     if (!r || !r.ok) { pencils.hidden = true; drawInside([]); return; }
     me = await r.json();
     if (typeof me.inkLeft === 'number') { inkLeft = me.inkLeft; INK = me.ink || INK; refreshPen(); }
+    if (typeof me.left === 'number') { left = me.left; CAP = me.cap || CAP; wear(); }
     if (me.view) { pencils.hidden = true; inkOn = false; }   // Mist's own look: no pencils
     else inkOn = true;
     const mr = await fetch('/api/marks').catch(() => null);
@@ -366,10 +370,14 @@
     if (!me.named) { if (!(await nameOnTag(page, m))) return disarm(); first = true; }
     const r = await fetch('/api/marks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...m, page: keyOf(page) }) }).catch(() => null);
     setTimeout(disarm, 700);
-    if (r && r.status === 429) { const j = await r.json().catch(() => ({})); if (typeof j.inkLeft === 'number') { inkLeft = j.inkLeft; refreshPen(); } dry(); return; }
+    if (r && r.status === 429) {
+      const j = await r.json().catch(() => ({})); if (typeof j.inkLeft === 'number') { inkLeft = j.inkLeft; refreshPen(); }
+      if (j.error === 'tired') { left = 0; wear(); tired(); } else dry(); return;
+    }
     if (!r || !r.ok) return;
     const saved = await r.json(); allMarks.push(saved); drawMark(page, saved, animate);
     if (typeof saved.inkLeft === 'number') { inkLeft = saved.inkLeft; refreshPen(); }
+    if (typeof saved.left === 'number') { left = saved.left; wear(); }
     if (first) visitInside();
   }
 
@@ -379,6 +387,7 @@
     if (zoomed || e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid')) return;
     const pr = page.getBoundingClientRect();
     if (held) { held = false; return; }
+    if (me && me.named && left < 1) { tired(); return; }
     if (pen === 'ink' && inkLeft < 4) { dry(); return; }
     // one tap: a phrase gets underlined; anywhere else gets the tool's mark (pen: star, coral pencil: heart)
     const unit = units(page).find(([, u]) => u.contains(e.target));

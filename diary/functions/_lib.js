@@ -38,16 +38,30 @@ export async function unsign(db, raw) {
 }
 export const COOKIE = 'md_r';
 export const cookie = (req, name) => { const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)')); return m ? m[1] : null; };
-// The reader behind this request, or null: a signed cookie from a link that still exists and hasn't run out
+// The reader behind this request, or null. Since 17 Dec 2026 the diary is always open (Nero: "Make the Diary always
+// open"): everyone gets a signed cookie with their own id, kept a year and renewed while they come back. A timed link
+// from the editor still matters: a personal link puts its name on the reader for good, and the owner's look-only link
+// (while it lasts) hides the pencils.
+export const YEAR = 365 * 864e5;
 export async function reader(req, db) {
   const p = await unsign(db, cookie(req, COOKIE));
-  if (!p || !p.uid) return null;   // the link decides how long: extending it in the editor extends every reader
+  if (!p || !p.uid || !/^[a-f0-9]{16}$/.test(p.uid)) return null;
   const links = (await getJ(db, 'mist-diary', 'links')) || [];
-  const link = links.find(l => l.id === p.lid && l.expires > Date.now());
-  if (!link) return null;
-  let name = link.name || '', ok = Boolean(link.name);
+  const link = links.find(l => l.id === p.lid) || null;
+  let name = (link && link.name) || '', ok = Boolean(name);
   if (!name) { const r = await getJ(db, 'mist-diary-readers', 'r/' + p.uid); if (r && !r.removed) { name = r.name; ok = Boolean(r.ok); } }
-  return { uid: p.uid, lid: p.lid, exp: link.expires, cexp: p.exp, name, ok, personal: Boolean(link.name), view: link.view === true };
+  return { uid: p.uid, lid: p.lid || 'open', exp: p.exp || 0, name, ok, personal: Boolean(link && link.name),
+    view: Boolean(link && link.view === true && link.expires > Date.now()) };
+}
+export const newUid = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+export const readerCookie = async (db, uid, lid) => { const exp = Date.now() + YEAR;
+  return `${COOKIE}=${await sign(db, { uid, lid, exp })}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(exp).toUTCString()}`; };
+// A second fence for people who clear their cookies: a daily count per network address, kept only as a keyed hash
+// that changes every day (the address itself is never stored).
+export async function netKey(req, db) {
+  const ip = req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for') || 'none', day = new Date().toISOString().slice(0, 10);
+  const sig = await crypto.subtle.sign('HMAC', await key(db), new TextEncoder().encode('net|' + day + '|' + ip));
+  return 'a/' + day + '/' + b64u(sig).slice(0, 16);
 }
 export const cleanName = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 

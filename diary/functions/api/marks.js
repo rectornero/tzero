@@ -3,7 +3,19 @@
 //   POST { page, type: "heart"|"star"|"underline"|"words", x, y, pen: "ink"|"coral", ref, text } -> the new mark
 // The ink pen (stars, words anywhere) runs on ink: INK a day per reader, refilled each day (Nero, 17 Dec 2026:
 // "make the ink be the limit"). The coral pencil never runs out. Words show to others once Nero lets them.
-import { json, listJ, putJ, getJ } from '../_lib.js';
+import { json, listJ, putJ, getJ, netKey } from '../_lib.js';
+// Nero, 17 Dec 2026: "Cap the number of scribbles per user per day, after they choose a name" and "if it gets too
+// many scribbles ... the old ones go away and into an archive. No scribble should ever go lost".
+export const CAP = 20;        // marks a named reader can make each day (any tool); the pencils wear down as they go
+export const NET_CAP = 80;    // marks a day from one network address, for readers who clear their cookies
+export const SHOWN = 60;      // newest marks shown on a page; older ones move to the archive (kept, never deleted)
+export const dayKey = uid => 'n/' + uid + '/' + new Date().toISOString().slice(0, 10);
+// the marks a page shows: the newest SHOWN of those not removed; the rest are "archived" (the editor still lists them)
+export function onPage(marks) {
+  const by = {}; marks.filter(m => !m.removed).forEach(m => (by[m.page] = by[m.page] || []).push(m));
+  const shown = new Set(); Object.values(by).forEach(l => l.sort((a, b) => b.at - a.at).slice(0, SHOWN).forEach(m => shown.add(m)));
+  return marks.map(m => ({ ...m, archived: !m.removed && !shown.has(m) }));
+}
 export const INK = 2000;   // plenty for now (Nero, 17 Dec 2026: one reader so far); lower it later if needed
 export const cost = (type, pen, text) => pen !== 'ink' ? 0 : type === 'words' ? text.length : 4;
 export const inkKey = uid => 'i/' + uid + '/' + new Date().toISOString().slice(0, 10);
@@ -13,7 +25,7 @@ export async function onRequestGet({ env, data }) {
   const [marks, readers, links] = await Promise.all([listJ(db, 'mist-diary-marks'), listJ(db, 'mist-diary-readers', 'r/'), getJ(db, 'mist-diary', 'links')]);
   const names = {}; readers.forEach(r => { names[r.key.slice(2)] = r; });
   const personal = {}; (links || []).forEach(l => { if (l.name) personal[l.id] = l.name; });
-  return json({ marks: marks.filter(m => !m.removed).map(m => {
+  return json({ marks: onPage(marks).filter(m => !m.removed && !m.archived).map(m => {
     const mine = m.uid === me.uid, r = names[m.uid];
     const name = personal[m.lid] || (r && !r.removed && (r.ok || mine) ? r.name : '');
     return { id: m.key, page: m.page, type: m.type, x: m.x, y: m.y, pen: m.pen, ref: m.ref || null, name, mine,
@@ -41,17 +53,16 @@ export async function onRequestPost({ request, env, data }) {
   }
   if ((type === 'star' || type === 'shade') && pen !== 'yellow') return json({ error: 'stars and highlights are the yellow pencil\'s' }, 400);
   if (type === 'heart' && pen !== 'coral') return json({ error: 'hearts are the coral pencil\'s' }, 400);
-  const c = cost(type, pen, text), ik = inkKey(me.uid);
-  const used = ((await getJ(env.DB, 'mist-diary-readers', ik)) || { used: 0 }).used;
-  if (used + c > INK) return json({ error: 'dry', inkLeft: INK - used }, 429);
-  if (c) await putJ(env.DB, 'mist-diary-readers', ik, { used: used + c });
-  // a soft ceiling against runaway scripts; people never reach it
-  const day = new Date().toISOString().slice(0, 10), ck = 'n/' + me.uid + '/' + day;
-  const n = (await getJ(env.DB, 'mist-diary-readers', ck)) || { n: 0 };
-  if (n.n >= 200) return json({ error: 'the pencil is tired today' }, 429);
-  await putJ(env.DB, 'mist-diary-readers', ck, { n: n.n + 1 });
+  // today's scribbles: CAP per reader, NET_CAP per network address (cookies alone can be cleared)
+  const ck = dayKey(me.uid), nk = await netKey(request, env.DB);
+  const [n, net, inkUsed] = await Promise.all([getJ(env.DB, 'mist-diary-readers', ck), getJ(env.DB, 'mist-diary-readers', nk), getJ(env.DB, 'mist-diary-readers', inkKey(me.uid))]);
+  const done = (n && n.n) || 0, used = (inkUsed && inkUsed.used) || 0, c = cost(type, pen, text);
+  if (done >= CAP || ((net && net.n) || 0) >= NET_CAP) return json({ error: 'tired', left: 0, inkLeft: INK - used }, 429);
+  if (used + c > INK) return json({ error: 'dry', inkLeft: INK - used, left: CAP - done }, 429);
+  await Promise.all([putJ(env.DB, 'mist-diary-readers', ck, { n: done + 1 }), putJ(env.DB, 'mist-diary-readers', nk, { n: ((net && net.n) || 0) + 1, names: (net && net.names) || 0 }),
+    c ? putJ(env.DB, 'mist-diary-readers', inkKey(me.uid), { used: used + c }) : null]);
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const m = { page: String(b.page), type, x: num(b.x), y: num(b.y), pen, ref, uid: me.uid, lid: me.lid, at: Date.now(), ...(type === 'words' ? { text, ok: false } : {}) };
   await putJ(env.DB, 'mist-diary-marks', id, m);
-  return json({ id, page: m.page, type, x: m.x, y: m.y, pen, ref, name: me.name, mine: true, inkLeft: INK - used - c, ...(text ? { text, len: text.length } : {}) });
+  return json({ id, page: m.page, type, x: m.x, y: m.y, pen, ref, name: me.name, mine: true, inkLeft: INK - used - c, left: CAP - done - 1, ...(text ? { text, len: text.length } : {}) });
 }

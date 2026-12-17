@@ -1,6 +1,6 @@
-// The diary is only here while one of Mist's timed links is (Nero, 16 Dec 2026: "Strict temporary links").
-// ?k=<token> from a live link leaves a signed cookie until that link runs out; without one, nothing is on the table.
-import { getJ, sign, unsign, reader, cookie, COOKIE, CLOSED } from './_lib.js';
+// Mist's Diary is always open (Nero, 17 Dec 2026: "Make the Diary always open"; before that only timed links opened it).
+// Every visitor gets a signed cookie with their own id; ?k=<token> from a timed link adds that link's name or look.
+import { getJ, unsign, reader, cookie, COOKIE, CLOSED, newUid, readerCookie } from './_lib.js';
 
 const OPEN = /^\/(img\/|parts\/|diary\.(css|js)$|favicon|robots\.txt$|nothing-hidden\/?$)/; // the Nothing hidden sheet is for everyone
 
@@ -16,24 +16,24 @@ export async function onRequest(ctx) {
     : new Response(CLOSED, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   if (OPEN.test(url.pathname)) return next();
   const db = env.DB;
+  if (!db) return new Response(CLOSED, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+  // a timed link from the editor: the reader keeps their id and takes the link's name or look
   const k = url.searchParams.get('k');
-  if (k && db) {
+  if (k) {
     const links = (await getJ(db, 'mist-diary', 'links')) || [];
     const link = links.find(l => l.token === k && l.expires > Date.now());
     if (link) {
       const was = await unsign(db, cookie(request, COOKIE));
-      const uid = (was && was.uid) || crypto.randomUUID().replace(/-/g, '').slice(0, 16);
-      const c = await sign(db, { uid, lid: link.id, exp: link.expires });
-      return new Response(null, { status: 302, headers: { Location: '/', 'Cache-Control': 'no-store',
-        'Set-Cookie': `${COOKIE}=${c}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(link.expires).toUTCString()}` } });
+      const uid = (was && /^[a-f0-9]{16}$/.test(was.uid || '') && was.uid) || newUid();
+      return new Response(null, { status: 302, headers: { Location: '/', 'Cache-Control': 'no-store', 'Set-Cookie': await readerCookie(db, uid, link.id) } });
     }
   }
-  const r = db && await reader(request, db);
-  if (r) {
-    ctx.data.reader = r; const res = await next(); const h = new Headers(res.headers); h.set('Cache-Control', 'no-store'); h.set('X-Robots-Tag', 'noindex');
-    if (r.cexp !== r.exp) h.append('Set-Cookie', `${COOKIE}=${await sign(db, { uid: r.uid, lid: r.lid, exp: r.exp })}; Path=/; HttpOnly; Secure; SameSite=Lax; Expires=${new Date(r.exp).toUTCString()}`);
-    return new Response(res.body, { status: res.status, headers: h });
-  }
-  if (url.pathname.startsWith('/api/')) return new Response('{"error":"closed"}', { status: 403, headers: { 'Content-Type': 'application/json' } });
-  return new Response(CLOSED, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  // always open: anyone without a cookie gets one now; a cookie with under 300 days left is renewed for a year
+  let r = await reader(request, db), set = null;
+  if (!r) { const uid = newUid(); set = await readerCookie(db, uid, 'open'); r = { uid, lid: 'open', exp: 0, name: '', ok: false, personal: false, view: false }; }
+  else if (r.exp - Date.now() < 300 * 864e5) set = await readerCookie(db, r.uid, r.lid);
+  ctx.data.reader = r;
+  const res = await next(); const h = new Headers(res.headers); h.set('Cache-Control', 'no-store'); h.set('X-Robots-Tag', 'noindex');
+  if (set) h.append('Set-Cookie', set);
+  return new Response(res.body, { status: res.status, headers: h });
 }
