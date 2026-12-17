@@ -254,7 +254,7 @@ for (const g of GAMES) {
 }
 
 // The Games page (Nero, 17 Dec 2026): six games on show, the two newest tagged New; our games by how soon you can play them
-const SHOWCASE = ['petit-planet', 'bang-dream-our-notes', 'neverness-to-everness', 'zenless-zone-zero', 'pokemon-champions'];
+const SHOWCASE = ['petit-planet', 'bang-dream-our-notes', 'neverness-to-everness', 'zenless-zone-zero', 'honkai-star-rail', 'stella-sora'];
 const FRESH = ['petit-planet', 'bang-dream-our-notes'];
 const OURS_ORDER = ['contrary-garden', 'our-place', 'starchasers', 'ai-ice', 'liminal-outliers', 'overgame', 'limout-lost-memories'];
 const LABELS = { 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
