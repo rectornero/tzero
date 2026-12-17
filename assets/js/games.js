@@ -657,12 +657,33 @@
     // Made by Artache (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
     // Six on show (Nero, 17 Dec 2026): the games he plays now, the newest first; everything else in "All games" below
     const SHOW = [...(G.showcase || []), G.trying].map(k => k && G.rooms[k]).filter(Boolean);
+    // the back of the six (Nero, 17 Dec 2026): one button flips every card to the games he still plays sometimes, ranked 1-6
+    const BACK = (G.sometimes || []).map(k => G.rooms[k]).filter(Boolean);
     if (SHOW.length) {
       const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Games we play'), el('p', '', 'One game from each studio we follow, and the one Nero is trying now. Tap ⏻ to play it yourself.'));
-      const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', 3);
-      SHOW.forEach(r => grid.append(cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre))));
-      s.append(h, grid); parts.push(s);
+      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s six, ranked. Tap ⏻ to play one yourself.');
+      h.append(t, sub);
+      const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
+      const ranked = (r, i) => { let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank', String(i + 1)); n.setAttribute('aria-label', 'Number ' + (i + 1)); b.prepend(n); return b };
+      const backs = [];
+      SHOW.forEach((r, i) => {
+        const slot = el('div', 'gm-flip'), inner = el('div', 'gm-flip-in');
+        const front = el('div', 'gm-face gm-front'); front.append(ranked(r, i)); inner.append(front);
+        if (BACK[i]) { const back = el('div', 'gm-face gm-back'); back.append(ranked(BACK[i], i)); back.inert = true; backs.push([front, back]); inner.append(back) }
+        slot.append(inner); grid.append(slot);
+      });
+      s.append(h);
+      if (backs.length) {
+        const btn = el('button', 'gm-flipbtn', '↻ Games we still play sometimes'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => {
+          const on = !grid.classList.contains('is-flipped'); grid.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
+          btn.textContent = on ? '↻ Games we play now' : '↻ Games we still play sometimes';
+          t.textContent = on ? 'Games we still play sometimes' : 'Games we play';
+          backs.forEach(([f, b]) => { f.inert = on; b.inert = !on });
+        });
+        h.append(btn);
+      }
+      s.append(grid); parts.push(s);
     }
     const OO = G.oursOrder || [];
     const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => ((OO.indexOf(x.key) + 1 || 99) - (OO.indexOf(y.key) + 1 || 99)) || byOrder(x, y));

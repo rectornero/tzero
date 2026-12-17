@@ -766,3 +766,19 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .gm-show .gm-play{width:36px;height:36px;font-size:18px;top:6px;right:6px}
 }
 .gm-trying{background:#13224b}
+
+/* the six flip to the games Nero still plays sometimes (17 Dec 2026), ranked 1-6 */
+.gm-flipbtn { margin-top: .5rem; font: 600 .9rem/1 inherit; padding: .55rem .9rem; border-radius: 999px; border: 1px solid #13224b; background: #fff; color: #13224b; cursor: pointer; }
+.gm-flipbtn[aria-pressed="true"] { background: #13224b; color: #fff; }
+.gm-flip { perspective: 1400px; }
+.gm-flip-in { display: grid; height: 100%; transition: transform .6s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.gm-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-width: 0; }
+.gm-face > * { height: 100%; }
+.gm-back { transform: rotateY(180deg); }
+.gm-flipgrid.is-flipped .gm-flip-in { transform: rotateY(180deg); }
+.gm-flip:nth-child(2) .gm-flip-in { transition-delay: .05s } .gm-flip:nth-child(3) .gm-flip-in { transition-delay: .1s }
+.gm-flip:nth-child(4) .gm-flip-in { transition-delay: .15s } .gm-flip:nth-child(5) .gm-flip-in { transition-delay: .2s } .gm-flip:nth-child(6) .gm-flip-in { transition-delay: .25s }
+@media (prefers-reduced-motion: reduce) { .gm-flip-in { transition: none } }
+.gm-show .gm-cardbox { position: relative; }
+.gm-rank { position: absolute; z-index: 3; top: .5rem; left: .5rem; min-width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 1rem/1 inherit; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.gm-back .gm-status { display: none; }

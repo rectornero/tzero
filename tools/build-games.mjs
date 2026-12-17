@@ -255,12 +255,14 @@ for (const g of GAMES) {
 
 // The Games page (Nero, 17 Dec 2026): six games on show, the two newest tagged New; our games by how soon you can play them
 // six showcase games, Nero's ranking from the voice call (17 Dec 2026, 18:03 UTC); no 'Now trying' slot
-const SHOWCASE = ['petit-planet', 'zenless-zone-zero', 'neverness-to-everness', 'bang-dream-our-notes', 'arknights-endfield', 'nexus-anima']; // 18:04: new first, upcoming last
+const SHOWCASE = ['zenless-zone-zero', 'neverness-to-everness', 'bang-dream-our-notes', 'petit-planet', 'nexus-anima', 'arknights-endfield']; // Nero's ranking 1-6 (18:09), tags say New/Upcoming
 const TRYING = null;
+// the six on the back of the showcase: games Nero still plays sometimes, his ranking (voice, 17 Dec 2026 18:08)
+const SOMETIMES = ['honkai-star-rail', 'pokemon-tcg-pocket', 'stella-sora', 'chaos-zero-nightmare', 'snowbreak', 'girls-frontline-2'];
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
 const OURS_ORDER = ['contrary-garden', 'our-place', 'starchasers', 'ai-ice', 'liminal-outliers', 'overgame', 'limout-lost-memories'];
 const LABELS = { 'nexus-anima': 'Upcoming', 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
-const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, rooms: {} };
+const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, sometimes: SOMETIMES, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, rooms: {} };
 for (const room of Object.values(rooms)) {
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
