@@ -15,7 +15,7 @@
 
   function card(r, era) {
     const vids = r.posts.filter(isVideo), a = el('a', 'ch-card');
-    a.href = '/games/' + encodeURIComponent(r.key);
+    a.href = r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + encodeURIComponent(r.key);
     if (r.accent) a.style.setProperty('--acc', r.accent);
     const fig = el('span', 'ch-art'), img = el('img');
     img.src = r.art && r.art.src || ''; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';

@@ -56,7 +56,7 @@
 .gm-roomhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
 .gm-roomhead h1{font:800 clamp(36px,5.4vw,64px)/1 var(--display);letter-spacing:-.035em;margin:8px 0 4px;color:var(--ink)}
 .gm-info{display:flex;flex-direction:column;gap:8px}
-.gm-enter{align-self:flex-start;margin-top:6px}
+
 .gm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0 0}
 .gm-meter.big{flex-wrap:wrap;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:14px 16px;align-content:flex-start}
 .gm-meter.big .gm-bar{max-width:none;height:8px}

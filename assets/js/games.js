@@ -265,7 +265,7 @@
   // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
   function card(r, ng, g, slim) {
     // our own games are the highlighted ones: inverted, on a deep blue (Nero, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
-    const c = a('/games/' + r.key, 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
+    const c = a((r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key), 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
     if (g && g.color) c.style.setProperty('--gc', g.color);
     // the title sits over the bottom of the card's art on a dark band (rounds 5-6); our highlighted cards also carry their
     // own art, blurred and dark, under the body (style check: a flat navy read as "bad")
@@ -740,7 +740,6 @@
     const nv = (r.yt && r.yt.videos.length) || 0;
     const st = el('p', 'gm-stats'); st.append(...(r.count ? [el('span', '', plural(r.count, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     if (r.take) info.append(el('p', 'gm-take big', r.take));
-    if (r.home) info.append(a(r.home, 'btn gm-enter', 'Enter the world →'));
     // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
     if (r.cover) { head.classList.add('gm-covered'); head.style.setProperty('--cover', 'url("' + r.cover + '")'); if (r.blurb) info.append(el('p', 'gm-take big', r.blurb)) }
     head.append(info);
