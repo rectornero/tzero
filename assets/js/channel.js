@@ -112,7 +112,7 @@
     ['BqSZgwZKMVk', 'March 2024 Meta Account Building', 'Honkai: Star Rail', '3.7K'], ['7Y1Us0OBfcc', 'Overexplained Guide: Momo', 'Sword of Convallaria', '5.7K'],
     ['NRrSHRXC6mc', 'First Impressions & Early Review', 'Zenless Zone Zero', '2.1K'], ['gTxdnr56zI0', '1.0 Metagame Analysis', 'Zenless Zone Zero', '1.8K'],
     ['-286Ih2IeJk', 'Eidolon 1 & 2 Tierlist', 'Honkai: Star Rail', '2.5K'], ['nMd2-XN8s1o', '5.0 Changes Discussion', 'Genshin Impact', '1.4K'],
-    ['k4XZ60IGvwY', 'Character Starter Guide: Maitha', 'Sword of Convallaria', '3.2K'], ['LL49-95DmHU', 'Starter Series: Tyranitar', 'Pokémon Champions', '780']];
+    ['TxVK_MiHfTk', 'The End of the Journey', 'Honkai: Star Rail', '332'], ['zx3-n_Zjg9E', 'What Brought Me Back to...', 'Genshin Impact', '702']];
   function best(G) {
     const art = {};
     if (G && G.rooms) Object.values(G.rooms).forEach(r => (r.posts || []).forEach(p => { const v = vidId(p); if (v) art[v] = '/post/' + p.s }));
