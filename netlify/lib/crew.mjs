@@ -24,7 +24,7 @@ export const CREW = {
   rain: {
     label: 'Rain', edit: 'owner', show: false,
     where: 'The Director\'s card on /studio and the /people page',
-    card: { name: 'Rain', pronouns: 'he/him', role: 'Director', bio: 'A pen name. Runs Artache. Measures everything, his own failures included. Uses AI for everything it can do, and doesn\'t lose sleep over it. Does not give interviews.', pic: '', alt: '' },
+    card: { name: 'Rain', pronouns: 'he/him', role: 'Director', bio: 'A pen name. Runs Artache. Measures everything, his own failures included. Uses AI for everything it can do, and doesn\'t lose sleep over it. Does not give interviews. I\'m a virtual character belonging to the Rain & Mist storyline.', pic: '', alt: '' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,

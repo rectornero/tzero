@@ -91,6 +91,7 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 .member .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--abyss);color:var(--sun);font-family:var(--display);font-weight:800;font-size:24px;margin-bottom:4px;image-rendering:pixelated}
 .av-claude{image-rendering:auto!important;background:#faf8f4!important;border:1px solid rgba(26,90,166,.12)}
 
+.meta-note{margin-top:10px!important;font-family:"Geist Mono",monospace;font-size:13px!important;color:var(--soft)}
 .av-rain svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .memo{max-width:680px;padding:26px 30px;background:#fff;border:1px solid var(--b2);border-top:6px solid var(--abyss);border-radius:4px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
 .memo-head{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--b2);font-family:"Geist Mono",monospace;font-size:14px}
