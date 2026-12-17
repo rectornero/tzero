@@ -444,3 +444,8 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .pass-end small,.dep-head,.hw-pill i{font-size:12px}
 .card .tag{color:color-mix(in srgb,var(--b2) 82%,#000)}
 .card-world{color:color-mix(in srgb,var(--wc) 78%,#000)}.card-world i{background:color-mix(in srgb,var(--wc) 78%,#000)}
+
+/* Atlas (Nero, 17 Dec 2026): TZERØ is the home port, not a game: blue with white text; game rows show their rank */
+.atlas-row.atlas-home{background:#1a3fa6;color:#fff;border-radius:10px}
+.atlas-row.atlas-home .atlas-txt b,.atlas-row.atlas-home .atlas-txt small,.atlas-row.atlas-home .atlas-code{color:#fff}
+.atlas-row.atlas-home .atlas-code{background:rgba(255,255,255,.18);border-color:transparent}

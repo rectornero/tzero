@@ -217,10 +217,12 @@ window.TZW = (() => {
     if (atlas) { closeAtlas(true); return }
     const a0 = document.activeElement; opener = a0 && a0 !== document.body && (a0.id === 'portal' || a0 === c) ? a0 : c;
     atlas = el('div', 'atlas'); atlas.setAttribute('role', 'dialog'); atlas.setAttribute('aria-label', 'Atlas of game worlds'); atlas.setAttribute('aria-modal', 'true');
-    const s = stamps(), keys = Object.keys(REG).filter(k => !REG[k].hidden);
-    const seen = keys.filter(k => s[k]).length;
+    // Nero, 17 Dec 2026: the home port first (it is not a game), then our games in his ranking; no passport stamps here;
+    // worlds marked "atlas": false (the old archive, games folded into a series) stay off the list
+    const keys = Object.keys(REG).filter(k => !REG[k].hidden && REG[k].atlas !== false)
+      .sort((x, y) => (x === 'tzero' ? -1 : y === 'tzero' ? 1 : (REG[x].rank || 99) - (REG[y].rank || 99)));
     const head = el('div', 'atlas-head');
-    head.append(el('b', '', 'Atlas'), el('span', '', 'Passport: ' + seen + ' of ' + keys.length + ' worlds stamped'));
+    head.append(el('b', '', 'Atlas'), el('span', '', 'Our games, ranked by Nero'));
     const list = el('ol', 'atlas-list');
     const here = root.dataset.world || 'tzero';
     keys.forEach(k => {
@@ -229,9 +231,9 @@ window.TZW = (() => {
       if (k === here) a.setAttribute('aria-current', 'true');
       const code = el('span', 'atlas-code', W.code);
       const txt = el('span', 'atlas-txt'); txt.append(el('b', '', W.name), el('small', '', W.genre));
-      const st = el('span', 'atlas-stamp' + (s[k] ? ' on' : ''), s[k] ? '✦' : '');
-      st.title = s[k] ? 'Stamped ' + s[k] : 'Not visited yet';
-      a.append(code, txt, st); li.append(a); list.append(li);
+      if (k === 'tzero') a.classList.add('atlas-home');
+      else if (W.rank) code.textContent = W.rank;
+      a.append(code, txt); li.append(a); list.append(li);
     });
     atlas.append(head, list, el('p', 'atlas-note', 'Every article lives in a game world. Read one and the page travels there.'));
     document.body.appendChild(atlas);
