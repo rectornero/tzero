@@ -58,6 +58,11 @@
     nav.append(el('div', {}, [el('h2', { textContent: 'Days' }), add, ul]));
     ['playing', 'making'].forEach(list => {
       const name = list === 'playing' ? 'Playing' : 'Making';
+      if (list === 'making') {
+        const t = el('input', { type: 'checkbox', checked: book.makingShown === true });
+        t.addEventListener('change', () => { book.makingShown = t.checked; touch(); });
+        nav.append(el('label', { className: 'help' }, [t, ' Show the Making pages in the diary']));
+      }
       group(name, list, p => p.name || '(no name)', p => p.title || '', `+ New ${name} page`, () => {
         book[list].push({ name: '', title: '', text: '', ideas: [], pic: '' }); sel = { list, i: book[list].length - 1 }; touch(); draw();
       });

@@ -63,7 +63,9 @@
     paras(s, d.text); ideas(s, d.ideas); polaroids(s, d.stuck);
     holder.insertBefore(s, back);
   });
-  [['playing', 'Playing', book.playingIntro, book.playing, false], ['making', 'Making', book.makingIntro, book.making, true]].forEach(([sec, label, intro, list, shy]) => {
+  // "Making" (games as Mist's own) stays out unless the editor turns it on: Mist is not part of Artache (Nero, 17 Dec 2026)
+  [['playing', 'Playing', book.playingIntro, book.playing, false], ['making', 'Making', book.makingIntro, book.makingShown ? book.making : null, true]]
+    .filter(([sec, , , list]) => sec !== 'making' || list).forEach(([sec, label, intro, list, shy]) => {
     const dv = section(sec, label); dv.classList.add('divider');
     dv.appendChild(el('p', 'sec-k', label));
     dv.appendChild(el('h2', '', (intro && intro.title) || label));
