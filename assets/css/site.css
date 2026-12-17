@@ -310,3 +310,9 @@ html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
 .rk:not([data-rk="1"]):not([data-rk="2"]):not([data-rk="3"]) i{display:none}
 .rk:not([data-rk="1"]):not([data-rk="2"]):not([data-rk="3"]){padding:3px 9px}
 .card-pic.tall{object-fit:contain;background:#13224b}
+/* The flip to the next six (Nero, 17 Dec 19:35: "something I don't notice"): beside the heading, filled, plain words */
+.art-flipbtn.art-flipbtn,.ch-flipbtn.ch-flipbtn,.gm-flipbtn.gm-flipbtn{margin:0;align-self:center;font:700 14px/1 var(--body,inherit);padding:9px 15px;border-radius:999px;border:1.5px solid #13224b;background:#13224b;color:#fff;cursor:pointer;box-shadow:0 2px 8px -3px rgba(19,34,75,.5)}
+.art-flipbtn:hover,.ch-flipbtn:hover,.gm-flipbtn:hover{background:#1a3fa6;border-color:#1a3fa6}
+.art-flipbtn[aria-pressed="true"],.ch-flipbtn[aria-pressed="true"],.gm-flipbtn[aria-pressed="true"]{background:#fff;color:#13224b}
+/* One look for every ranked six (Nero, 17 Dec 19:37): no white panel behind the Articles and Channel sixes, like Games */
+.art-six.art-six,.ch-best.ch-best{padding:0;background:none;border:0;box-shadow:none;border-radius:0}

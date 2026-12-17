@@ -25,7 +25,7 @@
   --display:"Bebas Neue","Geist",system-ui,sans-serif;--mono:"JetBrains Mono","Geist Mono",ui-monospace,monospace}
 :root[data-world=ai-ice],.ad-sheet[data-world=ai-ice]{
   --sun:#0b1433;--sand:#0f2140;--sky:#123a52;--b1:#2f6f86;--b2:#2a8ea0;--b3:#1d6474;--abyss:#081029;--ink:#14203d;--soft:#56688c;
-  --page-ink:#eaf6ff;--page-soft:#a8c4dc;--paper:#f8fbff;--w-accent:#ffcf9a;
+  --page-ink:#eaf6ff;--page-soft:#a8c4dc;--paper:#f8fbff;--w-accent:#7fd0f5;
   --display:"Unbounded","Geist",system-ui,sans-serif;--body:"Outfit","Geist",system-ui,sans-serif}
 :root[data-world=archive],.ad-sheet[data-world=archive]{
   --sun:#f4ead6;--sand:#efe0c2;--sky:#e8d4ae;--b1:#d9bb8a;--b2:#a8642e;--b3:#7a4520;--abyss:#3a2616;--ink:#2e2015;--soft:#76604a;
@@ -115,7 +115,7 @@ header .wrap{flex-wrap:nowrap}
 .card[data-world=liminal-outliers],.world-strip[data-world=liminal-outliers]{--wc:#4f8a8f;--wg:#8cc63f}
 .card[data-world=deadend],.world-strip[data-world=deadend]{--wc:#8e4517;--wg:#ffb347}
 .card[data-world=overgame],.world-strip[data-world=overgame]{--wc:#7a1420;--wg:#ff3b4e}
-.card[data-world=ai-ice],.world-strip[data-world=ai-ice]{--wc:#1d6474;--wg:#ffcf9a}
+.card[data-world=ai-ice],.world-strip[data-world=ai-ice]{--wc:#1d6474;--wg:#7fd0f5}
 .card[data-world=archive],.world-strip[data-world=archive]{--wc:#7a4520;--wg:#e0a86a}
 
 /* ---------- cards in a world ---------- */
@@ -157,12 +157,12 @@ header .wrap{flex-wrap:nowrap}
 .arrival[data-to=liminal-outliers]{--wc:#2f5f66;--wg:#8cc63f}
 .arrival[data-to=deadend]{--wc:#1f1828;--wg:#ffb347}
 .arrival[data-to=overgame]{--wc:#17121c;--wg:#ff3b4e}
-.arrival[data-to=ai-ice]{--wc:#0f2140;--wg:#ffcf9a}
+.arrival[data-to=ai-ice]{--wc:#0f2140;--wg:#7fd0f5}
 .arrival[data-to=archive]{--wc:#3a2616;--wg:#e0a86a}
 .arrival[data-to=tzero]{--wc:#13224b;--wg:#d7182a}
 .arrival[data-to=contrary-garden]{--wc:#1d4a2a;--wg:#9be37a}
 .arrival[data-to=our-place]{--wc:#7a2552;--wg:#ffb6d3}
-.arrival[data-to=survivathon]{--wc:#2a2e38;--wg:#c9d1dc}
+.arrival[data-to=survivathon]{--wc:#4a1f3d;--wg:#ff9ccf}
 .gate{position:absolute;top:0;bottom:0;width:50.5%;background:var(--wc);animation:gate-in .38s cubic-bezier(.7,0,.3,1) both}
 .gate-l{left:0;transform-origin:left}.gate-r{right:0;transform-origin:right}
 .gate::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--wg);opacity:.8}
@@ -343,7 +343,7 @@ a.dep-row:hover,a.dep-row:focus-visible{background:rgba(255,255,255,.07);transfo
 .ns-go{font:500 13px "Geist Mono",monospace;color:var(--wg,#ffd27a);margin-top:4px}
 .next-stop[data-world=starchasers]{--wc:#2a2163;--wg:#ffd27a}.next-stop[data-world=liminal-outliers]{--wc:#2f5f66;--wg:#8cc63f}
 .next-stop[data-world=deadend]{--wc:#2b2036;--wg:#ffb347}.next-stop[data-world=overgame]{--wc:#2a0d14;--wg:#ff3b4e}
-.next-stop[data-world=ai-ice]{--wc:#0f2a48;--wg:#ffcf9a}.next-stop[data-world=archive]{--wc:#5a3a20;--wg:#e0a86a}
+.next-stop[data-world=ai-ice]{--wc:#0f2a48;--wg:#7fd0f5}.next-stop[data-world=archive]{--wc:#5a3a20;--wg:#e0a86a}
 :root[data-dark] .hero-links a{background:rgba(255,255,255,.08)}
 :root[data-dark] .hw-pill{background:rgba(255,255,255,.08);color:var(--page-ink)}
 :root[data-dark] .hw-pill:hover{background:rgba(255,255,255,.16)}
@@ -452,3 +452,18 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .atlas-row.atlas-home{background:#1a3fa6;color:#fff;border-radius:10px}
 .atlas-row.atlas-home .atlas-txt b,.atlas-row.atlas-home .atlas-txt small,.atlas-row.atlas-home .atlas-code{color:#fff}
 .atlas-row.atlas-home .atlas-code{background:rgba(255,255,255,.18);border-color:transparent}
+
+/* One colour per destination, the same in the Atlas menu, on the page and in the travel (Nero, 17 Dec 2026 19:39):
+   TZERØ red, Contrary Quest yellow, Liminal Outliers green, Contrary Cards light blue, Conquest pink,
+   LimOut: Overgame a deeper red, Contrary Garden its own forest green */
+.atlas-row[data-w]{--wt:#fff}
+.atlas-row[data-w=tzero]{--wc:#d7182a}
+.atlas-row[data-w=starchasers]{--wc:#f2b705;--wt:#2a1d00}
+.atlas-row[data-w=liminal-outliers]{--wc:#6fa82a;--wt:#fff}
+.atlas-row[data-w=ai-ice]{--wc:#4fb8e8;--wt:#06263a}
+.atlas-row[data-w=survivathon]{--wc:#e0559b}
+.atlas-row[data-w=overgame]{--wc:#9e1233}
+.atlas-row[data-w=contrary-garden]{--wc:#2f7a3a}
+.atlas-row[data-w] .atlas-code{background:var(--wc);color:var(--wt)}
+.atlas-row.atlas-home{background:#d7182a}
+.atlas-row.atlas-home:hover,.atlas-row.atlas-home:focus-visible{background:#b3121f}
