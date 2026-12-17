@@ -231,6 +231,24 @@
     return box;
   }
 
+  // Mist's note (Nero, 17 Dec 2026): Mist, the site's young, clever gacha advisor (careful with AI too), leaves one short line at the end of every
+  // article (assets/mist.json, keyed by slug). Ache stays the irreverent, gacha-wary one. Mist is a character; her
+  // portrait is made with AI, and the note says so. One small static file, fetched once per article view.
+  const MIST = fetch('/assets/mist.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  function mistNote(line) {
+    const box = el('aside', 'mist-note');
+    box.setAttribute('aria-label', "Mist's note on this article");
+    const pic = el('img', 'mist-face'); pic.src = '/assets/img/people/mist-160.webp'; pic.alt = ''; pic.width = 56; pic.height = 56; pic.loading = 'lazy'; pic.decoding = 'async';
+    const main = el('div', 'mist-main');
+    main.append(el('span', 'mist-kicker', 'Mist’s note'), el('p', 'mist-line', line));
+    const sign = el('span', 'mist-sign');
+    const who = el('a', '', 'Mist'); who.href = '/studio#people';
+    sign.append('— ', who, ', our gacha advisor · a character, portrait made with AI');
+    main.append(sign);
+    box.append(pic, main);
+    return box;
+  }
+
   // Next-gen reorg (Nero, Nov 2026): an old gacha post carries post.ng, frozen with it from assets/nextgen.json
   // by tools/freeze-archive.mjs: a "Then and now" note per game (Nero's words), a version stamp, the original title
   // of a retitled post, margin notes next to old spending advice, a 2026 afterword and the series it belongs to.
@@ -429,6 +447,7 @@
     sheet.append(body);
     if (ng && ng.afterword) sheet.append(afterword(ng));
     const end = el('div', 'post-end');
+    MIST.then(m => { const line = m && m[post.slug]; if (line && !sheet.querySelector('.mist-note')) end.before(mistNote(line)) });
     end.append(foot, subscribeCard(Boolean(body.querySelector('figure.video[data-nero]'))), share(post));
     sheet.append(end);
     linkNextGen(sheet);

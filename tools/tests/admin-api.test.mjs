@@ -415,8 +415,8 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   ok('not-a-picture is refused', pr.status === 415);
   r = await call(site, 'PUT', '/api/settings/crew/nero', { pic, alt: '', pronouns: 'he/him', bio: 'New words' }, NERO);
   ok('Nero saves his profile', r.status === 200 && r.body.profile.pic === pic && r.body.profile.name === 'Nero' && r.body.profile.role === 'Founder · writer');
-  r = await call(site, 'PUT', '/api/settings/crew/mist', { bio: 'Small tales', pronouns: 'she/her' }, NERO);
-  ok('an owner profile starts off the site', r.status === 200 && r.body.profile.show === false);
+  r = await call(site, 'PUT', '/api/settings/crew/mist', { bio: 'Small tales', pronouns: 'she/her', show: false }, NERO);
+  ok('Nero can switch her off', r.status === 200 && r.body.profile.show === false);
   r = await call(site, 'PUT', '/api/settings/crew/claude', { bio: 'Claude keeps this' }, KEY);
   ok('Claude saves its own profile', r.status === 200);
   r = await call(site, 'GET', '/api/site');

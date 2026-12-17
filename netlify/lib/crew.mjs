@@ -22,9 +22,9 @@ export const CREW = {
     card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
   },
   mist: {
-    label: 'Mist', edit: 'owner', show: false,
-    where: 'A crew card on /studio, only while "Show on the site" is on, and her byline once she has one',
-    card: { name: 'Mist', pronouns: '', role: 'Storyteller', bio: 'Writes small tales and bits of lore, and helps the words along when a story gets stuck. “I like the quiet parts of a story, the ones between the big moments.” Pieces Mist helped with end with “Story help by Mist”.', pic: '', alt: '' },
+    label: 'Mist', edit: 'owner', show: true,
+    where: 'A crew card on /studio and her short note at the end of every article',
+    card: { name: 'Mist', pronouns: 'she/her', role: 'Gacha advisor', bio: 'Our gacha advisor: young, carefree and very clever. She reads every article and leaves a short note at the end: odds, pity, saving, and when skipping a banner is the smartest move. Careful with AI too: she always asks who made a picture. Mist is a character; her portrait was made with AI from a drawing.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,

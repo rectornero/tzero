@@ -437,3 +437,11 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 /* The author's picture from /admin/profiles, in place of the letter */
 .side-avatar.has-pic,.foot-avatar.has-pic{overflow:hidden;background:none}
 .side-avatar.has-pic img,.foot-avatar.has-pic img{width:100%;height:100%;object-fit:cover;display:block}
+/* Mist's note at the end of every article (17 Dec 2026): soft, periwinkle, curved (her look: nothing sharp) */
+.mist-note{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;margin:32px 0 28px;padding:20px clamp(16px,3vw,24px);border-radius:22px;background:linear-gradient(135deg,#f1effa,#fffaf6 72%);border:1px solid #d6d2ea}
+.mist-face{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px #c9c3e3}
+.mist-kicker{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b5594}
+.mist-line{margin:6px 0 8px;font-size:18px;line-height:1.55;color:var(--ink,#13224b)}
+.mist-sign{display:block;font-size:13px;color:#5f5a7d}
+.mist-sign a{color:#4b4590;font-weight:600}
+@media (max-width:640px){.mist-note{grid-template-columns:44px minmax(0,1fr);gap:12px}.mist-face{width:44px;height:44px}.mist-line{font-size:17px}}
