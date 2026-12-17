@@ -3,3 +3,4 @@ __pycache__/
 .dev.vars
 .wrangler/
 assets/diary-seed.json
+assets/diary-photos.json
