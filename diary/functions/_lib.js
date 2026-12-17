@@ -46,6 +46,9 @@ export const YEAR = 365 * 864e5;
 // links whose marks are taken off the pages and whose name no longer signs (Nero, 17 Dec 2026: "remove Rain's
 // scribbles"): their marks stay stored and move to the archive; their readers become unnamed readers
 export const RETIRED = new Set(['2c1842ef']);
+// Nero, 17 Dec 2026 21:36 UTC: "Approve them all automatically. Clean the ones present now": every mark made before
+// this moment left the pages for the archive (kept, never deleted; the editor still lists them)
+export const CLEAN_BEFORE = Date.parse('2026-12-17T21:55:00Z');
 export async function reader(req, db) {
   const p = await unsign(db, cookie(req, COOKIE));
   if (!p || !p.uid || !/^[a-f0-9]{16}$/.test(p.uid)) return null;
