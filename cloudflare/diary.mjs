@@ -26,7 +26,8 @@ export function clean(b) {
   return { v: 1, days: days.sort((a, c) => a.date.localeCompare(c.date)),
     playingIntro: intro(b.playingIntro), playing: (b.playing || []).slice(0, 60).map(p => page(p)),
     makingIntro: intro(b.makingIntro), making: (b.making || []).slice(0, 60).map(p => page(p)),
-    backTitle: str(b.backTitle, 140), backText: str(b.backText, 2000), makingShown: b.makingShown === true };
+    backTitle: str(b.backTitle, 140), backText: str(b.backText, 2000), makingShown: b.makingShown === true,
+    nothingHidden: intro(b.nothingHidden) };
 }
 
 // Readers, links and ink (Nero, 16 Dec 2026: strict temporary links; a personal link carries a name, a group link

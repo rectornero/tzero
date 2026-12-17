@@ -68,7 +68,7 @@
       });
     });
     const other = el('ul');
-    [['playingIntro', 'Playing: first page'], ['makingIntro', 'Making: first page'], ['back', 'The last page']].forEach(([k, t]) => {
+    [['playingIntro', 'Playing: first page'], ['makingIntro', 'Making: first page'], ['back', 'The last page'], ['nothingHidden', 'Nothing hidden (open to anyone)']].forEach(([k, t]) => {
       const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-current', String(sel.list === k));
       b.addEventListener('click', () => { sel = { list: k, i: 0 }; draw(); });
       other.append(el('li', {}, [b]));
@@ -90,6 +90,15 @@
     if (sel.list === 'people') return drawPeople(s);
     if (sel.list === 'photos') return drawCollection(s);
     const bind = (obj, key, input, conv = v => v) => { input.value = key === 'ideas' ? (obj.ideas || []).join('\n') : (obj[key] || ''); input.addEventListener('input', () => { obj[key] = conv(input.value); touch(); if (key !== 'text') drawNav(); }); return input; };
+    if (sel.list === 'nothingHidden') {
+      // one loose sheet anyone can open without a link (Nero, 17 Dec 2026); closed until it has words
+      const o = book.nothingHidden || (book.nothingHidden = { title: '', text: '' });
+      s.append(el('p', { className: 'help', textContent: 'Anyone can open this one, no link needed: https://mistsdiary.pages.dev/nothing-hidden. It stays closed until you write the words. A bare https address becomes a link.' }));
+      s.append(field('Title', '', bind(o, 'title', el('input', { className: 'title', placeholder: 'Nothing hidden' }))));
+      s.append(field('Words', 'What to cover, in your own words: where you work and with whom; your voice; your avatar; who types your messages; the storyline line.',
+        bind(o, 'text', el('textarea', { rows: 16, placeholder: '1. Where I work, and with whom (Artache, Storyteller; Rain, Director; we both use AI, I am the careful one)\n2. My voice (an AI voice changer)\n3. My avatar (my own drawing, polished with AI)\n4. My messages (typed live by me; nothing scheduled or ghostwritten)\n5. I\'m a virtual character belonging to the Mist & Rain storyline.\n\n(Links to Artache\'s official accounts and fan-art terms can go in once the site reopens.)' }))));
+      return;
+    }
     if (['playingIntro', 'makingIntro', 'back'].includes(sel.list)) {
       const o = sel.list === 'back' ? book : book[sel.list];
       const tk = sel.list === 'back' ? 'backTitle' : 'title', xk = sel.list === 'back' ? 'backText' : 'text';
