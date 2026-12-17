@@ -273,7 +273,9 @@
   async function inkUp() {
     const r = await fetch('/api/me').catch(() => null);
     if (!r || !r.ok) { pencils.hidden = true; drawInside([]); return; }
-    me = await r.json(); inkOn = true;
+    me = await r.json();
+    if (me.view) { pencils.hidden = true; inkOn = false; }   // Mist's own look: no pencils
+    else inkOn = true;
     const mr = await fetch('/api/marks').catch(() => null);
     allMarks = mr && mr.ok ? (await mr.json()).marks : [];
     allMarks.forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawMark(p, m); });

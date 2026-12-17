@@ -52,7 +52,7 @@ async function people(req, { store, readers, marks, photos }) {
       const was = old.find(o => o.id === l.id);
       const days = Math.max(1, Math.min(30, Number(l.days) || 3));
       return { id: was ? was.id : crypto.randomUUID().slice(0, 8), token: was ? was.token : crypto.randomUUID().replace(/-/g, ''),
-        label: str(l.label, 60), name: str(l.name, 20), created: was ? was.created : Date.now(),
+        label: str(l.label, 60), name: str(l.name, 20), view: l.view === true, created: was ? was.created : Date.now(),
         expires: was && !l.days ? (l.end ? Date.now() - 1 : was.expires) : Date.now() + days * DAY };
     });
     await store.setJSON('links', links);

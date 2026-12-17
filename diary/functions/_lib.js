@@ -47,6 +47,6 @@ export async function reader(req, db) {
   if (!link) return null;
   let name = link.name || '', ok = Boolean(link.name);
   if (!name) { const r = await getJ(db, 'mist-diary-readers', 'r/' + p.uid); if (r && !r.removed) { name = r.name; ok = Boolean(r.ok); } }
-  return { uid: p.uid, lid: p.lid, exp: link.expires, cexp: p.exp, name, ok, personal: Boolean(link.name) };
+  return { uid: p.uid, lid: p.lid, exp: link.expires, cexp: p.exp, name, ok, personal: Boolean(link.name), view: link.view === true };
 }
 export const cleanName = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
