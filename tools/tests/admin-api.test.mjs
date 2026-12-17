@@ -420,7 +420,7 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   r = await call(site, 'PUT', '/api/settings/crew/claude', { bio: 'Claude keeps this' }, KEY);
   ok('Claude saves its own profile', r.status === 200);
   r = await call(site, 'GET', '/api/site');
-  ok('public crew: saved and switched on only', r.body.crew.nero && r.body.crew.claude && !r.body.crew.mist && !r.body.crew.ache);
+  ok('public crew: saved and switched on only', r.body.crew.nero && !r.body.crew.claude && !r.body.crew.mist && !r.body.crew.ache);
   ok('public crew carries only the card', Object.keys(r.body.crew.nero).sort().join() === 'alt,bio,name,pic,pronouns,role' && r.body.crew.nero.pic === pic);
   const logs = (await call(site, 'GET', '/api/settings/log?limit=20', undefined, NERO)).body.log.filter(l => l.action === 'profile');
   ok('the log names shared profiles only', logs.length === 3 && logs.filter(l => l.what === 'a crew profile').length === 2 && logs.some(l => l.what === 'crew profile Claude'));
@@ -428,7 +428,7 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   r = await call(site, 'PUT', '/api/settings/crew/mist', { show: true }, NERO);
   r = await call(site, 'GET', '/api/site');
   ok('switched on, it is public', r.body.crew.mist && r.body.crew.mist.bio === 'Small tales');
-  ok('crew order', Object.keys(r.body.crew).join() === 'nero,mist,claude');
+  ok('crew order', Object.keys(r.body.crew).join() === 'nero,mist');
   r = await call(site, 'GET', '/api/settings/crew/mist/versions', undefined, NERO);
   ok('versions kept', r.body.versions.length === 2);
   r = await call(site, 'GET', '/api/settings/crew/mist/version/' + r.body.versions[1], undefined, NERO);

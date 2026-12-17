@@ -24,7 +24,7 @@ export const CREW = {
   rain: {
     label: 'Rain', edit: 'owner', show: true,
     where: 'A crew card on /studio and (a character, no notes yet)',
-    card: { name: 'Rain', pronouns: 'he/him', role: 'Analyst', bio: 'Mist\'s older brother and our analyst: odds, pity maths, what a game really costs. Calm, rational, careful. Portrait made with AI.', pic: '/assets/img/people/rain-400.webp', alt: 'Rain, drawn as a calm young man with short dark hair, thin glasses and a raindrop pin (portrait made with AI)' },
+    card: { name: 'Rain', pronouns: 'he/him', role: 'Mechanics analyst', bio: 'Mist\'s older brother and our analyst: odds, pity maths, what a game really costs. Calm, rational, careful. Portrait made with AI.', pic: '/assets/img/people/rain-400.webp', alt: 'Rain, drawn as a calm young man with short dark hair, thin glasses and a raindrop pin (portrait made with AI)' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,
@@ -32,7 +32,7 @@ export const CREW = {
     card: { name: 'Ache', pronouns: '', role: 'Self-appointed boss', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '', alt: '' },
   },
   claude: {
-    label: 'Claude', edit: 'shared', show: true,
+    label: 'Claude', edit: 'shared', show: false,
     where: 'The crew on /studio, Claude\'s /people page and Claude\'s bylines. Claude keeps this one up to date',
     card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
   },
