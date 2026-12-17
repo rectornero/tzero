@@ -24,7 +24,7 @@ export const CREW = {
   rain: {
     label: 'Rain', edit: 'owner', show: false,
     where: 'The Director\'s card on /studio and the /people page',
-    card: { name: 'Rain', pronouns: 'he/him', role: 'Director', bio: 'Runs Artache. Has studied every studio worth studying and kept the lessons. Uses AI for everything it can do, and doesn't lose sleep over it. Does not give interviews.', pic: '', alt: '' },
+    card: { name: 'Rain', pronouns: 'he/him', role: 'Director', bio: 'Runs Artache. Has studied every studio worth studying and kept the lessons. Uses AI for everything it can do, and doesn\'t lose sleep over it. Does not give interviews.', pic: '', alt: '' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,
