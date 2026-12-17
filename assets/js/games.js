@@ -679,14 +679,14 @@
       });
       s.append(h);
       if (backs.length) {
-        const btn = el('button', 'gm-flipbtn', '↻ Games we still play sometimes'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+        const btn = el('button', 'gm-flipbtn', '↻ Runner-ups'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => {
           const on = !grid.classList.contains('is-flipped'); grid.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
-          btn.textContent = on ? '↻ Games we play now' : '↻ Games we still play sometimes';
+          btn.textContent = on ? '↻ Leading spots' : '↻ Runner-ups';
           t.textContent = on ? 'Games we still play sometimes' : 'Games we play';
           backs.forEach(([f, b]) => { f.inert = on; b.inert = !on });
         });
-        h.append(btn);
+        t.after(btn);
       }
       s.append(grid);
       // phones (Nero, 17 Dec 2026): no flip; the six swipe left and right, and the second six are their own swipe row below

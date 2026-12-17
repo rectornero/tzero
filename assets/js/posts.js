@@ -80,10 +80,11 @@
         slot.append(inner); g.append(slot) });
       backs.forEach((p, i) => p && row.append(ranked(p, i + 7)));
       if (pairs.length) {
-        const btn = mk('button', 'art-flipbtn', '↻ Show 7 to 12'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+        const btn = mk('button', 'art-flipbtn', '↻ Runner-ups'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => { const on = !g.classList.contains('is-flipped'); g.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
-          btn.textContent = on ? '↻ Back to 1 to 6' : '↻ Show 7 to 12'; pairs.forEach(([f, b]) => { f.inert = on; b.inert = !on }) });
-        head.append(btn);
+          btn.textContent = on ? '↻ Leading spots' : '↻ Runner-ups'; pairs.forEach(([f, b]) => { f.inert = on; b.inert = !on }) });
+        // right beside the heading, where it is seen (Nero, 17 Dec 2026 19:35)
+        (head.querySelector('h2') || head.firstChild).after(btn);
       }
       window.TZ && TZ.bindTilt(sec);
       if (!g.children.length) { sec.remove(); list.remove() }
