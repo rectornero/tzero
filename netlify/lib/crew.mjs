@@ -19,7 +19,7 @@ export const CREW = {
   mist: {
     label: 'Mist', edit: 'owner', show: true,
     where: 'A crew card on /studio and her short note at the end of every article',
-    card: { name: 'Mist', pronouns: 'she/her', role: 'Family friend', bio: 'Rain\'s younger sister and a friend of the studio. She plays our games and tells Rain exactly what she thinks.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist, drawn with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
+    card: { name: 'Mist', pronouns: 'she/her', role: 'Family friend', bio: 'Rain\'s younger sister and a friend of the studio. She plays our games and tells Rain exactly what she thinks.', pic: '/assets/img/people/mist-2-400.webp', alt: 'Mist, drawn with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
   },
   rain: {
     label: 'Rain', edit: 'owner', show: true,

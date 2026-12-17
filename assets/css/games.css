@@ -796,3 +796,19 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .gm-show .gm-sometimes-row .gm-status { display: none; }
 }
 .gm-made .gm-rank{background:#fff;color:#13224b}
+
+/* Play (Nero, 17 Dec 2026): the red power button read as "turn off"; now a white pill that says Play */
+.gm-play{width:auto!important;height:auto!important;padding:7px 13px 7px 11px;border-radius:999px;background:#fff;color:#13224b;font:800 13px/1 inherit!important;letter-spacing:.01em;border:0;box-shadow:0 4px 14px -4px rgba(0,0,0,.55)}
+.gm-play:hover,.gm-play:focus-visible{background:#13224b;color:#fff}
+.gm-show .gm-play{padding:6px 10px 6px 9px;font-size:12px!important}
+/* Card gauges (Nero, 17 Dec 19:10): the room's own marks, small, so the card does not grow. No captions on cards. */
+.cp-three.mini{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0}
+.cp-three.mini .cp-obj{display:flex;align-items:center;gap:6px;min-width:0}
+.cp-three.mini .cp-k{font-size:10.5px;letter-spacing:.08em;margin:0}
+.cp-three.mini .cp-obj>small{display:none}
+.cp-three.mini .cp-seal{width:38px;height:38px}
+.cp-three.mini .cp-sticker{width:auto;height:auto;padding:0;border:0;box-shadow:none;background:none}
+.cp-three.mini .cp-sticker b{font-size:20px}
+.cp-three.mini .cp-sticker small,.cp-three.mini .cp-sticker span:not(:first-child){display:none}
+.cp-three.mini .cp-tag{padding:3px 8px 3px 16px}
+.cp-three.mini .cp-tag b{font-size:14px}

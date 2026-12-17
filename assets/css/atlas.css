@@ -35,3 +35,14 @@
 }
 @media (prefers-reduced-motion:reduce){.at-pics img{transform:none!important}}
 .at-k small{font:500 11px var(--mono);letter-spacing:.04em;text-transform:none;color:#8a90a6;margin-left:6px}
+/* Tighter (Nero, 17 Dec 19:02: "too much white space between the things"): flatter photo piles, shorter road between stops */
+.at-place{margin:0 0 30px;gap:28px;padding:12px 0}
+.at-pics{aspect-ratio:16/10}
+.at-pics.n3{aspect-ratio:3/2}
+.at-place:not(:nth-last-of-type(2))::after{bottom:-26px;height:22px}
+@media (max-width:760px){
+  .at-place{margin:0 0 18px;gap:10px;padding:6px 0}
+  .at-pics,.at-pics.n3{aspect-ratio:16/9;width:min(100%,420px);margin:0 auto}
+  .at-place:not(:nth-last-of-type(2))::after{display:none}
+  .at-txt{padding:16px 18px 14px}
+}

@@ -361,3 +361,10 @@
   .og-six .og{flex:0 0 78%;scroll-snap-align:start}
   .og-six .og .pc{min-height:300px}.og-six .og .pc-in>span{display:block}.og-six .og .pc-in small{display:block}
 }
+/* Just arrived (Nero, 17 Dec 19:06: "I don't see the titles"): bigger, brighter label and titles, slower roll */
+.ticker .tk-h{font:800 15px var(--body);letter-spacing:.02em;text-transform:none;color:#fff;padding-right:22px}
+.ticker .tk-h .tk-dot{width:9px;height:9px;background:#ff6b6b}
+.ticker .tk-item{font-size:17px;padding:18px 28px}
+.ticker .tk-t{font-weight:700;color:#fff}
+.ticker .tk-d{color:#c9d6ee;font-size:14px}
+.ticker .tk-all{font:700 14px var(--body);color:#fff}
