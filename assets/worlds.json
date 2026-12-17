@@ -55,8 +55,8 @@
   "ai-ice": {
     "name": "Contrary Cards",
     "code": "ICE",
-    "genre": "two-player card game",
-    "tagline": "AIs dream to remember a lost mankind. Fights end with a handshake.",
+    "genre": "Contrary Quest card game",
+    "tagline": "The card game the crew plays in the Contrary Quest universe, and a two-player game of its own.",
     "accent": "#7fd0f5",
     "dark": true,
     "home": "/posts/worlds/ai-ice",
