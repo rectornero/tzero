@@ -237,7 +237,9 @@ window.TZW = (() => {
     document.body.appendChild(atlas);
     const r = c.getBoundingClientRect();
     atlas.style.top = (r.bottom + 10) + 'px';
-    atlas.style.right = Math.max(8, innerWidth - r.right) + 'px';
+    // Keep the whole atlas on screen (Nero, 17 Dec 2026: half of it hid past the left edge on his phone)
+    atlas.style.right = Math.max(8, Math.min(innerWidth - r.right, innerWidth - atlas.offsetWidth - 8)) + 'px';
+    atlas.style.maxHeight = Math.max(200, innerHeight - r.bottom - 22) + 'px';
     c.setAttribute('aria-expanded', 'true');
     setTimeout(() => addEventListener('pointerdown', outside), 0);
     addEventListener('keydown', esc);
