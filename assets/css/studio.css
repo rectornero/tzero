@@ -204,3 +204,22 @@ nav a[aria-current=page]{color:var(--red)}
 .member-wide p{margin:.3em 0 0}
 @media (max-width:640px){.grid.crew>.member-wide{flex-direction:column;align-items:flex-start;padding-right:24px}}
 
+
+/* Rebuild, 17 Dec 2026 (Nero: "more professional, more serious, stronger"): ranked workbench, How we work, quieter cards */
+.name-line{margin:18px 0 0;font-size:15px;color:var(--soft);max-width:70ch}
+.name-line b{color:var(--ink)}
+.name-line em{font-style:italic;color:var(--ink)}
+.wb-rank{align-self:flex-start;display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;margin:0 0 6px;border-radius:50%;background:#fff;color:#13224b;font:800 .95rem/1 var(--display);font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.wb-lead .wb-rank,.wb-wide .wb-rank{width:2.2rem;height:2.2rem;font-size:1.15rem}
+.wb-series{align-self:flex-start;margin:0 0 6px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.wb-rank+.wb-series{margin-top:-2px}
+.wbc-noart .gpt-slot{position:absolute;inset:0;margin:0;z-index:-2}
+.wbc-noart .slot-box{height:100%;aspect-ratio:auto;border-radius:0}
+.how-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--abyss);border-radius:14px;overflow:hidden;color:var(--sky)}
+.how-grid li{padding:clamp(22px,3vw,32px);border-left:1px solid rgba(255,255,255,.1)}
+.how-grid li:first-child{border-left:0}
+.how-n{font:600 12px var(--mono);letter-spacing:.16em;color:var(--red)}
+.how-grid h3{margin:10px 0 8px;font:800 clamp(22px,2.4vw,28px)/1.1 var(--display);letter-spacing:-.02em;color:#fff}
+.how-grid p{margin:0;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.82)}
+@media (max-width:760px){.how-grid{grid-template-columns:minmax(0,1fr)}.how-grid li{border-left:0;border-top:1px solid rgba(255,255,255,.1)}.how-grid li:first-child{border-top:0}}
+.wbc-noart .slot-box{justify-content:flex-start;padding-top:18px}
