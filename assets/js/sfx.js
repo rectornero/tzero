@@ -22,9 +22,9 @@
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === '2';
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const live = () => ac && ac.state === 'running';
-  // Phones (Nero, 17 Dec 2026: audio glitched): a bigger audio buffer, a little lead time before each sound, and the
-  // channel kept open 20 s instead of 3, so it is not torn down and rebuilt (with a click) between taps
-  const PHONE = matchMedia('(pointer: coarse)').matches, LEAD = PHONE ? .04 : .005, IDLE = PHONE ? 20000 : 3000;
+  // No sound effects on phones (Nero, 17 Dec 2026: they glitched, and late sounds are worse): computers only
+  const LEAD = .005, IDLE = 3000;
+  if (matchMedia('(pointer: coarse)').matches) on = false;
   // after a first gesture on this page the browser lets audio start again without a new one
   const activated = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
   function shut() {
@@ -37,7 +37,7 @@
   function wake() {
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-      ac = PHONE ? new AC({ latencyHint: 'playback' }) : new AC();
+      ac = new AC();
       const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
       out = ac.createGain(); out.gain.value = .5; out.connect(comp); comp.connect(ac.destination);
       noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
