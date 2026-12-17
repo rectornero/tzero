@@ -277,7 +277,7 @@ dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
 /* two pencils rest under the page; touch one to pick it up */
 .pencils{position:absolute;right:70px;bottom:6px;display:flex;flex-direction:column;gap:2px;z-index:6}
 .pen{width:120px;height:26px;padding:3px 0;border:0;background:transparent;cursor:pointer;transition:transform .3s;filter:drop-shadow(0 3px 2px rgba(56,50,90,.28))}
-.pen svg{display:block;width:100%;height:20px}
+.pen svg{display:block;width:100%;height:20px;transform:scaleX(var(--wear,1));transform-origin:100% 50%;transition:transform .6s}
 .pen[aria-pressed=true]{transform:translateX(-10px)}
 .pen.lifted{opacity:.25}
 .pen.turned{transform:translateX(-10px) scale(1.25)}
