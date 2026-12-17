@@ -19,12 +19,12 @@ export const CREW = {
   claude: {
     label: 'Claude', edit: 'shared', show: true,
     where: 'The crew on /studio, Claude\'s /people page and Claude\'s bylines. Claude keeps this one up to date',
-    card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
+    card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run Artache and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
   },
-  mist: {
-    label: 'Mist', edit: 'owner', show: false,
-    where: 'A crew card on /studio, only while "Show on the site" is on, and her byline once she has one',
-    card: { name: 'Mist', pronouns: '', role: 'Storyteller', bio: 'Writes small tales and bits of lore, and helps the words along when a story gets stuck. “I like the quiet parts of a story, the ones between the big moments.” Pieces Mist helped with end with “Story help by Mist”.', pic: '', alt: '' },
+  rain: {
+    label: 'Rain', edit: 'owner', show: false,
+    where: 'The Director\'s card on /studio and the /people page',
+    card: { name: 'Rain', pronouns: '', role: 'Director', bio: 'Runs Artache and signs off every release. Does not give interviews.', pic: '', alt: '' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,
@@ -91,7 +91,7 @@ export function publicCrew(doc) {
   const out = {};
   for (const k of KEYS) {
     const p = doc && doc[k];
-    if (!p || p.show !== true) continue;
+    if (!p || p.show !== true || k === 'nero') continue; // no founder card on Artache (owner, 15 Dec 2026)
     out[k] = { name: p.name, pronouns: p.pronouns || '', role: p.role || '', bio: p.bio || '', pic: okPic(p.pic || '') ? p.pic || '' : '', alt: p.alt || '' };
   }
   return out;

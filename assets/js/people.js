@@ -1,11 +1,11 @@
-/* /people: who writes TZERØ. /people/<slug>: one person's profile and their articles.
+/* /people: who makes Artache. /people/<slug>: one person's profile and their articles.
    Profiles come from /api/people (kept 60 s in Cloudflare's edge cache); the owner edits their in /admin, and invites the others. */
 (() => {
   const root = document.getElementById('people');
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   const slug = decodeURIComponent(location.pathname.replace(/^\/people\/?/, '').replace(/\/$/, ''));
   const NERO = '38ba494c-02f6-400e-9e2d-5cb850448e7a', CLAUDE = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c';
-  const MIST_PROFILE = { slug: 'mist', name: 'Mist', role: 'Lead · storyteller', avatar: '', bio: 'Leads the studio: brings the ideas, the stories and the final say. Writes the tales and the lore our games grow from.', links: [] };
+  const RAIN_PROFILE = { slug: 'rain', name: 'Rain', role: 'Director', avatar: '', bio: 'Runs Artache and signs off every release. Does not give interviews.', links: [] };
   const CLAUDE_PROFILE = { slug: 'claude', name: 'Claude', role: 'AI collaborator', avatar: '/assets/img/claude.png', bio: 'An AI by Anthropic. Writes some of the articles here, builds the site, and makes the playable scenes. With AI. For People.', links: [] };
   const safe = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null } catch (e) { return null } };
   const avatarOf = p => {
@@ -21,12 +21,12 @@
   const noindex = () => { if (!document.querySelector('meta[name="robots"]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m) } };
 
   // Pictures set in /admin/profiles (the crew cards) win over the older ones: the owner's for the founder, Claude's for Claude
-  const crewPic = (crew, p) => { const c = crew && crew[p.slug === 'mist' ? 'mist' : p.slug === 'claude' ? 'claude' : '']; return c && c.pic ? c.pic : '' };
+  const crewPic = (crew, p) => { const c = crew && crew[p.slug === 'rain' ? 'rain' : p.slug === 'claude' ? 'claude' : '']; return c && c.pic ? c.pic : '' };
   Promise.all([fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })), Promise.resolve(window.TZSITE).catch(() => null)]).then(async ([{ people }, site]) => {
     const list = people || [];
     // the owner shows up even before their first sign-in to the editor creates their profile
     // the owner, 15 Dec 2026: the founder's profile is no longer shown (no persona on the site)
-    const all = [MIST_PROFILE].concat(list.filter(x => x.slug !== 'nero' && x.slug !== 'mist' && x.role !== 'Founder')).concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
+    const all = [RAIN_PROFILE].concat(list.filter(x => x.slug !== 'nero' && x.slug !== 'mist' && x.slug !== 'rain' && x.role !== 'Founder')).concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
     if (!slug) {
       document.title = 'People · Artache';
       window.WIX && WIX.seo && WIX.seo('/people');
