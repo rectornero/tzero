@@ -336,6 +336,15 @@
     const yt = ytLine(r); if (yt) box.append(yt);
     return box;
   }
+  // The room's numbers in one strip (Nero, 17 Dec 2026): Fun, Freedom and Price as values, no passport, no method text
+  function scoreStrip(r, cg) {
+    const box = el('div', 'gm-meter cp-panel gm-strip'); box.id = 'meter';
+    if (r.key === 'starchasers') { box.classList.add('cp-launch'); launchChecks(box); return box }
+    box.append(three(r, cg, true));
+    const f = el('p', 'gm-mfoot'); f.append(a('/compass', '', 'How we measure →')); box.append(f);
+    const yt = ytLine(r); if (yt) box.append(yt);
+    return box;
+  }
   // "Nero plays <Game> on YouTube → Subscribe on YouTube", only in rooms that have his videos or a playlist (7 Dec 2026)
   function ytLine(r) {
     if (!r.yt || !((r.yt.videos && r.yt.videos.length) || r.yt.list)) return null;
@@ -745,13 +754,14 @@
     head.append(info);
     if (!G.shelves.includes(r.key)) head.append(art(r, true));
     wrap.append(crumbs, head);
+    let NOTE = null;
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
       // the postcard first, the travel papers (the Compass) beside it (Nero, 12 Dec 2026: "I want to travel!")
-      if (ng.note) { const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); side.append(n) }
+      if (ng.note) { const n = el('aside', 'gm-note pc-note'); n.setAttribute('role', 'note'); n.append(el('span', 'gm-label', 'A postcard from ' + r.name), el('h2', 'pc-note-h', ng.noteTitle || 'Then and now')); String(ng.note).split(/\n\n+/).forEach(t => n.append(el('p', '', t))); n.append(el('p', 'pc-sign', '— Nero')); NOTE = n }
       // under Nero's lesson learned, what inspires us in the studio that makes it (Nero, 12 Dec 2026: "lesson learned first, then studios like HoYoverse under")
       const stop = ATL && (ATL.studios || []).find(x => (x.games || []).includes(r.key));
-      if (stop) {
+      if (stop && false) { // Atlas card cut from rooms (Nero, 17 Dec 2026: content first, no explanations)
         const col = el('div', 'pc-col'); if (side.lastChild) col.append(side.lastChild);
         const q = el('aside', 'gm-note pc-note pc-insp'); q.setAttribute('aria-label', 'What inspires us at ' + stop.name);
         q.append(el('span', 'gm-label', 'Atlas · what inspires us at ' + stop.name), el('p', '', stop.inspires));
@@ -759,7 +769,7 @@
         q.append(el('p', 'gm-mfoot', '')); q.lastChild.append(a('/atlas#' + stop.key, '', 'The whole Atlas →'));
         col.append(q); side.append(col);
       }
-      side.append(compassPanel(r, C.games[r.key]));
+      side.append(scoreStrip(r, C.games[r.key]));
       wrap.append(side);
     }
     if (!posts.length) {
@@ -770,11 +780,11 @@
         const e = el('section', 'gm-empty'), what = [];
         if (r.yt && r.yt.videos.length) what.push('Nero\'s ' + (r.yt.videos.length === 1 ? 'video' : 'videos') + ' on it');
         if (r.rel && r.rel.length) what.push(r.rel.length === 1 ? 'an article where it comes up' : 'the articles where it comes up');
-        what.push('the full Compass reading');
+        what.push('its Compass numbers');
         e.append(el('h2', '', 'No article of its own yet'));
         const tx = el('p'); tx.append(r.status === 'upcoming' ? r.name + ' isn\'t out yet. ' : 'Nero hasn\'t written a piece on ' + r.name + ' yet. ', 'Until then this room holds ' + (what.length > 1 ? what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] : what[0]) + '.');
         e.append(tx);
-        const go = el('p', 'gm-empty-go'); if (r.yt && r.yt.videos.length) go.append(a('#channel', '', 'Videos ↓'), ' · '); if (r.rel && r.rel.length) go.append(a('#related', '', 'In other articles ↓'), ' · '); go.append(a('#analysis', '', 'The analysis ↓')); e.append(go);
+        const go = el('p', 'gm-empty-go'); if (r.yt && r.yt.videos.length) go.append(a('#channel', '', 'Videos ↓'), ' · '); if (r.rel && r.rel.length) go.append(a('#related', '', 'In other articles ↓'), ' · '); go.append(a('#meter', '', 'The Compass ↑')); e.append(go);
         // two ways back (7 Dec 2026): the channel, where the room has Nero's videos, and the letter when the first piece lands
         const yt = ytLine(r); if (yt) e.append(yt);
         const lt = el('p', 'gm-letter'); lt.append(a('#letters', '', 'Get the first one in your inbox')); e.append(lt);
@@ -809,7 +819,9 @@
       const ul = el('ul'); r.rel.forEach(p => { const li = el('li'); li.append(a('/post/' + p.s, '', p.t), el('small', '', month(p.d))); ul.append(li) });
       s.append(ul); wrap.append(s);
     }
-    if (!G.shelves.includes(r.key)) { const an = el('section', 'cp-analysis'); an.id = 'analysis'; wrap.append(an); fillAnalysis(an, r) }
+    // Content first (Nero, 17 Dec 2026: "explanations are not getting to me"): the long analysis left the rooms; the
+    // numbers stay in the strip at the top, the method lives on /compass. Nero's own note follows the content.
+    if (NOTE) wrap.append(NOTE);
     if (!G.shelves.includes(r.key)) { const nx = nextRow(G, r, N.games || {}); if (nx) wrap.append(nx) }
     const back = el('p', 'gm-foot'); back.append(a('/games', '', '← All games'), ' · ', a('/posts/categories/archive', '', 'The full archive'));
     wrap.append(back);
