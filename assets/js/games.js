@@ -263,6 +263,17 @@
     return r.name + (bits.length ? ': ' + bits.join(', ') : '');
   }
   // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
+  // Play (Nero, 17 Dec 2026): a power button to the game's official page or store, for the games we play (never ours yet)
+  const playHref = r => !r.ours && (r.play || (r.art && r.art.href)) && !/bluestacks\.com/.test(r.play || r.art.href) ? (r.play || r.art.href) : '';
+  function playBtn(r) {
+    const h = playHref(r); if (!h) return null;
+    const b = blank(a(h, 'gm-play', '⏻')); const label = (r.status === 'upcoming' ? 'Official page of ' : 'Play ') + r.name + ' (official page, opens in a new tab)';
+    b.setAttribute('aria-label', label); b.title = r.status === 'upcoming' ? 'Official page' : 'Play it'; return b;
+  }
+  function cardBox(r, ng, g, slim) {
+    const c = card(r, ng, g, slim), p = playBtn(r); if (!p) return c;
+    const w = el('div', 'gm-cardbox'); w.append(c, p); return w;
+  }
   function card(r, ng, g, slim) {
     // our own games are the highlighted ones: inverted, on a deep blue (Nero, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
     const c = a((r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key), 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
@@ -571,7 +582,7 @@
     s.append(...[h, cr].filter(Boolean));
     if (!to) {
       const grid = el('div', 'gm-grid'), n = rooms.length; grid.style.setProperty('--cols', n <= 4 ? n : (n % 4 === 0 || n % 4 === 3) ? 4 : 3);
-      rooms.forEach(r => grid.append(card(r, NG[r.key] || {}, g === SOLO ? G0.genres.find(x => x.key === r.genre) : g)));
+      rooms.forEach(r => grid.append(cardBox(r, NG[r.key] || {}, g === SOLO ? G0.genres.find(x => x.key === r.genre) : g)));
       s.append(grid);
     }
     return s;
@@ -794,7 +805,7 @@
     const st = el('p', 'gm-stats'); if (r.maker) st.append(el('span', 'gm-maker', r.maker)); st.append(...(posts.length ? [el('span', '', plural(posts.length, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
     if (r.cover) { head.classList.add('gm-covered'); head.style.setProperty('--cover', 'url("' + r.cover + '")'); if (r.blurb) info.append(el('p', 'gm-take big', r.blurb)) }
-    if (!G.shelves.includes(r.key)) { const box = el('div', 'gm-artbox'); box.append(art(r, true)); if (r.take) box.append(el('p', 'gm-take-cap', r.take)); head.append(box) }
+    if (!G.shelves.includes(r.key)) { const box = el('div', 'gm-artbox'); box.append(art(r, true)); { const p = playBtn(r); if (p) box.append(p) } if (r.take) box.append(el('p', 'gm-take-cap', r.take)); head.append(box) }
     else if (r.take) info.append(el('p', 'gm-take big', r.take));
     head.append(info);
     wrap.append(crumbs, head);

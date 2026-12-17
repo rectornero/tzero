@@ -737,3 +737,8 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-yt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gm-yt-head h2{margin:0}
 .gm-sub-sm{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#d7182a;color:#fff;font-weight:600;text-decoration:none}
+/* Play: a power button on the picture's top right, to the game's official page or store (Nero, 17 Dec 2026) */
+.gm-cardbox,.gm-artbox{position:relative}
+.gm-cardbox>.gm-card{height:100%}
+.gm-play{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#d7182a;color:#fff;font-size:22px;line-height:1;text-decoration:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);border:2px solid #fff}
+.gm-play:hover,.gm-play:focus-visible{background:#a81020}
