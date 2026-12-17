@@ -292,6 +292,7 @@
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     if ((G0.fresh || []).includes(r.key)) top.prepend(el('span', 'gm-new', 'New'));
+    if (G0.trying === r.key && !slim) top.prepend(el('span', 'gm-new gm-trying', 'Now trying'));
     body.append(top);
     // Fun, Freedom and Price as one plain line (Nero, 17 Dec 2026: the cards had lost Fun and Freedom)
     if (!r.ours) { const cg = C.games[r.key] || {}, bits = [], fv = funOf(r), fr = freedom(cg);
@@ -655,10 +656,10 @@
     }
     // Made by Artache (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
     // Six on show (Nero, 17 Dec 2026): the games he plays now, the newest first; everything else in "All games" below
-    const SHOW = (G.showcase || []).map(k => G.rooms[k]).filter(Boolean);
+    const SHOW = [...(G.showcase || []), G.trying].map(k => k && G.rooms[k]).filter(Boolean);
     if (SHOW.length) {
       const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Games we play'), el('p', '', 'What Nero is playing now. Tap ⏻ to play it yourself.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Games we play'), el('p', '', 'One game from each studio we follow, and the one Nero is trying now. Tap ⏻ to play it yourself.'));
       const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', 3);
       SHOW.forEach(r => grid.append(cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre))));
       s.append(h, grid); parts.push(s);

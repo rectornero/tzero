@@ -254,11 +254,13 @@ for (const g of GAMES) {
 }
 
 // The Games page (Nero, 17 Dec 2026): six games on show, the two newest tagged New; our games by how soon you can play them
-const SHOWCASE = ['petit-planet', 'bang-dream-our-notes', 'neverness-to-everness', 'zenless-zone-zero', 'honkai-star-rail', 'stella-sora'];
-const FRESH = ['petit-planet', 'bang-dream-our-notes'];
+// one game per studio (Nero, 17 Dec 2026), then one rotating 'Now trying' slot
+const SHOWCASE = ['zenless-zone-zero', 'neverness-to-everness', 'arknights-endfield', 'bang-dream-our-notes']; // a fifth studio still to pick
+const TRYING = 'petit-planet';
+const FRESH = ['bang-dream-our-notes'];
 const OURS_ORDER = ['contrary-garden', 'our-place', 'starchasers', 'ai-ice', 'liminal-outliers', 'overgame', 'limout-lost-memories'];
 const LABELS = { 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
-const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, fresh: FRESH, oursOrder: OURS_ORDER, rooms: {} };
+const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, rooms: {} };
 for (const room of Object.values(rooms)) {
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
