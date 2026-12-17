@@ -500,3 +500,16 @@ body.panning .book{transition:none}
 /* the ♥ ★ Aa beside the pencils are gone (Nero, 17 Dec 2026: "that must go"): the lifted pencil, the pointer and Mist's thoughts say it */
 .pen .what{display:none}
 .pen-note.is-tired .tired{display:none!important}
+
+/* the wheel (Nero, 17 Dec 2026): three round tokens fan out around the tap */
+.wheel{position:absolute;z-index:58;width:0;height:0}
+.wheel[hidden]{display:none}
+.wheel button{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  font:400 26px/1 var(--hand);background:#fffdf6;box-shadow:0 8px 16px -8px rgba(56,50,90,.6),0 0 0 1.5px rgba(171,171,207,.55);transition:transform .22s cubic-bezier(.3,1.4,.5,1),opacity .2s;opacity:0}
+.wheel .w-coral{color:#f0706a}.wheel .w-yellow{color:#d9a234}.wheel .w-ink{color:#3f3d66;font-size:21px}
+.wheel.on button{opacity:1}
+.wheel.on .w-coral{transform:translate(-58px,-34px)}.wheel.on .w-yellow{transform:translate(0,-66px)}.wheel.on .w-ink{transform:translate(58px,-34px)}
+.wheel button:hover,.wheel button:focus-visible{box-shadow:0 8px 16px -8px rgba(56,50,90,.6),0 0 0 3px currentColor}
+@media (prefers-reduced-motion:reduce){.wheel button{transition:none}}
+/* the pencils no longer shrink as a whole: their tips do */
+.pen svg{transform:none!important}

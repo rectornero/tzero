@@ -271,7 +271,10 @@ const DiaryFmt = (() => {
   const pencils = bookEl.appendChild(el('div', 'pencils'));
   const pencilSvg = c => c === 'ink'
     ? `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="24" y="4" width="70" height="12" rx="6" fill="#5b5a86"/><rect x="40" y="7" width="38" height="6" rx="3" fill="#ecebf6" opacity=".9"/><rect x="40" y="7" width="${(38 * Math.max(0, inkLeft) / INK).toFixed(1)}" height="6" rx="3" fill="${PENS.ink}"/><rect x="24" y="4" width="70" height="3.5" rx="1.8" fill="#fff" opacity=".22"/><rect x="88" y="3" width="26" height="14" rx="7" fill="#4c4b6d"/><rect x="92" y="1.5" width="20" height="3" rx="1.5" fill="#d9d6e8"/><rect x="20" y="4.5" width="6" height="11" rx="2" fill="#d9d6e8"/><path d="M20 5.5 C12 7.5 6 9 2 10 C6 11 12 12.5 20 14.5 Z" fill="#cfcbe0"/><path d="M2 10 C5 9.4 8 9.2 10 9.2 L10 10.8 C8 10.8 5 10.6 2 10 Z" fill="${PENS.ink}"/></svg>`
-    : `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="22" y="3" width="80" height="14" rx="5" fill="${c === 'coral' ? '#f7a29d' : '#fdd891'}"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fff" opacity=".35"/><rect class="tape" x="44" y="2.5" width="30" height="15" rx="2" fill="#f4ecd9"/><rect x="96" y="3" width="16" height="14" rx="6" fill="${c === 'coral' ? '#f0706a' : '#f3b4ae'}"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 C4 9 6 8.6 8 8.2 L8 11.8 C6 11.4 4 11 2 10 Z" fill="${PENS[c]}"/></svg>`;
+    : `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="22" y="3" width="80" height="14" rx="5" fill="${c === 'coral' ? '#f7a29d' : '#fdd891'}"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fff" opacity=".35"/><rect class="tape" x="44" y="2.5" width="30" height="15" rx="2" fill="#f4ecd9"/><rect x="96" y="3" width="16" height="14" rx="6" fill="${c === 'coral' ? '#f0706a' : '#f3b4ae'}"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/>${pencilTip(c)}</svg>`;
+  // the pencil's tip is how many marks are left today (Nero, 17 Dec 2026): long and sharp in the morning, a stub at the end
+  function pencilTip(c) { const k = Math.max(0, Math.min(1, left / CAP)), t = 22 - (3 + 17 * k), lead = Math.max(1.5, (22 - t) * .3);
+    return `<path d="M22 3 C${(t + 10).toFixed(1)} 6 ${(t + 4).toFixed(1)} 9 ${t.toFixed(1)} 10 C${(t + 4).toFixed(1)} 11 ${(t + 10).toFixed(1)} 14 22 17 Z" fill="#f6e3c7"/>` + (k > 0 ? `<path d="M${t.toFixed(1)} 10 L${(t + lead).toFixed(1)} 8.6 L${(t + lead).toFixed(1)} 11.4 Z" fill="${PENS[c]}"/>` : ''); }
   const penEls = {};
   ['ink', 'coral', 'yellow'].forEach(c => {
     const b = pencils.appendChild(el('button', 'pen pen-' + c)); b.type = 'button'; b.innerHTML = pencilSvg(c);
@@ -283,10 +286,10 @@ const DiaryFmt = (() => {
   // Mist's note under the tools (Nero, 17 Dec 2026: "a note under that explains the tools in an immersive way, like how
   // Mist uses each"): a paper slip in her hand; the line of the tool in hand stands out
   const note = bookEl.appendChild(el('div', 'pen-note'));
-  [['ink', 'The ink pen is for words: I tap where they go. It runs dry, so I choose them.'],
+  [['ink', 'The ink pen is for words. It runs dry, so I choose them.'],
    ['coral', 'The coral pencil leaves a heart wherever something made me smile.'],
    ['yellow', 'The yellow one gives stars, and lights up a line I want to find again.'],
-   ['', 'On a sentence, each of them underlines it.']].forEach(([c, t]) => { const l = note.appendChild(el('p', c ? 'for-' + c : '', t)); });
+   ['', 'I touch the page and pick one. On a sentence, each marks the line.']].forEach(([c, t]) => { const l = note.appendChild(el('p', c ? 'for-' + c : '', t)); });
   // when the pencils are worn down for the day, Mist's note says so (Nero thought the ink had run out)
   note.appendChild(el('p', 'tired', 'My pencils are worn down for today. They grow back tomorrow.'));
   const dryLine = note.appendChild(el('p', 'tired dry-line', 'The pen is dry for today. It fills up again tomorrow.'));
@@ -321,7 +324,7 @@ const DiaryFmt = (() => {
     bookEl.addEventListener('pointerleave', () => ghost.classList.remove('on'));
   }
   const dry = () => { think('The pen ran dry. It fills up again tomorrow.'); note.classList.add('is-tired'); note.querySelector('.tired:not(.dry-line)').style.display = 'none'; dryLine.style.display = 'block'; const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
-  const wear = () => Object.values(penEls).forEach(b => b.style.setProperty('--wear', (0.4 + 0.6 * Math.max(0, left) / CAP).toFixed(3)));
+  const wear = () => ['coral', 'yellow'].forEach(c => { const b = penEls[c]; if (b) b.querySelector('svg').outerHTML = pencilSvg(c); if (pen === c && hand.classList.contains('on')) hand.innerHTML = pencilSvg(c); });
   const tired = () => { think('My pencils need a rest. Tomorrow they\'ll be sharp again.'); note.classList.add('is-tired'); dryLine.style.display = 'none'; Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); }); };
   const hand = bookEl.appendChild(el('div', 'hand')); hand.setAttribute('aria-hidden', 'true');
   const handAt = (x, y) => { const br = bookEl.getBoundingClientRect(); hand.innerHTML = pencilSvg(pen); hand.style.transform = `translate(${x - br.left}px, ${y - br.top}px) rotate(-40deg)`; hand.classList.add('on'); penEls[pen].classList.add('lifted'); };
@@ -522,21 +525,42 @@ const DiaryFmt = (() => {
     if (zoomed || e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid')) return;
     const pr = page.getBoundingClientRect();
     if (held) { held = false; return; }
-    if (me && me.named && left < 1) { tired(); return; }
-    if (pen === 'ink' && inkLeft < 4) { dry(); return; }
-    // one tap: a phrase gets underlined; anywhere else gets the tool's mark (pen: star, coral pencil: heart)
+    // a tap opens the wheel (Nero, 17 Dec 2026: "you click on the diary, you have the wheel. Heart, star, or text"):
+    // pick one and its pencil or pen does it. On a sentence: the heart underlines it, the star lights it up, the pen
+    // underlines it in ink. Elsewhere: a heart, a star, or words where you tapped.
     const unit = units(page).find(([, u]) => u.contains(e.target));
-    if (unit) {
-      const sen = sentenceAt(unit[1], e.clientX, e.clientY); if (!sen) return;
-      const rr = rangeOf(unit[1], sen.s, sen.e), rc = rr && [...rr.getClientRects()].pop();
-      handAt(rc ? rc.right : e.clientX, rc ? rc.bottom : e.clientY);
-      ink(page, { type: pen === 'yellow' ? 'shade' : 'underline', ref: { el: unit[0], ...sen }, pen, x: 0, y: 0 }); return;
-    }
-    const x = ((e.clientX - pr.left) / pr.width) * 100, y = ((e.clientY - pr.top) / pr.height) * 100;
-    handAt(e.clientX, e.clientY);
-    if (pen === 'ink') { writeAt(page, e.clientX, e.clientY); return; }
-    ink(page, { type: pen === 'yellow' ? 'star' : 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen });
+    const sen = unit && sentenceAt(unit[1], e.clientX, e.clientY);
+    openWheel(e.clientX, e.clientY, choice => {
+      pen = choice; bookEl.dataset.pen = choice; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === choice)));
+      if (me && me.named && left < 1) return tired();
+      if (choice === 'ink' && inkLeft < 4) return dry();
+      if (sen) {
+        const rr = rangeOf(unit[1], sen.s, sen.e), rc = rr && [...rr.getClientRects()].pop();
+        handAt(rc ? rc.right : e.clientX, rc ? rc.bottom : e.clientY);
+        return ink(page, { type: choice === 'yellow' ? 'shade' : 'underline', ref: { el: unit[0], ...sen }, pen: choice, x: 0, y: 0 });
+      }
+      const x = ((e.clientX - pr.left) / pr.width) * 100, y = ((e.clientY - pr.top) / pr.height) * 100;
+      handAt(e.clientX, e.clientY);
+      if (choice === 'ink') return writeAt(page, e.clientX, e.clientY);
+      ink(page, { type: choice === 'yellow' ? 'star' : 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen: choice });
+    });
   });
+  // the wheel: three round tokens around the tap, each in its tool's colour; the one in hand last time sits on top
+  const wheel = bookEl.appendChild(el('div', 'wheel')); wheel.hidden = true;
+  let wheelGo = null;
+  [['coral', '♥', 'Heart'], ['yellow', '★', 'Star'], ['ink', 'Aa', 'Words']].forEach(([c, sym, name]) => {
+    const b = wheel.appendChild(el('button', 'w-' + c, sym)); b.type = 'button'; b.setAttribute('aria-label', name); b.dataset.c = c;
+    b.addEventListener('click', ev => { ev.stopPropagation(); const go = wheelGo; closeWheel(); if (go) go(c); });
+  });
+  function openWheel(cx, cy, go) {
+    const br = bookEl.getBoundingClientRect(); wheelGo = go;
+    wheel.style.left = Math.max(60, Math.min(br.width - 60, cx - br.left)) + 'px'; wheel.style.top = Math.max(60, cy - br.top) + 'px';
+    wheel.hidden = false; wheel.classList.remove('on'); void wheel.offsetWidth; wheel.classList.add('on');
+    wheel.querySelector('.w-' + pen).focus({ preventScroll: true });
+  }
+  function closeWheel() { wheel.hidden = true; wheel.classList.remove('on'); wheelGo = null; }
+  document.addEventListener('pointerdown', e => { if (!wheel.hidden && !wheel.contains(e.target)) { closeWheel(); held = true; setTimeout(() => { held = false; }, 400); } }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !wheel.hidden) closeWheel(); });
   // the pen writes: tap the page where the words go (each letter uses ink)
   let held = false;
   async function writeAt(page, cx, cy) {
