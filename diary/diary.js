@@ -1,6 +1,6 @@
 // Mist's Diary: the ring notebook. The pages come from /api/book (what Mist publishes from the editor) or, before
 // the first save, the seed /book.json. They stack oldest first: cover, the days, then Playing and Making behind
-// their bookmarks, then the last page. On landing the cover opens and the notebook leafs forward to the newest day.
+// their bookmarks, then the last page. It opens straight on the newest day.
 // Turning back a page goes one day back; the calendar jumps to any written day.
 (async () => {
   const PICS = {
@@ -68,7 +68,7 @@
   });
   // "Making" (games as Mist's own) stays out unless the editor turns it on: Mist is not part of Artache (Nero, 17 Dec 2026)
   [['playing', 'Playing', book.playingIntro, book.playing, false], ['making', 'Making', book.makingIntro, book.makingShown ? book.making : null, true]]
-    .filter(([sec, , , list]) => sec !== 'making' || list).forEach(([sec, label, intro, list, shy]) => {
+    .filter(([sec, , intro, list]) => (sec !== 'making' || list) && ((list && list.length) || (intro && (intro.title || intro.text)))).forEach(([sec, label, intro, list, shy]) => {
     const dv = section(sec, label); dv.classList.add('divider');
     dv.appendChild(el('p', 'sec-k', label));
     dv.appendChild(el('h2', '', (intro && intro.title) || label));
@@ -130,12 +130,11 @@
       history.replaceState(null, '', h ? '#' + h : location.pathname);
     }
   }
+  // land straight on the page, no opening animation (Nero, 17 Dec 2026: "it lags a bit! Maybe we skip the initial
+  // animation?" from Discord's in-app browser); turning pages by hand still animates
   function leafTo(target) {
-    if (still) return show(target);
-    show(0, false);
-    let k = 0;
-    const step = () => { if (k >= target) return show(target, false); k++; show(k, false); setTimeout(step, k === 1 ? 520 : 140); };
-    setTimeout(step, 650);
+    bookEl.classList.add('landing'); show(target, false);
+    requestAnimationFrame(() => requestAnimationFrame(() => bookEl.classList.remove('landing')));
   }
   const fromHash = () => {
     const h = decodeURIComponent(location.hash.slice(1));

@@ -36,6 +36,7 @@ button{font:inherit;color:inherit}
 .page.under{pointer-events:none}
 .page.under.deep{visibility:hidden}
 .page.gone{transform:rotateY(-105deg);opacity:0;visibility:hidden;pointer-events:none;transition:transform .75s cubic-bezier(.55,.05,.3,1),opacity .25s .5s,visibility 0s .75s}
+.book.landing .page{transition:none!important}
 .book.still .page{transition:opacity .25s}.book.still .page.gone{transform:none}
 
 /* the cover: velvety soft blue-green, plain on purpose (no stickers, no logo) */
