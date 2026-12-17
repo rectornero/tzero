@@ -4,9 +4,9 @@ import { getJ, sign, unsign, reader, cookie, COOKIE, CLOSED } from './_lib.js';
 
 const OPEN = /^\/(img\/|parts\/|diary\.(css|js)$|favicon|robots\.txt$|nothing-hidden\/?$)/; // the Nothing hidden sheet is for everyone
 
-// ARCHIVED (Nero, 17 Dec 2026: "Archive the diary"): closed to everyone, timed links and the Nothing hidden sheet
-// included. Code, D1 data (book, links, readers, marks, photos) and the editor stay. Set to false to bring it back.
-const ARCHIVED = true;
+// ARCHIVED (Nero, 17 Dec 2026: "Archive the diary", then "Bring back Mist's Diary, that I will use for Discord only"):
+// true closes it to everyone, timed links and the Nothing hidden sheet included. Open again with timed links.
+const ARCHIVED = false;
 
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;

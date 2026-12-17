@@ -95,8 +95,8 @@
       const o = book.nothingHidden || (book.nothingHidden = { title: '', text: '' });
       s.append(el('p', { className: 'help', textContent: 'Anyone can open this one, no link needed: https://mistsdiary.pages.dev/nothing-hidden. It stays closed until you write the words. A bare https address becomes a link.' }));
       s.append(field('Title', '', bind(o, 'title', el('input', { className: 'title', placeholder: 'Nothing hidden' }))));
-      s.append(field('Words', 'What to cover, in your own words: where you work and with whom; your voice; your avatar; who types your messages; the storyline line.',
-        bind(o, 'text', el('textarea', { rows: 16, placeholder: '1. Where I work, and with whom (Artache, Storyteller; Rain, Director; we both use AI, I am the careful one)\n2. My voice (an AI voice changer)\n3. My avatar (my own drawing, polished with AI)\n4. My messages (typed live by me; nothing scheduled or ghostwritten)\n5. I\'m a virtual character belonging to the Mist & Rain storyline.\n\n(Links to Artache\'s official accounts and fan-art terms can go in once the site reopens.)' }))));
+      s.append(field('Words', 'What to cover, in your own words: your voice, your avatar, who types your messages.',
+        bind(o, 'text', el('textarea', { rows: 16, placeholder: '1. My voice\n2. My avatar\n3. My messages (who types them)\n4. Anything else people ask about' }))));
       return;
     }
     if (['playingIntro', 'makingIntro', 'back'].includes(sel.list)) {
