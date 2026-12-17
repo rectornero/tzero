@@ -12,9 +12,9 @@
 // The crew, in the order cards appear. `card` is what the deployed /studio page already says (the starting point).
 export const CREW = {
   nero: {
-    label: 'Rain', edit: 'owner', show: true,
+    label: 'Nero', edit: 'owner', show: true,
     where: 'The crew on /studio, your /people page, your byline and the admin bar',
-    card: { name: 'Rain', pronouns: '', role: 'Founder · writer', bio: 'Brings the ideas, the characters and the final say. Writes most of this journal, usually at 2 AM.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
+    card: { name: 'Nero', pronouns: '', role: 'Founder · writer', bio: 'Brings the ideas, the characters and the final say. Writes most of this journal, usually at 2 AM.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
   },
   mist: {
     label: 'Mist', edit: 'owner', show: true,
