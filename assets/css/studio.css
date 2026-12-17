@@ -196,7 +196,7 @@ nav a[aria-current=page]{color:var(--red)}
 .crew-ai-note{margin:10px 0 0;font-size:13px;color:#6b6b78}
 .grid.crew>.member{position:relative}
 .member .kind{position:absolute;top:18px;right:20px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#9a9aa6;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.06)}
-.grid.crew .member .tag{color:#d08458;font-weight:600;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(90,40,10,.08)}
+.grid.crew .member .tag{color:#bd6a40;font-weight:600;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(90,40,10,.08)}
 .grid.crew>.member-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;height:auto;padding-right:150px}
 .member-wide .tag{display:block;margin-bottom:6px}
 .member-wide h3{margin:0}
