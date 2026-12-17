@@ -513,3 +513,9 @@ body.panning .book{transition:none}
 @media (prefers-reduced-motion:reduce){.wheel button{transition:none}}
 /* the pencils no longer shrink as a whole: their tips do */
 .pen svg{transform:none!important}
+/* the name after written words sits after them on the same line, never over them */
+.mark-words .who,.mark-words .who-wait{position:static;left:auto;top:auto;margin-left:2px}
+/* Mist's note under the tools is gone (Nero, 17 Dec 2026: "the note must go"); the wheel and her thoughts explain */
+.pen-note{display:none!important}
+.book{padding-bottom:64px}.corner-next,.corner-prev{bottom:56px}.rings{bottom:104px}
+@media (max-width:640px){.book{padding-bottom:92px}.corner-next,.corner-prev{bottom:84px}.rings{bottom:104px}}
