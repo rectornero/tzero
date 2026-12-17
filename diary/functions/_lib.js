@@ -43,11 +43,14 @@ export const cookie = (req, name) => { const m = (req.headers.get('cookie') || '
 // from the editor still matters: a personal link puts its name on the reader for good, and the owner's look-only link
 // (while it lasts) hides the pencils.
 export const YEAR = 365 * 864e5;
+// links whose marks are taken off the pages and whose name no longer signs (Nero, 17 Dec 2026: "remove Rain's
+// scribbles"): their marks stay stored and move to the archive; their readers become unnamed readers
+export const RETIRED = new Set(['2c1842ef']);
 export async function reader(req, db) {
   const p = await unsign(db, cookie(req, COOKIE));
   if (!p || !p.uid || !/^[a-f0-9]{16}$/.test(p.uid)) return null;
   const links = (await getJ(db, 'mist-diary', 'links')) || [];
-  const link = links.find(l => l.id === p.lid) || null;
+  const link = RETIRED.has(p.lid) ? null : links.find(l => l.id === p.lid) || null;
   let name = (link && link.name) || '', ok = Boolean(name);
   if (!name) { const r = await getJ(db, 'mist-diary-readers', 'r/' + p.uid); if (r && !r.removed) { name = r.name; ok = Boolean(r.ok); } }
   return { uid: p.uid, lid: p.lid || 'open', exp: p.exp || 0, name, ok, personal: Boolean(link && link.name),

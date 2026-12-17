@@ -58,4 +58,10 @@ for (let i = 0; i < 70; i++) put('mist-diary-marks', 'old' + String(i).padStart(
 j = await (await call('/api/marks', { cookie: gc })).json(); const crowd = j.marks.filter(m => m.page === 'crowd');
 t(crowd.length === 60 && !crowd.some(m => m.id < 'old010'), 'crowded page shows newest 60');
 t(sq.prepare("SELECT count(*) n FROM blobs WHERE store='mist-diary-marks' AND key LIKE 'old%'").get().n === 70, 'nothing lost');
+// a retired link (Rain's, 17 Dec 2026): its marks leave the pages but stay stored, and its reader loses the name
+put('mist-diary', 'links', [{ id: '2c1842ef', token: 'raintok', label: 'Rain', name: 'Rain', expires: Date.now() + 864e5 }]);
+put('mist-diary-marks', 'rain1', { page: 'r', type: 'heart', x: 1, y: 1, pen: 'coral', uid: 'e'.repeat(16), lid: '2c1842ef', at: 5 });
+j = await (await call('/api/marks', { cookie: gc })).json(); t(!j.marks.some(m => m.id === 'rain1' || m.name === 'Rain'), 'retired marks off the pages');
+const rc = ck(await call('/?k=raintok')); j = await (await call('/api/me', { cookie: rc })).json(); t(j.named === false && !j.personal, 'retired link signs no name');
+t(sq.prepare("SELECT count(*) n FROM blobs WHERE key='rain1'").get().n === 1, 'retired mark still stored');
 console.log(ok, 'ok', bad, 'bad');

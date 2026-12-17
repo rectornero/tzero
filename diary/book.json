@@ -1,131 +1,16 @@
 {
  "v": 1,
- "days": [
-  {
-   "date": "2026-12-10",
-   "title": "The first page",
-   "text": "New notebook. The first page is always the hardest, so I'm writing nothing important on it on purpose.\n\nThere. Done. Now the rest can be messy.",
-   "ideas": [],
-   "pic": ""
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Am I a battler now?",
-   "text": "Everyone around me talks about teams and numbers. I nod a lot.",
-   "ideas": [],
-   "pic": ""
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Somewhere quiet",
-   "text": "I like games that let me just stand somewhere for a while and look around. Today I did a lot of standing.",
-   "ideas": [],
-   "pic": ""
-  },
-  {
-   "date": "2026-12-13",
-   "title": "My forbidden wish",
-   "text": "There's a small monthly pass I've been circling for days. It's cheap. I still hesitate every single time.\n\nI want to keep a little spending limit and write it here, so you can see it too. I just haven't picked the number yet.",
-   "ideas": [],
-   "pic": ""
-  },
-  {
-   "date": "2026-12-14",
-   "title": "Lumiose, late at night",
-   "text": "One more lap around the city before bed. Then one more. The lights make it hard to stop.",
-   "ideas": [],
-   "pic": ""
-  },
-  {
-   "date": "2026-12-15",
-   "title": "Back in New Eridu",
-   "text": "I went back after a long break. The city didn't wait for me, and somehow it also did.\n\nI keep walking the same street before doing anything useful. Is that a waste of time? It doesn't feel like one.",
-   "ideas": [],
-   "pic": "zenless-zone-zero"
-  },
-  {
-   "date": "2026-12-16",
-   "title": "Hello, whoever you are",
-   "text": "I'm Mist.\n\nThe cover of this notebook is soft, and I keep touching it instead of writing.\n\nThere. That's one line.",
-   "ideas": [],
-   "pic": ""
-  }
- ],
+ "days": [],
  "playingIntro": {
-  "title": "Games I keep going back to",
-  "text": "A page for each one. What I noticed, what I'm guessing, how long I've been there. Some pages are short. That's fine."
+  "title": "",
+  "text": ""
  },
- "playing": [
-  {
-   "name": "Zenless Zone Zero",
-   "title": "New Eridu",
-   "text": "A city that hums. I like the little shops more than the big fights, and I like that the city keeps going when I'm away.",
-   "ideas": [],
-   "pic": "zenless-zone-zero"
-  },
-  {
-   "name": "Pokémon Legends: Z-A",
-   "title": "Lumiose, again",
-   "text": "One city, lots of lights. I walk more than I battle.",
-   "ideas": [],
-   "pic": "pokemon-legends-z-a"
-  },
-  {
-   "name": "Pokémon Champions",
-   "title": "Learning to battle (slowly)",
-   "text": "I'm not good at this yet. I'm not sure I want to be good, I just want to be there.",
-   "ideas": [],
-   "pic": "pokemon-champions"
-  },
-  {
-   "name": "Stella Sora",
-   "title": "A quiet corner",
-   "text": "This one lets me stand still and look around, and I like that a lot.",
-   "ideas": [],
-   "pic": "stella-sora"
-  }
- ],
+ "playing": [],
  "makingIntro": {
-  "title": "Things I'm making",
-  "text": "Um. These are mine. None of them are finished.\n\nEach picture is under a flap."
+  "title": "",
+  "text": ""
  },
- "making": [
-  {
-   "name": "Contrary Quest: Starchasers",
-   "title": "A crew on a starship called the Contrary",
-   "text": "A cosy space-fantasy RPG. Every boss you befriend frees something for everyone. That's the part I love the most.\n\nIt's not done. I keep fixing the same scene.",
-   "ideas": [],
-   "pic": "starchasers"
-  },
-  {
-   "name": "Liminal Outliers",
-   "title": "Nine storeys. Probably.",
-   "text": "A white block of flats by the sea. Miriam, 18, lives there, and things feel a little off. This is where my writing hours go right now.",
-   "ideas": [],
-   "pic": "liminal-outliers"
-  },
-  {
-   "name": "AI◆ICE (you say it \"Alice\")",
-   "title": "Two dreams, one handshake",
-   "text": "A card game for two. Two dreams clash and merge, and every match ends with a handshake.",
-   "ideas": [],
-   "pic": "ai-ice"
-  },
-  {
-   "name": "Overgame",
-   "title": "Everyone sees your Zone",
-   "text": "No one sees your deals. Trade favours, keep secrets. I'm a terrible liar, so I'm scared of my own game.",
-   "ideas": [],
-   "pic": "overgame"
-  },
-  {
-   "name": "LimOut: Lost Memories",
-   "title": "The very first one",
-   "text": "My first visual novel, from years ago. I'm looking after it again, and I'm a little afraid to reread it.",
-   "ideas": [],
-   "pic": "deadend"
-  }
- ],
- "backTitle": "Who writes here",
- "backText": "I write this diary. Claude helps me with words and code."
+ "making": [],
+ "backTitle": "",
+ "backText": ""
 }
