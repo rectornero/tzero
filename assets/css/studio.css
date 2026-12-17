@@ -20,7 +20,7 @@
 .eq-op{color:var(--soft);font-weight:300}
 .eq-result{padding:0 14px 4px;border-radius:12px;background:var(--abyss);color:var(--sun)}
 .eq-result i{color:var(--b1)}
-.equation:hover .eq-word i{color:#fc5c65} /* the old Wix coral, warmer than the brand red (the owner, 4 Dec 2026) */
+.equation:hover .eq-word i{color:var(--red)} /* Artache palette: navy, red, paper (owner, 17 Dec 2026) */
 .eq-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin-top:22px;font-size:18px;color:var(--soft);max-width:860px}
 .eq-notes p{margin:0}
 .eq-notes em{font-family:"Caveat",cursive;font-style:normal;font-size:1.45em;color:var(--ink)}
@@ -91,6 +91,22 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 .member .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--abyss);color:var(--sun);font-family:var(--display);font-weight:800;font-size:24px;margin-bottom:4px;image-rendering:pixelated}
 .av-claude{image-rendering:auto!important;background:#faf8f4!important;border:1px solid rgba(26,90,166,.12)}
 
+.meta-note{margin-top:10px!important;font-family:"Geist Mono",monospace;font-size:13px!important;color:var(--soft)}
+.policy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.policy li{background:#fff;border:1px solid var(--b2);border-left:4px solid var(--abyss);border-radius:4px;padding:16px 18px}
+.policy b{display:block;font-family:var(--display);font-size:18px;margin-top:4px}
+.policy p{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.55}
+.pol-h{font-family:var(--display);font-size:22px;margin:22px 0 4px}
+.pol-lede{margin:0 0 12px;color:var(--soft)}
+.pol-id{font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.08em;color:var(--red)}
+.policy-foot{margin:16px 0 0;font-family:"Geist Mono",monospace;font-size:14px;color:var(--soft)}
+.av-rain svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.memo{max-width:680px;padding:26px 30px;background:#fff;border:1px solid var(--b2);border-top:6px solid var(--abyss);border-radius:4px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.memo-head{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--b2);font-family:"Geist Mono",monospace;font-size:14px}
+.memo-head dt{text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.memo-head dd{margin:0}
+.memo p{margin:0 0 12px;font-size:17px;line-height:1.6}
+.memo-sign{font-family:var(--display);font-weight:800;font-size:22px;margin:18px 0 0!important;letter-spacing:.02em}
 .av-ache{background:color-mix(in srgb,var(--red) 10%,#fff)!important}
 .av-ache svg{width:34px;height:34px;fill:var(--red);animation:spin 9s linear infinite}
 .av-ache circle{fill:#fff}
@@ -150,7 +166,7 @@ nav a[aria-current=page]{color:var(--red)}
 .projects.lead h4,.projects.lead h3{font-size:clamp(22px,2.6vw,30px)}
 /* title on the navy page-title panel (2 Dec 2026) */
 .ptitle .studio-title{display:flex;font-size:clamp(56px,9vw,120px);color:#fff}
-.ptitle .studio-title .ache{color:#ff5a5f} /* warm coral (the owner, 3 Dec: not the blue) */
+.ptitle .studio-title .ache{color:var(--red)} /* Artache palette: navy, red, paper (owner, 17 Dec 2026) */
 .eq-heart{cursor:default}
 /* On the workbench: picture cards in the homepage's language (picture behind, text on a dark band, genre tab),
    a bento instead of the old mix of white boxes (2 Dec 2026) */
@@ -188,3 +204,20 @@ nav a[aria-current=page]{color:var(--red)}
 @media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}
 /* in a dark world every .btn takes the accent: the secondary ones stay outlined, so the letters stay the one main ask */
 :root[data-dark] .follow-links .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
+
+/* The Artache form */
+.aform{max-width:680px;background:#fff;border:1px solid var(--b2);border-top:6px solid var(--abyss);border-radius:4px;padding:22px 26px}
+.aform fieldset{border:0;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.aform legend,.af-l{font-weight:600;margin-bottom:6px;display:block}
+.af-l span{font-weight:400;color:var(--soft)}
+.aform label{font-size:16px}
+.aform textarea,.aform input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--b2);border-radius:4px;margin-bottom:14px;background:#fff;color:var(--ink)}
+.aform textarea:focus,.aform input:focus{outline:2px solid var(--red);outline-offset:1px}
+.af-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.af-small{margin:0;color:var(--soft);font-size:14px}
+.af-msg{min-height:1.4em;margin:10px 0 0;font-family:"Geist Mono",monospace;font-size:14px}
+.aform input[type=radio]{accent-color:var(--abyss)}
+/* Form note for applications; account handles */
+.af-note{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--red);background:var(--paper,#faf8f3);font-size:15px;line-height:1.5}
+.policy .acct-h{margin:0;font-family:"Geist Mono",monospace;font-size:14px;font-weight:600;display:inline}
+.policy a{color:var(--abyss);text-decoration:underline;text-underline-offset:2px}
