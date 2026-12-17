@@ -1,6 +1,6 @@
-/* Contrary Quest is behind construction tape while its characters are redrawn (the owner, 11 Nov).
+/* Contrary Quest is behind construction tape while its characters are redrawn (Nero, 11 Nov).
    Each .wip card: poke it for a new sign; poke enough and the tape snaps, then Ache re-tapes it.
-   Picture side first (the owner, 30 Nov): the card shows its picture under the tape; a click turns it over to the text,
+   Picture side first (Nero, 30 Nov): the card shows its picture under the tape; a click turns it over to the text,
    another click turns it back. The picture is a GPT picture of the storybook village with no characters (cq-redrawn,
    3 Dec): the old ContraryQuest art is retired (licensing LIC-034), so no old characters or screens go here. */
 (() => {

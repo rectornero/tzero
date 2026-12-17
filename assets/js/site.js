@@ -1,4 +1,4 @@
-/* The site desk, applied: what the owner sets at /admin/site reaches every page here, without a deploy.
+/* The site desk, applied: what Nero sets at /admin/site reaches every page here, without a deploy.
    scene.js starts the one request (window.TZSITE = GET /api/site, cached on Netlify's CDN) and loads this file.
    It draws the notice bar, hides what was taken down (pages, posts, pictures), turns switches off, swaps the
    homepage's first polaroid and tags the article of Ache's news moment. The last answer is remembered in this
@@ -37,7 +37,7 @@
     box.append(el('p', 'tz-rest-k', 'Resting'), el('h1', '', 'This page is resting for now.'), el('p', '', note || 'We took it down for a while. It may come back redrawn.'));
     const a = el('a', 'btn', 'Back to the front page'); a.href = '/'; box.append(a);
     head.after(box);
-    document.title = 'Resting · Artache';
+    document.title = 'Resting · TZERØ';
     let m = document.querySelector('meta[name=robots]'); if (!m) { m = el('meta'); m.name = 'robots'; document.head.appendChild(m) } m.content = 'noindex';
   }
   function takedowns(s) {
@@ -74,7 +74,7 @@
     document.body.prepend(bar);
   }
 
-  // The homepage's first polaroid, when the owner set their own pick
+  // The homepage's first polaroid, when Nero set his own pick
   function pick(s) {
     const p = s.home && s.home.pick, pol = document.querySelector('.polaroid[data-pick="a"]');
     if (!p || !pol || pol.dataset.set) return;
@@ -191,7 +191,7 @@
     const grid = document.querySelector('[data-crew-grid]');
     let made = false;
     for (const [k, p] of Object.entries(c)) {
-      if (!CREW_KEY.test(k) || !p || typeof p !== 'object' || k === 'nero') continue; // no founder card since 15 Dec 2026
+      if (!CREW_KEY.test(k) || !p || typeof p !== 'object') continue;
       let card = document.querySelector('[data-crew="' + k + '"]');
       if (!card && grid) { // a crew member the deployed page has no card for yet
         card = el('div', 'card tilt member'); card.dataset.crew = k; card.dataset.crewMade = '1'; card.dataset.say = 'studio';

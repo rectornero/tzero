@@ -1,9 +1,9 @@
 /* Next-gen pages (/next-gen, /partners, /timeline, /road-to-next-gen, /design-studies), built by tools/nextgen/pages.py.
    - Hearts on the draft principles use the Idea Lab counter (netlify/functions/votes.mjs, ids ng-1..ng-6): one GET per
      page view, cached on the CDN for 60 s, one POST per tap. No polling. The browser remembers its own hearts.
-   - The suggestion box and the partner form send one Reader letter (netlify/functions/letters.mjs); the owner reads them on
+   - The suggestion box and the partner form send one Reader letter (netlify/functions/letters.mjs); Nero reads them on
      /admin/site -> Reader letters.
-   - Every mention of "next-gen" outside /next-gen links to /next-gen (the owner, writ 25). */
+   - Every mention of "next-gen" outside /next-gen links to /next-gen (Nero, writ 25). */
 (() => {
   const MINE = 'tz-ng-hearts';
   const load = () => { try { return JSON.parse(localStorage.getItem(MINE) || '{}') } catch (e) { return {} } };
@@ -48,7 +48,7 @@
       const r = await fetch('/api/letters', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'x-tz': '1' },
         body: JSON.stringify({ post: f.dataset.post, box: f.dataset.box, choice: -1, question: f.dataset.question || '', text, website: f.querySelector('.ng-hp').value }) });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'send');
-      ta.value = ''; msg.textContent = 'Sent. Thank you: the owner reads every one.';
+      ta.value = ''; msg.textContent = 'Sent. Thank you: Nero reads every one.';
     } catch (err) { msg.textContent = 'That didn’t go through. Try again in a minute.' }
     btn.disabled = false;
   }));

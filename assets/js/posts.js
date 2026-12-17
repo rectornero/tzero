@@ -11,7 +11,7 @@
   const BLURBS = {
     devlog: 'How the games get made: scenes, drafts, decisions.',
     studio: 'News and choices from Artache Creative Studio.',
-    archive: "Artache's early issues, 2017 to 2026: guides, reviews and essays.",
+    archive: "TZERØ's early issues, 2017 to 2026: guides, reviews and essays.",
   };
   const EMPTY = {
     devlog: 'No devlogs yet. The first one is being written: the tape is still rewinding.',
@@ -28,7 +28,7 @@
     grid.removeAttribute('aria-busy');
     status.hidden = false;
     status.textContent = msg;
-    // (no links out to the old Wix journal any more: the owner, Nov 2026) the game rooms list every article from static data
+    // (no links out to the old Wix journal any more: Nero, Nov 2026) the game rooms list every article from static data
     const a = document.createElement('a'); a.textContent = ' Find it in the game rooms →'; a.href = '/games';
     status.appendChild(a);
   }
@@ -69,7 +69,7 @@
     $('shelf-title').textContent = label;
     $('shelf-kicker').textContent = kicker;
     $('shelf-sub').textContent = sub;
-    document.title = label + ' · Artache';
+    document.title = label + ' · TZERØ';
     document.querySelectorAll('.shelf-tabs a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === active));
     const canon = document.createElement('link'); canon.rel = 'canonical'; canon.href = 'https://tzero.live' + location.pathname.replace(/\/$/, '');
     document.head.appendChild(canon);
@@ -90,10 +90,10 @@
     if (kind === 'categories') { filter = { category: found.id }; show(found.label, 'Section', BLURBS[slug] || 'Posts in ' + found.label + '.', '/posts/categories/' + slug) }
     else if (kind === 'worlds') { TZW.enter(slug); show(found.label, 'World · ' + found.world.code, found.world.tagline, '') }
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }
-    else show('Articles', 'The journal', 'Everything in Artache, newest first.', '/posts');
+    else show('Articles', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
     return page();
   }).catch(e => {
-    if (e && e.message === 'missing') { noindex(); document.title = 'Not here · Artache'; return fail('There is no shelf by that name.') }
+    if (e && e.message === 'missing') { noindex(); document.title = 'Not here · TZERØ'; return fail('There is no shelf by that name.') }
     fail(kind ? "This shelf didn't load. Try again in a minute." : "The articles didn't load. Try again in a minute.");
   });
 })();

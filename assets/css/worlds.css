@@ -345,7 +345,7 @@ a.dep-row:hover,a.dep-row:focus-visible{background:rgba(255,255,255,.07);transfo
 :root[data-dark] .hw-pill{background:rgba(255,255,255,.08);color:var(--page-ink)}
 :root[data-dark] .hw-pill:hover{background:rgba(255,255,255,.16)}
 
-/* ---------- readability pass (the owner 07:07: some text wasn't readable on sub-interfaces) ---------- */
+/* ---------- readability pass (Nero 07:07: some text wasn't readable on sub-interfaces) ---------- */
 :root .tweaks-pop .skin,:root[data-dark] .tweaks-pop .skin{color:#13224b;border-color:rgba(26,90,166,.25)}
 :root[data-dark] :is(.letter,.sc-member,.sc-soon-box,.cassette .lbl,.pal,.atlas,.chat,.say){color:var(--ink)}
 :root[data-dark] .letter .stamp{color:#fff}
@@ -359,7 +359,7 @@ a.dep-row:hover,a.dep-row:focus-visible{background:rgba(255,255,255,.07);transfo
 header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--sun) 92%,transparent)}
 :root[data-dark] header{background:color-mix(in srgb,var(--sun) 90%,transparent)}
 
-/* ---------- denser cards everywhere (the owner, 11 Nov: "cards still waste space") ---------- */
+/* ---------- denser cards everywhere (Nero, 11 Nov: "cards still waste space") ---------- */
 .grid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;align-items:start}
 .card{padding:14px 16px 16px;gap:6px;border-radius:14px}
 .card-pic{margin:-14px -16px 4px;width:calc(100% + 32px);aspect-ratio:2/1;border-radius:13px 13px 0 0}
@@ -400,7 +400,7 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 /* picture stand-ins: the journal's star on the world colour, never a flat block */
 .row .rp,.ticket .tk-ph{background:var(--wc,#13224b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' fill-opacity='.85' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center/34% no-repeat}
 
-/* ---------- games from other studios (the owner, 3 Dec 2026) ----------
+/* ---------- games from other studios (Nero, 3 Dec 2026) ----------
    An article about another studio's game wears that game, not the Archive: the game's key art, blurred under a dark
    veil tinted with its colour, behind the white paper (like the Starchasers card on /games he liked), its name on the
    strip and in the crumbs. worlds.js sets --game-acc, --game-art and --game-pos from assets/game-of.json. */
@@ -422,13 +422,13 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .world-strip[data-world=game] .ws-name{font:700 19px/1.1 "Bricolage Grotesque","Geist",system-ui,sans-serif}
 .world-strip[data-world=game] .ws-genre{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;opacity:.85}
 .world-strip[data-world=game] .ws-go{text-shadow:0 1px 6px rgba(0,0,0,.5)}
-/* the travel chip's icon is a windrose since 3 Dec 2026 (the owner: the planet looked like an eye); the needle sways a little */
+/* the travel chip's icon is a windrose since 3 Dec 2026 (Nero: the planet looked like an eye); the needle sways a little */
 .wc-rose{width:20px;height:20px}
 .wc-rose .needle{transform-origin:12px 12px;animation:wc-sway 6s ease-in-out infinite}
 @keyframes wc-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 .world-chip:hover .wc-rose .needle{animation-duration:1.6s}
 @media (prefers-reduced-motion:reduce){.wc-rose .needle{animation:none}}
-/* Readable in every palette (the owner, 3 Dec 2026): Ache's chat is always a white card, so its options keep light buttons
+/* Readable in every palette (Nero, 3 Dec 2026): Ache's chat is always a white card, so its options keep light buttons
    with navy text in the dark worlds too; the settings hint loses its fade; homepage bands sit on fixed cream paper */
 :root[data-dark] .chat button{background:#fffaf0;color:#13224b;border-color:#8cc8f2}
 :root[data-dark] .chat button:hover{border-color:#d7182a;color:#b01322}

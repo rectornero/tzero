@@ -2,8 +2,8 @@
    ("world": "<key>" in its post data; the list is assets/worlds.json). Entering a world swaps the page's
    colours and type (assets/css/worlds.css) and the living scene behind it (scene.js draws the scene for
    <html data-world>). Crossing from one world to another plays the travel pass BEFORE the page changes
-   (the owner, 29 Nov 2026: it used to play after the new page loaded, the wrong order); the new page then just opens
-   in its world. Hovering things never changes the page's look any more (the owner, 29 Nov: it flickered).
+   (Nero, 29 Nov 2026: it used to play after the new page loaded, the wrong order); the new page then just opens
+   in its world. Hovering things never changes the page's look any more (Nero, 29 Nov: it flickered).
    The header chip opens the Atlas: every destination, with a passport stamp for each one visited.
    Pages that know their world up front say so with <html data-world="...">; articles and listings call
    TZW.enter() once their post is known. Everything is colour, type and scenery: no character art. */
@@ -40,14 +40,14 @@ window.TZW = (() => {
     if (!post.own && (post.categoryIds || []).includes(ARCHIVE_CAT)) return 'archive';
     return '';
   }
-  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'Artache', code: 'TZ0', genre: '', tagline: '' };
+  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'TZERØ', code: 'TZ0', genre: '', tagline: '' };
 
-  // Games from other studios (the owner, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
+  // Games from other studios (Nero, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
   // page; its colour; its name on the strip), not the Archive. The Archive look stays for old studio notes and
   // pieces that belong to no one game. assets/game-of.json comes from tools/build-games.mjs.
   let GAMES = null, GAME = null;
   const games = () => GAMES || (GAMES = fetch('/assets/game-of.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
-  // known up front (12 Dec 2026, the owner: pages flashed the Archive look before a game's own): an article that wears a
+  // known up front (12 Dec 2026, Nero: pages flashed the Archive look before a game's own): an article that wears a
   // game never travels through the Archive's gates
   let GOF = null; games().then(j => { GOF = j });
   const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
@@ -105,7 +105,7 @@ window.TZW = (() => {
     const A = info(to), F = info(from);
     const pass = el('div', 'pass');
     const top = el('div', 'pass-top');
-    top.append(el('span', '', 'Artache · travel log'), el('span', '', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })));
+    top.append(el('span', '', 'TZERØ · travel log'), el('span', '', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })));
     const route = el('div', 'pass-route');
     const a = el('div', 'pass-end'); a.append(el('small', '', 'from'), el('b', '', F.code), el('span', '', F.name));
     const b = el('div', 'pass-end'); b.append(el('small', '', 'to'), el('b', '', A.code), el('span', '', A.name));
@@ -157,7 +157,7 @@ window.TZW = (() => {
       if (!calm()) arrive(own || t.to);
     }
   } catch (e) {}
-  // The arrival (the owner, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
+  // The arrival (Nero, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
   // closed gates, in the destination's colours, and they slide apart. Reduced motion or Motion: Still skips it.
   function arrive(to) {
     const box = el('div', 'arrival arrive'); box.setAttribute('aria-hidden', 'true'); box.dataset.to = /^[a-z0-9-]{1,40}$/.test(to || '') ? to : 'tzero';
@@ -189,7 +189,7 @@ window.TZW = (() => {
     e.preventDefault(); travel(a.href, to);
   });
 
-  // Hover previews are off since 29 Nov 2026 (the owner: the interface switching on hover flickers and isn't needed).
+  // Hover previews are off since 29 Nov 2026 (Nero: the interface switching on hover flickers and isn't needed).
   // Kept as no-ops so older callers don't break.
   function preview() {}
   function unpreview() {}

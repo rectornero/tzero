@@ -34,7 +34,6 @@
 import { getStore } from '@netlify/blobs';
 import { purgeCache } from '@netlify/functions';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
-import { shownPost } from '../lib/hidden.mjs';
 import { readSettings, writeSettings, publicView, merge, areas, log, readLog, propose, proposals, CLAUDE_AREAS, KNOWN_FLAGS, LINE_KEY } from '../lib/site.mjs';
 import { handle as content } from './content.mjs';
 import { PAGES, pagePath, checkEdits } from '../lib/pages.mjs';
@@ -76,7 +75,7 @@ export async function handle(req, { store, auth, media, purge = defaultPurge, co
     const [s, lines, idx, pub, crew] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null, store.get(CREW_DOC, { type: 'json' })]);
     // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
     // cards: every item published from /admin (the list GET /api/content gives), so a page view needs no second call
-    const live = (idx || []).filter(p => !(p.publishAt && Date.parse(p.publishAt) > Date.now()) && shownPost(p));
+    const live = (idx || []).filter(p => !(p.publishAt && Date.parse(p.publishAt) > Date.now()));
     // crew: the crew profiles saved in /admin/profiles and switched on (pictures and words of the crew cards)
     const out = { ...publicView(s, lines && lines.lines), posts: live.filter(p => p.imported).map(p => p.slug), cards: live, crew: publicCrew(crew) };
     if (page) out.page = { key: page, at: (pub && pub.at) || null, edits: (pub && pub.edits) || [] };

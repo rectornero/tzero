@@ -41,9 +41,7 @@ if (fromData) for (const f of fs.readdirSync(path.join(ROOT, 'post-data')).sort(
   if (!p.own) posts.push(p); else if (p.live) savedLive.push(p);
 }
 const ownDir = path.join(ROOT, 'tools/posts');
-// hidden articles (tools/hidden.json, Nero 15 Dec 2026) are never rendered again until taken off that list
-const HIDDEN = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/hidden.json'), 'utf8')).posts);
-const own = fs.existsSync(ownDir) ? fs.readdirSync(ownDir).filter(f => f.endsWith('.json') && !HIDDEN.has(f.slice(0, -5))).sort()
+const own = fs.existsSync(ownDir) ? fs.readdirSync(ownDir).filter(f => f.endsWith('.json')).sort()
   .map(f => ({ ...JSON.parse(fs.readFileSync(path.join(ownDir, f), 'utf8')), own: true })) : [];
 for (const p of savedLive) if (!own.some(o => o.slug === p.slug)) own.push({ ...p, own: true, live: true });
 if (liveArg) {

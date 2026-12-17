@@ -1,4 +1,4 @@
-/* Spoiler seals (the owner, 2026-11-06): gameplay details sit behind a frosted gacha pane. Breaking the seal cracks the
+/* Spoiler seals (Nero, 2026-11-06): gameplay details sit behind a frosted gacha pane. Breaking the seal cracks the
    glass and it falls away in shards, the way the game breaks its own gacha. One choice per visitor; "Seal it again" undoes it. */
 .spoiler{position:relative;border-radius:14px;isolation:isolate}
 .spoiler.shut{min-height:240px}

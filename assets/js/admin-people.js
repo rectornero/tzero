@@ -1,4 +1,4 @@
-/* /admin: my profile, the owner's team (invite, roles, remove) and the Claude inbox (the owner and admins). */
+/* /admin: my profile, Nero's team (invite, roles, remove) and the Claude inbox (Nero and admins). */
 (() => {
   const $ = id => document.getElementById(id);
   const { open, field, input, select, picture, el } = CRAFTS.ui;
@@ -26,7 +26,7 @@
     try { const r = await api('/api/me', { method: 'PUT', body: JSON.stringify(saved) }); ADMIN.status('Profile saved: /people/' + r.slug) } catch (e) { ADMIN.status('Profile not saved: ' + e.message, true) }
   };
 
-  // ---- People (the owner only) ----
+  // ---- People (Nero only) ----
   const ROLE = [['collaborator', 'Collaborator: own articles, no-code blocks'], ['admin', 'Admin: also scene code, pages, Claude inbox, all posts']];
   $('open-team').onclick = async () => {
     if (ADMIN.isLocal()) return ADMIN.status('People need the signed-in editor', true);
@@ -63,7 +63,7 @@
     }, 'Close', false);
   };
 
-  // ---- Claude inbox (the owner and admins): notes, links and pictures for Claude to turn into a draft ----
+  // ---- Claude inbox (Nero and admins): notes, links and pictures for Claude to turn into a draft ----
   $('open-inbox').onclick = async () => {
     if (ADMIN.isLocal()) return ADMIN.status('The inbox needs the signed-in editor', true);
     let items = (await api('/api/admin/inbox')).items;

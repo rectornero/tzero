@@ -1,4 +1,4 @@
-/* Article extras (the owner, 7 Dec 2026): the light video player, the line under each video, the subscribe card at the end
+/* Article extras (Nero, 7 Dec 2026): the light video player, the line under each video, the subscribe card at the end
    of every article, and the line after a Reader's choice is sent. Loaded by post.html (post.js adds it to older frozen
    pages). Text 15 px or more, AA contrast, 44 px targets, visible focus; nothing moves on reduced motion or Still. */
 
@@ -13,7 +13,7 @@
 @media (prefers-reduced-motion:reduce){.yt-play .yt-icon{transition:none}.yt-play:hover .yt-icon,.yt-play:focus-visible .yt-icon{transform:none}}
 :root[data-motion="2"] .yt-play:hover .yt-icon,:root[data-motion="2"] .yt-play:focus-visible .yt-icon{transform:none}
 
-/* "the owner's video · Watch on YouTube ↗ · Subscribe" under the player (inside its caption) */
+/* "Nero's video · Watch on YouTube ↗ · Subscribe" under the player (inside its caption) */
 .post-body .video figcaption .video-line{display:block;margin-top:4px;font:400 15px/1.5 var(--body,"Geist"),system-ui,sans-serif;color:var(--soft)}
 .post-body .video figcaption .video-line:not(:first-child){margin-top:8px}
 .video-line a{display:inline-block;padding:6px 2px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
