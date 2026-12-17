@@ -157,6 +157,28 @@
     const save = async list => { status('Saving links…'); try { const j = await api('links', { method: 'PUT', body: JSON.stringify({ links: list }) }); status('Links saved.'); return j.links; } catch (e) { status('Links not saved: ' + e.message); return null; } };
     const keep = l => ({ id: l.id, label: l.label, name: l.name, view: l.view === true });
 
+    // one tap to clear the test ink (Nero, 17 Dec 2026: "delete Test scribbles", "remove Rain and Test names as well",
+    // "one tap"): every mark taken away, names Rain/Test hidden, links named Rain/Test closed and unnamed. Nothing is
+    // erased: marks and names are only flagged, so they could be brought back by hand.
+    {
+      const TEST = /^\s*(rain|test)\b/i;
+      const marksLeft = (data.marks || []).filter(m => !m.removed);
+      const namesLeft = (data.readers || []).filter(r => r.name && TEST.test(r.name) && !r.removed);
+      const linksLeft = links.filter(l => (TEST.test(l.name || '') || TEST.test(l.label || '')) && (l.name || l.expires > Date.now()));
+      const busy = marksLeft.length + namesLeft.length + linksLeft.length;
+      const clean = el('button', { type: 'button', className: 'btn danger', textContent: busy ? 'Clean the diary of tests' : 'The diary is clean' });
+      clean.disabled = !busy;
+      clean.addEventListener('click', async () => {
+        if (clean.dataset.sure !== '1') { clean.dataset.sure = '1'; clean.textContent = 'Tap again: ' + marksLeft.length + ' marks, ' + namesLeft.length + ' names, ' + linksLeft.length + ' links'; return; }
+        clean.disabled = true; let n = 0;
+        for (const m of marksLeft) { try { await api('marks/' + m.key, { method: 'DELETE' }); clean.textContent = 'Cleaning… ' + (++n); } catch (e) {} }
+        for (const r of namesLeft) { try { await api('readers/' + r.key.slice(2), { method: 'POST', body: JSON.stringify({ ok: false }) }); } catch (e) {} }
+        if (linksLeft.length) await save(links.map(x => linksLeft.includes(x) ? { ...keep(x), name: '', end: true } : keep(x)));
+        status('Clean: ' + n + ' marks taken away, ' + namesLeft.length + ' names hidden, ' + linksLeft.length + ' links closed.'); drawSheet();
+      });
+      box.append(el('div', { className: 'row' }, [clean]), el('p', { className: 'help', textContent: 'Takes away every mark on the pages and hides the names Rain and Test. Nothing is erased.' }));
+    }
+
     // a new link
     const lab = el('input', { placeholder: 'Who it is for (only you see this)', maxLength: 60 });
     const nm = el('input', { placeholder: 'Their name, for a personal link (leave empty for a group)', maxLength: 20 });
@@ -212,6 +234,17 @@
     const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid)) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
     const onPages = marks.filter(m => !m.archived), archived = marks.filter(m => m.archived);
     box.append(el('h3', { textContent: 'Marks on the pages (' + onPages.length + ')' }), el('p', { className: 'help', textContent: 'Ink stays for readers. Only you can take a mark away. Each reader can make 20 marks a day once they have a name. A page shows its newest 60; older ones move to the archive below.' }));
+    // one tap for a clean diary (Nero, 17 Dec 2026: "delete Test scribbles"); marks are only flagged removed, never erased
+    if (marks.length) {
+      const all = el('button', { type: 'button', className: 'btn danger', textContent: 'Take away every mark (' + marks.length + ')' });
+      all.addEventListener('click', async () => {
+        if (all.dataset.sure !== '1') { all.dataset.sure = '1'; all.textContent = 'Click again to take away all ' + marks.length; return; }
+        all.disabled = true; let n = 0;
+        for (const m of marks) { try { await api('marks/' + m.key, { method: 'DELETE' }); n++; all.textContent = 'Taking away… ' + n; } catch (e) {} }
+        status(n + ' marks taken away'); drawSheet();
+      });
+      box.append(el('div', { className: 'row' }, [all]));
+    }
     const arch = el('details', {}, [el('summary', { textContent: 'The archive (' + archived.length + ')' })]);
     const row = (m, into) => {
       const rm = el('button', { type: 'button', className: 'btn danger', textContent: 'Take away' });

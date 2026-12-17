@@ -2,6 +2,61 @@
 // the first save, the seed /book.json. They stack oldest first: cover, the days, then Playing and Making behind
 // their bookmarks, then the last page. It opens straight on the newest day.
 // Turning back a page goes one day back; the calendar jumps to any written day.
+// Text formatting: the same code as tzero.live assets/js/diary-fmt.js (kept equal by tools/tests/diary-fmt.test.mjs)
+// DIARY-FMT START
+const DiaryFmt = (() => {
+  const MARKS = [['**', 'b'], ['++', 'u'], ['~~', 's'], ['==', 'm'], ['_', 'i']];
+  const SIGNS = '\\*_~=+#-';
+  const word = c => !!c && /[\p{L}\p{N}]/u.test(c);
+  function close(s, k, from) {
+    for (let j = from; j < s.length; j++) {
+      if (s[j] === '\\') { j++; continue; }
+      if (s.startsWith(k, j) && !/\s/.test(s[j - 1]) && !(k === '_' && word(s[j + 1]))) return j;
+    }
+    return -1;
+  }
+  function inline(s) {
+    const out = []; let buf = '';
+    const flush = () => { if (buf) out.push({ t: 'text', v: buf }); buf = ''; };
+    for (let i = 0; i < s.length;) {
+      if (s[i] === '\\' && SIGNS.includes(s[i + 1] || '')) { buf += s[i + 1]; i += 2; continue; }
+      const m = MARKS.find(([k]) => s.startsWith(k, i));
+      if (m && !/\s/.test(s[i + m[0].length] || ' ') && !(m[0] === '_' && word(s[i - 1]))) {
+        const j = close(s, m[0], i + m[0].length);
+        if (j > i + m[0].length) { flush(); out.push({ t: m[1], c: inline(s.slice(i + m[0].length, j)) }); i = j + m[0].length; continue; }
+      }
+      buf += s[i]; i++;
+    }
+    flush(); return out;
+  }
+  function blocks(text) {
+    return String(text || '').replace(/\r/g, '').split(/\n[ \t]*\n/).map(t => t.replace(/^\s*\n|\s+$/g, '')).filter(t => t.trim()).map(t => {
+      const lines = t.split('\n');
+      if (lines.every(l => /^\s*- /.test(l))) return { k: 'list', lines: lines.map(l => inline(l.replace(/^\s*- /, '').trim())) };
+      if (lines.length === 1 && /^\s*# /.test(t)) return { k: 'h', lines: [inline(t.replace(/^\s*# /, '').trim())] };
+      return { k: 'p', lines: lines.map(l => inline(l.trim())) };
+    });
+  }
+  const TAG = { b: 'strong', i: 'em', u: 'u', s: 's', m: 'mark' };
+  function nodes(doc, list, into) {
+    list.forEach(n => {
+      if (n.t === 'text') into.appendChild(doc.createTextNode(n.v));
+      else nodes(doc, n.c, into.appendChild(doc.createElement(TAG[n.t])));
+    });
+    return into;
+  }
+  // the diary's way: every paragraph is one <p> (readers' marks address them as p0, p1...)
+  function paragraph(doc, b) {
+    const p = doc.createElement('p');
+    if (b.k === 'h') p.className = 'hd';
+    if (b.k === 'list') { p.className = 'list'; b.lines.forEach(l => nodes(doc, l, p.appendChild(doc.createElement('span')))); return p; }
+    b.lines.forEach((l, i) => { if (i) p.appendChild(doc.createElement('br')); nodes(doc, l, p); });
+    return p;
+  }
+  const plain = list => list.map(n => n.t === 'text' ? n.v : plain(n.c)).join('');
+  return { inline, blocks, nodes, paragraph, plain };
+})();
+// DIARY-FMT END
 (async () => {
   const PICS = {
     'zenless-zone-zero': { name: 'Zenless Zone Zero', credit: '© HoYoverse · Steam store key art', href: 'https://store.steampowered.com/app/4162040/', src: '/img/games/zenless-zone-zero' },
@@ -23,7 +78,7 @@
   if (!book) return;
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const paras = (page, text) => String(text || '').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).forEach(t => page.appendChild(el('p', '', t)));
+  const paras = (page, text) => DiaryFmt.blocks(text).forEach(b => page.appendChild(DiaryFmt.paragraph(document, b)));
   const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const longDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const ideas = (page, list) => {
@@ -190,12 +245,21 @@
   const penEls = {};
   ['ink', 'coral', 'yellow'].forEach(c => {
     const b = pencils.appendChild(el('button', 'pen pen-' + c)); b.type = 'button'; b.innerHTML = pencilSvg(c);
+    b.appendChild(el('span', 'what', c === 'coral' ? '♥' : c === 'yellow' ? '★' : 'Aa')).setAttribute('aria-hidden', 'true');
     b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil: hearts' : c === 'yellow' ? 'Yellow pencil: stars and highlighting' : 'Ink pen: writing'); b.setAttribute('aria-pressed', String(c === pen));
-    b.addEventListener('click', e => { e.stopPropagation(); pen = c; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
+    b.addEventListener('click', e => { e.stopPropagation(); pen = c; bookEl.dataset.pen = c; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
     penEls[c] = b;
   });
+  // Mist's note under the tools (Nero, 17 Dec 2026: "a note under that explains the tools in an immersive way, like how
+  // Mist uses each"): a paper slip in her hand; the line of the tool in hand stands out
+  const note = bookEl.appendChild(el('div', 'pen-note'));
+  [['ink', 'The ink pen is for words: I tap where they go. It runs dry, so I choose them.'],
+   ['coral', 'The coral pencil leaves a heart wherever something made me smile.'],
+   ['yellow', 'The yellow one gives stars, and lights up a line I want to find again.'],
+   ['', 'On a sentence, each of them underlines it.']].forEach(([c, t]) => { const l = note.appendChild(el('p', c ? 'for-' + c : '', t)); });
   // the pen's little window shows how much ink is left
-  const refreshPen = (left = inkLeft) => { const keep = inkLeft; inkLeft = left; penEls.ink.innerHTML = pencilSvg('ink'); if (pen === 'ink' && hand.classList.contains('on')) hand.innerHTML = pencilSvg('ink'); inkLeft = keep; };
+  const refreshPen = (left = inkLeft) => { const keep = inkLeft; inkLeft = left; penEls.ink.querySelector('svg').outerHTML = pencilSvg('ink'); if (pen === 'ink' && hand.classList.contains('on')) hand.innerHTML = pencilSvg('ink'); inkLeft = keep; };
+  bookEl.dataset.pen = pen;
   const dry = () => { const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
   const wear = () => Object.values(penEls).forEach(b => b.style.setProperty('--wear', (0.4 + 0.6 * Math.max(0, left) / CAP).toFixed(3)));
   const tired = () => Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); });
@@ -364,20 +428,30 @@
       }, 900);
     }, 1200);
   }
+  // the mark appears at once and is saved behind it (Nero, 17 Dec 2026: "Making hearts lags"); if the diary refuses
+  // it (no more marks today, no ink, no connection) it fades away again
   async function ink(page, m, animate = true) {
     let first = false;
     if (!me.named) { if (!(await nameOnTag(page, m))) return disarm(); first = true; }
-    const r = await fetch('/api/marks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...m, page: keyOf(page) }) }).catch(() => null);
-    setTimeout(disarm, 700);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const mark = { ...m, id, page: keyOf(page), name: me.name, mine: true, ...(m.type === 'words' ? { len: m.text.length } : {}) };
+    const layer = layerOf(page), had = new Set(layer.children);
+    drawMark(page, mark, animate); allMarks.push(mark);
+    const drawn = [...layer.children].filter(x => !had.has(x));
+    const cost = m.pen === 'ink' ? (m.type === 'words' ? m.text.length : 4) : 0;
+    left = Math.max(0, left - 1); inkLeft -= cost; wear(); if (cost) refreshPen();
+    if (first) visitInside();
+    setTimeout(disarm, 500);
+    const undo = () => { drawn.forEach(x => { x.classList.add('fading'); setTimeout(() => x.remove(), 600); }); allMarks = allMarks.filter(x => x !== mark); left += 1; inkLeft += cost; wear(); if (cost) refreshPen(); };
+    const r = await fetch('/api/marks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...m, id, page: mark.page }) }).catch(() => null);
     if (r && r.status === 429) {
-      const j = await r.json().catch(() => ({})); if (typeof j.inkLeft === 'number') { inkLeft = j.inkLeft; refreshPen(); }
+      undo(); const j = await r.json().catch(() => ({})); if (typeof j.inkLeft === 'number') { inkLeft = j.inkLeft; refreshPen(); }
       if (j.error === 'tired') { left = 0; wear(); tired(); } else dry(); return;
     }
-    if (!r || !r.ok) return;
-    const saved = await r.json(); allMarks.push(saved); drawMark(page, saved, animate);
+    if (!r || !r.ok) return undo();
+    const saved = await r.json();
     if (typeof saved.inkLeft === 'number') { inkLeft = saved.inkLeft; refreshPen(); }
     if (typeof saved.left === 'number') { left = saved.left; wear(); }
-    if (first) visitInside();
   }
 
   holder.addEventListener('click', e => {
