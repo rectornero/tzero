@@ -97,15 +97,45 @@ const DiaryFmt = (() => {
     // the publisher's credit and the official source, printed small under the photo (LIC-041)
     const c = box.appendChild(el('a', 'pcredit', p.credit)); c.href = p.href; c.target = '_blank'; c.rel = 'noopener';
   };
-  // polaroids Mist glued on the page: the glue spot is the anchor, the photo hangs from it and covers whatever is under it
-  const polaroids = (page, list) => (list || []).forEach(p => {
-    const b = page.appendChild(el('button', 'polaroid')); b.type = 'button';
-    b.style.left = p.x + '%'; b.style.top = p.y + '%'; b.style.width = p.w + '%'; b.style.setProperty('--r', (p.r || 0) + 'deg');
-    const f = b.appendChild(el('span', 'shot')); const img = f.appendChild(el('img'));
-    img.src = p.src.startsWith('d1:') ? '/api/photo/' + p.src.slice(3) : p.src; img.alt = p.cap || 'A photo'; img.loading = 'lazy';
-    b.appendChild(el('span', 'cap', p.cap || ''));
-    b.appendChild(el('span', 'glue')).setAttribute('aria-hidden', 'true');
-  });
+  // things Mist glued on the page (Nero, 16-17 Dec 2026): polaroids (white frame) and stickers (no frame), glued flat
+  // (no shadow, no glue drips: she is exact). Placed by dragging in the writing app: x = % of the page width, ly = ruled
+  // lines down from the top of the page (older ones have y = % of the page height).
+  const polaroids = (page, list) => {
+    let low = 0;
+    (list || []).forEach(p => {
+      const sticker = p.src.startsWith('img/stickers/');
+      const b = page.appendChild(el('button', sticker ? 'polaroid sticker' : 'polaroid')); b.type = 'button';
+      b.style.left = p.x + '%'; b.style.top = p.ly != null ? `calc(var(--lh) * ${p.ly})` : p.y + '%'; b.style.width = p.w + '%'; b.style.setProperty('--r', (p.r || 0) + 'deg');
+      if (p.ly != null) low = Math.max(low, p.ly + (sticker ? 3 : 8));
+      const img = sticker ? b.appendChild(el('img')) : b.appendChild(el('span', 'shot')).appendChild(el('img'));
+      img.src = p.src.startsWith('d1:') ? '/api/photo/' + p.src.slice(3) : '/' + p.src; img.alt = p.cap || (sticker ? 'A sticker' : 'A photo'); img.loading = 'lazy';
+      if (!sticker) b.appendChild(el('span', 'cap', p.cap || ''));
+      if (sticker) b.tabIndex = -1;
+    });
+    if (low) page.style.minHeight = `calc(var(--lh) * ${Math.ceil(low) + 2})`;
+  };
+  // Mist's drawings: strokes drawn with her pens in the writing app, redrawn to the page's size
+  const INKS = { ink: '#3f3d66', coral: '#f0706a', yellow: '#e9b63c', graphite: '#6d6a8f' };
+  const drawings = (page, list) => {
+    if (!list || !list.length) return;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'drawn'); svg.setAttribute('aria-hidden', 'true');
+    page.appendChild(svg);
+    let low = 0; list.forEach(d => d.p.split(' ').forEach(t => { low = Math.max(low, +t.split(',')[1]); }));
+    const lh = () => parseFloat(getComputedStyle(page).getPropertyValue('--lh')) || 30;
+    const paint = () => {
+      const W = page.clientWidth, L = lh(); svg.setAttribute('viewBox', `0 0 ${W} ${page.clientHeight}`); svg.textContent = '';
+      list.forEach(d => {
+        const pts = d.p.split(' ').map(t => t.split(',').map(Number)).map(([x, y]) => [x / 100 * W, y * L]);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(''));
+        path.setAttribute('stroke', INKS[d.c] || INKS.ink); path.setAttribute('stroke-width', d.w);
+        if (d.c === 'yellow') path.setAttribute('stroke-opacity', '.75');
+        svg.appendChild(path);
+      });
+    };
+    if (low) page.style.minHeight = `max(${page.style.minHeight || '0px'}, calc(var(--lh) * ${Math.ceil(low) + 3}))`;
+    requestAnimationFrame(paint); new ResizeObserver(paint).observe(page);
+  };
   const section = (sec, label) => { const s = el('section', 'page'); s.dataset.sec = sec; s.setAttribute('aria-label', label); return s; };
 
   const holder = document.getElementById('pages'), back = holder.querySelector('.page.back');
@@ -118,7 +148,7 @@ const DiaryFmt = (() => {
     const date = s.appendChild(el('p', 'date', longDate(d.date)));
     photo(s, d.pic);
     s.appendChild(el('h2', '', d.title || ''));
-    paras(s, d.text); polaroids(s, d.stuck);
+    paras(s, d.text); drawings(s, d.draw); polaroids(s, d.stuck);
     holder.insertBefore(s, back);
   });
   // "Making" (games as Mist's own) stays out unless the editor turns it on: Mist is not part of Artache (Nero, 17 Dec 2026)
@@ -134,7 +164,7 @@ const DiaryFmt = (() => {
       s.appendChild(el('p', 'date', g.name || ''));
       if (!shy) photo(s, g.pic);
       s.appendChild(el('h2', '', g.title || ''));
-      paras(s, g.text); polaroids(s, g.stuck);
+      paras(s, g.text); drawings(s, g.draw); polaroids(s, g.stuck);
       const p = PICS[g.pic];
       if (shy && p) {
         const f = s.appendChild(el('div', 'flap'));
@@ -247,7 +277,7 @@ const DiaryFmt = (() => {
     const b = pencils.appendChild(el('button', 'pen pen-' + c)); b.type = 'button'; b.innerHTML = pencilSvg(c);
     b.appendChild(el('span', 'what', c === 'coral' ? '♥' : c === 'yellow' ? '★' : 'Aa')).setAttribute('aria-hidden', 'true');
     b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil: hearts' : c === 'yellow' ? 'Yellow pencil: stars and highlighting' : 'Ink pen: writing'); b.setAttribute('aria-pressed', String(c === pen));
-    b.addEventListener('click', e => { e.stopPropagation(); pen = c; bookEl.dataset.pen = c; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
+    b.addEventListener('click', e => { e.stopPropagation(); pen = c; bookEl.dataset.pen = c; if (!told.has(c)) { told.add(c); const r = b.getBoundingClientRect(); think(THOUGHTS[c], [r.left + 20, r.top]); } Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
     penEls[c] = b;
   });
   // Mist's note under the tools (Nero, 17 Dec 2026: "a note under that explains the tools in an immersive way, like how
@@ -263,9 +293,36 @@ const DiaryFmt = (() => {
   // the pen's little window shows how much ink is left
   const refreshPen = (left = inkLeft) => { const keep = inkLeft; inkLeft = left; penEls.ink.querySelector('svg').outerHTML = pencilSvg('ink'); if (pen === 'ink' && hand.classList.contains('on')) hand.innerHTML = pencilSvg('ink'); inkLeft = keep; };
   bookEl.dataset.pen = pen;
-  const dry = () => { note.classList.add('is-tired'); note.querySelector('.tired:not(.dry-line)').style.display = 'none'; dryLine.style.display = 'block'; const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
+  // Mist's thoughts (Nero, 17 Dec 2026: "very little tooltips ... thoughts from Mist even if she's not there"): a small
+  // handwritten bubble near where you touched, gone after a moment. Only when something needs saying.
+  let lastXY = null, thinkT;
+  bookEl.addEventListener('pointerdown', e => { lastXY = [e.clientX, e.clientY]; }, true);
+  const bubble = bookEl.appendChild(el('p', 'thought')); bubble.setAttribute('role', 'status'); bubble.setAttribute('aria-live', 'polite');
+  function think(text, at) {
+    const br = bookEl.getBoundingClientRect(), [x, y] = at || lastXY || [br.left + br.width / 2, br.top + br.height / 2];
+    bubble.textContent = text; bubble.classList.remove('on'); void bubble.offsetWidth;
+    const w = Math.min(260, br.width - 20);
+    bubble.style.left = Math.max(10, Math.min(br.width - w - 10, x - br.left - w / 2)) + 'px'; bubble.style.top = Math.max(4, y - br.top - 70) + 'px'; bubble.style.maxWidth = w + 'px';
+    bubble.classList.add('on'); clearTimeout(thinkT); thinkT = setTimeout(() => bubble.classList.remove('on'), 2800);
+  }
+  const THOUGHTS = { ink: 'Tap where your words should go.', coral: 'A heart for whatever made you smile.', yellow: 'A star, or tap a line to make it shine.' };
+  const told = new Set();
+
+  // a faint mark of the tool in hand follows the pointer over the page (computers only; on a phone the lifted pencil shows it)
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const ghost = bookEl.appendChild(el('span', 'ghost')); ghost.setAttribute('aria-hidden', 'true');
+    bookEl.addEventListener('pointermove', e => {
+      const pg = e.target.closest && e.target.closest('.page');
+      const on = inkOn && pg && pg === pages[cur] && !pg.classList.contains('cover') && !e.target.closest('button,a,input,.polaroid,.pen-note,.pencils');
+      ghost.classList.toggle('on', !!on); if (!on) return;
+      const br = bookEl.getBoundingClientRect(); ghost.textContent = pen === 'coral' ? '♥' : pen === 'yellow' ? '★' : 'Aa';
+      ghost.style.left = (e.clientX - br.left + 18) + 'px'; ghost.style.top = (e.clientY - br.top + 22) + 'px';
+    });
+    bookEl.addEventListener('pointerleave', () => ghost.classList.remove('on'));
+  }
+  const dry = () => { think('The pen ran dry. It fills up again tomorrow.'); note.classList.add('is-tired'); note.querySelector('.tired:not(.dry-line)').style.display = 'none'; dryLine.style.display = 'block'; const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
   const wear = () => Object.values(penEls).forEach(b => b.style.setProperty('--wear', (0.4 + 0.6 * Math.max(0, left) / CAP).toFixed(3)));
-  const tired = () => { note.classList.add('is-tired'); dryLine.style.display = 'none'; Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); }); };
+  const tired = () => { think('My pencils need a rest. Tomorrow they\'ll be sharp again.'); note.classList.add('is-tired'); dryLine.style.display = 'none'; Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); }); };
   const hand = bookEl.appendChild(el('div', 'hand')); hand.setAttribute('aria-hidden', 'true');
   const handAt = (x, y) => { const br = bookEl.getBoundingClientRect(); hand.innerHTML = pencilSvg(pen); hand.style.transform = `translate(${x - br.left}px, ${y - br.top}px) rotate(-40deg)`; hand.classList.add('on'); penEls[pen].classList.add('lifted'); };
   function disarm() { armed = null; hand.classList.remove('on'); Object.values(penEls).forEach(x => x.classList.remove('lifted')); }
@@ -519,7 +576,7 @@ const DiaryFmt = (() => {
   }
   function zoomOut() { if (!zoomed) return; const b = zoomed; zoomed = null; document.body.classList.remove('closer'); zset(); b.focus({ preventScroll: true }); }
   holder.addEventListener('click', e => {
-    const b = e.target.closest('.polaroid');
+    const b = e.target.closest('.polaroid:not(.sticker)');
     if (moved) { moved = false; return; }
     if (zoomed) { e.stopPropagation(); zoomOut(); return; }
     if (b) { e.stopPropagation(); zoomIn(b); }

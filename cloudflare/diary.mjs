@@ -8,12 +8,21 @@ const str = (v, max) => typeof v === 'string' ? v.replace(/\r/g, '').trim().slic
 const PIC = /^[a-z0-9-]{0,40}$/;
 // Polaroids Mist glued on a page (Nero, 16 Dec 2026): a photo from the collection, glued at x/y (% of the page, the glue spot),
 // w = width in % of the page (small, up to half), r = tilt in degrees. src: "d1:<id>" (uploaded) or "img/photos/<file>" (in the repo).
-const SRC = /^(d1:[a-z0-9]{6,24}|img\/photos\/[a-z0-9-]{1,60}\.(webp|jpg|png))$/;
+const SRC = /^(d1:[a-z0-9]{6,24}|img\/(photos|stickers)\/[a-z0-9-]{1,60}\.(webp|jpg|png))$/;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
-const stuck = l => (Array.isArray(l) ? l : []).filter(x => x && SRC.test(x.src)).slice(0, 6)
-  .map(x => ({ src: x.src, x: +clamp(x.x, 0, 100).toFixed(1), y: +clamp(x.y, 0, 100).toFixed(1), w: +clamp(x.w || 34, 18, 50).toFixed(1), r: +clamp(x.r, -9, 9).toFixed(1), cap: str(x.cap, 60) }));
+// Since 17 Dec 2026 (Nero: "I want to be able to move them around") things are dragged in the writing app and carry
+// ly = how many ruled lines down the page they sit (so they stay by the same words on any screen); stickers
+// (img/stickers/...) have no frame and may be smaller.
+const stuck = l => (Array.isArray(l) ? l : []).filter(x => x && SRC.test(x.src)).slice(0, 24)
+  .map(x => ({ src: x.src, x: +clamp(x.x, 0, 100).toFixed(1), y: +clamp(x.y, 0, 100).toFixed(1), ...(x.ly != null ? { ly: +clamp(x.ly, 0, 400).toFixed(2) } : {}),
+    w: +clamp(x.w || 34, 8, 60).toFixed(1), r: +clamp(x.r, -20, 20).toFixed(1), cap: str(x.cap, 60) }));
+// Mist's drawings (Nero, 17 Dec 2026: "I need to be able to draw"): strokes of one pen each; points are "x,ly" pairs
+// (x in % of the page width, ly in ruled lines), joined by spaces
+const PENS = ['ink', 'coral', 'yellow', 'graphite'];
+const draw = l => (Array.isArray(l) ? l : []).slice(0, 300).map(d => ({ c: PENS.includes(d && d.c) ? d.c : 'ink', w: +clamp(d && d.w || 2.5, 1, 12).toFixed(1),
+  p: String(d && d.p || '').split(' ').filter(t => /^\d{1,3}(\.\d{1,2})?,\d{1,3}(\.\d{1,2})?$/.test(t)).slice(0, 600).join(' ') })).filter(d => d.p.includes(' '));
 const page = (p, withDate) => {
-  const o = { stuck: stuck(p && p.stuck), title: str(p && p.title, 140), text: str(p && p.text, 8000), ideas: (Array.isArray(p && p.ideas) ? p.ideas : []).map(i => str(i, 240)).filter(Boolean).slice(0, 8), pic: PIC.test(p && p.pic || '') ? (p.pic || '') : '' };
+  const o = { stuck: stuck(p && p.stuck), draw: draw(p && p.draw), title: str(p && p.title, 140), text: str(p && p.text, 8000), ideas: (Array.isArray(p && p.ideas) ? p.ideas : []).map(i => str(i, 240)).filter(Boolean).slice(0, 8), pic: PIC.test(p && p.pic || '') ? (p.pic || '') : '' };
   if (withDate) o.date = /^\d{4}-\d{2}-\d{2}$/.test(p && p.date) ? p.date : '';
   else o.name = str(p && p.name, 80);
   return o;

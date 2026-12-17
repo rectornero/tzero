@@ -471,3 +471,32 @@ body.panning .book{transition:none}
 .pen[aria-pressed=true]{transform:translateX(-10px) rotate(-4deg)}
 .pen-note .tired{display:none;margin-top:4px;color:var(--coral-ink);opacity:1}
 .pen-note.is-tired .tired{display:block}
+
+/* glued flat (Nero, 17 Dec 2026: "if you glue something very well, it sticks to the page"; no glue drips, she is exact):
+   no shadow, no glue spot; a polaroid keeps only a hairline edge. Stickers have no frame. Drawings sit on the paper. */
+.polaroid{filter:none;transform:translate(-50%,0) rotate(var(--r,0deg));transform-origin:50% 50%}
+.polaroid .shot,.polaroid .cap{box-shadow:none}
+.polaroid:not(.sticker){outline:1px solid rgba(76,75,109,.12);outline-offset:0}
+.polaroid .glue{display:none}
+.polaroid.sticker{cursor:default;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.polaroid.sticker img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:none;filter:none}
+.drawn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+.drawn path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* a free line after each title (Nero, 17 Dec 2026, on trial) */
+.book .page:not(.cover) h2{margin-bottom:var(--lh)}
+/* what the tool in hand will do (Nero: "it feels like you don't have any way to tell what you're doing"): the other
+   tools rest further back, and on a computer a faint mark of the tool follows the pointer over the page */
+.pen[aria-pressed=false]{opacity:.55}
+.ghost{position:absolute;z-index:44;pointer-events:none;font:400 30px/1 var(--hand);opacity:0;transform:translate(-50%,-60%);transition:opacity .15s}
+.ghost.on{opacity:.35}
+.book[data-pen=coral] .ghost{color:#f0706a}.book[data-pen=yellow] .ghost{color:#d9a234}.book[data-pen=ink] .ghost{color:#3f3d66;font-size:22px}
+
+/* Mist's thoughts: a tiny cloud of her handwriting */
+.thought{position:absolute;z-index:60;margin:0;padding:8px 14px 9px;border-radius:18px 18px 18px 6px;background:#fffdf6;color:var(--ink);
+  font:400 17px/1.25 var(--hand);box-shadow:0 8px 18px -10px rgba(56,50,90,.55),0 0 0 1px rgba(171,171,207,.45);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.thought.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.thought{transition:none}}
+/* the ♥ ★ Aa beside the pencils are gone (Nero, 17 Dec 2026: "that must go"): the lifted pencil, the pointer and Mist's thoughts say it */
+.pen .what{display:none}
+.pen-note.is-tired .tired{display:none!important}
