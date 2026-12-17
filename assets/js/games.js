@@ -683,7 +683,15 @@
         });
         h.append(btn);
       }
-      s.append(grid); parts.push(s);
+      s.append(grid);
+      // phones (Nero, 17 Dec 2026): no flip; the six swipe left and right, and the second six are their own swipe row below
+      if (backs.length) {
+        s.append(el('p', 'gm-swipe-hint', 'Swipe for 1 to 6 →'));
+        const h2 = el('h3', 'gm-sometimes-h', 'Games we still play sometimes'), row = el('div', 'gm-grid gm-sometimes-row');
+        BACK.forEach((r, i) => row.append(ranked(r, i)));
+        s.append(h2, row);
+      }
+      parts.push(s);
     }
     const OO = G.oursOrder || [];
     const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => ((OO.indexOf(x.key) + 1 || 99) - (OO.indexOf(y.key) + 1 || 99)) || byOrder(x, y));
