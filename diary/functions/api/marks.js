@@ -9,6 +9,10 @@ import { json, listJ, putJ, getJ, netKey, RETIRED } from '../_lib.js';
 export const CAP = 20;        // marks a named reader can make each day (any tool); the pencils wear down as they go
 export const NET_CAP = 80;    // marks a day from one network address, for readers who clear their cookies
 export const SHOWN = 60;      // newest marks shown on a page; older ones move to the archive (kept, never deleted)
+// today's marks by one reader that are still in the diary: marks Nero takes away (or a retired link's) give the
+// pencil back (17 Dec 2026: Nero's pencils were worn down by test marks he had already cleared)
+export const todayCount = (marks, uid) => { const d = new Date().toISOString().slice(0, 10);
+  return marks.filter(m => m.uid === uid && !m.removed && !RETIRED.has(m.lid) && new Date(m.at).toISOString().slice(0, 10) === d).length; };
 export const dayKey = uid => 'n/' + uid + '/' + new Date().toISOString().slice(0, 10);
 // the marks a page shows: the newest SHOWN of those not removed; the rest are "archived" (the editor still lists them)
 export function onPage(marks) {
@@ -54,12 +58,12 @@ export async function onRequestPost({ request, env, data }) {
   if ((type === 'star' || type === 'shade') && pen !== 'yellow') return json({ error: 'stars and highlights are the yellow pencil\'s' }, 400);
   if (type === 'heart' && pen !== 'coral') return json({ error: 'hearts are the coral pencil\'s' }, 400);
   // today's scribbles: CAP per reader, NET_CAP per network address (cookies alone can be cleared)
-  const ck = dayKey(me.uid), nk = await netKey(request, env.DB);
-  const [n, net, inkUsed] = await Promise.all([getJ(env.DB, 'mist-diary-readers', ck), getJ(env.DB, 'mist-diary-readers', nk), getJ(env.DB, 'mist-diary-readers', inkKey(me.uid))]);
-  const done = (n && n.n) || 0, used = (inkUsed && inkUsed.used) || 0, c = cost(type, pen, text);
+  const nk = await netKey(request, env.DB);
+  const [all, net, inkUsed] = await Promise.all([listJ(env.DB, 'mist-diary-marks'), getJ(env.DB, 'mist-diary-readers', nk), getJ(env.DB, 'mist-diary-readers', inkKey(me.uid))]);
+  const done = todayCount(all, me.uid), used = (inkUsed && inkUsed.used) || 0, c = cost(type, pen, text);
   if (done >= CAP || ((net && net.n) || 0) >= NET_CAP) return json({ error: 'tired', left: 0, inkLeft: INK - used }, 429);
   if (used + c > INK) return json({ error: 'dry', inkLeft: INK - used, left: CAP - done }, 429);
-  await Promise.all([putJ(env.DB, 'mist-diary-readers', ck, { n: done + 1 }), putJ(env.DB, 'mist-diary-readers', nk, { n: ((net && net.n) || 0) + 1, names: (net && net.names) || 0 }),
+  await Promise.all([putJ(env.DB, 'mist-diary-readers', nk, { n: ((net && net.n) || 0) + 1, names: (net && net.names) || 0 }),
     c ? putJ(env.DB, 'mist-diary-readers', inkKey(me.uid), { used: used + c }) : null]);
   // the browser names the mark so it can draw it before the answer comes (same shape after a reload)
   let id = /^[a-z0-9]{8,20}$/.test(String(b.id || '')) ? String(b.id) : '';

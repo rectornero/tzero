@@ -257,12 +257,15 @@ const DiaryFmt = (() => {
    ['coral', 'The coral pencil leaves a heart wherever something made me smile.'],
    ['yellow', 'The yellow one gives stars, and lights up a line I want to find again.'],
    ['', 'On a sentence, each of them underlines it.']].forEach(([c, t]) => { const l = note.appendChild(el('p', c ? 'for-' + c : '', t)); });
+  // when the pencils are worn down for the day, Mist's note says so (Nero thought the ink had run out)
+  note.appendChild(el('p', 'tired', 'My pencils are worn down for today. They grow back tomorrow.'));
+  const dryLine = note.appendChild(el('p', 'tired dry-line', 'The pen is dry for today. It fills up again tomorrow.'));
   // the pen's little window shows how much ink is left
   const refreshPen = (left = inkLeft) => { const keep = inkLeft; inkLeft = left; penEls.ink.querySelector('svg').outerHTML = pencilSvg('ink'); if (pen === 'ink' && hand.classList.contains('on')) hand.innerHTML = pencilSvg('ink'); inkLeft = keep; };
   bookEl.dataset.pen = pen;
-  const dry = () => { const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
+  const dry = () => { note.classList.add('is-tired'); note.querySelector('.tired:not(.dry-line)').style.display = 'none'; dryLine.style.display = 'block'; const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
   const wear = () => Object.values(penEls).forEach(b => b.style.setProperty('--wear', (0.4 + 0.6 * Math.max(0, left) / CAP).toFixed(3)));
-  const tired = () => Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); });
+  const tired = () => { note.classList.add('is-tired'); dryLine.style.display = 'none'; Object.values(penEls).forEach(b => { b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); }); };
   const hand = bookEl.appendChild(el('div', 'hand')); hand.setAttribute('aria-hidden', 'true');
   const handAt = (x, y) => { const br = bookEl.getBoundingClientRect(); hand.innerHTML = pencilSvg(pen); hand.style.transform = `translate(${x - br.left}px, ${y - br.top}px) rotate(-40deg)`; hand.classList.add('on'); penEls[pen].classList.add('lifted'); };
   function disarm() { armed = null; hand.classList.remove('on'); Object.values(penEls).forEach(x => x.classList.remove('lifted')); }
@@ -361,7 +364,7 @@ const DiaryFmt = (() => {
     if (!r || !r.ok) { pencils.hidden = true; drawInside([]); return; }
     me = await r.json();
     if (typeof me.inkLeft === 'number') { inkLeft = me.inkLeft; INK = me.ink || INK; refreshPen(); }
-    if (typeof me.left === 'number') { left = me.left; CAP = me.cap || CAP; wear(); }
+    if (typeof me.left === 'number') { left = me.left; CAP = me.cap || CAP; wear(); if (left < 1 && me.named) note.classList.add('is-tired'); }
     if (me.view) { pencils.hidden = true; inkOn = false; }   // Mist's own look: no pencils
     else inkOn = true;
     const mr = await fetch('/api/marks').catch(() => null);
@@ -381,7 +384,9 @@ const DiaryFmt = (() => {
       const tag = bookEl.appendChild(el('div', 'gift'));
       const left = cx + 230 > innerWidth - 8;
       tag.classList.toggle('left', left);
-      tag.style.left = (cx - br.left + (left ? -224 : 4)) + 'px'; tag.style.top = (cy - br.top + 14) + 'px';
+      // keep the tag where it can be reached (Nero, 17 Dec 2026: on PC it fell out of reach): inside the window
+      const vx = Math.max(8, Math.min(innerWidth - 232, cx + (left ? -224 : 4))), vy = Math.max(8, Math.min(innerHeight - 90, cy + 14));
+      tag.style.left = (vx - br.left) + 'px'; tag.style.top = (vy - br.top) + 'px';
       tag.innerHTML = '<svg class="string" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 2 C10 18 24 8 36 26"/></svg>';
       const f = tag.appendChild(el('form', 'tag-card'));
       f.appendChild(el('span', 'from', 'from'));
@@ -499,7 +504,7 @@ const DiaryFmt = (() => {
     inp.addEventListener('blur', () => setTimeout(() => done(true), 120));
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') disarm(); });
-  const _show = show; show = (i, u) => { disarm(); _show(i, u); };
+  const _show = show; show = (i, u) => { disarm(); if (tagNow) tagNow.lift(); _show(i, u); };
   inkUp();
 
   // a closer look: touch a polaroid and the view leans in on it; drag to look around; touch again (or Escape) to lean back
