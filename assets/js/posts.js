@@ -50,6 +50,37 @@
     });
   }
 
+
+  // The six (Nero, 17 Dec 2026, the Games page's "party of six"): one article per kind, the newest of each, numbered 1-6,
+  // then the full list runs on below, open: the six feel complete and the rest is there to read
+  const KINDS = [['anime', 'Anime'], ['essay', 'Essay'], ['patch', 'Banners & patches'], ['devlog', 'Devlog'], ['review', 'Review'], ['guide', 'Guide']];
+  function six() {
+    const sec = document.createElement('section'); sec.className = 'art-six'; sec.setAttribute('aria-labelledby', 'six-h');
+    const h = document.createElement('h2'); h.id = 'six-h'; h.textContent = 'Six to read';
+    const sub = document.createElement('p'); sub.textContent = 'The newest of each kind of article, numbered 1 to 6.';
+    const g = document.createElement('div'); g.className = 'grid art-six-grid';
+    sec.append(h, sub, g);
+    const head = document.querySelector('.shelf-head'); head.after(sec);
+    const list = document.createElement('h2'); list.className = 'art-all-h'; list.textContent = 'All articles'; sec.after(list);
+    Promise.all([WIX.allPosts(), fetch('/assets/games.json').then(r => r.json())]).then(([all, G]) => {
+      const kind = {}, anime = new Set(((G.rooms.anime || {}).posts || []).map(p => p.s));
+      Object.values(G.rooms).forEach(r => { if (!G.shelves.includes(r.key)) (r.posts || []).forEach(p => { kind[p.s] = kind[p.s] || p.k }) });
+      const DEV = Object.keys(WIX.CATEGORIES).find(id => WIX.CATEGORIES[id].key === 'devlog');
+      const of = p => (p.categoryIds || []).includes(DEV) ? 'devlog' : anime.has(p.slug) ? 'anime' : kind[p.slug] || '';
+      const picks = KINDS.map(([k, label]) => { const p = all.find(x => of(x) === k); return p && [p, label] }).filter(Boolean)
+        .sort((a, b) => String(b[0].firstPublishedDate || '').localeCompare(String(a[0].firstPublishedDate || '')));
+      picks.forEach(([p, label], i) => {
+        const c = WIX.card(p), box = document.createElement('div'); box.className = 'art-six-card';
+        const tags = document.createElement('div'); tags.className = 'art-six-tags';
+        const n = document.createElement('span'); n.className = 'gm-rank'; n.textContent = i + 1; n.setAttribute('aria-label', 'Number ' + (i + 1));
+        const t = document.createElement('span'); t.className = 'art-kind'; t.textContent = label;
+        tags.append(n, t); box.append(tags, c); g.append(box);
+      });
+      window.TZ && TZ.bindTilt(g);
+      if (!picks.length) { sec.remove(); list.remove() }
+    }).catch(() => { sec.remove(); list.remove() });
+  }
+
   function page() {
     if (kind === 'worlds') return worldPage();
     btn.disabled = true;
@@ -99,7 +130,7 @@
     else if (kind === 'categories') { filter = { category: found.id }; show(found.label, 'Section', BLURBS[slug] || 'Posts in ' + found.label + '.', '/posts/categories/' + slug) }
     else if (kind === 'worlds') { TZW.enter(slug); show(found.label, 'World · ' + found.world.code, found.world.tagline, '') }
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }
-    else show('Articles', 'The journal', 'Everything in TZERØ, newest first.', '/posts');
+    else { show('Articles', 'The journal', 'Everything in TZERØ, newest first.', '/posts'); six() }
     return page();
   }).catch(e => {
     if (e && e.message === 'missing') { noindex(); document.title = 'Not here · TZERØ'; return fail('There is no shelf by that name.') }
