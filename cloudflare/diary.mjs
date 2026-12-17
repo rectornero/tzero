@@ -64,6 +64,12 @@ async function people(req, { store, readers, marks, photos }) {
     await readers.setJSON('r/' + id, { ...r, ok: b.ok === true, removed: b.ok === false });
     return json({ ok: true });
   }
+  if (area === 'marks' && req.method === 'POST' && /^[a-z0-9]{6,20}$/.test(id || '')) {   // let a reader's words show
+    let b; try { b = await req.json() } catch (e) { return json({ error: 'bad json' }, 400) }
+    const m = await marks.get(id, { type: 'json' }); if (!m) return json({ error: 'not found' }, 404);
+    await marks.setJSON(id, { ...m, ok: b.ok === true });
+    return json({ ok: true });
+  }
   if (area === 'marks' && req.method === 'DELETE' && /^[a-z0-9]{6,20}$/.test(id || '')) {
     const m = await marks.get(id, { type: 'json' }); if (!m) return json({ error: 'not found' }, 404);
     await marks.setJSON(id, { ...m, removed: true });

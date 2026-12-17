@@ -106,7 +106,7 @@
     } else s.append(field(sel.list === 'playing' ? 'Game' : 'Our game', '', bind(p, 'name', el('input'))));
     s.append(field('Title', '', bind(p, 'title', el('input', { className: 'title' }))));
     s.append(field('Words', 'Leave an empty line to start a new paragraph.', bind(p, 'text', el('textarea'))));
-    s.append(field('My guesses', 'One per line. Readers can leave a little heart on each.', bind(p, 'ideas', el('textarea', { className: 'ideas' }), v => v.split('\n').map(t => t.trim()).filter(Boolean))));
+    s.append(field('My guesses', 'One per line, written as plain lines.', bind(p, 'ideas', el('textarea', { className: 'ideas' }), v => v.split('\n').map(t => t.trim()).filter(Boolean))));
     s.append(gluePanel(p));
     const pics = el('div', { className: 'pics' });
     PICS.filter(([k, , dir]) => !dir || (sel.list === 'making' ? dir === 'ours' : dir === 'games')).forEach(([k, name, dir]) => {
@@ -207,8 +207,16 @@
         try { await api('marks/' + m.key, { method: 'DELETE' }); drawSheet(); } catch (e) { status('Not removed: ' + e.message); }
       });
       const who = linkName[m.lid] || names[m.uid] || 'someone';
-      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: (m.type === 'underline' ? 'Underline' : 'Heart') + ' · ' + m.pen + ' · ' + who }),
-        el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), el('div', { className: 'row' }, [rm])]));
+      const acts = el('div', { className: 'row' });
+      if (m.type === 'words' && !m.ok) {
+        const show = el('button', { type: 'button', className: 'btn main', textContent: 'Let the words show' });
+        show.addEventListener('click', async () => { try { await api('marks/' + m.key, { method: 'POST', body: JSON.stringify({ ok: true }) }); drawSheet(); } catch (e) { status('Not saved: ' + e.message); } });
+        acts.append(show);
+      }
+      acts.append(rm);
+      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' + (m.ok ? '' : ' (others see a squiggle)') : m.type === 'underline' ? 'Underline' : m.type === 'star' ? 'Star' : 'Heart';
+      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: kind + ' · ' + m.pen + ' · ' + who }),
+        el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), acts]));
     });
   }
 
