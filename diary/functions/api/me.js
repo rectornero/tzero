@@ -2,10 +2,11 @@
 // (it shows to others only after Nero approves it; the reader always sees it).
 import { json, getJ, putJ, cleanName } from '../_lib.js';
 export async function onRequestGet({ data }) {
-  const r = data.reader; return json({ name: r.name || '', named: Boolean(r.name), personal: r.personal, until: r.exp });
+  const r = data.reader; return json({ name: r.name || '', named: Boolean(r.name), personal: r.personal, until: r.exp, view: r.view });
 }
 export async function onRequestPost({ request, env, data }) {
   const r = data.reader;
+  if (r.view) return json({ error: 'look only' }, 403);
   if (r.name) return json({ error: 'already named', name: r.name }, 409);
   let b; try { b = await request.json() } catch (e) { return json({ error: 'bad' }, 400) }
   const name = cleanName(b && b.name);

@@ -147,7 +147,7 @@
     box.textContent = '';
     const links = data.links || [];
     const save = async list => { status('Saving links…'); try { const j = await api('links', { method: 'PUT', body: JSON.stringify({ links: list }) }); status('Links saved.'); return j.links; } catch (e) { status('Links not saved: ' + e.message); return null; } };
-    const keep = l => ({ id: l.id, label: l.label, name: l.name });
+    const keep = l => ({ id: l.id, label: l.label, name: l.name, view: l.view === true });
 
     // a new link
     const lab = el('input', { placeholder: 'Who it is for (only you see this)', maxLength: 60 });
@@ -308,15 +308,21 @@
     box.append(shelf, mini, tools);
     return box;
   }
-  // the diary is closed without a link, so "Open the diary" uses the newest open one
+  // the diary is closed without a link, so "Open the diary" uses your own look-only link (made the first time, 30 days)
   $('open').addEventListener('click', async e => {
     e.preventDefault();
     const w = window.open('about:blank', '_blank');
     try {
-      const l = ((await api('people')).links || []).filter(x => x.expires > Date.now()).pop();
-      if (l) { w.location = DIARY + '?k=' + l.token; return; }
-    } catch {}
-    w.close(); status('The diary is closed: make a link first (Readers, below).'); sel = { list: 'people', i: 0 }; draw();
+      let links = (await api('people')).links || [];
+      let mine = links.find(x => x.view && x.expires > Date.now());
+      if (!mine) {
+        const keep = links.filter(x => !x.view).map(x => ({ id: x.id, label: x.label, name: x.name }));
+        const was = links.find(x => x.view);
+        links = (await api('links', { method: 'PUT', body: JSON.stringify({ links: [...keep, was ? { id: was.id, label: was.label, name: '', view: true, days: 30 } : { label: 'You (look only)', name: '', view: true, days: 30 }] }) })).links;
+        mine = links.find(x => x.view);
+      }
+      w.location = DIARY + '?k=' + mine.token; return;
+    } catch (err) { w.close(); status('Could not open the diary: ' + err.message); }
   });
   const draw = () => { drawNav(); drawSheet(); };
 

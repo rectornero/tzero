@@ -15,6 +15,7 @@ export async function onRequestGet({ env, data }) {
   }) });
 }
 export async function onRequestPost({ request, env, data }) {
+  if (data.reader.view) return json({ error: 'look only' }, 403);   // the owner's own link: Mist never scribbles
   const me = data.reader;
   if (!me.name) return json({ error: 'name first' }, 409);
   let b; try { b = await request.json() } catch (e) { return json({ error: 'bad' }, 400) }
