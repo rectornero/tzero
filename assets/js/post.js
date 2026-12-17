@@ -97,8 +97,8 @@
     if (window.TZ && TZ.addLines) TZ.addLines('share', [
       "share it. tell them a star sent you.", "one tap and a friend gets smarter. you're welcome.",
       "no trackers in these buttons. I checked. personally.", "Bluesky, X, a carrier pigeon. I'm not picky.",
-      "copy the link. paste it somewhere nice. not in a gacha chat.", "sharing is caring. I care a normal amount.",
-      "if this helped you, it'll help someone else. probably.", "send it to the friend who just pulled again. gently.",
+      "copy the link. paste it somewhere nice.", "sharing is caring. I care a normal amount.",
+      "if this helped you, it'll help someone else. probably.", "send it to the friend who reads everything. they will.",
       "tell them Artache made it. the best studio in the universe. allegedly. a good studio.",
       "email works too. very vintage. I respect it.", "I did not approve this article. share it anyway.",
       "one share = one pat for me. that's the rule now."]);
