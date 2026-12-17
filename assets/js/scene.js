@@ -297,7 +297,7 @@ function wArchive(){const tall=tallForm();sky([[0,'#f6eddb'],[.7,'#efdfbf'],[1,'
   const v=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.75);v.addColorStop(0,'rgba(58,38,22,0)');v.addColorStop(1,'rgba(58,38,22,.22)');x.fillStyle=v;x.fillRect(0,0,w,h)}
 const WORLD_SCENES={starchasers:wStarchasers,'liminal-outliers':wLiminal,deadend:wDeadend,overgame:wOvergame,'ai-ice':wAiice,archive:wArchive};
 const WORLD_GLOW={starchasers:['rgba(255,210,122,.25)','rgba(255,210,122,'],'liminal-outliers':['rgba(255,255,255,.5)','rgba(79,138,143,'],deadend:['rgba(255,179,71,.2)','rgba(255,179,71,'],overgame:['rgba(255,59,78,.2)','rgba(255,59,78,'],'ai-ice':['rgba(127,214,224,.25)','rgba(255,207,154,'],archive:['rgba(255,236,190,.5)','rgba(168,100,46,']};
-const WORLD_SPARK={starchasers:'#ffd27a','liminal-outliers':'#8cc63f',deadend:'#ffb347',overgame:'#ff3b4e','ai-ice':'#ffcf9a',archive:'#a8642e'};
+const WORLD_SPARK={starchasers:'#ffd27a','liminal-outliers':'#8cc63f',deadend:'#ffb347',overgame:'#ff3b4e','ai-ice':'#7fd0f5',archive:'#a8642e'};
 const sparks=[];
 function worldScene(){return WORLD_SCENES[root.dataset.world]}
 let halfF=false,lastWorld=root.dataset.world;function worldTick(){if(root.dataset.world!==lastWorld){lastWorld=root.dataset.world;stillDrawn=false}}

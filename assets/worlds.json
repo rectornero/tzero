@@ -57,7 +57,7 @@
     "code": "ICE",
     "genre": "two-player card game",
     "tagline": "AIs dream to remember a lost mankind. Fights end with a handshake.",
-    "accent": "#ffcf9a",
+    "accent": "#7fd0f5",
     "dark": true,
     "home": "/posts/worlds/ai-ice",
     "fonts": "family=Unbounded:wght@400;700&family=Outfit:wght@300;500",
@@ -104,8 +104,8 @@
   "survivathon": {
     "name": "Contrary Quest: Conquest",
     "code": "SRV",
-    "genre": "a Contrary Quest game, planned",
-    "accent": "#3a55c4",
+    "genre": "musical roguelite on Sonnet",
+    "accent": "#e0559b",
     "home": "/games/survivathon",
     "page": true,
     "rank": 4

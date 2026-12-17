@@ -372,3 +372,7 @@
 .home2 .open-in{padding-bottom:6px}
 .home-main > .band:first-child{padding-top:clamp(14px,2vw,22px)}
 body > .ticker{margin:0}
+/* Nero, 17 Dec 19:40: a dark-blue line and a plain label keep the extras from reading as games */
+.extras-h{margin-top:clamp(34px,4vw,52px)!important;padding-top:16px;border-top:2px solid #13224b;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#13224b;margin-bottom:14px}
+.extras-h{border-top:0;padding-top:0}.extras-h::before{content:"";display:block;height:2px;background:#13224b;margin-bottom:16px}
+.extras-h{display:block}
