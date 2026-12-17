@@ -345,3 +345,19 @@
 .cmp-chip.cmp-stamp::before{display:none}
 .cmp-chip.cmp-stamp b{font:800 14px var(--display);color:#13224b}
 @media (prefers-reduced-motion:reduce){.cmp-chip.cmp-stamp{transform:none}}
+
+/* Our games, Nero's ranking 1-6 (17 Dec 2026): the same grid as the other sixes, a swipe row on phones */
+.og-grid.og-six{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}
+.og-six .og .pc{min-height:250px}
+.gm-made .gm-rank{background:#fff;color:#13224b}
+.og-rank{align-self:flex-start;width:1.7rem;display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;margin:0 0 6px;border-radius:50%;background:#fff;color:#13224b;font:800 .95rem/1 inherit;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.og-sub{margin:4px 0 0;font-size:14px;color:#5b6170}
+.og-noart{background:#13224b}
+.og-noart .gpt-slot{position:absolute;inset:0;margin:0}
+.og-noart .slot-box{height:100%;border-radius:0}
+@media (max-width:640px){
+  .og-grid.og-six{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 10px;scrollbar-width:none}
+  .og-grid.og-six::-webkit-scrollbar{display:none}
+  .og-six .og{flex:0 0 78%;scroll-snap-align:start}
+  .og-six .og .pc{min-height:300px}.og-six .og .pc-in>span{display:block}.og-six .og .pc-in small{display:block}
+}

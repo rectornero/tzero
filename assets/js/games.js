@@ -693,13 +693,21 @@
       }
       parts.push(s);
     }
-    const OO = G.oursOrder || [];
-    const ours = Object.values(G.rooms).filter(r => r.ours).sort((x, y) => ((OO.indexOf(x.key) + 1 || 99) - (OO.indexOf(y.key) + 1 || 99)) || byOrder(x, y));
+    // Made by Artache, Nero's ranking 1-6 (17 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
+    // Liminal Outliers); same grid as the six above, a swipe row on phones
+    const OO = G.oursOrder || [], WITH = G.oursWith || {};
+    const ours = OO.map(k => G.rooms[k]).filter(Boolean);
     if (ours.length) {
-      const s = el('section', 'gm-genre gm-made'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, from the studio that publishes TZERØ: the places we\'re building.'));
-      const grid = el('div', 'gm-grid'); grid.style.setProperty('--cols', Math.min(ours.length, 5));
-      ours.forEach(r => grid.append(card(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true)));
+      const s = el('section', 'gm-genre gm-made gm-show'); s.id = 'artache';
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, ranked by Nero.'));
+      const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
+      ours.forEach((r, i) => {
+        const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
+        const b = el('div', 'gm-cardbox'); b.append(card(rr, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true));
+        const n = el('span', 'gm-rank', String(i + 1)); n.setAttribute('aria-label', 'Number ' + (i + 1));
+        const top = b.querySelector('.gm-top'); (top || b).prepend(n);
+        const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
+      });
       s.append(h, grid); parts.push(s);
     }
     const allOwners = new Set(), arch = [];

@@ -52,6 +52,7 @@ const GAMES = [
   G('coromon', 'Coromon', 'creatures', { solo: true, art: { src: '/assets/img/games/press/coromon.webp', credit: "© TRAGsoft / indie.io · Steam store key art", href: 'https://store.steampowered.com/app/1218210/' }, maker: 'TRAGsoft', status: 'left', accent: '#4fb08a', match: /^coromon/i, take: 'An indie monster tamer, reviewed.' }),
   G('temtem', 'Temtem', 'creatures', { art: { src: '/assets/img/games/press/temtem.webp', credit: "© Crema / Humble Games · Steam store key art", href: 'https://store.steampowered.com/app/745920/' }, maker: 'Crema', status: 'left', accent: '#47b3c9', match: /temtem/i, start: 'temtem-videogame-reviews', take: 'The online creature catcher, from overview to review.' }),
   G('beyblade-x', 'Beyblade X', 'competitive', { art: { src: '/assets/img/games/press/beyblade-x.webp', credit: "© Takara Tomy / Bandai Namco · BEYBLADE X XONE Steam store key art", href: 'https://store.steampowered.com/app/3023070/' }, maker: 'Takara Tomy', status: 'left', accent: '#3fa0e0', match: /beyblade/i, take: 'Spinning tops, taken seriously.' }),
+  G('survivathon', 'The Survivathon', 'tactics', { maker: 'Artache', ours: true, status: 'making', label: 'Planned', accent: '#3a55c4', take: 'A Contrary Quest game.' }),
   G('overgame', 'Overgame', 'competitive', { tag: 'SIM', maker: 'Artache', ours: true, status: 'making', accent: '#ff3b4e', world: 'overgame', home: '/posts/worlds/overgame', art: { src: '/assets/img/games/og-overgame.webp', credit: 'Artache' }, take: 'Our social strategy game: everyone sees your Zone, no one sees your deals.' }),
   G('persona-5', 'Persona 5', 'story', { solo: true, tag: 'JRPG', art: { src: '/assets/img/games/press/persona-5.webp', credit: "© ATLUS / SEGA · Persona 5 Royal Steam store key art", href: 'https://store.steampowered.com/app/1687950/' }, maker: 'Atlus', status: 'left', accent: '#d7182a', match: /persona 5/i, take: 'Tokyo, identity and consulting firms: where the journal began in 2017.' }),
   G('nier-automata', 'NieR:Automata', 'story', { solo: true, art: { src: '/assets/img/games/press/nier-automata.webp', credit: "© Square Enix · Steam store key art", href: 'https://store.steampowered.com/app/524220/' }, maker: 'PlatinumGames / Square Enix', status: 'left', accent: '#bdb49a', match: /nier/i, take: 'A review from 2017.' }),
@@ -262,9 +263,11 @@ const SOMETIMES = ['honkai-star-rail', 'pokemon-tcg-pocket', 'stella-sora', 'cha
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
 // one showcase card can stand for a series (Nero, 18:09): #3 is "BanG Dream!", Our Notes and Girls Band Party together
 const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream!', maker: 'Our Notes + Girls Band Party!', also: 'bang-dream-girls-band-party' } };
-const OURS_ORDER = ['contrary-garden', 'our-place', 'starchasers', 'ai-ice', 'liminal-outliers', 'overgame', 'limout-lost-memories'];
+// Nero's ranking of our own games (voice, 17 Dec 2026 18:32); Our Place folds into Starchasers, LimOut into Liminal Outliers
+const OURS_ORDER = ['starchasers', 'liminal-outliers', 'ai-ice', 'survivathon', 'overgame', 'contrary-garden'];
+const OURS_WITH = { starchasers: 'our-place', 'liminal-outliers': 'limout-lost-memories' };
 const LABELS = { 'nexus-anima': 'Upcoming', 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
-const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, sometimes: SOMETIMES, showAs: SHOW_AS, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, rooms: {} };
+const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, sometimes: SOMETIMES, showAs: SHOW_AS, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, oursWith: OURS_WITH, rooms: {} };
 for (const room of Object.values(rooms)) {
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
