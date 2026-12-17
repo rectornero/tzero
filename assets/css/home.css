@@ -368,3 +368,7 @@
 .ticker .tk-t{font-weight:700;color:#fff}
 .ticker .tk-d{color:#c9d6ee;font-size:14px}
 .ticker .tk-all{font:700 14px var(--body);color:#fff}
+/* Nero, 17 Dec 19:30: less space between the Artache card and What we're making; Just arrived sits on the footer */
+.home2 .open-in{padding-bottom:6px}
+.home-main > .band:first-child{padding-top:clamp(14px,2vw,22px)}
+body > .ticker{margin:0}

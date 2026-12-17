@@ -25,7 +25,7 @@ sec.innerHTML=`<div class="wrap"><div class="letter">
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
 </div></div><iframe name="letters-sink" title="" hidden></iframe>`;
-foot.before(sec);
+(document.querySelector('body > .ticker') || foot).before(sec); // the homepage's Just arrived bar sits on the footer (Nero, 17 Dec 2026)
 const form=sec.querySelector('form'),mail=sec.querySelector('input'),btn=sec.querySelector('button'),msg=sec.querySelector('.msg'),sink=sec.querySelector('iframe');
 const say=(t,k)=>{msg.textContent=t;msg.dataset.k=k||''};
 if(!ep){mail.disabled=btn.disabled=true;btn.querySelector('span').textContent='Opening soon';say('The first letter is being written. Sign-ups open very soon.');return}
