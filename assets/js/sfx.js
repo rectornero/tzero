@@ -22,19 +22,22 @@
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === '2';
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const live = () => ac && ac.state === 'running';
+  // Phones (Nero, 17 Dec 2026: audio glitched): a bigger audio buffer, a little lead time before each sound, and the
+  // channel kept open 20 s instead of 3, so it is not torn down and rebuilt (with a click) between taps
+  const PHONE = matchMedia('(pointer: coarse)').matches, LEAD = PHONE ? .04 : .005, IDLE = PHONE ? 20000 : 3000;
   // after a first gesture on this page the browser lets audio start again without a new one
   const activated = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
   function shut() {
     clearTimeout(idle); idle = null;
     if (ac) { const a = ac; ac = out = noiseBuf = null; a.close().catch(() => {}) }
   }
-  function rest(ms) { clearTimeout(idle); idle = setTimeout(shut, ms || 3000) }
+  function rest(ms) { clearTimeout(idle); idle = setTimeout(shut, ms || IDLE) }
 
   // Only ever called from inside a user gesture (click, key, the toggle), so the browser lets the audio start.
   function wake() {
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-      ac = new AC();
+      ac = PHONE ? new AC({ latencyHint: 'playback' }) : new AC();
       const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
       out = ac.createGain(); out.gain.value = .5; out.connect(comp); comp.connect(ac.destination);
       noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
@@ -97,7 +100,7 @@
     if ((!on && !force) || !BOOK[k] || document.hidden) return;
     if (!ac) { if (!activated()) return; wake() } // never before the reader's first gesture
     if (!ac) return;
-    const go = () => { if (!ac || !live()) return; try { BOOK[k](ac.currentTime + .005) } catch (e) {} rest(3000) };
+    const go = () => { if (!ac || !live()) return; try { BOOK[k](ac.currentTime + LEAD) } catch (e) {} rest() };
     if (live()) go(); else { const t0 = performance.now(); ac.resume().then(() => { if (performance.now() - t0 < 200) go() }).catch(() => {}) }
   }
 
