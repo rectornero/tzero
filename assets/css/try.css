@@ -1,0 +1,148 @@
+/* "Try it here" on our own games' pages (assets/js/try.js, 17 Dec 2026). Self-contained colours (cream paper, ink) so it
+   reads the same on light rooms, dark world pages and the Jam Jar pages. Accent: --acc from the room, else the TZERØ red. */
+.ty{--tp:#fffaf0;--ti:#1f2340;--ts:#5a5f7a;--ta:var(--acc,#d7182a);--td:color-mix(in srgb,var(--ta) 44%,#1f2340);margin:40px 0;padding:24px clamp(14px,3vw,28px) 28px;border-radius:22px;background:color-mix(in srgb,var(--tp) 92%,transparent);color:var(--ti);box-shadow:0 10px 40px rgba(20,24,60,.10);border:1px solid rgba(31,35,64,.08);font-family:var(--body,system-ui,sans-serif)}
+.ty *{box-sizing:border-box}
+.ty-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
+.ty-head h2{margin:0;font:800 clamp(24px,3.4vw,32px)/1.1 var(--display,system-ui);color:var(--ti)}
+.ty-count{font:600 13px var(--mono,ui-monospace,monospace);color:var(--td);background:color-mix(in srgb,var(--ta) 12%,#fff);padding:3px 10px;border-radius:99px}
+.ty-sub{flex-basis:100%;margin:0;color:var(--ts);font-size:15px}
+/* the board: postcards, slightly tilted, air between them */
+.ty-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:6px 4px 10px}
+.ty-pc{position:relative;display:flex;flex-direction:column;text-align:left;padding:10px 10px 14px;border:0;border-radius:14px;background:#fff;color:var(--ti);box-shadow:0 6px 18px rgba(20,24,60,.14);transform:rotate(var(--tilt,0deg));transition:transform .25s,box-shadow .25s;font:inherit}
+.ty-pc:hover,.ty-pc:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 14px 30px rgba(20,24,60,.2)}
+.ty-pc[aria-pressed=true]{outline:3px solid var(--ta);outline-offset:3px;transform:rotate(0)}
+.ty-pc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;background:#e9e4d8}
+.ty-time{position:absolute;top:18px;right:18px;font:600 12px var(--mono,monospace);background:rgba(255,250,240,.92);color:var(--ti);padding:3px 8px;border-radius:99px}
+.ty-pt{margin:10px 2px 2px;font:800 18px/1.2 var(--display,system-ui)}
+.ty-pl{margin:0 2px 10px;color:var(--ts);font-size:14px;line-height:1.4}
+.ty-go{margin-top:auto;align-self:flex-start;font:700 14px var(--body,system-ui);color:#fff;background:var(--ta);padding:7px 16px;border-radius:99px}
+.ty-pc.done .ty-go{background:#2f7a4c}
+/* the open piece */
+.ty-stage{margin-top:18px;padding:16px clamp(12px,2.6vw,22px) 18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ta) 30%,transparent)}
+.ty-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ty-bar h3{margin:0;font:800 21px var(--display,system-ui)}
+.ty-btn{font:600 15px var(--body,system-ui);min-height:44px;padding:9px 16px;border-radius:12px;border:0;background:var(--ta);color:#fff;cursor:pointer;transition:transform .12s,filter .12s}
+.ty-btn:hover{filter:brightness(1.08)}.ty-btn:active{transform:scale(.97)}
+.ty-btn:disabled{opacity:.45;cursor:default;filter:none;transform:none}
+.ty-ghost{background:transparent;color:var(--ti);box-shadow:inset 0 0 0 1.5px rgba(31,35,64,.25)}
+.ty-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ty-live{min-height:1.6em;margin:10px 0 4px;font-weight:600;color:var(--ti)}
+.ty-small{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--ts)}
+.ty-step{margin:4px 0;font:600 12px var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--ts)}
+.ty-big{margin:2px 0 6px;font:800 26px/1.15 var(--display,system-ui)}
+.ty-all{margin:14px 0 0;font-weight:700;color:#2f7a4c}
+.ty-opts{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.ty-opt{background:#f4efe4;color:var(--ti);text-align:left;box-shadow:inset 0 0 0 1.5px rgba(31,35,64,.12)}
+.ty-opt:hover{background:#ece5d6}
+.ty-opt.right{background:#d8efdc;box-shadow:inset 0 0 0 2px #2f7a4c}
+.ty-opt.wrong{background:#f8dcdc;text-decoration:line-through}
+/* bursts */
+.ty-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:60}
+.ty-burst i{position:absolute;left:-5px;top:-5px;width:10px;height:7px;border-radius:60% 0 60% 0;background:#e64b7a;animation:ty-fly .8s ease-out forwards}
+.ty-burst.thistle i{background:#8a5fd1}.ty-burst.hybrid i:nth-child(odd){background:#f39c3d}.ty-burst.hybrid i:nth-child(even){background:#8a5fd1}
+.ty-burst.star i,.ty-burst.ice i{width:7px;height:7px;border-radius:50%;background:#f5c542}.ty-burst.ice i{background:#7fd6e0}
+.ty-burst i:nth-child(3n){background-color:#7dbb5b}
+@keyframes ty-fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* Contrary Garden: the plot */
+.ty-ladder{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:6px 0 10px;padding:0;counter-reset:l}
+.ty-ladder li{font:600 12px var(--mono,monospace);padding:4px 9px;border-radius:99px;background:#efe9dc;color:var(--ts)}
+.ty-ladder li.got{background:#2b2236;color:#f5d6ff}
+.ty-plot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;padding:10px;border-radius:16px;background:#3b2a24;box-shadow:inset 0 3px 10px rgba(0,0,0,.4)}
+.ty-tile{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:#5a4034;color:#fff;font:600 11px var(--body,system-ui);touch-action:none;transition:transform .15s,box-shadow .15s}
+.ty-tile.empty{background:#4a3329;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.ty-tile.k-rose{background:linear-gradient(160deg,#5c2a3c,#3c1a2a)}.ty-tile.k-thistle{background:linear-gradient(160deg,#3d2c5c,#271a3c)}.ty-tile.k-hybrid{background:linear-gradient(160deg,#6a3b2a,#3d2c5c)}
+.ty-ico{font-size:22px;line-height:1;transition:font-size .2s}
+.ty-tile.t1 .ty-ico{font-size:25px}.ty-tile.t2 .ty-ico{font-size:28px}.ty-tile.t3 .ty-ico{font-size:31px}.ty-tile.t4 .ty-ico{font-size:34px}.ty-tile.t5 .ty-ico{font-size:36px}
+.ty-tile.t3,.ty-tile.t4{box-shadow:0 0 0 2px #f5c542}.ty-tile.t5{box-shadow:0 0 0 3px #f5c542,0 0 18px #f5c54288}
+.ty-tn{opacity:.9;font-size:10.5px;text-shadow:0 1px 2px #000}
+.ty-crown{position:absolute;top:2px;right:4px;font-size:14px}
+.ty-tile.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ta)}
+.ty-tile.lift{z-index:3;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:none}
+.ty-pop{animation:ty-pop .35s ease-out}
+@keyframes ty-pop{40%{transform:scale(1.15)}}
+/* quiz + results */
+.ty-q{margin:4px 0 8px;font:800 20px/1.25 var(--display,system-ui)}
+.ty-result{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:16px;align-items:start}
+.ty-phone{width:100%;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+@media (max-width:520px){.ty-result{grid-template-columns:1fr}.ty-phone{max-width:160px}}
+/* Starchasers: three days */
+.ty-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ty-day{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:#f1eefa}
+.ty-day.now{box-shadow:inset 0 0 0 2px #8a6ad6}
+.ty-day b{font:700 13px var(--mono,monospace)}
+.ty-slot{font-size:12.5px;padding:3px 8px;border-radius:8px;background:#fff;color:var(--ts);text-transform:capitalize}
+.ty-slot.full{background:#8a6ad6;color:#fff;text-transform:none}.ty-slot.next{box-shadow:inset 0 0 0 1.5px #8a6ad6;color:var(--ti)}
+.ty-postcard{margin:0 0 12px;padding:8px 8px 10px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(20,24,60,.16);transform:rotate(-.6deg);animation:ty-in .4s ease-out}
+.ty-postcard img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:8px;display:block}
+.ty-postcard figcaption{margin:8px 4px 0;font-size:14.5px;line-height:1.45}
+@keyframes ty-in{from{opacity:0;transform:translateY(10px) rotate(-2deg)}}
+.ty-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ty-place{display:flex;flex-direction:column;gap:5px;padding:5px 5px 8px;border:0;border-radius:10px;background:#f6f3fb;color:var(--ti);font:600 13px/1.25 var(--body,system-ui);text-align:left;cursor:pointer;transition:transform .15s}
+.ty-place:hover{transform:translateY(-3px)}
+.ty-place img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:7px}
+.ty-end{margin-top:6px;padding:14px;border-radius:14px;background:#f1eefa}
+/* Starchasers: the gacha machine */
+.ty-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.ty-duo{grid-template-columns:1fr}}
+.ty-machine{padding:12px;border-radius:16px;background:#2a2147;color:#fff;transition:opacity .8s,transform .8s}
+.ty-machine.fallen{transform:rotate(-4deg) translateY(6px);opacity:.55}
+.ty-mlabel{margin:0 0 8px;font:700 12px var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#cdbdff}
+.ty-chips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ty-chips li{padding:7px 10px;border-radius:9px;background:#3b2f63;font-size:14px;transition:all .5s}
+.ty-chips li.gone{background:transparent;color:#9a8fc0;text-decoration:line-through;box-shadow:inset 0 0 0 1px #5a4d86}
+.ty-chips li.gone::after{content:" · freed";color:#f5c542;font-size:12px}
+.ty-boss{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:16px;background:#f1eefa;text-align:center}
+.ty-boss .ty-q{display:grid;place-items:center;width:84px;height:84px;margin:0;border-radius:50%;background:#2a2147;color:#cdbdff;font:800 44px var(--display,system-ui)}
+.ty-hearts{font-size:24px;letter-spacing:4px;color:#d94f7a}
+.ty-nod{animation:ty-nod .35s}
+@keyframes ty-nod{50%{transform:translateY(-5px)}}
+/* AI-ICE fight */
+.ty-field{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
+.ty-vs{align-self:center;font:800 18px var(--display,system-ui);color:var(--ts)}
+.ty-side{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:10px;border-radius:14px;background:#eef8fa}
+.ty-side.me{background:#f2f6ff}
+.ty-card{width:min(130px,100%);aspect-ratio:5/7;object-fit:cover;border-radius:10px;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.ty-values{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.ty-val{min-width:26px;height:34px;padding:0 4px;display:grid;place-items:center;border-radius:6px;background:repeating-linear-gradient(45deg,#2c4c7a 0 6px,#355c92 6px 12px);color:#fff;font:600 11px var(--body,system-ui);transition:all .4s}
+.ty-val.open{background:#fff;color:var(--ti);box-shadow:inset 0 0 0 1.5px #7fd6e0}
+.ty-play{min-height:1.4em;margin:0;font:600 14px var(--mono,monospace);color:#6e5200}
+/* Overgame ranking */
+.ty-rank{list-style:none;margin:10px 0;padding:10px;border-radius:14px;background:#19163a;display:flex;flex-direction:column;gap:5px;max-width:520px}
+.ty-rank button{width:100%;display:grid;grid-template-columns:20px 1fr auto 48px;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:0;border-radius:9px;background:#26214f;color:#fff;font:500 15px var(--body,system-ui);text-align:left;cursor:pointer;transition:background .2s}
+.ty-rank button:hover{background:#322b66}
+.ty-rank .ty-dia{color:#8fa0c8}.ty-rank .z-green .ty-dia{color:#3ccf7a}.ty-rank .z-red .ty-dia{color:#ff4d5e}
+.ty-rank .ty-rep{font:600 13px var(--mono,monospace);color:#e6c76a}
+.ty-rank .ty-d{font:600 13px var(--mono,monospace);color:#cdbdff;text-align:right}
+.ty-rank li.on button{box-shadow:inset 0 0 0 2px #ff3b4e}
+.ty-rank li.pact button{background:#4a2350;box-shadow:inset 0 0 0 2px #e6c76a}
+/* Liminal Outliers */
+.ty-scene{margin:0 0 12px}
+.ty-scene img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;display:block}
+.ty-scene figcaption{margin-top:8px;font-size:15px}
+.ty-clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ty-clue{display:flex;flex-direction:column;gap:4px;min-height:84px;padding:10px 12px;border:0;border-radius:12px;background:#0a1f44;color:#fff;text-align:left;font:500 14px/1.4 var(--body,system-ui);cursor:pointer;}
+.ty-clue span{color:#9fb0d0;font-size:13px}
+.ty-clue.open{background:#eef3fb;color:var(--ti);cursor:default}.ty-clue.open span{color:var(--ti)}
+/* LimOut: case file */
+.ty-file{position:relative;min-height:120px;padding:16px 18px;border-radius:6px 14px 14px 14px;background:#efe6d2;color:#2b2418;font-family:"Fraunces",Georgia,serif;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ty-stamp{margin:0 0 8px;font:700 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#a13a2a}
+.ty-line{margin:0 0 6px;font-size:16px;line-height:1.5;animation:ty-in .35s ease-out}
+.ty-tag{margin:12px 0 0;font-style:italic;color:#a13a2a}
+.ty-pile{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ty-frag{padding:10px 14px;min-height:44px;border:0;border-radius:10px;background:#1c1a22;color:#e9e3d6;text-align:left;font:15px/1.45 "Fraunces",Georgia,serif;cursor:pointer}
+.ty-frag:hover{background:#2a2732}
+.ty-shake{animation:ty-shake .35s}
+@keyframes ty-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.ty *{animation:none!important;transition:none!important}.ty-pc{transform:none}}
+:root[data-motion="2"] .ty-pc{transform:none}
+.ty-card.flip{transform:scaleX(-1)}
+.ty-pile{margin:0;font:500 12px var(--mono,monospace);color:var(--ts)}
+.ty-dare{background:#b5174a}
+.ty-btn[hidden]{display:none}
+/* light accents (AI-ICE's ice blue) keep white text readable */
+.ty-btn:not(.ty-ghost):not(.ty-opt):not(.ty-dare),.ty-go{background:var(--td)}
+.ty-pc.done .ty-go{background:#2f7a4c}
+.ty-scene img{aspect-ratio:16/6;object-position:50% 0}
+.ty-opt.right:disabled{opacity:1}
+/* world pages (dark skins, Starchasers) colour headings their own way; inside the paper card they stay ink */
+:root .ty.ty.ty :is(h2,h3,h4){color:var(--ti);text-shadow:none}

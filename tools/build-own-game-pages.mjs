@@ -79,6 +79,8 @@ const GAMES = [];
 <div><h3>The Merch Stand</h3><p>A free parody gacha. Seed packets for plants and outfits, ten at a time if you like, paid only in in-game Mulch, with the odds printed and nothing for sale. Weekly banners can be unchained from their dates.</p></div>
 </div>
 </section>
+<section class="jj-sec jj-try" id="try" data-try="contrary-garden" data-name="Contrary Garden"><h2>Try it here</h2><p>Two little playable pieces of the garden load here.</p></section>
+<script src="/assets/js/try.js" defer></script>
 <section class="jj-sec" id="world"><h2>The world</h2>
 ${vorga ? `<figure class="jj-vorga">${img(vorga, 'Mother Vorga, judge of the Trials, knitting', '220px')}<figcaption>Mother Vorga judges the Trials. She knits through all of them.</figcaption></figure>` : ''}
 <p class="jj-lead">The Skulled Ones aren't evil, just metal. A hard fight is good manners, and keeping something alive on purpose is the most scandalous thing you can do. <b>Greenhorn</b> is the worst word in town: horns stained green from leaning over leaves.</p>

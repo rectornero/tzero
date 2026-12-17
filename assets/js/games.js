@@ -717,6 +717,7 @@
     s.append(grid);
     return s;
   }
+  const TRYABLE = ['contrary-garden', 'starchasers', 'ai-ice', 'overgame', 'liminal-outliers', 'limout-lost-memories'];
   function drawRoom(G, r, ng, post, N) {
     document.title = pageTitle(r.name);
     window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
@@ -762,6 +763,12 @@
       }
       side.append(compassPanel(r, C.games[r.key]));
       wrap.append(side);
+    }
+    // our own games carry little playable pieces (Nero, 17 Dec 2026: "many little tests you can do"), assets/js/try.js
+    if (r.ours && TRYABLE.includes(r.key)) {
+      const t = el('section', 'gm-try'); t.dataset.try = r.key; t.dataset.name = r.name; t.id = 'try'; wrap.append(t);
+      const go = () => window.TZTRY && TZTRY.mount(t, r.key);
+      if (window.TZTRY) go(); else { const s = document.createElement('script'); s.src = '/assets/js/try.js'; s.onload = go; document.head.append(s) }
     }
     if (!posts.length) {
       if (r.ours) wrap.append(el('p', 'post-status', 'No articles about this one yet. The first is on its way.'));
