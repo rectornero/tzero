@@ -11,6 +11,8 @@ const LITE=matchMedia('(pointer:coarse)').matches||innerWidth<760;
 /* Motion is always Auto (Nero, 17 Dec 2026: no settings menu): the device's reduced-motion setting and speed decide */
 let MODE='auto';try{localStorage.removeItem('tz-motion')}catch(e){}
 function autoLevel(){const n=navigator,cores=n.hardwareConcurrency||8,mem=n.deviceMemory||8,save=n.connection&&n.connection.saveData;if(LITE&&(cores<=2||mem<=1))return 2;return LITE||save?1:0}
+/* Phones: background motion off (Nero, 17 Dec 2026); computers stay on Auto */
+const PHONE=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<768;if(PHONE)MODE='still';
 let LEVEL=MODE==='still'?2:MODE==='light'?1:autoLevel(),stillDrawn=false;
 let still=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(devicePixelRatio||1,LEVEL?1:1.5),root=document.documentElement;
 const sea=document.querySelector('.sea'),c=document.getElementById('waves')||document.createElement('canvas'),x=c.getContext('2d');
@@ -58,7 +60,8 @@ if(matchMedia('(pointer:coarse)').matches&&window.DeviceOrientationEvent){if(typ
 
 /* click anywhere (except links and buttons): splash in summer, leaf burst in autumn, frost crystal in winter, blossom in spring */
 const drops=[],rings=[],flyers=[],frost=[],blooms=[],forks=[];
-document.addEventListener('click',e=>{if(scene||e.target.closest('a,button,.polaroid,.err,.chat'))return;sfx('splash');memory(e);const X=e.clientX*dpr,Y=e.clientY*dpr;
+/* Tap effect (thread burst + handwritten memory) cut (Nero, 17 Dec 2026: it got in the way of reading) */
+const TAPFX=false;document.addEventListener('click',e=>{if(!TAPFX||scene||e.target.closest('a,button,.polaroid,.err,.chat'))return;sfx('splash');memory(e);const X=e.clientX*dpr,Y=e.clientY*dpr;
   const WK=root.dataset.world;if(WORLD_SPARK[WK]){energy=2;for(let k=0;k<22;k++){const an=Math.random()*6.28,sp=(1.5+Math.random()*5)*dpr;sparks.push({x:X,y:Y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1.5*dpr,life:1,s:(3+Math.random()*5)*dpr,c:WORLD_SPARK[WK],r:Math.random()*6.28})}}
   else if(skin==='thread'){energy=2;const n=5+Math.floor(Math.random()*3),a0=Math.random()*6.28;forks.push({x:X,y:Y,age:0,pick:Math.floor(Math.random()*n),rays:Array.from({length:n},(_,i)=>({a:a0+i*6.28/n+(Math.random()-.5)*.5,l:(50+Math.random()*60)*dpr,b:(Math.random()-.5)*1.2}))})}
   else if(skin==='sea'){rings.push({x:X,y:Y,r:0});energy=2;
