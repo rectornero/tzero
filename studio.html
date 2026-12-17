@@ -188,6 +188,26 @@
     <p class="policy-foot">Rain</p>
   </section>
 
+  <section id="write">
+    <h2>The Artache form <small>requests, questions, reports</small></h2>
+    <form class="aform" id="aform" novalidate>
+      <fieldset><legend>What is it?</legend>
+        <label><input type="radio" name="kind" value="0" checked> A request (an app, a feature, a game)</label>
+        <label><input type="radio" name="kind" value="1"> A question</label>
+        <label><input type="radio" name="kind" value="2"> Something is broken</label>
+        <label><input type="radio" name="kind" value="3"> Something else</label>
+      </fieldset>
+      <label class="af-l" for="af-text">Your message</label>
+      <textarea id="af-text" maxlength="480" rows="5" required placeholder="Be specific. Specific gets answered first."></textarea>
+      <label class="af-l" for="af-mail">Email for an answer <span>(optional)</span></label>
+      <input id="af-mail" type="email" maxlength="100" autocomplete="email" placeholder="you@example.com">
+      <input class="af-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="af-small">Rain reads every message. Answers take a while. An email you leave is used only to answer you, then deleted.</p>
+      <button class="btn" type="submit">Send to Artache</button>
+      <p class="af-msg" id="af-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section id="people">
     <h2>Who's in the studio <small>as much as we can say</small></h2>
     <div class="grid crew" data-crew-grid data-no-edit>
@@ -223,4 +243,10 @@
 <script src="/assets/js/wix.js" defer></script>
 <script>/* The red thread in "We thread the best" draws itself when it scrolls into view */
 addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('.m-people');if(!el||!window.IntersectionObserver){el&&el.classList.add('drawn');return}new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){el.classList.add('drawn');o.disconnect()}},{threshold:.5}).observe(el)});</script>
+<script>/* The Artache form: one letter to /api/letters (read on /admin/site, Reader letters). Nothing about the sender is kept except what they type. */
+addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('aform');if(!f)return;const msg=document.getElementById('af-msg'),t=document.getElementById('af-text'),m=document.getElementById('af-mail'),b=f.querySelector('button');const L=['A request','A question','Something is broken','Something else'];
+f.addEventListener('submit',async e=>{e.preventDefault();const text=t.value.trim(),mail=m.value.trim();if(!text){msg.textContent='Write your message first.';t.focus();return}if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.textContent='That email looks incomplete.';m.focus();return}
+const k=+(f.querySelector('input[name=kind]:checked')||{value:3}).value;b.disabled=true;msg.textContent='Sending…';
+try{const r=await fetch('/api/letters',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','x-tz':'1'},body:JSON.stringify({post:'studio',box:'artache-form',question:'The Artache form',choice:k,label:L[k],text:text+(mail?'\n\nReply to: '+mail:''),website:f.website.value})});
+if(!r.ok)throw new Error(r.status===429?'Too many messages at once. Try again in a minute.':'Not sent. Try again in a moment.');f.reset();msg.textContent='Received. It is in the queue. Rain will get to it.'}catch(x){msg.textContent=x.message}b.disabled=false})});</script>
 </body></html>
