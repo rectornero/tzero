@@ -188,3 +188,7 @@ nav a[aria-current=page]{color:var(--red)}
 @media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}
 /* in a dark world every .btn takes the accent: the secondary ones stay outlined, so the letters stay the one main ask */
 :root[data-dark] .follow-links .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
+/* crew cards (Nero, 17 Dec 2026: bios match in length and card form): same height, tag on one line */
+.grid.crew{align-items:stretch}
+.grid.crew>.member{height:100%;box-sizing:border-box}
+.grid.crew>.member .tag{white-space:nowrap}

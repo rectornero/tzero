@@ -24,12 +24,12 @@ export const CREW = {
   mist: {
     label: 'Mist', edit: 'owner', show: true,
     where: 'A crew card on /studio and her short note at the end of every article',
-    card: { name: 'Mist', pronouns: 'she/her', role: 'Gacha advisor', bio: 'Our gacha advisor: young, carefree and very clever. She reads every article and leaves a short note at the end: odds, pity, saving, and when skipping a banner is the smartest move. Careful with AI too: she always asks who made a picture. Mist is a character; her portrait was made with AI from a drawing.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
+    card: { name: 'Mist', pronouns: 'she/her', role: 'Gacha advisor', bio: 'A clever young character who leaves a note on every article: odds, pity, saving, when to skip. Portrait made with AI.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,
     where: 'The crew on /studio. Shared: you and Claude both edit it',
-    card: { name: 'Ache', pronouns: '', role: 'Site manager · self-appointed', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '', alt: '' },
+    card: { name: 'Ache', pronouns: '', role: 'Self-appointed boss', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '', alt: '' },
   },
 };
 export const KEYS = Object.keys(CREW);
