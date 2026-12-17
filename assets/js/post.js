@@ -142,7 +142,9 @@
   // The author's picture from /admin/profiles (a crew profile with the author's name and a picture), in place of the letter
   function authorPic(post, span) {
     Promise.resolve(window.TZSITE).then(s => {
-      const name = WIX.author(post), c = s && s.crew && Object.values(s.crew).find(p => p && p.name === name && p.pic);
+      const name = WIX.author(post);
+      // Claude has no crew card (not a character), but its bylines keep its picture
+      const c = (s && s.crew && Object.values(s.crew).find(p => p && p.name === name && p.pic)) || (name === 'Claude' ? { pic: '/assets/img/claude.png' } : null);
       if (!c || !/^\/(api\/media|assets)\/[\w./-]+$/.test(c.pic)) return;
       const img = el('img'); img.src = c.pic; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       span.replaceChildren(img); span.classList.add('has-pic');
