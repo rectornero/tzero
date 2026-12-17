@@ -172,7 +172,7 @@ window.TZW = (() => {
     const box = a.closest('[data-w],[data-world]');
     if (box && box !== root) return box.dataset.w || box.dataset.world || '';
     const path = a.pathname.replace(/\/$/, '') || '/';
-    for (const k in REG) if (!REG[k].page && (REG[k].home || '/posts/worlds/' + k) === path) return k;
+    for (const k in REG) if (!REG[k].page && !REG[k].hidden && (REG[k].home || '/posts/worlds/' + k) === path) return k;
     const m = path.match(/^\/posts\/worlds\/([a-z0-9-]+)$/); if (m) return m[1];
     return null;
   }
