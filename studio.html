@@ -193,10 +193,14 @@
     <form class="aform" id="aform" novalidate>
       <fieldset><legend>What is it?</legend>
         <label><input type="radio" name="kind" value="0" checked> A request (an app, a feature, a game)</label>
-        <label><input type="radio" name="kind" value="1"> A question</label>
-        <label><input type="radio" name="kind" value="2"> Something is broken</label>
-        <label><input type="radio" name="kind" value="3"> Something else</label>
+        <label><input type="radio" name="kind" value="1"> The notebook overlay app (Mist's notebook, for your own stream)</label>
+        <label><input type="radio" name="kind" value="2"> A question</label>
+        <label><input type="radio" name="kind" value="3"> Something is broken</label>
+        <label><input type="radio" name="kind" value="4"> Artist application</label>
+        <label><input type="radio" name="kind" value="5"> Writer application</label>
+        <label><input type="radio" name="kind" value="6"> Something else</label>
       </fieldset>
+      <p class="af-note" id="af-apply" hidden><b>Artache is not hiring yet.</b> No role is open now, paid or unpaid. Send a link to your work and a line about what you make: it is kept on file for when a role opens, and you will hear from us before anything is asked of you.</p>
       <label class="af-l" for="af-text">Your message</label>
       <textarea id="af-text" maxlength="480" rows="5" required placeholder="Be specific. Specific gets answered first."></textarea>
       <label class="af-l" for="af-mail">Email for an answer <span>(optional)</span></label>
@@ -206,6 +210,39 @@
       <button class="btn" type="submit">Send to Artache</button>
       <p class="af-msg" id="af-msg" role="status" aria-live="polite"></p>
     </form>
+  </section>
+
+  <section id="official">
+    <h2>Official accounts <small>everything else is someone else</small></h2>
+    <p class="pol-lede">If an account is not on this list, it is not us. Nobody from Artache will ask you for money, passwords or private photos.</p>
+    <ol class="policy acct">
+      <li><span class="pol-id">RAIN</span><b>No social accounts.</b><p>Rain answers through <a href="#write">the Artache form</a> on this site, and by email only in reply to a message you sent there. A "Rain" on Discord, X or anywhere else is not him.</p></li>
+      <li><span class="pol-id">MIST</span><b>@mistsdiary, everywhere.</b><p><a href="https://www.youtube.com/@mistsdiary" rel="noopener">YouTube</a> · <a href="https://www.twitch.tv/mistsdiary" rel="noopener">Twitch</a> · <a href="https://x.com/mistsdiary" rel="noopener">X</a> · <a href="https://bsky.app/profile/mistsdiary.bsky.social" rel="noopener">Bluesky</a> · <a href="https://mistsdiary.itch.io" rel="noopener">itch.io</a> · Discord <b class="acct-h">@mistsdiary</b> (shown as "Mist"). One account per platform; she has no second one.</p></li>
+      <li><span class="pol-id">ARTACHE</span><b>This website.</b><p>Artache has no social accounts yet. When one opens, it is listed here first.</p></li>
+    </ol>
+  </section>
+
+  <section id="fanart">
+    <h2>Fan art <small>pinned</small></h2>
+    <p class="pol-lede">Fan art of Mist, Rain and Ache is welcome. These are the terms.</p>
+    <ol class="policy">
+      <li><span class="pol-id">F-01</span><b>Two tags.</b><p><b class="acct-h">#MistsDiaryArt</b> for everything. <b class="acct-h">#MistsDiary18</b> for 18+ work, and only there.</p></li>
+      <li><span class="pol-id">F-02</span><b>Mist is an adult.</b><p>Draw her clearly as one, in every tag. Art that shows her as a minor is not fan art of Mist and is reported.</p></li>
+      <li><span class="pol-id">F-03</span><b>18+ stays in its space.</b><p>Only under the 18+ tag, only where the platform allows adult content, marked sensitive. Mist does not share, repost or react to the 18+ tag.</p></li>
+      <li><span class="pol-id">F-04</span><b>Say how it was made.</b><p>Made with AI, traced or drawn from a reference: say so in the post. Credit yourself; if we share it, we credit you.</p></li>
+      <li><span class="pol-id">F-05</span><b>Rain has no face on file.</b><p>Draw him however you imagine him. None of it is canon, all of it is allowed.</p></li>
+      <li><span class="pol-id">F-06</span><b>Selling it.</b><p>Prints, stickers, commissions with our characters: ask first through <a href="#write">the Artache form</a>.</p></li>
+    </ol>
+  </section>
+
+  <section id="cap">
+    <h2>Mist's spending cap <small>published, like every number here</small></h2>
+    <p class="pol-lede">Mist spends real money on the games she plays. The cap is public so anyone can check it.</p>
+    <ol class="policy">
+      <li><span class="pol-id">CAP</span><b>$50 a month.</b><p>Purchases inside games, across all games together.</p></li>
+      <li><span class="pol-id">ROLL</span><b>Unspent money rolls over.</b><p>Savings stop at $150. Anything above that is not spent later.</p></li>
+      <li><span class="pol-id">LOG</span><b>No data yet.</b><p>The log starts with her first stream. Each month will show the cap, what was spent, and what rolled over.</p></li>
+    </ol>
   </section>
 
   <section id="people">
@@ -244,9 +281,9 @@
 <script>/* The red thread in "We thread the best" draws itself when it scrolls into view */
 addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('.m-people');if(!el||!window.IntersectionObserver){el&&el.classList.add('drawn');return}new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){el.classList.add('drawn');o.disconnect()}},{threshold:.5}).observe(el)});</script>
 <script>/* The Artache form: one letter to /api/letters (read on /admin/site, Reader letters). Nothing about the sender is kept except what they type. */
-addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('aform');if(!f)return;const msg=document.getElementById('af-msg'),t=document.getElementById('af-text'),m=document.getElementById('af-mail'),b=f.querySelector('button');const L=['A request','A question','Something is broken','Something else'];
+addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('aform');if(!f)return;const msg=document.getElementById('af-msg'),t=document.getElementById('af-text'),m=document.getElementById('af-mail'),b=f.querySelector('button');const L=['A request','Notebook overlay app','A question','Something is broken','Artist application','Writer application','Something else'],ap=document.getElementById('af-apply');f.addEventListener('change',()=>{const v=+(f.querySelector('input[name=kind]:checked')||{value:0}).value;ap.hidden=v!==4&&v!==5});
 f.addEventListener('submit',async e=>{e.preventDefault();const text=t.value.trim(),mail=m.value.trim();if(!text){msg.textContent='Write your message first.';t.focus();return}if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){msg.textContent='That email looks incomplete.';m.focus();return}
-const k=+(f.querySelector('input[name=kind]:checked')||{value:3}).value;b.disabled=true;msg.textContent='Sending…';
-try{const r=await fetch('/api/letters',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','x-tz':'1'},body:JSON.stringify({post:'studio',box:'artache-form',question:'The Artache form',choice:k,label:L[k],text:text+(mail?'\n\nReply to: '+mail:''),website:f.website.value})});
+const k=+(f.querySelector('input[name=kind]:checked')||{value:6}).value;b.disabled=true;msg.textContent='Sending…';
+try{const r=await fetch('/api/letters',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','x-tz':'1'},body:JSON.stringify({post:'studio',box:'artache-form',question:'The Artache form: '+L[k],choice:Math.min(k,3),label:L[k],text:text+(mail?'\n\nReply to: '+mail:''),website:f.website.value})});
 if(!r.ok)throw new Error(r.status===429?'Too many messages at once. Try again in a minute.':'Not sent. Try again in a moment.');f.reset();msg.textContent='Received. It is in the queue. Rain will get to it.'}catch(x){msg.textContent=x.message}b.disabled=false})});</script>
 </body></html>

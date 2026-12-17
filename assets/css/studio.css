@@ -217,3 +217,7 @@ nav a[aria-current=page]{color:var(--red)}
 .af-small{margin:0;color:var(--soft);font-size:14px}
 .af-msg{min-height:1.4em;margin:10px 0 0;font-family:"Geist Mono",monospace;font-size:14px}
 .aform input[type=radio]{accent-color:var(--abyss)}
+/* Form note for applications; account handles */
+.af-note{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--red);background:var(--paper,#faf8f3);font-size:15px;line-height:1.5}
+.policy .acct-h{margin:0;font-family:"Geist Mono",monospace;font-size:14px;font-weight:600;display:inline}
+.policy a{color:var(--abyss);text-decoration:underline;text-underline-offset:2px}
