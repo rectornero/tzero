@@ -7,7 +7,7 @@
 import { d1Store } from './blobs-d1.mjs';
 import { who } from '../netlify/lib/admin.mjs';
 
-export const PRIVATE = true;
+export const PRIVATE = false; // opened again 17 Dec 2026 (Nero: "Re-enable tzero.live")
 const OPEN = /^\/(api|admin)(\/|$)|^\/admin[\w-]*\.html$|^\/(favicon\.ico|favicon-32\.png|apple-touch-icon\.png|robots\.txt)$/;
 export const isOpen = path => !PRIVATE || OPEN.test(path);
 
