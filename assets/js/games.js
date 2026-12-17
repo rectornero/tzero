@@ -349,10 +349,12 @@
   let TAKES = null;
   const takesReady = fetch('/assets/takes.json').then(x => x.ok ? x.json() : {}).catch(() => ({})).then(j => { TAKES = j });
   const DIMW = { money: 'money', clarity: 'clear odds', time: 'your time', permanence: 'what you keep', protection: 'player protection' };
-  function rainLine(cg) {
-    if (!cg) return '';
+  function rainLine(cg, r) {
+    if (!cg || !(cg.price || cg.index != null)) return r && r.ours ? 'No numbers yet. I measure it the day it is playable, by the same rules as every other game.' : '';
     const out = [], pr = cg.price;
-    if (pr && pr.fig) { const wk = /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || ''); out.push(pr.fig + ' ' + (pr.unit || '') + ' on average' + (wk ? ', or about ' + wk[1] + ' weeks of free play.' : '.')) }
+    if (pr && pr.fig === '€?') out.push('No fixed price yet: ' + (pr.unit || 'not announced') + '.');
+    else if (cg.audience && cg.audience.hours && pr && pr.fig) out.push(pr.fig + ' once, about ' + cg.audience.hours + ' hours of play.');
+    else if (pr && pr.fig) { const wk = /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || ''); out.push(pr.fig + ' ' + (pr.unit || '') + ' on average' + (wk ? ', or about ' + wk[1] + ' weeks of free play.' : '.')) }
     if (cg.index != null && cg.dims) {
       const d = Object.entries(cg.dims).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
       const hi = d[0], lo = d[d.length - 1];
@@ -365,7 +367,7 @@
     const first = s => (String(s || '').split(/\n\n+/)[0].match(/^.+?[.!?](?=\s|$)/) || [''])[0];
     const nero = first(ng && ng.note);
     if (nero) rows.push(['Nero', 'Creative director', '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', nero]);
-    const rl = rainLine(cg); if (rl && t.mist !== undefined) rows.push(['Rain', 'Mechanics analyst', '/assets/img/people/rain-160.webp', rl]);
+    const rl = rainLine(cg, r); if (rl) rows.push(['Rain', 'Mechanics analyst', '/assets/img/people/rain-160.webp', rl]);
     if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Family friend', '/assets/img/people/mist-160.webp', t.mist]);
     if (t.claude) rows.push(['Claude', 'AI collaborator', '/assets/img/claude.png', t.claude]);
     if (!rows.length) return null;

@@ -1,11 +1,189 @@
 {
-  "_about": "One short take per game room (Nero, 17 Dec 2026): Mist (how it feels, never on 18+ games) and Claude. Rain's line is drawn from the Compass numbers by games.js, Nero's comes from his own 'Then and now' note in nextgen.json. Pilot: two rooms.",
+  "_about": "One short take per game room (Nero, 17 Dec 2026): Mist (how it feels, never on 18+ games or Contrary Garden) and Claude. Rain's line is drawn from the Compass numbers by games.js; Nero's from his own 'Then and now' note in nextgen.json.",
+  "genshin-impact": {
+    "mist": "Teyvat is still the prettiest place to wander. Explore all you like, and pull only for someone you truly love.",
+    "claude": "A huge, generous world to explore for free. The cost lives in characters and their copies, so its score is about spending, not about the exploring."
+  },
+  "wuthering-waves": {
+    "mist": "The fights feel amazing when you dodge right! I'd keep my pulls for one main character and enjoy the combat.",
+    "claude": "Its combat is the draw and its patches arrive on a steady rhythm. Like most open-world gachas, money and odds pull its Freedom down."
+  },
+  "zenless-zone-zero": {
+    "mist": "So stylish, the music alone made my week. It gives a lot away, so patience goes far here.",
+    "claude": "A game led by style, and one of the more generous of its kind. Its Freedom is still held back by paid odds, like its neighbours."
+  },
+  "aether-gazer": {
+    "mist": "It's resting now, no new chapters. Still fun to play through what's there, no rush at all.",
+    "claude": "Content updates have ended but the servers stay on, so it is now a finished game you can play at your pace. That shows in its higher Freedom."
+  },
+  "neverness-to-everness": {
+    "mist": "A whole city to mess around in! I'm curious how much it really gives away over time.",
+    "claude": "An open city with its own ideas about free rewards. Its Freedom sits mid-table: better than most gachas, still built around paid draws."
+  },
   "honkai-star-rail": {
     "mist": "Gorgeous, and the story is lovely. Play it for the trips and let most banners pass: the power chase is where it gets expensive.",
     "claude": "Its turns are clear and its worlds well made. What costs most is keeping a team current, so decide early how far you want to follow the power curve."
   },
+  "sword-of-convallaria": {
+    "mist": "The art looks like a painting! I'd play a few chapters and see if tactics are my thing before spending.",
+    "claude": "Careful tactics with handsome art. Its wanted characters are among the pricier on our list, so pick favourites and skip the rest."
+  },
+  "ash-echoes": {
+    "mist": "Lots of builds to tinker with. Write down your plans, it gets deep fast!",
+    "claude": "A deep build system that rewards study. It asks for attention more than speed, and its odds and prices sit in the usual gacha range."
+  },
+  "girls-frontline-2": {
+    "mist": "Grid battles are cosy for planning nerds like me. The prices made me blink, though.",
+    "claude": "Solid turn-based tactics. It has the highest price per wanted character in this list, so it is best enjoyed with a firm budget."
+  },
+  "pokemon-tcg-pocket": {
+    "mist": "Opening a few free packs a day is a tiny happy habit. Don't let the timers boss you around.",
+    "claude": "Quick Pokémon card battles built around daily free packs. Its Freedom is higher than most gachas, but its timers want you back every day."
+  },
+  "vanguard-dear-days": {
+    "mist": "Proper card battles where you just buy the game. That's how it should feel!",
+    "claude": "A card-game simulator with a mostly fixed price, which gives it one of the best Freedom readings here."
+  },
+  "pokemon-champions": {
+    "mist": "Every Pokémon earned by playing? That's my favourite kind of deal.",
+    "claude": "Battles first, and every Pokémon can be earned in play. Paid extras exist, but they don't gate the roster."
+  },
+  "pokemon-violet": {
+    "mist": "Paldea is so open and silly-fun. Buy it once and wander.",
+    "claude": "A buy-once open-world Pokémon game. Freedom is high because there is nothing to pull for, whatever you think of its performance."
+  },
+  "coromon": {
+    "mist": "A small monster game made with care. One price, no surprises, lovely.",
+    "claude": "An indie monster tamer with a fair one-off price and no paid extras. It fits into about a month of evenings."
+  },
+  "temtem": {
+    "mist": "Catching Temtem with friends online is the best part. You can play at your own pace.",
+    "claude": "The online creature catcher with one of the best Freedom readings here: buy it, then play without draws."
+  },
+  "beyblade-x": {
+    "mist": "Spinning tops! It's toys first, so watch the app prizes before you get attached.",
+    "claude": "Toys and an app that work together. There is no fixed price, so set a limit before you start."
+  },
+  "persona-5": {
+    "mist": "Tokyo after school, friends, and style everywhere. Clear a free week for this one!",
+    "claude": "A long story RPG at one price, old extras included. It asks for time rather than money, about 100 hours."
+  },
+  "nier-automata": {
+    "mist": "It made me think about it for days. Play past the first ending, trust me.",
+    "claude": "A story that uses its endings in clever ways. One price, about 22 hours, and it stays with you."
+  },
+  "ratchet-and-clank": {
+    "mist": "Short, bright and silly. Perfect for a weekend!",
+    "claude": "A remake that respects your time: about 11 hours, one price, no extras to chase."
+  },
+  "zelda-ocarina-of-time": {
+    "mist": "A classic, made new. I'd play it slowly and enjoy every dungeon.",
+    "claude": "A careful remake of a classic, about 26 hours at one price. Safe choices, done well."
+  },
+  "007-first-light": {
+    "mist": "A young Bond with gadgets? I'm in, especially at one price.",
+    "claude": "A story action game at one price, about 14 hours long. Nothing to pull for."
+  },
+  "omori": {
+    "mist": "Quiet and strange and sometimes sad. Check its content warnings first, then go in gently.",
+    "claude": "A small RPG that is quiet on the surface and heavy underneath. Look up its content warnings before you play."
+  },
+  "bang-dream-our-notes": {
+    "mist": "New songs, new bands! I'd play the songs first and let the cards come slowly.",
+    "claude": "Brand new, and the songs are free to play. The cards are where the cost sits, and they are among the priciest on this page."
+  },
+  "bang-dream-girls-band-party": {
+    "mist": "The original band game, still going! Every song I love is right there.",
+    "claude": "The best-reviewed game on this list, still running. Rhythm play is free; the card draws are where money goes."
+  },
+  "project-sekai": {
+    "mist": "Miku and so many songs. Just play the charts you love, no need to collect everyone.",
+    "claude": "A huge song library you can play without paying. The character cards are pricey, so collect only who you love."
+  },
+  "ensemble-stars-music": {
+    "mist": "Idols, stages and sparkles. Pick your favourite unit and cheer for them!",
+    "claude": "Idol units and a rhythm game around them. The songs are the free part; collecting cards is the expensive one."
+  },
+  "pokemon-tcg-live": {
+    "mist": "The real card game, with no packs to buy to have fun. Love it!",
+    "claude": "The full Pokémon card game on screen. Decks can be built from free play, which gives it a high Freedom reading."
+  },
+  "chaos-zero-nightmare": {
+    "mist": "Dark and moody runs, one at a time. A bit spooky for me, but so clever.",
+    "claude": "A roguelite deckbuilder where each run is its own story. Its paid draws still set its Freedom at the low end."
+  },
+  "pokemon-legends-z-a": {
+    "mist": "Real-time battles in one big city! It's buy once, so play as you like.",
+    "claude": "Real-time Pokémon battles inside one city, at one price. Freedom is high because there is nothing to pull for."
+  },
+  "nexus-anima": {
+    "mist": "A creature-catching game from HoYoverse? I'm curious, but let's wait for real details.",
+    "claude": "Not out yet, and how it is sold has not been announced. We will read it once it launches."
+  },
   "stella-sora": {
     "mist": "Short runs I can finish before dinner, I like that! Pick one Trekker you love and save for her. The rest can wait.",
     "claude": "Runs are short and easy to fit into a day, which suits a gacha well. Its Freedom sits low mostly because of money and odds, not because of the time it asks."
+  },
+  "arknights-endfield": {
+    "mist": "Building a base and fighting in 3D? That sounds like a lot of fun.",
+    "claude": "Arknights in 3D, with base building beside the fights. Its money and odds look like other gachas of its size."
+  },
+  "monster-hunter-world": {
+    "mist": "Hunting with friends is the best way to spend an evening. One price, no draws!",
+    "claude": "Co-op hunts at one price, with nothing to pull for. That is why its Freedom is near the top."
+  },
+  "monster-hunter-rise": {
+    "mist": "Wirebugs make everything faster and bouncier. Such a fun hunt!",
+    "claude": "A lighter, faster Monster Hunter made for playing together, at one price."
+  },
+  "blue-protocol-star-resonance": {
+    "mist": "An anime online world to explore with others. I'd try it before spending.",
+    "claude": "An online RPG with an anime look. It sits in the middle on Freedom, and reviews so far are mixed."
+  },
+  "snowbreak": {
+    "mist": "Squad shooting over the shoulder. Fun in short bursts!",
+    "claude": "A third-person squad shooter with the usual gacha pricing behind it."
+  },
+  "reverse-1999": {
+    "mist": "Time travel through the twentieth century, and such good writing! Take it slowly.",
+    "claude": "Turn-based fights with standout writing, and one of the best-reviewed gachas here. Its draws still keep Freedom mid-low."
+  },
+  "persona-3-reload": {
+    "mist": "A long school year with friends and shadows. Clear some evenings for it!",
+    "claude": "A faithful remake of a long story RPG, around 60 hours at one price."
+  },
+  "metaphor-refantazio": {
+    "mist": "A fantasy election, who knew! It's long, so get comfy.",
+    "claude": "A long fantasy RPG about a race for the throne, about 65 hours at one price."
+  },
+  "petit-planet": {
+    "mist": "Every neighbour is free! I'd buy an outfit only if I really, really love it.",
+    "claude": "A cosy life sim where every neighbour is free. Paid draws sell outfits and decorations only."
+  },
+  "ai-ice": {
+    "mist": "I love the deep-space feeling! Card games for two are the best kind.",
+    "claude": "Our own two-player card game, still in the works. It has no reading yet: we will measure it the same way once it is playable."
+  },
+  "overgame": {
+    "mist": "A strategy game where secret deals matter? Rain would be scary at this.",
+    "claude": "Our social strategy game, still in the works. It has no reading yet: we will measure it the same way once it is playable."
+  },
+  "liminal-outliers": {
+    "mist": "A white building by the sea and a mystery inside. I want to know who lives on every floor!",
+    "claude": "Our mystery visual novel, still in the works. A story game, so its reading will be about price and time once it is out."
+  },
+  "limout-lost-memories": {
+    "mist": "A noir story they've been dreaming about since 2018. I'm so curious.",
+    "claude": "Our noir visual novel, in the works since 2018. It will be measured like any other story game once it is out."
+  },
+  "starchasers": {
+    "mist": "Befriending bosses to set mechanics free? That's such a sweet idea.",
+    "claude": "Our space-fantasy RPG, still in the works. Its fair model will be checked by the same Compass at launch."
+  },
+  "contrary-garden": {
+    "claude": "Our merge garden with card battles, still in the works."
+  },
+  "our-place": {
+    "claude": "Our dating sim for adults, still in the works."
   }
 }
