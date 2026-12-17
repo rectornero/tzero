@@ -664,7 +664,7 @@
       const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s six, ranked. Tap ⏻ to play one yourself.');
       h.append(t, sub);
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
-      const ranked = (r, i) => { let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank', String(i + 1)); n.setAttribute('aria-label', 'Number ' + (i + 1)); b.prepend(n); return b };
+      const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank', String(i + 1)); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
       const backs = [];
       SHOW.forEach((r, i) => {
         const slot = el('div', 'gm-flip'), inner = el('div', 'gm-flip-in');
@@ -852,7 +852,10 @@
     const st = el('p', 'gm-stats'); if (r.maker) st.append(el('span', 'gm-maker', r.maker)); st.append(...(posts.length ? [el('span', '', plural(posts.length, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);
     // a shelf with its own picture (Nero, 3 Dec 2026: the journal's header is "The Videogame Journal" on a picture, not a pink box)
     if (r.cover) { head.classList.add('gm-covered'); head.style.setProperty('--cover', 'url("' + r.cover + '")'); if (r.blurb) info.append(el('p', 'gm-take big', r.blurb)) }
-    if (!G.shelves.includes(r.key)) { const box = el('div', 'gm-artbox'); box.append(art(r, true)); { const p = playBtn(r); if (p) box.append(p) } if (r.take) box.append(el('p', 'gm-take-cap', r.take)); head.append(box) }
+    if (!G.shelves.includes(r.key)) { const box = el('div', 'gm-artbox'); box.append(art(r, true)); { const p = playBtn(r); if (p) box.append(p) } if (r.take) box.append(el('p', 'gm-take-cap', r.take));
+      // a series shown as one (BanG Dream!, 17 Dec 2026): the sister game's room, one tap away
+      Object.entries(G.showAs || {}).forEach(([k, as]) => { const o = k === r.key ? as.also : as.also === r.key ? k : ''; const R = o && G.rooms[o]; if (R) { const p = el('p', 'gm-take-cap gm-also'); p.append('Also in the series: ', a('/games/' + R.key, '', R.name)); box.append(p) } });
+      head.append(box) }
     else if (r.take) info.append(el('p', 'gm-take big', r.take));
     head.append(info);
     wrap.append(crumbs, head);

@@ -780,5 +780,5 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-flip:nth-child(4) .gm-flip-in { transition-delay: .15s } .gm-flip:nth-child(5) .gm-flip-in { transition-delay: .2s } .gm-flip:nth-child(6) .gm-flip-in { transition-delay: .25s }
 @media (prefers-reduced-motion: reduce) { .gm-flip-in { transition: none } }
 .gm-show .gm-cardbox { position: relative; }
-.gm-rank { position: absolute; z-index: 3; top: .5rem; left: .5rem; min-width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 1rem/1 inherit; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
 .gm-back .gm-status { display: none; }
