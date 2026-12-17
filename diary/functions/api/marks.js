@@ -5,7 +5,7 @@
 // "make the ink be the limit"). The coral pencil never runs out. Words show to others once Nero lets them.
 import { json, listJ, putJ, getJ } from '../_lib.js';
 export const INK = 2000;   // plenty for now (Nero, 17 Dec 2026: one reader so far); lower it later if needed
-export const cost = (type, pen, text) => pen !== 'ink' ? 0 : type === 'words' ? text.length : type === 'star' ? 6 : 4;
+export const cost = (type, pen, text) => pen !== 'ink' ? 0 : type === 'words' ? text.length : 4;
 export const inkKey = uid => 'i/' + uid + '/' + new Date().toISOString().slice(0, 10);
 const PAGE = /^[\w\s:.,'’()◆!?"&+-]{1,90}$/;
 export async function onRequestGet({ env, data }) {
@@ -25,11 +25,11 @@ export async function onRequestPost({ request, env, data }) {
   const me = data.reader;
   if (!me.name) return json({ error: 'name first' }, 409);
   let b; try { b = await request.json() } catch (e) { return json({ error: 'bad' }, 400) }
-  const type = b && b.type, pen = b && b.pen === 'coral' ? 'coral' : 'ink';
-  if (!['heart', 'star', 'underline', 'words'].includes(type) || !PAGE.test(String(b.page || ''))) return json({ error: 'bad mark' }, 400);
+  const type = b && b.type, pen = b && ['coral', 'yellow'].includes(b.pen) ? b.pen : 'ink';
+  if (!['heart', 'star', 'underline', 'shade', 'words'].includes(type) || !PAGE.test(String(b.page || ''))) return json({ error: 'bad mark' }, 400);
   const num = v => Math.max(0, Math.min(100, Math.round(Number(v) * 10) / 10 || 0));
   let ref = null;
-  if (type === 'underline') {
+  if (type === 'underline' || type === 'shade') {
     const r = b.ref || {};
     if (!/^(p|g)\d{1,2}$/.test(r.el) || !(r.e > r.s) || r.s < 0 || r.e > 4000) return json({ error: 'bad ref' }, 400);
     ref = { el: r.el, s: r.s | 0, e: r.e | 0 };
@@ -39,7 +39,8 @@ export async function onRequestPost({ request, env, data }) {
     text = String(b.text || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
     if (!text || pen !== 'ink') return json({ error: 'bad words' }, 400);
   }
-  if (type === 'star' && pen !== 'ink') return json({ error: 'stars are the pen\'s' }, 400);
+  if ((type === 'star' || type === 'shade') && pen !== 'yellow') return json({ error: 'stars and highlights are the yellow pencil\'s' }, 400);
+  if (type === 'heart' && pen !== 'coral') return json({ error: 'hearts are the coral pencil\'s' }, 400);
   const c = cost(type, pen, text), ik = inkKey(me.uid);
   const used = ((await getJ(env.DB, 'mist-diary-readers', ik)) || { used: 0 }).used;
   if (used + c > INK) return json({ error: 'dry', inkLeft: INK - used }, 429);

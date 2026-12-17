@@ -106,7 +106,6 @@
     } else s.append(field(sel.list === 'playing' ? 'Game' : 'Our game', '', bind(p, 'name', el('input'))));
     s.append(field('Title', '', bind(p, 'title', el('input', { className: 'title' }))));
     s.append(field('Words', 'Leave an empty line to start a new paragraph.', bind(p, 'text', el('textarea'))));
-    s.append(field('My guesses', 'One per line, written as plain lines.', bind(p, 'ideas', el('textarea', { className: 'ideas' }), v => v.split('\n').map(t => t.trim()).filter(Boolean))));
     s.append(gluePanel(p));
     const pics = el('div', { className: 'pics' });
     PICS.filter(([k, , dir]) => !dir || (sel.list === 'making' ? dir === 'ours' : dir === 'games')).forEach(([k, name, dir]) => {
@@ -214,7 +213,7 @@
         acts.append(show);
       }
       acts.append(rm);
-      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' + (m.ok ? '' : ' (others see a squiggle)') : m.type === 'underline' ? 'Underline' : m.type === 'star' ? 'Star' : 'Heart';
+      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' + (m.ok ? '' : ' (others see a squiggle)') : m.type === 'underline' ? 'Underline' : m.type === 'shade' ? 'Shading' : m.type === 'star' ? 'Star' : m.type === 'spark' ? 'Spark' : 'Heart';
       box.append(el('div', { className: 'lrow' }, [el('b', { textContent: kind + ' · ' + m.pen + ' · ' + who }),
         el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), acts]));
     });
