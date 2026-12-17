@@ -56,7 +56,7 @@
 .gm-roomhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
 .gm-roomhead h1{font:800 clamp(36px,5.4vw,64px)/1 var(--display);letter-spacing:-.035em;margin:8px 0 4px;color:var(--ink)}
 .gm-info{display:flex;flex-direction:column;gap:8px}
-.gm-enter{align-self:flex-start;margin-top:6px}
+
 .gm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0 0}
 .gm-meter.big{flex-wrap:wrap;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:14px 16px;align-content:flex-start}
 .gm-meter.big .gm-bar{max-width:none;height:8px}
@@ -704,3 +704,95 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .pp-mrz{grid-column:1/-1;margin:8px 0 0!important;padding-top:8px;border-top:1px dashed rgba(19,34,75,.2);font:500 12px/1.5 var(--mono)!important;letter-spacing:.12em;color:#7782a8!important;overflow:hidden;white-space:nowrap}
 @container (max-width:460px){.cp-panel.big .pp-page{grid-template-columns:1fr}.pp-visa{min-height:170px}}
 .cp-panel.big .pp-page{flex:1 1 auto}
+/* The room's numbers strip (Nero, 17 Dec 2026: content first): a white card like the head, readable captions */
+.gm-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:#fff;color:#13224b;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px -24px rgba(10,14,40,.55)}
+.gm-strip .cp-three{flex:1 1 100%}
+.gm-strip .cp-obj small,.gm-strip .cp-k{color:#47648c;font-size:13px}
+.gm-strip .gm-mfoot,.gm-strip .gm-ytline{margin:0}
+.gm-strip .gm-ytline{flex:1 1 100%}
+.gm-more-vids>summary{display:inline-block;cursor:pointer;list-style:none;margin:12px 0;padding:10px 18px;border-radius:99px;background:#d7182a;color:#fff;font-weight:600}
+.gm-more-vids>summary::-webkit-details-marker{display:none}
+.gm-more-vids[open]>summary{display:none}
+/* Takes under the numbers (Nero, 17 Dec 2026): a face, a name, one line */
+.gm-takes{display:grid;gap:10px;margin:16px 0 0;background:#fff;color:#13224b;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -24px rgba(10,14,40,.55)}
+.gm-take-row{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;margin:0;padding:8px 0;border-top:1px solid #e6ebf3}
+.gm-take-row:first-child{border-top:0}
+.gm-take-row img{grid-row:1/3;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #13224b}
+.gm-take-row figcaption{display:flex;gap:8px;align-items:baseline}
+.gm-take-row figcaption b{font-size:16px}
+.gm-take-row figcaption small{font-size:13px;color:#bd6a40;font-weight:600}
+.gm-take-row blockquote{margin:2px 0 0;font-size:16px;line-height:1.45}
+.gm-strip .cp-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gm-strip .cp-obj{min-width:0;align-items:center;text-align:center}
+.gm-room .gm-takes{padding:14px 16px}
+.gm-strip .cp-low{display:none}
+/* Compact room head (Nero, 17 Dec 2026): picture first, small grey italic take under it */
+.gm-take-cap{margin:8px 2px 0;font-size:13px;font-style:italic;line-height:1.4;color:#6b7a94}
+.gm-roomhead .gm-stats .gm-maker{font:inherit;color:inherit;margin:0}
+.gm-roomhead .gm-info h1{margin:6px 0 2px}
+@media (max-width:640px){.gm-roomhead{gap:12px;padding:12px}.gm-roomhead h1{font-size:30px}}
+.gm-artbox{min-width:0}
+.gm-strip-foot{flex:1 1 100%;margin:2px 0 0;text-align:center;font-size:13px}
+.gm-strip-foot a{color:#6b7a94}
+.gm-yt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gm-yt-head h2{margin:0}
+.gm-sub-sm{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#d7182a;color:#fff;font-weight:600;text-decoration:none}
+/* Play: a power button on the picture's top right, to the game's official page or store (Nero, 17 Dec 2026) */
+.gm-cardbox,.gm-artbox{position:relative}
+.gm-cardbox>.gm-card{height:100%}
+.gm-play{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#d7182a;color:#fff;font-size:22px;line-height:1;text-decoration:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);border:2px solid #fff}
+.gm-play:hover,.gm-play:focus-visible{background:#a81020}
+/* Games page (Nero, 17 Dec 2026): six on show, New tags, Fun/Freedom/Price on the cards, the rest in All games */
+.gm-new{display:inline-block;padding:2px 9px;border-radius:99px;background:#d7182a;color:#fff;font:700 12px var(--mono,monospace);letter-spacing:.04em;text-transform:uppercase}
+.gm-scores{display:flex;gap:14px;margin:8px 0 0;flex-wrap:wrap}
+.gm-scores span{display:flex;flex-direction:column;line-height:1.1}
+.gm-scores small{font-size:12px;color:#6b7a94}
+.gm-scores b{font-size:18px;color:#13224b}
+.gm-archive{margin:28px 0 0;border-radius:18px;background:rgba(255,255,255,.9);color:#13224b;padding:4px 16px}
+.gm-archive>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:14px 0;font:700 20px var(--display,system-ui)}
+.gm-archive>summary::-webkit-details-marker{display:none}
+.gm-archive>summary small{font:600 14px var(--mono,monospace);color:#6b7a94}
+.gm-archive>summary::after{content:"＋";font-size:22px}
+.gm-archive[open]>summary::after{content:"－"}
+.gm-ajump{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;position:sticky;top:0;z-index:4}
+.gm-ajump a{flex:none;padding:8px 14px;border-radius:99px;background:#13224b;color:#fff;font-size:14px;text-decoration:none;white-space:nowrap}
+.gm-show .gm-take,.gm-show .pc-marks,.gm-show .gm-inside{display:none}
+@media (max-width:640px){
+  .gm-show .gm-grid,.gm-made .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .gm-show .gm-title,.gm-made .gm-title{font-size:17px}
+  .gm-show .gm-dev,.gm-made .gm-dev{font-size:12px}
+  .gm-made .gm-take{font-size:14px}
+  .gm-show .gm-scores{gap:10px}.gm-show .gm-scores b{font-size:16px}
+  .gm-show .gm-play{width:36px;height:36px;font-size:18px;top:6px;right:6px}
+}
+.gm-trying{background:#13224b}
+
+/* the six flip to the games Nero still plays sometimes (17 Dec 2026), ranked 1-6 */
+.gm-flipbtn { margin-top: .5rem; font: 600 .9rem/1 inherit; padding: .55rem .9rem; border-radius: 999px; border: 1px solid #13224b; background: #fff; color: #13224b; cursor: pointer; }
+.gm-flipbtn[aria-pressed="true"] { background: #13224b; color: #fff; }
+.gm-flip { perspective: 1400px; }
+.gm-flip-in { display: grid; height: 100%; transition: transform .6s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.gm-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-width: 0; }
+.gm-face > * { height: 100%; }
+.gm-back { transform: rotateY(180deg); }
+.gm-flipgrid.is-flipped .gm-flip-in { transform: rotateY(180deg); }
+.gm-flip:nth-child(2) .gm-flip-in { transition-delay: .05s } .gm-flip:nth-child(3) .gm-flip-in { transition-delay: .1s }
+.gm-flip:nth-child(4) .gm-flip-in { transition-delay: .15s } .gm-flip:nth-child(5) .gm-flip-in { transition-delay: .2s } .gm-flip:nth-child(6) .gm-flip-in { transition-delay: .25s }
+@media (prefers-reduced-motion: reduce) { .gm-flip-in { transition: none } }
+.gm-show .gm-cardbox { position: relative; }
+.gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
+.gm-back .gm-status { display: none; }
+
+/* phones: the six as a swipe row, the second six as another below; no flip (Nero, 17 Dec 2026) */
+.gm-swipe-hint, .gm-sometimes-h, .gm-sometimes-row { display: none; }
+@media (max-width:640px) {
+  .gm-show .gm-flipbtn, .gm-show .gm-back { display: none; }
+  .gm-show .gm-flip-in { transform: none !important; }
+  .gm-show .gm-grid.gm-flipgrid, .gm-show .gm-sometimes-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gm-show .gm-grid::-webkit-scrollbar { display: none; }
+  .gm-show .gm-flip, .gm-show .gm-sometimes-row > * { flex: 0 0 78%; scroll-snap-align: start; }
+  .gm-swipe-hint { display: block; margin: 2px 0 0; font-size: 13px; color: #6b7280; text-align: right; }
+  .gm-sometimes-h { display: block; margin: 22px 0 8px; font-size: 22px; }
+  .gm-show .gm-sometimes-row .gm-status { display: none; }
+}
+.gm-made .gm-rank{background:#fff;color:#13224b}

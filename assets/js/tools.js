@@ -187,7 +187,6 @@
     const c = [
       { kind: 'Tool', title: 'Surprise me: a random article', sub: 'from anywhere in the journal', go: () => load().then(rows => { const p = rows[Math.floor(Math.random() * rows.length)]; location.href = '/post/' + p.s }) },
       { kind: 'Tool', title: 'Open the atlas', sub: 'every game world, with your passport', go: () => { close(); const ch = document.getElementById('world-chip'); ch && ch.click() } },
-      { kind: 'Tool', title: 'Change the motion', sub: 'auto, light or still background', go: () => { close(); const m = document.getElementById('motion'); m && m.click() } },
     ];
     if (isPost) c.unshift(
       { kind: 'Tool', title: reading ? 'Stop reading aloud' : 'Read this article aloud', sub: 'the browser’s own voice · L', go: () => { close(); listen() } },

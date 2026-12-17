@@ -98,7 +98,7 @@
   // a card and its Compass chip, side by side in one box
   const withChip = (card, r) => { const c = chip(r); if (!c) return card; const box = el('div', 'cmp-box'); box.append(card, c); return box };
   const card = (r, big) => {
-    const a = el('a', 'pc' + (r.art && noVideo(r.art.src) ? '' : ' no-art')); a.href = '/games/' + r.key; a.dataset.say = 'world';
+    const a = el('a', 'pc' + (r.art && noVideo(r.art.src) ? '' : ' no-art')); a.href = (r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key); a.dataset.say = 'world';
     if (r.accent) a.style.setProperty('--acc', r.accent);
     const t = tab(r); if (t) { a.classList.add('gframe'); a.style.setProperty('--gc', GEN[r.genre].color); a.append(t) }
     // the picture is decoration (the link already names the game): no alt text, the credit stays in its title and in
@@ -115,7 +115,7 @@
   const videos = r => (r.yt && r.yt.videos && r.yt.videos.length) || 0;
   // "Also on the console": games we play that have no article or video yet, small, each with its picture
   const mini = r => {
-    const a = el('a', 'cr-item'); a.href = '/games/' + r.key; a.dataset.say = 'world';
+    const a = el('a', 'cr-item'); a.href = (r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key); a.dataset.say = 'world';
     const src = r.art && noVideo(r.art.src), credit = r.name + ' key art' + (r.art && r.art.credit ? ' · ' + r.art.credit : '');
     if (src) { const tw = twin(src, 240), i = img('cr-pic', tw || src, '', credit); if (tw) i.onerror = () => { i.onerror = () => i.replaceWith(slotBox('cr-pic', 'missing')); i.src = src }; if (r.art.pos) i.style.objectPosition = r.art.pos; a.append(i) }
     else a.append(slotBox('cr-pic', r.key));
@@ -153,7 +153,7 @@
       head.append(ht, all);
       const row = el('div', 'ss-row');
       pick.slice(0, 6).forEach(r => {
-        const a = el('a', 'ss-box'); a.href = '/games/' + r.key; a.dataset.say = 'world'; if (r.accent) a.style.setProperty('--acc', r.accent);
+        const a = el('a', 'ss-box'); a.href = (r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key); a.dataset.say = 'world'; if (r.accent) a.style.setProperty('--acc', r.accent);
         const credit = r.name + ' key art' + (r.art.credit ? ' · ' + r.art.credit : '');
         const i = img('ss-art', r.art.src, '', credit, '(max-width: 560px) 42vw, (max-width: 900px) 30vw, 170px'); if (r.art.pos) i.style.objectPosition = r.art.pos;
         const cap = el('span', 'ss-cap'); cap.append(el('b', '', r.name));

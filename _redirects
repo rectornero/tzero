@@ -16,6 +16,10 @@
 # DeadenD was renamed LimOut: Lost Memories (Nero, 12 Dec 2026)
 /posts/worlds/deadend    /posts/worlds/limout-lost-memories 301
 /games/deadend           /games/limout-lost-memories 301
+# Our games with a page of their own skip the room step (Nero, 17 Dec 2026)
+/games/starchasers       /starchasers      301
+/games/contrary-garden   /contrary-garden  301
+/games/our-place         /our-place        301
 /posts/worlds/*          /posts.html    200
 /studio                  /studio.html   200
 /artache                 /studio        301

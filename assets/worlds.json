@@ -1,5 +1,5 @@
 {
-  "_about": "The game worlds the journal travels to. An article picks one with a top-level \"world\": \"<key>\" field in its post data (empty = the TZERØ hub). Colours and scenes live in assets/css/worlds.css and assets/js/scene.js under the same key; names, codes and fonts live here. \"hidden\": true keeps a world off the menus (the editor greys it out). No character art anywhere: worlds are drawn with colour, type and scenery only.",
+  "_about": "The game worlds the journal travels to. An article picks one with a top-level \"world\": \"<key>\" field in its post data (empty = the TZERØ hub). Colours and scenes live in assets/css/worlds.css and assets/js/scene.js under the same key; names, codes and fonts live here. \"hidden\": true keeps a world off the menus (the editor greys it out). No character art anywhere: worlds are drawn with colour, type and scenery only. \"page\": true marks a game with its own page and no articles yet: it is listed in the atlas and departures, but links to it never play the travel pass and articles cannot pick it.",
   "tzero": {
     "name": "TZERØ",
     "code": "TZ0",
@@ -10,7 +10,7 @@
     "fonts": ""
   },
   "starchasers": {
-    "name": "Starchasers",
+    "name": "Contrary Quest: Starchasers",
     "code": "SC1",
     "genre": "space-fantasy RPG",
     "tagline": "A starship called Contrary, a route of small planets, a crew that's being redrawn.",
@@ -49,7 +49,7 @@
     "fonts": "family=Bebas+Neue&family=JetBrains+Mono:wght@400;600"
   },
   "ai-ice": {
-    "name": "AI-ICE",
+    "name": "Contrary Cards",
     "code": "ICE",
     "genre": "two-player card game",
     "tagline": "AIs dream to remember a lost mankind. Fights end with a handshake.",
@@ -57,6 +57,22 @@
     "dark": true,
     "home": "/posts/worlds/ai-ice",
     "fonts": "family=Unbounded:wght@400;700&family=Outfit:wght@300;500"
+  },
+  "contrary-garden": {
+    "name": "Contrary Garden",
+    "code": "CGD",
+    "genre": "merge garden and card battles",
+    "accent": "#9a5bd0",
+    "home": "/contrary-garden",
+    "page": true
+  },
+  "our-place": {
+    "name": "Contrary Quest: Our Place",
+    "code": "OPL",
+    "genre": "dating sim for adults (18+)",
+    "accent": "#c8604a",
+    "home": "/our-place",
+    "page": true
   },
   "archive": {
     "name": "The Archive",

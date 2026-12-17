@@ -86,7 +86,7 @@ header .wrap{flex-wrap:nowrap}
 }
 
 /* ---------- the atlas (opens from the chip) ---------- */
-.atlas{position:fixed;z-index:40;width:min(360px,calc(100vw - 16px));background:#fff;color:#13224b;border-radius:16px;padding:14px;box-shadow:0 30px 60px -24px rgba(10,14,40,.6);border:1px solid rgba(26,90,166,.15);animation:pop .25s cubic-bezier(.3,1.6,.5,1)}
+.atlas{position:fixed;z-index:40;width:min(360px,calc(100vw - 16px));background:#fff;color:#13224b;border-radius:16px;padding:14px;box-shadow:0 30px 60px -24px rgba(10,14,40,.6);border:1px solid rgba(26,90,166,.15);overflow-y:auto;overscroll-behavior:contain;animation:pop .25s cubic-bezier(.3,1.6,.5,1)}
 .atlas-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 6px 10px}
 .atlas-head b{font:800 20px "Geist",system-ui,sans-serif}
 .atlas-head span{font:12px "Geist Mono",monospace;color:#47648c}
