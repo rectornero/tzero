@@ -414,7 +414,7 @@ ok('a scheduled article is not in the cards yet', !(await call(site, 'GET', '/ap
   pr = await site(new Request('https://t.local/api/settings/crew/nero/picture', { method: 'POST', headers: { ...NERO, 'content-type': 'image/webp' }, body: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) }), d);
   ok('not-a-picture is refused', pr.status === 415);
   r = await call(site, 'PUT', '/api/settings/crew/nero', { pic, alt: '', pronouns: 'he/him', bio: 'New words' }, NERO);
-  ok('Nero saves his profile', r.status === 200 && r.body.profile.pic === pic && r.body.profile.name === 'Rain Atlas' && r.body.profile.role === 'Founder · writer');
+  ok('Nero saves his profile', r.status === 200 && r.body.profile.pic === pic && r.body.profile.name === 'Rain' && r.body.profile.role === 'Founder · writer');
   r = await call(site, 'PUT', '/api/settings/crew/mist', { bio: 'Small tales', pronouns: 'she/her', show: false }, NERO);
   ok('Nero can switch her off', r.status === 200 && r.body.profile.show === false);
   r = await call(site, 'PUT', '/api/settings/crew/claude', { bio: 'Claude keeps this' }, KEY);

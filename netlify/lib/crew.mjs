@@ -12,14 +12,14 @@
 // The crew, in the order cards appear. `card` is what the deployed /studio page already says (the starting point).
 export const CREW = {
   nero: {
-    label: 'Rain Atlas', edit: 'owner', show: true,
+    label: 'Rain', edit: 'owner', show: true,
     where: 'The crew on /studio, your /people page, your byline and the admin bar',
-    card: { name: 'Rain Atlas', pronouns: '', role: 'Founder · writer', bio: 'Brings the ideas, the characters and the final say. Writes most of this journal, usually at 2 AM.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
+    card: { name: 'Rain', pronouns: '', role: 'Founder · writer', bio: 'Brings the ideas, the characters and the final say. Writes most of this journal, usually at 2 AM.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
   },
   mist: {
-    label: 'Mist Atlas', edit: 'owner', show: true,
+    label: 'Mist', edit: 'owner', show: true,
     where: 'A crew card on /studio and her short note at the end of every article',
-    card: { name: 'Mist Atlas', pronouns: 'she/her', role: 'Gacha advisor', bio: 'A clever young character who leaves a note on every article: odds, pity, saving, when to skip. Portrait made with AI.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist Atlas, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
+    card: { name: 'Mist', pronouns: 'she/her', role: 'Gacha advisor', bio: 'A clever young character who leaves a note on every article: odds, pity, saving, when to skip. Portrait made with AI.', pic: '/assets/img/people/mist-400.webp', alt: 'Mist, drawn as a girl with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,

@@ -18,7 +18,7 @@
   };
   const done = () => root.removeAttribute('aria-busy');
   // Nero's profile when he hasn't written a bio yet (approved wording, 7 Dec 2026): why the channel exists, and where to follow
-  const WHY = 'Rain Atlas makes videos about collection games you can enjoy without being owned by the collection.';
+  const WHY = 'Rain makes videos about collection games you can enjoy without being owned by the collection.';
   const NERO_LINKS = [{ label: 'Subscribe on YouTube', url: 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1' }, { label: 'Ko-fi', url: 'https://ko-fi.com/neroatlas' }];
   const withFallback = p => {
     if (!p || (p.slug !== 'nero' && p.role !== 'Founder') || (p.bio || '').trim()) return p;
@@ -33,7 +33,7 @@
   Promise.all([fetch('/api/people').then(r => r.ok ? r.json() : { people: [] }).catch(() => ({ people: [] })), Promise.resolve(window.TZSITE).catch(() => null)]).then(async ([{ people }, site]) => {
     const list = people || [];
     // Nero shows up even before his first sign-in to the editor creates his profile
-    if (!list.some(x => x.role === 'Founder')) list.unshift({ slug: 'nero', name: 'Rain Atlas', role: 'Founder', avatar: NERO_PIC, bio: '', links: [] });
+    if (!list.some(x => x.role === 'Founder')) list.unshift({ slug: 'nero', name: 'Rain', role: 'Founder', avatar: NERO_PIC, bio: '', links: [] });
     const all = list.map(withFallback).concat(CLAUDE_PROFILE).map(p => { const c = crewPic(site && site.crew, p); return c ? { ...p, avatar: c } : p });
     if (!slug) {
       document.title = 'People · TZERØ';

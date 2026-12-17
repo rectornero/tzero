@@ -341,7 +341,7 @@
     if (!r.yt || !((r.yt.videos && r.yt.videos.length) || r.yt.list)) return null;
     const p = el('p', 'gm-ytline');
     const sub = blank(a(SUB, 'gm-sub', 'Subscribe on YouTube')); sub.append(el('span', 'sr-only', ' (opens in a new tab)'));
-    p.append(a('#channel', '', 'Rain Atlas plays ' + r.name + ' on YouTube →'), ' ', sub);
+    p.append(a('#channel', '', 'Rain plays ' + r.name + ' on YouTube →'), ' ', sub);
     return p;
   }
   function launchChecks(box) {
