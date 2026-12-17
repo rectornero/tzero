@@ -162,23 +162,23 @@
   },
   "ai-ice": {
     "mist": "I love the deep-space feeling! Card games for two are the best kind.",
-    "claude": "Our own two-player card game, still in the works. It has no reading yet: we will measure it the same way once it is playable."
+    "claude": "Our own two-player card game of deep-space nostalgia, still in the works."
   },
   "overgame": {
     "mist": "A strategy game where secret deals matter? Rain would be scary at this.",
-    "claude": "Our social strategy game, still in the works. It has no reading yet: we will measure it the same way once it is playable."
+    "claude": "Our social strategy game, still in the works: your Zone is public, your deals are not."
   },
   "liminal-outliers": {
     "mist": "A white building by the sea and a mystery inside. I want to know who lives on every floor!",
-    "claude": "Our mystery visual novel, still in the works. A story game, so its reading will be about price and time once it is out."
+    "claude": "Our mystery visual novel, still in the works: a white block of flats by the sea."
   },
   "limout-lost-memories": {
     "mist": "A noir story they've been dreaming about since 2018. I'm so curious.",
-    "claude": "Our noir visual novel, in the works since 2018. It will be measured like any other story game once it is out."
+    "claude": "Our noir visual novel, in the works since 2018."
   },
   "starchasers": {
     "mist": "Befriending bosses to set mechanics free? That's such a sweet idea.",
-    "claude": "Our space-fantasy RPG, still in the works. Its fair model will be checked by the same Compass at launch."
+    "claude": "Our space-fantasy RPG, still in the works: befriend a boss and a gacha mechanic goes free for everyone."
   },
   "contrary-garden": {
     "claude": "Our merge garden with card battles, still in the works."

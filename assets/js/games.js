@@ -350,7 +350,7 @@
   const takesReady = fetch('/assets/takes.json').then(x => x.ok ? x.json() : {}).catch(() => ({})).then(j => { TAKES = j });
   const DIMW = { money: 'money', clarity: 'clear odds', time: 'your time', permanence: 'what you keep', protection: 'player protection' };
   function rainLine(cg, r) {
-    if (!cg || !(cg.price || cg.index != null)) return r && r.ours ? 'No numbers yet. I measure it the day it is playable, by the same rules as every other game.' : '';
+    if (!cg || !(cg.price || cg.index != null) || (r && r.ours)) return '';
     const out = [], pr = cg.price;
     if (pr && pr.fig === '€?') out.push('No fixed price yet: ' + (pr.unit || 'not announced') + '.');
     else if (cg.audience && cg.audience.hours && pr && pr.fig) out.push(pr.fig + ' once, about ' + cg.audience.hours + ' hours of play.');
@@ -813,7 +813,7 @@
         q.append(el('p', 'gm-mfoot', '')); q.lastChild.append(a('/atlas#' + stop.key, '', 'The whole Atlas →'));
         col.append(q); side.append(col);
       }
-      side.append(scoreStrip(r, C.games[r.key]));
+      if (!r.ours) side.append(scoreStrip(r, C.games[r.key])); // our own games: no scoring for now (Nero, 17 Dec 2026)
       wrap.append(side);
       const tk = takes(r, C.games[r.key], ng); if (tk) wrap.append(tk);
     }
