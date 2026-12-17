@@ -51,33 +51,42 @@
   }
 
 
-  // The six (Nero, 17 Dec 2026, the Games page's "party of six"): one article per kind, the newest of each, numbered 1-6,
-  // then the full list runs on below, open: the six feel complete and the rest is there to read
-  const KINDS = [['anime', 'Anime'], ['essay', 'Essay'], ['patch', 'Banners & patches'], ['devlog', 'Devlog'], ['review', 'Review'], ['guide', 'Guide']];
+  // Nero's twelve (17 Dec 2026, ranked by him on a call, like the Games page): six on the front, numbered 1-6; on computers
+  // one button flips them to 7-12, on phones the second six are their own swipe row. The full list runs on below, open.
+  const TOP = ['mawaru-penguindrum-review', 'quitting-gacha', 'how-striving-for-beauty-led-me-astray', 'madoka-walpurgisnacht-rising-worst-film-best-ending',
+    '10-reasons-why-zzz-is-now-my-favorite-gacha', 'from-zerø'];
+  const MORE = ['the-endless-endgame-paradox', 'consulting-firms-identity-persona-5', 'suzume-closes-every-door',
+    'pokemon-champions-didnt-kill-the-gamble-it-killed-the-wait', 'starchasers-studio-notes-the-art-wave', 'petit-planet-banners-what-an-outfit-costs'];
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   function six() {
-    const sec = document.createElement('section'); sec.className = 'art-six'; sec.setAttribute('aria-labelledby', 'six-h');
-    const h = document.createElement('h2'); h.id = 'six-h'; h.textContent = 'Six to read';
-    const sub = document.createElement('p'); sub.textContent = 'The newest of each kind of article, numbered 1 to 6.';
-    const g = document.createElement('div'); g.className = 'grid art-six-grid';
-    sec.append(h, sub, g);
-    const head = document.querySelector('.shelf-head'); head.after(sec);
-    const list = document.createElement('h2'); list.className = 'art-all-h'; list.textContent = 'All articles'; sec.after(list);
-    Promise.all([WIX.allPosts(), fetch('/assets/games.json').then(r => r.json())]).then(([all, G]) => {
-      const kind = {}, anime = new Set(((G.rooms.anime || {}).posts || []).map(p => p.s));
-      Object.values(G.rooms).forEach(r => { if (!G.shelves.includes(r.key)) (r.posts || []).forEach(p => { kind[p.s] = kind[p.s] || p.k }) });
-      const DEV = Object.keys(WIX.CATEGORIES).find(id => WIX.CATEGORIES[id].key === 'devlog');
-      const of = p => (p.categoryIds || []).includes(DEV) ? 'devlog' : anime.has(p.slug) ? 'anime' : kind[p.slug] || '';
-      const picks = KINDS.map(([k, label]) => { const p = all.find(x => of(x) === k); return p && [p, label] }).filter(Boolean)
-        .sort((a, b) => String(b[0].firstPublishedDate || '').localeCompare(String(a[0].firstPublishedDate || '')));
-      picks.forEach(([p, label], i) => {
-        const c = WIX.card(p), box = document.createElement('div'); box.className = 'art-six-card';
-        const tags = document.createElement('div'); tags.className = 'art-six-tags';
-        const n = document.createElement('span'); n.className = 'gm-rank'; n.textContent = i + 1; n.setAttribute('aria-label', 'Number ' + (i + 1));
-        const t = document.createElement('span'); t.className = 'art-kind'; t.textContent = label;
-        tags.append(n, t); box.append(tags, c); g.append(box);
-      });
-      window.TZ && TZ.bindTilt(g);
-      if (!picks.length) { sec.remove(); list.remove() }
+    const sec = mk('section', 'art-six'); sec.setAttribute('aria-labelledby', 'six-h');
+    const head = mk('div', 'art-six-head'), h = mk('h2', '', 'Nero\'s six'); h.id = 'six-h';
+    const sub = mk('p', '', 'His favourite articles, ranked.');
+    head.append(h, sub);
+    const g = mk('div', 'grid art-six-grid'), row = mk('div', 'grid art-six-grid art-more-row');
+    const moreH = mk('h3', 'art-more-h', 'And six more, 7 to 12');
+    sec.append(head, g, moreH, row);
+    document.querySelector('.shelf-head').after(sec);
+    const list = mk('h2', 'art-all-h', 'All articles'); sec.after(list);
+    WIX.allPosts().then(all => {
+      const by = Object.fromEntries(all.map(p => [p.slug, p]));
+      const ranked = (p, n) => { const box = mk('div', 'art-six-card'), tags = mk('div', 'art-six-tags'), r = mk('span', 'art-rank', String(n));
+        r.setAttribute('aria-label', 'Number ' + n); tags.append(r); box.append(tags, WIX.card(p)); return box };
+      const fronts = TOP.map(s => by[s]), backs = MORE.map(s => by[s]);
+      const pairs = [];
+      fronts.forEach((p, i) => { if (!p) return;
+        const slot = mk('div', 'art-flip'), inner = mk('div', 'art-flip-in'), f = mk('div', 'art-face art-front'); f.append(ranked(p, i + 1)); inner.append(f);
+        if (backs[i]) { const b = mk('div', 'art-face art-back'); b.append(ranked(backs[i], i + 7)); b.inert = true; inner.append(b); pairs.push([f, b]) }
+        slot.append(inner); g.append(slot) });
+      backs.forEach((p, i) => p && row.append(ranked(p, i + 7)));
+      if (pairs.length) {
+        const btn = mk('button', 'art-flipbtn', '↻ Show 7 to 12'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => { const on = !g.classList.contains('is-flipped'); g.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
+          btn.textContent = on ? '↻ Back to 1 to 6' : '↻ Show 7 to 12'; pairs.forEach(([f, b]) => { f.inert = on; b.inert = !on }) });
+        head.append(btn);
+      }
+      window.TZ && TZ.bindTilt(sec);
+      if (!g.children.length) { sec.remove(); list.remove() }
     }).catch(() => { sec.remove(); list.remove() });
   }
 
