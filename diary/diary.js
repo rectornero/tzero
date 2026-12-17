@@ -29,7 +29,7 @@
   const ideas = (page, list) => {
     list = (list || []).filter(Boolean); if (!list.length) return;
     page.appendChild(el('p', 'ideas-k', 'My guesses'));
-    const ul = page.appendChild(el('ul', 'guesses'));
+    const ul = page.appendChild(el('ul', 'my-guesses'));
     list.forEach(t => { const li = ul.appendChild(el('li')); li.appendChild(el('span', '', t)); });
   };
   const photo = (page, key) => {
@@ -174,25 +174,32 @@
   // ---- ink on the shared diary (Nero, 16 Dec 2026). Two pencils rest under the page, graphite and coral.
   // Touch a spot: the pencil comes close. Touch it again: a heart. Touch a phrase: the pencil comes to it; again: it
   // underlines it. Ink stays, and every mark carries the reader's name (written on the inside cover once).
-  const PENS = { graphite: '#6d6a8f', coral: '#f0706a' };
-  let pen = 'graphite', me = null, armed = null, inkOn = false;
+  // two tools, each with its own mark (Nero, 17 Dec 2026): the ink pen draws stars, the coral pencil draws hearts
+  const PENS = { ink: '#3f3d66', coral: '#f0706a', graphite: '#6d6a8f' };
+  let inkLeft = 2000, INK = 2000;   // the pen's ink for today (the server keeps the real count)
+  let pen = 'coral', me = null, armed = null, inkOn = false;
   const keyOf = p => p.dataset.day || p.getAttribute('aria-label');
   const pencils = bookEl.appendChild(el('div', 'pencils'));
-  const pencilSvg = c => `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="22" y="3" width="80" height="14" rx="5" fill="${c === 'coral' ? '#f7a29d' : '#fdd891'}"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fff" opacity=".35"/><rect class="tape" x="44" y="2.5" width="30" height="15" rx="2" fill="#f4ecd9"/><rect x="96" y="3" width="16" height="14" rx="6" fill="${c === 'coral' ? '#f0706a' : '#f3b4ae'}"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 C4 9 6 8.6 8 8.2 L8 11.8 C6 11.4 4 11 2 10 Z" fill="${PENS[c]}"/></svg>`;
+  const pencilSvg = c => c === 'ink'
+    ? `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="24" y="4" width="70" height="12" rx="6" fill="#5b5a86"/><rect x="40" y="7" width="38" height="6" rx="3" fill="#ecebf6" opacity=".9"/><rect x="40" y="7" width="${(38 * Math.max(0, inkLeft) / INK).toFixed(1)}" height="6" rx="3" fill="${PENS.ink}"/><rect x="24" y="4" width="70" height="3.5" rx="1.8" fill="#fff" opacity=".22"/><rect x="88" y="3" width="26" height="14" rx="7" fill="#4c4b6d"/><rect x="92" y="1.5" width="20" height="3" rx="1.5" fill="#d9d6e8"/><rect x="20" y="4.5" width="6" height="11" rx="2" fill="#d9d6e8"/><path d="M20 5.5 C12 7.5 6 9 2 10 C6 11 12 12.5 20 14.5 Z" fill="#cfcbe0"/><path d="M2 10 C5 9.4 8 9.2 10 9.2 L10 10.8 C8 10.8 5 10.6 2 10 Z" fill="${PENS.ink}"/></svg>`
+    : `<svg viewBox="0 0 120 20" aria-hidden="true"><rect x="22" y="3" width="80" height="14" rx="5" fill="${c === 'coral' ? '#f7a29d' : '#fdd891'}"/><rect x="22" y="3" width="80" height="4" rx="2" fill="#fff" opacity=".35"/><rect class="tape" x="44" y="2.5" width="30" height="15" rx="2" fill="#f4ecd9"/><rect x="96" y="3" width="16" height="14" rx="6" fill="${c === 'coral' ? '#f0706a' : '#f3b4ae'}"/><rect x="90" y="3" width="8" height="14" fill="#c8c6da"/><path d="M22 3 C12 6 6 9 2 10 C6 11 12 14 22 17 Z" fill="#f6e3c7"/><path d="M2 10 C4 9 6 8.6 8 8.2 L8 11.8 C6 11.4 4 11 2 10 Z" fill="${PENS[c]}"/></svg>`;
   const penEls = {};
-  ['graphite', 'coral'].forEach(c => {
+  ['ink', 'coral'].forEach(c => {
     const b = pencils.appendChild(el('button', 'pen pen-' + c)); b.type = 'button'; b.innerHTML = pencilSvg(c);
-    b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil' : 'Graphite pencil'); b.setAttribute('aria-pressed', String(c === pen));
+    b.setAttribute('aria-label', c === 'coral' ? 'Coral pencil: hearts' : 'Ink pen: stars'); b.setAttribute('aria-pressed', String(c === pen));
     b.addEventListener('click', e => { e.stopPropagation(); pen = c; Object.entries(penEls).forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === c))); disarm(); });
     penEls[c] = b;
   });
+  // the pen's little window shows how much ink is left
+  const refreshPen = (left = inkLeft) => { const keep = inkLeft; inkLeft = left; penEls.ink.innerHTML = pencilSvg('ink'); if (pen === 'ink' && hand.classList.contains('on')) hand.innerHTML = pencilSvg('ink'); inkLeft = keep; };
+  const dry = () => { const b = penEls.ink; b.classList.remove('dry'); void b.offsetWidth; b.classList.add('dry'); };
   const hand = bookEl.appendChild(el('div', 'hand')); hand.setAttribute('aria-hidden', 'true');
   const handAt = (x, y) => { const br = bookEl.getBoundingClientRect(); hand.innerHTML = pencilSvg(pen); hand.style.transform = `translate(${x - br.left}px, ${y - br.top}px) rotate(-40deg)`; hand.classList.add('on'); penEls[pen].classList.add('lifted'); };
   function disarm() { armed = null; hand.classList.remove('on'); Object.values(penEls).forEach(x => x.classList.remove('lifted')); }
 
   // the words a phrase can be: paragraphs and guesses, addressed as p<i> / g<i> on their page
   const units = page => [...page.querySelectorAll(':scope > p:not(.date):not(.ideas-k):not(.sec-k)')].map((e, i) => ['p' + i, e])
-    .concat([...page.querySelectorAll('.guesses li > span')].map((e, i) => ['g' + i, e]));
+    .concat([...page.querySelectorAll('.my-guesses li > span')].map((e, i) => ['g' + i, e]));
   const texts = elm => { const w = document.createTreeWalker(elm, NodeFilter.SHOW_TEXT); const out = []; let n, at = 0; while ((n = w.nextNode())) { if (n.parentElement.closest('svg')) continue; out.push([n, at]); at += n.length; } return out; };
   function rangeOf(elm, s, e) {
     const ts = texts(elm), r = document.createRange(); let sOk = false;
@@ -220,7 +227,7 @@
   const squiggle = () => { const s = el('span', 'who-wait'); s.setAttribute('aria-label', 'a name, soon'); s.innerHTML = '<svg viewBox="0 0 60 12" aria-hidden="true"><path d="M2 7 C6 2 9 11 13 6 S20 2 24 7 S31 11 35 6 S42 2 46 7 S53 10 58 5"/></svg>'; return s; };
   const label = m => { const n = m.name ? el('span', 'who', m.name) : squiggle(); return n; };
   function drawHeart(page, m, animate) {
-    const w = el('div', 'mark mark-heart pen-' + m.pen); w.style.left = m.x + '%'; w.style.top = m.y + '%';
+    const w = el('div', 'mark mark-' + (m.type === 'star' ? 'star' : 'heart') + ' pen-' + m.pen); w.style.left = m.x + '%'; w.style.top = m.y + '%';
     w.style.setProperty('--r', ((Scribble.hash(m.id || 'x') % 17) - 8) + 'deg');
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'line');
     w.appendChild(s); w.appendChild(label(m));
@@ -243,7 +250,15 @@
     if (animate) g.classList.add('drawing');
     layerOf(page).appendChild(g);
   }
-  const drawMark = (page, m, animate) => m.type === 'underline' ? drawUnderline(page, m, animate) : drawHeart(page, m, animate);
+  function drawWords(page, m, animate) {
+    const w = el('div', 'mark mark-words pen-' + m.pen); w.style.left = m.x + '%'; w.style.top = m.y + '%';
+    w.style.setProperty('--r', ((Scribble.hash(m.id || 'x') % 7) - 3) + 'deg');
+    if (m.text) w.appendChild(el('span', 'words', m.text));
+    else { const q = squiggle(); q.style.width = Math.min(260, 14 + m.len * 7) + 'px'; q.setAttribute('aria-label', 'words, soon'); w.appendChild(q); }
+    w.appendChild(label(m)); if (animate) w.classList.add('drawing');
+    layerOf(page).appendChild(w);
+  }
+  const drawMark = (page, m, animate) => m.type === 'words' ? drawWords(page, m, animate) : m.type === 'underline' ? drawUnderline(page, m, animate) : drawHeart(page, m, animate);
   let allMarks = [];
   addEventListener('resize', () => { document.querySelectorAll('.uline').forEach(u => u.remove()); allMarks.filter(m => m.type === 'underline').forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawUnderline(p, m); }); });
 
@@ -274,6 +289,7 @@
     const r = await fetch('/api/me').catch(() => null);
     if (!r || !r.ok) { pencils.hidden = true; drawInside([]); return; }
     me = await r.json();
+    if (typeof me.inkLeft === 'number') { inkLeft = me.inkLeft; INK = me.ink || INK; refreshPen(); }
     if (me.view) { pencils.hidden = true; inkOn = false; }   // Mist's own look: no pencils
     else inkOn = true;
     const mr = await fetch('/api/marks').catch(() => null);
@@ -344,9 +360,11 @@
     let first = false;
     if (!me.named) { if (!(await nameOnTag(page, m))) return disarm(); first = true; }
     const r = await fetch('/api/marks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...m, page: keyOf(page) }) }).catch(() => null);
-    disarm();
+    setTimeout(disarm, 700);
+    if (r && r.status === 429) { const j = await r.json().catch(() => ({})); if (typeof j.inkLeft === 'number') { inkLeft = j.inkLeft; refreshPen(); } dry(); return; }
     if (!r || !r.ok) return;
     const saved = await r.json(); allMarks.push(saved); drawMark(page, saved, animate);
+    if (typeof saved.inkLeft === 'number') { inkLeft = saved.inkLeft; refreshPen(); }
     if (first) visitInside();
   }
 
@@ -354,19 +372,55 @@
     const page = e.target.closest('.page');
     if (!inkOn || !page || page !== pages[cur] || page.classList.contains('cover') || page === inside || holder.dataset.dragged) return;
     if (zoomed || e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid')) return;
-    const unit = units(page).find(([, u]) => u.contains(e.target));
     const pr = page.getBoundingClientRect();
+    if (held) { held = false; return; }
+    if (pen === 'ink' && inkLeft < 6) { dry(); return; }
+    // one tap: a phrase gets underlined; anywhere else gets the tool's mark (pen: star, coral pencil: heart)
+    const unit = units(page).find(([, u]) => u.contains(e.target));
     if (unit) {
       const sen = sentenceAt(unit[1], e.clientX, e.clientY); if (!sen) return;
-      const want = { type: 'underline', ref: { el: unit[0], ...sen }, pen };
-      if (armed && armed.type === 'underline' && armed.ref.el === want.ref.el && armed.ref.s === sen.s) { ink(page, { ...armed, x: 0, y: 0 }); return; }
       const rr = rangeOf(unit[1], sen.s, sen.e), rc = rr && [...rr.getClientRects()].pop();
-      armed = want; handAt(rc ? rc.right : e.clientX, rc ? rc.bottom : e.clientY); return;
+      handAt(rc ? rc.right : e.clientX, rc ? rc.bottom : e.clientY);
+      ink(page, { type: 'underline', ref: { el: unit[0], ...sen }, pen, x: 0, y: 0 }); return;
     }
     const x = ((e.clientX - pr.left) / pr.width) * 100, y = ((e.clientY - pr.top) / pr.height) * 100;
-    if (armed && armed.type === 'heart' && Math.hypot((armed.x - x) * pr.width / 100, (armed.y - y) * pr.height / 100) < 36) { ink(page, armed); return; }
-    armed = { type: 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen }; handAt(e.clientX, e.clientY);
+    handAt(e.clientX, e.clientY);
+    ink(page, { type: pen === 'ink' ? 'star' : 'heart', x: +x.toFixed(1), y: +y.toFixed(1), pen });
   });
+  // the pen can also write: hold it down on the page, then write a few words there (each letter uses ink)
+  let held = false, holdT = null, holdAt = null;
+  holder.addEventListener('pointerdown', e => {
+    held = false; clearTimeout(holdT);
+    const page = e.target.closest('.page');
+    if (pen !== 'ink' || !inkOn || zoomed || !page || page !== pages[cur] || page.classList.contains('cover') || page === inside) return;
+    if (e.target.closest('button,a,input,form,dialog,.flap,.photo,.polaroid,.mark')) return;
+    holdAt = [e.clientX, e.clientY];
+    holdT = setTimeout(() => { held = true; writeAt(page, holdAt[0], holdAt[1]); }, 480);
+  });
+  holder.addEventListener('pointermove', e => { if (holdAt && Math.hypot(e.clientX - holdAt[0], e.clientY - holdAt[1]) > 8) clearTimeout(holdT); });
+  holder.addEventListener('pointerup', () => clearTimeout(holdT));
+  holder.addEventListener('contextmenu', e => { if (pen === 'ink' && e.target.closest('.page')) e.preventDefault(); });
+  async function writeAt(page, cx, cy) {
+    if (inkLeft < 1) return dry();
+    const pr = page.getBoundingClientRect(), x = +(((cx - pr.left) / pr.width) * 100).toFixed(1), y = +(((cy - pr.top) / pr.height) * 100).toFixed(1);
+    handAt(cx, cy);
+    if (!me.named) { if (!(await nameOnTag(page, { type: 'words', x, y }))) return disarm(); }
+    const box = layerOf(page).appendChild(el('form', 'mark mark-words writing pen-ink')); box.style.left = x + '%'; box.style.top = y + '%';
+    const inp = box.appendChild(el('input')); inp.maxLength = Math.min(120, inkLeft); inp.setAttribute('aria-label', 'Write with the pen'); inp.autocomplete = 'off';
+    inp.focus({ preventScroll: true });
+    const follow = () => { const r = inp.getBoundingClientRect(), w = Math.min(r.width - 8, inp.value.length * 9.5); handAt(r.left + 6 + w, r.bottom - 6); refreshPen(inkLeft - inp.value.length); };
+    inp.addEventListener('input', follow); follow();
+    let fin = false;
+    const done = async keep => {
+      if (fin) return; fin = true;
+      const v = inp.value.trim(); box.remove(); refreshPen();
+      if (!keep || !v) return disarm();
+      await ink(page, { type: 'words', text: v, x, y, pen: 'ink' });
+    };
+    box.addEventListener('submit', ev => { ev.preventDefault(); done(true); });
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') done(false); });
+    inp.addEventListener('blur', () => setTimeout(() => done(true), 120));
+  }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') disarm(); });
   const _show = show; show = (i, u) => { disarm(); _show(i, u); };
   inkUp();

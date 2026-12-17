@@ -384,3 +384,25 @@ body.closer .book{cursor:grab}
 body.closer .polaroid{cursor:zoom-out}
 @media (prefers-reduced-motion:reduce){.book{transition:none}}
 body.panning .book{transition:none}
+
+/* Mist's guesses: plain neat lines, a small dash in front */
+.book .my-guesses{list-style:none;margin:0 0 var(--lh);padding:0}
+.book .my-guesses li{position:relative;padding-left:22px;line-height:var(--lh);font-size:20px}
+.book .my-guesses li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:1.6px;border-radius:2px;background:#8b88ad}
+/* the ink pen: stars with an ink outline and a butter fill; its underlines and words in ink */
+.mark-star.pen-ink .scr-line{stroke:#3f3d66!important}
+.pen-ink .useg path{stroke:#3f3d66}
+
+/* words written with the pen, anywhere */
+.mark-words{position:absolute;z-index:7;transform:translate(-4px,-22px) rotate(var(--r,0deg));white-space:nowrap;pointer-events:none;display:flex;align-items:baseline;gap:8px}
+.mark-words .words{font:500 23px/1.1 "Caveat",cursive;color:#3f3d66}
+.mark-words .who-wait{display:inline-block;height:12px}
+.mark-words.drawing .words{animation:wordsin .6s ease-out both}
+@keyframes wordsin{from{clip-path:inset(-6px 100% -6px 0)}to{clip-path:inset(-6px 0 -6px 0)}}
+.mark-words.writing{pointer-events:auto}
+.mark-words.writing input{width:min(16em,60vw);border:0;background:transparent;outline:none;padding:0;font:500 23px/1.1 "Caveat",cursive;color:#3f3d66;caret-color:#3f3d66}
+.pen.dry{animation:pendry .5s ease-in-out}
+@keyframes pendry{20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.mark-words.drawing .words,.pen.dry{animation:none}}
+.mark-words .who,.mark-words .who-wait{position:static!important;transform:none!important;margin:0}
+.mark-words .who-wait svg{width:100%;height:12px}
