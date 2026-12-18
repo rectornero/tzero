@@ -276,9 +276,23 @@ for (const room of Object.values(rooms)) {
   if (relOf[room.key] && relOf[room.key].length) meta.rel = relOf[room.key];
   if (channelOf[room.key]) meta.yt = channelOf[room.key];
   if (LABELS[room.key]) meta.label = LABELS[room.key];
+  // Nero, 18 Dec 2026: another studio's game with no article and no video of ours leaves every public list ("just cut
+  // the link"; "remove them from public lists"). It waits in tools/games/off-list.json, an internal note, until we write
+  // or film something on it. Articles that only mention it ("Also in the journal") count as articles.
+  const ownVideo = !!(meta.yt && (meta.yt.list || (meta.yt.videos && meta.yt.videos.length)));
+  if (!room.ours && !SHELVES.includes(room) && !posts.length && !ownVideo && !(meta.rel && meta.rel.length)) meta.bare = true;
   out.rooms[room.key] = { ...meta, draft: !room.ours && !SHELVES.includes(room), count: posts.length,
     years: years.length ? [Math.min(...years), Math.max(...years)] : null, posts };
 }
+// a series card whose own room is bare leads to its partner room when that one has something (BanG Dream!)
+for (const [k, as] of Object.entries(SHOW_AS)) { const r = out.rooms[k], o = out.rooms[as.also]; if (r && r.bare && o && !o.bare) { delete r.bare; r.home = '/games/' + o.key } }
+// a series card whose own room is bare leads to its partner room when that one has something (BanG Dream!)
+for (const [k, as] of Object.entries(SHOW_AS)) { const r = out.rooms[k], o = out.rooms[as.also]; if (r && r.bare && o && !o.bare) { delete r.bare; r.home = '/games/' + o.key } }
+const offList = {};
+for (const [k, r] of Object.entries(out.rooms)) if (r.bare) { delete r.bare; offList[k] = r; delete out.rooms[k] }
+for (const key of ['showcase', 'sometimes', 'fresh']) out[key] = out[key].filter(k => out.rooms[k]);
+if (out.trying && !out.rooms[out.trying]) out.trying = null;
+fs.writeFileSync(path.join(ROOT, 'tools/games/off-list.json'), JSON.stringify({ _about: 'Games taken off the public lists (Nero, 18 Dec 2026): no article or video of ours yet. Built by tools/build-games.mjs; they come back by themselves once one exists.', rooms: offList }, null, 1));
 fs.writeFileSync(path.join(ROOT, 'assets/games.json'), JSON.stringify(out));
 // Which game an article is about, for the article page (Nero, 3 Dec: game articles wear their game, not the Archive).
 // Only rooms of other studios' games: our own games have their worlds, shelves (Across games, Anime, the journal) keep the Archive.
