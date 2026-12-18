@@ -10,7 +10,7 @@
    "art": {
     "src": "/assets/img/games/press/007-first-light.webp",
     "credit": "© IO Interactive · 007 and related James Bond trademarks © Danjaq / MGM · Steam store key art",
-    "href": "https://store.steampowered.com/app/3768760/",
+    "href": "https://store.epicgames.com/p/007-first-light-182cea",
     "pos": "74% 40%"
    },
    "maker": "IO Interactive",
@@ -31,7 +31,7 @@
    "art": {
     "src": "/assets/img/games/press/omori.webp",
     "credit": "© OMOCAT · Steam store key art",
-    "href": "https://store.steampowered.com/app/1150690/"
+    "href": "https://www.omori-game.com/"
    },
    "maker": "OMOCAT",
    "status": "playing",
@@ -144,7 +144,7 @@
    "art": {
     "src": "/assets/img/games/press/monster-hunter-rise.webp",
     "credit": "© CAPCOM · Steam store key art",
-    "href": "https://store.steampowered.com/app/1446780/"
+    "href": "https://www.xbox.com/en-us/games/store/monster-hunter-rise/9n1vp8wdqk4d"
    },
    "tag": "ACT",
    "maker": "Capcom",
@@ -181,7 +181,7 @@
    "art": {
     "src": "/assets/img/games/press/snowbreak.webp",
     "credit": "© Seasun · Steam store art",
-    "href": "https://store.steampowered.com/app/2668080/"
+    "href": "https://store.epicgames.com/en-US/p/snowbreak-containment-zone-abc820"
    },
    "tag": "TPS",
    "maker": "Seasun",
@@ -200,7 +200,7 @@
    "art": {
     "src": "/assets/img/games/press/reverse-1999.webp",
     "credit": "© Bluepoch · Steam store key art",
-    "href": "https://store.steampowered.com/app/3092660/"
+    "href": "https://re1999.bluepoch.com/en/home/"
    },
    "maker": "Bluepoch",
    "status": "playing",
@@ -218,7 +218,7 @@
    "art": {
     "src": "/assets/img/games/press/persona-3-reload.webp",
     "credit": "© ATLUS / SEGA · Steam store key art",
-    "href": "https://store.steampowered.com/app/2161700/"
+    "href": "https://persona.atlus.com/p3r/"
    },
    "solo": true,
    "tag": "JRPG",
@@ -238,7 +238,7 @@
    "art": {
     "src": "/assets/img/games/press/metaphor-refantazio.webp",
     "credit": "© ATLUS / SEGA · Steam store key art",
-    "href": "https://store.steampowered.com/app/2679460/"
+    "href": "https://metaphor.atlus.com/"
    },
    "solo": true,
    "tag": "JRPG",
