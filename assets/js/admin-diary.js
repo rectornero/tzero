@@ -213,16 +213,16 @@
 
     // names waiting
     const readers = (data.readers || []).filter(r => r.name);
-    const waiting = readers.filter(r => !r.ok && !r.removed);
-    box.append(el('h3', { textContent: 'Names waiting (' + waiting.length + ')' }),
-      el('p', { className: 'help', textContent: 'Others see a squiggle until you let a name show. The reader always sees their own.' }));
+    // names show at once (Nero, 17 Dec 2026: "Approve them all automatically"); hide one here if it isn't kind
+    const waiting = readers.filter(r => !r.removed);
+    box.append(el('h3', { textContent: 'Readers\' names (' + waiting.length + ')' }),
+      el('p', { className: 'help', textContent: 'Names and written words show to everyone at once. Hide a name here if it isn\'t kind.' }));
     waiting.forEach(r => {
       const uid = r.key.slice(2);
-      const ok = el('button', { type: 'button', className: 'btn main', textContent: 'Let it show' });
       const no = el('button', { type: 'button', className: 'btn danger', textContent: 'Keep it hidden' });
       const act = v => async () => { try { await api('readers/' + uid, { method: 'POST', body: JSON.stringify({ ok: v }) }); drawSheet(); } catch (e) { status('Not saved: ' + e.message); } };
-      ok.addEventListener('click', act(true)); no.addEventListener('click', act(false));
-      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: r.name }), el('small', { textContent: 'signed ' + when(r.at) }), el('div', { className: 'row' }, [ok, no])]));
+      no.addEventListener('click', act(false));
+      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: r.name }), el('small', { textContent: 'signed ' + when(r.at) }), el('div', { className: 'row' }, [no])]));
     });
 
     // marks, newest first
@@ -231,7 +231,8 @@
     // a page shows its newest 60 marks (SHOWN in diary/functions/api/marks.js); older ones wait in the archive, never lost
     const marks = (data.marks || []).filter(m => !m.removed).sort((a, b) => b.at - a.at);
     const RETIRED = ['2c1842ef'];   // links whose marks went to the archive (diary/functions/_lib.js RETIRED)
-    const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid)) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
+    const CLEAN_BEFORE = Date.parse('2026-12-17T21:55:00Z');   // marks before this went to the archive (_lib.js CLEAN_BEFORE)
+    const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid) || m.at < CLEAN_BEFORE) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
     const onPages = marks.filter(m => !m.archived), archived = marks.filter(m => m.archived);
     box.append(el('h3', { textContent: 'Marks on the pages (' + onPages.length + ')' }), el('p', { className: 'help', textContent: 'Ink stays for readers. Only you can take a mark away. Each reader can make 20 marks a day once they have a name. A page shows its newest 60; older ones move to the archive below.' }));
     // one tap for a clean diary (Nero, 17 Dec 2026: "delete Test scribbles"); marks are only flagged removed, never erased
@@ -254,13 +255,8 @@
       });
       const who = linkName[m.lid] || names[m.uid] || 'someone';
       const acts = el('div', { className: 'row' });
-      if (m.type === 'words' && !m.ok) {
-        const show = el('button', { type: 'button', className: 'btn main', textContent: 'Let the words show' });
-        show.addEventListener('click', async () => { try { await api('marks/' + m.key, { method: 'POST', body: JSON.stringify({ ok: true }) }); drawSheet(); } catch (e) { status('Not saved: ' + e.message); } });
-        acts.append(show);
-      }
       acts.append(rm);
-      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' + (m.ok ? '' : ' (others see a squiggle)') : m.type === 'underline' ? 'Underline' : m.type === 'shade' ? 'Shading' : m.type === 'star' ? 'Star' : m.type === 'spark' ? 'Spark' : 'Heart';
+      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' : m.type === 'underline' ? 'Underline' : m.type === 'shade' ? 'Shading' : m.type === 'star' ? 'Star' : m.type === 'spark' ? 'Spark' : 'Heart';
       into.append(el('div', { className: 'lrow' }, [el('b', { textContent: kind + ' · ' + m.pen + ' · ' + who }),
         el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), acts]));
     };
