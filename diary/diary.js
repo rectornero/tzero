@@ -113,6 +113,8 @@ const DiaryFmt = (() => {
       if (sticker) b.tabIndex = -1;
     });
     if (low) page.style.minHeight = `calc(var(--lh) * ${Math.ceil(low) + 2})`;
+    // Licensing LIC-067 (18 Dec 2026): Mist's stickers are GPT Images, so a page with one says so once, at its foot
+    if ((list || []).some(p => p.src.startsWith('img/stickers/'))) page.appendChild(el('p', 'ai-note', 'Stickers made with AI'));
   };
   // Mist's drawings: strokes drawn with her pens in the writing app, redrawn to the page's size
   const INKS = { ink: '#3f3d66', coral: '#f0706a', yellow: '#e9b63c', graphite: '#6d6a8f' };
