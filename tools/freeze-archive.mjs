@@ -190,9 +190,16 @@ for (const [key, r] of Object.entries(ROOMS)) {
 const roomOf = post => { const k = GAME_OF[post.slug] || ROOM_OF[post.slug] || post.world; return k && ROOMS[k] ? k : null };
 let CARD_PICS = {}; try { CARD_PICS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/card-pics.json'), 'utf8')) } catch (e) {}
 
-// Share previews (chat apps, social): the cover, else the room's key art, else the card picture, else the journal picture
+// Nero's own videos (tools/channel/own-videos.json, checked with YouTube's oEmbed by tools/own-videos.mjs): an article that
+// embeds one shares its thumbnail, so articles of the same game stop sharing one key art (Nero, 18 Dec 2026; LIC-052)
+let OWN_VIDEOS = new Set(); try { OWN_VIDEOS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/channel/own-videos.json'), 'utf8')).ids) } catch (e) {}
+const YT_ALL = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|i\.ytimg\.com\/vi\/)([\w-]{11})/g;
+const ownVideo = post => { for (const m of (JSON.stringify(post.media || {}) + JSON.stringify(post.richContent || {})).matchAll(YT_ALL)) if (OWN_VIDEOS.has(m[1])) return m[1]; return null };
+// Share previews (chat apps, social): the cover, else his own video's thumbnail, else the room's key art, else the card picture, else the journal picture
 function sharePic(post, cover) {
   if (cover) return { url: cover.url, alt: (post.media && post.media.altText) || post.title, from: 'cover' };
+  const v = ownVideo(post);
+  if (v) return { url: 'https://i.ytimg.com/vi/' + v + '/maxresdefault.jpg', alt: 'Video thumbnail: ' + post.title, from: 'video', w: 1280, h: 720 };
   const k = roomOf(post), art = k && ROOMS[k].art && ROOMS[k].art.src;
   if (art) return { url: art, alt: 'Key art of ' + ROOMS[k].name, from: 'room' };
   if (CARD_PICS[post.slug]) return { url: CARD_PICS[post.slug], alt: post.title, from: 'card' };
@@ -264,7 +271,7 @@ for (const post of shown) {
   if (!meta.desc) { const d = new JSDOM('<body>' + html).window.document; meta.desc = ['.post-body p', '.then-now p:not(.tn-sign):not(.tn-risk)', '.ache-main p', 'p:not(.ng-orig)'].flatMap(q => [...d.querySelectorAll(q)]).map(p => p.textContent.trim()).find(t => t.length > 40 && !p0(t)) || '' }
   meta.desc = meta.desc.replace(/\s+/g, ' ').trim();
   if (meta.desc.length > 160) meta.desc = meta.desc.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.!?]$/, '') + '…';
-  const pic = sharePic(post, cover), picUrl = jpgTwin(pic.url), size = sizeOf(picUrl);
+  const pic = sharePic(post, cover), picUrl = jpgTwin(pic.url), size = pic.w ? { w: pic.w, h: pic.h } : sizeOf(picUrl);
   stats.share[pic.from] = (stats.share[pic.from] || 0) + 1;
   const title = headTitle(post.title);
   if (title.length > 60) stats.long++;

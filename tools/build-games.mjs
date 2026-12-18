@@ -200,11 +200,20 @@ const banners = new Map();
 // Wix stored the video as the post's cover (media.embedMedia). Only on article cards, never as a room's picture.
 // thumbnails showing an old Contrary Quest character or avatar (Licensing LIC-052 check, 4 Dec 2026): room picture instead
 const NO_THUMB = new Set([]); // none: the Bushiroad avatar is commissioned art, cleared (Nero + Licensing, 4 Dec)
+// Since 18 Dec 2026 (Nero: "grab YouTube thumbnails" for the articles) any article that embeds one of his own videos
+// shows its first one, not only the posts Wix saved with a video cover; tools/channel/own-videos.json lists the ids
+// checked to be on his channel (tools/own-videos.mjs), so another creator's video never becomes a cover.
+const OWN_VIDEOS = (() => { try { return new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/channel/own-videos.json'), 'utf8')).ids) } catch (e) { return new Set() } })();
+const YT_ID = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|i\.ytimg\.com\/vi\/)([\w-]{11})/g;
 function videoThumb(p) {
   if (NO_PICTURE.has(p.s) || NO_THUMB.has(p.s)) return null;
   let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
-  const e = d.media && d.media.embedMedia, m = e && /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\//.exec((e.thumbnail && e.thumbnail.url) || '');
-  return m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : null;
+  // a picture cover of the article's own stays its banner
+  if (d.media && d.media.wixMedia && d.media.wixMedia.image) return null;
+  for (const m of (JSON.stringify(d.media || {}) + JSON.stringify(d.richContent || {})).matchAll(YT_ID)) {
+    if (OWN_VIDEOS.has(m[1])) return 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg';
+  }
+  return null;
 }
 const banner = p => { if (!banners.has(p.s)) { const v = videoThumb(p), u = !v && postPicture(p, 400); banners.set(p.s, v || (u ? sized(u, 640, 360) : null)) } return banners.get(p.s) };
 
