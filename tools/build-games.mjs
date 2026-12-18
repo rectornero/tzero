@@ -268,7 +268,24 @@ const OURS_ORDER = ['starchasers', 'liminal-outliers', 'ai-ice', 'survivathon', 
 const OURS_WITH = { starchasers: 'our-place', 'liminal-outliers': 'limout-lost-memories' };
 const LABELS = { 'nexus-anima': 'Upcoming', 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, sometimes: SOMETIMES, showAs: SHOW_AS, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, oursWith: OURS_WITH, rooms: {} };
+// PC links not tied to Steam where the game has one (Nero, 18 Dec 2026): the official launcher site, Epic, or the
+// Microsoft Store. Games whose PC version is only on Steam (or where no other page was confirmed) keep Steam.
+// The picture credit keeps naming where the art came from; only the link changes.
+const PC_PAGE = {
+  'wuthering-waves': 'https://wutheringwaves.kurogames.com/en/', 'zenless-zone-zero': 'https://zenless.hoyoverse.com/en-us/',
+  'neverness-to-everness': 'https://nte.perfectworld.com/en', 'girls-frontline-2': 'https://gf2exilium.sunborngame.com/',
+  coromon: 'https://store.epicgames.com/en-US/p/coromon-d4ef84', 'nier-automata': 'https://www.xbox.com/en-us/play/games/nierautomata-become-as-gods-edition/bppzvt8bz15n',
+  'stella-sora': 'https://stellasora.global/', 'arknights-endfield': 'https://endfield.gryphline.com/en-us',
+  '007-first-light': 'https://store.epicgames.com/p/007-first-light-182cea', omori: 'https://www.omori-game.com/',
+  'monster-hunter-rise': 'https://www.xbox.com/en-us/games/store/monster-hunter-rise/9n1vp8wdqk4d',
+  snowbreak: 'https://store.epicgames.com/en-US/p/snowbreak-containment-zone-abc820', 'reverse-1999': 'https://re1999.bluepoch.com/en/home/',
+  'persona-3-reload': 'https://persona.atlus.com/p3r/', 'metaphor-refantazio': 'https://metaphor.atlus.com/',
+};
+const steam = u => /store\.steampowered\.com/.test(u || '');
 for (const room of Object.values(rooms)) {
+  const pc = PC_PAGE[room.key];
+  if (pc && room.art && steam(room.art.href)) room.art = { ...room.art, href: pc };
+  if (pc && room.shots && steam(room.shots.href)) room.shots = { ...room.shots, href: pc };
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
   const { match, slugs, posts: _, ...meta } = room;
