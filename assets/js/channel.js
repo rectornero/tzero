@@ -98,8 +98,10 @@
     document.querySelector('.ch-best-head h2').after(btn);
   }
 
+  // also on /posts (Nero, 19 Dec 2026: Channel joined Articles): there only the Watch band (his best twelve) is drawn
+  if (!$('ch-best-grid')) return;
   fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null).then(G => {
     best(G);
-    return draw(G);
+    if ($('ch-all-grid')) return draw(G);
   });
 })();
