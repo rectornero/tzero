@@ -666,7 +666,7 @@
     const BACK = (G.sometimes || []).map(k => G.rooms[k]).filter(Boolean);
     if (SHOW.length) {
       const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
-      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s six, ranked. Tap Play to try one yourself.');
+      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s picks, ranked. Tap Play to try one yourself.');
       h.append(t, sub);
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
@@ -691,7 +691,7 @@
       s.append(grid);
       // phones (Nero, 17 Dec 2026): no flip; the six swipe left and right, and the second six are their own swipe row below
       if (backs.length) {
-        s.append(el('p', 'gm-swipe-hint', 'Swipe for 1 to 6 →'));
+        s.append(el('p', 'gm-swipe-hint', 'Swipe for 1 to ' + SHOW.length + ' →'));
         const h2 = el('h3', 'gm-sometimes-h', 'Games we still play sometimes'), row = el('div', 'gm-grid gm-sometimes-row');
         BACK.forEach((r, i) => row.append(ranked(r, i)));
         s.append(h2, row);
