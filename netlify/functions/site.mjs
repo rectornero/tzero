@@ -4,7 +4,8 @@
                                            homepage pick, takedowns, switches, Ache's published lines, and posts: the
                                            old articles edited in /admin since the last deploy (their pages load the edit),
                                            and cards: every item published from /admin, newest first (the list GET
-                                           /api/content gives, folded in here so a page view makes one function call).
+                                           /api/content gives, folded in here so a page view makes one function call),
+                                           and postcards: the approved travelers' postcards (./postcards.mjs).
                                            It replaces the old /api/lines request, so a page view costs no extra call.
    GET  /api/site/<page>                -> the same, plus page: the published edits of that hand-written page (one
                                            cached request per view, as before; ../lib/pages.mjs)
@@ -39,6 +40,7 @@ import { handle as content } from './content.mjs';
 import { PAGES, pagePath, checkEdits } from '../lib/pages.mjs';
 import { CREW, DOC as CREW_DOC, LIMITS as CREW_LIMITS, readCrew, writeProfile, publicCrew, mayEdit, visibleTo, picType } from '../lib/crew.mjs';
 import { randomBytes } from 'node:crypto';
+import { readWall, publicWall } from './postcards.mjs';
 
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'site' };
 const defaultPurge = async (tags = ['site']) => { try { await purgeCache({ tags }) } catch (e) { console.log('purge', e.message) } };
@@ -57,7 +59,7 @@ export async function applySettings(store, me, patch, note, purge) {
   return { status: 200, body: { ok: true, settings: res.value } };
 }
 
-export async function handle(req, { store, auth, media, purge = defaultPurge, contentDeps }) {
+export async function handle(req, { store, auth, media, postcards, purge = defaultPurge, contentDeps }) {
   const url = new URL(req.url);
   const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
 
@@ -72,12 +74,12 @@ export async function handle(req, { store, auth, media, purge = defaultPurge, co
   if (parts[1] === 'site' && req.method === 'GET') {
     const page = parts[2];
     if (page !== undefined && (parts.length > 3 || !pagePath(page))) return json({ error: 'not found' }, 404, CDN);
-    const [s, lines, idx, pub, crew] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null, store.get(CREW_DOC, { type: 'json' })]);
+    const [s, lines, idx, pub, crew, wall] = await Promise.all([readSettings(store), store.get('lines/pub', { type: 'json' }), store.get('index', { type: 'json' }), page ? store.get('pages/pub/' + page, { type: 'json' }) : null, store.get(CREW_DOC, { type: 'json' }), readWall(postcards)]);
     // posts: old articles edited and published in /admin since the last deploy, so their deployed pages load the edit
     // cards: every item published from /admin (the list GET /api/content gives), so a page view needs no second call
     const live = (idx || []).filter(p => !(p.publishAt && Date.parse(p.publishAt) > Date.now()));
     // crew: the crew profiles saved in /admin/profiles and switched on (pictures and words of the crew cards)
-    const out = { ...publicView(s, lines && lines.lines), posts: live.filter(p => p.imported).map(p => p.slug), cards: live, crew: publicCrew(crew) };
+    const out = { ...publicView(s, lines && lines.lines), posts: live.filter(p => p.imported).map(p => p.slug), cards: live, crew: publicCrew(crew), postcards: publicWall(wall) };
     if (page) out.page = { key: page, at: (pub && pub.at) || null, edits: (pub && pub.edits) || [] };
     return json(out, 200, CDN);
   }
@@ -266,7 +268,7 @@ export async function handle(req, { store, auth, media, purge = defaultPurge, co
   return json({ error: 'not found' }, 404);
 }
 
-export default req => handle(req, { store: getStore('site-content'), auth: getStore('admin-auth'), media: getStore('site-media') });
+export default req => handle(req, { store: getStore('site-content'), auth: getStore('admin-auth'), media: getStore('site-media'), postcards: getStore('postcards') });
 
 export const config = {
   path: ['/api/site', '/api/site/*', '/api/settings', '/api/settings/*', '/go/*'],

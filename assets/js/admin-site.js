@@ -201,6 +201,30 @@
     return () => ({ claude: Object.fromEntries(Object.entries(boxes).map(([k, b]) => [k, b.checked])) });
   }, { saveLabel: 'Save what Claude may do', ownerSave: true });
 
+  // 9b ---- Travelers' postcards (the community wall, Nero 19 Dec 2026) ----
+  section('postcards', "Travelers' postcards", 'What readers wrote for the community wall. Nothing shows until you approve it; then it appears on /community, in that game\'s room and on the homepage.', box => {
+    const wait = el('ul', 'sd-rows sd-letters'), live = el('ul', 'sd-rows sd-letters');
+    wait.append(el('li', 'ad-empty', 'Loading…'));
+    const room = r => r === 'any' ? 'Anything' : '/games/' + r;
+    const act = (path, body, li, done) => async () => {
+      try { await api('/api/postcards/' + path, { method: 'POST', body: JSON.stringify(body) }); li.remove(); status(done) } catch (e) { status(e.message, true) }
+    };
+    const card = (c, buttons) => {
+      const li = el('li'), t = el('div');
+      t.append(el('b', '', (c.name || 'A traveler') + ' · ' + room(c.room)), el('p', 'sd-letter', c.text));
+      li.append(t, el('time', '', when(c.at)), ...buttons(li)); return li;
+    };
+    api('/api/postcards').then(r => {
+      wait.replaceChildren(); live.replaceChildren();
+      const p = r.pending || [], w = r.wall || [];
+      if (!p.length) wait.append(el('li', 'ad-empty', demo ? 'Sign in to read the postcards' : 'Nothing waiting'));
+      for (const c of p) wait.append(card(c, li => [button('Approve', act(c.id, { action: 'approve' }, li, 'On the wall'), 'btn small'), button('Decline', act(c.id, { action: 'decline' }, li, 'Declined'), 'btn ghost small')]));
+      if (!w.length) live.append(el('li', 'ad-empty', 'The wall is empty'));
+      for (const c of w) live.append(card(c, li => [button('Take off', async () => { if (!confirm('Take this postcard off the wall?')) return; await act('wall/' + c.id, { action: 'remove' }, li, 'Taken off')() }, 'btn ghost small')]));
+    }).catch(e => wait.replaceChildren(el('li', 'ad-empty', e.message)));
+    box.append(el('h3', '', 'Waiting for you'), wait, el('h3', '', 'On the wall'), live);
+  }, { noSave: true });
+
   // 10 ---- Reader letters ----
   section('letters', 'Reader letters', "What readers sent from the Reader's choice boxes in articles: the choice they picked and the line they wrote. Only you and the admins see them.", box => {
     const ul = el('ul', 'sd-rows sd-letters'); ul.append(el('li', 'ad-empty', 'Loading…'));
