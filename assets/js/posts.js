@@ -60,14 +60,16 @@
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
   function six() {
     const sec = mk('section', 'art-six'); sec.setAttribute('aria-labelledby', 'six-h');
-    const head = mk('div', 'art-six-head'), h = mk('h2', '', 'Nero\'s six'); h.id = 'six-h';
-    const sub = mk('p', '', 'His favourite articles, ranked.');
+    const head = mk('div', 'art-six-head'), h = mk('h2', '', 'Read'); h.id = 'six-h';
+    const sub = mk('p', '', 'Nero\'s six favourite articles, ranked.');
     head.append(h, sub);
     const g = mk('div', 'grid art-six-grid'), row = mk('div', 'grid art-six-grid art-more-row');
     const moreH = mk('h3', 'art-more-h', 'And six more, 7 to 12');
     sec.append(head, g, moreH, row);
     document.querySelector('.shelf-head').after(sec);
-    const list = mk('h2', 'art-all-h', 'All articles'); sec.after(list);
+    // Watch (Nero, 19 Dec 2026: Channel joined Articles): his best videos on a dark band, right under Read
+    const watch = $('watch'); if (watch) { sec.after(watch); watch.hidden = false }
+    const list = mk('h2', 'art-all-h', 'All articles'); (watch || sec).after(list);
     WIX.allPosts().then(all => {
       const by = Object.fromEntries(all.map(p => [p.slug, p]));
       const ranked = (p, n) => { const box = mk('div', 'art-six-card'), tags = mk('div', 'art-six-tags'), r = mk('span', 'art-rank rk'); r.dataset.rk = n; r.innerHTML = '<i aria-hidden="true"></i>' + n;

@@ -831,6 +831,9 @@
     s.append(grid);
     return s;
   }
+  // postcards.js comes only with a room (it draws the room's postcard strip)
+  let PC = null;
+  const pcLoad = () => PC || (PC = window.TZPC ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/assets/js/postcards.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s) }));
   function drawRoom(G, r, ng, post, N) {
     document.title = pageTitle(r.name);
     window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
@@ -936,6 +939,8 @@
       const ul = el('ul'); r.rel.forEach(p => { const li = el('li'); li.append(a('/post/' + p.s, '', p.t), el('small', '', month(p.d))); ul.append(li) });
       s.append(ul); wrap.append(s);
     }
+    // Travelers' postcards (Nero, 19 Dec 2026: TZERØ is a community hub): what readers wrote about this game, and the form
+    if (!G.shelves.includes(r.key)) { const slot = el('div', 'pcw-slot'); wrap.append(slot); pcLoad().then(() => window.TZPC && TZPC.room(slot, r.key)).catch(() => {}) }
     // Content first (Nero, 17 Dec 2026: "explanations are not getting to me"): the long analysis left the rooms; the
     // numbers stay in the strip at the top, the method lives on /compass. Nero's own note follows the content.
     if (NOTE) wrap.append(NOTE);

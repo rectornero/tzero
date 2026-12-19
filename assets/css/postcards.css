@@ -1,0 +1,57 @@
+/* Travelers' postcards (assets/js/postcards.js): the community wall, a game room's strip, the homepage band.
+   Readable first (Nero, 4 Dec 2026): the postcard text is the body font at 16px+; only the signature is handwriting. */
+.pcw-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 12px}
+.pcw-head h2{margin:0;font:800 clamp(26px,3.4vw,36px)/1.05 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.pcw-hint{margin:0;color:var(--soft);font-size:15px}
+.pcw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:14px 0 6px;padding:4px}
+.pcw-card{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px;
+  background:#fffdf7 repeating-linear-gradient(transparent 0 27px,rgba(19,34,75,.06) 27px 28px);
+  border:1px solid rgba(19,34,75,.16);border-radius:6px;box-shadow:0 8px 22px rgba(19,34,75,.10);padding:16px 18px 12px;transform:rotate(-.5deg)}
+.pcw-card:nth-child(2n){transform:rotate(.6deg)}
+.pcw-card:nth-child(3n){transform:rotate(-.2deg)}
+.pcw-text{margin:0;color:#13224b;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.pcw-text p{margin:0 0 6px}
+.pcw-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;border-top:1px dashed rgba(19,34,75,.18);padding-top:8px}
+.pcw-name{font:700 23px/1 "Caveat",cursive;color:#b3121f;overflow-wrap:anywhere}
+.pcw-name::before{content:"— "}
+.pcw-meta{font:500 12px var(--mono);color:#47648c}
+.pcw-meta a{color:#13224b;font-weight:600}
+.pcw-write{margin:14px 0 8px}
+.pcw-write>summary{display:inline-flex;list-style:none;cursor:pointer}
+.pcw-write>summary::-webkit-details-marker{display:none}
+.pcw-write[open]>summary{margin-bottom:12px}
+.pcw-form{display:grid;gap:12px;max-width:560px;background:#fff;border:1px solid rgba(19,34,75,.14);border-radius:14px;padding:16px 18px}
+.pcw-field{display:grid;gap:6px}
+.pcw-field>span{font-weight:600;color:var(--ink);font-size:15px}
+.pcw-field textarea,.pcw-field input,.pcw-field select{font:inherit;font-size:16px;color:#13224b;background:#fffdf7;border:1px solid rgba(19,34,75,.28);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
+.pcw-field textarea{resize:vertical;min-height:110px}
+.pcw-field :focus-visible{outline:3px solid #3d8fd6;outline-offset:1px}
+.pcw-left{color:#47648c;font-size:13px}
+.pcw-rules{margin:0;color:#47648c;font-size:14px}
+.pcw-say{margin:0;min-height:1.2em;color:#b3121f;font-size:14px}
+.pcw-thanks{margin:0;font-size:16px;color:#13224b}
+.pcw-trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.pcw-filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.pcw-chip{font:600 14px var(--body);color:#13224b;background:#fff;border:1px solid rgba(19,34,75,.25);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.pcw-chip[aria-pressed=true]{background:#13224b;color:#fff;border-color:#13224b}
+.pcw-foot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 18px}
+.pcw-foot .pcw-write{flex:1 1 320px}
+.pcw-more{font-weight:600;color:#b3121f;white-space:nowrap}
+.pcw-foot .pcw-more{margin-top:24px}
+/* the /community page */
+.cm-page .cm-meet{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 34px}
+.cm-meet>div{background:#fff;border:1px solid rgba(19,34,75,.14);border-radius:14px;padding:16px 18px}
+.cm-meet h3{margin:0 0 6px;font:700 19px var(--display);color:var(--ink)}
+.cm-meet p{margin:0;color:#2c3f63;font-size:16px;line-height:1.5}
+.cm-meet .cm-soon{display:inline-block;margin-bottom:6px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#47648c}
+.cm-page .pcw{margin-bottom:40px}
+/* the homepage band */
+section[data-pc-home]{padding-block:34px 30px}
+:root[data-dark] .pcw-hint,:root[data-dark] .pcw-head h2{color:var(--page-ink,#f2f4fa)}
+@media (max-width:640px){.pcw-grid{grid-template-columns:1fr;gap:14px}.pcw-card{min-height:0}}
+@media (prefers-reduced-motion:reduce){.pcw-card,.pcw-card:nth-child(n){transform:none}}
+:root[data-motion="2"] .pcw-card{transform:none}
+/* a room of another studio's game sits on that game's dark backdrop (games.css does the same for its own sections) */
+:root[data-dark] .gm-room .pcw-room h2{color:var(--page-ink)}
+:root[data-dark] .gm-room .pcw-room h2 small,:root[data-dark] .gm-room .pcw-room>.gm-hint{color:var(--page-soft)}
+:root[data-dark] .gm-room .pcw-more{color:color-mix(in srgb,var(--w-accent,#f0b429) 70%,#fff)}

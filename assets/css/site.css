@@ -263,8 +263,10 @@ html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
   html body>header .main-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 3px;border-radius:10px;font-size:13px;letter-spacing:-.01em;white-space:nowrap}
   .hud{gap:2px}
 }
-@media (min-width:400px) and (max-width:640px){html body>header .main-nav a{font-size:14px;padding:0 5px;letter-spacing:0}}
-@media (max-width:349px){html body>header .main-nav a{font-size:12px;padding:0 2px}}
+/* six links since Community joined (19 Dec 2026): sizes picked so all six fit from 320 px (12 px floor) */
+@media (min-width:430px) and (max-width:640px){html body>header .main-nav a{font-size:14px;padding:0 4px;letter-spacing:-.01em}}
+@media (min-width:360px) and (max-width:429px){html body>header .main-nav a{font-size:13px;padding:0 2px;letter-spacing:-.03em}}
+@media (max-width:359px){html body>header .main-nav a{font-size:12px;padding:0 1px;letter-spacing:-.05em}}
 /* touch screens: header buttons and menu links at 44 px */
 @media (pointer:coarse){
   html body>header .main-nav a{display:inline-flex;align-items:center;min-height:44px}

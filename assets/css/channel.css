@@ -128,3 +128,15 @@
 .ch-head{display:block;margin:0 0 18px}
 .ch-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .ch-head .ch-sub{margin:8px 0 0;max-width:70ch}
+/* Watch band on /posts (Nero, 19 Dec 2026: Channel joined Articles; "watch on a dark grey background, the other on paper").
+   Warm charcoal, full width; the cards stay white with dark text. */
+.ch-best.watch-band.watch-band{position:relative;margin:8px 0 34px;padding:26px 0 24px;background:none;border:0;box-shadow:none;color:#f4f1ea;isolation:isolate}
+.watch-band::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#23252b;z-index:-1}
+.watch-band .ch-best-head h2{color:#fff}
+.watch-band .ch-best-head p{color:#c9cbd3}
+.watch-band .ch-best-head a{color:#ffd27a;font-weight:600}
+.watch-band .ch-best-more-h{color:#fff}
+.watch-band .ch-flipbtn.ch-flipbtn{background:#fff;color:#23252b;border-color:#fff}
+.watch-band .ch-flipbtn.ch-flipbtn[aria-pressed="true"]{background:#23252b;color:#fff}
+.watch-band .ch-vcard{border-color:#3a3d45;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.watch-band + *{border-top:0!important}

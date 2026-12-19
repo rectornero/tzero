@@ -7,6 +7,7 @@ const { handle: site } = await import('../../netlify/functions/site.mjs');
 const { handle: ai } = await import('../../netlify/functions/ai.mjs');
 const { issue } = await import('../../netlify/lib/admin.mjs');
 const { handle: lettersFn } = await import('../../netlify/functions/letters.mjs');
+const { handle: postcardsFn } = await import('../../netlify/functions/postcards.mjs');
 const { toRicos, toMarkdown } = await import('../../netlify/lib/markdown.mjs');
 
 function fakeStore() {
@@ -265,6 +266,28 @@ ok('Claude reads letters with its key', r.status === 200 && r.body.total === 2);
 const lid = r.body.letters[0].id;
 ok('Claude may not delete letters', (await call(lettersFn, 'DELETE', '/api/letters/' + lid, undefined, KEY)).status === 403);
 ok('Nero deletes a letter', (await call(lettersFn, 'DELETE', '/api/letters/' + lid, undefined, NERO)).status === 200 && d.letters.m.size === 1);
+// --- travelers' postcards (the community wall) ---
+d.postcards = fakeStore();
+ok('postcard needs the site header', (await call(postcardsFn, 'POST', '/api/postcards', { room: 'zenless-zone-zero', text: 'Hello there' })).status === 403);
+ok('postcard needs a line', (await call(postcardsFn, 'POST', '/api/postcards', { room: 'zenless-zone-zero', text: ' a ' }, L)).status === 400);
+ok('postcard refuses a bad room', (await call(postcardsFn, 'POST', '/api/postcards', { room: '../x', text: 'Hello there' }, L)).status === 400);
+ok('postcard bot trap stores nothing', (await call(postcardsFn, 'POST', '/api/postcards', { room: 'any', text: 'Buy now', website: 'x' }, L)).status === 200 && d.postcards.m.size === 0);
+ok('postcard sent', (await call(postcardsFn, 'POST', '/api/postcards', { room: 'zenless-zone-zero', name: '  Yuzu  ', text: 'The rooftop chase made me laugh <b>out loud</b>.' + 'x'.repeat(400) }, L)).status === 200);
+ok('postcard sent (no room)', (await call(postcardsFn, 'POST', '/api/postcards', { text: 'A quiet hello' }, L)).status === 200);
+ok('waiting postcards are not on the wall', !(await call(site, 'GET', '/api/site')).body.postcards.length);
+ok('postcards are private', (await call(postcardsFn, 'GET', '/api/postcards')).status === 401);
+r = await call(postcardsFn, 'GET', '/api/postcards', undefined, KEY);
+ok('Claude reads waiting postcards', r.status === 200 && r.body.pending.length === 2 && r.body.pending.some(c => c.room === 'any') && r.body.pending.some(c => c.text.length === 280 && c.name === 'Yuzu'));
+const pz = r.body.pending.find(c => c.room === 'zenless-zone-zero').id, pa = r.body.pending.find(c => c.room === 'any').id;
+ok('Claude may not approve', (await call(postcardsFn, 'POST', '/api/postcards/' + pz, { action: 'approve' }, KEY)).status === 403);
+ok('approving needs the site header', (await call(postcardsFn, 'POST', '/api/postcards/' + pz, { action: 'approve' }, { cookie })).status === 403);
+ok('Nero approves', (await call(postcardsFn, 'POST', '/api/postcards/' + pz, { action: 'approve' }, NERO)).status === 200);
+ok('Nero declines', (await call(postcardsFn, 'POST', '/api/postcards/' + pa, { action: 'decline' }, NERO)).status === 200);
+ok('handled cards leave the queue', (await call(postcardsFn, 'GET', '/api/postcards', undefined, NERO)).body.pending.length === 0);
+r = await call(site, 'GET', '/api/site');
+ok('the wall rides in /api/site', r.body.postcards.length === 1 && r.body.postcards[0].room === 'zenless-zone-zero' && r.body.postcards[0].name === 'Yuzu' && !('ok' in r.body.postcards[0]));
+ok('approving twice is refused', (await call(postcardsFn, 'POST', '/api/postcards/' + pz, { action: 'approve' }, NERO)).status === 404);
+ok('Nero takes a card off the wall', (await call(postcardsFn, 'POST', '/api/postcards/wall/' + pz, { action: 'remove' }, NERO)).status === 200 && (await call(site, 'GET', '/api/site')).body.postcards.length === 0);
 const askMd = ':::ask box=d500 own="My own answer" hint="Why?" button="Send to TZERØ" thanks="Thanks!"\nWhere should the next quest take you?\n- A sky garden\n- A quiet library city\n- A festival harbour\n:::';
 const askNodes = toRicos(askMd).nodes;
 ok('ask block from markdown', askNodes[0].blockData.kind === 'ask' && askNodes[0].blockData.data.choices[2] === 'A festival harbour' && askNodes[0].blockData.data.own === 'My own answer');
