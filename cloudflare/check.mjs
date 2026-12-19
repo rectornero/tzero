@@ -7,7 +7,7 @@ const ok = (cond, msg) => { if (!cond) bad++; console.log((cond ? 'ok   ' : 'FAI
 const get = (p, o = {}) => fetch(B + p, { redirect: 'manual', ...o });
 const title = t => (t.match(/<title>([^<]*)/) || [])[1] || '';
 
-for (const [p, want] of [['/', 'The Videogame Journal'], ['/studio', 'Artache Creative Studio'], ['/games', 'Games'], ['/games/genshin-impact', 'Genshin Impact'],
+for (const [p, want] of [['/', 'TZERØ'], ['/studio', 'Artache Creative Studio'], ['/games', 'Games'], ['/games/genshin-impact', 'Genshin Impact'],
   ['/posts/tags/x', 'Articles'], ['/channel', 'Channel'], ['/admin', 'Editor'], ['/admin/site', 'Site desk'], ['/embed', 'Scene'], ['/compass', ''], ['/post/not-frozen-slug', 'TZERØ']]) {
   const r = await get(p), t = await r.text();
   ok(r.status === 200 && title(t).includes(want), `${p} ${r.status} "${title(t)}"`);
