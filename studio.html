@@ -85,18 +85,19 @@
 
   <section id="method">
     <h2>With AI. For People. <small>the method</small></h2>
-    <div class="method">
-      <div class="m-ai">
+    <div class="method method-one" tabindex="0" aria-label="AI opens paths, then we t(h)read the best. Hover or focus to pause.">
+      <div class="m-ai m-layer">
         <svg class="paths" viewBox="0 0 300 140" aria-hidden="true"><path d="M10 120C70 120 80 70 140 70S210 20 290 20"/><path d="M10 120C80 120 100 100 160 100S230 70 290 70"/><path d="M10 120C90 120 120 125 180 125S240 110 290 118"/><path d="M140 70C180 70 200 95 240 95S270 92 290 95"/></svg>
         <span class="tag">AI</span>
         <h3>AI opens paths.</h3>
         <p>Images, music, code and text all pass through AI tools, openly. The AI is a compass when we're lost and a sparring partner when we're stuck.</p>
       </div>
-      <div class="m-people">
+      <div class="m-people m-layer">
+        <svg class="paths paths-faint" viewBox="0 0 300 140" aria-hidden="true"><path d="M10 120C70 120 80 70 140 70S210 20 290 20"/><path d="M10 120C80 120 100 100 160 100S230 70 290 70"/><path d="M10 120C90 120 120 125 180 125S240 110 290 118"/><path d="M140 70C180 70 200 95 240 95S270 92 290 95"/></svg>
         <svg class="threadline" viewBox="0 0 300 140" aria-hidden="true"><path d="M10 120C70 120 80 70 140 70S210 20 290 20"/><circle cx="290" cy="20" r="6"/></svg>
         <span class="tag">People</span>
-        <h3>We thread the best.</h3>
-        <p>The seed is always human: the idea, the characters, the choices. Out of every path the AI opens, a person picks one and makes it mean something.</p>
+        <h3>We t<span class="h-paren">(h)</span>read the best.</h3>
+        <p>The seed is always human: the idea, the characters, the choices. Out of every path the AI opens, a person picks one, treads it and makes it mean something.</p>
       </div>
     </div>
     <div class="toolbox">
@@ -122,13 +123,13 @@
 
 </main>
 <footer id="publisher"><div class="wrap">
-  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We thread the best.</div>
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We t(h)read the best.</div>
   <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/starchasers">Starchasers</a> · <a href="/atlas">Atlas</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is the community hub of Artache Creative Studio, 2026</div>
 </div></footer>
 <script src="/assets/js/worlds.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>
 <script src="/assets/js/scene.js" defer></script>
 <script src="/assets/js/wix.js" defer></script>
-<script>/* The red thread in "We thread the best" draws itself when it scrolls into view */
-addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('.m-people');if(!el||!window.IntersectionObserver){el&&el.classList.add('drawn');return}new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){el.classList.add('drawn');o.disconnect()}},{threshold:.5}).observe(el)});</script>
+<script>/* The method card crossfades from "AI opens paths" to "We t(h)read the best" only while it is on screen */
+addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('.method-one');if(!el)return;if(!window.IntersectionObserver){el.classList.add('run');return}new IntersectionObserver(es=>{el.classList.toggle('run',es[0].isIntersecting)},{threshold:.35}).observe(el)});</script>
 </body></html>
