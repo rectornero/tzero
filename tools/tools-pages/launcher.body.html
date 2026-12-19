@@ -50,7 +50,7 @@
     <ul class="tl-toc">
       <li><a href="#m-library">Your library</a></li><li><a href="#m-add">Adding games</a></li><li><a href="#m-timer">Play timer</a></li>
       <li><a href="#m-wallet">Wallet</a></li><li><a href="#m-buy">Buying something</a></li><li><a href="#m-journal">Journal and check-in</a></li>
-      <li><a href="#m-more">Guests, screenshots, recording</a></li><li><a href="#m-privacy">What it keeps</a></li><li><a href="#m-faq">Questions</a></li>
+      <li><a href="#m-creators">Articles and your creators</a></li><li><a href="#m-more">Guests, screenshots, recording</a></li><li><a href="#m-privacy">What it keeps</a></li><li><a href="#m-faq">Questions</a></li>
     </ul>
 
     <article class="tl-ch" id="m-library">
@@ -140,7 +140,21 @@
       </div>
     </article>
 
-    <article class="tl-ch" id="m-more">
+    <article class="tl-ch" id="m-creators">
+      <div class="pic"><img src="/assets/img/tools/launcher/creators-800.webp" srcset="/assets/img/tools/launcher/creators-800.webp 800w, /assets/img/tools/launcher/creators.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Honkai: Star Rail in Spotlight. On the right, the Articles tab shows a YouTube video from a creator, and under it the Sources box: Show TZERØ articles, the list of creators, and a box to paste a YouTube channel address."></div>
+      <div>
+        <h3>Articles and your own creators</h3>
+        <p>The <b>Articles</b> tab on the right shows what's been made about the game you're looking at.</p>
+        <ul>
+          <li><b>TZERØ</b> is there from the start: our articles about the game, newest first.</li>
+          <li><b>Your creators</b>: open <b>Sources</b> at the bottom of the tab, paste a YouTube channel address (like <code>youtube.com/@creator</code>) and press <b>Add</b>. Their latest videos show up under every game whose name is in the video title.</li>
+          <li>Untick <b>Show TZERØ articles</b> if you'd rather see only your creators. Remove a creator with ✕.</li>
+        </ul>
+        <p class="tip">The launcher reads only each channel's public list of its latest 15 videos, at most every 3 hours. No YouTube account, no sign-in.</p>
+      </div>
+    </article>
+
+    <article class="tl-ch flip" id="m-more">
       <div class="pic"><img src="/assets/img/tools/launcher/spotlight-wuwa-800.webp" srcset="/assets/img/tools/launcher/spotlight-wuwa-800.webp 800w, /assets/img/tools/launcher/spotlight-wuwa.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Wuthering Waves in Spotlight, with the Articles, Screenshots, Footage and Journal tabs on the right."></div>
       <div>
         <h3>Guests, screenshots and recording</h3>
@@ -149,12 +163,11 @@
           <li><b>Screenshots</b>: press Print Screen while you play and the picture is filed under that game. Ctrl+Alt+S grabs just the game window.</li>
           <li><b>Polaroid</b>: from any screenshot, drag to blur names and IDs, add a note, and copy it to paste in a chat.</li>
           <li><b>● Rec</b> (off by default) records the session to one video per session and skips the moments you're away. Ctrl+Alt+M saves the last 30 seconds as a highlight. Needs ffmpeg (<code>winget install Gyan.FFmpeg</code>) and an NVIDIA graphics card.</li>
-          <li><b>From TZERØ</b>: the articles we wrote about the game, newest first.</li>
         </ul>
       </div>
     </article>
 
-    <article class="tl-ch flip" id="m-privacy">
+    <article class="tl-ch" id="m-privacy">
       <div class="pic"><img src="/assets/img/tools/launcher/wallet-800.webp" srcset="/assets/img/tools/launcher/wallet-800.webp 800w, /assets/img/tools/launcher/wallet.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="1000" loading="lazy" alt="The Wallet's home: a ring with the money left this month, and the two funds under it."></div>
       <div>
         <h3>What it keeps, and where</h3>
@@ -164,7 +177,7 @@
           <li><b>Your check-ins and your Wallet.</b></li>
           <li><b>Screenshots and recordings</b>, only if you use them, in the <code>journal</code> folder.</li>
         </ul>
-        <p>It doesn't read game files or memory, adds no overlay to games, and doesn't track anything outside games. The only thing it downloads is TZERØ's public pages, for the articles.</p>
+        <p>It doesn't read game files or memory, adds no overlay to games, and doesn't track anything outside games. It downloads only TZERØ's public pages, for the articles, and the public video lists of the YouTube creators you add.</p>
         <p class="tip">To start over, close the launcher and empty the <code>data</code> folder.</p>
       </div>
     </article>
@@ -175,6 +188,8 @@
     <details><summary>Double-clicking TZERØ Launcher.pyw does nothing</summary><p>Python isn't installed, or Windows doesn't know it opens <code>.pyw</code> files. Install it from python.org with <code>Add python.exe to PATH</code> ticked, then try again. You can also right-click the file, choose <code>Open with</code>, and pick Python.</p></details>
     <details><summary>Windows shows a "Windows protected your PC" warning</summary><p>Windows warns about files downloaded from the internet that it doesn't know yet. The launcher is plain Python you can read in the <code>app</code> folder. Choose <code>More info</code>, then <code>Run anyway</code>, only if you're comfortable with that.</p></details>
     <details><summary>Play doesn't start an example game</summary><p>The HoYoverse examples look for HoYoPlay in <code>C:\Program Files\HoYoPlay</code>. If it's somewhere else, remove the example and drag in your own shortcut. The other examples open their TZERØ page on purpose.</p></details>
+    <details><summary>A creator's video doesn't show under a game</summary><p>Only videos whose title names the game show up, by its full name (or its initials for long names, like ZZZ). The launcher also sees only a channel's 15 newest videos, so older ones drop off.</p></details>
+    <details><summary>What's the Artache logo at the top right?</summary><p>That's us: the studio that makes the launcher. Clicking it opens tzero.live in your browser. That's the only place we show up; there are no ads or pop-ups.</p></details>
     <details><summary>How do I close it?</summary><p>Close the window. The launcher stops by itself a little later. After an update, close it, wait a minute and open it again.</p></details>
     <details><summary>Does it work on Mac or Linux?</summary><p>Not yet. Version 0.1 is for Windows 10 and 11.</p></details>
     <details><summary>Is it free?</summary><p>Yes. It's a first version we share as is, with rough edges. Tell us what you find with the form below.</p></details>
@@ -182,7 +197,7 @@
 
   <section class="tl-sec" id="notes" aria-labelledby="h-notes">
     <h2 id="h-notes">Version notes</h2>
-    <p><b>0.1</b> · 19 December 2026 · First public version. Library, Wallet, Journal, play timer, Your year, Guest playing and recording. It comes with every game TZERØ covers as an example.</p>
+    <p><b>0.1</b> · 19 December 2026 · First public version. Library, Wallet, Journal, play timer, Your year, Guest playing and recording. Articles from TZERØ and from YouTube creators you add. It comes with every game TZERØ covers as an example.</p>
   </section>
 
   <section class="tl-sec" id="write" aria-labelledby="h-write">
