@@ -20,6 +20,8 @@
 /games/starchasers       /starchasers      301
 /games/contrary-garden   /contrary-garden  301
 /games/our-place         /our-place        301
+# Ash Echoes room removed (Nero, 19 Dec 2026): its look-back article stays
+/games/ash-echoes        /post/state-of-ash-echoes-2026 301
 # games off the public lists (18 Dec 2026, no article or video yet): their old room addresses go to /games
 /games/007-first-light  /games  302
 /games/omori  /games  302

@@ -89,6 +89,11 @@
    "tag": {
     "fig": "€179",
     "unit": "per 5★ character"
+   },
+   "fun": {
+    "stars": 3.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"The story mode feels slow, even though the setting is inspiring and the gameplay fun. Also, now it's hard to handle with so many characters.\""
    }
   },
   "honkai-star-rail": {
@@ -182,6 +187,11 @@
    "tag": {
     "fig": "€177",
     "unit": "per 5★ character"
+   },
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "note": "Nero: \"Better handling, better story reading, more polished.\""
    }
   },
   "zenless-zone-zero": {
@@ -270,6 +280,11 @@
    "tag": {
     "fig": "€185",
     "unit": "per S-rank Agent"
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Dynamic and straight to the point, very stylish. Handling and story still a bit slow.\""
    }
   },
   "wuthering-waves": {
@@ -354,6 +369,11 @@
    "tag": {
     "fig": "€161",
     "unit": "per 5★ Resonator"
+   },
+   "fun": {
+    "stars": 3.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"Like Genshin, but it feels bleak. Combat is pretty fun, but the setting is not.\""
    }
   },
   "aether-gazer": {
@@ -439,92 +459,12 @@
       "url": "https://play.google.com/store/apps/details?id=com.YoStar.AetherGazer"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"Nice palette, fun start, feels like Zenless, but it is abandoned and unpolished.\""
    }
-  },
-  "ash-echoes": {
-   "kind": "gacha",
-   "unit": "a wanted 6★ Echomancer",
-   "inputs": {
-    "M1": 100,
-    "T3": 100,
-    "M2": 153,
-    "M3": 1100,
-    "M4": 1.0,
-    "T1": 15,
-    "T2": 45,
-    "P1": 84,
-    "P2": 40,
-    "S1": 20,
-    "S2": 3,
-    "S3": 50
-   },
-   "clarity": {
-    "odds_on_purchase": 0.5,
-    "real_money_price": 0,
-    "one_currency_1to1": 0,
-    "pity_shown": 0.5,
-    "packs_match": 0,
-    "odds_changes_announced": null,
-    "history_90d": 1,
-    "unused_refund": null
-   },
-   "ranges": {
-    "M2": [
-     120,
-     180
-    ],
-    "M3": [
-     800,
-     1500
-    ],
-    "M4": [
-     0.7,
-     1.3
-    ],
-    "T1": [
-     10,
-     20
-    ],
-    "T2": [
-     30,
-     60
-    ],
-    "P1": [
-     60,
-     120
-    ],
-    "S1": [
-     10,
-     35
-    ],
-    "S2": [
-     1,
-     6
-    ],
-    "S3": [
-     35,
-     65
-    ],
-    "P2": [
-     0,
-     60
-    ]
-   },
-   "ended": "Global service ended on 18 June 2026; this reading describes the game as it was.",
-   "tag": {
-    "fig": "€153",
-    "unit": "per 6★ Echomancer"
-   },
-   "recheck": [
-    {
-     "dim": "money",
-     "text": "Recheck after Nero's calibration note, 3 Dec 2026: free income was among the most generous of its genre: free 6★ selectors (one after the first 30 pulls), event pulls and featured characters joining the standard pool after about two versions. The free route rises from 0.7 to about 1 featured character every six weeks."
-    },
-    {
-     "dim": "permanence",
-     "text": "Recheck after Nero's calibration note, 3 Dec 2026: while the game ran, story chapters and most event stories stayed replayable, so content that stays is now read at about 40% (was 0%, which counted only the shutdown). The range runs down to 0 because the June 2026 shutdown erased every global account with no offline build."
-    }
-   ]
   },
   "beyblade-x": {
    "kind": "gacha",
@@ -561,6 +501,11 @@
    "tag": {
     "fig": "€?",
     "unit": "no fixed price"
+   },
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"Fun, but repetitive.\""
    }
   },
   "coromon": {
@@ -624,6 +569,11 @@
     "hours": 24,
     "demand": 3,
     "why": "About 24 hours of story; a monster tamer with difficulty modes from gentle to punishing."
+   },
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"A good collector, nothing special.\""
    }
   },
   "nier-automata": {
@@ -688,6 +638,11 @@
     "hours": 22,
     "demand": 3,
     "why": "About 22 hours to the first ending, more for the real ones; action you can tune from auto-play Easy to one-hit Very Hard."
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Memorable.\""
    }
   },
   "persona-5": {
@@ -752,6 +707,11 @@
     "hours": 100,
     "demand": 2,
     "why": "Around 100 hours of calendar-driven story; turn-based, with gentle difficulty options. The time is the commitment."
+   },
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "note": "Nero: \"Interesting, but a bit colder than the others.\""
    }
   },
   "ratchet-and-clank": {
@@ -816,6 +776,11 @@
     "hours": 11,
     "demand": 2,
     "why": "About 11 hours of friendly shooting and platforming, with an easier mode."
+   },
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "note": "Nero: \"A good title.\""
    }
   },
   "zelda-ocarina-of-time": {
@@ -889,6 +854,12 @@
       "url": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "provisional": true,
+    "note": "Provisional: he is still playing."
    }
   },
   "pokemon-violet": {
@@ -953,6 +924,11 @@
    "tag": {
     "fig": "€60",
     "unit": "+ €35 DLC"
+   },
+   "fun": {
+    "stars": 2.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Bad aesthetics.\""
    }
   },
   "temtem": {
@@ -1016,6 +992,11 @@
    "tag": {
     "fig": "€45",
     "unit": "all in"
+   },
+   "fun": {
+    "stars": 3.0,
+    "date": "2026-12-19",
+    "note": "Nero: \"The base game is slow. Temtem: Swarm is fun and creative: 8.5.\""
    }
   },
   "vanguard-dear-days": {
@@ -1078,6 +1059,11 @@
    "tag": {
     "fig": "€65",
     "unit": "+ card sets"
+   },
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"Costly, but fun.\""
    }
   },
   "pokemon-champions": {
@@ -1192,7 +1178,12 @@
      "dim": "clarity",
      "text": "Recheck after Nero's calibration note, 3 Dec 2026: no paid purchase in the game is a random draw, so \"odds on the purchase screen\" no longer applies; the random 22-hour lineup is free, and its unpublished weights stay noted as the main gap."
     }
-   ]
+   ],
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"Accessible, a good platform to play competitive, but a bit stiff.\""
+   }
   },
   "pokemon-tcg-pocket": {
    "kind": "gacha",
@@ -1281,6 +1272,11 @@
    "tag": {
     "fig": "€109",
     "unit": "per top deck"
+   },
+   "fun": {
+    "stars": 3.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Simple, kinda fun, costly, a bit limited.\""
    }
   },
   "sword-of-convallaria": {
@@ -1377,6 +1373,11 @@
    "tag": {
     "fig": "€196",
     "unit": "per SSR character"
+   },
+   "fun": {
+    "stars": 3.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"Too costly for its own genre.\""
    }
   },
   "girls-frontline-2": {
@@ -1460,6 +1461,11 @@
    "tag": {
     "fig": "€215",
     "unit": "per Elite Doll"
+   },
+   "fun": {
+    "stars": 3.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Plain gameplay, great model detail.\""
    }
   },
   "neverness-to-everness": {
@@ -1561,7 +1567,12 @@
      "dim": "money",
      "text": "Recheck after Nero's calibration note, 3 Dec 2026: there is no 50/50 on limited character boards: every S-Class pull is the featured character, soft pity starts at 70, hard pity is 90 and carries over between limited boards (PC Gamer, Prydwen, GamesRadar+). That is about 62 pulls per featured character on average, so the price of a wanted character drops to about €120 (was €145, which priced in a 50/50). The weapon board keeps a 50/50. The same free income now reaches a featured character more often: about 1.5 every six weeks (was 1.3)."
     }
-   ]
+   ],
+   "fun": {
+    "stars": 4.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"Cheap and fun, a bit repetitive.\""
+   }
   },
   "007-first-light": {
    "kind": "premium",
@@ -1658,6 +1669,11 @@
     "hours": 14,
     "demand": 3,
     "why": "About 14 hours of stealth and action (our estimate), with difficulty options."
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Fun and well-made.\""
    }
   },
   "omori": {
@@ -1759,6 +1775,11 @@
     "hours": 20,
     "demand": 2,
     "why": "About 20 hours; the turn-based fights are gentle, but its themes (depression, anxiety, self-harm) are heavy, and it opens with a content warning."
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Original, with good aesthetics.\""
    }
   },
   "bang-dream-our-notes": {
@@ -1902,6 +1923,11 @@
       "url": "https://play.google.com/store/apps/details?id=com.bilibili.sirius"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"BanG Dream in general: nice songs, costly.\""
    }
   },
   "project-sekai": {
@@ -2023,6 +2049,11 @@
       "url": "https://play.google.com/store/apps/details?id=com.sega.ColorfulStage.en"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"Less spread in song styles, but the best gameplay of the rhythm games.\""
    }
   },
   "bang-dream-girls-band-party": {
@@ -2144,6 +2175,11 @@
       "note": "Germany store, 914 ratings"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"BanG Dream in general: nice songs, costly.\""
    }
   },
   "ensemble-stars-music": {
@@ -2265,6 +2301,10 @@
       "url": "https://play.google.com/store/apps/details?id=com.happyelements.es2.en.gp"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19"
    }
   },
   "petit-planet": {
@@ -2387,7 +2427,12 @@
      "publisher": "Game Informer",
      "url": "https://gameinformer.com/preview/2026/11/09/creature-comforts"
     }
-   ]
+   ],
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "note": "Nero: \"A good game.\""
+   }
   },
   "arknights-endfield": {
    "kind": "gacha",
@@ -2521,6 +2566,11 @@
       "url": "https://opencritic.com/game/19963/arknights-endfield"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "note": "Nero: \"Nice combat, a bit slow.\""
    }
   },
   "stella-sora": {
@@ -2653,7 +2703,12 @@
       3
      ]
     }
-   ]
+   ],
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"Cute models, a bit repetitive.\""
+   }
   },
   "reverse-1999": {
    "kind": "gacha",
@@ -2763,6 +2818,11 @@
       "note": "5,612 reviews"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"Good and original, a bit dark.\""
    }
   },
   "snowbreak": {
@@ -2880,6 +2940,11 @@
       "note": "10,880 reviews"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Fun but simple.\""
    }
   },
   "chaos-zero-nightmare": {
@@ -2997,6 +3062,11 @@
       "url": "https://play.google.com/store/apps/details?id=com.smilegate.chaoszero.stove.google"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"Fun, but too complex.\""
    }
   },
   "blue-protocol-star-resonance": {
@@ -3126,6 +3196,11 @@
       "note": "18,955 reviews"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"An OK MMO.\""
    }
   },
   "nexus-anima": {
@@ -3184,7 +3259,13 @@
      "publisher": "Game8",
      "url": "https://game8.co/articles/release-dates/honkai-nexus-anima-release-date-and-time"
     }
-   ]
+   ],
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "provisional": true,
+    "note": "Provisional: he is still playing."
+   }
   },
   "pokemon-tcg-live": {
    "kind": "free",
@@ -3289,6 +3370,11 @@
       "url": "https://play.google.com/store/apps/details?id=com.pokemon.pokemontcgl"
      }
     ]
+   },
+   "fun": {
+    "stars": 3.75,
+    "date": "2026-12-19",
+    "note": "Nero: \"The best Pokémon TCG simulator.\""
    }
   },
   "pokemon-legends-z-a": {
@@ -3375,6 +3461,11 @@
       "note": "4,494 ratings"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"A masterpiece, with limited scope.\""
    }
   },
   "monster-hunter-world": {
@@ -3461,6 +3552,11 @@
       "note": "2,847 ratings"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19",
+    "note": "Nero: \"A masterpiece of its genre.\""
    }
   },
   "monster-hunter-rise": {
@@ -3547,6 +3643,11 @@
       "note": "1,393 ratings"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.25,
+    "date": "2026-12-19",
+    "note": "Nero: \"Still good, a different take.\""
    }
   },
   "persona-3-reload": {
@@ -3622,6 +3723,12 @@
       "note": "2,507 ratings"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.0,
+    "date": "2026-12-19",
+    "provisional": true,
+    "note": "Provisional: he is still playing."
    }
   },
   "metaphor-refantazio": {
@@ -3697,6 +3804,10 @@
       "note": "3,192 ratings"
      }
     ]
+   },
+   "fun": {
+    "stars": 4.5,
+    "date": "2026-12-19"
    }
   }
  }
