@@ -7,8 +7,8 @@ Nero's pick, 19 Dec 2026: the daily scout publishes it by itself once these chec
   our own articles, not handing art to other people's apps).
 - Every banner, event and suggested video needs an https source link; codes need a plain code.
 - Items that are over (until < today) are dropped; nothing in the feed is shown as a countdown.
-- Suggested videos: the scout's own picks (videos.json, {"games": {gid: [{id,title,channel,published,chars}]}})
-  plus videos from each game's official YouTube channel that name a current banner character.
+- Suggested videos: the scout's own picks (the "videos" lists under each banner/event, or videos.json
+  {"games": {gid: [{id,title,channel,published,chars}]}}) plus videos from each game's official YouTube channel that name a current banner character.
 - If the new feed loses more than half the games of the one already published, the build stops:
   that is a broken scout run, not news.
 Writes feeds/launcher.json only when everything passes; exit 1 otherwise.
@@ -46,7 +46,7 @@ OFFICIAL = {
     "nevernesstoeverness": "UCIc-uir_VVR8D2RlUyP29Aw",
     "stellasora": "UCHz0Vg07OPVBLpv6sx2QVnQ",
 }
-LIMITS = {"banners": 30, "events": 60, "codes": 40, "roster": 400, "videos": 12}
+LIMITS = {"banners": 30, "events": 60, "codes": 40, "roster": 400, "videos": 24}
 problems = []
 
 
@@ -94,6 +94,8 @@ def clean_timed(gid, kind, x):
         out["chars"] = [txt(c, 60) for c in (x.get("chars") or []) if txt(c, 60)][:6]
     if x.get("rewards"):
         out["rewards"] = txt(x.get("rewards"), 200)
+    srcs = [{"name": txt(s.get("name"), 60), "url": https(s.get("url"))} for s in (x.get("sources") or []) if isinstance(s, dict)]
+    out["sources"] = [s for s in srcs if s["url"] and s["name"]][:4]
     return {k: v for k, v in out.items() if v not in (None, "", [])}
 
 
@@ -173,6 +175,13 @@ def main():
         g["codes"] = [y for y in (clean_code(gid, x) for x in parts["codes"].get(gid, [])) if y]
         g["roster"] = [y for y in (clean_char(gid, x) for x in parts["roster"].get(gid, [])) if y]
         vids = list(parts["videos"].get(gid, []))
+        # the scout's own picks under each banner and event (popular recent videos about that character)
+        for kind in ("banners", "events"):
+            for x in parts[kind].get(gid, []):
+                if isinstance(x, dict) and (not date(x.get("until")) or date(x.get("until")) >= TODAY):
+                    for v in (x.get("videos") or []):
+                        if isinstance(v, dict):
+                            vids.append(dict(v, chars=v.get("chars") or x.get("chars") or []))
         if official:
             live = [c for b in g["banners"] if (b.get("from") or "") <= TODAY for c in b.get("chars", [])]
             vids += official_videos(gid, sorted(set(live)))
