@@ -74,14 +74,19 @@
 /* Articles on phones (Nero, 18 Dec 2026: "why are the cards different from the ones in videos in shape?"): the same
    card as the Channel's All videos, two to a row, picture on top at 16:9, then the title and the date */
 @media (max-width:640px){
-  .shelf-page .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
-  .shelf-page .grid>.card,.shelf-page .grid>.card.has-pic{display:flex;flex-direction:column;gap:3px;padding:0 0 11px;border:1px solid #e3e6ee;border-radius:12px;overflow:hidden;background:#fff;box-shadow:none}
+  .shelf-page .grid:not(.art-six-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  .shelf-page .grid>.card,.shelf-page .grid>.card.has-pic,.shelf-page .art-six-card>.card,.shelf-page .art-six-card>.card.has-pic{display:flex;flex-direction:column;gap:3px;padding:0 0 11px;border:1px solid #e3e6ee;border-radius:12px;overflow:hidden;background:#fff;box-shadow:none}
   .shelf-page .grid>.card+.card{border-top:1px solid #e3e6ee}
-  .shelf-page .grid>.card[data-world]{box-shadow:none}
-  .shelf-page .grid>.card>*{margin-left:11px;margin-right:11px}
-  .shelf-page .grid>.card.has-pic .card-pic{margin:0 0 6px;width:100%;height:auto;aspect-ratio:16/9;border-radius:0;align-self:stretch}
-  .shelf-page .grid>.card h3,.shelf-page .grid>.card h4{font-size:14.5px;line-height:1.25;-webkit-line-clamp:3}
-  .shelf-page .grid>.card .tag{font-size:11px}
-  .shelf-page .grid>.card .meta{font-size:12px}
-  .shelf-page .grid>.card:not(.has-pic){padding:12px 0 11px}
+  .shelf-page .grid>.card[data-world],.shelf-page .art-six-card>.card[data-world]{box-shadow:none}
+  .shelf-page .grid>.card>*,.shelf-page .art-six-card>.card>*{margin-left:11px;margin-right:11px}
+  .shelf-page .grid>.card.has-pic .card-pic,.shelf-page .art-six-card>.card.has-pic .card-pic{margin:0 0 6px;width:100%;height:auto;aspect-ratio:16/9;border-radius:0;align-self:stretch}
+  .shelf-page .grid>.card h3,.shelf-page .grid>.card h4,.shelf-page .art-six-card>.card h3{font-size:14.5px;line-height:1.25;-webkit-line-clamp:3}
+  .shelf-page .grid>.card .tag,.shelf-page .art-six-card>.card .tag{font-size:11px}
+  .shelf-page .grid>.card .meta,.shelf-page .art-six-card>.card .meta{font-size:12px}
+  .shelf-page .grid>.card:not(.has-pic),.shelf-page .art-six-card>.card:not(.has-pic){padding:12px 0 11px}
+  /* Nero's twelve (Nero, 19 Dec 2026: "the 6+6 articles now don't pan on the phone, and they are still in a different format"):
+     the two rows swipe sideways again inside the page, and each card is the same video-style card as the list below */
+  .shelf-page .art-six .art-six-grid{display:flex!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 10px;max-width:100%}
+  .shelf-page .art-six .art-six-grid>*{flex:0 0 62%;min-width:0;scroll-snap-align:start}
+  .shelf-page .art-six-card>.card{flex:1;height:auto}
 }

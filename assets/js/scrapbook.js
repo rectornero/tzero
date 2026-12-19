@@ -125,7 +125,7 @@
     };
     if (window.TZ && TZ.bindTilt) TZ.bindTilt(document.querySelector('.rules').parentNode);
     // Ache comments on the state of your scrapbook once
-    setTimeout(() => say(n === 0 ? 'Empty! Perfect. Read an article to the end and the first one sticks itself in. I\'ll guard the book.' : n === total ? 'Every sticker. You absolute legend. I mean: acceptable.' : n < 6 ? n + ' stickers. A start. A good start. The best start in Italy.' : n + ' of ' + total + '. You\'re good at this. Suspiciously good.'), 1500);
+    setTimeout(() => say(n === 0 ? 'Empty! Perfect. Read an article to the end and the first one sticks itself in. I\'ll guard the book.' : n === total ? 'Every sticker. You absolute legend. I mean: acceptable.' : n < 6 ? n + ' stickers. A start. A good start. The best start in the universe.' : n + ' of ' + total + '. You\'re good at this. Suspiciously good.'), 1500);
   };
   window.TZSAVE ? go() : addEventListener('tz:save-ready', go, { once: true });
 })();
