@@ -414,6 +414,12 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
   --ink:#191c2a;--soft:#585d72;--page-ink:#f1f2f8;--page-soft:#bfc3d6;--paper:#fff;--w-accent:color-mix(in srgb,var(--gacc) 78%,#fff);
   --display:"Bricolage Grotesque","Geist",system-ui,sans-serif}
 :root[data-world=game] #bg,:root[data-world=game] #waves{opacity:0}
+/* Light looks (Nero, 19 Dec 2026: studio notes and essays, assets/looks.json "dark": false): the same blurred picture
+   behind the paper, under a light veil, with dark type around it */
+:root[data-world=game]:not([data-dark]){
+  --sun:color-mix(in srgb,var(--gacc) 8%,#f6efe1);--sand:color-mix(in srgb,var(--gacc) 10%,#efe5d0);--sky:color-mix(in srgb,var(--gacc) 14%,#e9dcc2);
+  --b1:color-mix(in srgb,var(--gacc) 30%,#d9c6a4);--b2:color-mix(in srgb,var(--gacc) 55%,#6b4a2a);--b3:color-mix(in srgb,var(--gacc) 50%,#3a2414);--abyss:#2a1d12;
+  --ink:#2a2119;--soft:#62523f;--w-accent:var(--gacc)}
 .game-bg{display:none}
 :root[data-world=game] .game-bg{display:block;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 :root[data-world=game] :is(.post-sea,.game-bg){background:var(--sun)}

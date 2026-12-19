@@ -1,0 +1,217 @@
+/* Article looks (Nero, 19 Dec 2026: "no Archive anymore"; each article gets a look from its game, or from being studio
+   notes, on screen or an essay). assets/looks.json picks the look, worlds.js sets <html data-look data-motif> and the
+   backdrop (the game's key art, else the article's own cover, blurred behind the page). This file paints:
+   1. one paper for every article: creamy, warm, a small stack of sheets under it, a stamp with the look's code;
+   2. the motif's little touches that remind the reader of the game: section kickers, dividers, quotes, the reading bar.
+   Rules kept: no drawn pictures (only type, rules and abstract patterns), body text 18 px and AA contrast on the
+   paper, nothing moves on reduced motion or Still. Loaded by post.js, so frozen pages need no new tag. */
+
+/* ---------- 1. the paper ---------- */
+:root[data-look]{--cream:#fcf7ec;--cream-2:#f6eedc;--cream-edge:rgba(110,80,40,.16);--cream-ink:#2a2119;--cream-soft:#62523f;
+  --look-acc:var(--game-acc,var(--w-accent,#d7182a));
+  /* the accent as ink on cream: darkened until it reads (AA) as text and small marks */
+  --look-ink:color-mix(in srgb,var(--look-acc) 45%,#1c140c)}
+:root[data-look] .post{--ink:var(--cream-ink);--soft:var(--cream-soft);--paper:var(--cream);
+  background:
+    radial-gradient(120% 60% at 12% 0,rgba(255,255,255,.75),transparent 60%),
+    radial-gradient(90% 50% at 100% 100%,color-mix(in srgb,var(--look-acc) 7%,transparent),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(120,90,50,.018) 0 1px,transparent 1px 3px),
+    var(--cream);
+  border:1px solid var(--cream-edge);border-radius:8px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,
+    5px 6px 0 -1px var(--cream-2),5px 6px 0 0 var(--cream-edge),
+    10px 12px 0 -1px #efe4cc,10px 12px 0 0 var(--cream-edge),
+    0 34px 70px -30px rgba(25,15,5,.55)}
+:root[data-look] .post[aria-busy=true]{background:transparent;border:0;box-shadow:none}
+:root[data-look] .post-sheet{position:relative;background:transparent}
+:root[data-look] .post-cover{border-bottom:1px solid var(--cream-edge)}
+:root[data-look] .post-head{border-bottom:0;padding-bottom:30px;background:linear-gradient(90deg,transparent,var(--cream-edge) 12%,var(--cream-edge) 88%,transparent) bottom/100% 1px no-repeat}
+:root[data-look] .post-head h1{color:var(--cream-ink)}
+:root[data-look] .post-meta .tag{background:color-mix(in srgb,var(--look-acc) 16%,var(--cream));color:var(--look-ink);border:1px solid color-mix(in srgb,var(--look-acc) 30%,transparent)}
+:root[data-look] .post-meta .tag:hover{background:var(--look-ink);color:var(--cream)}
+:root[data-look] .post-body{color:var(--cream-ink)}
+:root[data-look] .post-body a{color:var(--look-ink);text-decoration-color:color-mix(in srgb,var(--look-acc) 70%,transparent);text-decoration-thickness:2px}
+:root[data-look] .post-body a:hover{color:var(--cream-ink);background:color-mix(in srgb,var(--look-acc) 18%,transparent)}
+:root[data-look] .post-body h2{border-top:0;padding-top:12px;color:var(--cream-ink)}
+:root[data-look] .post-body figure img{border-radius:6px;box-shadow:0 0 0 1px var(--cream-edge),0 14px 30px -20px rgba(30,20,10,.55)}
+:root[data-look] .post-body figcaption{color:var(--cream-soft)}
+:root[data-look] .post-foot{border-top-color:var(--cream-edge)}
+:root[data-look] .post-body strong,:root[data-look] .post-body b{color:#1d160f}
+/* the highlighter for bold: the look's colour under the words, like a marker on paper */
+:root[data-look] .post-body p strong{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--look-acc) 26%,transparent) 62%);padding:0 2px}
+
+/* the stamp: the look's code in a perforated stamp at the paper's top corner */
+:root[data-look] .post-head{position:relative}
+:root[data-look] .post-head::before{content:var(--look-code,"TZ0");position:absolute;top:-6px;right:0;z-index:1;
+  display:grid;place-items:center;min-width:58px;height:46px;padding:0 8px;box-sizing:border-box;transform:rotate(4deg);
+  font:700 13px/1 var(--mono,"Geist Mono"),ui-monospace,monospace;letter-spacing:.12em;color:var(--look-ink);
+  background:color-mix(in srgb,var(--look-acc) 12%,var(--cream));border:2px dashed color-mix(in srgb,var(--look-acc) 55%,transparent);border-radius:4px;
+  box-shadow:0 0 0 4px var(--cream),0 0 0 5px var(--cream-edge);pointer-events:none}
+@media (max-width:640px){:root[data-look] .post-head::before{top:-4px;min-width:48px;height:36px;font-size:12px}}
+:root[data-look] .post-head{padding-right:72px}
+@media (max-width:640px){:root[data-look] .post-head{padding-right:56px}}
+
+/* the reading bar on top takes the look's colour */
+:root[data-look].reading .read-bar{background:var(--look-acc)}
+:root[data-look] .side-progress i{background:var(--look-acc)}
+
+/* section kickers: a small line above each section title, counted ("Turn 02", "Scene 03"...) */
+:root[data-motif] .post-body{counter-reset:sec}
+:root[data-motif] .post-body h2{counter-increment:sec}
+:root[data-motif] .post-body h2::before{display:block;margin-bottom:8px;font:700 12.5px/1 var(--mono,"Geist Mono"),ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--look-ink)}
+
+/* dividers: every motif swaps the plain rule for its own mark */
+:root[data-motif] .post-body hr{width:auto;border:0;height:22px;margin:26px auto;display:flex;align-items:center;justify-content:center;overflow:visible;
+  background:linear-gradient(90deg,transparent,var(--cream-edge) 30%,var(--cream-edge) 70%,transparent) center/min(320px,80%) 1px no-repeat}
+:root[data-motif] .post-body hr::after{content:"✦" / "";padding:0 12px;background:var(--cream);color:var(--look-ink);font-size:15px;line-height:22px}
+
+/* quotes: a common base the motifs dress */
+:root[data-motif] .post-body blockquote{position:relative;margin:14px 0;padding:16px 20px 16px 22px;border-left:0;border-radius:6px;
+  background:color-mix(in srgb,var(--look-acc) 9%,#fffdf8);box-shadow:inset 4px 0 0 var(--look-acc),0 0 0 1px var(--cream-edge)}
+
+/* ---------- 2. the motifs ---------- */
+
+/* the game's line under the title: a small HUD-like greeting in the game's own words (decorative, hidden from screen
+   readers by the empty alternative after the slash) */
+:root[data-motif] .post-head::after{order:9;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:2px;padding:7px 12px;border-radius:6px;
+  font:700 12.5px/1.2 var(--mono,"Geist Mono"),ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:pre;color:var(--look-ink);
+  background:color-mix(in srgb,var(--look-acc) 10%,#fffdf8);box-shadow:0 0 0 1px color-mix(in srgb,var(--look-acc) 30%,transparent)}
+:root[data-motif=action] .post-head::after{content:"▰▰▰▰▱   Skill ready" / "";transform:skewX(-8deg)}
+:root[data-motif=tactics] .post-head::after{content:"◆ ◇ ◇ ◇   Your turn" / ""}
+:root[data-motif=quest] .post-head::after{content:"❖   New quest · log updated" / "";border-radius:2px;box-shadow:0 0 0 2px var(--look-acc),0 0 0 4px #fffdf8,0 0 0 5px color-mix(in srgb,var(--look-acc) 40%,transparent)}
+:root[data-motif=story] .post-head::after{content:"▶ Auto    ≡ Log    ◆ Save" / "";border-radius:99px}
+:root[data-motif=cards] .post-head::after{content:"♠ ♥ ♦ ♣   Draw a card" / "";border-radius:10px}
+:root[data-motif=creature] .post-head::after{content:"◎   A wild article appeared!" / "";border-radius:8px;box-shadow:0 0 0 2px #3a3026}
+:root[data-motif=rhythm] .post-head::after{content:"♪ ♫ ♪   Ready… start!" / "";border-radius:99px}
+:root[data-motif=arena] .post-head::after{content:"0 : 0   Match start" / "";clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);padding-inline:18px}
+:root[data-motif=cozy] .post-head::after{content:"✿   A new day begins" / "";border-radius:99px}
+:root[data-motif=studio] .post-head::after{content:"✦   From the studio desk" / ""}
+:root[data-motif=screen] .post-head::after{content:"▶   Now showing" / "";background:#1d1712;color:#fbf3df;box-shadow:none}
+:root[data-motif=ledger] .post-head::after{content:"✎   From the notebook" / ""}
+
+/* action RPGs (Genshin, Wuthering Waves, ZZZ, Aether Gazer...): slashes, a combo counter, a skill-ready edge */
+:root[data-motif=action] .post-body h2::before{content:"Combo ×" counter(sec) / ""}
+:root[data-motif=action] .post-body h2{padding-left:16px;background:linear-gradient(var(--look-acc),var(--look-acc)) 0 12px/5px calc(100% - 12px) no-repeat;transform:none}
+:root[data-motif=action] .post-body hr::after{content:"/ / /" / "";letter-spacing:.3em;font-weight:800;font-style:italic}
+:root[data-motif=action] .post-body blockquote{border-radius:2px 14px 2px 14px;box-shadow:inset 6px 0 0 var(--look-acc),0 0 0 1px var(--cream-edge),6px 6px 0 -2px color-mix(in srgb,var(--look-acc) 30%,transparent)}
+:root[data-motif=action].reading .read-bar{background:repeating-linear-gradient(115deg,var(--look-acc) 0 14px,color-mix(in srgb,var(--look-acc) 65%,#fff) 14px 20px)}
+
+/* tactics and turn-based RPGs (Star Rail, Convallaria, Girls' Frontline 2, Ash Echoes): turns, tiles, a turn-order row */
+:root[data-motif=tactics] .post-body h2::before{content:"Turn " counter(sec,decimal-leading-zero) "  ◆ ◇ ◇" / "";white-space:pre}
+:root[data-motif=tactics] .post-body hr{background:none}
+:root[data-motif=tactics] .post-body hr::after{content:"" / "";width:132px;height:12px;padding:0;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--look-acc) 70%,#3a2a18) 0 12px,transparent 12px 18px,color-mix(in srgb,var(--look-acc) 30%,var(--cream)) 18px 30px,transparent 30px 36px)}
+:root[data-motif=tactics] .post-body blockquote{border-radius:4px;
+  background:linear-gradient(color-mix(in srgb,var(--look-acc) 6%,#fffdf8),color-mix(in srgb,var(--look-acc) 6%,#fffdf8)),
+    repeating-linear-gradient(0deg,var(--cream-edge) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--cream-edge) 0 1px,transparent 1px 24px);
+  background-blend-mode:multiply;box-shadow:inset 0 3px 0 var(--look-acc),0 0 0 1px var(--cream-edge)}
+
+/* story RPGs (Persona, our Contrary Quest): a quest log and a game window */
+:root[data-motif=quest] .post-body h2::before{content:"Quest " counter(sec,decimal-leading-zero) " · accepted" / ""}
+:root[data-motif=quest] .post-body hr::after{content:"❖" / ""}
+:root[data-motif=quest] .post-body blockquote{border-radius:10px;background:#fffdf8;box-shadow:0 0 0 2px var(--look-acc),0 0 0 5px #fffdf8,0 0 0 6px color-mix(in srgb,var(--look-acc) 50%,transparent)}
+:root[data-motif=quest] .post-body blockquote{margin:18px 6px}
+
+/* visual novels and story games (NieR, Ratchet, Liminal Outliers): chapters, and the text box with its arrow */
+:root[data-motif=story] .post-body h2::before{content:"Chapter " counter(sec,upper-roman) / ""}
+:root[data-motif=story] .post-body hr::after{content:"◆ ◇ ◆" / "";letter-spacing:.2em;font-size:11px}
+:root[data-motif=story] .post-body blockquote{padding-bottom:28px;border-radius:12px;background:color-mix(in srgb,var(--look-acc) 8%,#fffdf8);box-shadow:0 0 0 1px color-mix(in srgb,var(--look-acc) 45%,transparent),0 10px 24px -18px rgba(30,20,10,.5)}
+:root[data-motif=story] .post-body blockquote::after{content:"▼";position:absolute;right:16px;bottom:8px;font-size:12px;color:var(--look-ink);animation:look-next 1.2s ease-in-out infinite}
+@keyframes look-next{50%{transform:translateY(3px);opacity:.55}}
+
+/* card games (Pokémon TCG, Vanguard, Shadowverse, our Contrary Cards): suits, a sleeved card for quotes, a foil edge */
+:root[data-motif=cards] .post-body h2::before{content:"♠ Card " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=cards] .post-body .h-wrap:nth-of-type(4n+2) h2::before{content:"♥ Card " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=cards] .post-body .h-wrap:nth-of-type(4n+3) h2::before{content:"♦ Card " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=cards] .post-body .h-wrap:nth-of-type(4n) h2::before{content:"♣ Card " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=cards] .post-body hr::after{content:"♠ ♥ ♦ ♣" / "";letter-spacing:.25em;font-size:14px}
+:root[data-motif=cards] .post-body blockquote{border-radius:14px;padding:18px 22px;background:#fffdf8;
+  border:3px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px var(--cream-edge),0 12px 26px -16px rgba(30,20,10,.45)}
+:root[data-motif=cards] .post-body blockquote::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:16px;
+  background:linear-gradient(120deg,var(--look-acc),#f6e7a8 30%,#a8e0f6 50%,#e3b4f0 70%,var(--look-acc))}
+:root[data-motif=cards] .post-body blockquote{isolation:isolate}
+
+/* creature battlers (Pokémon, Coromon, Temtem): a battle text box and an HP bar for reading */
+:root[data-motif=creature] .post-body h2::before{content:"◎ Encounter " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=creature] .post-body hr::after{content:"◎ ◎ ◎" / "";letter-spacing:.2em}
+:root[data-motif=creature] .post-body blockquote{border-radius:10px;background:#fffdf8;box-shadow:0 0 0 3px #3a3026,0 0 0 6px #fffdf8,0 0 0 7px var(--cream-edge);margin:18px 8px}
+:root[data-motif=creature] .post-body blockquote::after{content:"▶";position:absolute;right:12px;bottom:8px;font-size:11px;color:#3a3026}
+:root[data-motif=creature].reading .read-bar{background:linear-gradient(90deg,#3fae5a 0 50%,#e3b51f 50% 80%,#d8453a 80%);background-size:100vw 100%}
+
+/* rhythm games: notes, an equaliser for dividers, a beat lane for quotes, a beat track for reading */
+:root[data-motif=rhythm] .post-body h2::before{content:"♪ Track " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=rhythm] .post-body hr{background:none}
+:root[data-motif=rhythm] .post-body hr::after{content:"" / "";width:120px;height:22px;padding:0;
+  background:linear-gradient(var(--look-acc),var(--look-acc)) 0 100%/8px 40% no-repeat,linear-gradient(var(--look-acc),var(--look-acc)) 14px 100%/8px 80% no-repeat,
+    linear-gradient(var(--look-acc),var(--look-acc)) 28px 100%/8px 55% no-repeat,linear-gradient(var(--look-acc),var(--look-acc)) 42px 100%/8px 100% no-repeat,
+    linear-gradient(var(--look-acc),var(--look-acc)) 56px 100%/8px 65% no-repeat,linear-gradient(var(--look-acc),var(--look-acc)) 70px 100%/8px 90% no-repeat,
+    linear-gradient(var(--look-acc),var(--look-acc)) 84px 100%/8px 45% no-repeat,linear-gradient(var(--look-acc),var(--look-acc)) 98px 100%/8px 70% no-repeat,
+    linear-gradient(var(--look-acc),var(--look-acc)) 112px 100%/8px 35% no-repeat}
+:root[data-motif=rhythm] .post-body blockquote{box-shadow:0 0 0 1px var(--cream-edge);background:
+  repeating-linear-gradient(180deg,var(--look-acc) 0 10px,transparent 10px 18px) 0 0/5px 100% no-repeat,color-mix(in srgb,var(--look-acc) 8%,#fffdf8)}
+:root[data-motif=rhythm].reading .read-bar{background:repeating-linear-gradient(90deg,var(--look-acc) 0 22px,transparent 22px 26px)}
+
+/* arenas (Pokémon UNITE, Overwatch, Beyblade): rounds, a VS divider, a scoreboard corner on quotes */
+:root[data-motif=arena] .post-body h2::before{content:"Round " counter(sec) / ""}
+:root[data-motif=arena] .post-body hr::after{content:"VS" / "";font:800 italic 15px/22px var(--display,"Geist"),system-ui,sans-serif;letter-spacing:.06em}
+:root[data-motif=arena] .post-body blockquote{border-radius:0 12px 0 12px;box-shadow:inset 0 0 0 1px var(--cream-edge);
+  background:linear-gradient(135deg,var(--look-acc) 0 18px,transparent 18px),color-mix(in srgb,var(--look-acc) 8%,#fffdf8)}
+:root[data-motif=arena].reading .read-bar{background:repeating-linear-gradient(90deg,var(--look-acc) 0 calc(20% - 3px),transparent calc(20% - 3px) 20%)}
+
+/* cosy life games (Petit Planet): petals and soft corners */
+:root[data-motif=cozy] .post-body h2::before{content:"✿ Day " counter(sec) / ""}
+:root[data-motif=cozy] .post-body hr::after{content:"✿  ✿  ✿" / "";white-space:pre}
+:root[data-motif=cozy] .post-body blockquote{border-radius:22px;box-shadow:0 0 0 1px color-mix(in srgb,var(--look-acc) 40%,transparent)}
+
+/* studio notes: a letterhead, numbered sections, notes in the margin with a strip of tape */
+:root[data-motif=studio] .post-sheet{border-top:3px double color-mix(in srgb,var(--look-acc) 70%,#3a1a14)}
+:root[data-motif=studio] .post-body h2::before{content:"§ " counter(sec,decimal-leading-zero) " · Studio notes" / ""}
+:root[data-motif=studio] .post-body hr::after{content:"✦  Artache  ✦" / "";white-space:pre;font:600 12px/22px var(--mono,"Geist Mono"),monospace;letter-spacing:.14em;text-transform:uppercase}
+:root[data-motif=studio] .post-body blockquote{margin:22px 8px 18px;padding:20px 22px 16px;border-radius:2px;transform:rotate(-.6deg);background:#fffbe9;
+  box-shadow:0 0 0 1px var(--cream-edge),0 12px 22px -16px rgba(30,20,10,.5);font-size:1.02em}
+:root[data-motif=studio] .post-body blockquote::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(2deg);
+  background:color-mix(in srgb,var(--look-acc) 22%,rgba(255,250,235,.7));box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* on screen (anime and film): sprocket holes down the paper, scenes, quotes as subtitles */
+:root[data-motif=screen] .post{position:relative}
+:root[data-motif=screen] .post-sheet{padding-left:clamp(34px,6vw,72px);padding-right:clamp(34px,6vw,72px)}
+:root[data-motif=screen] .post::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
+  background:repeating-linear-gradient(180deg,transparent 0 9px,#fbf3df 9px 19px,transparent 19px 28px) 7px 0/9px 100% no-repeat,
+    repeating-linear-gradient(180deg,transparent 0 9px,#fbf3df 9px 19px,transparent 19px 28px) calc(100% - 7px) 0/9px 100% no-repeat,
+    linear-gradient(#1d1712,#1d1712) 0 0/23px 100% no-repeat,linear-gradient(#1d1712,#1d1712) 100% 0/23px 100% no-repeat}
+:root[data-motif=screen] .post-body h2::before{content:"Scene " counter(sec,decimal-leading-zero) " · Take 1" / ""}
+:root[data-motif=screen] .post-body hr::after{content:"■ ■ ■" / "";font-size:9px;letter-spacing:.5em}
+:root[data-motif=screen] .post-body blockquote{text-align:center;border-radius:4px;padding:18px 26px;background:#1d1712;color:#fbf3df;box-shadow:none;font-style:italic}
+:root[data-motif=screen] .post-body blockquote a{color:#ffd98a}
+:root[data-motif=screen] .post-body blockquote :is(strong,b){color:#fff;background:none}
+:root[data-motif=screen] .post-cover{padding:14px 23px;box-sizing:border-box;background:#1d1712}
+
+/* essays: a ruled notebook with a margin line, numbered entries, quotes on a receipt */
+:root[data-motif=ledger] .post-sheet{background:
+  linear-gradient(90deg,transparent calc(clamp(20px,6vw,64px) - 14px),color-mix(in srgb,#d7182a 35%,transparent) calc(clamp(20px,6vw,64px) - 14px) calc(clamp(20px,6vw,64px) - 13px),transparent 0),
+  repeating-linear-gradient(180deg,transparent 0 31px,rgba(60,100,150,.07) 31px 32px)}
+:root[data-motif=ledger] .post-body h2::before{content:"No. " counter(sec,decimal-leading-zero) / ""}
+:root[data-motif=ledger] .post-body hr::after{content:"— ✎ —" / ""}
+:root[data-motif=ledger] .post-body blockquote{border-radius:0;padding:18px 22px 26px;background:#fffefa;font-family:var(--mono,"Geist Mono"),ui-monospace,monospace;font-size:.92em;line-height:1.6;
+  box-shadow:0 0 0 1px var(--cream-edge),0 10px 20px -16px rgba(30,20,10,.5);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x}
+
+/* the looks without a game's room: their display type */
+:root[data-look=studio],:root[data-look=essays],:root[data-look=screen]{--display:"Fraunces",Georgia,serif}
+:root:is([data-look=studio],[data-look=essays],[data-look=screen]) .post-head h1{font-weight:600;letter-spacing:-.02em;font-variation-settings:"opsz" 96}
+
+/* calm: nothing moves */
+@media (prefers-reduced-motion:reduce){:root[data-motif] .post-body blockquote::after{animation:none}}
+:root[data-motion="2"][data-motif] .post-body blockquote::after{animation:none}
+@media print{:root[data-look] .post{box-shadow:none;background:#fff}:root[data-look] .post-head::before,:root[data-motif=screen] .post::after{display:none}}
+
+/* phones: thinner film edges, so the text keeps its width */
+@media (max-width:640px){
+  :root[data-motif=screen] .post::after{background:
+    repeating-linear-gradient(180deg,transparent 0 7px,#fbf3df 7px 14px,transparent 14px 21px) 4px 0/6px 100% no-repeat,
+    repeating-linear-gradient(180deg,transparent 0 7px,#fbf3df 7px 14px,transparent 14px 21px) calc(100% - 4px) 0/6px 100% no-repeat,
+    linear-gradient(#1d1712,#1d1712) 0 0/14px 100% no-repeat,linear-gradient(#1d1712,#1d1712) 100% 0/14px 100% no-repeat}
+  :root[data-motif=screen] .post-cover{padding:10px 14px}
+  :root[data-motif=screen] .post-sheet{padding-left:28px;padding-right:28px}
+}

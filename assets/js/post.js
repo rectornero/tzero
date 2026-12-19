@@ -12,6 +12,7 @@
   // the end of the article. Loaded from here, so the frozen pages in post/ need no new tags.
   const reading = new Promise(ok => {
     if (!document.querySelector('link[href^="/assets/css/reading.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = '/assets/css/reading.css'; document.head.appendChild(l) }
+    if (!document.querySelector('link[href^="/assets/css/looks.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = '/assets/css/looks.css'; document.head.appendChild(l) }
     // the video player and the end card (post.css); frozen pages made before it existed get it here
     if (!document.querySelector('link[href^="/assets/css/post.css"]')) { const l = el('link'); l.rel = 'stylesheet'; l.href = '/assets/css/post.css'; document.head.appendChild(l) }
     if (window.TZREAD) return ok(window.TZREAD);
@@ -32,12 +33,13 @@
 
   // Where the article lives: the game it is about (Nero, 3 Dec 2026: game articles leave the Archive), else its category
   const game = () => window.TZW && document.documentElement.dataset.world === 'game' ? TZW.game : null;
-  const home = post => { const g = game(); return g ? { label: g.n, href: '/games/' + g.key } : { label: WIX.category(post).label, href: WIX.categoryUrl(post) } };
+  // A look that is not a game's room (studio notes, on screen, essays, a game without a room) has its own home
+  const home = post => { const g = game(); return g ? { label: g.n, href: g.home || '/games/' + g.key } : { label: WIX.category(post).label, href: WIX.categoryUrl(post) } };
   function crumbs(post) {
     const nav = document.getElementById('crumbs'), g = game();
-    if (g) { // TZERØ / Games / <game>, without the page's default "Latest"
+    if (g) { // TZERØ / Games / <game> (or TZERØ / Articles / <look>), without the page's default "Latest"
       const latest = nav.querySelector('a[href="/#latest"]'); if (latest) { const sep = latest.previousElementSibling; latest.remove(); if (sep && sep.tagName === 'SPAN') sep.remove() }
-      const a = el('a', '', 'Games'); a.href = '/games'; nav.append(el('span', '', '/'), a);
+      const room = !g.home, a = el('a', '', room ? 'Games' : 'Articles'); a.href = room ? '/games' : '/posts'; nav.append(el('span', '', '/'), a);
     }
     const h = home(post), a = el('a', '', h.label); a.href = h.href;
     nav.append(el('span', '', '/'), a);
@@ -385,10 +387,18 @@
     : fromLive().then(p => p || WIX.bySlug(slug));
   // The game world the article lives in (assets/worlds.json): the page travels there before it renders
   // An article about another studio's game wears that game instead of the Archive (assets/game-of.json)
+  // Every other article wears a look (Nero, 19 Dec 2026: no more Archive): assets/looks.json via TZW.lookOf. A look
+  // without its own picture sits on the article's cover. Our own games' worlds keep their scenes and get their touches.
   const withWorld = post => post && window.TZW ? TZW.ready.then(() => {
     const w = TZW.of(post);
-    return (!w || w === 'archive' ? TZW.gameOf(post.slug || slug) : Promise.resolve(null))
-      .then(g => g ? TZW.enterGame(g) : TZW.enter(w)).then(() => post);
+    if (w && w !== 'archive') return (TZW.worldMotif ? TZW.worldMotif(w) : Promise.resolve('')).then(m => {
+      if (m) root.dataset.motif = m; root.dataset.look = w; root.style.setProperty('--look-code', JSON.stringify(String(TZW.info(w).code || '').slice(0, 6))); return TZW.enter(w);
+    }).then(() => post);
+    return TZW.lookOf(post.slug || slug, !!post.own).then(g => {
+      if (!g) return TZW.enter('');
+      if (!g.art) { const c = WIX.cover(post); if (c && c.url) g.art = c.url }
+      return TZW.enterGame(g);
+    }).then(() => post);
   }) : post;
   source.then(withWorld).then(post => {
     if (!post) throw new Error('missing');

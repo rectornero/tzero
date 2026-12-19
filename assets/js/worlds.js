@@ -50,15 +50,34 @@ window.TZW = (() => {
   // known up front (12 Dec 2026, Nero: pages flashed the Archive look before a game's own): an article that wears a
   // game never travels through the Archive's gates
   let GOF = null; games().then(j => { GOF = j });
+  // Every other article wears a look (Nero, 19 Dec 2026: the Archive is gone): a game without a room, studio notes,
+  // on screen (anime and film) or essays. assets/looks.json lists them; looks.css paints the paper and its touches.
+  let LOOKS = null;
+  const looks = () => LOOKS || (LOOKS = fetch('/assets/looks.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const motifOf = (j, g) => (g && g.motif) || (g && j.motifs && j.motifs[g.code]) || '';
   const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
+  // The look of an article: its room, else its entry in looks.json (which may name a room), else own posts are studio
+  // notes and the rest essays. Always answers, so no article falls back to the old Archive.
+  const lookOf = (slug, own) => Promise.all([games(), looks()]).then(([G, L]) => {
+    const room = k => k && G.rooms && G.rooms[k] ? { key: k, ...G.rooms[k], room: true } : null;
+    let g = room(G.of && G.of[slug]);
+    if (!g) { const k = (L.of && L.of[slug]) || (own ? 'studio' : 'essays'); g = room(k) || (L.looks && L.looks[k] ? { key: k, ...L.looks[k] } : null) }
+    if (g) g.motif = motifOf(L, g);
+    return g;
+  });
+  const worldMotif = k => looks().then(L => (L.worlds && L.worlds[k]) || '');
   function gameInfo() {
     const g = GAME || {};
-    return { name: g.n || 'Games', code: g.code || 'GAME', genre: g.g || '', home: g.key ? '/games/' + g.key : '/games', dark: true,
-      fonts: 'family=Bricolage+Grotesque:opsz,wght@12..96,500..800' };
+    return { name: g.n || 'Games', code: g.code || 'GAME', genre: g.g || '', home: g.home || (g.key ? '/games/' + g.key : '/games'),
+      dark: g.dark !== false, fonts: 'family=Bricolage+Grotesque:opsz,wght@12..96,500..800' };
   }
   function wear(g) {
     GAME = g;
     root.dataset.game = g.key;
+    if (g.motif) root.dataset.motif = g.motif; else delete root.dataset.motif;
+    root.dataset.look = g.home ? g.key : 'game';
+    root.style.setProperty('--look-code', JSON.stringify(String(g.code || 'TZ0').slice(0, 6)));
+    root.style.setProperty('--look-name', JSON.stringify(String(g.n || '').slice(0, 40)));
     root.style.setProperty('--game-acc', g.a || '#7a8ce0');
     if (g.art && /^(\/assets\/|https:\/\/static\.wixstatic\.com\/)/.test(g.art)) root.style.setProperty('--game-art', 'url("' + g.art.replace(/["\\]/g, '') + '")');
     if (g.pos) root.style.setProperty('--game-pos', g.pos);
@@ -287,7 +306,7 @@ window.TZW = (() => {
   function strip(k) {
     const W = info(k), s = el('a', 'world-strip'); s.href = W.home || '/posts/worlds/' + k;
     s.dataset.world = k;
-    s.append(el('span', 'ws-code', W.code), el('span', 'ws-name', W.name), el('span', 'ws-genre', k === 'game' && GAME && GAME.m ? GAME.m : W.genre), el('span', 'ws-go', k === 'game' ? 'Everything on this game →' : 'More from this world →'));
+    s.append(el('span', 'ws-code', W.code), el('span', 'ws-name', W.name), el('span', 'ws-genre', k === 'game' && GAME && GAME.m ? GAME.m : W.genre), el('span', 'ws-go', k === 'game' ? (GAME && GAME.go) || 'Everything on this game →' : 'More from this world →'));
     return s;
   }
 
@@ -342,5 +361,5 @@ window.TZW = (() => {
     });
   });
 
-  return { ready, of, info, enter, gameOf, enterGame, get game() { return GAME }, get games() { return GAMES }, travel, preview, unpreview, decorate, strip, departures, stamps, get list() { return REG } };
+  return { ready, of, info, enter, gameOf, lookOf, worldMotif, enterGame, get game() { return GAME }, get games() { return GAMES }, travel, preview, unpreview, decorate, strip, departures, stamps, get list() { return REG } };
 })();

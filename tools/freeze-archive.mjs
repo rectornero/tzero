@@ -175,9 +175,20 @@ const headTitle = t => { t = oneGame(t); return (t + ' · TZERØ').length > 60 &
 const world = post => /^[a-z0-9-]{1,40}$/.test(post.world || '') ? post.world : !post.own && (post.categoryIds || []).includes('6fecd53b-e26c-46ca-a508-d8b36cda3c3b') ? 'archive' : '';
 // Articles about another studio's game wear that game (assets/game-of.json, made by build-games.mjs), not the Archive
 let GAME_OF = {}; try { GAME_OF = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/game-of.json'), 'utf8')).of || {} } catch (e) {}
+// Every other article wears a look from assets/looks.json (Nero, 19 Dec 2026: the Archive is gone); post.js and
+// worlds.js (TZW.lookOf) pick the same one, so the frozen page opens in it before any script runs
+let LOOKS = {}; try { LOOKS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/looks.json'), 'utf8')) } catch (e) {}
+const ROOM_KEYS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/game-of.json'), 'utf8')).rooms || {} } catch (e) { return {} } })();
+const motifOf = g => (g && g.motif) || (g && LOOKS.motifs && LOOKS.motifs[g.code]) || '';
 const worldAttr = post => {
-  const w = world(post), g = (!w || w === 'archive') && GAME_OF[post.slug];
-  return g ? ' data-world="game" data-game="' + esc(g) + '"' : w ? ' data-world="' + esc(w) + '"' : '';
+  const w = world(post);
+  if (w && w !== 'archive') { const m = LOOKS.worlds && LOOKS.worlds[w]; return ' data-world="' + esc(w) + '" data-look="' + esc(w) + '"' + (m ? ' data-motif="' + esc(m) + '"' : '') }
+  let k = GAME_OF[post.slug], room = !!(k && ROOM_KEYS[k]);
+  if (!room) { k = (LOOKS.of && LOOKS.of[post.slug]) || (post.own ? 'studio' : 'essays'); room = !!ROOM_KEYS[k] }
+  const g = room ? ROOM_KEYS[k] : LOOKS.looks && LOOKS.looks[k];
+  if (!g) return '';
+  const m = motifOf(g);
+  return ' data-world="game" data-game="' + esc(k) + '" data-look="' + esc(room ? 'game' : k) + '"' + (m ? ' data-motif="' + esc(m) + '"' : '') + (g.dark === false ? '' : ' data-dark');
 };
 // The game rooms (assets/games.json): each post's room and kind (guide, patch, review, essay), and the titles of
 // Nero's videos the rooms list

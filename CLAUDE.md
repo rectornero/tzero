@@ -87,6 +87,10 @@ burned almost a whole month.
   are edited once their script fires `tz:drawn`; those edits follow the drawn text, so they lapse if games.json changes it.
 - An article's game world is its top-level `world` key (a key of `assets/worlds.json`, owned by the redesign);
   the editor's "World" picker and the AI desk's `world` field set it.
+- Article looks (Nero, 2026-12-19: no more Archive look): every article without an own world wears a look. A game with a
+  room wears that room (`assets/game-of.json`); the rest are listed in `assets/looks.json` (games without a room, plus
+  studio notes, on screen, essays; unlisted own posts = studio, others = essays). `assets/css/looks.css` (loaded by
+  post.js) paints the creamy paper and each motif's touches; `freeze-archive.mjs` writes the same `data-look`/`data-motif`.
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its
   functions locally, Blobs faked). Run the first before pushing changes to `netlify/`.
 - No code-drawn pictures (Nero, 2026-11-29): no SVG, canvas or CSS illustrations as art (icons, the logo, Ache and
