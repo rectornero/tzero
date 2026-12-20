@@ -3,7 +3,7 @@
    Only the site owner gets an answer from /api/settings/crew; for everyone else this does nothing. */
 (() => {
   const go = () => {
-    const bar = document.querySelector('.ad-bar'); if (!bar || document.getElementById('pf-face-link')) return;
+    const bar = document.querySelector('.tza-bar'); if (!bar || document.getElementById('pf-face-link')) return;
     fetch('/api/settings/crew', { credentials: 'same-origin', headers: { 'x-tz': '1' } }).then(r => r.ok ? r.json() : null).then(j => {
       const list = (j && j.profiles) || []; if (!list.length) return;
       const p = list[0];

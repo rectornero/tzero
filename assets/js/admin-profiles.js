@@ -88,7 +88,7 @@
     const ids = {}; let n = 0;
     const field = (label, ctrl, hint, max) => {
       const id = 'pf-f' + (++n); ctrl.id = id; ids[label] = id;
-      const w = el('div', 'ad-field pf-field'); const l = el('label', '', label); l.htmlFor = id; w.append(l, ctrl);
+      const w = el('div', 'tza-field pf-field'); const l = el('label', '', label); l.htmlFor = id; w.append(l, ctrl);
       if (hint || max) { const s = el('small'); s.id = id + '-h'; ctrl.setAttribute('aria-describedby', s.id); w.append(s); const upd = () => { s.textContent = (hint || '') + (max ? (hint ? ' · ' : '') + ctrl.value.length + ' of ' + max : '') }; ctrl.addEventListener('input', upd); upd() }
       return w;
     };
