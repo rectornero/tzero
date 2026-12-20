@@ -317,19 +317,32 @@
   function gluePanel(p) {
     p.stuck = p.stuck || [];
     const box = el('div', { className: 'glue-panel' }, [el('b', { textContent: 'Polaroids and stickers on this page' }),
-      el('span', { className: 'help', textContent: ' Pick one, then click the page where it goes.' })]);
+      el('span', { className: 'help', textContent: ' Drag one where it goes on the page (or pick it, then click the spot).' })]);
     const isSticker = x => x.src.startsWith('img/stickers/');
     const mini = el('div', { className: 'mini' }), tools = el('div', { className: 'row' });
-    let pick = null;
+    let pick = null, dragged = false;
     const redraw = () => {
       mini.textContent = '';
       mini.append(el('div', { className: 'mini-text', textContent: (p.title || '') + '\n' + (p.text || '').slice(0, 400) }));
       p.stuck.forEach((x, i) => {
         const st = isSticker(x);
         const d = el('button', { type: 'button', className: st ? 'mini-pola mini-sticker' : 'mini-pola', title: st ? 'Sticker' : 'Photo' }, st ? [el('img', { src: photoUrl(x.src), alt: '' })] : [el('img', { src: photoUrl(x.src), alt: '' }), el('i')]);
-        Object.assign(d.style, { left: x.x + '%', top: x.y + '%', width: x.w + '%' }); d.style.setProperty('--r', x.r + 'deg');
+        Object.assign(d.style, { left: x.x + '%', top: (x.ly != null ? x.ly * 30 / 600 * 100 : x.y) + '%', width: x.w + '%' }); d.style.setProperty('--r', x.r + 'deg');
         d.setAttribute('aria-pressed', String(pick === i));
-        d.addEventListener('click', e => { e.stopPropagation(); pick = i; redraw(); });
+        d.addEventListener('click', e => { e.stopPropagation(); if (dragged) { dragged = false; return; } pick = i; redraw(); });
+        // drag it with the mouse (Nero, 20 Dec 2026: "Stickers are not draggable on the web version of the Diary")
+        d.addEventListener('pointerdown', e => {
+          if (e.button) return; e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch {}
+          const r = mini.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, sx = x.x, sy = x.ly != null ? x.ly * 30 / 600 * 100 : x.y; let moved = false;
+          const mv = ev => {
+            if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return; moved = true;
+            x.x = +Math.max(0, Math.min(100, sx + (ev.clientX - x0) / r.width * 100)).toFixed(1);
+            x.y = +Math.max(0, Math.min(100, sy + (ev.clientY - y0) / r.height * 100)).toFixed(1);
+            d.style.left = x.x + '%'; d.style.top = x.y + '%';
+          };
+          const up = () => { d.removeEventListener('pointermove', mv); if (moved) { delete x.ly; dragged = true; pick = i; touch(); redraw(); } };
+          d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up, { once: true });
+        });
         mini.append(d);
       });
       tools.textContent = '';
@@ -337,7 +350,8 @@
         const x = p.stuck[pick];
         const st = isSticker(x);
         const size = el('input', { type: 'range', min: st ? 8 : 18, max: st ? 40 : 50, value: x.w });
-        size.addEventListener('input', () => { x.w = +size.value; touch(); redraw(); });
+        // slide it freely: only the picture changes size while you slide, the panel is not rebuilt under the mouse (Nero, 20 Dec 2026)
+        size.addEventListener('input', () => { x.w = +size.value; touch(); const m = mini.querySelectorAll('.mini-pola')[pick]; if (m) m.style.width = x.w + '%'; });
         const un = el('button', { type: 'button', className: 'btn danger', textContent: st ? 'Peel off' : 'Unglue' });
         un.addEventListener('click', () => { p.stuck.splice(pick, 1); pick = null; touch(); redraw(); });
         if (st) tools.append(field('Size', 'Tiny to a big one', size), un);
@@ -351,7 +365,7 @@
     mini.addEventListener('click', e => {
       if (pick === null) return;
       const r = mini.getBoundingClientRect(), x = p.stuck[pick];
-      x.x = +(((e.clientX - r.left) / r.width) * 100).toFixed(1); x.y = +(((e.clientY - r.top) / r.height) * 100).toFixed(1);
+      x.x = +(((e.clientX - r.left) / r.width) * 100).toFixed(1); x.y = +(((e.clientY - r.top) / r.height) * 100).toFixed(1); delete x.ly;
       touch(); redraw();
     });
     const shelf = el('div', { className: 'shelf small' });
