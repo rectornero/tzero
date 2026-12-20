@@ -71,11 +71,25 @@ const DiaryFmt = (() => {
   };
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="64" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 
-  let book = null;
-  for (const u of ['/api/book', '/book.json']) {
-    try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) { book = await r.json(); if (book && Array.isArray(book.days)) break; book = null; } } catch {}
-  }
-  if (!book) return;
+  // open at once from the copy kept on this device, then check for a newer one (Nero, 20 Dec 2026: the diary lagged
+  // and showed an empty page while it loaded); a newer diary replaces the copy and the page opens again once
+  const KEEP = 'md-book';
+  // the reader's pencils and the marks load alongside the pages, not after them
+  let meP = fetch('/api/me').catch(() => null), marksP = fetch('/api/marks').catch(() => null);
+  let book = null, kept = null;
+  try { kept = localStorage.getItem(KEEP); const k = kept && JSON.parse(kept); if (k && Array.isArray(k.days)) book = k; } catch {}
+  const newer = (async () => {
+    for (const u of ['/api/book', '/book.json']) {
+      try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) { const t = await r.text(), b = JSON.parse(t); if (b && Array.isArray(b.days)) return t; } } catch {}
+    }
+    return null;
+  })();
+  if (!book) { const t = await newer; if (!t) return; book = JSON.parse(t); try { localStorage.setItem(KEEP, t); } catch {} }
+  else newer.then(t => {
+    if (!t || t === kept) return;
+    try { localStorage.setItem(KEEP, t); } catch {}
+    if (!sessionStorage.getItem('md-reopened')) { sessionStorage.setItem('md-reopened', '1'); location.reload(); }
+  });
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const paras = (page, text) => DiaryFmt.blocks(text).forEach(b => page.appendChild(DiaryFmt.paragraph(document, b)));
@@ -140,6 +154,8 @@ const DiaryFmt = (() => {
     });
     if (low) page.style.minHeight = `calc(var(--lh) * ${Math.ceil(low) + 2})`;
     if (wraps) { wrapPages.add(page); requestAnimationFrame(() => wrapFloats(page)); }
+    // Licensing LIC-067 (18 Dec 2026): Mist's stickers are GPT Images, so a page with one says so once, at its foot
+    if ((list || []).some(p => p.src.startsWith('img/stickers/'))) page.appendChild(el('p', 'ai-note', 'Stickers made with AI'));
   };
   // Mist's drawings: strokes drawn with her pens in the writing app, redrawn to the page's size
   const INKS = { ink: '#3f3d66', coral: '#f0706a', yellow: '#e9b63c', graphite: '#6d6a8f' };
@@ -168,7 +184,8 @@ const DiaryFmt = (() => {
   const holder = document.getElementById('pages'), back = holder.querySelector('.page.back');
   { const ins = section('inside', 'Inside the cover'); ins.classList.add('inside');
     ins.appendChild(el('ul', 'signed')); holder.insertBefore(ins, holder.querySelector('.page.cover').nextSibling); }
-  const days = [...book.days].filter(d => d.date).sort((a, b) => a.date.localeCompare(b.date));
+  // only pages with something on them (Nero, 20 Dec 2026: "all unused pages" go)
+  const days = [...book.days].filter(d => d.date && (d.title || d.text || d.pic || (d.stuck || []).length || (d.draw || []).length)).sort((a, b) => a.date.localeCompare(b.date));
   const today = localDay();
   days.forEach((d, i) => {
     const s = section('days', longDate(d.date)); s.dataset.day = d.date;
@@ -203,14 +220,22 @@ const DiaryFmt = (() => {
   });
   if (book.backTitle) document.getElementById('back-t').textContent = book.backTitle;
   if (book.backText) document.getElementById('back-p').textContent = book.backText;
+  if (!book.backTitle && !book.backText) back.remove();   // an empty last page is an unused page
 
   // ---- the notebook ----
   const bookEl = document.getElementById('book');
   const pages = [...holder.querySelectorAll(':scope > .page')];
+  // turn buttons drawn in pencil at the foot of every page (Nero, 20 Dec 2026: "add cute buttons that look like drawings on
+  // every page", instead of swiping, which on Android is the system's back gesture)
+  const ARROW = d => `<svg viewBox="0 0 64 28" aria-hidden="true"><path d="${d ? 'M6 15c10-2 26-3 46-1M41 6c5 3 9 6 12 8-4 2-8 5-12 9' : 'M58 13c-10 2-26 3-46 1M23 22c-5-3-9-6-12-8 4-2 8-5 12-9'}"/></svg>`;
+  pages.forEach((p, k) => {
+    if (k > 0) { const b = p.appendChild(el('button', 'turn turn-back')); b.type = 'button'; b.innerHTML = ARROW(false); b.append(el('span', '', p.dataset.day && k > 0 && pages[k - 1].dataset.day ? 'the day before' : 'back')); b.setAttribute('aria-label', 'Turn back a page'); }
+    if (k < pages.length - 1) { const b = p.appendChild(el('button', 'turn turn-on')); b.type = 'button'; b.innerHTML = ARROW(true); b.prepend(el('span', '', p.classList.contains('cover') ? 'open' : pages[k + 1].dataset.day && p.dataset.day ? 'the next day' : 'next')); b.setAttribute('aria-label', 'Turn the page'); }
+  });
   const prev = document.getElementById('prev'), next = document.getElementById('next');
   const pno = document.getElementById('pno'), lampsBox = document.getElementById('lamps');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) bookEl.classList.add('still');
+  // no page-turn animation for anyone (Nero, 20 Dec 2026: "remove animations, if that is the problem")
+  const still = true; bookEl.classList.add('still');
   const dayPages = pages.filter(p => p.dataset.day);
   const lastIdx = dayPages.length ? pages.indexOf(dayPages[dayPages.length - 1]) : 1;
   let cur = 0;
@@ -263,13 +288,7 @@ const DiaryFmt = (() => {
     if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
     if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
   });
-  let sx = null, sy = 0;
-  bookEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  bookEl.addEventListener('touchend', e => {
-    if (sx === null) return;
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1));
-  });
+  // no swipe to turn on phones (Nero, 20 Dec 2026: on Android a side swipe is the system's back gesture): the page corners turn
 
   const peek = document.getElementById('peek');
   document.querySelectorAll('.photo').forEach(b => b.addEventListener('click', () => {
@@ -447,14 +466,14 @@ const DiaryFmt = (() => {
   const names = () => { const s = new Set(); allMarks.forEach(m => { if (m.name) s.add(m.name); }); if (me && me.name) s.add(me.name); return [...s].slice(0, 40); };
 
   async function inkUp() {
-    const r = await fetch('/api/me').catch(() => null);
+    const r = await (meP || fetch('/api/me').catch(() => null)); meP = null;
     if (!r || !r.ok) { pencils.hidden = true; drawInside([]); return; }
     me = await r.json();
     if (typeof me.inkLeft === 'number') { inkLeft = me.inkLeft; INK = me.ink || INK; refreshPen(); }
     if (typeof me.left === 'number') { left = me.left; CAP = me.cap || CAP; wear(); if (left < 1 && me.named) note.classList.add('is-tired'); }
     if (me.view) { pencils.hidden = true; inkOn = false; }   // Mist's own look: no pencils
     else inkOn = true;
-    const mr = await fetch('/api/marks').catch(() => null);
+    const mr = await (marksP || fetch('/api/marks').catch(() => null)); marksP = null;
     allMarks = mr && mr.ok ? (await mr.json()).marks : [];
     allMarks.forEach(m => { const p = pages.find(x => keyOf(x) === m.page); if (p) drawMark(p, m); });
     drawInside(names());
@@ -638,6 +657,7 @@ const DiaryFmt = (() => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') zoomOut(); });
   addEventListener('resize', zoomOut);
 
+  holder.addEventListener('click', e => { const t = e.target.closest('.turn'); if (!t) return; e.stopPropagation(); const on = t.classList.contains('turn-on'); show(cur + (on ? 1 : -1)); const f = pages[cur].querySelector(on ? '.turn-on' : '.turn-back') || pages[cur].querySelector('.turn'); if (f) f.focus({ preventScroll: true }); }, true);
   // page corners: touch the bottom corners to turn (the arrows stay for keyboards and screen readers only)
   const cNext = bookEl.appendChild(el('button', 'corner corner-next')); cNext.type = 'button'; cNext.setAttribute('aria-hidden', 'true'); cNext.tabIndex = -1;
   const cPrev = bookEl.appendChild(el('button', 'corner corner-prev')); cPrev.type = 'button'; cPrev.setAttribute('aria-hidden', 'true'); cPrev.tabIndex = -1;
