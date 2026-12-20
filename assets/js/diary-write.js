@@ -464,7 +464,21 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/write-sw.js', { scope: '/write' }).catch(() => {});
   addEventListener('online', state); addEventListener('offline', state);
   addEventListener('pagehide', () => { clearTimeout(saveT); save(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(saveT); save(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(saveT); save(); } else checkNew(); });
+  // a new version of the app (Nero, 20 Dec 2026: "I don't see them on my writing app"): an installed app on a phone
+  // comes back from the background without loading again, so on every return it asks for the page and, if its script
+  // is a newer one, keeps the words on the phone and reloads itself
+  const mine = (document.querySelector('script[src*="diary-write.js"]') || {}).src || '';
+  let lastCheck = 0;
+  async function checkNew() {
+    if (!navigator.onLine || Date.now() - lastCheck < 60000) return; lastCheck = Date.now();
+    try {
+      const html = await (await fetch('/write', { cache: 'no-store' })).text();
+      const m = html.match(/diary-write\.js\?v=[\w-]+/);
+      if (m && mine && !mine.includes(m[0])) { clearTimeout(saveT); save(); location.reload(); }
+    } catch {}
+  }
+  addEventListener('focus', checkNew); setTimeout(checkNew, 3000);
 
   function gate() { $('gate').hidden = false; $('app').hidden = true; $('tools').hidden = true; $('top').hidden = true; }
   function open() { $('gate').hidden = true; $('app').hidden = false; $('tools').hidden = false; $('top').hidden = false; show(store.day || localDay()); }
