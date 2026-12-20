@@ -229,10 +229,10 @@
     const names = Object.fromEntries(readers.map(r => [r.key.slice(2), r.name]));
     const linkName = Object.fromEntries(links.map(l => [l.id, l.name]));
     // a page shows its newest 60 marks (SHOWN in diary/functions/api/marks.js); older ones wait in the archive, never lost
-    const marks = (data.marks || []).filter(m => !m.removed).sort((a, b) => b.at - a.at);
+    const CLEAN_BEFORE = Date.parse('2026-12-20T14:30:00Z');   // marks before this were deleted (_lib.js CLEAN_BEFORE)
+    const marks = (data.marks || []).filter(m => !m.removed && !(m.at < CLEAN_BEFORE)).sort((a, b) => b.at - a.at);
     const RETIRED = ['2c1842ef'];   // links whose marks went to the archive (diary/functions/_lib.js RETIRED)
-    const CLEAN_BEFORE = Date.parse('2026-12-17T21:55:00Z');   // marks before this went to the archive (_lib.js CLEAN_BEFORE)
-    const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid) || m.at < CLEAN_BEFORE) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
+    const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid)) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
     const onPages = marks.filter(m => !m.archived), archived = marks.filter(m => m.archived);
     box.append(el('h3', { textContent: 'Marks on the pages (' + onPages.length + ')' }), el('p', { className: 'help', textContent: 'Ink stays for readers. Only you can take a mark away. Each reader can make 20 marks a day once they have a name. A page shows its newest 60; older ones move to the archive below.' }));
     // one tap for a clean diary (Nero, 17 Dec 2026: "delete Test scribbles"); marks are only flagged removed, never erased

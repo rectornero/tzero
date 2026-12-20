@@ -12,7 +12,7 @@ export const SHOWN = 60;      // newest marks shown on a page; older ones move t
 // today's marks by one reader that are still in the diary: marks Nero takes away (or a retired link's) give the
 // pencil back (17 Dec 2026: Nero's pencils were worn down by test marks he had already cleared)
 export const todayCount = (marks, uid) => { const d = new Date().toISOString().slice(0, 10);
-  return marks.filter(m => m.uid === uid && !m.removed && !RETIRED.has(m.lid) && new Date(m.at).toISOString().slice(0, 10) === d).length; };
+  return marks.filter(m => m.uid === uid && !m.removed && !RETIRED.has(m.lid) && !(m.at < (globalThis.DIARY_CLEAN_BEFORE ?? CLEAN_BEFORE)) && new Date(m.at).toISOString().slice(0, 10) === d).length; };
 export const dayKey = uid => 'n/' + uid + '/' + new Date().toISOString().slice(0, 10);
 // the marks a page shows: the newest SHOWN of those not removed; the rest are "archived" (the editor still lists them)
 export function onPage(marks) {
