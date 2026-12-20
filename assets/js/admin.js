@@ -187,14 +187,14 @@
   const LABEL = { IMAGE: 'Picture', GALLERY: 'Gallery', VIDEO: 'YouTube', HTML: 'Scene code', BUTTON: 'Button', TABLE: 'Table', CODE_BLOCK: 'Code', vn: 'Visual novel', hotspots: 'Hotspots', compare: 'Before / after', cards: 'Flip cards', slides: 'Story slides', ache: "Ache's lines", ask: "Reader's choice", POLL: 'Poll (kept from the original)', AUDIO: 'Audio (kept from the original)', EMBED: 'Embed (kept from the original)', GIF: 'GIF (kept from the original)', LINK_PREVIEW: 'Link card (kept from the original)', APP_EMBED: 'App box (kept from the original)', FILE: 'File (kept from the original)' };
   const kindOf = n => n.type === 'TZ_BLOCK' ? n.blockData && n.blockData.kind : n.type;
   function atom(node) {
-    const box = el('figure', 'ad-atom');
+    const box = el('figure', 'tza-atom');
     box.contentEditable = 'false';
     box.dataset.node = JSON.stringify(node);
-    const bar = el('div', 'ad-atom-bar');
-    const label = el('span', 'ad-atom-label', LABEL[kindOf(node)] || node.type);
+    const bar = el('div', 'tza-atom-bar');
+    const label = el('span', 'tza-atom-label', LABEL[kindOf(node)] || node.type);
     bar.append(label);
     const btn = (t, title, fn) => { const b = el('button', '', t); b.type = 'button'; b.title = title; b.onclick = e => { e.preventDefault(); fn() }; bar.append(b); return b };
-    const view = el('div', 'ad-atom-view');
+    const view = el('div', 'tza-atom-view');
     if (node.type === 'HTML') {
       const code = (node.htmlData && node.htmlData.html) || '';
       fingerprint(code).then(f => { label.textContent = 'Scene code · ' + f; box.dataset.fp = f });
@@ -206,7 +206,7 @@
       view.append(sceneCard(code, h));
     } else {
       const r = RICOS.render({ nodes: [node] });
-      view.append(r.childNodes.length ? r : el('p', 'ad-empty', 'Nothing to show yet: edit it'));
+      view.append(r.childNodes.length ? r : el('p', 'tza-empty', 'Nothing to show yet: edit it'));
     }
     if (CRAFTS.can(node)) btn('✎ Edit', 'Edit', () => CRAFTS.edit(node).then(n => n && box.replaceWith(atom(n))).then(changed));
     btn('↑', 'Move up', () => { const p = box.previousElementSibling; if (p) { p.before(box); changed() } });
@@ -216,7 +216,7 @@
     return box;
   }
   function sceneCard(code, h) {
-    const c = el('div', 'ad-scene-card');
+    const c = el('div', 'tza-scene-card');
     c.append(el('b', '', 'Interactive scene'), el('span', '', Math.round(code.length / 100) / 10 + ' KB · ' + (h === 'auto' ? 'fits its content' : (parseInt(h, 10) || 480) + ' px tall') + ' · press Run to play it here'));
     return c;
   }
@@ -525,7 +525,7 @@
     for (const x of [body]) x.contentEditable = on ? 'false' : 'true';
     for (const x of [title, dek]) x.contentEditable = on ? 'false' : 'plaintext-only';
     $('preview').textContent = on ? 'Back to editing' : 'Preview';
-    if (on) { const p = el('div', 'post-body ad-previewbody'); p.id = 'pv'; p.append(RICOS.render({ nodes: toRicos(body) })); body.hidden = true; body.after(p) }
+    if (on) { const p = el('div', 'post-body tza-previewbody'); p.id = 'pv'; p.append(RICOS.render({ nodes: toRicos(body) })); body.hidden = true; body.after(p) }
     else { const p = $('pv'); if (p) p.remove(); body.hidden = false }
   };
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(false) } });
@@ -538,13 +538,13 @@
     mineSlugs = new Set(items.map(it => it.slug)); drawOnsite();
     const nav = $('items');
     nav.replaceChildren(...items.map(it => {
-      const a = el('button', 'ad-item' + (doc && doc.slug === it.slug ? ' on' : '')); a.type = 'button';
+      const a = el('button', 'tza-item' + (doc && doc.slug === it.slug ? ' on' : '')); a.type = 'button';
       const st = it.published ? (it.publishAt && Date.parse(it.publishAt) > Date.now() ? 'Scheduled' : 'Live') : 'Draft';
-      a.append(el('b', '', it.title || it.slug), el('span', 'ad-chip ' + st.toLowerCase(), (it.kind === 'page' ? 'Page · ' : '') + st));
+      a.append(el('b', '', it.title || it.slug), el('span', 'tza-chip ' + st.toLowerCase(), (it.kind === 'page' ? 'Page · ' : '') + st));
       a.onclick = () => open(it.slug);
       return a;
     }));
-    if (!items.length) nav.append(el('p', 'ad-empty', 'Nothing here yet. Start an article!'));
+    if (!items.length) nav.append(el('p', 'tza-empty', 'Nothing here yet. Start an article!'));
   }
   async function open(slug) {
     if (dirty && !(await CRAFTS.confirm('Leave this draft? Unsaved changes are kept only in this browser\'s crash copy.'))) return;
@@ -565,14 +565,14 @@
     const words = q.split(/\s+/).filter(Boolean);
     const hits = onsite.filter(p => !mineSlugs.has(p.s) && words.every(w => (p.t + ' ' + p.s + ' ' + (p.c || '')).toLowerCase().includes(w)));
     nav.replaceChildren(...hits.slice(0, q ? 40 : 12).map(p => {
-      const a = el('button', 'ad-item' + (doc && doc.slug === p.s ? ' on' : '')); a.type = 'button';
-      a.append(el('b', '', p.t), el('span', 'ad-chip', (p.c || 'Article') + (p.d ? ' · ' + p.d.slice(0, 4) : '')));
+      const a = el('button', 'tza-item' + (doc && doc.slug === p.s ? ' on' : '')); a.type = 'button';
+      a.append(el('b', '', p.t), el('span', 'tza-chip', (p.c || 'Article') + (p.d ? ' · ' + p.d.slice(0, 4) : '')));
       a.onclick = () => open(p.s).catch(e => status('Could not open it: ' + e.message, true));
       return a;
     }));
     const more = hits.length - nav.childElementCount;
-    if (more > 0) nav.append(el('p', 'ad-empty', more + ' more: type to narrow it down'));
-    if (!hits.length) nav.append(el('p', 'ad-empty', 'Nothing matches.'));
+    if (more > 0) nav.append(el('p', 'tza-empty', more + ' more: type to narrow it down'));
+    if (!hits.length) nav.append(el('p', 'tza-empty', 'Nothing matches.'));
   }
   function loadOnsite() {
     if (local || onsite || !$('onsite')) return;
