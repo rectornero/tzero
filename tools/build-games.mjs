@@ -40,7 +40,6 @@ const GAMES = [
   G('neverness-to-everness', 'Neverness to Everness', 'action', { art: { src: '/assets/img/games/press/neverness-to-everness.webp', credit: "© Hotta Studio / Perfect World Games · Steam store key art", href: 'https://store.steampowered.com/app/4508340/' }, maker: 'Hotta Studio', status: 'playing', accent: '#8f6ad6', match: /neverness to everness/i, start: 'game-overview-neverness-to-everness', take: 'A city-life open world with its own ideas about what a gacha can give away.' }),
   G('honkai-star-rail', 'Honkai: Star Rail', 'tactics', { art: { src: '/assets/img/games/press/honkai-star-rail.webp', credit: "© HoYoverse · Epic Games Store key art", href: 'https://store.epicgames.com/p/honkai-star-rail' }, maker: 'HoYoverse', status: 'left', accent: '#7a8ce0', match: /star rail|\bhsr\b/i, start: 'my-journey-honkai-star-rail', take: 'The game the journal knew best, from meta guides to why Nero kept going back.' }),
   G('sword-of-convallaria', 'Sword of Convallaria', 'tactics', { shots: S('sword-of-convallaria', 5, "© XD · Steam store screenshots", 'https://store.steampowered.com/app/2526380/'), art: { src: '/assets/img/games/press/sword-of-convallaria.webp', credit: "© XD · Steam store key art", href: 'https://store.steampowered.com/app/2526380/' }, maker: 'XD', status: 'left', accent: '#b8873e', match: /sword of convallaria/i, start: 'first-impressions-sword-of-convallaria', take: 'A tactics RPG with a painter\'s eye, covered character by character in 2024.' }),
-  G('ash-echoes', 'Ash Echoes', 'tactics', { art: { src: '/assets/img/games/press/ash-echoes.webp', credit: "© Neocraft · launch key visual from Neocraft's press release", href: 'https://www.bluestacks.com/blog/news/ash-echoes-launch-en.html' }, maker: 'Neocraft', status: 'left', accent: '#d07a5a', match: /ash echoes/i, start: 'beginner-guide-pulls-shop-ash-echoes', take: 'Real-time tactics with a deep build system, explained from the ground up.' }),
   G('girls-frontline-2', "Girls' Frontline 2: Exilium", 'tactics', { shots: S('girls-frontline-2', 4, "© Sunborn · Steam store screenshots", 'https://store.steampowered.com/app/3347400/'), art: { src: '/assets/img/games/press/girls-frontline-2.webp', credit: "© Sunborn · Steam store key art", href: 'https://store.steampowered.com/app/3347400/' }, maker: 'Sunborn', status: 'left', accent: '#9aa5b8', match: /girls'? frontline/i, start: 'first-impressions-gameplay-review-girls-frontline-2-exilium', take: 'Turn-based tactics on a grid, covered at its global launch.' }),
   // our games use the same pictures as the homepage cards Nero liked (round 6)
   G('starchasers', 'Contrary Quest', 'tactics', { maker: 'Artache', ours: true, status: 'making', accent: '#8a6ad6', world: 'starchasers', home: '/starchasers', art: { src: '/assets/img/starchasers/sonnet-canal-market.webp', credit: 'Artache' }, take: 'Our space-fantasy RPG, where every boss you befriend frees one gacha mechanic for everyone.' }),
@@ -130,6 +129,8 @@ const version = t => { const m = t.match(/\b(?:v\.?\s*)?(\d\.\d)\b/i); return m 
 const rooms = Object.fromEntries([...GAMES, ...SHELVES].map(g => [g.key, { ...g, posts: [] }]));
 const loose = [];
 for (const r of rows) {
+  // the game picked in the editor ("Game", or "Write an article" on a game's page) wins over guessing from the title
+  if (r.g && rooms[r.g]) { rooms[r.g].posts.push(r); continue }
   if (r.w === 'starchasers' || r.w === 'liminal-outliers' || r.w === 'deadend' || r.w === 'overgame' || r.w === 'ai-ice') { rooms[r.w === 'deadend' ? 'limout-lost-memories' : r.w].posts.push(r); continue }
   let key = SLUG[r.s] || (GAMES.find(g => g.slugs && g.slugs.includes(r.s)) || {}).key;
   if (!key) { const t = r.t; const g = GAMES.find(g => g.match && (g.match.test(t.split('|').pop()) || g.match.test(t))); key = g && g.key }
@@ -200,11 +201,20 @@ const banners = new Map();
 // Wix stored the video as the post's cover (media.embedMedia). Only on article cards, never as a room's picture.
 // thumbnails showing an old Contrary Quest character or avatar (Licensing LIC-052 check, 4 Dec 2026): room picture instead
 const NO_THUMB = new Set([]); // none: the Bushiroad avatar is commissioned art, cleared (Nero + Licensing, 4 Dec)
+// Since 18 Dec 2026 (Nero: "grab YouTube thumbnails" for the articles) any article that embeds one of his own videos
+// shows its first one, not only the posts Wix saved with a video cover; tools/channel/own-videos.json lists the ids
+// checked to be on his channel (tools/own-videos.mjs), so another creator's video never becomes a cover.
+const OWN_VIDEOS = (() => { try { return new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/channel/own-videos.json'), 'utf8')).ids) } catch (e) { return new Set() } })();
+const YT_ID = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|i\.ytimg\.com\/vi\/)([\w-]{11})/g;
 function videoThumb(p) {
   if (NO_PICTURE.has(p.s) || NO_THUMB.has(p.s)) return null;
   let d; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', p.s + '.json'), 'utf8')) } catch (e) { return null }
-  const e = d.media && d.media.embedMedia, m = e && /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\//.exec((e.thumbnail && e.thumbnail.url) || '');
-  return m ? 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg' : null;
+  // a picture cover of the article's own stays its banner
+  if (d.media && d.media.wixMedia && d.media.wixMedia.image) return null;
+  for (const m of (JSON.stringify(d.media || {}) + JSON.stringify(d.richContent || {})).matchAll(YT_ID)) {
+    if (OWN_VIDEOS.has(m[1])) return 'https://i.ytimg.com/vi/' + m[1] + '/maxresdefault.jpg';
+  }
+  return null;
 }
 const banner = p => { if (!banners.has(p.s)) { const v = videoThumb(p), u = !v && postPicture(p, 400); banners.set(p.s, v || (u ? sized(u, 640, 360) : null)) } return banners.get(p.s) };
 
@@ -268,7 +278,24 @@ const OURS_ORDER = ['starchasers', 'liminal-outliers', 'ai-ice', 'survivathon', 
 const OURS_WITH = { starchasers: 'our-place', 'liminal-outliers': 'limout-lost-memories' };
 const LABELS = { 'nexus-anima': 'Upcoming', 'contrary-garden': 'Coming soon', 'our-place': 'Almost done', starchasers: 'Upcoming', 'liminal-outliers': 'In the works' };
 const out = { built: new Date().toISOString().slice(0, 10), genres: GENRES, codes: CODES, shelves: SHELVES.map(s => s.key), showcase: SHOWCASE, sometimes: SOMETIMES, showAs: SHOW_AS, trying: TRYING, fresh: FRESH, oursOrder: OURS_ORDER, oursWith: OURS_WITH, rooms: {} };
+// PC links not tied to Steam where the game has one (Nero, 18 Dec 2026): the official launcher site, Epic, or the
+// Microsoft Store. Games whose PC version is only on Steam (or where no other page was confirmed) keep Steam.
+// The picture credit keeps naming where the art came from; only the link changes.
+const PC_PAGE = {
+  'wuthering-waves': 'https://wutheringwaves.kurogames.com/en/', 'zenless-zone-zero': 'https://zenless.hoyoverse.com/en-us/',
+  'neverness-to-everness': 'https://nte.perfectworld.com/en', 'girls-frontline-2': 'https://gf2exilium.sunborngame.com/',
+  coromon: 'https://store.epicgames.com/en-US/p/coromon-d4ef84', 'nier-automata': 'https://www.xbox.com/en-us/play/games/nierautomata-become-as-gods-edition/bppzvt8bz15n',
+  'stella-sora': 'https://stellasora.global/', 'arknights-endfield': 'https://endfield.gryphline.com/en-us',
+  '007-first-light': 'https://store.epicgames.com/p/007-first-light-182cea', omori: 'https://www.omori-game.com/',
+  'monster-hunter-rise': 'https://www.xbox.com/en-us/games/store/monster-hunter-rise/9n1vp8wdqk4d',
+  snowbreak: 'https://store.epicgames.com/en-US/p/snowbreak-containment-zone-abc820', 'reverse-1999': 'https://re1999.bluepoch.com/en/home/',
+  'persona-3-reload': 'https://persona.atlus.com/p3r/', 'metaphor-refantazio': 'https://metaphor.atlus.com/',
+};
+const steam = u => /store\.steampowered\.com/.test(u || '');
 for (const room of Object.values(rooms)) {
+  const pc = PC_PAGE[room.key];
+  if (pc && room.art && steam(room.art.href)) room.art = { ...room.art, href: pc };
+  if (pc && room.shots && steam(room.shots.href)) room.shots = { ...room.shots, href: pc };
   const posts = room.posts.sort((a, b) => b.d.localeCompare(a.d)).map(p => ({ s: p.s, t: p.t.replace(/\s*\|\s*[^|]+$/, '').trim() || p.t, d: p.d, k: kind(p.t), v: version(p.t), m: p.m, e: blurb(p), ...(banner(p) ? { i: banner(p) } : {}) }));
   const years = posts.map(p => +p.d.slice(0, 4)).filter(Boolean);
   const { match, slugs, posts: _, ...meta } = room;
@@ -276,9 +303,23 @@ for (const room of Object.values(rooms)) {
   if (relOf[room.key] && relOf[room.key].length) meta.rel = relOf[room.key];
   if (channelOf[room.key]) meta.yt = channelOf[room.key];
   if (LABELS[room.key]) meta.label = LABELS[room.key];
+  // Nero, 18 Dec 2026: another studio's game with no article and no video of ours leaves every public list ("just cut
+  // the link"; "remove them from public lists"). It waits in tools/games/off-list.json, an internal note, until we write
+  // or film something on it. Articles that only mention it ("Also in the journal") count as articles.
+  const ownVideo = !!(meta.yt && (meta.yt.list || (meta.yt.videos && meta.yt.videos.length)));
+  if (!room.ours && !SHELVES.includes(room) && !posts.length && !ownVideo && !(meta.rel && meta.rel.length)) meta.bare = true;
   out.rooms[room.key] = { ...meta, draft: !room.ours && !SHELVES.includes(room), count: posts.length,
     years: years.length ? [Math.min(...years), Math.max(...years)] : null, posts };
 }
+// a series card whose own room is bare leads to its partner room when that one has something (BanG Dream!)
+for (const [k, as] of Object.entries(SHOW_AS)) { const r = out.rooms[k], o = out.rooms[as.also]; if (r && r.bare && o && !o.bare) { delete r.bare; r.home = '/games/' + o.key } }
+// a series card whose own room is bare leads to its partner room when that one has something (BanG Dream!)
+for (const [k, as] of Object.entries(SHOW_AS)) { const r = out.rooms[k], o = out.rooms[as.also]; if (r && r.bare && o && !o.bare) { delete r.bare; r.home = '/games/' + o.key } }
+const offList = {};
+for (const [k, r] of Object.entries(out.rooms)) if (r.bare) { delete r.bare; offList[k] = r; delete out.rooms[k] }
+for (const key of ['showcase', 'sometimes', 'fresh']) out[key] = out[key].filter(k => out.rooms[k]);
+if (out.trying && !out.rooms[out.trying]) out.trying = null;
+fs.writeFileSync(path.join(ROOT, 'tools/games/off-list.json'), JSON.stringify({ _about: 'Games taken off the public lists (Nero, 18 Dec 2026): no article or video of ours yet. Built by tools/build-games.mjs; they come back by themselves once one exists.', rooms: offList }, null, 1));
 fs.writeFileSync(path.join(ROOT, 'assets/games.json'), JSON.stringify(out));
 // Which game an article is about, for the article page (Nero, 3 Dec: game articles wear their game, not the Archive).
 // Only rooms of other studios' games: our own games have their worlds, shelves (Across games, Anime, the journal) keep the Archive.

@@ -19,12 +19,13 @@ export async function handle(req, auth, gh = fetch) {
   const url = new URL(req.url);
   const step = url.pathname.replace(/^\/api\/auth\/?/, '');
   const id = process.env.TZ_GITHUB_CLIENT_ID, secret = process.env.TZ_GITHUB_CLIENT_SECRET;
-  const back = url.origin + '/api/auth/callback';
 
   if (step === 'login') {
     if (!id) return json({ error: 'GitHub sign-in is not set up yet' }, 503);
     const state = randomBytes(18).toString('base64url');
-    const to = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({ client_id: id, redirect_uri: back, state, allow_signup: 'false' });
+    // No redirect_uri (Nero, 20 Dec 2026: GitHub kept answering "redirect_uri is not associated" with the right address
+    // in the app): GitHub then sends people to the app's own Callback URL, https://tzero.live/api/auth/callback
+    const to = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({ client_id: id, state, allow_signup: 'false' });
     // ?to=write: come back to the diary writing app afterwards (17 Dec 2026); any other value goes to /admin
     const res = go(to, `${STATE}=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
     res.headers.append('Set-Cookie', `${BACK}=${url.searchParams.get('to') === 'write' ? 'write' : ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
@@ -37,7 +38,7 @@ export async function handle(req, auth, gh = fetch) {
     if (!code || !want.length || want.length !== got.length || !timingSafeEqual(want, got)) return go('/admin?signin=state');
     const t = await gh('https://github.com/login/oauth/access_token', {
       method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ client_id: id, client_secret: secret, code, redirect_uri: back }),
+      body: JSON.stringify({ client_id: id, client_secret: secret, code }),
     }).then(r => r.json()).catch(() => ({}));
     if (!t.access_token) return go('/admin?signin=github');
     const user = await gh('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + t.access_token, Accept: 'application/vnd.github+json', 'User-Agent': 'tzero-admin' } })

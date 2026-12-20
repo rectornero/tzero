@@ -31,7 +31,17 @@
     const room = key && G.rooms[key];
     root.removeAttribute('aria-busy');
     G0 = G; ROAD = (N.pages && N.pages.road) || '';
-    if (room) takesReady.then(() => drawRoom(G, room, NG[key] || {}, post, N)); else if (key === 'single-player') drawSolo(G, NG); else drawIndex(G, NG, key);
+    if (room) return Promise.all([takesReady, liveFor(key)]).then(([, live]) => {
+      const have = new Set(room.posts.map(p => p.s));
+      live.forEach(c => { if (!have.has(c.slug)) room.posts.unshift({ s: c.slug, t: c.title, e: c.excerpt || '', d: (c.firstPublishedDate || new Date().toISOString()).slice(0, 10), m: c.minutesToRead || 0, k: 'essay' }) });
+      if (live.length) {
+        room.posts.sort((x, y) => (y.d || '').localeCompare(x.d || ''));
+        const ys = room.posts.map(p => +String(p.d).slice(0, 4)).filter(Boolean);
+        if (ys.length) room.years = [Math.min(...ys), Math.max(...ys)];
+      }
+      drawRoom(G, room, NG[key] || {}, post, N);
+    });
+    if (key === 'single-player') drawSolo(G, NG); else drawIndex(G, NG, key);
   }).finally(drawn);
   // The page is drawn: its pieces can now be edited in /admin/pages and get their published edits (site.js waits for this)
   function drawn() { document.documentElement.dataset.drawn = 'done'; dispatchEvent(new Event('tz:drawn')) }
@@ -666,7 +676,7 @@
     const BACK = (G.sometimes || []).map(k => G.rooms[k]).filter(Boolean);
     if (SHOW.length) {
       const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
-      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s six, ranked. Tap Play to try one yourself.');
+      const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s picks, ranked. Tap Play to try one yourself.');
       h.append(t, sub);
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
@@ -691,7 +701,7 @@
       s.append(grid);
       // phones (Nero, 17 Dec 2026): no flip; the six swipe left and right, and the second six are their own swipe row below
       if (backs.length) {
-        s.append(el('p', 'gm-swipe-hint', 'Swipe for 1 to 6 →'));
+        s.append(el('p', 'gm-swipe-hint', 'Swipe for 1 to ' + SHOW.length + ' →'));
         const h2 = el('h3', 'gm-sometimes-h', 'Games we still play sometimes'), row = el('div', 'gm-grid gm-sometimes-row');
         BACK.forEach((r, i) => row.append(ranked(r, i)));
         s.append(h2, row);
@@ -831,6 +841,23 @@
     s.append(grid);
     return s;
   }
+  // "Write an article" for Nero only (20 Dec 2026), like "Edit article" on article pages: the editor leaves a hint in this
+  // browser when he signs in, and the button is drawn only once /api/auth/me says he is still the owner. Readers ask
+  // nothing. It opens /admin#new/<room>: a new article with this game, its world (our games) and its kicker set.
+  function writeButton(box, r) {
+    let hinted = false; try { hinted = localStorage.getItem('tz-editor') === 'owner' } catch (e) {}
+    if (!hinted) return;
+    fetch('/api/auth/me', { credentials: 'same-origin' }).then(x => x.ok ? x.json() : Promise.reject(x.status)).then(me => {
+      if (!me || me.role !== 'owner') throw 0;
+      const w = a('/admin#new/' + encodeURIComponent(r.key), 'gm-write', '✎ Write an article');
+      w.title = 'A new article about ' + r.name + ', with its game already set (only you see this button)';
+      box.append(w);
+    }).catch(code => { if (code === 401 || code === 0) try { localStorage.removeItem('tz-editor') } catch (e) {} });
+  }
+  // Articles published from /admin since the last deploy and tagged with this game (their "game"): /api/site lists
+  // their cards, so they join the room at once instead of after the next build
+  const liveFor = key => Promise.resolve(window.TZSITE || (window.TZSITE = fetch('/api/site' + (window.TZPAGEKEY ? '/' + window.TZPAGEKEY : '')).then(x => x.ok ? x.json() : {}).catch(() => ({}))))
+    .then(s => ((s && s.cards) || []).filter(c => c && c.game === key && c.slug && (c.kind || 'article') === 'article')).catch(() => []);
   function drawRoom(G, r, ng, post, N) {
     document.title = pageTitle(r.name);
     window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
@@ -858,6 +885,7 @@
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
     if (g) { const gl = a('/games#' + g.key, 'gm-genre-link', ''); gl.append(emblem(g, 'gm-jemb'), g.name); top.append(gl) }
     info.append(top, el('h1', '', r.name));
+    if (!G.shelves.includes(r.key)) writeButton(top, r);
     // compact head (Nero, 17 Dec 2026): picture first, maker and counts on one line, the take in small grey under the picture
     const nv = VIDS.length;
     const st = el('p', 'gm-stats'); if (r.maker) st.append(el('span', 'gm-maker', r.maker)); st.append(...(posts.length ? [el('span', '', plural(posts.length, 'article')), el('span', '', years(r.years))] : [el('span', '', r.status === 'upcoming' ? 'Not out yet' : 'No articles yet')]), ...(nv ? [el('span', '', plural(nv, 'video'))] : [])); info.append(st);

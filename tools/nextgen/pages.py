@@ -141,7 +141,9 @@ def readings_table():
     out = ('<div class="ng-table-wrap"><table class="ng-table ng-readings"><thead><tr><th>Game</th><th>Freedom</th><th>Likely range</th><th>Price tag</th></tr></thead><tbody>')
     for k, g in rows:
         name = gname(k) + (' (provisional)' if g.get('provisional') else '')
-        out += ('<tr><th><a href="/games/' + E(k) + '#analysis">' + E(name) + '</a></th><td><span class="ng-bar" style="--v:' + str(g['index']) + '"></span><b>' + str(g['index']) + '</b></td>'
+        # games off the public lists (18 Dec 2026) keep their reading, without a link to a room
+        cell = ('<a href="/games/' + E(k) + '#analysis">' + E(name) + '</a>') if k in GAMES['rooms'] else E(name)
+        out += ('<tr><th>' + cell + '</th><td><span class="ng-bar" style="--v:' + str(g['index']) + '"></span><b>' + str(g['index']) + '</b></td>'
                 '<td>' + str(g['band'][0]) + '–' + str(g['band'][1]) + '</td><td>' + E((g['price'].get('fig') or g['price']['big']) + (' ' + g['price']['unit'] if g['price'].get('unit') else '')) + '</td></tr>')
     na = [gname(k) for k, g in CP['games'].items() if g.get('index') is None and not g.get('solo')]
     out += '</tbody></table></div>'

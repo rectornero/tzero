@@ -51,7 +51,7 @@ const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,118}[\p{Ll}\p{Lo}\p{
 const MAX_POST = 1_500_000, MAX_HTML = 400_000, MAX_MEDIA = 2_000_000;
 const MEDIA_TYPES = { 'image/webp': 1, 'image/png': 1, 'image/jpeg': 1, 'image/gif': 1 };
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'content' };
-const CARD = ['world', 'imported', 'slug', 'kind', 'title', 'excerpt', 'authorName', 'authorSlug', 'firstPublishedDate', 'lastPublishedDate', 'publishAt', 'categoryIds', 'tagIds', 'memberId', 'minutesToRead', 'media'];
+const CARD = ['world', 'game', 'imported', 'slug', 'kind', 'title', 'excerpt', 'authorName', 'authorSlug', 'firstPublishedDate', 'lastPublishedDate', 'publishAt', 'categoryIds', 'tagIds', 'memberId', 'minutesToRead', 'media'];
 
 // The node types ricos.js knows how to draw. Anything else is refused, so nothing unknown is ever stored.
 const NODES = new Set(['PARAGRAPH', 'TEXT', 'HEADING', 'BLOCKQUOTE', 'DIVIDER', 'BULLETED_LIST', 'ORDERED_LIST', 'LIST_ITEM', 'CODE_BLOCK',
@@ -69,6 +69,8 @@ export function check(post) {
   if (post.publishAt != null && isNaN(Date.parse(post.publishAt))) errs.push('publishAt');
   // The game world an article travels to (a key of assets/worlds.json; empty = the TZERØ look)
   if (post.world != null && post.world !== '' && !/^[a-z0-9][a-z0-9-]{0,59}$/.test(post.world)) errs.push('world');
+  // The game an article is about (a room key of assets/games.json): its room lists it, its page wears that game
+  if (post.game != null && post.game !== '' && !/^[a-z0-9][a-z0-9-]{0,59}$/.test(post.game)) errs.push('game');
   let count = 0;
   const walk = (n, depth) => {
     if (++count > 20000 || depth > 12) { errs.push('too big'); return }

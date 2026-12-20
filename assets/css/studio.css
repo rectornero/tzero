@@ -36,7 +36,7 @@
 .make:hover .make-ico svg{transform:rotate(-8deg) scale(1.12);stroke:var(--red)}
 a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 
-/* Method: AI opens paths, people thread the best */
+/* Method: AI opens paths, people t(h)read the best */
 .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .m-ai,.m-people{position:relative;border-radius:14px;padding:clamp(22px,3.4vw,34px);min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
 .m-ai{background:var(--abyss);color:var(--sky)}
@@ -53,6 +53,28 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 .method:hover .threadline path,.m-people.drawn .threadline path{stroke-dashoffset:0}
 .method:hover .threadline circle,.m-people.drawn .threadline circle{opacity:1}
 @keyframes march{to{stroke-dashoffset:-22}}
+/* One card, two layers (Nero 19 Dec 2026): "AI opens paths" crossfades into "We t(h)read the best", where the red
+   thread picks one of the AI's dashed paths. Loops while on screen, pauses on hover/focus, stacked when motion is reduced. */
+.method-one{grid-template-columns:minmax(0,1fr);gap:0;border-radius:14px;box-shadow:0 24px 50px -30px rgba(26,90,166,.5);outline-offset:4px}
+.method-one .m-layer{grid-area:1/1;box-shadow:none}
+.method-one .m-people{opacity:0}
+.method-one .paths-faint path{stroke:var(--b2);opacity:.28;animation:none}
+.method-one .h-paren{color:var(--red)}
+.method-one.run .m-people{animation:mfade 12s ease-in-out infinite}
+.method-one.run .m-ai{animation:mfade 12s ease-in-out infinite reverse}
+.method-one.run .threadline path{animation:mthread 12s ease-in-out infinite}
+.method-one.run .threadline circle{animation:mdot 12s ease-in-out infinite}
+.method-one:hover .m-layer,.method-one:hover .threadline *,.method-one:focus-within .m-layer,.method-one:focus-within .threadline *{animation-play-state:paused}
+@keyframes mfade{0%,38%{opacity:0}48%,88%{opacity:1}98%,100%{opacity:0}}
+@keyframes mthread{0%,44%{stroke-dashoffset:420}64%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:420}}
+@keyframes mdot{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .method-one{gap:20px;box-shadow:none}
+  .method-one .m-layer{grid-area:auto;animation:none!important}
+  .method-one .m-people{opacity:1;box-shadow:0 24px 50px -30px rgba(26,90,166,.5)}
+  .method-one .threadline path{stroke-dashoffset:0;animation:none}
+  .method-one .threadline circle{opacity:1;animation:none}
+}
 .iam{margin:22px 0 0;padding:18px 24px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--sun) 70%,#fff);border-radius:0 12px 12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .iam b{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em}
 .iam span{font-family:"Caveat",cursive;font-size:24px;color:var(--soft)}

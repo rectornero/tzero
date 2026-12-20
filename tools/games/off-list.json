@@ -1,0 +1,255 @@
+{
+ "_about": "Games taken off the public lists (Nero, 18 Dec 2026): no article or video of ours yet. Built by tools/build-games.mjs; they come back by themselves once one exists.",
+ "rooms": {
+  "007-first-light": {
+   "key": "007-first-light",
+   "name": "007 First Light",
+   "genre": "action",
+   "solo": true,
+   "tag": "ACT",
+   "art": {
+    "src": "/assets/img/games/press/007-first-light.webp",
+    "credit": "© IO Interactive · 007 and related James Bond trademarks © Danjaq / MGM · Steam store key art",
+    "href": "https://store.epicgames.com/p/007-first-light-182cea",
+    "pos": "74% 40%"
+   },
+   "maker": "IO Interactive",
+   "status": "playing",
+   "accent": "#c9a24a",
+   "take": "A young Bond, before the number.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "omori": {
+   "key": "omori",
+   "name": "OMORI",
+   "genre": "story",
+   "solo": true,
+   "tag": "RPG",
+   "art": {
+    "src": "/assets/img/games/press/omori.webp",
+    "credit": "© OMOCAT · Steam store key art",
+    "href": "https://www.omori-game.com/"
+   },
+   "maker": "OMOCAT",
+   "status": "playing",
+   "accent": "#8f8f8f",
+   "take": "A quiet, strange RPG about a boy and his friends.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "ensemble-stars-music": {
+   "key": "ensemble-stars-music",
+   "name": "Ensemble Stars!! Music",
+   "genre": "rhythm",
+   "art": {
+    "src": "/assets/img/games/press/ensemble-stars-music.webp",
+    "credit": "© Happy Elements · official site art",
+    "href": "https://ensemblestars.com/"
+   },
+   "maker": "Happy Elements",
+   "status": "playing",
+   "accent": "#e9a23b",
+   "take": "Idol units on a stage of their own.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "chaos-zero-nightmare": {
+   "key": "chaos-zero-nightmare",
+   "name": "Chaos Zero Nightmare",
+   "genre": "cards",
+   "art": {
+    "src": "/assets/img/games/press/chaos-zero-nightmare.webp",
+    "credit": "© Smilegate · Google Play store art",
+    "href": "https://play.google.com/store/apps/details?id=com.smilegate.chaoszero.stove.google",
+    "strip": false
+   },
+   "tag": "DBG",
+   "maker": "Smilegate",
+   "status": "playing",
+   "accent": "#c23a5a",
+   "take": "A dark roguelite deckbuilder, played run by run.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "pokemon-legends-z-a": {
+   "key": "pokemon-legends-z-a",
+   "name": "Pokémon Legends: Z-A",
+   "genre": "creatures",
+   "art": {
+    "src": "/assets/img/games/press/pokemon-legends-z-a.webp",
+    "credit": "© Pokémon / Nintendo / Creatures / GAME FREAK · official site screenshot",
+    "href": "https://legends.pokemon.com/en-us"
+   },
+   "tag": "ARPG",
+   "maker": "Game Freak",
+   "status": "playing",
+   "accent": "#2fae6e",
+   "take": "Pokémon battles in real time, all inside Lumiose City.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "nexus-anima": {
+   "key": "nexus-anima",
+   "name": "Honkai: Nexus Anima",
+   "genre": "creatures",
+   "art": {
+    "src": "/assets/img/games/press/nexus-anima.webp",
+    "credit": "© HoYoverse · official site key visual",
+    "href": "https://hna.hoyoverse.com/en-us",
+    "strip": false
+   },
+   "maker": "HoYoverse",
+   "status": "upcoming",
+   "accent": "#6fc2a0",
+   "take": "HoYoverse's open-world creature-catching RPG, due in spring 2027.",
+   "label": "Upcoming",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "monster-hunter-world": {
+   "key": "monster-hunter-world",
+   "name": "Monster Hunter: World",
+   "genre": "action",
+   "art": {
+    "src": "/assets/img/games/press/monster-hunter-world.webp",
+    "credit": "© CAPCOM · Steam store key art",
+    "href": "https://store.steampowered.com/app/582010/"
+   },
+   "tag": "ACT",
+   "maker": "Capcom",
+   "accent": "#c98a3c",
+   "take": "Hunting together: big monsters, bigger weapons, friends on call.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "monster-hunter-rise": {
+   "key": "monster-hunter-rise",
+   "name": "Monster Hunter Rise",
+   "genre": "action",
+   "art": {
+    "src": "/assets/img/games/press/monster-hunter-rise.webp",
+    "credit": "© CAPCOM · Steam store key art",
+    "href": "https://www.xbox.com/en-us/games/store/monster-hunter-rise/9n1vp8wdqk4d"
+   },
+   "tag": "ACT",
+   "maker": "Capcom",
+   "accent": "#d0563c",
+   "take": "Monster Hunter with wirebugs, faster and lighter, made for playing together.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "blue-protocol-star-resonance": {
+   "key": "blue-protocol-star-resonance",
+   "name": "Blue Protocol: Star Resonance",
+   "genre": "action",
+   "art": {
+    "src": "/assets/img/games/press/blue-protocol-star-resonance.webp",
+    "credit": "© Bandai Namco Entertainment / A PLUS JAPAN / Shanghai BOKURA · Steam store art",
+    "href": "https://store.steampowered.com/app/3681810/"
+   },
+   "tag": "MMO",
+   "maker": "Bokura",
+   "status": "playing",
+   "accent": "#4e9fe6",
+   "take": "An anime online RPG, back from Blue Protocol's first life.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "snowbreak": {
+   "key": "snowbreak",
+   "name": "Snowbreak: Containment Zone",
+   "genre": "action",
+   "art": {
+    "src": "/assets/img/games/press/snowbreak.webp",
+    "credit": "© Seasun · Steam store art",
+    "href": "https://store.epicgames.com/en-US/p/snowbreak-containment-zone-abc820"
+   },
+   "tag": "TPS",
+   "maker": "Seasun",
+   "status": "playing",
+   "accent": "#8fb2c8",
+   "take": "A squad shooter seen over the shoulder.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "reverse-1999": {
+   "key": "reverse-1999",
+   "name": "Reverse: 1999",
+   "genre": "tactics",
+   "art": {
+    "src": "/assets/img/games/press/reverse-1999.webp",
+    "credit": "© Bluepoch · Steam store key art",
+    "href": "https://re1999.bluepoch.com/en/home/"
+   },
+   "maker": "Bluepoch",
+   "status": "playing",
+   "accent": "#b8865a",
+   "take": "Turn-based time travel through the twentieth century.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "persona-3-reload": {
+   "key": "persona-3-reload",
+   "name": "Persona 3 Reload",
+   "genre": "story",
+   "art": {
+    "src": "/assets/img/games/press/persona-3-reload.webp",
+    "credit": "© ATLUS / SEGA · Steam store key art",
+    "href": "https://persona.atlus.com/p3r/"
+   },
+   "solo": true,
+   "tag": "JRPG",
+   "maker": "Atlus",
+   "status": "playing",
+   "accent": "#2f7fd8",
+   "take": "The 2024 remake of Persona 3.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  },
+  "metaphor-refantazio": {
+   "key": "metaphor-refantazio",
+   "name": "Metaphor: ReFantazio",
+   "genre": "story",
+   "art": {
+    "src": "/assets/img/games/press/metaphor-refantazio.webp",
+    "credit": "© ATLUS / SEGA · Steam store key art",
+    "href": "https://metaphor.atlus.com/"
+   },
+   "solo": true,
+   "tag": "JRPG",
+   "maker": "Atlus",
+   "status": "playing",
+   "accent": "#c9a44c",
+   "take": "Atlus's fantasy RPG about a race for the throne.",
+   "draft": true,
+   "count": 0,
+   "years": null,
+   "posts": []
+  }
+ }
+}

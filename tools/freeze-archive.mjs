@@ -26,7 +26,7 @@ import { JSDOM } from 'jsdom';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LIVE = new Set(['986847d2-3b96-464b-8b8b-338e07845d9c', 'de8055a9-ce06-426e-a47f-d860d026981f']); // Devlog, Studio
-const KEEP = ['own', 'live', 'ache', 'spoilers', 'ng', 'world', 'id', 'title', 'excerpt', 'firstPublishedDate', 'lastPublishedDate', 'url', 'slug', 'categoryIds', 'tagIds', 'memberId', 'authorName', 'authorSlug', 'minutesToRead', 'media', 'richContent'];
+const KEEP = ['own', 'live', 'ache', 'spoilers', 'ng', 'world', 'game', 'id', 'title', 'excerpt', 'firstPublishedDate', 'lastPublishedDate', 'url', 'slug', 'categoryIds', 'tagIds', 'memberId', 'authorName', 'authorSlug', 'minutesToRead', 'media', 'richContent'];
 const SITE = 'https://tzero.live';
 
 const args = process.argv.slice(2);
@@ -174,9 +174,9 @@ const headTitle = t => { t = oneGame(t); return (t + ' · TZERØ').length > 60 &
 // The game world the page wears (assets/worlds.json): the post's own "world", else the archive for old issues
 const world = post => /^[a-z0-9-]{1,40}$/.test(post.world || '') ? post.world : !post.own && (post.categoryIds || []).includes('6fecd53b-e26c-46ca-a508-d8b36cda3c3b') ? 'archive' : '';
 // Articles about another studio's game wear that game (assets/game-of.json, made by build-games.mjs), not the Archive
-let GAME_OF = {}; try { GAME_OF = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/game-of.json'), 'utf8')).of || {} } catch (e) {}
+let GAME_OF = {}, GAME_ROOMS = {}; try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/game-of.json'), 'utf8')); GAME_OF = j.of || {}; GAME_ROOMS = j.rooms || {} } catch (e) {}
 const worldAttr = post => {
-  const w = world(post), g = (!w || w === 'archive') && GAME_OF[post.slug];
+  const w = world(post), g = (!w || w === 'archive') && (GAME_OF[post.slug] || (post.game && GAME_ROOMS[post.game] ? post.game : ''));
   return g ? ' data-world="game" data-game="' + esc(g) + '"' : w ? ' data-world="' + esc(w) + '"' : '';
 };
 // The game rooms (assets/games.json): each post's room and kind (guide, patch, review, essay), and the titles of
@@ -187,12 +187,19 @@ for (const [key, r] of Object.entries(ROOMS)) {
   for (const x of r.posts || []) { ROOM_OF[x.s] = ROOM_OF[x.s] || key; KIND_OF[x.s] = KIND_OF[x.s] || x.k }
   for (const v of (r.yt && r.yt.videos) || []) if (v.id && v.t) VIDEO_TITLE[v.id] = v.t;
 }
-const roomOf = post => { const k = GAME_OF[post.slug] || ROOM_OF[post.slug] || post.world; return k && ROOMS[k] ? k : null };
+const roomOf = post => { const k = GAME_OF[post.slug] || ROOM_OF[post.slug] || post.game || post.world; return k && ROOMS[k] ? k : null };
 let CARD_PICS = {}; try { CARD_PICS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/card-pics.json'), 'utf8')) } catch (e) {}
 
-// Share previews (chat apps, social): the cover, else the room's key art, else the card picture, else the journal picture
+// Nero's own videos (tools/channel/own-videos.json, checked with YouTube's oEmbed by tools/own-videos.mjs): an article that
+// embeds one shares its thumbnail, so articles of the same game stop sharing one key art (Nero, 18 Dec 2026; LIC-052)
+let OWN_VIDEOS = new Set(); try { OWN_VIDEOS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/channel/own-videos.json'), 'utf8')).ids) } catch (e) {}
+const YT_ALL = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|i\.ytimg\.com\/vi\/)([\w-]{11})/g;
+const ownVideo = post => { for (const m of (JSON.stringify(post.media || {}) + JSON.stringify(post.richContent || {})).matchAll(YT_ALL)) if (OWN_VIDEOS.has(m[1])) return m[1]; return null };
+// Share previews (chat apps, social): the cover, else his own video's thumbnail, else the room's key art, else the card picture, else the journal picture
 function sharePic(post, cover) {
   if (cover) return { url: cover.url, alt: (post.media && post.media.altText) || post.title, from: 'cover' };
+  const v = ownVideo(post);
+  if (v) return { url: 'https://i.ytimg.com/vi/' + v + '/maxresdefault.jpg', alt: 'Video thumbnail: ' + post.title, from: 'video', w: 1280, h: 720 };
   const k = roomOf(post), art = k && ROOMS[k].art && ROOMS[k].art.src;
   if (art) return { url: art, alt: 'Key art of ' + ROOMS[k].name, from: 'room' };
   if (CARD_PICS[post.slug]) return { url: CARD_PICS[post.slug], alt: post.title, from: 'card' };
@@ -264,7 +271,7 @@ for (const post of shown) {
   if (!meta.desc) { const d = new JSDOM('<body>' + html).window.document; meta.desc = ['.post-body p', '.then-now p:not(.tn-sign):not(.tn-risk)', '.ache-main p', 'p:not(.ng-orig)'].flatMap(q => [...d.querySelectorAll(q)]).map(p => p.textContent.trim()).find(t => t.length > 40 && !p0(t)) || '' }
   meta.desc = meta.desc.replace(/\s+/g, ' ').trim();
   if (meta.desc.length > 160) meta.desc = meta.desc.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.!?]$/, '') + '…';
-  const pic = sharePic(post, cover), picUrl = jpgTwin(pic.url), size = sizeOf(picUrl);
+  const pic = sharePic(post, cover), picUrl = jpgTwin(pic.url), size = pic.w ? { w: pic.w, h: pic.h } : sizeOf(picUrl);
   stats.share[pic.from] = (stats.share[pic.from] || 0) + 1;
   const title = headTitle(post.title);
   if (title.length > 60) stats.long++;
@@ -299,7 +306,7 @@ console.log('share pictures:', JSON.stringify(stats.share) + '; titles over 60 c
 const rendered = frozen.length;
 
 // The own posts' cards, newest first: read by the Latest shelf and the listings
-const CARD = ['own', 'world', 'id', 'title', 'excerpt', 'firstPublishedDate', 'slug', 'categoryIds', 'tagIds', 'memberId', 'media'];
+const CARD = ['own', 'world', 'game', 'id', 'title', 'excerpt', 'firstPublishedDate', 'slug', 'categoryIds', 'tagIds', 'memberId', 'media'];
 const index = own.map(p => { const c = {}; for (const k of CARD) if (k in p) c[k] = p[k]; return c })
   .sort((a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || ''));
 fs.writeFileSync(path.join(ROOT, 'post-data/index.json'), JSON.stringify(index));

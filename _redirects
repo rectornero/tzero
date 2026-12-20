@@ -20,6 +20,22 @@
 /games/starchasers       /starchasers      301
 /games/contrary-garden   /contrary-garden  301
 /games/our-place         /our-place        301
+# Ash Echoes room removed (Nero, 19 Dec 2026): its look-back article stays
+/games/ash-echoes        /post/state-of-ash-echoes-2026 301
+# games off the public lists (18 Dec 2026, no article or video yet): their old room addresses go to /games
+/games/007-first-light  /games  302
+/games/omori  /games  302
+/games/ensemble-stars-music  /games  302
+/games/chaos-zero-nightmare  /games  302
+/games/pokemon-legends-z-a  /games  302
+/games/nexus-anima  /games  302
+/games/monster-hunter-world  /games  302
+/games/monster-hunter-rise  /games  302
+/games/blue-protocol-star-resonance  /games  302
+/games/snowbreak  /games  302
+/games/reverse-1999  /games  302
+/games/persona-3-reload  /games  302
+/games/metaphor-refantazio  /games  302
 /posts/worlds/*          /posts.html    200
 /studio                  /studio.html   200
 /artache                 /studio        301

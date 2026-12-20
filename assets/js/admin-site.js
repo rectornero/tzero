@@ -26,7 +26,7 @@
   }
 
   // ---- small form helpers ----
-  const field = (label, input, hint) => { const l = el('label', 'ad-field'); l.append(el('span', '', label), input); if (hint) l.append(el('small', '', hint)); return l };
+  const field = (label, input, hint) => { const l = el('label', 'tza-field'); l.append(el('span', '', label), input); if (hint) l.append(el('small', '', hint)); return l };
   const input = (value = '', attrs = {}) => { const i = el(attrs.rows ? 'textarea' : 'input'); Object.assign(i, attrs); i.value = value == null ? '' : value; return i };
   const select = (options, value) => { const s = el('select'); for (const [v, t] of options) { const o = el('option', '', t); o.value = v; s.append(o) } s.value = value; return s };
   const check = (label, on, hint) => { const l = el('label', 'sd-check'), c = el('input'); c.type = 'checkbox'; c.checked = Boolean(on); const t = el('span'); t.append(el('b', '', label)); if (hint) t.append(el('small', '', hint)); l.append(c, t); l.box = c; return l };
@@ -124,13 +124,13 @@
     const paint = () => {
       lists.replaceChildren();
       for (const [key, f, title, ph, what] of KINDS) {
-        const wrap = el('div', 'sd-take'); wrap.append(el('h3', '', title), el('p', 'ad-note', what));
+        const wrap = el('div', 'sd-take'); wrap.append(el('h3', '', title), el('p', 'tza-note', what));
         const ul = el('ul', 'sd-rows');
         hide[key].forEach((x, i) => {
           const li = el('li'); const t = el('div'); t.append(el('code', '', x[f]), el('small', '', (x.note ? x.note + ' · ' : '') + when(x.at)));
           li.append(t, button('Bring back', () => { hide[key].splice(i, 1); paint() }, 'btn ghost small')); ul.append(li);
         });
-        if (!hide[key].length) ul.append(el('li', 'ad-empty', 'Nothing hidden'));
+        if (!hide[key].length) ul.append(el('li', 'tza-empty', 'Nothing hidden'));
         const v = input('', { placeholder: ph, spellcheck: false }), note = input('', { placeholder: 'Why (for the log)', maxLength: 300 });
         const add = el('div', 'sd-add'); add.append(v, note, button('Hide', () => {
           let val = v.value.trim(); if (!val) return;
@@ -156,7 +156,7 @@
         li.append(t, button('Copy', () => navigator.clipboard && navigator.clipboard.writeText(location.origin + '/go/' + k).then(() => status('Copied')), 'btn ghost small'), button('Remove', () => { delete links[k]; paint() }, 'btn ghost small'));
         ul.append(li);
       }
-      if (!Object.keys(links).length) ul.append(el('li', 'ad-empty', 'No short links yet'));
+      if (!Object.keys(links).length) ul.append(el('li', 'tza-empty', 'No short links yet'));
     };
     paint();
     const name = input('', { placeholder: 'name (a-z, 0-9, dashes)', spellcheck: false }), to = input('', { placeholder: 'https://… or /a-page-here' });
@@ -171,11 +171,11 @@
 
   // 08 ---- Pictures ----
   section('media', 'Pictures', 'Every picture uploaded through the editor. Delete removes it from the site for good.', box => {
-    const grid = el('div', 'sd-media'); grid.append(el('p', 'ad-empty', 'Loading…'));
+    const grid = el('div', 'sd-media'); grid.append(el('p', 'tza-empty', 'Loading…'));
     api('/api/admin/media').then(r => {
       const list = r.media || [];
       grid.replaceChildren();
-      if (!list.length) grid.append(el('p', 'ad-empty', demo ? 'Sign in to see the pictures' : 'No uploads yet'));
+      if (!list.length) grid.append(el('p', 'tza-empty', demo ? 'Sign in to see the pictures' : 'No uploads yet'));
       for (const m of list) {
         const fig = el('figure'), img = el('img'); img.src = m.url; img.alt = ''; img.loading = 'lazy';
         const cap = el('figcaption'); cap.append(el('small', '', (m.by || '?') + ' · ' + when(m.at)));
@@ -185,7 +185,7 @@
         }, 'btn ghost small'));
         fig.append(img, cap); grid.append(fig);
       }
-    }).catch(e => grid.replaceChildren(el('p', 'ad-empty', e.message)));
+    }).catch(e => grid.replaceChildren(el('p', 'tza-empty', e.message)));
     box.append(grid);
   }, { noSave: true });
 
@@ -195,20 +195,20 @@
     const boxes = {}, rows = el('div', 'sd-list');
     for (const [k, label] of Object.entries(AREAS)) { const c = check(label, S.claude[k], S.claude[k] ? 'Claude does this alone (it is logged)' : 'Claude asks first'); boxes[k] = c.box; c.box.disabled = me.role !== 'owner'; rows.append(c) }
     box.append(el('h3', '', 'What Claude may do alone'), rows);
-    if (me.role !== 'owner') box.append(el('p', 'ad-note', 'Only Nero changes these.'));
-    const g = el('p', 'ad-note'); g.append('What Claude asks for shows at the top of this page. Its guide: ');
+    if (me.role !== 'owner') box.append(el('p', 'tza-note', 'Only Nero changes these.'));
+    const g = el('p', 'tza-note'); g.append('What Claude asks for shows at the top of this page. Its guide: ');
     const code = el('code', '', 'docs/ai-admin.md'); g.append(code, '.'); box.append(g);
     return () => ({ claude: Object.fromEntries(Object.entries(boxes).map(([k, b]) => [k, b.checked])) });
   }, { saveLabel: 'Save what Claude may do', ownerSave: true });
 
   // 10 ---- Reader letters ----
   section('letters', 'Reader letters', "What readers sent from the Reader's choice boxes in articles: the choice they picked and the line they wrote. Only you and the admins see them.", box => {
-    const ul = el('ul', 'sd-rows sd-letters'); ul.append(el('li', 'ad-empty', 'Loading…'));
+    const ul = el('ul', 'sd-rows sd-letters'); ul.append(el('li', 'tza-empty', 'Loading…'));
     const tally = el('div', 'sd-tally');
     api('/api/letters?limit=300').then(r => {
       const list = r.letters || [];
       ul.replaceChildren(); tally.replaceChildren();
-      if (!list.length) ul.append(el('li', 'ad-empty', demo ? 'Sign in to read the letters' : 'No letters yet'));
+      if (!list.length) ul.append(el('li', 'tza-empty', demo ? 'Sign in to read the letters' : 'No letters yet'));
       // A count per box and choice, so a glance shows how readers voted
       const groups = new Map();
       for (const l of list) {
@@ -216,7 +216,7 @@
         const g = groups.get(k); g.n++; if (l.label) g.picks.set(l.label, (g.picks.get(l.label) || 0) + 1);
       }
       for (const [k, g] of groups) {
-        const p = el('p', 'ad-note'); p.append(el('b', '', g.q || k), ' · ' + g.n + (g.n === 1 ? ' letter' : ' letters') + (g.picks.size ? ': ' + [...g.picks].map(([c, n]) => c + ' ' + n).join(', ') : ''));
+        const p = el('p', 'tza-note'); p.append(el('b', '', g.q || k), ' · ' + g.n + (g.n === 1 ? ' letter' : ' letters') + (g.picks.size ? ': ' + [...g.picks].map(([c, n]) => c + ' ' + n).join(', ') : ''));
         tally.append(p);
       }
       for (const l of list) {
@@ -230,24 +230,24 @@
         }, 'btn ghost small'));
         ul.append(li);
       }
-    }).catch(e => ul.replaceChildren(el('li', 'ad-empty', e.message)));
+    }).catch(e => ul.replaceChildren(el('li', 'tza-empty', e.message)));
     box.append(tally, ul);
   }, { noSave: true });
 
   // 11 ---- Activity ----
   section('log', 'Activity log', 'Everything changed in the editor and on this desk, newest first: who, what, when.', box => {
-    const ul = el('ul', 'sd-rows sd-log'); ul.append(el('li', 'ad-empty', 'Loading…'));
+    const ul = el('ul', 'sd-rows sd-log'); ul.append(el('li', 'tza-empty', 'Loading…'));
     api('/api/settings/log?limit=80').then(r => {
       ul.replaceChildren();
       for (const l of r.log || []) { const li = el('li'), t = el('div'); t.append(el('b', '', l.by + ' ' + l.action), el('small', '', l.what)); li.append(t, el('time', '', when(l.at))); if (l.role === 'claude') li.classList.add('by-claude'); ul.append(li) }
-      if (!(r.log || []).length) ul.append(el('li', 'ad-empty', 'Nothing yet'));
+      if (!(r.log || []).length) ul.append(el('li', 'tza-empty', 'Nothing yet'));
     }).catch(() => {});
     box.append(ul);
   }, { noSave: true });
 
   // 12 ---- History ----
   section('history', 'History', 'Every save of this desk. Bring an old one back if something went wrong.', box => {
-    const ul = el('ul', 'sd-rows'); ul.append(el('li', 'ad-empty', 'Loading…'));
+    const ul = el('ul', 'sd-rows'); ul.append(el('li', 'tza-empty', 'Loading…'));
     api('/api/settings/versions').then(r => {
       ul.replaceChildren();
       (r.versions || []).slice(0, 30).forEach((v, i) => {
@@ -258,7 +258,7 @@
         }, 'btn ghost small'));
         ul.append(li);
       });
-      if (!(r.versions || []).length) ul.append(el('li', 'ad-empty', 'No saves yet'));
+      if (!(r.versions || []).length) ul.append(el('li', 'tza-empty', 'No saves yet'));
     }).catch(() => {});
     box.append(ul);
   }, { noSave: true });
@@ -303,7 +303,7 @@
     if (p.note) card.append(el('p', '', p.note));
     if (p.kind === 'lines') for (const [k, t] of Object.entries(p.payload.topics)) { const ul = el('ul', 'sd-lines'); ul.append(el('li', 'k', k)); for (const l of t.lines.slice(0, 12)) ul.append(el('li', '', l.t)); card.append(ul) }
     else { const detail = el('details'); detail.append(el('summary', '', 'See exactly what changes'), el('pre', '', JSON.stringify(p.payload, null, 2))); card.append(detail) }
-    if (p.kind === 'publish') { const a = el('a', 'ad-link', 'Read the draft in the editor first'); a.href = '/admin#' + p.payload.slug; card.append(a) }
+    if (p.kind === 'publish') { const a = el('a', 'tza-link', 'Read the draft in the editor first'); a.href = '/admin#' + p.payload.slug; card.append(a) }
     const acts = el('div', 'sd-add');
     const answer = async action => {
       status(action === 'approve' ? 'Approving…' : 'Declining…');
