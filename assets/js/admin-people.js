@@ -26,13 +26,41 @@
     try { const r = await api('/api/me', { method: 'PUT', body: JSON.stringify(saved) }); ADMIN.status('Profile saved: /people/' + r.slug) } catch (e) { ADMIN.status('Profile not saved: ' + e.message, true) }
   };
 
+  // ---- Sign-in: my own name + password, so /admin opens with a plain login form (17 Dec 2026) ----
+  $('open-signin').onclick = async () => {
+    if (ADMIN.isLocal()) return ADMIN.status('Sign-in needs the signed-in editor', true);
+    const cur = (await api('/api/auth/password')).name;
+    let drop = false;
+    const saved = await open('Sign-in', box => {
+      const name = input(cur || (ADMIN.me().login || '').toLowerCase(), { maxLength: 32, autocomplete: 'username', autocapitalize: 'none', spellcheck: false });
+      const pass = input('', { type: 'password', autocomplete: 'new-password', maxLength: 200 });
+      const again = input('', { type: 'password', autocomplete: 'new-password', maxLength: 200 });
+      box.append(el('p', 'ad-note', cur ? 'You sign in with the name "' + cur + '". Change the name or password here; the old password stops working at once.'
+        : 'Choose a name and a password. From then on, /admin and every admin page open with a plain login form. GitHub keeps working as a second way in.'),
+        field('Name', name, 'Small letters, numbers, dot, dash or underscore'), field(cur ? 'New password' : 'Password', pass, 'At least 12 characters. A short sentence you remember works well.'), field('Password again', again));
+      if (cur) box.append(small('Remove password sign-in', () => { drop = true; $('dlg-ok').click() }));
+      return () => {
+        if (drop) return { drop };
+        if (pass.value.length < 12) throw new Error('The password needs at least 12 characters.');
+        if (pass.value !== again.value) throw new Error('The two passwords are different.');
+        return { name: name.value.trim().toLowerCase(), password: pass.value };
+      };
+    }, 'Save');
+    if (!saved) return;
+    try {
+      if (saved.drop) { await api('/api/auth/password', { method: 'DELETE' }); return ADMIN.status('Password sign-in removed. Use GitHub to sign in.') }
+      const r = await api('/api/auth/password', { method: 'PUT', body: JSON.stringify({ name: saved.name, password: saved.password }) });
+      ADMIN.status('Saved. Next time, sign in as "' + r.name + '" with your password.');
+    } catch (e) { ADMIN.status('Not saved: ' + e.message, true) }
+  };
+
   // ---- People (Nero only) ----
   const ROLE = [['collaborator', 'Collaborator: own articles, no-code blocks'], ['admin', 'Admin: also scene code, pages, Claude inbox, all posts']];
   $('open-team').onclick = async () => {
     if (ADMIN.isLocal()) return ADMIN.status('People need the signed-in editor', true);
     let team = (await api('/api/team')).team;
     await open('People', box => {
-      box.append(el('p', 'ad-note', 'Invite someone by their GitHub name. They sign in at /admin with GitHub. Collaborators publish their own articles straight away; you can unpublish anything.'));
+      box.append(el('p', 'ad-note', 'Invite someone by their GitHub name. They sign in at /admin with GitHub, and can then set a name and password under Sign-in. Collaborators publish their own articles straight away; you can unpublish anything.'));
       const list = el('div', 'ad-team');
       const draw = () => list.replaceChildren(...team.map(t => {
         const r = el('div', 'ad-person' + (t.active ? '' : ' off'));
