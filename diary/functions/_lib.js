@@ -48,7 +48,7 @@ export const YEAR = 365 * 864e5;
 export const RETIRED = new Set(['2c1842ef']);
 // Nero, 17 Dec 2026: "Approve them all automatically. Clean the ones present now", and 20 Dec: "Delete all squibbles
 // before releasing": every mark made before this moment is gone from the pages and the editor (rows stay in D1)
-export const CLEAN_BEFORE = Date.parse('2026-12-20T14:30:00Z');
+export const CLEAN_BEFORE = Date.parse('2026-12-20T14:10:00Z');
 export async function reader(req, db) {
   const p = await unsign(db, cookie(req, COOKIE));
   if (!p || !p.uid || !/^[a-f0-9]{16}$/.test(p.uid)) return null;

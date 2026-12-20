@@ -229,7 +229,7 @@
     const names = Object.fromEntries(readers.map(r => [r.key.slice(2), r.name]));
     const linkName = Object.fromEntries(links.map(l => [l.id, l.name]));
     // a page shows its newest 60 marks (SHOWN in diary/functions/api/marks.js); older ones wait in the archive, never lost
-    const CLEAN_BEFORE = Date.parse('2026-12-20T14:30:00Z');   // marks before this were deleted (_lib.js CLEAN_BEFORE)
+    const CLEAN_BEFORE = Date.parse('2026-12-20T14:10:00Z');   // marks before this were deleted (_lib.js CLEAN_BEFORE)
     const marks = (data.marks || []).filter(m => !m.removed && !(m.at < CLEAN_BEFORE)).sort((a, b) => b.at - a.at);
     const RETIRED = ['2c1842ef'];   // links whose marks went to the archive (diary/functions/_lib.js RETIRED)
     const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid)) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
