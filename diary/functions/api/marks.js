@@ -1,9 +1,9 @@
 // Ink on the shared diary. It stays: there is no undo for readers (only Nero can remove a mark, from the editor).
-//   GET  -> { marks: [{ id, page, type, x, y, pen, ref, name, mine }] }  name is "" while a written name awaits approval
+//   GET  -> { marks: [{ id, page, type, x, y, pen, ref, name, mine }] }  name is "" only for a name Nero hid
 //   POST { page, type: "heart"|"star"|"underline"|"words", x, y, pen: "ink"|"coral", ref, text } -> the new mark
 // The ink pen (stars, words anywhere) runs on ink: INK a day per reader, refilled each day (Nero, 17 Dec 2026:
-// "make the ink be the limit"). The coral pencil never runs out. Words show to others once Nero lets them.
-import { json, listJ, putJ, getJ, netKey, RETIRED } from '../_lib.js';
+// "make the ink be the limit"). The coral pencil never runs out. Words and names show to everyone at once.
+import { json, listJ, putJ, getJ, netKey, RETIRED, CLEAN_BEFORE } from '../_lib.js';
 // Nero, 17 Dec 2026: "Cap the number of scribbles per user per day, after they choose a name" and "if it gets too
 // many scribbles ... the old ones go away and into an archive. No scribble should ever go lost".
 export const CAP = 20;        // marks a named reader can make each day (any tool); the pencils wear down as they go
@@ -12,11 +12,11 @@ export const SHOWN = 60;      // newest marks shown on a page; older ones move t
 // today's marks by one reader that are still in the diary: marks Nero takes away (or a retired link's) give the
 // pencil back (17 Dec 2026: Nero's pencils were worn down by test marks he had already cleared)
 export const todayCount = (marks, uid) => { const d = new Date().toISOString().slice(0, 10);
-  return marks.filter(m => m.uid === uid && !m.removed && !RETIRED.has(m.lid) && new Date(m.at).toISOString().slice(0, 10) === d).length; };
+  return marks.filter(m => m.uid === uid && !m.removed && !RETIRED.has(m.lid) && !(m.at < (globalThis.DIARY_CLEAN_BEFORE ?? CLEAN_BEFORE)) && new Date(m.at).toISOString().slice(0, 10) === d).length; };
 export const dayKey = uid => 'n/' + uid + '/' + new Date().toISOString().slice(0, 10);
 // the marks a page shows: the newest SHOWN of those not removed; the rest are "archived" (the editor still lists them)
 export function onPage(marks) {
-  const by = {}; marks.filter(m => !m.removed && !RETIRED.has(m.lid)).forEach(m => (by[m.page] = by[m.page] || []).push(m));
+  const by = {}; marks.filter(m => !m.removed && !RETIRED.has(m.lid) && !(m.at < (globalThis.DIARY_CLEAN_BEFORE ?? CLEAN_BEFORE))).forEach(m => (by[m.page] = by[m.page] || []).push(m));
   const shown = new Set(); Object.values(by).forEach(l => l.sort((a, b) => b.at - a.at).slice(0, SHOWN).forEach(m => shown.add(m)));
   return marks.map(m => ({ ...m, archived: !m.removed && !shown.has(m) }));
 }
@@ -31,9 +31,11 @@ export async function onRequestGet({ env, data }) {
   const personal = {}; (links || []).forEach(l => { if (l.name && !RETIRED.has(l.id)) personal[l.id] = l.name; });
   return json({ marks: onPage(marks).filter(m => !m.removed && !m.archived).map(m => {
     const mine = m.uid === me.uid, r = names[m.uid];
-    const name = personal[m.lid] || (r && !r.removed && (r.ok || mine) ? r.name : '');
+    // names and words show to everyone at once (Nero, 17 Dec 2026: "Approve them all automatically"); a name Nero
+    // hid from the editor (removed) stays hidden
+    const name = personal[m.lid] || (r && !r.removed ? r.name : '');
     return { id: m.key, page: m.page, type: m.type, x: m.x, y: m.y, pen: m.pen, ref: m.ref || null, name, mine,
-      ...(m.type === 'words' ? { text: m.ok || mine ? m.text : null, len: m.text.length } : {}) };
+      ...(m.type === 'words' ? { text: m.text, len: m.text.length } : {}) };
   }) });
 }
 export async function onRequestPost({ request, env, data }) {

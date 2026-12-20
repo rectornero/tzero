@@ -3,3 +3,11 @@
   Cache-Control: public, max-age=60
 /api/*
   Access-Control-Allow-Origin: *
+/diary.js
+  Cache-Control: public, max-age=300
+/diary.css
+  Cache-Control: public, max-age=300
+/parts/*
+  Cache-Control: public, max-age=300
+/img/*
+  Cache-Control: public, max-age=86400
