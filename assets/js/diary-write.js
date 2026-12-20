@@ -175,6 +175,25 @@
   // ---- things glued on the page: photos and stickers, dragged anywhere (Nero, 17 Dec 2026: "I want to be able to
   // move them around"), glued flat and straight ("she would glue it in a very tidy manner"). Position: x = % of the
   // page width, ly = ruled lines down from the page top, so they stay by the same words in the diary.
+  // FLOATS: invisible floats so text lines go round boxes (page coordinates from getBoundingClientRect); right-side
+  // floats for boxes on the right half, left-side for the rest, stacked top to bottom with spacers in between
+  function floatsFor(host, before, boxes) {
+    const hr = host.getBoundingClientRect(), cs = getComputedStyle(host);
+    const cl = hr.left + parseFloat(cs.paddingLeft), cr = hr.right - parseFloat(cs.paddingRight);
+    const probe = host.insertBefore(Object.assign(document.createElement('div'), { className: 'wrapf' }), before);
+    probe.style.cssText = 'float:left;width:0;height:0'; const y0 = probe.getBoundingClientRect().top; probe.remove();
+    ['left', 'right'].forEach(side => {
+      let cursor = y0;
+      boxes.filter(r => (side === 'right') === ((r.left + r.right) / 2 > (cl + cr) / 2)).sort((a, b) => a.top - b.top).forEach(r => {
+        const gap = Math.max(0, r.top - 6 - cursor), h = r.bottom + 6 - Math.max(r.top - 6, cursor);
+        if (h <= 0) return;
+        const w = side === 'right' ? cr - r.left + 8 : r.right - cl + 8;
+        const sp = host.insertBefore(document.createElement('div'), before); sp.className = 'wrapf'; sp.style.cssText = `float:${side};clear:${side};width:0;height:${gap}px`;
+        const fl = host.insertBefore(document.createElement('div'), before); fl.className = 'wrapf'; fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = `float:${side};clear:${side};width:${Math.max(0, w)}px;height:${h}px`;
+        cursor = Math.max(cursor, r.top - 6) + gap * 0 + h;
+      });
+    });
+  }
   const pageEl = document.querySelector('.page'), thingsEl = $('things');
   const LH = () => parseFloat(getComputedStyle(pageEl).getPropertyValue('--lh')) || 30;
   const src = s => s.startsWith('d1:') ? '/api/diary/photos/' + s.slice(3) : 'https://mistsdiary.pages.dev/' + s;
@@ -191,54 +210,112 @@
     return { x: 62, ly: +(mid / LH()).toFixed(2) };
   }
   let selected = -1;
+  // Nero, 20 Dec 2026: photos are stickers too, with a shape; everything moves freely until you tap it and choose
+  // "Stick"; pinch (two fingers) to resize; "Unstick all" sits in the stickers drawer. A sticker stuck before the words
+  // around it are written makes them flow round it; one stuck on top of words already there just sits on them.
+  const isSticker = p => p.src.startsWith('img/stickers/');
+  const SHAPES = [['rect', 'Rounded'], ['circle', 'Circle'], ['heart', 'Heart'], ['star', 'Star']];
+  const wheelEl = document.createElement('div'); wheelEl.className = 'stick-wheel'; wheelEl.hidden = true;
+  function closeWheel() { wheelEl.hidden = true; }
+  function openWheel(i, f) {
+    const p = extras().stuck[i]; if (!p) return;
+    wheelEl.textContent = '';
+    const add = (label, cls, fn) => { const b = wheelEl.appendChild(document.createElement('button')); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', e => { e.stopPropagation(); fn(); }); return b; };
+    add('Stick', 'stick', () => stickIt(i));
+    if (!isSticker(p)) SHAPES.forEach(([k, name]) => { const b = add(name, 'shape shape-' + k + ((p.shape || 'rect') === k ? ' on' : ''), () => { const l = extras().stuck; l[i] = { ...l[i], shape: k }; setStuck(l); openWheel(i, thingsEl.querySelector(`.thing[data-i="${i}"]`)); }); b.setAttribute('aria-pressed', String((p.shape || 'rect') === k)); });
+    add('Take off', 'off', () => { const l = extras().stuck; l.splice(i, 1); selected = -1; closeWheel(); setStuck(l); });
+    thingsEl.appendChild(wheelEl); wheelEl.hidden = false;
+    const r = f.getBoundingClientRect(), pr = pageEl.getBoundingClientRect();
+    wheelEl.style.left = Math.max(8, Math.min(pr.width - 8, (r.left + r.right) / 2 - pr.left)) + 'px';
+    // above the sticker, unless the top bar would cover it: then just under it
+    const bar = ($('top') || document.body).getBoundingClientRect().bottom, below = r.top - wheelEl.offsetHeight - 8 < bar + 4;
+    wheelEl.classList.toggle('below', below);
+    wheelEl.style.top = (below ? r.bottom - pr.top + 8 : Math.max(0, r.top - pr.top - 8)) + 'px';
+  }
+  // the words already under the sticker? Then it sits on top of them; otherwise words written later flow round it
+  function wordsUnder(f) {
+    const r = f.getBoundingClientRect(), tw = document.createTreeWalker(bodyEl, NodeFilter.SHOW_TEXT), rg = document.createRange();
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.data.trim()) continue; rg.selectNodeContents(n);
+      if ([...rg.getClientRects()].some(q => q.bottom > r.top && q.top < r.bottom && q.right > r.left && q.left < r.right)) return true;
+    }
+    return false;
+  }
+  function stickIt(i) {
+    const f = thingsEl.querySelector(`.thing[data-i="${i}"]`); const l = extras().stuck; if (!l[i]) return;
+    l[i] = { ...l[i], fixed: true, wrap: !(f && wordsUnder(f)) }; selected = -1; closeWheel(); setStuck(l);
+  }
+  $('unstick-all').addEventListener('click', () => {
+    const l = extras().stuck.map(x => { const { fixed, wrap, ...rest } = x; return rest; });
+    selected = -1; setStuck(l); openSheet(false); toast('Everything on this page can move again.');
+  });
   function drawGlued(uploading = 0) {
-    thingsEl.textContent = '';
+    thingsEl.textContent = ''; closeWheel();
     const list = extras().stuck;
     let low = 0;
+    $('unstick-all').hidden = !list.some(x => x.fixed);
     list.forEach((p, i) => {
-      const sticker = p.src.startsWith('img/stickers/');
-      const f = thingsEl.appendChild(document.createElement('div'));
-      f.className = 'thing ' + (sticker ? 'sticker' : 'photo') + (i === selected ? ' sel' : '');
+      const sticker = isSticker(p);
+      const f = thingsEl.appendChild(document.createElement('div')); f.dataset.i = i;
+      f.className = 'thing ' + (sticker ? 'sticker' : 'photo shape-' + (p.shape || 'rect')) + (p.fixed ? ' fixed' : '') + (i === selected ? ' sel' : '');
       const top = p.ly != null ? p.ly : (p.y || 0) / 100 * pageEl.clientHeight / LH();
-      low = Math.max(low, top + (sticker ? 3 : 8));
+      low = Math.max(low, top + (sticker ? 3 : 6));
       f.style.left = p.x + '%'; f.style.top = `calc(var(--lh) * ${top})`; f.style.width = p.w + '%';
-      const img = f.appendChild(document.createElement('img')); img.src = src(p.src); img.alt = p.cap || (sticker ? 'A sticker' : 'A photo'); img.draggable = false;
-      const x = f.appendChild(document.createElement('button')); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Take it off the page');
-      x.addEventListener('pointerdown', e => e.stopPropagation());
-      x.addEventListener('click', e => { e.stopPropagation(); const l = extras().stuck; l.splice(i, 1); selected = -1; setStuck(l); });
+      const img = (sticker ? f : f.appendChild(document.createElement('span'))).appendChild(document.createElement('img'));
+      img.src = src(p.src); img.alt = p.cap || (sticker ? 'A sticker' : 'A photo'); img.draggable = false;
+      img.addEventListener('load', () => wrapWords(), { once: true });
+      if (p.fixed) return;
       const sz = f.appendChild(document.createElement('button')); sz.type = 'button'; sz.className = 'sz'; sz.textContent = '⤡'; sz.setAttribute('aria-label', 'Drag to make it bigger or smaller');
-      // resize: drag the corner
+      // resize on a computer: drag the corner
       sz.addEventListener('pointerdown', e => {
         e.stopPropagation(); e.preventDefault(); sz.setPointerCapture(e.pointerId);
         const W = pageEl.clientWidth, x0 = e.clientX, w0 = p.w;
-        const mv = ev => { p.w = Math.max(sticker ? 8 : 18, Math.min(60, w0 + (ev.clientX - x0) / W * 200)); f.style.width = p.w + '%'; };
+        const mv = ev => { p.w = Math.max(6, Math.min(80, w0 + (ev.clientX - x0) / W * 200)); f.style.width = p.w + '%'; };
         const up = () => { sz.removeEventListener('pointermove', mv); const l = extras().stuck; l[i] = { ...l[i], w: +p.w.toFixed(1) }; setStuck(l); };
         sz.addEventListener('pointermove', mv); sz.addEventListener('pointerup', up, { once: true });
       });
-      // move: drag the thing itself; a tap without moving selects it (shows × and the size corner)
+      // move with one finger; pinch with two to resize; a tap without moving opens the little wheel (Stick, shapes)
+      const pts = new Map(); let pinch = null, moved = false, start = null;
+      const end = () => {
+        if (pinch) { const l = extras().stuck; l[i] = { ...l[i], w: +p.w.toFixed(1) }; pinch = null; pts.clear(); selected = i; return setStuck(l); }
+        if (!start) return; start = null; f.classList.remove('dragging');
+        if (!moved) { selected = i; f.classList.add('sel'); return openWheel(i, f); }
+        const l = extras().stuck; l[i] = { ...l[i], x: +p.x.toFixed(1), ly: +p.ly.toFixed(2), y: 0, r: 0 }; selected = i; setStuck(l);
+      };
       f.addEventListener('pointerdown', e => {
         if (document.body.classList.contains('drawing')) return;
-        e.preventDefault(); f.setPointerCapture(e.pointerId);
-        const pr = pageEl.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, px = p.x, py = top; let moved = false;
-        const mv = ev => {
-          const dx = ev.clientX - x0, dy = ev.clientY - y0;
-          if (!moved && Math.hypot(dx, dy) < 6) return;
-          moved = true; f.classList.add('dragging');
-          p.x = Math.max(0, Math.min(100, px + dx / pr.width * 100)); p.ly = Math.max(0, py + dy / LH());
-          f.style.left = p.x + '%'; f.style.top = `calc(var(--lh) * ${p.ly})`;
-        };
-        const up = () => {
-          f.removeEventListener('pointermove', mv); f.classList.remove('dragging');
-          if (!moved) { selected = selected === i ? -1 : i; return drawGlued(); }
-          const l = extras().stuck; l[i] = { ...l[i], x: +p.x.toFixed(1), ly: +p.ly.toFixed(2), y: 0, r: 0 }; selected = i; setStuck(l);
-        };
-        f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up, { once: true }); f.addEventListener('pointercancel', up, { once: true });
+        e.preventDefault(); e.stopPropagation(); try { f.setPointerCapture(e.pointerId); } catch {} closeWheel();
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, w0: p.w }; start = null; f.classList.remove('dragging'); return; }
+        const pr = pageEl.getBoundingClientRect(); start = { x0: e.clientX, y0: e.clientY, px: p.x, py: p.ly != null ? p.ly : top, W: pr.width }; moved = false;
       });
+      f.addEventListener('pointermove', e => {
+        if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; p.w = Math.max(6, Math.min(80, pinch.w0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d0)); f.style.width = p.w + '%'; return; }
+        if (!start) return;
+        const dx = e.clientX - start.x0, dy = e.clientY - start.y0;
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        moved = true; f.classList.add('dragging');
+        p.x = Math.max(0, Math.min(100, start.px + dx / start.W * 100)); p.ly = Math.max(0, start.py + dy / LH());
+        f.style.left = p.x + '%'; f.style.top = `calc(var(--lh) * ${p.ly})`;
+      });
+      const lift = e => { pts.delete(e.pointerId); if (pinch && pts.size) return; end(); };
+      f.addEventListener('pointerup', lift); f.addEventListener('pointercancel', lift);
     });
-    for (let i = 0; i < uploading; i++) { const f = thingsEl.appendChild(document.createElement('div')); f.className = 'thing photo up'; const s0 = spotNow(); f.style.left = s0.x + '%'; f.style.top = `calc(var(--lh) * ${s0.ly})`; f.style.width = '34%'; f.appendChild(document.createElement('img')); }
+    for (let i = 0; i < uploading; i++) { const f = thingsEl.appendChild(document.createElement('div')); f.className = 'thing photo shape-rect up'; const s0 = spotNow(); f.style.left = s0.x + '%'; f.style.top = `calc(var(--lh) * ${s0.ly})`; f.style.width = '34%'; f.appendChild(document.createElement('span')).appendChild(document.createElement('img')); }
     pageEl.style.minHeight = low ? `max(calc(100dvh - 200px), calc(var(--lh) * ${Math.ceil(low) + 3}))` : '';
+    wrapWords();
   }
-  document.addEventListener('pointerdown', e => { if (selected >= 0 && !e.target.closest('.thing')) { selected = -1; drawGlued(); } });
+  // words flow round stuck stickers: an invisible float beside each one (the same way the diary lays them out)
+  function wrapWords() {
+    pageEl.querySelectorAll(':scope > .wrapf').forEach(n => n.remove());
+    const list = extras().stuck, first = $('date');
+    const boxes = [...thingsEl.querySelectorAll('.thing.fixed')].filter(f => list[f.dataset.i] && list[f.dataset.i].wrap).map(f => f.getBoundingClientRect());
+    if (!boxes.length) return;
+    floatsFor(pageEl, first, boxes);
+  }
+  addEventListener('resize', () => wrapWords());
+  document.addEventListener('pointerdown', e => { if (selected >= 0 && !e.target.closest('.thing,.stick-wheel')) { selected = -1; drawGlued(); } });
   async function shrink(file) {
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));

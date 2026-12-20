@@ -97,22 +97,49 @@ const DiaryFmt = (() => {
     // the publisher's credit and the official source, printed small under the photo (LIC-041)
     const c = box.appendChild(el('a', 'pcredit', p.credit)); c.href = p.href; c.target = '_blank'; c.rel = 'noopener';
   };
-  // things Mist glued on the page (Nero, 16-17 Dec 2026): polaroids (white frame) and stickers (no frame), glued flat
-  // (no shadow, no glue drips: she is exact). Placed by dragging in the writing app: x = % of the page width, ly = ruled
-  // lines down from the top of the page (older ones have y = % of the page height).
+  // things Mist glued on the page (Nero, 16-17 Dec 2026; 20 Dec: photos are stickers too, cut to a shape: rounded,
+  // circle, heart or star; no polaroid frame, no caption), glued flat (no shadow, no glue drips: she is exact). Placed
+  // by dragging in the writing app: x = % of the page width, ly = ruled lines down from the top of the page (older ones
+  // have y = % of the page height). A sticker stuck before the words around it were written ("wrap") has the words
+  // flow round it, through invisible floats beside it, the same way the writing app lays them out.
+  const SHAPES = ['rect', 'circle', 'heart', 'star'];
+  const wrapFloats = page => {
+    page.querySelectorAll(':scope > .wrapf').forEach(n => n.remove());
+    const boxes = [...page.querySelectorAll(':scope > .polaroid.wrap')];
+    if (!boxes.length) return;
+    const before = page.firstElementChild, pr = page.getBoundingClientRect(), k = pr.width / (page.offsetWidth || 1) || 1;
+    const cs = getComputedStyle(page), cl = parseFloat(cs.paddingLeft), cr = page.clientWidth - parseFloat(cs.paddingRight);
+    const probe = page.insertBefore(el('div', 'wrapf'), before); probe.style.cssText = 'float:left;width:0;height:0';
+    const y0 = (probe.getBoundingClientRect().top - pr.top) / k; probe.remove();
+    const rects = boxes.map(b => { const r = b.getBoundingClientRect(); return { left: (r.left - pr.left) / k, right: (r.right - pr.left) / k, top: (r.top - pr.top) / k, bottom: (r.bottom - pr.top) / k }; });
+    ['left', 'right'].forEach(side => {
+      let cursor = y0;
+      rects.filter(r => (side === 'right') === ((r.left + r.right) / 2 > (cl + cr) / 2)).sort((a, b) => a.top - b.top).forEach(r => {
+        const gap = Math.max(0, r.top - 6 - cursor), h = r.bottom + 6 - Math.max(r.top - 6, cursor);
+        if (h <= 0) return;
+        const w = side === 'right' ? cr - r.left + 8 : r.right - cl + 8;
+        const sp = page.insertBefore(el('div', 'wrapf'), before); sp.style.cssText = `float:${side};clear:${side};width:0;height:${gap}px`;
+        const fl = page.insertBefore(el('div', 'wrapf'), before); fl.setAttribute('aria-hidden', 'true'); fl.style.cssText = `float:${side};clear:${side};width:${Math.max(0, w)}px;height:${h}px`;
+        cursor = Math.max(cursor, r.top - 6) + h;
+      });
+    });
+  };
+  const wrapPages = new Set();
+  addEventListener('resize', () => wrapPages.forEach(wrapFloats));
   const polaroids = (page, list) => {
-    let low = 0;
+    let low = 0, wraps = false;
     (list || []).forEach(p => {
-      const sticker = p.src.startsWith('img/stickers/');
-      const b = page.appendChild(el('button', sticker ? 'polaroid sticker' : 'polaroid')); b.type = 'button';
+      const sticker = p.src.startsWith('img/stickers/'), shape = SHAPES.includes(p.shape) ? p.shape : 'rect';
+      const b = page.appendChild(el('button', (sticker ? 'polaroid sticker' : 'polaroid snap shape-' + shape) + (p.wrap ? ' wrap' : ''))); b.type = 'button';
       b.style.left = p.x + '%'; b.style.top = p.ly != null ? `calc(var(--lh) * ${p.ly})` : p.y + '%'; b.style.width = p.w + '%'; b.style.setProperty('--r', (p.r || 0) + 'deg');
-      if (p.ly != null) low = Math.max(low, p.ly + (sticker ? 3 : 8));
+      if (p.ly != null) low = Math.max(low, p.ly + (sticker ? 3 : 6));
       const img = sticker ? b.appendChild(el('img')) : b.appendChild(el('span', 'shot')).appendChild(el('img'));
-      img.src = p.src.startsWith('d1:') ? '/api/photo/' + p.src.slice(3) : '/' + p.src; img.alt = p.cap || (sticker ? 'A sticker' : 'A photo'); img.loading = 'lazy';
-      if (!sticker) b.appendChild(el('span', 'cap', p.cap || ''));
+      img.src = p.src.startsWith('d1:') ? '/api/photo/' + p.src.slice(3) : '/' + p.src; img.alt = p.cap || (sticker ? 'A sticker' : 'A photo');
+      if (p.wrap) { wraps = true; img.addEventListener('load', () => wrapFloats(page)); } else img.loading = 'lazy';
       if (sticker) b.tabIndex = -1;
     });
     if (low) page.style.minHeight = `calc(var(--lh) * ${Math.ceil(low) + 2})`;
+    if (wraps) { wrapPages.add(page); requestAnimationFrame(() => wrapFloats(page)); }
   };
   // Mist's drawings: strokes drawn with her pens in the writing app, redrawn to the page's size
   const INKS = { ink: '#3f3d66', coral: '#f0706a', yellow: '#e9b63c', graphite: '#6d6a8f' };
