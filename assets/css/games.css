@@ -819,3 +819,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 /* Made by Artache (Nero, 17 Dec 19:30): faces stay in the picture; no Artache chip inside the Artache section */
 .gm-card.ours .gm-art img{object-position:50% 22%}
 .gm-made .gm-ours{display:none}
+/* "Write an article" on a game's room, Nero only (20 Dec 2026): same pill as "Edit article", pushed to the row's end */
+.gm-write{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--ink,#13224b);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;text-decoration:none;min-height:36px;border:1px solid rgba(255,255,255,.25)}
+.gm-write:hover,.gm-write:focus-visible{background:var(--red,#d7182a);color:#fff}
+.gm-write:focus-visible{outline:3px solid var(--red,#d7182a);outline-offset:2px}

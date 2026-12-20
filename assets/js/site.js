@@ -225,6 +225,16 @@
     let t = null;
     new MutationObserver(() => { if (!S || t) return; t = setTimeout(() => { t = null; sweep(S); pick(S) }, 120) }).observe(document.body, { childList: true, subtree: true });
   };
+  // The way in for Nero and the team (20 Dec 2026, "I don't see the log in option"): a small "Sign in" at the end of every
+  // footer, to /admin. Once he has signed in on this browser it reads "Editor". Readers see one plain link, nothing more.
+  function signIn() {
+    const f = document.querySelector('footer#publisher .wrap > div:last-child, body > footer .wrap > div:last-child');
+    if (!f || f.querySelector('.tz-signin')) return;
+    let team = false; try { team = localStorage.getItem('tz-editor') === 'owner' } catch (e) {}
+    const l = el('a', 'tz-signin', team ? 'Editor' : 'Sign in'); l.href = '/admin'; l.rel = 'nofollow';
+    f.append(' · ', l);
+  }
+  if (document.body) signIn(); else addEventListener('DOMContentLoaded', signIn);
   if (cached) css(cached); // pictures taken down never flash
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

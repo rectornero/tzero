@@ -87,6 +87,9 @@ burned almost a whole month.
   are edited once their script fires `tz:drawn`; those edits follow the drawn text, so they lapse if games.json changes it.
 - An article's game world is its top-level `world` key (a key of `assets/worlds.json`, owned by the redesign);
   the editor's "World" picker and the AI desk's `world` field set it.
+- The game an article is ABOUT is its top-level `game` key (a room key of `assets/games.json`; editor Settings → Game, AI
+  desk `game:`). Its room lists it at once (from `/api/site` cards) and after a freeze by that key, before any title guess.
+  Game rooms show Nero an owner-only "✎ Write an article" that opens `/admin#new/<room>` with it set (20 Dec 2026).
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its
   functions locally, Blobs faked). Run the first before pushing changes to `netlify/`.
 - No code-drawn pictures (Nero, 2026-11-29): no SVG, canvas or CSS illustrations as art (icons, the logo, Ache and

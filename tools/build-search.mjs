@@ -10,7 +10,7 @@ for (const f of fs.readdirSync(dir)) {
   const p = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   const cat = (p.categoryIds || []).map(id => CATS[id]).find(Boolean) || 'Archive';
   const world = p.world || (!p.own && cat === 'Archive' ? 'archive' : '');
-  rows.push({ s: p.slug, t: p.title, e: (p.excerpt || '').slice(0, 180), c: cat, w: world, d: (p.firstPublishedDate || '').slice(0, 10), m: p.minutesToRead || Math.max(1, Math.round(words(p.richContent) / 230)) });
+  rows.push({ s: p.slug, t: p.title, e: (p.excerpt || '').slice(0, 180), c: cat, w: world, d: (p.firstPublishedDate || '').slice(0, 10), m: p.minutesToRead || Math.max(1, Math.round(words(p.richContent) / 230)), ...(p.game ? { g: p.game } : {}) });
 }
 rows.sort((a, b) => b.d.localeCompare(a.d));
 fs.writeFileSync(path.join(ROOT, 'assets/search.json'), JSON.stringify(rows));
