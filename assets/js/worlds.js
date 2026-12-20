@@ -50,7 +50,7 @@ window.TZW = (() => {
   // known up front (12 Dec 2026, Nero: pages flashed the Archive look before a game's own): an article that wears a
   // game never travels through the Archive's gates
   let GOF = null; games().then(j => { GOF = j });
-  const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
+  const gameOf = (slug, pick) => games().then(j => { const k = (j.of && j.of[slug]) || pick; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
   function gameInfo() {
     const g = GAME || {};
     return { name: g.n || 'Games', code: g.code || 'GAME', genre: g.g || '', home: g.key ? '/games/' + g.key : '/games', dark: true,

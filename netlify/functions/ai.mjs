@@ -41,7 +41,7 @@ const MANUAL = {
     'GET /api/ai/state': 'One look at everything: settings, your permissions, drafts, open inbox items, your open proposals, the last 15 changes',
     'GET /api/ai/posts': 'Drafts and published posts and pages',
     'GET /api/ai/posts/<slug>': 'One post: title, excerpt, category, markdown (draft first, then the live copy)',
-    'PUT /api/ai/posts/<slug>': '{ title, excerpt?, markdown | richContent, category?: "studio"|"devlog", world?: "<game world key from /assets/worlds.json, empty for the TZERØ look>", kind?: "article"|"page", publishAt?, seoTitle?, cover?: { url, width, height, alt } } saves a draft. Missing fields keep the draft\'s current values.',
+    'PUT /api/ai/posts/<slug>': '{ title, excerpt?, markdown | richContent, category?: "studio"|"devlog", world?: "<game world key from /assets/worlds.json, empty for the TZERØ look>", game?: "<room key from /assets/games.json: the game the article is about>", kind?: "article"|"page", publishAt?, seoTitle?, cover?: { url, width, height, alt } } saves a draft. Missing fields keep the draft\'s current values.',
     'POST /api/ai/posts/<slug>/check': 'Dry run: { markdown?, ... } or the saved draft. Returns errors (would be refused) and warnings (licensing, Ache checks)',
     'GET /api/ai/posts/<slug>/parts': 'The numbered parts of the draft, with Ache markers, to place Ache\'s lines',
     'POST /api/ai/posts/<slug>/ache': '{ after: <part index> | heading: "<heading text>", lines: [..] | set: "<line set key>", scope?: "part"|"section", show?: "hidden"|"bubble" } adds Ache\'s lines to a part. With heading, the marker goes at the end of that section with scope "section".',
@@ -144,7 +144,7 @@ function describe(post, extra = {}) {
   const seo = ((post.seoData && post.seoData.tags) || []).find(t => t.type === 'title');
   return {
     title: post.title, excerpt: post.excerpt || '', kind: post.kind || 'article', category: (post.categoryIds || []).map(c => CAT_NAME[c] || c)[0] || '',
-    world: post.world || '', author: post.authorName || '', publishAt: post.publishAt || null, seoTitle: seo ? String(seo.children).replace(/ \| TZERØ$/, '') : '',
+    world: post.world || '', game: post.game || '', author: post.authorName || '', publishAt: post.publishAt || null, seoTitle: seo ? String(seo.children).replace(/ \| TZERØ$/, '') : '',
     cover: cover ? { url: cover.url || cover.id, width: cover.width, height: cover.height, alt: post.media.altText || '' } : null,
     markdown: toMarkdown(post.richContent, post.ache), ...extra,
   };
@@ -152,7 +152,7 @@ function describe(post, extra = {}) {
 
 // One text for a whole article: a short header (title, excerpt, category, world, cover…) and the TZ Markdown body.
 // Reading and writing this form costs the fewest tokens: no JSON around the text.
-const HEAD = ['title', 'excerpt', 'category', 'world', 'kind', 'publishAt', 'seoTitle', 'cover', 'publish'];
+const HEAD = ['title', 'excerpt', 'category', 'world', 'game', 'kind', 'publishAt', 'seoTitle', 'cover', 'publish'];
 function frontMatter(md) {
   const m = /^---\n([\s\S]*?)\n---[ \t]*(\n|$)/.exec(md.replace(/\r\n?/g, '\n'));
   if (!m) return { fields: {}, body: md };
@@ -172,6 +172,7 @@ function asText(slug, post, state) {
   const head = ['---', '# ' + slug + ' · ' + state, 'title: ' + x.title, 'excerpt: ' + x.excerpt.replace(/\n/g, ' '), 'kind: ' + x.kind];
   if (x.category) head.push('category: ' + x.category);
   if (x.world) head.push('world: ' + x.world);
+  if (x.game) head.push('game: ' + x.game);
   if (x.seoTitle && x.seoTitle !== x.title) head.push('seoTitle: ' + x.seoTitle);
   if (x.publishAt) head.push('publishAt: ' + x.publishAt);
   if (x.cover) head.push('cover: ' + [x.cover.url, x.cover.alt, x.cover.width && x.cover.height ? x.cover.width + 'x' + x.cover.height : ''].join(' | '));
@@ -187,6 +188,8 @@ function buildPost(base, a) {
   if (a.excerpt != null) post.excerpt = String(a.excerpt);
   if (a.kind) post.kind = a.kind;
   if (a.world !== undefined) { if (a.world) post.world = String(a.world); else delete post.world }
+  // the game the article is about (a room key of /assets/games.json): it shows in that game's room
+  if (a.game !== undefined) { if (a.game) post.game = String(a.game); else delete post.game }
   if (a.markdown != null) {
     const rc = toRicos(a.markdown);
     post.richContent = { nodes: rc.nodes };
@@ -588,6 +591,7 @@ title: …
 excerpt: one or two sentences that make people want to read on
 category: studio
 world:
+game:
 cover: /api/media/….webp | what it shows | 1600x900
 publish: ask
 ---

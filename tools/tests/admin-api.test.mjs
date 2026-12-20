@@ -83,7 +83,7 @@ r = await call(ai, 'POST', '/api/ai/takedown', { type: 'post', value: 'some-old-
 ok('post takedown', r.status === 200);
 // --- Claude writes an article in Markdown ---
 const md = '::kicker STUDIO NOTES · TEST\n\nHello **world**, this is a [link](https://example.com).\n\n## First part\n\nSome text here.\n\n![A ship](/assets/img/starchasers/title-key-art.webp "The ship"){1280x720}\n\n## Second part\n\nMore text.';
-r = await call(ai, 'PUT', '/api/ai/posts/test-article', { title: 'Test article', excerpt: 'An excerpt.', markdown: md, category: 'devlog', world: 'starchasers' }, KEY);
+r = await call(ai, 'PUT', '/api/ai/posts/test-article', { title: 'Test article', excerpt: 'An excerpt.', markdown: md, category: 'devlog', world: 'starchasers', game: 'stella-sora' }, KEY);
 ok('draft saved', r.status === 200 && r.body.ok && !r.body.published && r.body.draft === 'test-article');
 r = await call(ai, 'GET', '/api/ai/posts/test-article', undefined, KEY);
 ok('reads back as the same Markdown', r.body.draft.markdown.trim() === md && r.body.draft.category === 'devlog' && r.body.draft.world === 'starchasers' && r.body.draft.author === 'Claude');
@@ -121,6 +121,8 @@ r = await call(site, 'POST', '/api/settings/proposals/' + pubProp, { action: 'ap
 ok('Nero approves the publish', r.status === 200);
 r = await call(content, 'GET', '/api/content/test-article');
 ok('the card carries the world', (await call(content, 'GET', '/api/content')).body.posts[0].world === 'starchasers');
+ok('the card carries the game', (await call(content, 'GET', '/api/content')).body.posts[0].game === 'stella-sora');
+ok('a bad game is refused', (await call(ai, 'PUT', '/api/ai/posts/test-article', { game: 'Stella Sora!' }, KEY)).status === 400);
 ok('a bad world is refused', (await call(ai, 'PUT', '/api/ai/posts/test-article', { world: 'Not A Key!' }, KEY)).status === 400);
 ok('live, signed by Claude', r.status === 200 && r.body.authorName === 'Claude' && r.body.richContent.nodes.some(x => x.type === 'TZ_BLOCK' && x.blockData.kind === 'ache'));
 r = await call(site, 'POST', '/api/settings/proposals/' + selfProp, { action: 'decline', note: 'no' }, NERO);

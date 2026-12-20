@@ -333,6 +333,7 @@
     const when = $('f-when').value;
     post.publishAt = when ? new Date(when).toISOString() : null;
     if ($('f-world').value) post.world = $('f-world').value;
+    if ($('f-game').value) post.game = $('f-game').value;
     return post;
   }
 
@@ -353,6 +354,7 @@
     $('f-author').value = post.memberId === CLAUDE ? CLAUDE : doc.old || (post.authorSlug && post.authorSlug !== me.slug) ? 'keep' : 'self';
     doc.author = post.authorName || (window.WIX ? WIX.author(post) : '');
     setWorld(post.world || '');
+    setGame(post.game || '');
     const seoT = ((post.seoData && post.seoData.tags) || []).find(t => t.type === 'title');
     $('f-seo').value = seoT && seoT.children.replace(/ \| TZERØ$/, '') !== post.title ? seoT.children.replace(/ \| TZERØ$/, '') : '';
     $('f-when').value = post.publishAt ? new Date(new Date(post.publishAt).getTime() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
@@ -387,6 +389,25 @@
       sel.append(o);
     }
     setWorld(cur);
+  });
+
+  // The game the article is about (a room of assets/games.json): its room on /games lists it as soon as it is published,
+  // and its page wears that game. "Write an article" on a game's page opens /admin#new/<room> with it already set.
+  let ROOMS = {};
+  function setGame(key) {
+    const sel = $('f-game');
+    if (key && ![...sel.options].some(o => o.value === key)) { const o = el('option', '', (ROOMS[key] && ROOMS[key].name) || key); o.value = key; sel.append(o) }
+    sel.value = key;
+  }
+  $('f-game').addEventListener('change', changed);
+  const roomsReady = fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null).then(G => {
+    const sel = $('f-game'), cur = sel.value, shelves = new Set((G && G.shelves) || []);
+    ROOMS = (G && G.rooms) || {};
+    Object.values(ROOMS).filter(r => r && r.key && !shelves.has(r.key)).sort((a, b) => a.name.localeCompare(b.name)).forEach(r => {
+      if ([...sel.options].some(o => o.value === r.key)) { [...sel.options].find(o => o.value === r.key).textContent = r.name; return }
+      const o = el('option', '', r.name + (r.ours ? ' (Artache)' : '')); o.value = r.key; sel.append(o);
+    });
+    setGame(cur);
   });
 
   function setCover(c) {
@@ -558,8 +579,12 @@
     fetch('/assets/search.json').then(r => r.ok ? r.json() : []).then(a => { onsite = (a || []).filter(p => p && p.s && p.t && !p.p); drawOnsite() }).catch(() => {});
     $('onsite-q').addEventListener('input', drawOnsite);
   }
-  function fresh(kind) {
-    load({ kind, title: '', excerpt: '', richContent: { nodes: kind === 'article' ? [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'STUDIO NOTES  ·  ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(), decorations: KICKER } }] }] : [] } });
+  // A new article; from a game's page (/admin#new/<room>) it is set up for that game: Game, its world for our own
+  // games (Devlog section), and the game's name in the kicker line
+  function fresh(kind, room) {
+    const label = room ? room.name.toUpperCase() : 'STUDIO NOTES';
+    load({ kind, title: '', excerpt: '', game: room ? room.key : '', world: room && room.ours && room.world ? room.world : '', categoryIds: room && room.ours ? ['986847d2-3b96-464b-8b8b-338e07845d9c'] : undefined,
+      richContent: { nodes: kind === 'article' ? [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: label + '  ·  ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(), decorations: KICKER } }] }] : [] } });
     title.focus();
   }
   $('new-article').onclick = () => fresh('article');
@@ -572,6 +597,8 @@
 
   // ---- Start ----
   function gate(msg) {
+    // the page asked for (an article, or "new/<game>" from a game's page) survives the trip to GitHub and back
+    try { if (location.hash.length > 1) sessionStorage.setItem('tz-admin-want', location.hash) } catch (e) {}
     $('app').hidden = true; $('gate').hidden = false;
     if (msg) $('gate-msg').textContent = msg;
   }
@@ -581,8 +608,21 @@
     fresh('article');
     // Claude's requests wait on the site desk: say so here, and open the draft a desk link points to (/admin#slug)
     if (!local && (me.role === 'owner' || me.role === 'admin')) api('/api/settings/proposals').then(r => { const n = (r.proposals || []).length; if (n) { const c = $('desk-chip'); c.textContent = 'Claude is waiting: ' + n; c.classList.add('live') } }).catch(() => {});
+    try { const w = sessionStorage.getItem('tz-admin-want'); sessionStorage.removeItem('tz-admin-want'); if (w && location.hash.length < 2) history.replaceState(null, '', w) } catch (e) {}
     const want = location.hash.slice(1);
     let wanted = ''; try { wanted = decodeURIComponent(want) } catch (e) {}
+    const forGame = /^new\/([a-z0-9][a-z0-9-]{0,59})$/.exec(wanted);
+    if (forGame) {
+      if (!local && (me.role === 'owner' || me.role === 'admin')) loadOnsite();
+      roomsReady.then(() => {
+        const r = ROOMS[forGame[1]];
+        if (!r) { status('No game called “' + forGame[1] + '”. Pick one under Settings → Game.', true); return }
+        fresh('article', r); dirty = false;
+        status('New article about ' + r.name + ': its game' + (r.ours && r.world ? ', world' : '') + ' and kicker are set. Write a title to start.');
+        try { history.replaceState(null, '', location.pathname) } catch (e) {}
+      });
+      return list();
+    }
     if (!local && (me.role === 'owner' || me.role === 'admin')) loadOnsite();
     if (!local && SLUG.test(wanted)) { open(wanted).catch(e => status('Could not open “' + wanted + '”: ' + (e.message === 'not found' ? 'it is not saved in the site yet (an old Wix-only post). Pick it from On the site or start it new.' : e.message), true)); return list() }
     if (wip && wip.post && (wip.post.title || (wip.post.richContent.nodes || []).length > 1) && Date.now() - wip.at < 7 * 864e5) {
