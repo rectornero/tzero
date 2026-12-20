@@ -1,6 +1,6 @@
 // The diary writing app works offline (17 Dec 2026): the page, its scripts and fonts are kept after each visit and used
 // when there is no connection. The diary itself (/api) always comes from the network; the app keeps your words on the phone.
-const C = 'mist-write-1';
+const C = 'mist-write-2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/write'])).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
