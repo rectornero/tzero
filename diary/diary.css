@@ -480,6 +480,15 @@ body.panning .book{transition:none}
 .polaroid .glue{display:none}
 .polaroid.sticker{cursor:default;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
 .polaroid.sticker img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:none;filter:none}
+/* photos are stickers too (Nero, 20 Dec 2026): a white sticker edge cut to a shape, no polaroid frame, no caption */
+.polaroid.snap{outline:0}
+.polaroid.snap .shot{padding:4%;background:#fff;border-radius:10px}
+.polaroid.snap img{border-radius:7px;filter:none}
+.polaroid.shape-circle .shot,.polaroid.shape-circle img{border-radius:50%}
+.polaroid.shape-heart .shot,.polaroid.shape-star .shot{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 2 52 2 30 2 14 14 3 28 3c10 0 18 5 22 13C54 8 62 3 72 3c14 0 26 11 26 27 0 22-18 40-48 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 2 52 2 30 2 14 14 3 28 3c10 0 18 5 22 13C54 8 62 3 72 3c14 0 26 11 26 27 0 22-18 40-48 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.polaroid.shape-star .shot{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 32 35 3-27 22 9 35-30-19-30 19 9-35L2 37l35-3z' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 32 35 3-27 22 9 35-30-19-30 19 9-35L2 37l35-3z' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.polaroid.shape-heart img,.polaroid.shape-star img{border-radius:0;-webkit-mask:inherit;mask:inherit;transform:scale(.9)}
+.wrapf{pointer-events:none}
 .drawn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
 .drawn path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 

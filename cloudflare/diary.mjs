@@ -13,9 +13,13 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
 // Since 17 Dec 2026 (Nero: "I want to be able to move them around") things are dragged in the writing app and carry
 // ly = how many ruled lines down the page they sit (so they stay by the same words on any screen); stickers
 // (img/stickers/...) have no frame and may be smaller.
+const SHAPES = ['rect', 'circle', 'heart', 'star'];
 const stuck = l => (Array.isArray(l) ? l : []).filter(x => x && SRC.test(x.src)).slice(0, 24)
   .map(x => ({ src: x.src, x: +clamp(x.x, 0, 100).toFixed(1), y: +clamp(x.y, 0, 100).toFixed(1), ...(x.ly != null ? { ly: +clamp(x.ly, 0, 400).toFixed(2) } : {}),
-    w: +clamp(x.w || 34, 8, 60).toFixed(1), r: +clamp(x.r, -20, 20).toFixed(1), cap: str(x.cap, 60) }));
+    w: +clamp(x.w || 34, 6, 80).toFixed(1), r: +clamp(x.r, -20, 20).toFixed(1), cap: str(x.cap, 60),
+    // Nero, 20 Dec 2026: photos are stickers too, with a shape; a sticker moves until it is stuck; one stuck before the
+    // words around it were written makes the words flow round it (wrap), one stuck after sits on top of them
+    ...(SHAPES.includes(x.shape) ? { shape: x.shape } : {}), ...(x.fixed === true ? { fixed: true } : {}), ...(x.wrap === true ? { wrap: true } : {}) }));
 // Mist's drawings (Nero, 17 Dec 2026: "I need to be able to draw"): strokes of one pen each; points are "x,ly" pairs
 // (x in % of the page width, ly in ruled lines), joined by spaces
 const PENS = ['ink', 'coral', 'yellow', 'graphite'];
