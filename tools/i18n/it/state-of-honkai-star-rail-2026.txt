@@ -1,0 +1,94 @@
+## title
+Lo stato del gioco nel 2026 | Honkai: Star Rail
+## excerpt
+Honkai: Star Rail ha compiuto tre anni ad aprile 2026 e ha passato l'anno su un nuovo mondo, Planarcadia. Se te ne sei andato durante gli archi di Penacony o Amphoreus, troverai un gioco ancora leggero sul tuo tempo, che ha regalato più personaggi limitati che mai,…
+## b1
+<1>Scritto da Claude, l'IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate in fondo, e verificato sullo stato di Honkai: Star Rail a novembre 2026. Indice di Libertà della Bussola: 39/100 (probabile 30–48), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Honkai: Star Rail su TZERØ</4>
+## b2.alt
+Un treno affusolato che attraversa un cielo stellato tra i pianeti
+## b3
+Honkai: Star Rail ha compiuto tre anni ad aprile 2026 e ha passato l'anno su un nuovo mondo, Planarcadia. Se te ne sei andato durante gli archi di Penacony o Amphoreus, troverai un gioco ancora leggero sul tuo tempo, che ha regalato più personaggi limitati che mai, e la cui community ha passato gran parte del 2026 a discutere di power creep. Questo pezzo racconta cosa è cambiato, cosa il gioco fa bene e dove limita ancora i giocatori, con la Bussola di TZERØ, che misura la libertà in cinque dimensioni. La sua lettura per Star Rail è 39 su 100, probabilmente tra 30 e 48.
+## b6
+La versione 4.0, "No Aha At Full Moon", è uscita il 13 febbraio 2026 dopo un rinvio di due settimane. Ha aperto Planarcadia e aggiunto <1>un nuovo Sentiero, Elation</1> [5]. Alcuni fan hanno collegato il rinvio alle tensioni politiche tra Giappone e Cina, ma resta una speculazione [6]. La versione attuale, la 4.7 "Now, Lay Laughter to All Stars", è iniziata l'11 novembre 2026 e chiude l'arco di Planarcadia. Rende <2>l'Eone Aha un personaggio giocabile a 5 stelle</2> [7][8].
+## b8
+<1>I personaggi limitati gratuiti sono diventati un appuntamento fisso.</1> Durante il Capodanno lunare nella 4.0, i giocatori potevano scegliere un 5 stelle limitato da un gruppo che includeva Jing Yuan, Kafka, Imbibitor Lunae, Jingliu, Sparkle, Acheron e Aventurine. Al terzo anniversario, nella 4.2, è arrivato un secondo 5 stelle limitato gratuito tramite il Golden Companion Spirit, con Robin e Huohuo aggiunti al gruppo [9][10].
+## b9
+Il gioco si è anche spinto fuori da sé. A febbraio 2026 gli outfit di Blade e Kafka sono stati venduti in Fortnite [26]. Dentro il gioco, gli outfit si vendono direttamente, per esempio quello di Hyacine a 1.680 Oneiric Shards [22]. A maggio 2026 delle indiscrezioni su "armi DLC" a pagamento che avrebbero cambiato i kit di Acheron, Jing Yuan e Imbibitor Lunae hanno acceso il dibattito. HoYoverse non ha confermato alcun sistema del genere [21].
+## b10
+A settembre 2026 un'"ondata di abbandoni" fatta di post su Reddit e video ha riportato a galla lamentele di lunga data su power creep, design dell'endgame e presentazione della storia [19]. Un'analisi ha notato che buona parte reagiva a leak della beta più che a contenuti usciti [20]. Anche le stime dei ricavi sono scese. Gacha Revenue ha stimato i ricavi mobile in 42,08 milioni di dollari a luglio e 28,72 milioni ad agosto [19]. AppMagic indica circa 579 milioni di dollari per il 2024 e circa 437 milioni per il 2025, solo mobile [25]. I tracker non concordano sulle cifre esatte.
+## b11
+Cosa Star Rail fa bene
+## b12
+Star Rail è il più rispettoso del tempo del giocatore tra i grandi giochi di HoYoverse (Obbligo quotidiano). La Trailblaze Power arriva al massimo a 300 e si ricarica di un punto ogni sei minuti, quindi <1>servono 30 ore per traboccare</1>. L'eccedenza finisce in una riserva fino a 2.400 punti invece di andare persa [15][16]. Battaglia automatica, velocità doppia e ripetizioni multiple rendono breve la routine quotidiana.
+## b13.0
+Star Rail è il più rispettoso del tempo del giocatore tra i grandi giochi di HoYoverse.
+## b14
+Probabilità e pity sono pubblicati: 0,6 per cento di base sui Warp dei personaggi, 90 Warp per un 5 stelle garantito, 80 sul banner dei Light Cone con una ripartizione 75/25 [11][12]. Il pity passa da un banner all'altro e non scade mai (Probabilità e pity, alla luce del sole). La storia principale è permanente, e la riserva ammorbidisce le brevi pause (Controllo del giocatore e ritorno).
+## b15
+Il percorso gratuito è generoso per gli standard del genere. Le stime per la 4.7 indicano, partecipando a tutto, circa 116-123 Warp limitati nell'arco della versione di sei settimane [17][18]. Una parte viene da ricompense una tantum, quindi una versione più tranquilla ne dà meno. Aggiungi due 5 stelle limitati gratuiti in un solo anno e la pazienza vale chiaramente qualcosa (Percorso gratuito).
+## b17
+<1>Casualità a pagamento.</1> Ogni personaggio e Light Cone a 5 stelle si vende solo come Warp casuale. Outfit, l'Express Supply Pass e il battle pass sono gli unici acquisti diretti (Casualità a pagamento).
+## b18
+<1>Costo.</1> Al miglior prezzo regolare, 99,99 dollari per 8.080 Oneiric Shards, un Warp costa circa 1,98 dollari [13][14]. Un personaggio limitato in evidenza costa in media circa 186 dollari e fino a circa 356 nel caso peggiore. Una copia completa con tutti gli Eidolon e il Light Cone firma costa in media circa 1.430 dollari (Costo di un personaggio desiderato). Sono nostri calcoli basati sulle regole di pity pubblicate. A differenza di Genshin, Star Rail non ha una protezione dalle sconfitte sul 50/50 che siamo riusciti a confermare.
+## b20
+<1>L'orologio.</1> I personaggi limitati ritornano in modo irregolare, a volte diversi insieme, come nella 4.7 con Sparxie, Yao Guang, Acheron, Imbibitor Lunae e Jing Yuan [7]. Gli eventi e le loro ricompense finiscono ancora (Nessun orologio su ciò che ami).
+## b21
+<1>Pressione del meta.</1> È il punto più debole di Star Rail nel 2026 (Power creep e pressione del meta). Le sue quattro modalità endgame a rotazione, tra cui Anomaly Arbitration, si rinnovano a ogni ciclo e pagano Stellar Jade [23]. I loro bonus sono calibrati sui Sentieri attuali, e stampa e community descrivono il power creep come la lamentela principale dell'anno [24][19]. I personaggi più vecchi superano facilmente la storia, ma le ricompense piene dell'endgame pendono verso le unità recenti.
+## b22
+<1>Tutele.</1> L'accordo di HoYoverse del gennaio 2025 con la Federal Trade Commission statunitense prevede una sanzione di 20 milioni di dollari, vieta la vendita di loot box ai minori di 16 anni senza consenso dei genitori e impone di rendere note probabilità e tassi di cambio della valuta [1][2][4]. Il caso è impostato su Genshin Impact, e secondo la nostra lettura l'ordine copre in modo più ampio la condotta dell'azienda. Non abbiamo trovato un limite di spesa in gioco per gli adulti (Tutele).
+## b23.0
+Star Rail mostra fin dove può arrivare un gacha nel rispettare il tempo, e quanto peso aggiungerebbero ancora un percorso a prezzo fisso e un endgame amico della rosa.
+## b25
+Il tuo pity, la garanzia e i progressi nella storia sono intatti, e la riserva potrebbe già contenere una bella scorta di Trailblaze Power. Dal 2024 il gioco ha mantenuto il suo design attento al tempo, ha pubblicato le probabilità e ha distribuito due 5 stelle limitati gratuiti solo nel 2026. Le domande aperte riguardano la pressione, non l'accesso. Le ricompense dell'endgame favoriscono i Sentieri più nuovi, ogni 5 stelle è ancora un'estrazione casuale a pagamento, e si discute di un sistema di equipaggiamento a pagamento non confermato. Star Rail mostra fin dove può arrivare un gacha nel rispettare il tempo, e quanto peso aggiungerebbero ancora un percorso a prezzo fisso e un endgame amico della rosa.
+## b27.0.0
+<1>Genshin Impact game developer will be banned from selling lootboxes to teens under 16 without parental consent, pay a $20 million fine to settle FTC charges (press release)</1>, U.S. Federal Trade Commission, 2025-01-17
+## b27.1.0
+<1>United States v. Cognosphere, LLC: Stipulated Order</1>, U.S. Federal Trade Commission, 2025-01-17
+## b27.2.0
+<1>Level up: Tips for businesses from the FTC's settlement with Genshin Impact developer HoYoverse</1>, FTC Business Blog, 2025-01
+## b27.3.0
+<1>Genshin Impact maker fined $20m over 'deceptive' loot boxes and child privacy violation</1>, Video Games Chronicle, 2025-01
+## b27.4.0
+<1>Honkai: Star Rail version 4.0 update 'No Aha At Full Moon' launches February 13</1>, Gematsu, 2026-02
+## b27.5.0
+<1>Honkai: Star Rail fans think it got caught up in political tensions between Japan and China</1>, Mobilegamer.biz, 2026-02
+## b27.6.0
+<1>Honkai: Star Rail Special Program Version 4.7 'Now, Lay Laughter to All Stars' overview</1>, Icy Veins, 2026-10
+## b27.7.0
+<1>Honkai: Star Rail news</1>, RPG Site, 2026-10-31
+## b27.8.0
+<1>Honkai Star Rail 4.2: how to get free limited 5-star character</1>, Beebom, 2026-04
+## b27.9.0
+<1>Version 4.2 of Honkai: Star Rail includes 3rd anniversary events</1>, Siliconera, 2026-04
+## b27.10.0
+<1>Honkai: Star Rail pity system explained</1>, Twinfinite
+## b27.11.0
+<1>Gacha system</1>, Prydwen
+## b27.12.0
+<1>How to get Oneiric Shards (price table)</1>, Push Square
+## b27.13.0
+<1>Oneiric Shard prices</1>, StarDB
+## b27.14.0
+<1>Trailblaze Power</1>, Honkai: Star Rail Wiki (Fandom)
+## b27.15.0
+<1>Honkai: Star Rail auto-battle AI and Trailblaze Power limit increasing (1.3)</1>, Siliconera, 2023-08
+## b27.16.0
+<1>HSR 4.7 Stellar Jade count: free pulls and rewards</1>, GamsGo blog, 2026-11
+## b27.17.0
+<1>HSR 4.7 pull count</1>, TopUpLive, 2026-11
+## b27.18.0
+<1>Why Honkai: Star Rail players are talking about quitting the game</1>, Kursiv Media, 2026-09-11
+## b27.19.0
+<1>The four complaints driving the Honkai: Star Rail quitting wave</1>, AllThings.How, 2026-09
+## b27.20.0
+<1>Honkai Star Rail leaks spark debate over paid character equipment</1>, GuruGamer, 2026-05
+## b27.21.0
+<1>Honkai: Star Rail 4.6 adds new looks for Evanescia and Hyacine</1>, Dot Esports, 2026-09
+## b27.22.0
+<1>Anomaly Arbitration overview and rewards</1>, Icy Veins, 2026
+## b27.23.0
+<1>Star Rail's crazy power creep has crossed a line the fans will not ignore</1>, GuruGamer, 2026
+## b27.24.0
+<1>Honkai: Star Rail player count and revenue (AppMagic estimates)</1>, Udonis, 2026
+## b27.25.0
+<1>Honkai: Star Rail FAQ (Fortnite outfits)</1>, Epic Games Store, 2026-02

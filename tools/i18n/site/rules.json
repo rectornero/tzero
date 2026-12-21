@@ -1,0 +1,552 @@
+{
+ "skip": [
+  ".gm-sources ol",
+  ".ide-code"
+ ],
+ "re": [
+  [
+   "^(\\d+) min read$",
+   "$1 min di lettura"
+  ],
+  [
+   "^(\\d+) min$",
+   "$1 min"
+  ],
+  [
+   "^by$",
+   "di"
+  ],
+  [
+   "^Written by (.+?) · (.+?) · (.+)$",
+   "Scritto da $1 · $2 · $3"
+  ],
+  [
+   "^First published as “(.*)”$",
+   "Pubblicato in origine come “$1”"
+  ],
+  [
+   "^Studio · (.+)$",
+   "Studio · $1"
+  ],
+  [
+   "^(\\d+)% read$",
+   "$1% letto"
+  ],
+  [
+   "^Next stop in (.+)$",
+   "Prossima fermata: $1"
+  ],
+  [
+   "^Next stop$",
+   "Prossima fermata"
+  ],
+  [
+   "^Keep travelling →$",
+   "Continua il viaggio →"
+  ],
+  [
+   "^More from this world →$",
+   "Altro da questo mondo →"
+  ],
+  [
+   "^(\\d+) min left$",
+   "$1 min alla fine"
+  ],
+  [
+   "^Written by (.+?) · (.+)$",
+   "Scritto da $1 · $2"
+  ],
+  [
+   "^(\\d+) articles$",
+   "$1 articoli"
+  ],
+  [
+   "^1 article$",
+   "1 articolo"
+  ],
+  [
+   "^(.+) · by (.+)$",
+   "$1 · di $2"
+  ],
+  [
+   "^Load more \\((\\d+) left\\)$",
+   "Carica altri (ne restano $1)"
+  ],
+  [
+   "^(\\d+)\\. No timed mechanics, ever$",
+   "$1. Nessuna meccanica a tempo, mai"
+  ],
+  [
+   "^(\\d+)\\. Dates you can unchain$",
+   "$1. Date che puoi sciogliere"
+  ],
+  [
+   "^(\\d+)\\. No money on chance$",
+   "$1. Niente soldi sul caso"
+  ],
+  [
+   "^(\\d+)\\. Everything reachable by play$",
+   "$1. Tutto raggiungibile giocando"
+  ],
+  [
+   "^(\\d+)\\. Rewards from play$",
+   "$1. Ricompense dal gioco"
+  ],
+  [
+   "^(\\d+)\\. Released stays released$",
+   "$1. Ciò che esce resta"
+  ],
+  [
+   "^Empty slot\\. How to earn it: (.+)$",
+   "Spazio vuoto. Come ottenerlo: ⟦$1⟧"
+  ],
+  [
+   "^Anime · (\\d+)$",
+   "Anime · $1"
+  ],
+  [
+   "^Game · (\\d+)$",
+   "Gioco · $1"
+  ],
+  [
+   "^Design · (\\d+)$",
+   "Design · $1"
+  ],
+  [
+   "^Tidbit · (\\d+)$",
+   "Curiosità · $1"
+  ],
+  [
+   "^Devlog · (.+)$",
+   "Devlog · $1"
+  ],
+  [
+   "^You are in (.+)\\. Open the atlas$",
+   "Sei in $1. Apri l’atlante"
+  ],
+  [
+   "^How (.+) treats your money, time and attention$",
+   "Come $1 tratta i tuoi soldi, il tuo tempo e la tua attenzione"
+  ],
+  [
+   "^(©.+) · (.+) key art$",
+   "$1 · key art, ⟦$2⟧"
+  ],
+  [
+   "^(©.+) · (.+) screenshots?$",
+   "$1 · screenshot, ⟦$2⟧"
+  ],
+  [
+   "^(.+), key art$",
+   "$1, key art"
+  ],
+  [
+   "^(.+), official screenshot$",
+   "$1, screenshot ufficiale"
+  ],
+  [
+   "^Written in (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (\\d{4})$",
+   "Scritto: ⟦$1 $2⟧"
+  ],
+  [
+   "^Written in (.+)$",
+   "Scritto a ⟦$1⟧"
+  ],
+  [
+   "^Written for version (.+?) · (.+)$",
+   "Scritto per la versione $1 · ⟦$2⟧"
+  ],
+  [
+   "^(.+) · (\\d+) min read$",
+   "⟦$1⟧ · $2 min di lettura"
+  ],
+  [
+   "^Sources \\((\\d+)\\)$",
+   "Fonti ($1)"
+  ],
+  [
+   "^(\\d+) of (\\d+)$",
+   "$1 su $2"
+  ],
+  [
+   "^Ache: awake$",
+   "Ache: sveglio"
+  ],
+  [
+   "^Ache: asleep$",
+   "Ache: dorme"
+  ],
+  [
+   "^Ache: awake · sad$",
+   "Ache: sveglio · triste"
+  ],
+  [
+   "^Ache: asleep · sad$",
+   "Ache: dorme · triste"
+  ],
+  [
+   "^Price of (.+): $",
+   "Prezzo di $1: "
+  ],
+  [
+   "^Price: Free to start · wanted (.+): €([\\d.,]+) or about (\\d+) weeks of free play$",
+   "Prezzo: gratis per iniziare · ⟦$1⟧ voluto: €$2 o circa $3 settimane di gioco gratuito"
+  ],
+  [
+   "^Price: Free to start · a wanted deck's key cards: €([\\d.,]+) or about (\\d+) weeks of free play$",
+   "Prezzo: gratis per iniziare · le carte chiave di un mazzo voluto: €$1 o circa $2 settimane di gioco gratuito"
+  ],
+  [
+   "^Price: €([\\d.,]+) · the whole game; no paid DLC$",
+   "Prezzo: €$1 · il gioco completo; nessun DLC a pagamento"
+  ],
+  [
+   "^(.+) key art · © (.+?) · Steam store (key art|art|screenshot)$",
+   "Key art di $1 · © $2 · immagine dallo store di Steam"
+  ],
+  [
+   "^(.+) key art · © (.+?) · official site screenshot$",
+   "Key art di $1 · © $2 · screenshot dal sito ufficiale"
+  ],
+  [
+   "^(\\d+) videos? · first article soon$",
+   "$1 video · primo articolo in arrivo"
+  ],
+  [
+   "^Read and choose · noir, since (\\d+)$",
+   "Leggi e scegli · noir, dal $1"
+  ],
+  [
+   "^In the works$",
+   "In lavorazione"
+  ],
+  [
+   "^In development · Coming to itch.io$",
+   "In sviluppo · In arrivo su itch.io"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now), (~?€[\\d.,]+) per (.+), or about (\\d+) weeks of free play$",
+   "$1: ⟦$2⟧, $3 per ⟦$4⟧, o circa $5 settimane di gioco gratuito"
+  ],
+  [
+   "^Or about (\\d+) weeks of free play for the same thing$",
+   "O circa $1 settimane di gioco gratuito per la stessa cosa"
+  ],
+  [
+   "^(\\d+) articles · (\\d+) videos?$",
+   "$1 articoli · $2 video"
+  ],
+  [
+   "^(\\d+) video · mentioned in (\\d+) articles?$",
+   "$1 video · citato in $2 articoli"
+  ],
+  [
+   "^mentioned in (\\d+) articles?$",
+   "citato in $1 articoli"
+  ],
+  [
+   "^We have written about it (.+), (\\d+) articles?$",
+   "Ne abbiamo scritto $1, $2 articoli"
+  ],
+  [
+   "^Stripe art: (.+)$",
+   "Immagini della striscia: $1"
+  ],
+  [
+   "^What inspires us at (.+)$",
+   "Cosa ci ispira di $1"
+  ],
+  [
+   "^Atlas · what inspires us at (.+)$",
+   "Atlante · cosa ci ispira di $1"
+  ],
+  [
+   "^Also in the journal$",
+   "Anche nel journal"
+  ],
+  [
+   "^Articles filed elsewhere where (.+) comes up\\.$",
+   "Articoli archiviati altrove in cui compare $1."
+  ],
+  [
+   "^(\\d+) articles? · (\\d+)$",
+   "$1 articoli · $2"
+  ],
+  [
+   "^Story games and visual novels$",
+   "Giochi narrativi e visual novel"
+  ],
+  [
+   "^Turn-based and tactics RPGs$",
+   "GdR a turni e tattici"
+  ],
+  [
+   "^Card games$",
+   "Giochi di carte"
+  ],
+  [
+   "^This article spoils (.+)$",
+   "Questo articolo rivela $1"
+  ],
+  [
+   "^Spoilers below: (.+), ending included\\.$",
+   "Spoiler qui sotto: $1, finale compreso."
+  ],
+  [
+   "^Next in Story games and visual novels$",
+   "Il prossimo in Giochi narrativi e visual novel"
+  ],
+  [
+   "^Next in Turn-based and tactics RPGs$",
+   "Il prossimo in GdR a turni e tattici"
+  ],
+  [
+   "^Next in Card games$",
+   "Il prossimo in Giochi di carte"
+  ],
+  [
+   "^Next in Open-world and action RPGs$",
+   "Il prossimo in GdR open world e d’azione"
+  ],
+  [
+   "^Next in Creature games$",
+   "Il prossimo in Giochi di creature"
+  ],
+  [
+   "^Next in Competitive and strategy$",
+   "Il prossimo in Competitivi e strategici"
+  ],
+  [
+   "^Next in Rhythm games$",
+   "Il prossimo in Giochi ritmici"
+  ],
+  [
+   "^Next in (.+)$",
+   "Il prossimo in ⟦$1⟧"
+  ],
+  [
+   "^(.+): our own game, In the works$",
+   "$1: il nostro gioco, in lavorazione"
+  ],
+  [
+   "^(.+): our own game, In development · Coming to itch.io$",
+   "$1: il nostro gioco, in sviluppo · in arrivo su itch.io"
+  ],
+  [
+   "^(.+): our own game, (.+)$",
+   "$1: il nostro gioco, ⟦$2⟧"
+  ],
+  [
+   "^Price: not announced · HoYoverse has not said how the game is sold; guides expect character banners$",
+   "Prezzo: non annunciato · HoYoverse non ha detto come verrà venduto il gioco; le guide si aspettano banner di personaggi"
+  ],
+  [
+   "^Price: Toys \\+ app prizes · an app bey: no fixed price, worst case open-ended$",
+   "Prezzo: giocattoli + premi nell'app · un bey nell'app: nessun prezzo fisso, nel caso peggiore senza limite"
+  ],
+  [
+   "^Play (.+) \\(official page, opens in a new tab\\)$",
+   "Gioca a $1 (pagina ufficiale, si apre in una nuova scheda)"
+  ],
+  [
+   "^Price: Free to start · wanted (.+): about €([\\d.,]+) \\(our estimate\\) or about (\\d+) weeks of free play$",
+   "Prezzo: gratis per iniziare · ⟦$1⟧ voluto: circa €$2 (nostra stima) o circa $3 settimane di gioco gratuito"
+  ],
+  [
+   "^(~?€[\\d.,]+) (.+?) on average, or about (\\d+) weeks of free play\\. Freedom (\\d+) of (\\d+): generous with (.+) \\((\\d+)\\), tight on (.+) \\((\\d+)\\)\\.$",
+   "$1 ⟦$2⟧ in media, o circa $3 settimane di gioco gratuito. Libertà $4 su $5: più generoso su ⟦$6⟧ ($7), più stretto su ⟦$8⟧ ($9)."
+  ],
+  [
+   "^(~?€[\\d.,]+) (.+?) on average\\. Freedom (\\d+) of (\\d+): generous with (.+) \\((\\d+)\\), tight on (.+) \\((\\d+)\\)\\.$",
+   "$1 ⟦$2⟧ in media. Libertà $3 su $4: più generoso su ⟦$5⟧ ($6), più stretto su ⟦$7⟧ ($8)."
+  ],
+  [
+   "^(~?€[\\d.,]+) once, about (\\d+) hours of play\\.$",
+   "$1 una volta sola, circa $2 ore di gioco."
+  ],
+  [
+   "^No fixed price yet: (.+)\\.$",
+   "Ancora nessun prezzo fisso: ⟦$1⟧."
+  ],
+  [
+   "^(.+) · ([\\d.,]+K?) views$",
+   "$1 · $2 visualizzazioni"
+  ],
+  [
+   "^YouTube ↗ · (.+)$",
+   "YouTube ↗ · ⟦$1⟧"
+  ],
+  [
+   "^Takes on (.+)$",
+   "Opinioni su $1"
+  ],
+  [
+   "^Nero's videos on (.+), newest first\\. They open on YouTube\\.$",
+   "I video di Nero su $1, dal più recente. Si aprono su YouTube."
+  ],
+  [
+   "^The whole (.+) playlist ↗$",
+   "L'intera playlist di $1 ↗"
+  ],
+  [
+   "^A postcard from (.+)$",
+   "Una cartolina da $1"
+  ],
+  [
+   "^(.+): (Playing|Left), about (\\d+) hours for the main story, (.+)$",
+   "$1: ⟦$2⟧, circa $3 ore per la storia principale, ⟦$4⟧"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now), (.+)$",
+   "$1: ⟦$2⟧, ⟦$3⟧"
+  ],
+  [
+   "^(.+): Playing$",
+   "$1: ci giochiamo"
+  ],
+  [
+   "^(.+): Left$",
+   "$1: lasciato"
+  ],
+  [
+   "^(.+): Out now$",
+   "$1: disponibile"
+  ],
+  [
+   "^(.+): Coming soon$",
+   "$1: in arrivo"
+  ],
+  [
+   "^(.+): Playing, about (\\d+) hours for the main story$",
+   "$1: ci giochiamo, circa $2 ore per la storia principale"
+  ],
+  [
+   "^(.+): Left, about (\\d+) hours for the main story$",
+   "$1: lasciato, circa $2 ore per la storia principale"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Casual$",
+   "Circa $1 ore per la storia principale (nostra stima): Casual"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Relaxed$",
+   "Circa $1 ore per la storia principale (nostra stima): Rilassato"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Balanced$",
+   "Circa $1 ore per la storia principale (nostra stima): Equilibrato"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Committed$",
+   "Circa $1 ore per la storia principale (nostra stima): Impegnativo"
+  ],
+  [
+   "^About (\\d+) hours for the main story \\(our estimate\\): Hardcore$",
+   "Circa $1 ore per la storia principale (nostra stima): Hardcore"
+  ],
+  [
+   "^Nero hasn't written a piece on (.+) yet\\. Until then this room holds its Compass numbers\\.$",
+   "Nero non ha ancora scritto un pezzo su $1. Fino ad allora questa stanza contiene i suoi numeri del Compass."
+  ],
+  [
+   "^We haven't written a piece on (.+) yet\\. Until then this room holds the full Compass reading\\.$",
+   "Non abbiamo ancora scritto un pezzo su $1. Fino ad allora questa stanza contiene la lettura completa del Compass."
+  ],
+  [
+   "^(.+) isn't out yet\\. Until then this room holds the full Compass reading\\.$",
+   "$1 non è ancora uscito. Fino ad allora questa stanza contiene la lettura completa del Compass."
+  ],
+  [
+   "^How (.+) plays$",
+   "Come si gioca a $1"
+  ],
+  [
+   "^Read on version (.+) · Nov (\\d+) · checked, (.+)$",
+   "Letto sulla versione $1 · nov $2 · verificato, $3"
+  ],
+  [
+   "^Read on version (.+) · Dec (\\d+) · checked, (.+)$",
+   "Letto sulla versione $1 · dic $2 · verificato, $3"
+  ],
+  [
+   "^([\\d.,]+) out of (\\d+), from one source only \\(low confidence\\)$",
+   "$1 su $2, da una sola fonte (bassa affidabilità)"
+  ],
+  [
+   "^Until we rate it ourselves, this is our estimate from one source only \\((.+)\\), so it is the weakest kind: low confidence: every score put on (\\d+) to (\\d+), critics and players as equal halves, read by hand in Dec (\\d+)\\. It is not any site's own score\\.$",
+   "Finché non lo valutiamo noi, questa è la nostra stima da una sola fonte ($1), quindi la più debole: bassa affidabilità: ogni voto riportato da $2 a $3, critica e giocatori a metà ciascuno, letto a mano a dicembre $4. Non è il voto di nessun sito."
+  ],
+  [
+   "^Until we rate it ourselves, this is our estimate from (\\d+) sources: every score put on (\\d+) to (\\d+), critics and players as equal halves, read by hand in Dec (\\d+)\\. It is not any site's own score\\.$",
+   "Finché non lo valutiamo noi, questa è la nostra stima da $1 fonti: ogni voto riportato da $2 a $3, critica e giocatori a metà ciascuno, letto a mano a dicembre $4. Non è il voto di nessun sito."
+  ],
+  [
+   "^Travel papers · the Compass, Nov (\\d+)$",
+   "Documenti di viaggio · il Compass, nov $1"
+  ],
+  [
+   "^Travel papers · the Compass, Dec (\\d+)$",
+   "Documenti di viaggio · il Compass, dic $1"
+  ],
+  [
+   "^(.*)read Dec (\\d+)$",
+   "$1letto a dicembre $2"
+  ],
+  [
+   "^about (\\d+) hours · Casual$",
+   "circa $1 ore · Casual"
+  ],
+  [
+   "^about (\\d+) hours · Relaxed$",
+   "circa $1 ore · Rilassato"
+  ],
+  [
+   "^about (\\d+) hours · Balanced$",
+   "circa $1 ore · Equilibrato"
+  ],
+  [
+   "^about (\\d+) hours · Committed$",
+   "circa $1 ore · Impegnativo"
+  ],
+  [
+   "^about (\\d+) hours · Hardcore$",
+   "circa $1 ore · Hardcore"
+  ],
+  [
+   "^Creature battlers$",
+   "Lotte tra creature"
+  ],
+  [
+   "^(© .+) · official site key visual$",
+   "$1 · key visual dal sito ufficiale"
+  ],
+  [
+   "^(© .+) · official site art$",
+   "$1 · immagine dal sito ufficiale"
+  ],
+  [
+   "^(© .+) · Steam store art$",
+   "$1 · immagine dallo store di Steam"
+  ],
+  [
+   "^(© .+) · Nintendo eShop art$",
+   "$1 · immagine dal Nintendo eShop"
+  ],
+  [
+   "^(© .+) · Google Play store art$",
+   "$1 · immagine dallo store di Google Play"
+  ],
+  [
+   "^(© .+) · key art, Epic Games Store$",
+   "$1 · key art, Epic Games Store"
+  ],
+  [
+   "^(© .+) · launch key visual from (.+)$",
+   "$1 · key visual di lancio da $2"
+  ],
+  [
+   "^(.*)read (\\d+) dic (\\d+)$",
+   "$1letto il $2 dic $3"
+  ]
+ ]
+}

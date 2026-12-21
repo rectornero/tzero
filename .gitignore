@@ -2,5 +2,7 @@ node_modules/
 __pycache__/
 .dev.vars
 .wrangler/
+tools/i18n/en/
+tools/i18n/missing.json
 assets/diary-seed.json
 assets/diary-photos.json

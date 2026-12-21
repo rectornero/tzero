@@ -1,0 +1,180 @@
+## 1
+The <1>Compass</1>
+## 2
+Three readings for every game, never merged into one grade: Fun, Freedom and Price. This page shows how each is made, so anyone can check it, argue with it, or borrow it.
+## 3
+<1>On this page</1><2>Three readings</2><3>Freedom, measure by measure</3><4>Not a judge</4><5>All readings</5>
+## 4
+Three readings, kept apart
+## 5
+Freedom · measured
+## 6
+Price · a real tag
+## 7
+Why not one score? Because a game can be fun and unfree, or free and dull, and that trade-off is exactly what <1>next-gen gacha</1> is about. A single grade would hide it. Beside these three, each game’s page describes <2>what it offers</2> in six checklists (meaning, growth, connection, expression, craft, access), as descriptions, not grades.
+## 8
+Freedom, measure by measure
+## 9
+The method follows the OECD and EU Joint Research Centre handbook for composite indicators. Weights follow the evidence: money matters most because paid randomness is the best-documented harm in games research.
+## 10
+What it costs to get what you want, and whether chance decides it.
+## 11
+Measure
+## 12
+What we count
+## 13
+Goalposts
+## 14
+Paid randomness
+## 15
+% of power-relevant item types sold only as random draws
+## 16
+Price of a wanted unit
+## 17
+EUR, mean, best regular pack, no first-buy bonus
+## 18
+Price of a complete unit
+## 19
+EUR, expected cost to max one unit + signature item
+## 20
+Free route
+## 21
+Whether prices and odds are shown plainly, in real money.
+## 22
+Price and odds clarity
+## 23
+share of eight checks met, weighted by how many regulators ask for each
+## 24
+How much the game asks of your days, and what skipping costs.
+## 25
+Daily minutes
+## 26
+Skip tolerance
+## 27
+No streak penalty
+## 28
+Whether what you missed comes back, and whether content stays.
+## 29
+Wait for a missed unit
+## 30
+Content that stays
+## 31
+% of story + event content still playable later
+## 32
+Care for minors, a quiet shop and no pressure to keep buying the newest.
+## 33
+Minors and limits
+## 34
+share of the three checks met
+## 35
+Quiet shop
+## 36
+Power-creep pressure
+## 37
+How the numbers combine
+## 38
+Inside a dimension, measures are averaged. Across dimensions we use a weighted geometric mean, so one very low dimension can’t be bought back by the others.
+## 39
+A dimension needs at least two thirds of its measures; otherwise the game reads “not enough data”. We never fill gaps silently.
+## 40
+Gacha prices are worked out exactly from the published odds and pity (a Markov chain, not a simulation), at the best regular pack, without first-purchase bonuses. Where a euro price isn’t confirmed we use the identical dollar tier and say so.
+## 41
+Every measure says where it comes from: measured by us, from the publisher, worked out from the publisher’s numbers, reported by press or players, or our estimate.
+## 42
+On each game’s page you can set your own weights; the cards then show your number, marked “your weights”. It stays in your browser.
+## 43
+Not a judge
+## 44
+We measure; you decide. These are the rules we hold ourselves to.
+## 45
+We describe, we don’t command: no “avoid”, no “must”. Calm colours, no red alarms.
+## 46
+The method comes before the readings and changes in the open, with a dated change log.
+## 47
+Our own games are measured by the same rules once playable, and their readings are checked by someone outside the studio.
+## 48
+Studios can answer: send us facts and we publish corrections with a dated note. No studio can pay to change a reading.
+## 49
+The AI is part of the process, in the open: Claude, the studio’s AI, gathers public facts and runs the maths; Nero reviews every reading and signs the Fun stars himself.
+## 50
+Every claim carries its evidence level and its sources, listed on the game’s page.
+## 51
+All readings
+## 52
+Limits we know about
+## 53
+Much of the research on harm is cross-sectional and self-reported, mostly from Western samples. We weigh it, we don’t overstate it.
+## 54
+Many inputs are still estimates: daily minutes, free income, how much content stays. We are measuring them game by game, and the ranges shrink as we do.
+## 55
+Community data (usage stats, free-income tallies) leans toward very engaged players.
+## 56
+Change log
+## 57
+The Compass | TZERØ
+## 58
+TZERØ · how we read games · method #, draft
+## 59
+Fun · out of #
+## 60
+A score out of #. Once Nero has rated a game it is his, signed and openly personal (“Nero’s score”): he rates after enough hours to mean it, answering seven questions taken from player-experience research (mastery, freedom of choice, curiosity, immersion, meaning, friction and the overall feeling), and says when he differs from the stores. Live games stay “provisional” for a while and are re-dated after big updates. Until then, its card shows <1>our estimate</1>, worked out in the open: we read each score by hand on the page it links to (Metacritic and OpenCritic critics, Metacritic users, Steam’s share of positive reviews, Google Play and App Store averages), put every one on # to # (a # out of # becomes #, an #% becomes #), average the critics and the players separately, and take the two as equal halves, shown out of # with one decimal. The card says how many sources it rests on, and names the source when there is only one (“Steam players only”); store pages with fewer than about # ratings don’t count. Store averages tend to run higher than review sites, so a single-source score is the weakest kind. Every source is listed, dated and linked on the game’s page. It is our estimate, not any site’s score.
+## 61
+How much room a game leaves your money, time and attention, from # to #, with the range it likely sits in. Thirteen public facts in five dimensions, fixed goalposts, and maths published below. It is TZERØ’s own contribution, and the one we put most care into. The gauge is a half circle that fills from # on the left to # on the right, with the reading as the big number, tinted by how close it is to #: <1>green</1> from #, <2>blue</2> from # to #, <3>yellow</3> from # to #, <4>red</4> under # (Fun uses the same four colours, out of #). The likely range is in each game’s Analysis.
+## 62
+One figure and a few words, like a shop tag: “€# all in” for a full-price game, “€# per #★ character” for a gacha game. We lead with what the thing you want costs on average, not with “free to start”: that phrase is true but says nothing, and it invites in a misleading way. The figure is worked out from the published odds and pity, at the best regular pack; each game’s page explains it and adds how long free play takes to reach the same thing.
+## 63
+Money <1>weight #</1>
+## 64
+€# = # · €# (a full game) = # · €# = #, on a log curve
+## 65
+€# = # · €# = # · €# = #, on a log curve
+## 66
+featured units per # days from recurring free income
+## 67
+# or more = # · # = #
+## 68
+Clarity <1>weight #</1>
+## 69
+weighted share of # regulator-convergent checks (#-#)
+## 70
+The eight clarity checks and their weights (how many regulators and consumer bodies ask for each): Odds on the purchase screen #; Real-money price beside virtual prices #; One currency, worth #:# #; Pity rules and a pity counter shown #; Packs match the cost of a pull #; Odds changes announced #; # days of draw history #; Refund of unused currency #.
+## 71
+Time <1>weight #</1>
+## 72
+stopwatch minutes to collect one day of value, median of # days
+## 73
+# min = # · # min = #
+## 74
+% of a week's free income kept when playing # days a week
+## 75
+# = missing a day never resets anything; # = streaks reset
+## 76
+no penalty = # · streaks reset = #
+## 77
+Permanence <1>weight #</1>
+## 78
+median days between limited banner and its return (# = never leaves)
+## 79
+never leaves = # · # days = # · # days = #, on a log curve
+## 80
+Protection <1>weight #</1>
+## 81
+checklist: age gate/consent, spending limit tool, accurate age label (#-#)
+## 82
+paid pop-ups or countdown offers seen in # days of logins
+## 83
+% of top endgame team slots held by units from the last # versions
+## 84
+Every measure is turned into #–# against fixed goalposts, never against the other games, so a reading can’t move just because another game changed. Money and waiting times use log curves: the first €# matters more than the next.
+## 85
+The likely range comes from # runs that let our estimates move within their ranges, the weights wobble around the published ones, and the combining rule change a quarter of the time. Games whose ranges overlap are effectively tied.
+## 86
+The three readings stay separate, and the scale leaves headroom: no game we cover reaches #.
+## 87
+Readings of December #, drafts Nero reviews before they count. Games whose ranges overlap are effectively tied, so read the order loosely. Provisional readings were made before a game’s launch and are redone on the launch build. Not enough data yet: Beyblade X, Honkai: Nexus Anima. Single-player games you buy once have no Freedom scale: they sit on their own showcase with their price tag, Fun and Commitment (main-story hours, coloured by level from teal for Casual to plum for Hardcore). Fun shows our estimate out of # from critics, players and the stores until Nero signs his own score.
+## 88
+This is method #. A full study, with every source, is being prepared for publication.
+## 89
+<1>December # · #</1>: the Compass replaces the nine-criteria Freedom meter of November #. Readings are lower for most gacha games because the price of a wanted character is now measured against the price of a full game.
+## 90
+How TZERØ reads games: Fun (out of #), Freedom (measured, # to # with a likely range) and Price, kept apart. The method, every measure and every reading.

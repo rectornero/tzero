@@ -1,0 +1,112 @@
+## title
+UX degli eroi di Overwatch: Symmetra
+## excerpt
+Questo è un articolo di UX: come tale, non parla di strategia né di background. Parla del divertimento e delle frustrazioni di gioco del personaggio. Il mio primo riflettore è su Symmetra, l'ingegnera sci-fi di Overwatch. Questa recensione copre Caratteristiche e Abilità di Symmetra (entrambe sul divertimento di usare il personaggio) e Gioco di squadra (su quanto può essere divertente giocare con gli altri). Ho usato i colori per classificare il livello di divertimento: Blu: fantastico Verde: divertente Arancione: nella media Grigio: mah Rosso: doloroso Viola:...
+## b0
+<1>Questo è un articolo di UX: come tale, non parla di strategia né di background. Parla del divertimento e delle frustrazioni di gioco del personaggio.</1>
+## b1
+<1>Il mio primo riflettore è su Symmetra, l'ingegnera sci-fi di Overwatch.</1>
+## b2
+Questa recensione copre Caratteristiche e Abilità di Symmetra (entrambe sul divertimento di usare il personaggio) e Gioco di squadra (su quanto può essere divertente giocare con gli altri).
+## b5
+Caratteristiche
+## b6
+<1>Salute [100]</1>
+## b7
+<1>100 di Salute è poco. Rende Symmetra un'eroina fragile, anche con lo Scudo attivo. </1><2>È una frustrazione da risolvere. La senti</2><3> finché non costruisci lo </3><4>Shield Generator</4><5>. Dopo, il peso si alleggerisce.</5>
+## b9
+<1>Niente armatura per questa eroina. È normale per un'eroina di supporto. Puoi aumentarla con il supporto di Torbjorn, il che per Symmetra è comodo.</1>
+## b10
+<1>Scudo [100]</1>
+## b11
+<1>Avere 100 di Scudo fa sempre piacere, perché evita i medikit e aiuta a essere indipendenti dal guaritore. </1><2>Shield Generator</2><3> lo porta a 175, e da lì ti senti a posto</3><4>.</4>
+## b13
+<1>La mobilità di Symmetra è nella media, ma </1><2>non può staccarsi da terra senza supporto. Non è brillante</2><3>. Per fortuna ha un'opzione a proiettile in </3><4>Energy Ball</4><5>, ma non aiuta molto.</5>
+## b14
+<1>Hit-Box [piccola]</1>
+## b15
+<1>La hitbox di Symmetra è buona. Aiuta un po' a sopravvivere, e </1><2>ne hai proprio bisogno</2><3>.</3>
+## b16
+Abilità
+## b17
+<1>Photon Projector</1>
+## b18
+<1>Come principale fonte di danno, Symmetra può lanciare un raggio che si aggancia al nemico più vicino. La sua efficacia aumenta con l'uso e cala col tempo.</1>
+## b19
+<1>Il raggio è semplicemente fantastico</1><2>: se riesci a "caricarlo" al massimo, può portare a un'eliminazione dell'intera squadra.</2>
+## b20
+<1>La frustrazione è che Symmetra è fragile, con un totale di 200 punti vita (100 Salute + 100 Scudo).</1>
+## b21
+<1>Ci sono però molte soluzioni. Prima di tutto, la nuova Ultimate può creare lo </1><2>Shield Generator</2><3>. Dà a tutto il gruppo 75 di Scudo extra, portando i punti vita di Symmetra a 275.</3>
+## b22
+<1>Mi piace anche l'idea di ricevere i 75 di armatura bonus di Torbjorn dall'</1><2>Armor Pack</2><3>. Altre opzioni per aumentarne la resistenza sono il </3><4>Projected Barrier</4><5> di Zarya, o semplicemente le cure continue di un'eroina guaritrice (es. Mercy).</5>
+## b23
+<1>Con questo tipo di supporto Symmetra diventa robusta, e questo regala il divertimento di fare una strage col raggio. </1>
+## b24
+<1>La sensazione del raggio che si carica è fantastica</1><2>: ti ritrovi con un fascio blu luminoso che distrugge qualsiasi cosa, perfino i mech, e annienta quasi all'istante gli eroi DPS fragili che vogliono spararti (es. Tracer).</2>
+## b25
+<1>Energy Ball</1>
+## b26
+<1>Uso questa abilità per aprire varchi e tenere le distanze.</1>
+## b27
+<1>La cosa divertente è che passa attraverso le barriere. Può colpire forte Reinhardt, Winston e la Symmetra avversaria, perché non possono usare le loro abilità per ripararsi.</1>
+## b28
+<1>Voglio sperimentarla soprattutto contro Reinhardt: </1><2>Energy Ball</2><3> è molto, molto lenta, ma la mobilità di Reinhardt mentre tiene lo scudo è molto limitata, e la sua hitbox non lo aiuta. </3><4>Azzoppare Reinhardt senza toccare il suo scudo mentre si tiene la prima linea con Symmetra potrebbe essere davvero divertente.</4>
+## b29
+<1>Ah, e beh, anche le uccisioni casuali con sfere blu cariche al massimo, per quanto molto, MOLTO rare, sono divertenti.</1>
+## b30
+<1>Sentry Turrets</1>
+## b31
+<1>Le torrette sono molto, molto interessanti. </1>
+## b32
+<1>La frustrazione è che hanno 1 punto vita e si distruggono facilmente con attacchi ad area, come il </1><2>Tesla Cannon</2><3> di Winston.</3>\n
+## b33
+<1>Questo significa che devi pensare a dove metterle. I posti migliori per usarle in attacco sono il tuo lato dei punti di strozzatura. Se ne piazzi sei, i nemici che passano distratti per la strettoia possono essere eliminati dalle torrette da sole. </1><2>Sentire il dolce suono di un'eliminazione mentre stai rientrando in gioco è rigenerante. Tutto grazie a questa abilità.</2>
+## b34
+<1>Ci sono anche altri usi per le Sentry Turrets, per esempio fare da sentinelle! 😛 Cioè piazzare torrette isolate per sapere quando arrivano i nemici. La torretta non eliminerà la minaccia, ma puoi prepararti. È meno divertente, ma </1><2>attenua la frustrazione di essere aggirati e uccisi.</2>
+## b35
+<1>L'ultimo uso che mi viene in mente è come guardia dello </1><2>Shield Generator / Teleporter </2><3>. Vedere il tuo lavoro smantellato dai bruti delude Symmetra. </3><4>E delude te. Così eviti questo triste evento.</4>
+## b36
+<1>Nel complesso, le </1><2>Sentry Turrets</2><3> sono strumenti versatili. Se riesci a tenerle in vita, le adorerai.</3>
+## b37
+<1>Photon Barrier</1>
+## b38
+<1>Il mio "mah" per la nuova abilità di Symmetra. Avrà i suoi usi per proteggere la squadra, ma io non sono mai riuscito a usarla.</1>
+## b39
+<1>Di recente però ho pensato che potrebbe servire se vuoi usare Symmetra in modo molto offensivo. Dopo aver sistemato i punti vita (Torbjorn + </1><2>Shield Generator</2><3> / supporto di Zarya), puoi lanciarti sulla squadra nemica, gettare il </3><4>Photon Barrier</4><5> davanti a te e sperare che ti porti nello scontro assorbendo i danni. Gli avversari possono comunque aggirarti. Devo ancora provarlo, ma non mi aspetto un cambio nel livello di divertimento di questa abilità.</5>
+## b40
+<1>Non vuol dire che questa abilità sia inutile, dico solo che, </1><2>per ora, per me, non è stata molto divertente da usare</2><3>!</3>
+## b41
+<1>Ultimate: </1><2>Teleporter</2>
+## b42
+<1>Beh, d'accordo, il </1><2>Teleporter</2><3> aumenta il tuo "calore", mentre aiuta la squadra a tornare sul campo. Il gioco ti dice anche quando un compagno ha usato il </3><4>Teleporter</4><5>. Quest'ultima cosa è carina. Nel complesso però piazzi il </5><6>Teleporter</6><7> in un punto nascosto, e basta. Mi piace essere utile alla squadra, e la fiamma blu occasionale se funziona molto bene, ma alleati che usano il </7><8>Teleporter</8><9> significa alleati che muoiono, il che è male. Inoltre il </9><10>Teleporter</10><11> può essere distrutto, e questo è sempre uno svantaggio. </11><12>Trovo il divertimento situazionale.</12>
+## b43
+<1>Ultimate: </1><2>Shield Generator</2>
+## b44
+<1>C'è un motivo se questo è verde e non blu: non ricevi riconoscimenti speciali per assorbire danni al posto degli alleati (o almeno io non li ho mai notati). Mi dispiace molto, molto. Lo </1><2>Shield Generator</2><3> è un GRANDE aiuto per la squadra. Credo sia il contributo migliore che Symmetra possa dare. Torbjorn riceve "calore" per l'uso del suo </3><4>Armor Pack</4><5>. È poco, ma comunque carino.</5>
+## b45
+<1>Detto questo, lo </1><2>Shield Generator</2><3> è </3><4>ottimo anche per te: ti rende robusta</4><5>, e ti aiuta a usare il </5><6>Photon Projector</6><7> come si deve (cioè </7><8>per annientare tutto</8><9>). Lo sentirai, credimi.</9>
+## b46
+<1>E poi ti fa vincere le partite. Anche questo è carino! 😀 Forse avrai </1><2>meno medaglie, ma più vittorie.</2><3> Questo è un grande pollice in su.</3>
+## b47
+Gioco di squadra
+## b48.0.0
+<1>Credo che </1><2>non sia comune ricevere un "grazie"</2><3> dagli altri membri della squadra per le imprese di Symmetra, perché le sue abilità di supporto sono passive e non applicate al singolo eroe. È un po' triste.</3>
+## b48.1.0
+<1>Come Symmetra di solito mi sento accettato dalla squadra</1><2>, anche se non copre il ruolo di guaritore o di tank. Di solito nessuno si lamenta. È abbastanza piacevole.</2>
+## b48.2.0
+<1>Le tue spazzate col </1><2>Photon Projector</2><3> e il tuo salvifico Shield Generator possono salvare la giornata. Secondo me la squadra non lo percepisce abbastanza. Ma </3><4>una spazzata è una spazzata</4><5>.</5>
+## b48.3.0
+<1>Ho trovato </1><2>belle sinergie</2><3> da provare, con Torbjorn come fornitore, ma soprattutto </3><4>con Zarya</4><5> come cannone di vetro personale del tank: Zarya ti protegge col suo </5><6>Projected Barrier</6><7> mentre tu spazzi via tutto col </7><8>Photon Projector</8><9>. Lei può anche essere potenziata dal tuo </9><10>Shield Generator</10><11>. </11><12>Può nascere un bel gioco di squadra col tuo tank.</12>
+## b48.4.0
+<1>Inoltre Symmetra può essere, ancora una volta secondo me, una bella coppia </1><2>con Mercy</2><3>, soprattutto se entrambe hanno l'armatura extra di Torbjorn.</3>
+## b49
+<1>Valutazione complessiva del gioco di squadra: </1><2>nella media</2><3>.</3>
+## b50
+Considerazioni finali
+## b51
+Symmetra è una splendida eroina di supporto. Ha un ruolo unico, accoglie volentieri l'aiuto dei compagni e ricambia il favore dando Scudo o "rientro rapido". È molto divertente da giocare e utile anche per gli altri giocatori.
+## b52
+<1>IL MIO VOTO FINALE DI DIVERTIMENTO:</1> 9/10
+## b54
+<1>Cosa ne pensi di questa recensione? Hai un'esperienza diversa con Symmetra? O la pensi allo stesso modo? </1><2>Raccontaci nei commenti come ti senti a giocare Symmetra!</2>

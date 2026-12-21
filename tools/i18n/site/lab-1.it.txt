@@ -1,0 +1,130 @@
+## 1
+Artache, ad alta voce
+## 3
+Piccole idee per i giochi che stiamo facendo. Ognuna arriva con un giocattolo che puoi provare in trenta secondi, senza installare niente. Metti il cuore a quelle che vuoi: un ❤ per idea, e la più amata diventa il prossimo devlog o prototipo.
+## 4
+<1>Tocca ❤ su quelle che vuoi</1>
+## 5
+Le idee
+## 6
+<1>Liminal Outliers</1><2>Segui la luce calda</2>
+## 7
+<1>AI◆ICE</1><2>Leggi il sogno</2>
+## 8
+<1>Overgame</1><2>Una notte in solitaria su Soul Street</2>
+## 9
+<1>DeadenD</1><2>Vicoli ciechi che insegnano</2>
+## 10
+<1>I più amati adesso</1><2>I cuori aprono a breve.</2>
+## 11
+Liminal Outliers <1>visual novel di mistero · in lavorazione</1>
+## 12
+L'atrio buio di un condominio di notte; una luce calda dalla portineria si allunga sul pavimento verso le scale
+## 13
+Indizi
+## 14
+Segui la luce calda
+## 15
+Niente scintille e niente punti interrogativi. L'unico indizio nel palazzo è la luce calda della portineria, che filtra verso ciò che conta. Impari a leggere la luce come fanno gli inquilini.
+## 16
+<1>▶</1><2>L'atrio di notte</2><3>Trova tre cose</3>
+## 17
+Metti il cuore a questa idea
+## 18
+Muovi la torcia. Trova tre cose indicate dalla luce.
+## 19
+<1>Dal gioco</1> Schermate dalla build del prologo. Sfondi generati con l'IA (ChatGPT) sotto la direzione artistica di Nero; interfaccia costruita in Ren'Py.
+## 20
+Una ringhiera bianca arrugginita su un lungomare roccioso al tramonto, con il mare calmo e una cittadina costiera in lontananza. La banda di testo dice: “È la prima volta che non mi appoggio alla ringhiera da sola.”
+## 21
+Menu principale di Liminal Outliers: un citofono di ottone contiene i pulsanti del menu, davanti all'ingresso a vetri di un palazzo bianco sul mare, nel sole del tardo pomeriggio.
+## 22
+ContraryQuest <1>un RPG brevissimo · dietro il nastro</1>
+## 23
+Di' di no alla missione · tocca per girarla ↻
+## 24
+Scelte · in pausa
+## 25
+Di' di no alla missione
+## 26
+Il giocattolo riposa mentre l'intero villaggio viene ridisegnato. L'idea resta: ogni missione si può rifiutare, e rifiutarla è una scelta vera.
+## 27
+AI-ICE <1>un gioco di carte per due giocatori · si legge “Alice” · in lavorazione</1>
+## 28
+Delle IA cercano di ricordare un'umanità perduta: i suoi sogni, i suoi cuori, i suoi ricordi. Una partita è una lotta per la scoperta, e finisce con i due giocatori che si stringono la mano. Niente dadi, niente tabelloni.
+## 29
+Due sogni luminosi, uno di note musicali e uno di foglie e stelle, che si incontrano in un'esplosione di luce
+## 30
+Gioco di carte
+## 31
+Leggi il sogno
+## 32
+Il sogno del tuo rivale nasconde un significato: Musica, Destino o Natura. Ogni carta che giochi fa rivelare al sogno un piccolo indizio. Indovinalo e la sua Essenza si riempie più in fretta. Poi riempie la tua, per gentilezza.
+## 33
+<1>▶</1><2>Due sogni si incontrano</2><3>Scopri cosa significa l'altro</3>
+## 34
+Riempi la sua Essenza. Osserva gli indizi.
+## 35
+<1>Dal gioco</1> <2>Lavori in corso.</2> AI◆ICE è in sviluppo; carte, scatola e grafica cambieranno. Arte delle carte generata con l'IA; cornice delle carte disegnata con Claude.
+## 36
+Carta di AI◆ICE “Aqua Beat”, un'Entità Musica: una ragazza allegra dai capelli blu con un cappello da marinaio suona una batteria blu mentre pesci e delfini le nuotano intorno. Lavori in corso.
+## 37
+Carta di AI◆ICE “Star's Reach”, una Reliquia Destino con cornice dorata: un arco lungo scuro a forma di falce di luna contro un cielo stellato. Lavori in corso.
+## 38
+Carta di AI◆ICE “Prima, Keeper of Fate”, un'Entità Destino Ultra Rara: una minuscola figura incappucciata guarda in su verso un immenso castello pieno di guglie sotto un cielo stellato. Lavori in corso.
+## 39
+Overgame <1>un gioco di strategia sociale che dura settimane · <2>gioca su Soul Street</2></1>
+## 40
+Scambia favori, firma Contratti, tradisci, e resta fuori dalla Zona Rossa. <1>Tutti vedono la tua Zona. Nessuno vede i tuoi accordi.</1> Il giocattolo usa regole semplificate, non quelle vere.
+## 41
+Due figure incappucciate che si stringono la mano in una strada bagnata di notte, ognuna nasconde una carta; in fondo la strada brilla di rosso
+## 42
+Allenamento
+## 43
+Una notte in solitaria su Soul Street
+## 44
+Una partita completa dura settimane e ha bisogno di un'intera community. Questa sarebbe una breve notte in solitaria contro tre habitué della strada, per imparare che effetto fa un accordo prima di giocare con le persone. Stesse regole, nessuno di vero da tradire.
+## 45
+<1>▶</1><2>Soul Street, dopo il tramonto</2><3>Tre notti, tre accordi</3>
+## 46
+Tre notti, tre accordi. Resta fuori dal rosso.
+## 47
+<1>Dal gioco</1> Schermate della web app di Soul Street in una partita dimostrativa. Ogni nome mostrato è inventato; non compare nessun giocatore vero.
+## 48
+La schermata Classifica generale di Overgame: sei giocatori con ritratti a sigillo esagonale, cinque nella Zona Verde e uno nella Zona Rossa.
+## 49
+La schermata “Firma un Patto” di Overgame: cinque carte patto in fila sopra un menu per scegliere un giocatore e un pulsante “Invia l'offerta”.
+## 50
+Dove sono nati i thriller. <1>Certi ricordi è meglio dimenticarli.</1> Il giocattolo è un caso inventato, quindi niente qui tocca quello vero.
+## 51
+Un corridoio buio che finisce contro una porta murata, sotto una sola lampadina, con le righe rosse di una VHS
+## 52
+Scelte
+## 53
+Vicoli ciechi che insegnano
+## 54
+Un vicolo cieco non è un game over, è una lezione. Riavvolgi il nastro di un passo e tieni quello che hai imparato: un codice, un nome, una porta che ora sai essere chiusa. Fallire è il modo in cui trovi l'uscita.
+## 55
+<1>▶</1><2>Un caso inventato</2><3>Esci dal palazzo</3>
+## 56
+Esci dal palazzo. Potresti dover morire prima.
+## 57
+Logo di DeadenD: la parola DEADEND in maiuscole bianche in grassetto, con l'ultima D in rosso e una breve linea rossa sotto.
+## 58
+Come funzionano i voti
+## 59
+I cuori si contano su questo sito, un numero per idea. Non ti tracciamo: il tuo browser ricorda solo a quali idee hai messo il cuore, così il pulsante resta acceso. I conteggi possono metterci un minuto ad aggiornarsi. I cuori non sono una promessa. Se l'idea più amata si rivela non funzionare, lo diremo nel devlog, e diremo perché.
+## 60
+Ogni idea segue la nostra unica regola: <1>giochi che rispettano il tuo tempo</1>.
+## 61
+Idea Lab | TZERØ
+## 62
+Piccole idee per i giochi di Artache, ognuna con un giocattolo che puoi provare in trenta secondi. Tocca il cuore su quelle che vuoi: l'idea più amata diventa il prossimo devlog o prototipo.
+## 63
+Miriam, # anni, vive in un palazzo bianco di nove piani in una cittadina di mare. Lì le cose sembrano surreali, inquietanti, leggermente fuori posto. Il giocattolo usa una stanza di prova, non la storia.
+## 64
+DeadenD <1>visual novel noir · la prima di Nero, #</1>
+## 65
+<1>Dal gioco</1> Il logo del #, composto in DejaVu Sans. Le schermate con i nuovi personaggi del # arriveranno più avanti. Fatto con Ren'Py.
+## 66
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Idea Lab</5> · <6>Dove vive Ache</6> · <7>Tutti gli articoli</7> · <8>Giochi</8> · <9>Next-gen</9> · <10>Lavora con noi</10> · <11>Cronologia</11> · <12>Archivio</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>TZERØ è una pubblicazione di Artache Creative Studio, #

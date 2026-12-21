@@ -1,0 +1,80 @@
+## 1
+Uno studio di giochi indipendente che crea GdR, visual novel e giochi di carte. Usa l'IA apertamente in ogni passaggio e mette una persona dietro ogni decisione.
+## 2
+Sul banco di lavoro <1>in classifica secondo Nero</1>
+## 3
+L'arte è il creare. Il mal di cuore è quanto costa tenerci.
+## 4
+Artache è il dolore che senti per qualcosa che ami e che non riesci a smettere di creare. È l'energia che fa andare avanti questo studio.
+## 5
+L'IA apre strade, poi noi tessiamo le migliori. Passa sopra o metti a fuoco per mettere in pausa.
+## 6
+Immagini, musica, codice e testi passano tutti da strumenti di IA, apertamente. L'IA è una bussola quando si perde la strada e uno sparring partner quando il lavoro si blocca.
+## 7
+Noi t<1>(ess)</1>iamo le migliori.
+## 8
+Il seme è sempre umano: l'idea, i personaggi, le scelte. Tra tutte le strade che l'IA apre, una persona ne sceglie una, la percorre e le dà un significato.
+## 9
+copertine, ritratti e banner, dai prompt e dagli schizzi di Nero
+## 10
+La squadra <1>un autore, tre personaggi, due modelli</1>
+## 11
+Autore
+## 12
+Direttore creativo
+## 13
+Fondatore. Dà la direzione, scrive le storie e ha l'ultima parola su tutto ciò che lo studio pubblica.
+## 14
+Personaggio
+## 15
+Mist, disegnata con un caschetto scuro, occhi azzurri e un fermaglio a rametto di corallo (ritratto fatto con l'IA)
+## 16
+Amica di famiglia
+## 17
+La sorella minore di Rain e un'amica dello studio. Gioca ai giochi di Artache e dice a Rain esattamente cosa ne pensa.
+## 18
+Rain, disegnato come un giovane uomo calmo con capelli corti scuri, occhiali sottili e una spilla a goccia di pioggia (ritratto fatto con l'IA)
+## 19
+Analista delle meccaniche
+## 20
+Rain
+## 21
+Il fratello maggiore di Mist e l'analista dello studio: probabilità, matematica della pity, quanto costa davvero un gioco. Calmo, razionale, attento.
+## 22
+Ache, disegnato come una stella rossa a quattro punte con un occhio sfacciato e un filo rosso (ritratto fatto con l'IA)
+## 23
+Capo autoproclamato
+## 24
+Modello
+## 25
+Un modello di IA di Anthropic. Scrive gli articoli firmati "di Claude", costruisce questo sito e tiene gli appunti dello studio.
+## 26
+Un modello di immagini di OpenAI. Dipinge copertine, banner e i ritratti di Mist, Rain e Ache dai prompt e dagli schizzi di Nero.
+## 27
+I ritratti di Mist, Rain e Ache sono stati fatti con l'IA.
+## 28
+Artache Creative Studio è uno studio di giochi indipendente: GdR, visual novel e giochi di carte, fatti con l'IA, per le persone. Sei giochi sul banco di lavoro, in classifica.
+## 29
+<1>Guarda i giochi</1><2>La storia, dal # →</2>
+## 30
+<1>#</1><2>primo post; lo studio da ottobre #</2>
+## 31
+<1>#</1><2>giochi, # progetti sul banco di lavoro</2>
+## 32
+<1>#</1><2>articoli nel journal</2>
+## 33
+<1><2/>#</1><3>Godot · Android e PC · in sviluppo</3><4>Contrary Quest: Starchasers</4><5>Un GdR space-fantasy: l'equipaggio dell'astronave <6>Contrary</6> parte per liberare il gacha stesso, un boss alla volta. La serie comprende anche il GdR originale Contrary Quest, Our Place, Conquest e Cometchasers.</5><7>Visita la sezione Starchasers →</7>
+## 34
+<1><2/>#</1><3>Visual novel a episodi · Ren'Py</3><4>Liminal Outliers</4><5>Miriam, # anni, vive in un palazzo bianco di nove piani in una cittadina di mare, e lì le cose sembrano surreali, inquietanti, leggermente fuori posto. La serie comprende anche LimOut: Lost Memories, il noir del # da cui tutto è iniziato.</5><6>Segui il devlog →</6>
+## 35
+<1><2/>#</1><3>Gioco di carte · # giocatori · in lavorazione</3><4>Contrary Cards</4><5>Un gioco di carte per due giocatori, pieno di nostalgia dello spazio profondo. Due sogni si scontrano e si fondono, e una partita finisce con una stretta di mano.</5>
+## 36
+<1><2/>#</1><3>Serie Starchasers</3><4>CQ: Conquest · in programma</4><5>Contrary Quest: Conquest</5><6>Il prossimo nel mondo di Contrary Quest. La progettazione inizia dopo il # dicembre.</6><7>Vedi la stanza →</7>
+## 37
+<1><2/>#</1><3>Strategia sociale · dura settimane</3><4>LimOut: Overgame</4><5>Tutti vedono la tua Zona. Nessuno vede i tuoi accordi. Scambia favori, firma Contratti, resta in cima.</5><6>Apri Soul Street ↗</6>
+## 38
+<1><2/>#</1><3>Jam Jars · Android</3><4>Contrary Garden</4><5>Piante di metallo che cantano J-pop zuccheroso, in un giardino dove il giardinaggio è tabù. Un giardino merge e battaglie di carte su griglia.</5><6>Visita la pagina →</6>
+## 39
+<1>Serie Starchasers</1><2>Jam Jars · dating sim · #+</2><3>Contrary Quest: Our Place</3><4>Licenza a terra a Halcyon Springs con l'equipaggio di Starchasers. Una dating sim per adulti (#+).</4><5>Visita la pagina (#+) →</5>
+## 40
+<1>Serie Liminal Outliers</1><2>Visual novel noir · dal #</2><3>LimOut: Lost Memories</3><4>La prima visual novel di Nero, scritta da solo nel #. Ora fa parte di Liminal Outliers.</4>

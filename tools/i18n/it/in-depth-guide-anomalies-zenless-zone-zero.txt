@@ -1,0 +1,26 @@
+## title
+Guida approfondita: le Anomalie | Zenless Zone Zero
+## ache.title
+Le guide approfondite possono far sembrare un gioco dei compiti a casa
+## ache.note
+Le Anomalie di Zenless Zone Zero, nel dettaglio. Imparare un sistema può essere davvero divertente. Ma più la guida è profonda, più lascia intendere che giocare in modo rilassato significhi giocare male, e più ti vengono voglia i personaggi che fanno “funzionare” il sistema. Capire è gratis. Ottimizzare può costare caro.
+## ache.watch.0
+“approfondita” come compito obbligatorio
+## ache.watch.1
+padroneggiare il sistema legato ai nuovi pull
+## ache.tip
+Impara la meccanica con i personaggi che hai già. Se è divertente solo con i nuovi pull, non è la meccanica che ami.
+## ache.lines.0
+imparare è gratis. teniamolo così
+## ache.lines.1
+giocare rilassati non è giocare male
+## ache.lines.2
+anomalie? l'anomalia è l'ora in cui vai a letto
+## ng.then.title
+Ci gioco ancora, con intenzione
+## ng.then.body
+ZZZ è il gioco HoYoverse che mi piace ancora, e alcuni di questi post mostrano perché: stile, musica e passi concreti come rerun complete e S-Rank gratuiti. Mi ha anche mostrato il power creep nella sua forma più tagliente, e il mio periodo più costoso da giocatore.\n\nSono vere tutte e due le cose, ed è proprio questo il senso di queste note. ZZZ è la prova che un grande studio può cambiare la formula. Il prossimo passo è una potenza che non abbia bisogno del personaggio più nuovo per stare al passo.
+## ng.stamp.label
+Scritto a luglio 2024
+## ng.stamp.text
+Il gioco da allora è cambiato: leggilo come una fotografia del suo tempo.

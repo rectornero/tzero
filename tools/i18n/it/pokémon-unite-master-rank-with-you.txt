@@ -1,0 +1,34 @@
+## title
+Pokémon Unite - Al grado Master con voi
+## excerpt
+Con un po’ di sorpresa all’inizio, Pokémon Unite è diventato uno dei miei giochi Pokémon preferiti, e la mia scelta in un genere che non avevo mai esplorato con molto interesse: il MOBA.
+## ache.title
+Grado Master, certo. Ma il meta non sta mai fermo
+## ache.note
+Arrivare a Master in solo queue è davvero bello, e il Nero del passato se l’è guadagnato. Ma si è anche iscritto all’inseguimento di un meta che “cambia quasi a ogni patch”, e ha promesso giveaway di battle pass. Un tapis roulant con un premio in cima resta un tapis roulant. Le classificate possono essere divertenti; accorgiti solo di quando smettono di essere tue.
+## ache.watch.0
+un meta che cambia a ogni patch
+## ache.watch.1
+giveaway di battle pass come esca
+## ache.watch.2
+sempre un nuovo Pokémon da imparare
+## ache.tip
+Scegli pochi Pokémon che ami e tienili. Non devi le tue serate alle note di patch.
+## ache.lines.0
+grado master. molto luccicante. ma ti stai divertendo?
+## ache.lines.1
+un battle pass gratis è comunque un battle pass
+## ache.lines.2
+il meta si muove. tu non sei obbligato
+## b2
+Con un po’ di sorpresa all’inizio, Pokémon Unite è diventato uno dei miei giochi Pokémon preferiti, e la mia scelta in un genere che non avevo mai esplorato con molto interesse: il MOBA.
+## b4
+Seguo i giocatori professionisti di Unite da parecchio tempo, fin dalle prime qualificazioni al Campionato Mondiale, con particolare passione e interesse per i "Random Gaming", che sono cresciuti e hanno cambiato nome e strategia, e oggi sono conosciuti come i finalisti "Nouns eSports".
+## b6
+Da loro, e da creator di talento, ho imparato a giocare a un gioco competitivo, e finalmente sono arrivato a Master in solo queue (partite classificate online in singolo).
+## b8
+Il meta del gioco (le tattiche più efficaci disponibili) cambia quasi a ogni patch, insieme ai Pokémon più giocati e alle composizioni migliori. Mi piace tenermi aggiornato e giocare i miei preferiti, provando intanto quelli nuovi ed esplorando le nuove strategie che il gioco offre.
+## b10
+<1>Mi piacerebbe che vi uniste alle mie partite, così da continuare a imparare insieme!</1> Siete anche invitati a chiedere qualsiasi cosa in live: sarò felice di fare una pausa e spiegare tutto ciò che volete capire meglio. E, naturalmente, sono aperto anche ai suggerimenti, perché ho ancora molto da imparare!
+## b12
+Molti creator hanno anticipato una patch che permetterà ai giocatori di regalare licenze e battle pass: <1>aspettatevi dei giveaway se la notizia sarà confermata ufficialmente!</1>

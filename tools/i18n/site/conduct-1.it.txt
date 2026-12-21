@@ -1,0 +1,168 @@
+## 1
+Artache Creative Studio · <1>la nostra unica regola</1>, in pratica <2>Bozza</2>
+## 2
+Dichiarazione <1>di condotta</1>
+## 3
+Come i nostri giochi trattano il tuo tempo e i tuoi soldi. Sei regole, e ognuna arriva con un giocattolo: giralo per vedere il modo solito, poi il nostro. Nero la sta ancora scrivendo; le parole potrebbero cambiare.
+## 4
+<1>Premi “Sciogli il tempo”</1>
+## 5
+Le sei regole
+## 6
+<1>bozza</1><2>Non ancora definitiva. Questa pagina mostra a che punto sono le regole oggi; quando il testo sarà definitivo, lo dirà qui.</2>
+## 7
+Nessuna meccanica a tempo, mai
+## 8
+Niente dailies, serie, energia, scadenze, conti alla rovescia o premi di login. Un gioco non dovrebbe aspettarti con il cronometro in mano. Giochi quando vuoi, e smetti senza perdere niente.
+## 9
+Mostra
+## 10
+Se fossimo malvagi
+## 11
+Come facciamo noi
+## 12
+Gioca adesso, o il mese prossimo.<1/><2>Qui niente sta contando.</2>
+## 13
+Date che puoi sciogliere
+## 14
+Un evento può mostrare una data, perché un'occasione è più bella con una data. Accanto c'è sempre un pulsante “Sciogli il tempo” che la toglie. E se lasci la data? Aspettala, o salta avanti, e guarda cosa succede.
+## 15
+Evento limitato
+## 16
+Notte delle Lanterne
+## 17
+<1>L'evento è finito.</1><2>…se fossimo malvagi!</2>
+## 18
+Sciogli il tempo
+## 19
+Salta alla fine
+## 20
+Rimetti la data
+## 21
+Niente soldi sul caso
+## 22
+Niente di ciò che paghi è lasciato alla fortuna, e le probabilità sono sempre mostrate. Se una busta contiene carte casuali, viene dal gioco, e le probabilità sono stampate sulla busta, non nascoste dietro un link.
+## 23
+<1>✦</1><2>Busta Marea</2>
+## 24
+<1>Compra e apri</1><2>Apri una busta</2>
+## 25
+Tutto raggiungibile giocando
+## 26
+Niente blocca le tue scelte iniziali. In un gioco di carte, ogni carta è disponibile per costruire il mazzo fin dalla prima partita. Collezioni giocando, e non ti serve mai una carta che non puoi ottenere.
+## 27
+Luna
+## 28
+<1>☾</1><2>Luna</2>
+## 29
+Marea, bloccata
+## 30
+<1>≈</1><2>Marea</2>
+## 31
+Stella
+## 32
+<1>✦</1><2>Stella</2>
+## 33
+Bandiera, bloccata
+## 34
+<1>⚑</1><2>Bandiera</2>
+## 35
+Torre, bloccata
+## 36
+<1>♜</1><2>Torre</2>
+## 37
+Riparo
+## 38
+<1>☂</1><2>Riparo</2>
+## 39
+Penna, bloccata
+## 40
+<1>✎</1><2>Penna</2>
+## 41
+Chiave, bloccata
+## 42
+<1>⚿</1><2>Chiave</2>
+## 43
+Sole, bloccato
+## 44
+<1>☀</1><2>Sole</2>
+## 45
+Fioritura
+## 46
+<1>❀</1><2>Fioritura</2>
+## 47
+Ancora, bloccata
+## 48
+<1>⚓</1><2>Ancora</2>
+## 49
+Canzone, bloccata
+## 50
+<1>♫</1><2>Canzone</2>
+## 51
+Ricompense dal gioco
+## 52
+Nessun trucco di presentazione. Niente fuochi d'artificio per cinque monete, niente finti momenti “quasi!”, nessun bagliore che fa sembrare più grande una ricompensa piccola. Una ricompensa sembra quello che è.
+## 53
+Apri la tua ricompensa
+## 54
+Ciò che esce resta
+## 55
+Aggiornamenti e nuovi contenuti sono benvenuti. Ciò che è uscito resta disponibile per sempre: niente caveau, niente “sparito per sempre”, nessuno scaffale che si svuota quando finisce una stagione. Trascina gli anni e guarda lo scaffale.
+## 56
+Anni dopo il lancio
+## 57
+<1>Prologo</1><2>disponibile</2>
+## 58
+Giochi che non muoiono mai <1>appunti dalle ricerche dello studio</1>
+## 59
+Le sei regole riguardano come un gioco ti tratta mentre giochi. Queste riguardano se si potrà ancora giocare tra vent'anni.
+## 60
+Un cuore offline
+## 61
+Il cuore di ogni gioco gira sul tuo dispositivo, senza bisogno di connessione.
+## 62
+Niente che scade
+## 63
+Niente musica su licenza, account obbligatori o backend live di terzi che si possono spegnere.
+## 64
+Niente valute premium
+## 65
+Prezzi in denaro, quando ci sono prezzi. Nessuna gemma tra te e il numero.
+## 66
+Un piano di fine vita
+## 67
+Deciso prima del lancio: cosa succede al gioco se lo studio un giorno smette di lavorarci.
+## 68
+Questa è una bozza
+## 69
+Nero sta ancora scrivendo il testo definitivo, quindi le parole cambieranno. La direzione no: queste regole vengono dalla <1>nostra unica regola</1>, giochi che rispettano il tuo tempo, e dalla missione dello studio di percorrere a ritroso la gachificazione dei giochi.
+## 70
+Vuoi vedere le regole all'opera? Ogni giocattolo dell'<1>Idea Lab</1> le segue.
+## 71
+Dichiarazione di condotta (bozza) | TZERØ
+## 72
+Come i giochi di Artache trattano il tuo tempo e i tuoi soldi: sei regole, ognuna con un piccolo giocattolo che mostra il modo solito e il nostro. Una bozza: le parole possono ancora cambiare.
+## 79
+<1>⚡ Energia #/#</1><2>+# tra <3>#:#</3></2>
+## 80
+<1>🔥 Serie di # giorni</1><2>non interromperla!</2>
+## 81
+<1>🎁 Premio giornaliero</1><2>riscattalo entro <3>#:#:#</3></2>
+## 82
+<1>⏳ Il negozio si resetta</1><2>tra <3>#:#:#</3></2>
+## 83
+<1>⛓</1> Finisce tra <2>#:#:#</2>
+## 84
+<1>€#</1><2>Dal gioco · nessun prezzo</2>
+## 85
+<1>Probabilità: <2>vedi termini</2></1><3>Comune #% · Rara #% · Shiny #%</3>
+## 86
+<1>Costruisci un mazzo</1><2># / #</2>
+## 87
+<1># carte bloccate. Sbloccale con # gemme, o con il pass stagionale.</1><2>Tutte e dodici le carte, dalla prima partita. Tocca per aggiungere o togliere.</2>
+## 88
+Anni dopo il lancio: <1>#</1>
+## 89
+<1>Set di carte #</1><2>disponibile</2>
+## 90
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Dichiarazione di condotta</5> · <6>Idea Lab</6> · <7>Dove vive Ache</7> · <8>Tutti gli articoli</8> · <9>Giochi</9> · <10>Next-gen</10> · <11>Lavora con noi</11> · <12>Cronologia</12> · <13>Archivio</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ è una pubblicazione di Artache Creative Studio, #

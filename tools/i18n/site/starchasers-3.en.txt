@@ -1,0 +1,80 @@
+## 1
+A cosy space-fantasy gacha RPG where the crew of the starship <1>Contrary</1> sets out to free the gacha itself, one boss at a time.
+## 2
+<1>What's coming <2>→</2></1> <3>See Sonnet</3>
+## 3
+Each boss the crew befriends frees one gacha mechanic for good, for every player.
+## 4
+One boss at a time, the crew sets out to free the gacha itself.
+## 5
+Diligent geniuses who are secretly lazy in a genius way. Every one of them was redrawn from scratch for Starchasers.
+## 6
+A canal market on Sonnet at night: lantern-lit stalls, musicians playing on a stone bridge, boats of fruit and instruments on the water.
+## 7
+A new game opens on Sonnet, the musical planet. Walk the Station with its library and shop, the city of Chestra, the harbour, a grand liner and its ballroom, and the concert hall, with townsfolk to talk to and little critters about.
+## 8
+Three Days
+## 9
+Your time on Sonnet comes in slots. You spend them by walking where you want to be, so each day is a small choice about who and what comes first.
+## 10
+Grid tactics at the core, plus Grid-Break, our signature: when the gauge fills, the grid vanishes and the team fights in real time.
+## 11
+Dialogue
+## 12
+A new look for talking
+## 13
+Speech bubbles on the maps, standing figures in illustrated scenes, and a framed box over full story pictures.
+## 14
+The new cast
+## 15
+Every crew picture in the game is the redesign, drawn for Starchasers alone.
+## 16
+Still aboard
+## 17
+Modes from before
+## 18
+Phone-first and readable
+## 19
+Big labelled buttons, in-game mail, and text that now stays inside its frames on every screen.
+## 20
+The Lemon Gardens on Sonnet: white arbours of lemon trees and jasmine, stepping stones across a pool, a glass palace on the hill.
+## 21
+The gardens
+## 22
+Sonnet harbour by day: a white liner moored at a stone quay, a girl in a white dress by the water, gulls and cranes.
+## 23
+The harbour
+## 24
+An empty concert hall lit gold: rows of blue velvet seats, a pipe organ behind the stage, banners with treble clefs.
+## 25
+The concert hall
+## 26
+The deck of a grand liner at night: lanterns, deck chairs and lemon trees, the moon over a calm sea, dancers behind the ballroom windows.
+## 27
+On the liner
+## 28
+A grand liner sailing a river of light along the edge of a sea that falls away in waterfalls into a starry sky, a golden city on the horizon.
+## 29
+Where the sea falls into the stars
+## 30
+Pictures of Sonnet from the game itself, painted for its places.
+## 31
+More from Artache
+## 32
+Contrary Quest: Starchasers | Artache
+## 33
+A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to free the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. In development at Artache.
+## 34
+<1>Capitolo #</1><2>Welcome to Sonnet</2><3>A musical planet of canals, gardens and concert halls, where the crew's story now begins.</3>
+## 35
+In the latest build <1><2/>#, in testing</1>
+## 36
+Starchasers started over in late November with a clean build: <1>#, "Welcome to Sonnet"</1>, then <2>#</2> with fixes from a full playtest. The next version is in the works.
+## 37
+Chapter # on Sonnet
+## 38
+The Starchase roguelite (# to # minute runs where your power-ups are broken gacha mechanics), the summer event Halcyon Days, the Story Pass and the Forge Planets, which open as Sonnet goes on.
+## 39
+First stop: Sonnet <1>chapter #</1>
+## 40
+<1>L'album di Ache</1><2/><3>Conosci lo studio</3> <4>·</4> <5>Starchasers</5> <6>·</6> <7>Atlante</7> <8>·</8> <9>Giochi</9><10/><11>Starchasers art: Starchasers art team. Artache Creative Studio, #</11>

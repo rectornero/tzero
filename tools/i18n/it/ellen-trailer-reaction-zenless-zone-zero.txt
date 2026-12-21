@@ -1,0 +1,22 @@
+## title
+Reazione al trailer di Ellen! | Zenless Zone Zero
+## excerpt
+Guardo il trailer insieme a voi! Adoro lo stile grafico di questo gioco!
+## ache.title
+Un trailer è una pubblicità con la musica più bella
+## ache.note
+Nero guarda il trailer di Ellen con te e si scioglie per lo stile grafico. È proprio lo scopo di un trailer: far sembrare un personaggio il motivo per tornare e spendere. Goditi l'arte quanto vuoi. Ricorda solo che un trailer è l'inizio di una proposta di vendita per un banner.
+## ache.watch.0
+il trailer di un personaggio come pubblicità di un banner
+## ache.watch.1
+l'amore per l'arte che diventa un piano di pull
+## ache.tip
+Guarda i trailer come le pubblicità dei film: belli da vedere, nessun biglietto obbligatorio.
+## ache.lines.0
+trailer carino. resta una pubblicità
+## ache.lines.1
+ammirala. tieniti le gemme
+## ache.lines.2
+la musica sale, il portafoglio resta chiuso
+## b3
+<1>Guardo il trailer insieme a voi! Adoro lo stile grafico di questo gioco!</1>

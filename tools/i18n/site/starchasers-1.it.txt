@@ -1,0 +1,158 @@
+## 1
+Sei in Starchasers. Apri l'atlante
+## 2
+Un nuovo mondo Artache · in sviluppo
+## 4
+Un accogliente RPG gacha fantasy spaziale in cui la ciurma dell'astronave <1>Contrary</1> parte per rompere il gacha stesso, un boss alla volta.
+## 5
+In breve
+## 7
+Fatto con Godot
+## 9
+<1>Cosa sta arrivando <2>→</2></1> <3>Guarda Weary Reach</3>
+## 10
+La ciurma dell'astronave Contrary sul ponte sotto un cielo stellato viola: il capitano rilassato al timone, un lettore con un libro, una ragazza col basco che si stringe le ginocchia, una ragazza con un cesto di fiori che saluta, e uno studioso incappucciato che legge vicino al parapetto.
+## 11
+La ciurma della <1>Contrary</1>, arte nuova per il nuovo cast
+## 12
+L'idea <1>prima di tutto, sincera</1>
+## 13
+<1>“Geni pigri, una nave calda e una galassia piena di domande.”</1>
+## 14
+Una macchinetta a capsule che si apre di notte, con le capsule che si rovesciano fuori
+## 15
+L'idea chiave
+## 16
+Ogni boss di cui la ciurma diventa amica rompe per sempre una meccanica gacha, per tutti i giocatori.
+## 17
+Un boss alla volta, la ciurma parte per rompere il gacha stesso.
+## 18
+<1>Niente di ciò che si paga è casuale</1>
+## 19
+<1>Le probabilità sono sempre mostrate</1>
+## 20
+<1>Il negozio è un mondo segreto</1><2>Lo sblocchi con le missioni, non alla cassa.</2>
+## 21
+La ciurma <1>nove, tutti giocabili</1>
+## 22
+Geni diligenti che in segreto sono pigri in modo geniale, con Nero come capitano. Ognuno di loro è stato ridisegnato da zero per Starchasers: <1>perché abbiamo ridisegnato tutta la ciurma</1>.
+## 23
+La ciurma che entra nella città di Dimwick illuminata dalle lanterne, su Weary Reach, passando accanto ai paesani sui gradini, sotto un pianeta con gli anelli.
+## 24
+Una sala gremita sotto una fontana dell'evocazione luminosa; una ragazza con un cesto di fiori esulta dal palco mentre la ciurma guarda dalle poltrone di velluto rosso.
+## 25
+<1>Giorno di pull</1><2>Tutta la nave viene a guardare. Non tutti sono colpiti.</2>
+## 26
+Due metà della stessa immagine: a sinistra la ragazza con il cesto di fiori si esibisce davanti a una folla, a destra dorme su una scrivania piena di carte con una tazza di tè freddo.
+## 27
+<1>Doppio turno</1><2>Splendente sul palco, addormentata sulle scartoffie dopo.</2>
+## 28
+Storia
+## 29
+Sul primo pianeta, Weary Reach: sei zone in pixel da esplorare, tra cui la città di Dimwick illuminata dalle lanterne con i suoi abitanti, una notte attorno al fuoco sotto un ponte di radici, e una città che aiuti a tornare alla luce. Le scelte nei dialoghi cambiano come la ciurma ti vede (cuore, meraviglia, determinazione), e le scene da visual novel hanno busti dei personaggi espressivi.
+## 30
+Nuova modalità roguelite
+## 32
+Battaglie
+## 33
+Tattica su griglia, poi Grid-Break
+## 34
+Ciurma
+## 35
+Tutti e nove i membri della ciurma giocabili
+## 36
+Ognuno con abilità, una ultimate, una passiva e una combo di squadra.
+## 37
+Musica
+## 38
+Colonna sonora originale
+## 39
+Fatta in casa, nello stile dei tactics RPG dell'era delle console portatili.
+## 40
+Arte
+## 41
+Splash art in HD
+## 42
+Per banner, carte e scene della storia; vera pixel art nel mondo di gioco.
+## 43
+Vita di bordo
+## 44
+Una nave da esplorare a piedi
+## 45
+Una Cambusa e una Sala macchine, membri della ciurma che camminano in diagonale, chiacchierate di bordo, un piccolo minigioco al tocco per le faccende di ciascuno, e visite di legame con i costumi in pigiama.
+## 46
+Testo accogliente e leggibile
+## 47
+Le scene della storia, i dialoghi della ciurma e i menu sono scritti con inchiostro scuro su pergamena calda.
+## 48
+Equipaggiamento
+## 49
+Un equipaggiamento che conta
+## 50
+L'equipaggiamento forgiato ora dà forma a ogni scontro, e l'emblema della nave è la nuova icona dell'app su telefono e PC.
+## 51
+Battaglie
+## 52
+Battaglie con personalità
+## 53
+Scontri in riva al mare dove la marea lascia i nemici arenati sulla sabbia, nuove tenere creature marine per l'evento estivo, un obiettivo secondario in ogni scontro sulla mappa, e nemici le cui mosse più forti illuminano la zona di pericolo così puoi spostarti.
+## 54
+Storie secondarie
+## 55
+Un ospite per la zuppa
+## 56
+Uno sconosciuto trasandato si addormenta nella cambusa della nave e si offre di insegnare qualcosa alla ciurma, in cambio di una zuppa.
+## 57
+Tesori
+## 58
+Tesori e ricordini
+## 59
+Forzieri che si spalancano pieni di ricompense, e una Mensola dei ricordi in cambusa per le piccole cose che la ciurma trova su ogni pianeta.
+## 60
+Menu
+## 61
+Menu pensati per il telefono
+## 62
+Pulsanti grandi con etichette, una vera posta in gioco con i regali, una sala dei trofei, un Codex in stile enciclopedia, una borsa con i link “dove trovarlo”, e un calendario di login che non si azzera mai se salti dei giorni.
+## 63
+Mappa in pixel di un approdo erboso su Weary Reach: un pozzo di pietra, rovine coperte di muschio e vecchi alberi sotto un cielo lilla.
+## 64
+L'approdo
+## 65
+Mappa in pixel di un sentiero nel bosco muschioso su Weary Reach, con archi in rovina, un ruscello e cristalli luminosi.
+## 66
+Il sentiero muschioso
+## 67
+Mappa in pixel di una conca grigia su Weary Reach: radici pallide e contorte, colonne di pietra spezzate e un lampione solitario con una scala.
+## 68
+La conca
+## 69
+Emblema di Starchasers: l'astronave Contrary a vele spiegate dentro un anello di bussola dorato.
+## 70
+Stato
+## 71
+In sviluppo.
+## 72
+Inizio gratuito, poi ogni boss arriva come un capitolo della storia. Data di uscita da annunciare.
+## 73
+<1>Segui il devlog <2>→</2></1> <3>Altro da Artache</3> <4>Dichiarazione di condotta</4>
+## 74
+Contrary Quest: Starchasers | TZERØ
+## 75
+Un accogliente RPG gacha fantasy spaziale in cui la ciurma dell'astronave Contrary parte per rompere il gacha stesso, un boss alla volta. Pixel art, fatto con Godot, per Android e PC. In sviluppo da Artache.
+## 76
+<1>Capitolo #</1><2>Atterraggio su Weary Reach</2><3>La ciurma entra a Dimwick, una città che ha dimenticato come accendere le sue lanterne.</3>
+## 77
+Nell'ultima build <1><2/>v#, in prova</1>
+## 78
+Capitolo #
+## 79
+Run da # a # minuti in cui i tuoi potenziamenti sono meccaniche gacha rotte. Percorsi ramificati sulla carta stellare, una mini evocazione dentro ogni run, sfide facoltative, e codici di seed e punteggio da condividere.
+## 80
+Tattica su griglia al centro, più il Grid-Break, il nostro marchio di fabbrica. Quando la barra si riempie, la griglia sparisce e la squadra combatte in tempo reale su un piccolo palco #D illuminato. Il nemico più forte è uno scontro finale a turni con ultimate e cut-in. Gioco automatico ovunque.
+## 81
+Prima tappa: Weary Reach <1>capitolo #</1>
+## 82
+Vera pixel art nel mondo di gioco: tre delle mappe esplorabili del capitolo #.
+## 83
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Starchasers</5> · <6>Dichiarazione di condotta</6> · <7>Tutti gli articoli</7> · <8>Giochi</8> · <9>Next-gen</9> · <10>Lavora con noi</10> · <11>Cronologia</11> · <12>Archivio</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>Arte di Starchasers: il team artistico di Starchasers. TZERØ è una pubblicazione di Artache Creative Studio, #

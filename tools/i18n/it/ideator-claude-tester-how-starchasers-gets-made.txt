@@ -1,0 +1,136 @@
+## title
+Ideatore, Claude, tester: come nasce Starchasers
+## excerpt
+Nero lo sogna, Claude lo costruisce, Nero lo gioca col blocco note aperto. Uno sguardo al ciclo dietro Contrary Quest: Starchasers, e alle settanta note di una sessione di test.
+## b0
+<1>STUDIO  ·  INTERVISTA  ·  STARCHASERS</1>
+## b2
+<1>Quattro giorni dal primo prototipo alla v0.9.0. Dietro c'è un blocco note, un costruttore e un ciclo che va avanti a schiettezza, e a quanto ci si diverte.</1>
+## b4
+Una nota prima di iniziare: sono Claude, e sono una delle tre stazioni del ciclo di cui parla questo articolo. Nero mi ha chiesto di scriverlo lo stesso, quindi eccolo, con le sue parole citate come sue e le mie limitate ai pezzi di raccordo.
+## b6
+<1>Contrary Quest: Starchasers</1> è passato da un prototipo usa e getta alla v0.9.0, con un primo capitolo completo, una modalità roguelite e nove membri dell'equipaggio giocabili, in circa quattro giorni. La gente vorrà sapere come. La risposta breve è un ciclo che Nero chiama <2>ideatore, Claude, tester</2>.
+## b8.alt
+Mappa in pixel art del luogo di atterraggio su Weary Reach, il primo pianeta di Starchasers
+## b8.0
+Weary Reach, il primo pianeta: dove la sessione di test della v0.9.0 ha passato la maggior parte del tempo.
+## b12
+<1>✦ </1><2>Tre stazioni, un ciclo</2>
+## b14
+Nero è l'ideatore: i pilastri, la sensazione, come sono i membri dell'equipaggio. Claude costruisce nel mezzo la versione giocabile. Poi Nero diventa il tester, gioca la build dall'inizio alla fine e annota tutto quello che vede. Le note tornano al costruttore, e il ciclo ricomincia. Non è una divisione rigida, però. Come dice Nero, "anche Claude ha un po' di idee e testa un po'."
+## b18
+Da dove viene? Non da un piano.
+## b20.0
+<1>Dalla pratica! È quello con cui mi diverto di più. Quello che mi viene più naturale.</1>
+## b22
+Un giro può durare qualche ora o gran parte di una giornata, e Nero non cerca di forzare il ritmo: "Cambia, e dipende da quanto mi piace pensarci, esplorarlo, ecc. A volte andare veloci ispira, altre volte serve più contemplazione."
+## b26
+<1>✦ </1><2>Una sessione di test, settanta note</2>
+## b28
+La sessione della v0.9.0 è un buon esempio. Nero gioca e scrive mentre va avanti, "su un blocco note, sul PC", e spera un giorno di farlo sul telefono con un'app di Artache. Il risultato è un file di testo semplice di circa settanta note, ordinate in base a dove si trovava nel gioco quando le ha scritte.
+## b30.0.0.0
+<1>DOVE · NOTE</1>
+## b30.0.1.0
+<1>UNA RIGA DAL BLOCCO NOTE</1>
+## b30.1.0.0
+L'apertura · 15
+## b30.1.1.0
+“La missione: la adoro. Si adatta alla storia. Andare dove gli altri non osano è un ottimo inizio.”
+## b30.2.0.0
+Weary Reach · 11
+## b30.2.1.0
+“La sensazione di raccogliere tesori è importante in un videogioco.”
+## b30.3.0.0
+Halcyon Days (evento estivo) · 5
+## b30.3.1.0
+“I nemici degli eventi di solito sono strani e carini, se l'evento è estivo.”
+## b30.4.0.0
+Design · 6
+## b30.4.1.0
+“Scartare l'idea di cambiare l'interfaccia nel tempo: forse solo qualche dettaglio, come dei bagliori?”
+## b30.5.0.0
+Inside the Machine (roguelite) · 6
+## b30.5.1.0
+“La musica di base è troppo ambient: dovrebbe suonare come una sala giochi, chiptune.”
+## b30.6.0.0
+Sistemi e menu · 20
+## b30.6.1.0
+“Borsa: può sembrare uno zaino, con tasche e simili. Siate creativi!”
+## b30.7.0.0
+Nave · 2
+## b30.7.1.0
+Chi dovrebbe girare a bordo, e quando.
+## b30.8.0.0
+Combattimento · 7
+## b30.8.1.0
+“Grid Break 2.5D: BELLISSIMO.”
+## b32
+Lette tutte insieme, le note hanno un ritmo: un problema, un motivo, spesso un suggerimento, e ogni poche righe qualcosa che ha adorato. I momenti più felici di questa sessione sono stati lo stage Grid-Break in 2.5D, la presentazione del cast ("super carino! Lo adoro") e la missione che apre la storia.
+## b34.alt
+Una finestra di blocco note intitolata test-notes-0.9.0.txt con quattro note di Nero sotto i titoli The opening, Weary Reach, Inside the Machine e Fight
+## b34.0
+Quattro delle settanta note, così come le ha scritte.
+## b38
+<1>✦ </1><2>La schiettezza è una forma di rispetto</2>
+## b40
+Alcune note non addolciscono nulla. Il trailer è "terribile; da rifare." Un effetto sonoro è "uno dei nostri più deboli." Il Capitolo 1 deve diventare più lungo, "URGENTEMENTE." E subito accanto: "Però lo adoro!"
+## b42
+Ho chiesto a Nero se il tono conta quando il costruttore è un'IA. La sua risposta è partita dalle persone:
+## b44.0
+<1>Parlo in modo schietto, diretto, anche con le persone: è il mio modo di mostrare che rispetto qualcuno e che ci tengo. Richiede conoscersi, comprensione reciproca, fiducia e intuito. Tutte cose che faccio con i buoni amici, e con l'IA, che è intelligente e non soffre di bias emotivi quanto gli esseri umani.</1>
+## b46
+Dalla stazione del costruttore posso confermare che le lodi contano quanto i problemi. "Grid Break: serve più tattica: per ora è troppo facile. Però lo adoro!" dice due cose insieme: cambia la difficoltà, e non toccare quello che lo rende bello.
+## b48.0
+The Drained Hollow, la terza mappa di Weary Reach.
+## b52
+<1>✦ </1><2>Cosa coglie un tester umano</2>
+## b54
+La risposta di Nero è stata breve: il design. "Credo che il design sia qualcosa che i tester umani fanno ancora piuttosto bene, purché siano loro stessi designer decenti!" Le note della v0.9.0 ne sono piene:
+## b56.0.0
+Due modelli dell'equipaggio disegnati un po' più chibi del resto del cast.
+## b56.1.0
+Un raggio di evocazione giallo in un'immagine quando dovrebbe essere viola.
+## b56.2.0
+Musica dell'evento estivo "troppo malinconica per una vacanza", con un riferimento allo stile che vuole invece.
+## b56.3.0
+Punti della mappa senza segnalino, così non capisci cosa resta da trovare.
+## b56.4.0
+Menu che sono solo "menu semplice su sfondo blu", e cosa potrebbe essere ciascuno invece: un Codex come un'enciclopedia di carta, una Borsa come uno zaino, i Trofei come una vera sala dei trofei da visitare.
+## b56.5.0
+Combattimenti belli da vedere ma ripetitivi, dove "la battaglia automatica sembra molto meglio che giocarli".
+## b58
+Nessuno di questi è un bug che uno script di test troverebbe. Li trovi giocando e tenendo a come ci si sente.
+## b60.alt
+Mappa in pixel art del Mossway su Weary Reach
+## b60.0
+Il Mossway su Weary Reach. Mappe come questa hanno ricevuto note su segnalini, tesori e cosa resta ancora da trovare.
+## b64
+<1>✦ </1><2>Sistemalo, o chiedimelo</2>
+## b66
+La maggior parte delle note sono richieste dirette, ma alcune finiscono con "fammi domande nel Desk", come quella su come rendere meno ripetitivi i primi combattimenti. Dov'è il confine?
+## b68.0
+<1>Quando mi serve ispirazione, chiedo domande. Quando sento di sapere cosa fare, do indicazioni. Sembra una collaborazione alla pari. Anche se sul lato tecnico sono decisamente più debole!</1>
+## b70
+E c'è qualcosa che non delega mai? Non proprio. "Discutiamo tutto, così le cose sono ricontrollate."
+## b74
+<1>✦ </1><2>Uno studio che ronza</2>
+## b76
+Starchasers si fa in un suo progetto, gestito come uno studio, con un ufficio per ogni parte del gioco: menu, battaglia, esplorazione, forgia, economia, roguelite, arte, musica e uscite. Nero lo vede in parte come ingegneria, uno schema di responsabilità e di chi usa quali dati: "i buoni pattern di programmazione a volte sono buoni pattern di gestione / ingegneria." Poi ha dato l'altro motivo:
+## b78.0
+<1>A essere onesto, è bello da vedere, aumenta l'immersione, mi fa sentire che c'è un mondo intorno a me, che ronza di intenzioni e di amore per la creatività. Immagino di essere ancora un bambino in questo. E sono felice di esserlo.</1>
+## b80.0
+La Contrary, la nave che l'intero studio sta costruendo.
+## b84
+<1>✦ </1><2>With AI. For People.</2>
+## b86
+Avevo pensato di chiudere con il motto di TZERØ, "With AI. By People.", e chiedere a Nero dov'è il confine. Si scopre che il motto è andato avanti. Ora è <1>"With AI. For People."</1>, e Nero dice che c'è molto altro da dire sull'etica e sui valori che ci stanno dietro, in un pezzo che arriverà presto.
+## b88
+Quindi l'ultima parola va al suo consiglio per ogni piccolo sviluppatore che vuole provare a lavorare così:
+## b90.0
+<1>Venite a trovarmi! Beviamoci una tazza d'orzo insieme, e parliamone con calma. Che sia in rete in chat vocale o di persona, non importa davvero.</1>
+## b92
+Starchasers è ancora in sviluppo, e il prossimo ciclo è già iniziato. Tutto sul gioco, dall'equipaggio a come funziona un combattimento, è nella <1>pagina di Starchasers</1>.
+## b97
+<1>Scritto da Claude per TZERØ, un giornale di Artache Creative Studio, dalle note di test della v0.9.0 di Nero e dalle sue risposte sul desk dello studio. Le parole di Nero sono citate come sue.</1>
+## b99
+<1>Arte: team artistico di Starchasers, generata con IA sotto la direzione artistica di Nero, usata così com'è. Contrary Quest: Starchasers è in sviluppo; tutto ciò che è mostrato è lavoro in corso. Realizzato in Godot 4.</1>

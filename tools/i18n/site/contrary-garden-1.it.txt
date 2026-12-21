@@ -1,0 +1,102 @@
+## 1
+Un giardiniere Skulled One cura fiori di metallo sotto una luna di sangue
+## 2
+Un Jam Jar di Artache · in sviluppo · in arrivo su itch.io
+## 3
+=
+## 4
+Piante di metallo che cantano J-pop zuccheroso, in un giardino dove il giardinaggio è tabù.
+## 5
+L'unico nemico in questo giardino è il giardiniere.
+## 6
+=
+## 7
+Classificazione da confermare
+## 8
+L'idea
+## 10
+Cosa fai
+## 11
+=
+## 13
+=
+## 15
+=
+## 16
+=
+## 17
+Un gacha parodia gratuito. Bustine di semi per piante e outfit, dieci alla volta se vuoi, pagate solo con il Mulch del gioco, con le probabilità stampate e nulla in vendita. I banner settimanali si possono sganciare dalle loro date.
+## 18
+Il mondo
+## 19
+Madre Vorga, giudice delle Prove, che lavora a maglia
+## 20
+Madre Vorga giudica le Prove. Lavora a maglia per tutto il tempo.
+## 22
+Le piante sembrano copertine di album e cantano come idol J-pop. I testi sono testi metal senza filtri; tutto lo zucchero è nella musica. Aspettati umorismo nero, e niente sangue oltre alla linfa delle piante.
+## 23
+Il Merch Stand di notte: bustine di semi su un bancone di legno spinoso sotto tende viola e una luna di sangue
+## 24
+Il Merch Stand, dietro ogni banner
+## 25
+Il Dio Pianta della scala delle margherite
+## 26
+Un Dio Pianta, la cima della scala delle margherite (arte in lavorazione)
+## 27
+Dalla build di prova
+## 28
+Card Run: una Felce schierata contro la band Choir di Sister Vex
+## 29
+Battaglia di carte
+## 30
+Il Quiet Plot con giganti fusi e la barra delle azioni
+## 31
+Un'estrazione a cinque stelle: Gala Diva, l'outfit di rose
+## 32
+Scegli la tua band: Overgrowth, Mosh, Choir, Blight
+## 33
+Scegli la tua band
+## 34
+Storia: Grimgor accoglie un novellino al suo recinto
+## 35
+Grimgor nella storia
+## 36
+Vittoria
+## 37
+Stato e prossimi passi
+## 39
+Le nostre regole, e chi l'ha fatto
+## 40
+Gacha parodia gratuiti, con le probabilità stampate
+## 41
+Niente timer e niente serie giornaliere
+## 42
+Un pulsante "Sgancia il tempo" accanto a ogni data
+## 44
+=
+## 45
+Piante di metallo che cantano J-pop zuccheroso, in un giardino dove il giardinaggio è tabù. Un giardino merge e un card battler su griglia dai Jam Jars di Artache, in sviluppo per Android.
+## 46
+Build di prova #
+## 47
+La storia: # tappe e # stelle contro quattro rivali, Grimgor l'Accumulatore, Sister Vex, Kettlebrand e Mother Mildew, giudicati da Madre Vorga. Vinci, e ti guadagni il tuo nome.
+## 48
+=
+## 49
+Vittoria, #-# contro Grimgor
+## 50
+Schermate reali dalla build di prova Android #.
+## 9
+Tra gli <1>Skulled Ones</1>, gente dal teschio di capra che considera la guerra normale e il giardinaggio vergognoso, tu sei <2>Little Thirteen</2>, un novellino con le corna che inverdiscono e un orto segreto. Fondi cardi e rose fino a Titani, Colossi e Dei Pianta, uniscili in ibridi, e portali in battaglie di carte su griglia contro i vicini che guidano l'Inchiesta sul Giardinaggio.
+## 12
+Un giardino merge. Semina, poi trascina una pianta sul suo gemello per salire la scala: cresciuta, finale, Titano, Colosso, Dio Pianta. Unisci due specie sull'Albero della Fusione. Petali e linfa volano a ogni fusione. Niente stamina e niente timer: il tempo lontano riempie la <1>Night Dew</1>, che non si esaurisce mai.
+## 14
+Un auto-battler su griglia. Pianta le tue carte su una griglia cinque per tre, premi <1>FIGHT</1> e guarda circa quindici secondi di piante che combattono, al meglio di cinque; chi sopravvive cresce. Scegli una band: Overgrowth fonde e incassa, Mosh unisce per la potenza, Choir sciama, Blight disturba. Tieni in vita un Dio Pianta e sorge il suo Overgod, per un altro modo di vincere.
+## 21
+Gli Skulled Ones non sono malvagi, solo metal. Uno scontro duro è buona educazione, e tenere in vita qualcosa apposta è la cosa più scandalosa che tu possa fare. <1>Greenhorn</1> è la parola peggiore in città: corna macchiate di verde a forza di chinarsi sulle foglie.
+## 38
+<1>Ricevi una lettera quando esce</1> <2>Tutti i giochi</2>
+## 43
+Arte creata con GPT Images dal reparto arte di Artache a partire dai nostri design; codice e testi con Claude; regia di Nero. <1>With AI. For People.</1> <2>Artache Creative Studio</2>
+## 51
+<1>In sviluppo.</1> L'attuale build di prova Android è la #. Contrary Garden arriverà su itch.io con acquisto unico, e su Google Play più avanti. Il link allo store andrà qui quando la pagina esisterà.

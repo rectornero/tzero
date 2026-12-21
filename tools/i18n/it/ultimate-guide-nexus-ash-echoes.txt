@@ -1,0 +1,24 @@
+## title
+Guida definitiva: Nexus | Ash Echoes
+## excerpt
+In questo video offro una guida completa alla modalità Nexus di Ash Echoes. Il Nexus è essenziale per creare le Tactical Engravings (equipaggiamento) dei tuoi personaggi. Spiego come associare i personaggi all’equipaggiamento e quali preparativi servono, come far ascendere il leader a s5 e massimizzare il potenziale di esplorazione.
+## ache.title
+Il Nexus è un grind con un nome elegante
+## ache.note
+Qui si spiega la modalità Nexus di Ash Echoes: fai ascendere il leader a s5, spendi ticket nelle simulazioni, usa gli spirit enhancer e percorri i sentieri per creare incisioni. È una lunga catena di preparativi prima ancora di giocare. Le modalità a ticket ti fanno tornare secondo i loro orari, non i tuoi.
+## ache.watch.0
+ticket che dettano il ritmo del gioco
+## ache.watch.1
+lunghi preparativi prima della parte divertente
+## ache.watch.2
+obiettivi s5 che ti tengono a farmare
+## ache.tip
+Fai il Nexus quando ti va e lascia che i ticket si accumulino. Saltare una run non ti costa niente di reale.
+## ache.lines.0
+i ticket dettano il ritmo. puoi ignorarli
+## ache.lines.1
+prepara, prepara, prepara. e il divertimento?
+## ache.lines.2
+salta una run. il mondo sta bene lo stesso
+## b2
+<1>In questo video offro una guida completa alla modalità Nexus di Ash Echoes. Il Nexus è essenziale per creare le Tactical Engravings (equipaggiamento) dei tuoi personaggi. Spiego come associare i personaggi all’equipaggiamento e quali preparativi servono, come far ascendere il leader a s5 e massimizzare il potenziale di esplorazione. Mostro come muoversi nel Nexus, usare i ticket per le simulazioni e impiegare gli spirit enhancer. Approfondisco poi le meccaniche delle fasi Nexus Phenomena e Nexus Mirage, la scelta del percorso migliore e l’importanza di statistiche e abilità nei vari nodi. Infine mostro una run completa, sottolineando l’importanza di difesa e maestria, delle tracce illuminate e delle strategie per il boss finale. Alla fine saprai come ottimizzare le tue run nel Nexus e migliorare in modo efficace le incisioni dei tuoi personaggi.</1>

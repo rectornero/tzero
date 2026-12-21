@@ -1,0 +1,174 @@
+## 1
+You are in Starchasers. Open the atlas
+## 2
+A new Artache world · in development
+## 3
+Contrary Quest:
+## 4
+A cosy space-fantasy gacha RPG where the crew of the starship <1>Contrary</1> sets out to break the gacha itself, one boss at a time.
+## 5
+At a glance
+## 6
+Pixel art
+## 7
+Made in Godot
+## 8
+Android + PC
+## 9
+<1>What's coming <2>→</2></1> <3>See Weary Reach</3>
+## 10
+The crew of the starship Contrary on deck under a purple starry sky: the captain lounging at the ship's wheel, a reader with a book, a girl in a beret hugging her knees, a girl with a flower basket waving, and a hooded scholar reading by the rail.
+## 11
+The crew of the <1>Contrary</1>, new art for the new cast
+## 12
+The pitch <1>sincere first</1>
+## 13
+<1>“Lazy geniuses, a warm ship, and a galaxy full of questions.”</1>
+## 14
+A capsule machine cracking open at night, capsules spilling out
+## 15
+The hook
+## 16
+Each boss the crew befriends permanently breaks one gacha mechanic, for every player.
+## 17
+One boss at a time, the crew sets out to break the gacha itself.
+## 18
+<1>Nothing paid is random</1>
+## 19
+<1>Odds are always shown</1>
+## 20
+<1>The shop is a secret world</1><2>You unlock it through quests rather than a checkout.</2>
+## 21
+The crew <1>nine, all playable</1>
+## 22
+Diligent geniuses who are secretly lazy in a genius way, with Nero as the captain. Every one of them was redrawn from scratch for Starchasers: <1>why we redrew the whole crew</1>.
+## 23
+The crew walking into the lantern-lit town of Dimwick on Weary Reach, past townsfolk on the steps, under a ringed planet.
+## 24
+A packed hall under a glowing summoning fountain; a girl with a flower basket cheers from the stage while the crew watches from red velvet seats.
+## 25
+<1>Pull day</1><2>The whole ship turns up to watch. Not everyone is impressed.</2>
+## 26
+Two halves of one picture: on the left the girl with the flower basket performs for a crowd, on the right she sleeps at a desk piled with papers and a cold cup of tea.
+## 27
+<1>Double shift</1><2>Bright on stage, asleep on the paperwork after.</2>
+## 28
+Story
+## 29
+On the first planet, Weary Reach: six explorable pixel areas, including the lantern-lit town of Dimwick and its townsfolk, a campfire night under a root bridge, and a town you help back to light. Dialogue choices shape how the crew sees you (heart, wonder, resolve), and visual-novel scenes have expressive character busts.
+## 30
+New roguelite mode
+## 31
+Starchase
+## 32
+Battle
+## 33
+Grid tactics, then Grid-Break
+## 34
+Crew
+## 35
+All nine crew playable
+## 36
+Each with skills, an ultimate, a passive and a team combo.
+## 37
+Music
+## 38
+Original soundtrack
+## 39
+Made in-house, in a handheld-era tactics-RPG style.
+## 40
+Art
+## 41
+HD splash art
+## 42
+For banners, cards and story scenes; true pixel art in the world.
+## 43
+Ship life
+## 44
+A walkable ship
+## 45
+A Galley and an Engine Room, crew who walk diagonally, crew chats, a little touch minigame for each crew member’s chores, and bond visits with pajama costumes.
+## 46
+Cosy, readable text
+## 47
+Story scenes, crew talks and menus are written in dark ink on warm parchment.
+## 48
+Gear
+## 49
+Gear that matters
+## 50
+Forged gear now shapes every fight, and the ship’s emblem is the new app icon on phone and PC.
+## 51
+Battles
+## 52
+Battles with personality
+## 53
+Seaside fights where the tide strands foes on the sand, cute new sea creatures for the summer event, a side goal in every map fight, and foes whose big moves light up the danger zone so you can step aside.
+## 54
+Side stories
+## 55
+A guest for soup
+## 56
+A scruffy stranger falls asleep in the ship’s galley and offers to teach the crew something, in exchange for soup.
+## 57
+Treasure
+## 58
+Treasure and keepsakes
+## 59
+Chests that burst open with rewards, and a Keepsake Shelf in the galley for the little things the crew finds on each planet.
+## 60
+Menus
+## 61
+Phone-first menus
+## 62
+Big labelled buttons, real in-game mail with gifts, a trophy room, an encyclopedia-style Codex, a bag with “where to find” links, and a login calendar that never resets on missed days.
+## 63
+Pixel map of a grassy landing on Weary Reach: a stone well, mossy ruins and old trees under a lilac sky.
+## 64
+The landing
+## 65
+Pixel map of a mossy forest path on Weary Reach, with ruined arches, a stream and glowing crystals.
+## 66
+The mossway
+## 67
+Pixel map of a grey hollow on Weary Reach: twisted pale roots, broken stone pillars and a lone lamp post with a ladder.
+## 68
+The hollow
+## 69
+Starchasers emblem: the starship Contrary under sail inside a golden compass ring.
+## 70
+Status
+## 71
+In development.
+## 72
+Free start, then each boss arrives as a story chapter. Release date to be announced.
+## 73
+<1>Follow the devlog <2>→</2></1> <3>More from Artache</3> <4>Statement of Conduct</4>
+## 74
+Contrary Quest: Starchasers | TZERØ
+## 75
+A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to break the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. In development at Artache.
+## 76
+<1>Chapter #</1><2>Landing on Weary Reach</2><3>The crew walks into Dimwick, a town that has forgotten how to light its lanterns.</3>
+## 77
+In the latest build <1><2/>v#, in testing</1>
+## 78
+Chapter #
+## 79
+# to # minute runs where your power-ups are broken gacha mechanics. Branching star-chart routes, a mini summon inside each run, optional challenges, and shareable seed and score codes.
+## 80
+Grid tactics at the core, plus Grid-Break, our signature. When the gauge fills, the grid vanishes and the team fights in real time on a small lit #D stage. The strongest foe is a turn-based showdown with ultimates and cut-ins. Auto-play everywhere.
+## 81
+First stop: Weary Reach <1>chapter #</1>
+## 82
+True pixel art in the world: three of chapter #'s explorable maps.
+## 83
+<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Starchasers</5> · <6>Statement of Conduct</6> · <7>All posts</7> · <8>Games</8> · <9>Next-gen</9> · <10>Work with us</10> · <11>Timeline</11> · <12>Archive</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>Starchasers art: Starchasers art team. TZERØ is a publication of Artache Creative Studio, #
+## 84
+<1>The patch we didn't plan: Nero on the road to #</1><2>Devlog · # nov # · # min</2>
+## 85
+<1>Our cast: why we redrew the whole crew from scratch</1><2>Devlog · # nov # · # min</2>
+## 86
+<1>The cost of remembering: what a token overspend taught our AI studio</1><2>Devlog · # nov # · # min</2>
+## 87
+<1>Ideator, Claude, tester: how Starchasers gets made</1><2>Studio · # nov # · # min</2>

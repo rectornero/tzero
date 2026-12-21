@@ -1,0 +1,32 @@
+## 1
+<1>Artache</1><2>/</2><3>Giochi</3><4>/</4><5>Single-player</5>
+## 2
+Giochi per giocatore singolo | Giochi | Artache
+## 3
+Single-player games Artache has written about, bought once: Fun, Freedom, price and the hours each one asks of you.
+## 4
+The Legend of Zelda: Ocarina of Time (# remake): Playing, about # hours for the main story
+## 5
+About # hours for the main story (our estimate): Balanced
+## 6
+OMORI: Playing, about # hours for the main story
+## 7
+About # hours for the main story (our estimate): Relaxed
+## 8
+Metaphor: ReFantazio: Playing, about # hours for the main story
+## 9
+About # hours for the main story (our estimate): Committed
+## 10
+# First Light: Playing, about # hours for the main story
+## 11
+Persona # Reload: Playing, about # hours for the main story
+## 12
+Persona #: Left, about # hours for the main story
+## 13
+NieR:Automata: Left, about # hours for the main story
+## 14
+Ratchet & Clank (#): Left, about # hours for the main story
+## 15
+Coromon: Left, about # hours for the main story
+## 16
+<1>On each card: </1>Fun out of # (our own score, or our estimate from critics, players and the stores until we rate it) · Commitment: hours for the main story, with a word from Casual to Hardcore, coloured from teal to plum (more hours is not better or worse, just more).

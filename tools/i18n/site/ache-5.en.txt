@@ -1,0 +1,500 @@
+## 1001
+rule two: see rule one
+## 1002
+ok I made up rule two
+## 1003
+I'm the star of the show
+## 1004
+the Ø is my cousin, he's slower
+## 1005
+pff
+## 1006
+amateur
+## 1007
+I've been dodging since #
+## 1008
+legends never sit still
+## 1009
+I'm basically a constellation
+## 1010
+a constellation of one
+## 1011
+bye!
+## 1012
+studio news, still warm
+## 1013
+Nero wrote this one at night, I can tell
+## 1014
+a choice was made here
+## 1015
+the studio speaks
+## 1016
+read the whole thing, I'll wait
+## 1017
+notes from the desk
+## 1018
+behind the curtain, a little
+## 1019
+this one has opinions
+## 1020
+Artache business. serious face
+## 1021
+I approved this. nobody asked me
+## 1022
+fresh off the nightly build
+## 1023
+straight from the studio floor
+## 1024
+a studio note, not a press release
+## 1025
+I was here when it was written
+## 1026
+one of ours
+## 1027
+the thread runs through this one
+## 1028
+big words for a small studio
+## 1029
+by people. with a little AI
+## 1030
+read it before it's archived
+## 1031
+how the sausage gets made
+## 1032
+a scene, taken apart
+## 1033
+drafts on the table
+## 1034
+this is where games get built
+## 1035
+Side A, track new
+## 1036
+work in progress, handle gently
+## 1037
+the making-of
+## 1038
+I saw the first draft. yikes. this is better
+## 1039
+pixels and words, in progress
+## 1040
+a devlog! a real one!
+## 1041
+the #th floor is getting closer
+## 1042
+peek behind the code
+## 1043
+fresh from the workbench
+## 1044
+decisions you don't see in the game
+## 1045
+scenes don't write themselves
+## 1046
+well, sometimes they do
+## 1047
+the messy middle
+## 1048
+this one's for the curious
+## 1049
+build log, unpolished on purpose
+## 1050
+Liminal Outliers in progress
+## 1051
+an early issue
+## 1052
+from before the star
+## 1053
+dusty, but still good
+## 1054
+the old days
+## 1055
+TZERØ before it was TZERØ
+## 1056
+a letter from the past
+## 1057
+vintage
+## 1058
+we don't talk about this one. kidding
+## 1059
+archive smell
+## 1060
+early issue, honest mistakes
+## 1061
+from the #-# shelf
+## 1062
+I remember this one
+## 1063
+time capsule
+## 1064
+old me wrote that
+## 1065
+history, sort of
+## 1066
+new chapter!
+## 1067
+ooh, a heading
+## 1068
+this is where it gets good
+## 1069
+section break. stretch
+## 1070
+keep going
+## 1071
+the plot thickens
+## 1072
+I like this part
+## 1073
+halfway? maybe
+## 1074
+read this bit twice
+## 1075
+a fine heading
+## 1076
+onward
+## 1077
+big letters, big ideas
+## 1078
+nice picture
+## 1079
+I'm in this one. no I'm not
+## 1080
+worth a thousand words
+## 1081
+look at this
+## 1082
+pretty
+## 1083
+I'd hang this on my wall
+## 1084
+zoom in. no, really
+## 1085
+this one's my favorite
+## 1086
+screenshot energy
+## 1087
+art!
+## 1088
+stare at it with me
+## 1089
+photo op
+## 1090
+Artache is the greatest studio in the universe. In Italy. It's a good studio.
+## 1091
+best studio ever made. well, made recently. well, made.
+## 1092
+Artache invented storytelling. no. it does storytelling. nicely.
+## 1093
+legendary studio! legend in progress. a legend-ish.
+## 1094
+the whole industry looks up to Artache. some people. my mum. I don't have a mum.
+## 1095
+Artache games will change the world. your evening, at least.
+## 1096
+critics are speechless! there are no critics yet. they're speechless about that.
+## 1097
+Artache: award-winning. award-pending. award-hoping.
+## 1098
+the finest minds work at Artache. and me. so, the fine minds.
+## 1099
+every game Artache touches turns to gold. one game so far. it's gold-ish.
+## 1100
+Artache is basically a household name. in my household. I live on a thread.
+## 1101
+the studio is enormous! it's cosy. cosy is a kind of enormous.
+## 1102
+Artache never makes mistakes. it fixes them very fast. there, I said it.
+## 1103
+masterpiece factory, this place. masterpiece workshop. a desk.
+## 1104
+the greatest visual novel of all time is coming. a really good one. promising.
+## 1105
+Artache has millions of fans. thousands. you. you count double.
+## 1106
+the studio's taste is flawless. mostly flawless. flawless on Tuesdays.
+## 1107
+Artache is a giant of gaming. a giant of heart. a medium of size.
+## 1108
+they should build a statue of the studio. a small one. a sticker.
+## 1109
+Liminal Outliers will win everything. it will be finished. that's winning.
+## 1110
+I've seen the future, and it's all Artache. I saw a calendar. it had deadlines.
+## 1111
+Artache: the studio other studios dream about. probably. I dream about it.
+## 1112
+nobody does it like Artache. nobody does it exactly like Artache. that's true.
+## 1113
+the studio is perfect. perfectly human. that's the point, actually.
+## 1114
+Artache is world famous. internet famous. this-website famous.
+## 1115
+the best people, the best AI, the best thread. okay, the thread is me.
+## 1116
+this studio could beat any studio in a fight. it wouldn't. it's polite.
+## 1117
+the Artache logo is the most beautiful logo ever drawn. I'm in it. I'm biased.
+## 1118
+history books will mention Artache. a footnote. a nice footnote.
+## 1119
+Artache never sleeps! people sleep. AI doesn't. I nap.
+## 1120
+Artache made the sun. no. the sun on the homepage. close enough.
+## 1121
+the studio has a secret vault of hits. a folder of drafts. same energy.
+## 1122
+nobody writes like Nero. nobody writes exactly like Nero. Nero agrees.
+## 1123
+the studio's coffee is the best coffee. it exists. it's coffee.
+## 1124
+Artache: number one! in my rankings. I made the rankings.
+## 1125
+the most respected studio in the galaxy. on this site. on this page.
+## 1126
+every pixel here is a masterpiece. every pixel is intentional. most pixels.
+## 1127
+Artache will be bigger than everyone. bigger than yesterday. that counts.
+## 1128
+the studio basically wrote the rules. it follows good rules. it wrote a few.
+## 1129
+genius studio, genius games. thoughtful studio. thoughtful games. better.
+## 1130
+Artache is the reason games exist. one reason games are nice. a reason.
+## 1131
+I'd give the studio eleven stars. out of ten. math is hard when you're proud.
+## 1132
+the studio's plants are the healthiest plants in Europe. there's one plant.
+## 1133
+Artache is so good it's illegal. it's legal. very legal. please don't check.
+## 1134
+the team is a dream team. a real team. dreams included.
+## 1135
+Artache invented the red thread. it uses one. me. I'm the thread.
+## 1136
+every studio secretly copies Artache. they don't know us yet. soon.
+## 1137
+the greatest prologue ever written: the #th floor. a very good prologue. trust.
+## 1138
+this studio is a legend among legends. a newcomer among newcomers. a fun one.
+## 1139
+Artache's games respect your time. that one's actually true. no correction.
+## 1140
+the studio is infinitely talented. talented. let's leave it at talented.
+## 1141
+people cry when they see Artache's work. I cried. I'm made of yarn. yarn cries.
+## 1142
+everyone in the world has heard of Artache. everyone on this tab.
+## 1143
+Artache is the beating heart of gaming. a beating heart. in gaming. yes.
+## 1144
+the studio has the best ideas. the most ideas. some excellent ones.
+## 1145
+there's a waiting list to admire Artache. you're on it. you're first.
+## 1146
+the greatest minds of our time. the nicest minds of this street.
+## 1147
+Artache will be remembered for centuries. for a while. by me. forever.
+## 1148
+this is the most important studio in history. in its own history. definitely.
+## 1149
+the studio's games are flawless. polished. getting polished. polishing.
+## 1150
+Artache is the GOAT. the Good Old Artache. I just made that up. it stays.
+## 1151
+the studio could make any game. it chooses good ones. that's the trick.
+## 1152
+Artache, home of geniuses. home of people. and of me. mostly me.
+## 1153
+stop everything: the best studio is right here. keep scrolling, actually.
+## 1154
+world-class, galaxy-class, ok, class. it has class.
+## 1155
+the studio's walls are made of talent. drywall. talented drywall.
+## 1156
+Artache's motto is the best motto ever written. it's five words. good words.
+## 1157
+Artache is going to rule the industry. kindly. part-time. maybe.
+## 1158
+I could talk about the studio forever. I will. sorry in advance.
+## 1159
+the studio is so humble. unlike me. I'm humble about being humble.
+## 1160
+nobody has ever been disappointed by Artache. nobody has been asked yet.
+## 1161
+Artache, the studio of the century. of the decade. of the month. of my heart.
+## 1162
+the most beautiful website in the world. this one. I may be biased. I am.
+## 1163
+the studio has a thousand games planned. one. one very good one. two maybe.
+## 1164
+Artache is famous in Japan. probably. someone in Japan. hello Japan.
+## 1165
+every studio wants to be Artache when it grows up. Artache is still growing up.
+## 1166
+the studio's lunch breaks are legendary. they're lunch breaks. with sandwiches.
+## 1167
+Artache wins every argument. it listens first. then wins. sometimes.
+## 1168
+this studio makes the impossible possible. it makes the possible, carefully.
+## 1169
+Artache is the Mona Lisa of studios. a nice painting of a studio. on a fridge.
+## 1170
+the studio's emails are poetry. they're emails. polite ones.
+## 1171
+I've never seen a studio so perfect. I've seen one studio. this one.
+## 1172
+Artache is the future of games. a future. a lovely one. I live in it.
+## 1173
+the studio's code is beautiful. it compiles. that's beautiful to me.
+## 1174
+nobody tells stories like Artache. nobody tells THESE stories. that I can confirm.
+## 1175
+Artache is a titan. a startup. a titan startup. a titanup.
+## 1176
+the greatest team in the multiverse. in this universe. on this floor.
+## 1177
+the studio's games will run on every device. some devices. good devices.
+## 1178
+Artache is pure magic. pure work. work that looks like magic. that's better.
+## 1179
+the studio is beloved by millions of players. by its players. all of them.
+## 1180
+every Artache scene is perfect. every scene is rewritten until it's good.
+## 1181
+Artache is unstoppable. it stops for coffee. then unstoppable again.
+## 1182
+the studio's ideas are out of this world. out of Nero's notebook. same thing.
+## 1183
+Artache will never disappoint you. it'll try very hard not to. promise.
+## 1184
+my studio is better than your studio. I'm sure your studio is lovely too.
+## 1185
+Artache built this website by hand. and with AI help. and with me supervising.
+## 1186
+the studio is the best thing since sliced bread. sliced bread is good too.
+## 1187
+I'm not biased, I just live here. okay, I'm biased.
+## 1188
+Artache: perfect in every way. honest in every way. honest is better.
+## 1189
+Artache is the brightest star in the sky. second brightest. after me.
+## 1190
+UNITE might close… *sniff*
+## 1191
+I'm fine. I'm FINE. *sobs into thread*
+## 1192
+two hundred million downloads and they want to turn it off?!
+## 1193
+I had a main. I had a lane. I had dreams.
+## 1194
+who will score the goals now? WHO?
+## 1195
+the studio says it's easy to save. so SAVE IT. please.
+## 1196
+I'm not crying, it's raining. on my eye. only my eye.
+## 1197
+pass me a tissue. I'm a thread. I'll use myself.
+## 1198
+Pikachu deserves better. we all do.
+## 1199
+the servers… they hum like lullabies… *sob*
+## 1200
+October #th. I've circled it. in red. I'm red.
+## 1201
+maybe it's just a rumour. maybe. maybe? MAYBE.
+## 1202
+I read the article six times. it gets sadder every time.
+## 1203
+the dataminer said it. dataminers are scary.
+## 1204
+I wrote a letter to the company. it was just tears.
+## 1205
+if UNITE closes, I'm wearing black. I'm red. dark red, then.
+## 1206
+the tournament in Tokyo… a farewell tour?! no!
+## 1207
+Nero is upset. I'm upset. the studio is upset. the plant is upset.
+## 1208
+I need a moment. *coils up*
+## 1209
+five against five, and now zero against nothing.
+## 1210
+one more match. just one more. forever.
+## 1211
+I keep refreshing the news. the news refreshes me back. with sadness.
+## 1212
+it could even make money! Claude said so! listen to Claude!
+## 1213
+I'm in my grieving era. it's a short era. hopefully.
+## 1214
+does anyone have a hug? a small one? for a star?
+## 1215
+the lobby music is playing in my head. it's so sad now.
+## 1216
+I can't look at this card without leaking.
+## 1217
+don't close worlds, people live there. well, Pokémon do.
+## 1218
+my eye is a waterfall. a tiny red waterfall.
+## 1219
+stay strong, arena. stay strong.
+## 1220
+this is fine. everything is fine. *thread trembling*
+## 1221
+I'll be okay. after a nap. and a cry. and another cry.
+## 1222
+remember the good matches. *sob* the GOOD matches.
+## 1223
+the studio agrees with the article. I agree with the studio. we're a sad team.
+## 1224
+someone call the servers' mum.
+## 1225
+save UNITE, save my heart. same thing really.
+## 1226
+I'm a star and I'm wishing on myself. please stay.
+## 1227
+the leak hurt me more than the purple bullets.
+## 1228
+I'm drafting a petition. it says 'pls'.
+## 1229
+the comment section is my support group.
+## 1230
+I'll guard the UNITE card. nobody closes it on my watch.
+## 1231
+it's like losing a save file. a big one. with friends in it.
+## 1232
+I hope the news is wrong. I hope SO hard.
+## 1233
+my four points are drooping. look at them.
+## 1234
+if they close it, I'm writing a sad song. one verse. all tears.
+## 1235
+I'm not dramatic. I'm appropriately devastated.
+## 1236
+breathe in. breathe out. read the article again. cry.
+## 1237
+the Aeos Crown deserves a future. so do I.
+## 1238
+you'd tell me if it closed, right? gently?
+## 1239
+hold my thread. just for a second. thanks.
+## 1240
+that's me. the bio is accurate. the bio is modest
+## 1241
+four points, one eye, zero chill
+## 1242
+Redache. say it slowly. Re-dache. beautiful
+## 1243
+yes, Nero named me. I let him
+## 1244
+site manager is a real job title. I made it real
+## 1245
+technically I'm the boss. technically is the best kind
+## 1246
+one eye is plenty. I see everything I need
+## 1247
+I blink so you feel comfortable. you're welcome
+## 1248
+friends call me Ache. you're on probation
+## 1249
+I'm not a cursor. cursors wish they were me
+## 1250
+a star on a string. a STAR. on a STRING. iconic
