@@ -56,6 +56,32 @@
     hud.prepend(b);
   };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', sw); else sw();
+  // TZI18N.ready: settles once the Italian is on the page (i18n.js), at once in English
+  api.ready = lang === 'it' ? new Promise(r => { api.done = r; setTimeout(r, 8000) }) : Promise.resolve();
+  // Search engines (21 Dec 2026): the Italian page is this page at ?lang=it. The deploy step (cloudflare/build.mjs)
+  // writes hreflang en / it / x-default next to each page's canonical. Here they follow a canonical that a script
+  // sets or changes (/games, /posts, /people: made here when missing, never for articles, which the deploy step
+  // pairs only when their Italian copy exists), and in Italian the canonical names the ?lang=it address, so the
+  // Italian page counts as a page of its own instead of a copy of the English one. Nothing visible changes.
+  const seo = () => {
+    const c = document.querySelector('link[rel=canonical]');
+    if (!c || !/^https:\/\/tzero\.live\//.test(c.href)) return;
+    const en = new URL(c.href); en.searchParams.delete('lang');
+    const it = new URL(en.href); it.searchParams.set('lang', 'it');
+    let alts = [...document.querySelectorAll('link[rel=alternate][hreflang]')];
+    if (!alts.length) {
+      // only once the page is read (the deploy step's own links come right after the canonical), never for articles
+      if (document.readyState === 'loading' || /^\/(post|p)\//.test(en.pathname)) return;
+      let at = c;
+      alts = ['en', 'it', 'x-default'].map(l => { const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = l; at.after(a); return (at = a) });
+    }
+    for (const a of alts) { const h = a.hreflang === 'it' ? it.href : en.href; if (a.href !== h) a.href = h }
+    const want = lang === 'it' && alts.some(a => a.hreflang === 'it') ? it.href : en.href;
+    if (c.href !== want) c.href = want;
+  };
+  seo();
+  new MutationObserver(seo).observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  addEventListener('DOMContentLoaded', seo);
   if (lang !== 'it') return;
   root.lang = 'it';
   root.classList.add('tz-it', 'tz-it-wait');
