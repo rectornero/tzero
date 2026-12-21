@@ -841,7 +841,7 @@ La formazione casuale ogni # ore decide quali specie puoi reclutare, e i suoi pe
 ## 886
 <1># articolo</1><2>#</2>
 ## 888
-<1/><2>€#</2><3>+ € # DLC</3>
+<1/><2>€#</2><3>+ €# di DLC</3>
 ## 889
 € #. + € # per il DLC, mai a caso.
 ## 890

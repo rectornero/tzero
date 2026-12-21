@@ -49,14 +49,12 @@ if (cmd === 'todo') {
   const rules = fs.existsSync(path.join(SITE, 'rules.json')) ? JSON.parse(fs.readFileSync(path.join(SITE, 'rules.json'), 'utf8')) : {};
   const keep = []; // pieces marked "=" stay English on purpose (names)
   for (const f of fs.readdirSync(SITE).filter(f => f.endsWith('.it.txt'))) { const en = parse(fs.readFileSync(path.join(SITE, f.replace('.it.txt', '.en.txt')), 'utf8')); for (const [id, v] of parse(fs.readFileSync(path.join(SITE, f), 'utf8'))) if ((v === '=' || v === en.get(id)) && en.get(id)) keep.push(norm(unesc(strip(en.get(id))))) }
-  // it.json is public: since the 15 Dec 2026 rebrand it carries no old brand and no owner's name (text that only hidden pages used)
-  const OLD = /Nero\b|neroatlas|TZER[ØO0]/i;
-  // ...and nothing that places the studio or its lead in a country (Mist's privacy, 16 Dec 2026)
+  // it.json is public: nothing in it places the studio or its people in a country (16 Dec 2026)
   const WHERE = /\bin Italy\b|seaside town in Italy|by the sea in Italy|^Italya seaside|\bitaliani\b|d’Italia|d'Italia/i;
-  for (const k of Object.keys(t)) if (OLD.test(k) || OLD.test(t[k]) || WHERE.test(k) || WHERE.test(t[k])) delete t[k];
-  const keepOut = keep.filter(k => !OLD.test(k) && !WHERE.test(k));
+  for (const k of Object.keys(t)) if (WHERE.test(k) || WHERE.test(t[k])) delete t[k];
+  const keepOut = keep.filter(k => !WHERE.test(k));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify({ t, re: (rules.re || []).filter(r => !OLD.test(r.join(' '))), skip: rules.skip || [], keep: keepOut }));
+  fs.writeFileSync(OUT, JSON.stringify({ t, re: rules.re || [], skip: rules.skip || [], keep: keepOut }));
   console.log(n + ' pieces in it.json' + (bad ? ', ' + bad + ' with problems' : ''));
   process.exit(bad ? 1 : 0);
 } else console.log('todo · build');

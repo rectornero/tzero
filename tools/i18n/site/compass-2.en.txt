@@ -1,0 +1,34 @@
+## 1
+<1>In questa pagina</1><2>How to read a card</2><3>Three readings</3><4>La Libertà, misura per misura</4><5>Non un giudice</5><6>Tutte le letture</6>
+## 2
+How to read a card
+## 3
+<1>Zenless Zone Zero</1><2>HoYoverse · open-world and action RPG</2>
+## 4
+<1>The full Zenless Zone Zero reading →</1> · <2>Every game’s card →</2>
+## 5
+The method follows the OECD and EU Joint Research Centre handbook for composite indicators. Weights follow the evidence: money weighs most because it is the part of a player's freedom that games research has studied most closely.
+## 6
+We measure; you decide. How we work on these readings.
+## 7
+A real reading, as its game card shows it: Zenless Zone Zero, read in November # on version #.
+## 8
+<1>#</1>Divertimento
+## 9
+<1>#</1><2>our estimate, # sources</2>
+## 10
+<1>#</1>Libertà
+## 11
+<1>#</1><2>little room</2>
+## 12
+<1>#</1>Prezzo
+## 13
+<1>Fun, # out of #.</1> Our estimate from two critic sources (Metacritic #, OpenCritic #), until Nero signs his own score. A number from one source only is the weakest kind: the card shows it hollow, marked “one source”.
+## 14
+<1>Freedom, # out of #.</1> How much room the game leaves your money, time and attention; more is freer. # reads “little room” (under #), likely between # and #.
+## 15
+<1>Price, €#.</1> What one wanted S-rank Agent costs on average if you pay for it, or about # weeks of free play. The caption says what the figure buys.
+## 16
+<1>Hours, for single-player games.</1> A game you buy once shows Commitment in place of Freedom: OMORI reads about # hours for the main story, “Relaxed”, for €# with no DLC.
+## 17
+One figure and a few words, like a shop tag: “€# all in” for a full-price game, “€# per #★ character” for a gacha game. We lead with what the thing you want costs on average, so you can plan with a real number. Every game here can also be enjoyed for free, and its page says how long free play takes to get there. The figure is worked out from the published odds and pity, at the best regular pack; each game’s page explains it and adds how long free play takes to reach the same thing.

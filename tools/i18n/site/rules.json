@@ -190,7 +190,7 @@
   ],
   [
    "^Price: Free to start · wanted (.+): €([\\d.,]+) or about (\\d+) weeks of free play$",
-   "Prezzo: gratis per iniziare · $1 voluto: €$2 o circa $3 settimane di gioco gratuito"
+   "Prezzo: gratis per iniziare · ⟦$1⟧ voluto: €$2 o circa $3 settimane di gioco gratuito"
   ],
   [
    "^Price: Free to start · a wanted deck's key cards: €([\\d.,]+) or about (\\d+) weeks of free play$",
@@ -226,7 +226,7 @@
   ],
   [
    "^(.+): (Playing|Left|Out now), (~?€[\\d.,]+) per (.+), or about (\\d+) weeks of free play$",
-   "$1: $2, $3 per $4, o circa $5 settimane di gioco gratuito"
+   "$1: ⟦$2⟧, $3 per ⟦$4⟧, o circa $5 settimane di gioco gratuito"
   ],
   [
    "^Or about (\\d+) weeks of free play for the same thing$",
@@ -322,7 +322,7 @@
   ],
   [
    "^Next in (.+)$",
-   "Il prossimo in $1"
+   "Il prossimo in ⟦$1⟧"
   ],
   [
    "^(.+): our own game, In the works$",
@@ -334,7 +334,7 @@
   ],
   [
    "^(.+): our own game, (.+)$",
-   "$1: il nostro gioco, $2"
+   "$1: il nostro gioco, ⟦$2⟧"
   ],
   [
    "^Price: not announced · HoYoverse has not said how the game is sold; guides expect character banners$",
@@ -343,6 +343,62 @@
   [
    "^Price: Toys \\+ app prizes · an app bey: no fixed price, worst case open-ended$",
    "Prezzo: giocattoli + premi nell'app · un bey nell'app: nessun prezzo fisso, nel caso peggiore senza limite"
+  ],
+  [
+   "^Play (.+) \\(official page, opens in a new tab\\)$",
+   "Gioca a $1 (pagina ufficiale, si apre in una nuova scheda)"
+  ],
+  [
+   "^Price: Free to start · wanted (.+): about €([\\d.,]+) \\(our estimate\\) or about (\\d+) weeks of free play$",
+   "Prezzo: gratis per iniziare · ⟦$1⟧ voluto: circa €$2 (nostra stima) o circa $3 settimane di gioco gratuito"
+  ],
+  [
+   "^(~?€[\\d.,]+) (.+?) on average, or about (\\d+) weeks of free play\\. Freedom (\\d+) of (\\d+): generous with (.+) \\((\\d+)\\), tight on (.+) \\((\\d+)\\)\\.$",
+   "$1 ⟦$2⟧ in media, o circa $3 settimane di gioco gratuito. Libertà $4 su $5: più generoso su ⟦$6⟧ ($7), più stretto su ⟦$8⟧ ($9)."
+  ],
+  [
+   "^(~?€[\\d.,]+) (.+?) on average\\. Freedom (\\d+) of (\\d+): generous with (.+) \\((\\d+)\\), tight on (.+) \\((\\d+)\\)\\.$",
+   "$1 ⟦$2⟧ in media. Libertà $3 su $4: più generoso su ⟦$5⟧ ($6), più stretto su ⟦$7⟧ ($8)."
+  ],
+  [
+   "^(~?€[\\d.,]+) once, about (\\d+) hours of play\\.$",
+   "$1 una volta sola, circa $2 ore di gioco."
+  ],
+  [
+   "^No fixed price yet: (.+)\\.$",
+   "Ancora nessun prezzo fisso: ⟦$1⟧."
+  ],
+  [
+   "^(.+) · ([\\d.,]+K?) views$",
+   "$1 · $2 visualizzazioni"
+  ],
+  [
+   "^YouTube ↗ · (.+)$",
+   "YouTube ↗ · ⟦$1⟧"
+  ],
+  [
+   "^Takes on (.+)$",
+   "Opinioni su $1"
+  ],
+  [
+   "^Nero's videos on (.+), newest first\\. They open on YouTube\\.$",
+   "I video di Nero su $1, dal più recente. Si aprono su YouTube."
+  ],
+  [
+   "^The whole (.+) playlist ↗$",
+   "L'intera playlist di $1 ↗"
+  ],
+  [
+   "^A postcard from (.+)$",
+   "Una cartolina da $1"
+  ],
+  [
+   "^(.+): (Playing|Left), about (\\d+) hours for the main story, (.+)$",
+   "$1: ⟦$2⟧, circa $3 ore per la storia principale, ⟦$4⟧"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now), (.+)$",
+   "$1: ⟦$2⟧, ⟦$3⟧"
   ],
   [
    "^(.+): Playing$",
@@ -387,6 +443,10 @@
   [
    "^About (\\d+) hours for the main story \\(our estimate\\): Hardcore$",
    "Circa $1 ore per la storia principale (nostra stima): Hardcore"
+  ],
+  [
+   "^Nero hasn't written a piece on (.+) yet\\. Until then this room holds its Compass numbers\\.$",
+   "Nero non ha ancora scritto un pezzo su $1. Fino ad allora questa stanza contiene i suoi numeri del Compass."
   ],
   [
    "^We haven't written a piece on (.+) yet\\. Until then this room holds the full Compass reading\\.$",
@@ -455,10 +515,6 @@
   [
    "^Creature battlers$",
    "Lotte tra creature"
-  ],
-  [
-   "^Il prossimo in Creature battlers$",
-   "Il prossimo in Lotte tra creature"
   ],
   [
    "^(© .+) · official site key visual$",
