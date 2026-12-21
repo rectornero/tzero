@@ -16,9 +16,9 @@
  "media": {
   "wixMedia": {
    "image": {
-    "url": "/assets/img/posts/state-2026/genshin-impact.webp",
-    "width": 1672,
-    "height": 941
+    "url": "/assets/img/games/press/genshin-impact.webp",
+    "width": 800,
+    "height": 450
    }
   },
   "displayed": true,
@@ -144,27 +144,6 @@
      }
     ],
     "paragraphData": {}
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/state-2026/genshin-impact.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "A wind-swept meadow at sunset under floating islands and an old ruin"
-    }
    },
    {
     "type": "PARAGRAPH",
