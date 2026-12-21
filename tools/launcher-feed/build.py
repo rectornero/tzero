@@ -136,6 +136,24 @@ def clean_video(gid, x):
     return {k: v for k, v in out.items() if v not in ("", [])}
 
 
+_oembed = {}
+
+
+def oembed(vid):
+    """Title and channel of a public video from YouTube's oEmbed (no key); None if it's gone or private."""
+    if not re.fullmatch(r"[\w-]{11}", vid or ""):
+        return None
+    if vid not in _oembed:
+        try:
+            req = urllib.request.Request("https://www.youtube.com/oembed?format=json&url=https%3A//www.youtube.com/watch%3Fv%3D" + vid,
+                                         headers={"User-Agent": "TZERO-feed/1"})
+            j = json.loads(urllib.request.urlopen(req, timeout=15).read())
+            _oembed[vid] = {"id": vid, "title": j.get("title"), "channel": j.get("author_name")}
+        except Exception:
+            _oembed[vid] = None
+    return _oembed[vid]
+
+
 def official_videos(gid, chars):
     if gid not in OFFICIAL or not chars:
         return []
@@ -180,6 +198,8 @@ def main():
             for x in parts[kind].get(gid, []):
                 if isinstance(x, dict) and (not date(x.get("until")) or date(x.get("until")) >= TODAY):
                     for v in (x.get("videos") or []):
+                        if isinstance(v, str):  # the scout may list bare video ids: ask YouTube for the title
+                            v = oembed(v)
                         if isinstance(v, dict):
                             vids.append(dict(v, chars=v.get("chars") or x.get("chars") or []))
         if official:
