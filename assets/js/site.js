@@ -232,7 +232,9 @@
     if (!f || f.querySelector('.tz-signin')) return;
     let team = false; try { team = localStorage.getItem('tz-editor') === 'owner' } catch (e) {}
     const l = el('a', 'tz-signin', team ? 'Editor' : 'Sign in'); l.href = '/admin'; l.rel = 'nofollow';
-    f.append(' · ', l);
+    // a separator span (not bare text): on phones the footer is a two-column list that hides the dots (tools.js, site.css)
+    const dot = el('span', 'fdot', '·'); dot.setAttribute('aria-hidden', 'true');
+    f.append(' ', dot, ' ', l);
   }
   if (document.body) signIn(); else addEventListener('DOMContentLoaded', signIn);
   if (cached) css(cached); // pictures taken down never flash

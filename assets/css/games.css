@@ -829,3 +829,32 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-write{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--ink,#13224b);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;text-decoration:none;min-height:36px;border:1px solid rgba(255,255,255,.25)}
 .gm-write:hover,.gm-write:focus-visible{background:var(--red,#d7182a);color:#fff}
 .gm-write:focus-visible{outline:3px solid var(--red,#d7182a);outline-offset:2px}
+
+/* ---------- Phone polish (21 Dec 2026, thread "Polish the site for phones") ----------
+   Card gauges: labels at the 12 px floor; on phones the row takes the card's full width under the postage stamp, so
+   "Divertimento" (Italian) no longer runs into Libertà, and the article count moves up beside the stamp. */
+.cp-three.mini .cp-k{font-size:12px;letter-spacing:.04em}
+.cp-three.mini{align-items:start}
+@media (max-width:640px){
+  .cp-three.mini{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:6px}
+  .cp-three.mini .cp-obj{width:auto}
+  .gm-card.pc .gm-body{grid-auto-flow:row dense}
+  .gm-card.pc .gm-body > .cp-three.mini{grid-column:1 / -1}
+}
+/* the stamp's "PRICE" label sat under the picture's caption band: the stamp now sits on top; its words at 12 px */
+.gm-card.pc .gm-body > .pc-marks{z-index:2}
+.pc-k{font-size:12px;letter-spacing:.08em}
+.pc-stamp-in small{font-size:12px}
+/* phones: a slightly wider, taller stamp area, so "personaggio" fits on one line and the round postmark sits under
+   the stamp's words instead of on them */
+@media (max-width:640px){
+  .gm-card.pc .pc-marks:not(.big){width:110px;height:158px}
+  .gm-card.pc .pc-marks:not(.big) .pc-stamp{width:96px}
+  .pc-stamp-in small{overflow-wrap:normal;hyphens:auto}
+}
+/* Artache's own games as postcards (rooms' "Next in" rows): the card is highlighted (light text for a dark card) but
+   its postcard body is cream, so "In the works" and the other small words were cream on cream. Dark text again. */
+.gm-card.hl.pc .gm-body{color:var(--ink)}
+.gm-card.hl.pc .gm-status{background:color-mix(in srgb,var(--acc,#13224b) 16%,#fff);color:var(--ink)}
+.gm-card.hl.pc .gm-take{color:#23305e}
+.gm-card.hl.pc :is(.gm-maker,.gm-stats,.gm-label,.gm-pending,.gm-meter,.cp-k,.cp-obj small,.gm-inside){color:var(--soft)}
