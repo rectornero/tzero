@@ -7,7 +7,7 @@
    - Articles have their own Italian copy in /post-data/it/<slug>.json: TZI18N.post() swaps it in before post.js
      draws the article, and TZI18N.cards() gives cards their Italian titles. No server, no function calls. */
 (() => {
-  const V = '20261221a'; // bump when it.json or the article copies change (they are cached by the browser)
+  const V = '20261221b'; // bump when it.json or the article copies change (they are cached by the browser)
   const root = document.documentElement, KEY = 'tz-lang';
   let lang = null;
   try {
@@ -49,8 +49,9 @@
     const to = lang === 'it' ? 'en' : 'it', b = document.createElement('button');
     b.type = 'button'; b.className = 'hud-btn lang-btn'; b.lang = to; b.dataset.noI18n = '';
     b.textContent = to.toUpperCase();
-    b.setAttribute('aria-label', to === 'it' ? 'Leggi il sito in italiano' : 'Read the site in English');
-    b.title = b.getAttribute('aria-label');
+    b.title = to === 'it' ? 'Leggi il sito in italiano' : 'Read the site in English';
+    // the spoken name starts with the letters on the button, so voice control ("click IT") finds it
+    b.setAttribute('aria-label', to.toUpperCase() + ', ' + (to === 'it' ? 'leggi il sito in italiano' : 'read the site in English'));
     b.onclick = () => api.set(to);
     hud.prepend(b);
   };
