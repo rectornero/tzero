@@ -275,6 +275,14 @@
     else if (isPost && (e.key === '-' || e.key === '_')) resize(-1);
   });
   const sb = document.getElementById('search-btn'); if (sb) sb.addEventListener('click', () => palette());
+  // Contact: a small mail icon beside search on every page (Nero, 17 Dec 2026), leading to /contact
+  if (sb && !document.getElementById('mail-btn')) {
+    const m = document.createElement('a'); m.className = 'hud-btn mail-btn'; m.id = 'mail-btn'; m.href = '/contact';
+    m.setAttribute('aria-label', 'Contact: write to Artache'); m.title = 'Write to Artache';
+    if (/^\/contact(\.html)?\/?$/.test(location.pathname)) m.setAttribute('aria-current', 'page');
+    m.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.8 7.2l8.2 6.3 8.2-6.3"/></svg>';
+    sb.after(m);
+  }
 
   // Continue reading: a link from the palette lands where the reader left off
   if (isPost && location.hash === '#resume') {
