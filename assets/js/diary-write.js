@@ -474,7 +474,7 @@
     if (!navigator.onLine || Date.now() - lastCheck < 60000) return; lastCheck = Date.now();
     try {
       const html = await (await fetch('/write', { cache: 'no-store' })).text();
-      const m = html.match(/diary-write\.js\?v=[\w-]+/);
+      const m = html.match(/\/v\/\w+\/assets\/js\/diary-write\.js|diary-write\.js\?v=[\w-]+/); // /v/<hash>/ copy since 21 Dec 2026
       if (m && mine && !mine.includes(m[0])) { clearTimeout(saveT); save(); location.reload(); }
     } catch {}
   }

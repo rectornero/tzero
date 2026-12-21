@@ -10,6 +10,13 @@
 
 # Scripts, styles and lines.json revalidate on every visit (a cheap 304), so a deploy never leaves
 # a visitor with new HTML and an old script. Images change rarely and may be cached for an hour.
+# Versioned copies of scripts and styles (/v/<content hash>/assets/..., written by cloudflare/build.mjs at deploy and
+# named by every page): a new release names new addresses, so a copy never changes and is kept for a year.
+[[headers]]
+  for = "/v/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/assets/js/*"
   [headers.values]
