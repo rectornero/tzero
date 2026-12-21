@@ -387,7 +387,7 @@
   // An article about another studio's game wears that game instead of the Archive (assets/game-of.json)
   const withWorld = post => post && window.TZW ? TZW.ready.then(() => {
     const w = TZW.of(post);
-    return (!w || w === 'archive' ? TZW.gameOf(post.slug || slug) : Promise.resolve(null))
+    return (!w || w === 'archive' ? TZW.gameOf(post.slug || slug, post.game) : Promise.resolve(null))
       .then(g => g ? TZW.enterGame(g) : TZW.enter(w)).then(() => post);
   }) : post;
   source.then(withWorld).then(post => {

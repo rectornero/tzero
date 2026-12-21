@@ -129,6 +129,8 @@ const version = t => { const m = t.match(/\b(?:v\.?\s*)?(\d\.\d)\b/i); return m 
 const rooms = Object.fromEntries([...GAMES, ...SHELVES].map(g => [g.key, { ...g, posts: [] }]));
 const loose = [];
 for (const r of rows) {
+  // the game picked in the editor ("Game", or "Write an article" on a game's page) wins over guessing from the title
+  if (r.g && rooms[r.g]) { rooms[r.g].posts.push(r); continue }
   if (r.w === 'starchasers' || r.w === 'liminal-outliers' || r.w === 'deadend' || r.w === 'overgame' || r.w === 'ai-ice') { rooms[r.w === 'deadend' ? 'limout-lost-memories' : r.w].posts.push(r); continue }
   let key = SLUG[r.s] || (GAMES.find(g => g.slugs && g.slugs.includes(r.s)) || {}).key;
   if (!key) { const t = r.t; const g = GAMES.find(g => g.match && (g.match.test(t.split('|').pop()) || g.match.test(t))); key = g && g.key }

@@ -23,7 +23,7 @@ button,input{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* top: which day, where it is, publish */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(246,239,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e8e0d2}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#f6efe6;border-bottom:1px solid #e8e0d2}
 .icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .day{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:0;background:transparent;padding:2px 4px;cursor:pointer;text-align:left}
@@ -113,14 +113,26 @@ main{flex:1;padding:14px 10px 120px 34px}
 .thing{position:absolute;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transform:translate(-50%,0)}
 .thing.sticker{transform:translate(-50%,-50%)}
 .thing img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
-.thing.photo{padding:6% 6% 0;background:#fdfcf8;outline:1px solid rgba(76,75,109,.12)}
-.thing.photo img{aspect-ratio:1;object-fit:cover;background:#e9e7ef}
-.thing.photo::after{content:"";display:block;height:2.2em}
+.thing.photo>span{display:block;padding:4%;background:#fff;border-radius:10px}
+.thing.photo img{aspect-ratio:1;object-fit:cover;background:#e9e7ef;border-radius:7px}
+.thing.shape-circle>span,.thing.shape-circle img{border-radius:50%}
+.thing.shape-heart>span,.thing.shape-star>span{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 2 52 2 30 2 14 14 3 28 3c10 0 18 5 22 13C54 8 62 3 72 3c14 0 26 11 26 27 0 22-18 40-48 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 2 52 2 30 2 14 14 3 28 3c10 0 18 5 22 13C54 8 62 3 72 3c14 0 26 11 26 27 0 22-18 40-48 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.thing.shape-star>span{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 32 35 3-27 22 9 35-30-19-30 19 9-35L2 37l35-3z' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 32 35 3-27 22 9 35-30-19-30 19 9-35L2 37l35-3z' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.thing.shape-heart img,.thing.shape-star img{border-radius:0;-webkit-mask:inherit;mask:inherit;transform:scale(.9)}
+.thing.fixed{pointer-events:none;cursor:default}
 .thing.dragging{cursor:grabbing;opacity:.92}
 .thing.sel{outline:2px dashed var(--coral);outline-offset:4px}
-.thing .x,.thing .sz{position:absolute;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;line-height:1;display:none;place-items:center;cursor:pointer;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.thing .x{right:-16px;top:-16px}.thing .sz{right:-16px;bottom:-16px;cursor:nwse-resize}
-.thing.sel .x,.thing.sel .sz{display:grid}
+.thing .sz{position:absolute;right:-16px;bottom:-16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;line-height:1;display:none;place-items:center;cursor:nwse-resize;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.thing.sel .sz{display:grid}
+.wrapf{pointer-events:none}
+/* the little wheel over a tapped sticker: Stick, the photo shapes, Take off */
+.stick-wheel{position:absolute;z-index:9;transform:translate(-50%,-100%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:min(320px,90vw);padding:8px;background:var(--paper);border:2px solid var(--ink);border-radius:22px 18px 24px 16px;pointer-events:auto}
+.stick-wheel[hidden]{display:none}
+.stick-wheel.below{transform:translate(-50%,0)}
+.stick-wheel button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:99px 90px 99px 85px;background:#fff;color:var(--ink);font:inherit;font-size:17px;cursor:pointer}
+.stick-wheel .stick{background:var(--ink);color:#fff;font-weight:600}
+.stick-wheel .shape.on{background:#ffe9e6;border-color:var(--coral)}
+.stick-wheel .off{border-style:dashed}
 .thing.up img{opacity:.4}
 /* drawing: the page takes the pen */
 .drawn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
@@ -138,6 +150,8 @@ body.drawing .things{pointer-events:none}body.drawing .thing{pointer-events:none
 .picks img{width:100%;height:100%;object-fit:contain}
 @media (max-width:640px){:root{--lh:25px;--rule-y:-4px;--h2lh:34px}.page{font-size:18px;padding-left:44px;padding-right:16px}#title{font-size:27px}.date{font-size:17px}#body h3{font-size:22px}}
 
+/* no animations, no blur (Nero, 20 Dec 2026: the app lagged) */
+*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}
 </style>
 </head><body>
 <header class="top" id="top" hidden>
@@ -195,7 +209,7 @@ body.drawing .things{pointer-events:none}body.drawing .thing{pointer-events:none
   </div>
 </div>
 <section class="gate" id="gate" hidden><p>This is where Mist writes. Sign in first.</p><a class="btn main" href="/api/auth/login">Sign in with GitHub</a></section>
-<div class="drawer" id="stickers" aria-hidden="true"><div class="shade" data-close></div><div class="sheet" role="dialog" aria-label="Stickers"><h2>Stickers</h2><div class="picks" id="picks"></div><button class="btn" type="button" data-close>Close</button></div></div>
+<div class="drawer" id="stickers" aria-hidden="true"><div class="shade" data-close></div><div class="sheet" role="dialog" aria-label="Stickers"><h2>Stickers</h2><div class="picks" id="picks"></div><button class="btn" id="unstick-all" type="button" hidden>Unstick all</button> <button class="btn" type="button" data-close>Close</button></div></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/js/diary-fmt.js"></script>

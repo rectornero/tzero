@@ -213,23 +213,24 @@
 
     // names waiting
     const readers = (data.readers || []).filter(r => r.name);
-    const waiting = readers.filter(r => !r.ok && !r.removed);
-    box.append(el('h3', { textContent: 'Names waiting (' + waiting.length + ')' }),
-      el('p', { className: 'help', textContent: 'Others see a squiggle until you let a name show. The reader always sees their own.' }));
+    // names show at once (Nero, 17 Dec 2026: "Approve them all automatically"); hide one here if it isn't kind
+    const waiting = readers.filter(r => !r.removed);
+    box.append(el('h3', { textContent: 'Readers\' names (' + waiting.length + ')' }),
+      el('p', { className: 'help', textContent: 'Names and written words show to everyone at once. Hide a name here if it isn\'t kind.' }));
     waiting.forEach(r => {
       const uid = r.key.slice(2);
-      const ok = el('button', { type: 'button', className: 'btn main', textContent: 'Let it show' });
       const no = el('button', { type: 'button', className: 'btn danger', textContent: 'Keep it hidden' });
       const act = v => async () => { try { await api('readers/' + uid, { method: 'POST', body: JSON.stringify({ ok: v }) }); drawSheet(); } catch (e) { status('Not saved: ' + e.message); } };
-      ok.addEventListener('click', act(true)); no.addEventListener('click', act(false));
-      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: r.name }), el('small', { textContent: 'signed ' + when(r.at) }), el('div', { className: 'row' }, [ok, no])]));
+      no.addEventListener('click', act(false));
+      box.append(el('div', { className: 'lrow' }, [el('b', { textContent: r.name }), el('small', { textContent: 'signed ' + when(r.at) }), el('div', { className: 'row' }, [no])]));
     });
 
     // marks, newest first
     const names = Object.fromEntries(readers.map(r => [r.key.slice(2), r.name]));
     const linkName = Object.fromEntries(links.map(l => [l.id, l.name]));
     // a page shows its newest 60 marks (SHOWN in diary/functions/api/marks.js); older ones wait in the archive, never lost
-    const marks = (data.marks || []).filter(m => !m.removed).sort((a, b) => b.at - a.at);
+    const CLEAN_BEFORE = Date.parse('2026-12-20T14:10:00Z');   // marks before this were deleted (_lib.js CLEAN_BEFORE)
+    const marks = (data.marks || []).filter(m => !m.removed && !(m.at < CLEAN_BEFORE)).sort((a, b) => b.at - a.at);
     const RETIRED = ['2c1842ef'];   // links whose marks went to the archive (diary/functions/_lib.js RETIRED)
     const seen = {}; marks.forEach(m => { if (RETIRED.includes(m.lid)) { m.archived = true; return; } seen[m.page] = (seen[m.page] || 0) + 1; m.archived = seen[m.page] > 60; });
     const onPages = marks.filter(m => !m.archived), archived = marks.filter(m => m.archived);
@@ -254,13 +255,8 @@
       });
       const who = linkName[m.lid] || names[m.uid] || 'someone';
       const acts = el('div', { className: 'row' });
-      if (m.type === 'words' && !m.ok) {
-        const show = el('button', { type: 'button', className: 'btn main', textContent: 'Let the words show' });
-        show.addEventListener('click', async () => { try { await api('marks/' + m.key, { method: 'POST', body: JSON.stringify({ ok: true }) }); drawSheet(); } catch (e) { status('Not saved: ' + e.message); } });
-        acts.append(show);
-      }
       acts.append(rm);
-      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' + (m.ok ? '' : ' (others see a squiggle)') : m.type === 'underline' ? 'Underline' : m.type === 'shade' ? 'Shading' : m.type === 'star' ? 'Star' : m.type === 'spark' ? 'Spark' : 'Heart';
+      const kind = m.type === 'words' ? 'Words: "' + m.text + '"' : m.type === 'underline' ? 'Underline' : m.type === 'shade' ? 'Shading' : m.type === 'star' ? 'Star' : m.type === 'spark' ? 'Spark' : 'Heart';
       into.append(el('div', { className: 'lrow' }, [el('b', { textContent: kind + ' · ' + m.pen + ' · ' + who }),
         el('small', { textContent: 'page ' + m.page + ' · ' + when(m.at) }), acts]));
     };
@@ -320,50 +316,85 @@
   // on a page: the photos glued there, and a small copy of the page to choose where the glue goes
   function gluePanel(p) {
     p.stuck = p.stuck || [];
-    const box = el('div', { className: 'glue-panel' }, [el('b', { textContent: 'Polaroids on this page' }),
-      el('span', { className: 'help', textContent: ' Pick one, then click the page where the glue goes.' })]);
+    const box = el('div', { className: 'glue-panel' }, [el('b', { textContent: 'Polaroids and stickers on this page' }),
+      el('span', { className: 'help', textContent: ' Drag one where it goes on the page (or pick it, then click the spot).' })]);
+    const isSticker = x => x.src.startsWith('img/stickers/');
     const mini = el('div', { className: 'mini' }), tools = el('div', { className: 'row' });
-    let pick = null;
+    let pick = null, dragged = false;
     const redraw = () => {
       mini.textContent = '';
       mini.append(el('div', { className: 'mini-text', textContent: (p.title || '') + '\n' + (p.text || '').slice(0, 400) }));
       p.stuck.forEach((x, i) => {
-        const d = el('button', { type: 'button', className: 'mini-pola', title: 'Selected photo' }, [el('img', { src: photoUrl(x.src), alt: '' }), el('i')]);
-        Object.assign(d.style, { left: x.x + '%', top: x.y + '%', width: x.w + '%' }); d.style.setProperty('--r', x.r + 'deg');
+        const st = isSticker(x);
+        const d = el('button', { type: 'button', className: st ? 'mini-pola mini-sticker' : 'mini-pola', title: st ? 'Sticker' : 'Photo' }, st ? [el('img', { src: photoUrl(x.src), alt: '' })] : [el('img', { src: photoUrl(x.src), alt: '' }), el('i')]);
+        Object.assign(d.style, { left: x.x + '%', top: (x.ly != null ? x.ly * 30 / 600 * 100 : x.y) + '%', width: x.w + '%' }); d.style.setProperty('--r', x.r + 'deg');
         d.setAttribute('aria-pressed', String(pick === i));
-        d.addEventListener('click', e => { e.stopPropagation(); pick = i; redraw(); });
+        d.addEventListener('click', e => { e.stopPropagation(); if (dragged) { dragged = false; return; } pick = i; redraw(); });
+        // drag it with the mouse (Nero, 20 Dec 2026: "Stickers are not draggable on the web version of the Diary")
+        d.addEventListener('pointerdown', e => {
+          if (e.button) return; e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch {}
+          const r = mini.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, sx = x.x, sy = x.ly != null ? x.ly * 30 / 600 * 100 : x.y; let moved = false;
+          const mv = ev => {
+            if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return; moved = true;
+            x.x = +Math.max(0, Math.min(100, sx + (ev.clientX - x0) / r.width * 100)).toFixed(1);
+            x.y = +Math.max(0, Math.min(100, sy + (ev.clientY - y0) / r.height * 100)).toFixed(1);
+            d.style.left = x.x + '%'; d.style.top = x.y + '%';
+          };
+          const up = () => { d.removeEventListener('pointermove', mv); if (moved) { delete x.ly; dragged = true; pick = i; touch(); redraw(); } };
+          d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up, { once: true });
+        });
         mini.append(d);
       });
       tools.textContent = '';
       if (pick !== null && p.stuck[pick]) {
         const x = p.stuck[pick];
-        const size = el('input', { type: 'range', min: 18, max: 50, value: x.w });
-        size.addEventListener('input', () => { x.w = +size.value; touch(); redraw(); });
-        const cap = el('input', { value: x.cap || '', maxLength: 60, placeholder: 'Written under it (optional)' });
-        cap.addEventListener('input', () => { x.cap = cap.value; touch(); });
-        const un = el('button', { type: 'button', className: 'btn danger', textContent: 'Unglue' });
+        const st = isSticker(x);
+        const size = el('input', { type: 'range', min: st ? 8 : 18, max: st ? 40 : 50, value: x.w });
+        // slide it freely: only the picture changes size while you slide, the panel is not rebuilt under the mouse (Nero, 20 Dec 2026)
+        size.addEventListener('input', () => { x.w = +size.value; touch(); const m = mini.querySelectorAll('.mini-pola')[pick]; if (m) m.style.width = x.w + '%'; });
+        const un = el('button', { type: 'button', className: 'btn danger', textContent: st ? 'Peel off' : 'Unglue' });
         un.addEventListener('click', () => { p.stuck.splice(pick, 1); pick = null; touch(); redraw(); });
-        tools.append(field('Size', 'Small to half the page', size), field('Under the photo', '', cap), un);
+        if (st) tools.append(field('Size', 'Tiny to a big one', size), un);
+        else {
+          const cap = el('input', { value: x.cap || '', maxLength: 60, placeholder: 'Written under it (optional)' });
+          cap.addEventListener('input', () => { x.cap = cap.value; touch(); });
+          tools.append(field('Size', 'Small to half the page', size), field('Under the photo', '', cap), un);
+        }
       }
     };
     mini.addEventListener('click', e => {
       if (pick === null) return;
       const r = mini.getBoundingClientRect(), x = p.stuck[pick];
-      x.x = +(((e.clientX - r.left) / r.width) * 100).toFixed(1); x.y = +(((e.clientY - r.top) / r.height) * 100).toFixed(1);
+      x.x = +(((e.clientX - r.left) / r.width) * 100).toFixed(1); x.y = +(((e.clientY - r.top) / r.height) * 100).toFixed(1); delete x.ly;
       touch(); redraw();
     });
     const shelf = el('div', { className: 'shelf small' });
     loadCollection().then(list => list.forEach(ph => {
       const b = el('button', { type: 'button', className: 'pola' }, [el('img', { src: photoUrl(ph.src), alt: '' })]);
       b.addEventListener('click', () => {
-        if (p.stuck.length >= 6) return status('Six photos on one page is the most.');
-        p.stuck.push({ src: ph.src, x: 50, y: 55, w: 34, r: +((Math.random() * 10) - 5).toFixed(1), cap: ph.cap || '' });
+        if (p.stuck.filter(x => !isSticker(x)).length >= 6) return status('Six photos on one page is the most.');
+        if (p.stuck.length >= 24) return status('24 things on one page is the most.');
+        // glued straight and flat (Nero, 17 Dec 2026: "she is exact")
+        p.stuck.push({ src: ph.src, x: 50, y: 55, w: 34, r: 0, cap: ph.cap || '' });
         pick = p.stuck.length - 1; touch(); redraw();
       });
       shelf.append(b);
     })).catch(() => {});
+    // Mist's sticker set (Nero, 20 Dec 2026: "add sticker options for Mist's Diary's editor"), same list as the writing app
+    const stickers = el('div', { className: 'shelf small stickers' });
+    fetch('/assets/diary-stickers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(list => (Array.isArray(list) ? list : []).forEach(sk => {
+      if (!/^[a-z0-9-]{1,60}\.(webp|png)$/.test(sk.file || '')) return;
+      const src = 'img/stickers/' + sk.file;
+      const b = el('button', { type: 'button', className: 'stk', title: sk.name || 'Sticker' }, [el('img', { src: photoUrl(src), alt: sk.name || 'Sticker' })]);
+      b.addEventListener('click', () => {
+        if (p.stuck.length >= 24) return status('24 things on one page is the most.');
+        p.stuck.push({ src, x: 50, y: 40, w: 16, r: 0, cap: '' });
+        pick = p.stuck.length - 1; touch(); redraw();
+      });
+      stickers.append(b);
+    })).catch(() => {});
     redraw();
-    box.append(shelf, mini, tools);
+    box.append(shelf, el('b', { className: 'shelf-label', textContent: 'Mist\'s stickers' }), stickers, mini, tools);
     return box;
   }
   // the diary is closed without a link, so "Open the diary" uses your own look-only link (made the first time, 30 days)

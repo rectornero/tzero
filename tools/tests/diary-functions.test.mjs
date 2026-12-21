@@ -7,6 +7,7 @@ const sq = new DatabaseSync(':memory:'); sq.exec('CREATE TABLE blobs(store TEXT,
 const DB = { prepare: q => { const st = sq.prepare(q); let a = []; const o = { bind: (...x) => { a = x.map(v => v instanceof Uint8Array ? Buffer.from(v) : v); return o; }, first: async () => st.get(...a) || null, run: async () => st.run(...a), all: async () => ({ results: st.all(...a) }) }; return o; } };
 const put = (store, key, v) => sq.prepare('INSERT OR REPLACE INTO blobs VALUES (?,?,?,?,?)').run(store, key, Buffer.from(JSON.stringify(v)), '{}', 'e');
 put('mist-diary', 'links', [{ id: 'g1', token: 'grouptok', label: 'g', name: '', expires: Date.now() + 864e5 }, { id: 'p1', token: 'ptok', label: 'p', name: 'Sara', expires: Date.now() + 864e5 }, { id: 'v1', token: 'vtok', label: 'me', name: '', view: true, expires: Date.now() + 864e5 }, { id: 'x', token: 'oldtok', name: '', expires: Date.now() - 1 }]);
+globalThis.DIARY_CLEAN_BEFORE = 0;   // the 17 Dec clean-up cut-off (_lib.js CLEAN_BEFORE) is tested at the end
 let ok = 0, bad = 0, j0; const t = (c, m) => { c ? ok++ : (bad++, console.log('FAIL', m)); };
 const call = async (path, { cookie, method = 'GET', body, ip = '1.1.1.1' } = {}) => {
   const request = new Request('https://mistsdiary.pages.dev' + path, { method, headers: { cookie: cookie || '', 'content-type': 'application/json', 'cf-connecting-ip': ip }, body });
@@ -34,7 +35,7 @@ let r = await call('/api/marks', { cookie: gc, method: 'POST', body: JSON.string
 r = await call('/api/marks', { cookie: gc, method: 'POST', body: JSON.stringify({ page: '2026-12-16', type: 'words', text: 'Robin <will> sing', x: 5, y: 5, pen: 'ink' }) }); j = await r.json(); t(r.status === 200 && j.text === 'Robin will sing' && j.inkLeft === 2000 - 15, 'words cost ink ' + JSON.stringify(j));
 t((await call('/api/marks', { cookie: gc, method: 'POST', body: JSON.stringify({ page: '2026-12-16', type: 'star', x: 5, y: 5, pen: 'ink' }) })).status === 400, 'stars are the pen\'s');
 const p = await call('/?k=ptok'); const pc = ck(p);
-j = await (await call('/api/marks', { cookie: pc })).json(); t(j.marks.length === 2 && !j.marks[0].name && !j.marks[0].mine && j.marks.find(m => m.type === 'words').text === null, 'others see no unapproved name or words: ' + JSON.stringify(j.marks));
+j = await (await call('/api/marks', { cookie: pc })).json(); t(j.marks.length === 2 && j.marks[0].name === 'Luca b' && !j.marks[0].mine && j.marks.find(m => m.type === 'words').text === 'Robin will sing', 'others see names and words at once (auto-approved): ' + JSON.stringify(j.marks));
 j = await (await call('/api/marks', { cookie: gc })).json(); t(j.marks[0].name === 'Luca b' && j.marks[0].mine && j.marks.find(m => m.type === 'words').text === 'Robin will sing', 'writer sees own name and words');
 j = await (await call('/api/me', { cookie: pc })).json(); t(j.name === 'Sara' && j.named, 'personal link named');
 const vc = ck(await call('/?k=vtok')); j = await (await call('/api/me', { cookie: vc })).json(); t(j.view === true, 'owner look-only');
@@ -64,4 +65,7 @@ put('mist-diary-marks', 'rain1', { page: 'r', type: 'heart', x: 1, y: 1, pen: 'c
 j = await (await call('/api/marks', { cookie: gc })).json(); t(!j.marks.some(m => m.id === 'rain1' || m.name === 'Rain'), 'retired marks off the pages');
 const rc = ck(await call('/?k=raintok')); j = await (await call('/api/me', { cookie: rc })).json(); t(j.named === false && !j.personal, 'retired link signs no name');
 t(sq.prepare("SELECT count(*) n FROM blobs WHERE key='rain1'").get().n === 1, 'retired mark still stored');
+globalThis.DIARY_CLEAN_BEFORE = Date.now() + 1;   // clean-up: every mark so far leaves the pages, still stored
+j = await (await call('/api/marks', { cookie: gc })).json(); t(j.marks.length === 0, 'cleaned marks off the pages');
+t(sq.prepare("SELECT count(*) n FROM blobs WHERE store='mist-diary-marks'").get().n > 2, 'cleaned marks still stored');
 console.log(ok, 'ok', bad, 'bad');
