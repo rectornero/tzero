@@ -95,6 +95,11 @@ burned almost a whole month.
   Game rooms show Nero an owner-only "✎ Write an article" that opens `/admin#new/<room>` with it set (20 Dec 2026).
 - Tests: `node tools/tests/admin-api.test.mjs` (server rules) and `node tools/tests/dev-server.mjs` (the site and its
   functions locally, Blobs faked). Run the first before pushing changes to `netlify/`.
+- Structured data (21 Dec 2026): JSON-LD for articles, game rooms and the homepage comes from `tools/seo/ld.mjs`
+  (BreadcrumbList on articles and rooms, one studio node, Claude's author link /people/claude, VideoObject only for Nero's
+  videos with a known upload date). `node tools/seo/refresh-ld.mjs` rewrites only the JSON-LD of built pages (never
+  re-freeze every post for it); `node tools/seo/sitemap.mjs` rebuilds sitemap.xml without redirected addresses. Run
+  `node tools/tests/structured-data.test.mjs` after touching pages, rooms, `_redirects` or the sitemap.
 - No code-drawn pictures (Nero, 2026-11-29): no SVG, canvas or CSS illustrations as art (icons, the logo, Ache and
   abstract motion effects are fine). Pictures come from GPT Images. When none is available, leave a picture slot: in an
   article an IMAGE whose url is `slot:<id>` with the brief as its alt text (`ricos.js` draws a marked box), on a page a

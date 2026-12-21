@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
+import * as LD from './seo/ld.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LIVE = new Set(['986847d2-3b96-464b-8b8b-338e07845d9c', 'de8055a9-ce06-426e-a47f-d860d026981f']); // Devlog, Studio
@@ -175,17 +176,16 @@ const headTitle = t => { t = oneGame(t); return (t + ' · TZERØ').length > 60 &
 const world = post => /^[a-z0-9-]{1,40}$/.test(post.world || '') ? post.world : !post.own && (post.categoryIds || []).includes('6fecd53b-e26c-46ca-a508-d8b36cda3c3b') ? 'archive' : '';
 // Articles about another studio's game wear that game (assets/game-of.json, made by build-games.mjs), not the Archive
 let GAME_OF = {}, GAME_ROOMS = {}; try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/game-of.json'), 'utf8')); GAME_OF = j.of || {}; GAME_ROOMS = j.rooms || {} } catch (e) {}
+const gameOf = post => { const w = world(post); return ((!w || w === 'archive') && (GAME_OF[post.slug] || (post.game && GAME_ROOMS[post.game] ? post.game : ''))) || '' };
 const worldAttr = post => {
-  const w = world(post), g = (!w || w === 'archive') && (GAME_OF[post.slug] || (post.game && GAME_ROOMS[post.game] ? post.game : ''));
+  const w = world(post), g = gameOf(post);
   return g ? ' data-world="game" data-game="' + esc(g) + '"' : w ? ' data-world="' + esc(w) + '"' : '';
 };
-// The game rooms (assets/games.json): each post's room and kind (guide, patch, review, essay), and the titles of
-// Nero's videos the rooms list
+// The game rooms (assets/games.json): each post's room and kind (guide, patch, review, essay)
 let ROOMS = {}; try { ROOMS = JSON.parse(fs.readFileSync(gamesFile, 'utf8')).rooms || {} } catch (e) {}
-const ROOM_OF = {}, KIND_OF = {}, VIDEO_TITLE = {};
+const ROOM_OF = {}, KIND_OF = {};
 for (const [key, r] of Object.entries(ROOMS)) {
   for (const x of r.posts || []) { ROOM_OF[x.s] = ROOM_OF[x.s] || key; KIND_OF[x.s] = KIND_OF[x.s] || x.k }
-  for (const v of (r.yt && r.yt.videos) || []) if (v.id && v.t) VIDEO_TITLE[v.id] = v.t;
 }
 const roomOf = post => { const k = GAME_OF[post.slug] || ROOM_OF[post.slug] || post.game || post.world; return k && ROOMS[k] ? k : null };
 let CARD_PICS = {}; try { CARD_PICS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/card-pics.json'), 'utf8')) } catch (e) {}
@@ -197,7 +197,7 @@ const YT_ALL = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|yo
 const ownVideo = post => { for (const m of (JSON.stringify(post.media || {}) + JSON.stringify(post.richContent || {})).matchAll(YT_ALL)) if (OWN_VIDEOS.has(m[1])) return m[1]; return null };
 // Share previews (chat apps, social): the cover, else his own video's thumbnail, else the room's key art, else the card picture, else the journal picture
 function sharePic(post, cover) {
-  if (cover) return { url: cover.url, alt: (post.media && post.media.altText) || post.title, from: 'cover' };
+  if (cover) return { url: cover.url, alt: cover.alt || post.title, from: 'cover' };
   const v = ownVideo(post);
   if (v) return { url: 'https://i.ytimg.com/vi/' + v + '/maxresdefault.jpg', alt: 'Video thumbnail: ' + post.title, from: 'video', w: 1280, h: 720 };
   const k = roomOf(post), art = k && ROOMS[k].art && ROOMS[k].art.src;
@@ -225,17 +225,8 @@ const sizeOf = url => {
   return sizes[url];
 };
 const abs = u => /^https?:/.test(u) ? u : SITE + u;
-// the day a file last changed in git (sitemap lastmod), '' when unknown
-const gitDate = f => { if (!fs.existsSync(path.join(ROOT, f))) return ''; try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: ROOT, encoding: 'utf8' }).trim() } catch (e) { return '' } };
 
-// JSON-LD people and publisher
-const CHANNEL = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg';
-const PEOPLE = {
-  Nero: { '@type': 'Person', '@id': SITE + '/people/nero#person', name: 'Nero', url: SITE + '/people/nero', sameAs: [CHANNEL] },
-  Claude: { '@type': 'Person', name: 'Claude', url: SITE + '/studio#people' },
-};
-const PUBLISHER = { '@type': 'Organization', '@id': SITE + '/#studio', name: 'Artache Creative Studio', alternateName: 'TZERØ', url: SITE + '/studio', logo: { '@type': 'ImageObject', url: SITE + '/apple-touch-icon.png', width: 180, height: 180 }, sameAs: [CHANNEL, 'https://ko-fi.com/neroatlas'] };
-const authorLd = (post, name) => PEOPLE[name] || (post.authorSlug ? { '@type': 'Person', name, url: SITE + '/people/' + encodeURIComponent(post.authorSlug) } : { '@type': 'Organization', name: 'TZERØ', url: SITE });
+// JSON-LD: the article graph (BlogPosting, breadcrumb trail, studio) comes from tools/seo/ld.mjs
 // The YouTube videos an article embeds (VIDEO blocks), for VideoObject
 const YT = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/;
 function videos(post) {
@@ -275,10 +266,11 @@ for (const post of shown) {
   stats.share[pic.from] = (stats.share[pic.from] || 0) + 1;
   const title = headTitle(post.title);
   if (title.length > 60) stats.long++;
-  const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: oneGame(post.title), description: meta.desc || undefined, image: abs(picUrl), datePublished: post.firstPublishedDate, dateModified: post.lastPublishedDate || post.firstPublishedDate, author: authorLd(post, author), publisher: PUBLISHER, mainEntityOfPage: url, articleSection: cat.label, inLanguage: 'en' };
-  const vids = videos(post).map(v => ({ '@type': 'VideoObject', name: VIDEO_TITLE[v.id] || v.title || oneGame(post.title), description: meta.desc || oneGame(post.title), thumbnailUrl: 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg', uploadDate: post.firstPublishedDate, duration: isoDuration(v.duration), embedUrl: 'https://www.youtube-nocookie.com/embed/' + v.id, url: 'https://www.youtube.com/watch?v=' + v.id }));
-  if (vids.length) { ld.video = vids.length === 1 ? vids[0] : vids; stats.videos++ }
-  const json = JSON.stringify(ld).replace(/</g, '\\u003c');
+  const ld = LD.article({ slug: post.slug, headline: oneGame(post.title), description: meta.desc, image: abs(picUrl), published: post.firstPublishedDate,
+    modified: post.lastPublishedDate, authorName: author, authorSlug: post.authorSlug, categoryIds: post.categoryIds, game: gameOf(post),
+    videos: videos(post).map(v => ({ id: v.id, duration: isoDuration(v.duration) })) });
+  if (ld['@graph'][0].video) stats.videos++;
+  const json = LD.json(ld);
   JSON.parse(json);
   const room = roomOf(post);
   let page = template.replace(/\n?<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*">/g, '')
@@ -299,7 +291,7 @@ for (const post of shown) {
   const data = {}; for (const k of KEEP) if (k in post) data[k] = post[k];
   if (post.live && post.seoData) data.seoData = post.seoData;
   fs.writeFileSync(path.join(ROOT, 'post-data', post.slug + '.json'), JSON.stringify(data));
-  frozen.push({ slug: post.slug, lastmod: (post.lastPublishedDate || post.firstPublishedDate || '').slice(0, 10) });
+  frozen.push(post.slug);
 }
 console.log('share pictures:', JSON.stringify(stats.share) + '; titles over 60 characters:', stats.long + '; posts with VideoObject:', stats.videos);
 
@@ -311,24 +303,8 @@ const index = own.map(p => { const c = {}; for (const k of CARD) if (k in p) c[k
   .sort((a, b) => (b.firstPublishedDate || '').localeCompare(a.firstPublishedDate || ''));
 fs.writeFileSync(path.join(ROOT, 'post-data/index.json'), JSON.stringify(index));
 
-// Sitemap: the site's own pages plus every post saved here (posts still on Wix are listed by the journal)
-for (const f of fs.readdirSync(path.join(ROOT, 'post-data'))) {
-  if (!f.endsWith('.json') || f === 'index.json' || frozen.some(x => x.slug + '.json' === f)) continue;
-  const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data', f), 'utf8'));
-  frozen.push({ slug: p.slug, lastmod: (p.lastPublishedDate || p.firstPublishedDate || '').slice(0, 10) });
-}
-const pages = ['/', '/posts', '/studio', '/lab', '/atlas', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/contrary-garden', '/our-place', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel']
-  .map(p => ({ loc: p, lastmod: gitDate((p === '/' ? 'index' : p.slice(1)) + '.html') }));
-// and the game rooms (drawn by games.js from assets/games.json, one address each): changed with their newest post or
-// their Compass reading (assets/compass/<key>.json)
-pages.push({ loc: '/games/single-player', lastmod: '' }, ...Object.keys(ROOMS).sort().map(k => ({ loc: '/games/' + encodeURIComponent(k),
-  lastmod: [gitDate('assets/compass/' + k + '.json'), ...(ROOMS[k].posts || []).map(x => x.d || '')].sort().pop() || '' })));
-const lastmod = d => /^\d{4}-\d{2}-\d{2}$/.test(d) ? '<lastmod>' + d + '</lastmod>' : '';
-const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + pages.map(p => '  <url><loc>' + SITE + p.loc + '</loc>' + lastmod(p.lastmod) + '</url>').join('\n') + '\n'
-  + frozen.map(f => '  <url><loc>' + esc(SITE + '/post/' + encodeURI(f.slug)) + '</loc>' + lastmod(f.lastmod) + '</url>').join('\n')
-  + '\n</urlset>\n';
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
-console.log('rendered', rendered, 'posts (' + own.length + ' own); sitemap lists', frozen.length);
+// Sitemap: the site's own pages, the game rooms and every post saved here (tools/seo/sitemap.mjs)
+const listed = (await import('./seo/sitemap.mjs')).write();
+console.log('rendered', rendered, 'posts (' + own.length + ' own); sitemap lists', listed, 'addresses');
 // The search palette reads a small index of the saved posts
 await import("./build-search.mjs");
