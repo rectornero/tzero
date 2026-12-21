@@ -18,9 +18,12 @@ const nPosts = +(args[args.indexOf('--posts') + 1] || 0) || (args.includes('--po
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(ROOT, 'tools/i18n/missing.json');
 const games = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/games.json'), 'utf8'));
 const pages = ['/', '/games', '/games/single-player', '/studio', '/lab', '/redache', '/scrapbook', '/starchasers', '/people', '/atlas', '/contrary-garden', '/our-place',
-  '/posts', '/story', '/timeline', '/channel', '/compass', '/next-gen', '/road-to-next-gen', '/design-studies', '/partners',
+  '/posts', '/story', '/timeline', '/channel', '/compass', '/next-gen', '/road-to-next-gen', '/design-studies', '/partners', '/tools', '/tools/launcher',
   ...Object.keys(games.rooms).map(k => '/games/' + k)]; // every public page (TZERØ again since 17 Dec 2026)
-const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data/index.json'), 'utf8')).slice(0, nPosts).map(p => '/post/' + p.slug);
+// --pages /a,/b checks only those pages (and no articles)
+const only = args.includes('--pages') ? args[args.indexOf('--pages') + 1].split(',') : null;
+if (only) pages.splice(0, pages.length, ...only);
+const posts = only ? [] : JSON.parse(fs.readFileSync(path.join(ROOT, 'post-data/index.json'), 'utf8')).slice(0, nPosts).map(p => '/post/' + p.slug);
 
 function collect(extra) {
   const INLINE = /^(B|STRONG|I|EM|U|S|BR|A|SPAN|SMALL|MARK|CODE|SUP|SUB|ABBR|TIME|Q|KBD|WBR|IMG)$/;

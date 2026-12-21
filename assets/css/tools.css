@@ -1,8 +1,11 @@
 /* /tools and /tools/launcher: Artache tools that are not games (Nero, 19 Dec 2026).
    Dark "box" palette taken from the launcher's own look; readable first: 17px body, 1.6 line height, strong contrast. */
-.tl{--tl-bg:#0f142a;--tl-card:#161c38;--tl-line:#ffffff1f;--tl-ink:#f3f1ff;--tl-mute:#c2c0d8;--tl-a:#ff7a3d;--tl-b:#d0408f;
+.tl{--tl-bg:#0f142a;--tl-card:#161c38;--tl-line:#ffffff1f;--tl-ink:#f3f1ff;--tl-mute:#c2c0d8;--tl-a:#c4471b;--tl-b:#b8336f;
   background:linear-gradient(180deg,#0f142a 0%,#131a36 60%,#0f142a 100%);color:var(--tl-ink);font-size:17px;line-height:1.6;padding:28px 0 64px}
 .tl a{color:#ffb08a}
+/* links inside running text are underlined, not told apart by colour alone (WCAG 1.4.1) */
+.tl p a:not(.tl-btn),.tl li a:not(.tl-btn),.tl-steps a{text-decoration:underline;text-underline-offset:3px}
+.tl-toc a{text-decoration:none!important}
 .tl .wrap{max-width:1180px}
 .tl h1,.tl h2,.tl h3{font-family:"Bricolage Grotesque",Geist,system-ui,sans-serif;line-height:1.15;margin:0 0 .4em;color:#fff}
 .tl h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.01em}
@@ -24,10 +27,11 @@
 .tl-facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .tl-facts li{background:#ffffff12;border:1px solid var(--tl-line);border-radius:999px;padding:5px 14px;font-size:15px}
 /* sections */
-.tl-sec{margin:0 0 64px;scroll-margin-top:90px}
-.tl-sec>.sub{color:var(--tl-mute);max-width:46em;margin-bottom:22px}
+.tl-sec{margin:0 0 72px;scroll-margin-top:90px}
+.tl .tl-sec,.tl .tl-hero{padding-block:0} /* site.css gives every section 56px; the margins here are the gap */
+.tl-sec>.sub{color:var(--tl-mute);max-width:46em;margin-bottom:22px;font-size:18px;line-height:1.55} /* site .sub is display-sized */
 /* postcard board of screenshots */
-.tl-board{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.tl-board{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:start}
 .tl-card{margin:0;background:var(--tl-card);border:1px solid var(--tl-line);border-radius:16px;overflow:hidden;grid-column:span 6;display:flex;flex-direction:column}
 .tl-card.wide{grid-column:span 8}.tl-card.narrow{grid-column:span 4}.tl-card.full{grid-column:span 12}
 .tl-card img{display:block;width:100%;height:auto;background:#0b0f20}
@@ -63,7 +67,7 @@
 .tl-tools{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
 .tl-tool{display:grid;grid-template-columns:260px 1fr;gap:20px;background:var(--tl-card);border:1px solid var(--tl-line);border-radius:18px;padding:18px;align-items:center}
 .tl-tool img{width:100%;height:auto;border-radius:8px}
-.tl-tool.soon{opacity:.75;display:block}
+.tl-tool.soon{display:block;border-style:dashed}
 /* feedback form (same Reader-letter form as /partners) */
 .tl .ng-suggest{background:var(--tl-card);border:1px solid var(--tl-line);border-radius:16px;padding:20px;max-width:720px}
 .tl .ng-suggest label{display:block;font-weight:700;margin-bottom:8px}
@@ -76,6 +80,8 @@
   .tl-hero,.tl-ch,.tl-ch.flip{grid-template-columns:1fr}.tl-ch.flip .pic{order:0}
   .tl-hero .box{max-width:340px;margin:0 auto}
   .tl-card,.tl-card.wide,.tl-card.narrow{grid-column:span 12}
+  .tl-card.narrow img{max-width:300px;margin:0 auto} /* the tall check-in window stays phone-sized */
+  .tl-sec{margin-bottom:52px}.tl-hero{margin-bottom:44px;gap:28px}
   .tl-steps{grid-template-columns:1fr 1fr}.tl-rules{grid-template-columns:1fr}
   .tl-tools{grid-template-columns:1fr}.tl-tool{grid-template-columns:120px 1fr}
 }
