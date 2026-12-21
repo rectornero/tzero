@@ -15,13 +15,13 @@ Stavolta abbiamo solo due città, un grande problema per ciascuna. Questo rende 
 ## b9
 Il primo problema ruota attorno a un giovane mercante, Amarti, che cerca di sedurre Holo e rivendicare il diritto di sposarla. Si sente bene la tensione crescente vissuta da Lawrence, che fa del suo meglio per tenere Holo al suo fianco. Di solito il loro rapporto procede in parallelo a problemi che riguardano altre cose: questa stagione porta in primo piano la relazione, pur mantenendo la sfida su un piano commerciale. Lawrence sfida Amarti a un duello di mercato, in cui il rivale deve raggiungere una certa somma di monete per pagare il debito di Holo e reclamarla per sé.
 ## b10.alt
-amarti_vs_lawrence
+Amarti alza un contratto e punta il braccio verso Lawrence, mentre i mercanti guardano da un balcone
 ## b11
 Lawrence prepara la sua mano per vincere, ma purtroppo resta senza risorse. Gioca comunque fino alla fine, e scopre perché una delle sue carte gli era stata tolta: era stata Holo a procurarsi ciò che serviva a Lawrence, perché combatteva al suo fianco, senza dire niente, per rendere la vittoria una scommessa sicura. Anche se si lamenta che Lawrence non l’abbia capito, è molto contenta che abbia lottato per lei, e questo li avvicina.
 ## b12
 <1>Qui troviamo un personaggio secondario davvero bello: Diane</1>, un’alchimista che, come rivela Holo, è in realtà un grande uccello, abbandonato dal suo compagno sacerdote.
 ## b13.alt
-diane
+Diane, l’alchimista, sorride nel buio tenendo in mano una grande piuma bianca
 ## b14
 Questo segue la critica aperta alla chiesa (come in tante altre serie anime o videogiochi), concentrandosi su un lato fantasy potenzialmente molto più ampio di creature semi-umane, che ha un sapore alla Fire Emblem e forse meriterebbe un bel film d’animazione di Spice &amp; Wolf.
 ## b15
@@ -31,7 +31,7 @@ Il secondo problema ha una lunga preparazione al nord, un po’ troppo contorta 
 ## b17
 Per ottenere quel denaro liquido, Lawrence “vende” Holo: anche se sembra una cosa terribile, sono d’accordo entrambi. È l’investimento più difficile che Lawrence faccia, anche se è piuttosto sicuro di riaverla per tutto il tempo.
 ## b18.alt
-hololawrenceagreement
+Lawrence e Holo incappucciata si stringono la mano sul loro accordo in un cortile di pietra
 ## b19
 Quando l’investimento fallisce, deve rinunciare al suo sogno di avere una bottega vendendo la locanda che aveva ottenuto da un vecchio locandiere, e riprendersi Holo.
 ## b20
@@ -41,7 +41,7 @@ Come detto prima, nella prima città Lawrence lotta per tenere Holo per sé. Il 
 ## b22
 Il secondo problema è diverso, e ha una debolezza grave che non si può ignorare: <1>Holo viene usata solo come strumento per concludere un semplice affare</1>. Non c’è pianificazione razionale (che di solito porta Lawrence) e non ci sono sorprese (che di solito porta Holo).
 ## b23.alt
-HoloSold
+Holo incappucciata in piedi su un tavolo in una stanza a lume di candela, circondata dai mercanti
 ## b24
 Holo viene salvata da Lawrence, che decide di rinunciare al suo sogno quando capisce che Holo è ciò che vuole davvero. Finalmente le confessa il suo amore, e si scambiano un breve bacio.
 ## b25
@@ -51,7 +51,7 @@ Questa cosa mi è piaciuta, e sono del tutto d’accordo con il messaggio (“il
 ## b27
 Anche Eve è un personaggio secondario debole, una ladra disperata che alla fine aiuta comunque Lawrence, permettendogli di ottenere il certificato di proprietà della locanda.
 ## b28.alt
-eve
+Eve, la ladra, con cappuccio e sciarpa in una stanza buia
 ## b30
 Allora, perché dico che è una bella serie, dopo averla criticata così tanto?
 ## b31

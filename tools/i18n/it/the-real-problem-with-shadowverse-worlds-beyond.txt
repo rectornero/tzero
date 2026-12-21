@@ -146,3 +146,9 @@ Il ciclo di gioco è il gameplay di base. Sei però costretto a usare i mazzi ch
 Anche spendendo e seguendo la soluzione (costosa) per evitare troppe meccaniche play-to-play e win-to-win, non c'è comunque modo di rendere questo gioco buono su tutti e quattro gli assi MVQ, perché resta la creazione di abitudini per risorse chiave che non puoi ignorare.
 ## b61
 <1>Se vuoi comunque giocarci, leggi le linee guida sugli assi che accetti come "Male" per sapere quali conseguenze rischi giocando!</1>
+## b7.alt
+La schermata di creazione di Shadowverse: Worlds Beyond: Fairy Convocation, posseduta 3 volte, non si può liquefare, con la nota Number of cards held less than 3
+## b14.alt
+Le missioni del pass battaglia di Shadowverse: Worlds Beyond a 30 vittorie su 40, con premi fino a 100 vittorie
+## b18.alt
+Le missioni giornaliere di Shadowverse: Worlds Beyond: vinci 2 partite classificate, gioca 20 seguaci, una completata

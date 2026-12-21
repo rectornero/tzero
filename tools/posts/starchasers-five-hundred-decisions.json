@@ -739,10 +739,12 @@
    "image": {
     "url": "/assets/img/posts/starchasers/d500-lead.webp",
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "altText": "A peaceful, elegant city of the future at dawn, with no characters in it."
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "A peaceful, elegant city of the future at dawn, with no characters in it."
  }
 }

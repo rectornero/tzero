@@ -164,3 +164,15 @@ Cosa ne pensi finora di Shadowverse: Worlds Beyond?
 ⏳ Non l'ho ancora provato
 ## b58.poll5
 💬 Altro... (condividerò i miei pensieri qui sotto!)
+## b1.alt
+Il menu principale di Shadowverse: Worlds Beyond, con uno spadaccino dal mantello rosso come personaggio della schermata iniziale
+## b6.alt
+La schermata di mulligan di Shadowverse: Worlds Beyond: quattro carte nella mano iniziale, con la possibilità di ripescarle
+## b12.alt
+Il negozio di Shadowverse: Worlds Beyond: il pacchetto gratuito del giorno, impostato su Infinity Evolved, pronto da riscattare
+## b14.alt
+Le missioni del pass battaglia di Shadowverse: Worlds Beyond: premi da 3 fino a 100 vittorie online
+## b20.alt
+Shadowverse: Worlds Beyond: Albert, Levin Stormsaber, mentre super-evolve in un lampo di fulmini
+## b51.alt
+Le missioni giornaliere di Shadowverse: Worlds Beyond: gioca 20 seguaci, gioca 10 incantesimi, evolvi 6 volte, ognuna per 70 rupie e 50 fiale

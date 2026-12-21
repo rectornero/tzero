@@ -76,3 +76,7 @@ Poi gli venne in mente una cosa.
 \nSorrise. <1>"Verrò alla... nostra Gilda! Dal 1° luglio, e lavorerò sodo ogni giorno! Facciamo accadere questa storia!"</1>\n\nE con questo, si voltò verso casa. Anche se a ogni passo sapeva di andare verso territori inesplorati, che lo schermo sarebbe stato una finestra su tanti paesaggi... li avrebbe condivisi con chiunque volesse venire con lui.
 ## b73.0
 <1>"Firmo questo contratto: diventerò un avventuriero!"</1>
+## b5.alt
+Un binario del treno in stile anime al mattino, con persone in attesa sotto la tettoia
+## b41.alt
+Una stazione della metropolitana affollata, con ragazzi in piedi che chiacchierano in gruppo

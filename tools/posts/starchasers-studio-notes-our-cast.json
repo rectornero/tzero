@@ -19,11 +19,13 @@
    "image": {
     "url": "/assets/img/posts/starchasers/star-route.webp",
     "width": 960,
-    "height": 540
+    "height": 540,
+    "altText": "The starship Contrary, a sailing ship with violet star sails, flying through a starry sky along a dotted route of planets"
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "The starship Contrary, a sailing ship with violet star sails, flying through a starry sky along a dotted route of planets"
  },
  "seoData": {
   "tags": [
