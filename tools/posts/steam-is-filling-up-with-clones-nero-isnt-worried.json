@@ -1150,10 +1150,12 @@
    "image": {
     "url": "/assets/img/posts/news-2026-11/noise-full.webp",
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "altText": "A glowing card that says Our game, made with friends, below two rows of grey copies with names like Our Gaem and Our Game DX"
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "A glowing card that says Our game, made with friends, below two rows of grey copies with names like Our Gaem and Our Game DX"
  }
 }

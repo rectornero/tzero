@@ -122,3 +122,17 @@ Curiosamente, il modello e l'interfaccia di Pokémon TCG Live bastano a toglierm
 Fatemi sapere nei commenti qual è la vostra esperienza con i simulatori di giochi di carte collezionabili!
 ## b23
 <1>The games are fun even without the new sets</1>, even though it becomes harder and harder to win fights on the ladder if you only play with cards from previous sets - as much as in the real-life format.
+## b1.alt
+L’offerta Steam per Cardfight!! Vanguard Dear Days 2 Digital Deluxe Edition con l’Additional Card Unlock Pass, a 126,73 € con lo sconto del 10%
+## b9.alt
+Il negozio di Cardfight!! Vanguard Dear Days: pacchetti di carte a 300 VP l’uno, pagati con la valuta di gioco
+## b32.alt
+Il logo di Yu-Gi-Oh! Master Duel su una key art scura
+## b35.alt
+Il logo di Pokémon Trading Card Game Pocket
+## b39.alt
+Il logo di Pokémon Trading Card Game Live su uno sfondo blu a esagoni
+## b42.alt
+Il logo di Magic: The Gathering Arena sopra una partita in corso
+## b45.alt
+Key art di Cardfight!! Vanguard Dear Days 2: sei personaggi con le loro carte in mano, sopra il logo del gioco

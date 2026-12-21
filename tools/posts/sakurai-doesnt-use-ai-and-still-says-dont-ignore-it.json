@@ -1266,10 +1266,12 @@
    "image": {
     "url": "/assets/img/posts/news-2026-11/tools-ai.webp",
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "altText": "A red star picked out from a cloud of faint sketched stars, with the words: you pick this one, and make it better"
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "A red star picked out from a cloud of faint sketched stars, with the words: you pick this one, and make it better"
  }
 }

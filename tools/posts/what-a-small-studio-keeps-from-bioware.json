@@ -19,11 +19,13 @@
     "id": "38ba49_fdaf2833070f4852930db556587af70d~mv2.jpg",
     "url": "/assets/img/wix/38ba49_fdaf2833070f4852930db556587af70d.webp",
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "altText": "An empty game studio office at night, one monitor still showing a starfield"
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "An empty game studio office at night, one monitor still showing a starfield"
  },
  "seoData": {
   "tags": [
