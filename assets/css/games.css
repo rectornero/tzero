@@ -780,6 +780,12 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-flip:nth-child(4) .gm-flip-in { transition-delay: .15s } .gm-flip:nth-child(5) .gm-flip-in { transition-delay: .2s } .gm-flip:nth-child(6) .gm-flip-in { transition-delay: .25s }
 @media (prefers-reduced-motion: reduce) { .gm-flip-in { transition: none } }
 .gm-show .gm-cardbox { position: relative; }
+/* five on show (19 Dec 2026 review: the sixth slot sat empty): 3 on top, 2 centred below, on desktop */
+@media (min-width:641px) {
+  .gm-show .gm-grid.gm-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gm-show .gm-grid.gm-five > .gm-flip { grid-column: span 2; }
+  .gm-show .gm-grid.gm-five > .gm-flip:nth-child(4) { grid-column: 2 / span 2; }
+}
 .gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
 .gm-back .gm-status { display: none; }
 
