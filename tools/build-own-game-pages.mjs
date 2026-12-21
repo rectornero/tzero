@@ -52,6 +52,20 @@ const GAMES = [];
     ['cg-shot-story-grimgor-720x1280', 'Story: Grimgor greets a greenhorn at his fence', 'Grimgor in the story'],
     ['cg-shot-victory-720x1280', 'Victory, 3-1 against Grimgor', 'Victory'],
   ].map(([n, alt, cap]) => fig(P(n), alt, cap, '(max-width: 640px) 45vw, 300px')).join('');
+  // Short clips from the pack (cg/clips, dev captures with no sound), re-encoded to 540x960 H.264 for the page in
+  // assets/video/jj/contrary-garden/ (poster = a frame at 3 s, assets/img/jj/contrary-garden/<clip>-poster.webp). The
+  // same clips go to YouTube as Shorts (kit: /mnt/project-files/jamjars-pages/youtube-kit.md); when Nero uploads one,
+  // put its video id in `yt` and the page links it. No autoplay: the reader presses play.
+  const CLIPS = [
+    { n: 'cg-clip-plot-splatter', cap: 'Merging on the Quiet Plot', alt: 'Plants merging on the Quiet Plot, petals and sap flying', yt: '' },
+    { n: 'cg-clip-card-battle', cap: 'One round of the Card Run', alt: 'A Card Run round against Grimgor: plants fighting on the grid after FIGHT', yt: '', note: 'older battle screen' },
+    { n: 'cg-clip-ten-pull', cap: 'Ripping ten seed packets', alt: 'A ten-pull at the Merch Stand: swiping across ten seed packets to rip them open', yt: '' },
+  ];
+  const clips = CLIPS.map(c => {
+    const v = `/assets/video/jj/${G}/${c.n}.mp4`, poster = P(c.n + '-poster');
+    if (!fs.existsSync(path.join(ROOT, v))) return '';
+    return `<figure><video controls muted playsinline preload="none" width="540" height="960"${poster ? ` poster="${poster.full}"` : ''} aria-label="${esc(c.alt)}"><source src="${v}" type="video/mp4"></video><figcaption>${esc(c.cap)}${c.note ? ` <span>(${esc(c.note)})</span>` : ''}${c.yt ? ` · <a href="https://www.youtube.com/shorts/${c.yt}">on YouTube</a>` : ''}</figcaption></figure>`;
+  }).join('');
   const vorga = P('cg-art-mother-vorga-transparent'), stand = P('cg-art-merch-stand-night-1920x1080'), god = P('cg-art-plant-god-daisy-1456x819');
   GAMES.push({
     key: G, theme: 'jj-garden',
@@ -86,6 +100,7 @@ ${vorga ? `<figure class="jj-vorga">${img(vorga, 'Mother Vorga, judge of the Tri
 <div class="jj-art2">${fig(stand, 'The Merch Stand at night: seed packets on a thorny wooden counter under purple curtains and a blood moon', 'The Merch Stand, behind every banner', '(max-width: 640px) 90vw, 480px')}${fig(god, 'The Plant God of the daisy ladder', 'A Plant God, the top of the daisy ladder (art in progress)', '(max-width: 640px) 90vw, 480px')}</div>
 </section>
 ${shots ? `<section class="jj-sec" id="gallery"><h2>From the test build</h2><div class="jj-phones">${shots}</div><p class="jj-note">Real screens from the 0.16.8 Android test build.</p></section>` : ''}
+${clips ? `<section class="jj-sec" id="clips"><h2>See it move</h2><div class="jj-phones jj-clips">${clips}</div><p class="jj-note">Short captures from the test builds of 10 December, with no sound.</p></section>` : ''}
 <section class="jj-sec" id="status"><h2>Status and what's next</h2>
 <p class="jj-lead"><b>In development.</b> The current Android test build is 0.16.8. Contrary Garden is coming to itch.io as a one-time purchase, with Google Play later. The store link goes here once the page exists.</p>
 <div class="jj-follow"><a class="jj-btn" href="#letters">Get a letter when it's out</a> <a class="jj-btn ghost" href="/games">All games</a></div>
@@ -101,6 +116,8 @@ ${HONEST}
 .jj-garden .jj-modes>div:nth-child(3){background:#bfe3c8}.jj-garden .jj-modes>div:nth-child(4){background:#e9dcf2}
 .jj-garden .jj-hero-in .jj-kick{color:#bfe3c8}.jj-garden .jj-hook2{color:#f7e3d7}
 .jj-garden .jj-phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jj-clips video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#1c0d24}.jj-clips figcaption span{opacity:.8}.jj-clips a{color:#e9dcf2}
+@media (max-width:640px){.jj-garden .jj-clips{grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto}}
 .jj-tagline{width:min(400px,70vw);height:auto;margin-top:-6px}
 .jj-vorga{float:right;width:200px;margin:0 0 10px 20px;text-align:center;font-size:14px}.jj-vorga img{width:100%;height:auto}
 .jj-art2{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
