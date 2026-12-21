@@ -197,7 +197,7 @@ const YT_ALL = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|yo
 const ownVideo = post => { for (const m of (JSON.stringify(post.media || {}) + JSON.stringify(post.richContent || {})).matchAll(YT_ALL)) if (OWN_VIDEOS.has(m[1])) return m[1]; return null };
 // Share previews (chat apps, social): the cover, else his own video's thumbnail, else the room's key art, else the card picture, else the journal picture
 function sharePic(post, cover) {
-  if (cover) return { url: cover.url, alt: (post.media && post.media.altText) || post.title, from: 'cover' };
+  if (cover) return { url: cover.url, alt: cover.alt || post.title, from: 'cover' };
   const v = ownVideo(post);
   if (v) return { url: 'https://i.ytimg.com/vi/' + v + '/maxresdefault.jpg', alt: 'Video thumbnail: ' + post.title, from: 'video', w: 1280, h: 720 };
   const k = roomOf(post), art = k && ROOMS[k].art && ROOMS[k].art.src;
