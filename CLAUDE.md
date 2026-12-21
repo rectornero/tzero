@@ -8,7 +8,10 @@ Netlify skips every build (`ignore = "exit 0"`). The functions in `netlify/funct
 Cloudflare they run through `functions/` + `cloudflare/app.mjs`, and "Netlify Blobs" means one D1 table
 (`cloudflare/blobs-d1.mjs`). Keep `_redirects` and the `[[headers]]` in `netlify.toml` as the source of rules:
 `cloudflare/build.mjs` converts them (at most 100 dynamic rules; the build stops past that) and adds `?v=<hash>` to every
-local CSS/JS address in the pages and in scripts that load other scripts. Free limits: 100,000 function runs and
+local CSS/JS address in the pages and in scripts that load other scripts. It also pairs every page that has an Italian version with it for
+search engines (21 Dec 2026): hreflang en / it (`?lang=it`) / x-default next to the canonical, the same pairs in the
+deployed sitemap plus the Italian addresses (articles only when `post-data/it/<slug>.json` exists); `lang.js` keeps
+them in step with canonicals that scripts set, and in Italian points the canonical at `?lang=it`. Free limits: 100,000 function runs and
 100,000 D1 row writes a day.
 Caching (2026-12-07): a page view makes ONE function call, `/api/site` (or `/api/site/<page>`), which also carries the
 cards of everything published from /admin (`cards`, the list `/api/content` gives). Pages Functions run on every

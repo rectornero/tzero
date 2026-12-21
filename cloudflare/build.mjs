@@ -89,6 +89,42 @@ for (const f of files('', '.html')) {
   if (n !== t) { write(f, n); stamped++ }
 }
 
+// Italian for search engines (21 Dec 2026). The Italian mode is the same page at ?lang=it (lang.js), so each page
+// that has an Italian version names both, next to its canonical: hreflang en (the page), it (?lang=it) and x-default
+// (the page: lang.js already picks Italian for an Italian browser). Articles only when post-data/it/<slug>.json exists.
+// The sitemap gets the same pairs (xhtml:link) and lists the Italian addresses too. Pages whose canonical a script
+// draws (/games, /posts, /people) get their hreflang from lang.js, and the sitemap. English readers see no change.
+const SITE = 'https://tzero.live';
+const itAddr = u => { const x = new URL(u); x.searchParams.set('lang', 'it'); return x.href };
+const hasItalian = u => { // u: an address on tzero.live
+  const p = new URL(u).pathname, m = /^\/(?:post|p)\/([^/]+)$/.exec(p);
+  return m ? fs.existsSync(path.join(ROOT, 'post-data/it', decodeURIComponent(m[1]) + '.json')) : true;
+};
+const ALT = (en, it) => [['en', en], ['it', it], ['x-default', en]];
+let paired = 0;
+for (const f of files('', '.html')) {
+  const t = read(f);
+  if (/noindex/i.test(t) || !t.includes('/assets/js/lang.js') || /hreflang=/i.test(t)) continue;
+  const m = /<link rel="canonical" href="([^"]+)">/.exec(t);
+  if (!m || !m[1].startsWith(SITE + '/') || !hasItalian(m[1])) continue;
+  const en = m[1], it = en + (en.includes('?') ? '&amp;' : '?') + 'lang=it';
+  write(f, t.replace(m[0], m[0] + ALT(en, it).map(([l, h]) => `\n<link rel="alternate" hreflang="${l}" href="${h}">`).join('')));
+  paired++;
+}
+let sitemapIt = 0;
+if (fs.existsSync(path.join(ROOT, 'sitemap.xml'))) {
+  const xesc = s => s.replace(/&/g, '&amp;');
+  const sm = read('sitemap.xml').replace(/<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/,
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
+  write('sitemap.xml', sm.replace(/^(\s*)<url><loc>([^<]+)<\/loc>(.*?)<\/url>$/gm, (all, ind, loc, rest) => {
+    const en = loc.replace(/&amp;/g, '&');
+    if (!en.startsWith(SITE + '/') || /[?&]lang=/.test(en) || !hasItalian(en)) return all;
+    const links = ALT(en, itAddr(en)).map(([l, h]) => `${ind}  <xhtml:link rel="alternate" hreflang="${l}" href="${xesc(h)}"/>`).join('\n');
+    sitemapIt++;
+    return `${ind}<url><loc>${loc}</loc>${rest}\n${links}\n${ind}</url>\n${ind}<url><loc>${xesc(itAddr(en))}</loc>${rest}\n${links}\n${ind}</url>`;
+  }));
+}
+
 const toml = read('netlify.toml'), blocks = toml.split(/^\[\[headers\]\]\s*$/m).slice(1).filter(b => b.includes('[headers.values]'));
 const headers = blocks.map(b => {
   const p = (b.match(/for\s*=\s*"([^"]+)"/) || [])[1];
@@ -105,4 +141,4 @@ write('404.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta na
 <h1>This page isn't here</h1><p>It may have moved when the journal changed homes.</p>
 <p><a href="/">Go to the homepage</a> · <a href="/posts">All articles</a></p></html>
 `);
-console.log(`Cloudflare rules written: ${rules.length} redirects (${dynamic} dynamic), ${headers.length} header blocks; ${Object.keys(version).length} scripts and styles versioned in ${stamped} pages.`);
+console.log(`Cloudflare rules written: ${rules.length} redirects (${dynamic} dynamic), ${headers.length} header blocks; ${Object.keys(version).length} scripts and styles versioned in ${stamped} pages; ${paired} pages and ${sitemapIt} sitemap addresses paired with their Italian (?lang=it).`);
