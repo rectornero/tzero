@@ -7,7 +7,7 @@
    - Articles have their own Italian copy in /post-data/it/<slug>.json: TZI18N.post() swaps it in before post.js
      draws the article, and TZI18N.cards() gives cards their Italian titles. No server, no function calls. */
 (() => {
-  const V = 'f4f4ffca2c'; // bump when it.json or the article copies change (they are cached by the browser)
+  const V = 'a8bbbbf1cc'; // bump when it.json or the article copies change (they are cached by the browser)
   const root = document.documentElement, KEY = 'tz-lang';
   let lang = null;
   try {
@@ -85,6 +85,7 @@
   if (lang !== 'it') return;
   root.lang = 'it';
   root.classList.add('tz-it', 'tz-it-wait');
-  const s = document.createElement('script'); s.src = '/assets/js/i18n.js?v=' + V; s.async = true;
+  // the deploy step names i18n.js's versioned copy here (/v/<hash>/assets/js/i18n.js)
+  const s = document.createElement('script'); s.src = '/assets/js/i18n.js'; s.async = true;
   document.head.appendChild(s);
 })();
