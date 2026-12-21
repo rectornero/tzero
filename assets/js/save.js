@@ -222,13 +222,22 @@
     };
     addEventListener('scroll', check, { passive: true });
   }
+  // Calmer arrivals (19 Dec 2026 review): a sticker earned just by opening a page waits until the reader scrolls past
+  // the top, so the card never lands on a page's title before a word of it is read. Leaving without scrolling loses
+  // nothing: the next page checks again.
+  function onceScrolled(fn) {
+    const past = () => scrollY > 160;
+    if (past()) return void setTimeout(fn, 1500);
+    const go = () => { if (!past()) return; removeEventListener('scroll', go); setTimeout(fn, 900) };
+    addEventListener('scroll', go, { passive: true });
+  }
   function pages() {
     // every room in the menu: Games, Story, the studio and the list of all posts
     const rooms = ['/games', '/story', '/studio'];
-    if (rooms.every(seen) && Object.keys(S.pages).some(p => p.startsWith('/posts'))) setTimeout(() => award('o-cousin', document.querySelector('h1')), 1500);
+    if (rooms.every(seen) && Object.keys(S.pages).some(p => p.startsWith('/posts')) && !S.stickers['o-cousin']) onceScrolled(() => award('o-cousin'));
     // a game room is /games/<slug>
     const gameRooms = Object.keys(S.pages).filter(p => /^\/games\/[^/]+$/.test(p));
-    if (gameRooms.length >= 3) setTimeout(() => award('vhs', document.querySelector('h1')), 1500);
+    if (gameRooms.length >= 3 && !S.stickers.vhs) onceScrolled(() => award('vhs'));
     if (path === '/story') {
       const saves = document.querySelectorAll('.saves > .save');
       const last = saves[saves.length - 1];
@@ -247,7 +256,7 @@
     const tape = path.match(/^\/posts\/categories\/(devlog|studio|archive)$/);
     if (tape) {
       S.tapes[tape[1]] = 1; write();
-      if (S.tapes.devlog && S.tapes.studio && S.tapes.archive) setTimeout(() => award('tapes', document.querySelector('h1')), 1500);
+      if (S.tapes.devlog && S.tapes.studio && S.tapes.archive && !S.stickers.tapes) onceScrolled(() => award('tapes'));
     }
     if (path.startsWith('/post/')) trackPost();
   }

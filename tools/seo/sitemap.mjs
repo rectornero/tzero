@@ -15,7 +15,7 @@ const day = d => /^\d{4}-\d{2}-\d{2}/.test(d || '') ? d.slice(0, 10) : '';
 
 // the hand-written pages search should know (the editor, the scene box and the writing app stay out, see robots.txt)
 export const PAGES = ['/', '/posts', '/studio', '/lab', '/atlas', '/redache', '/scrapbook', '/story', '/people', '/starchasers', '/contrary-garden',
-  '/our-place', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel'];
+  '/our-place', '/next-gen', '/partners', '/timeline', '/road-to-next-gen', '/design-studies', '/games', '/compass', '/channel', '/contact'];
 
 export function urls() {
   const out = [];

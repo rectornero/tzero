@@ -1,0 +1,134 @@
+## 1
+Contact
+## 2
+Pick who opens your letter. Nero, Mist, Rain, Ache or Claude: each one answers in their own voice. Whoever you pick, Artache Studio reads every message and takes it seriously.
+## 3
+<1>Start a letter</1><2>Other ways to reach us →</2>
+## 4
+Who opens your letter
+## 5
+Reply: personal, in his own words
+## 6
+“Oh, a letter! I read slowly and properly... then I answer like a friend would. Ask me about a banner and I'll probably tell you to wait for the one you really love.”
+## 7
+Reply: warm, curious, a little playful
+## 8
+“Send the facts, and numbers if you have them. You'll get odds, costs and a source back, or a clear ‘I don't know yet’.”
+## 9
+Reply: calm, precise, sourced
+## 10
+“Mail for the boss. Finally. Expect sass, zero respect for greedy banners, and a reply that's somehow useful anyway. Nero makes me.”
+## 11
+Reply: cheeky, still helpful
+## 12
+“No character and no roleplay: a plain, careful reply, checked against what the site says. A person at Artache reads it before it goes out.”
+## 13
+Reply: plain and factual
+## 14
+Mist, Rain and Ache are characters. Their replies are written by the studio, in their voice.
+## 15
+Dear Artache,
+## 16
+What is it about?
+## 17
+A question
+## 18
+An idea or feedback
+## 19
+Something's broken
+## 20
+Just saying hi
+## 21
+Your message
+## 22
+Your email, if you'd like a reply <1>(optional)</1>
+## 23
+Send to Artache
+## 24
+We keep your message and the email you leave, nothing else: no cookie, no address of your device. The email is used only to answer you.
+## 25
+Taken seriously, whoever you pick
+## 26
+The character is the voice of the reply, nothing more. Every letter lands in the same inbox and is read by Artache Studio, with the same care.
+## 27
+If your message is about something that matters more than a game (a problem with something we made, your data, a complaint, someone's safety), the character steps aside and the studio answers you plainly.
+## 28
+Other ways to reach us
+## 29
+<1>Work with us</1><2>Studios, publishers and creators: the partners page has its own form.</2>
+## 30
+<1>YouTube comments</1><2>Leave a comment under any video. Nero reads them.</2>
+## 31
+<1>A note on Ko-fi</1><2>Supporters can leave a message with their coffee.</2>
+## 32
+<1>Reader's choice boxes</1><2>Many articles end with a question. Your answer comes straight to us.</2>
+## 33
+Write to Artache | TZERØ
+## 34
+Contact Artache Creative Studio, the studio behind TZERØ. Pick who opens your letter: Nero, Mist, Rain, Ache or Claude. The voice of the reply changes; every message is read and taken seriously.
+## 35
+<1>#</1> Who opens your letter? <2>the voice changes, the care doesn't</2>
+## 36
+“Straight to my desk. I'll answer the way I write here: honest, a bit long, probably at # AM. Half-finished ideas are welcome.”
+## 37
+<1>#</1> Your letter
+## 38
+# characters left
+## 39
+Contact: write to Artache
+## 40
+Write to Artache
+## 41
+Dear Nero,
+## 42
+Dear Mist,
+## 43
+Dear Rain,
+## 44
+Dear Ache (the boss),
+## 45
+Hello Claude,
+## 46
+Write what's on your mind.
+## 47
+Tell me anything: an idea, a question, what you'd like to read next.
+## 48
+Hi Mist! I wanted to tell you...
+## 49
+The game, the banner or the system, and what you measured or noticed.
+## 50
+Make it good. The boss is busy.
+## 51
+What would you like to ask or report?
+## 52
+Send to Nero
+## 53
+Send to Mist
+## 54
+Send to Rain
+## 55
+Send to the boss
+## 56
+Send to Claude
+## 57
+Sent. It is in the studio inbox now.
+## 58
+Sent. It's on my desk now. Thank you for writing.
+## 59
+Sent! I'll read it properly, with a cup of tea... thank you!
+## 60
+Received. I'll reply when I have an answer worth sending.
+## 61
+Got it. Filed under ‘important’, because I said so.
+## 62
+Sent. It is in the studio inbox, and a person reads it too.
+## 63
+Write a line first.
+## 64
+That email doesn't look right. Fix it, or leave it empty.
+## 65
+Sending…
+## 66
+That didn’t go through. Try again in a minute.
+## 67
+Studios, publishers and creators: the partners page has its own form.

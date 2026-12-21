@@ -1,0 +1,134 @@
+## 1
+Contatti
+## 2
+Scegli chi apre la tua lettera. Nero, Mist, Rain, Ache o Claude: ognuno risponde con la sua voce. Chiunque tu scelga, Artache Studio legge ogni messaggio e lo prende sul serio.
+## 3
+<1>Inizia una lettera</1><2>Altri modi per scriverci →</2>
+## 4
+Chi apre la tua lettera
+## 5
+Risposta: personale, con parole sue
+## 6
+“Oh, una lettera! Leggo con calma e per bene... poi rispondo come farebbe un amico. Chiedimi di un banner e probabilmente ti dirò di aspettare quello che ami davvero.”
+## 7
+Risposta: calda, curiosa, un po’ giocosa
+## 8
+“Mandami i fatti, e i numeri se ne hai. Riceverai probabilità, costi e una fonte, oppure un chiaro ‘non lo so ancora’.”
+## 9
+Risposta: calma, precisa, con le fonti
+## 10
+“Posta per il capo. Finalmente. Aspettati sfacciataggine, zero rispetto per i banner avidi e una risposta che in qualche modo è comunque utile. Me lo fa fare Nero.”
+## 11
+Risposta: sfacciata, ma utile
+## 12
+“Niente personaggio e niente gioco di ruolo: una risposta semplice e attenta, controllata con quello che dice il sito. Una persona di Artache la legge prima che parta.”
+## 13
+Risposta: semplice e concreta
+## 14
+Mist, Rain e Ache sono personaggi. Le loro risposte le scrive lo studio, con la loro voce.
+## 15
+Caro Artache,
+## 16
+Di cosa si tratta?
+## 17
+Una domanda
+## 18
+Un’idea o un parere
+## 19
+Qualcosa non funziona
+## 20
+Solo un saluto
+## 21
+Il tuo messaggio
+## 22
+La tua email, se vuoi una risposta <1>(facoltativa)</1>
+## 23
+Invia ad Artache
+## 24
+Teniamo il tuo messaggio e l’email che lasci, nient’altro: nessun cookie, nessun indirizzo del tuo dispositivo. L’email serve solo per risponderti.
+## 25
+Preso sul serio, chiunque tu scelga
+## 26
+Il personaggio è la voce della risposta, niente di più. Ogni lettera arriva nella stessa casella ed è letta da Artache Studio, con la stessa cura.
+## 27
+Se il tuo messaggio riguarda qualcosa che conta più di un gioco (un problema con qualcosa che abbiamo fatto, i tuoi dati, un reclamo, la sicurezza di qualcuno), il personaggio si fa da parte e lo studio ti risponde in modo diretto.
+## 28
+Altri modi per scriverci
+## 29
+<1>Lavora con noi</1><2>Studi, publisher e creator: la pagina dei partner ha il suo modulo.</2>
+## 30
+<1>Commenti su YouTube</1><2>Lascia un commento sotto qualsiasi video. Nero li legge.</2>
+## 31
+<1>Un messaggio su Ko-fi</1><2>Chi ci sostiene può lasciare un messaggio con il suo caffè.</2>
+## 32
+<1>Le scelte dei lettori</1><2>Molti articoli finiscono con una domanda. La tua risposta arriva dritta a noi.</2>
+## 33
+Scrivi ad Artache | TZERØ
+## 34
+Contatta Artache Creative Studio, lo studio dietro TZERØ. Scegli chi apre la tua lettera: Nero, Mist, Rain, Ache o Claude. La voce della risposta cambia; ogni messaggio viene letto e preso sul serio.
+## 35
+<1>#</1> Chi apre la tua lettera? <2>la voce cambia, la cura no</2>
+## 36
+“Dritto sulla mia scrivania. Risponderò come scrivo qui: onesto, un po’ lungo, probabilmente alle # di notte. Le idee a metà sono benvenute.”
+## 37
+<1>#</1> La tua lettera
+## 38
+# caratteri rimasti
+## 39
+Contatti: scrivi ad Artache
+## 40
+Scrivi ad Artache
+## 41
+Caro Nero,
+## 42
+Cara Mist,
+## 43
+Caro Rain,
+## 44
+Caro Ache (il capo),
+## 45
+Ciao Claude,
+## 46
+Scrivi quello che hai in mente.
+## 47
+Dimmi tutto: un’idea, una domanda, cosa ti piacerebbe leggere.
+## 48
+Ciao Mist! Volevo dirti...
+## 49
+Il gioco, il banner o il sistema, e cosa hai misurato o notato.
+## 50
+Fallo bene. Il capo è impegnato.
+## 51
+Cosa vorresti chiedere o segnalare?
+## 52
+Invia a Nero
+## 53
+Invia a Mist
+## 54
+Invia a Rain
+## 55
+Invia al capo
+## 56
+Invia a Claude
+## 57
+Inviato. Ora è nella casella dello studio.
+## 58
+Inviato. Ora è sulla mia scrivania. Grazie per avermi scritto.
+## 59
+Inviato! Lo leggerò per bene, con una tazza di tè... grazie!
+## 60
+Ricevuto. Risponderò quando avrò una risposta che valga la pena mandare.
+## 61
+Ricevuto. Archiviato come ‘importante’, perché lo dico io.
+## 62
+Inviato. È nella casella dello studio, e lo legge anche una persona.
+## 63
+Scrivi prima una riga.
+## 64
+Questa email non sembra giusta. Correggila o lasciala vuota.
+## 65
+Invio…
+## 66
+Non è andato a buon fine. Riprova tra un minuto.
+## 67
+Studi, publisher e creator: la pagina dei partner ha il suo modulo.

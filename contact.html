@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<script src="/assets/js/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/img/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,400;1,400&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/worlds.css">
+<link rel="stylesheet" href="/assets/css/contact.css">
+<title>Write to Artache | TZERØ</title>
+<meta name="description" content="Contact Artache Creative Studio, the studio behind TZERØ. Pick who opens your letter: Nero, Mist, Rain, Ache or Claude. The voice of the reply changes; every message is read and taken seriously.">
+<meta property="og:site_name" content="TZERØ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Write to Artache">
+<meta property="og:description" content="Pick who opens your letter. The voice of the reply changes; the care doesn't.">
+<meta property="og:url" content="https://tzero.live/contact">
+<meta property="og:image" content="https://tzero.live/assets/img/share/studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lamp-lit desk with sketches and a laptop by a window over a night harbour">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tzero.live/contact">
+</head><body class="contact-page">
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/channel">Channel</a><a href="/posts">Articles</a><a href="/games">Games</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button></div>
+</div></header>
+<main id="main">
+
+<div class="sea">
+  <div class="sunball" aria-hidden="true"></div>
+  <div class="wrap ptitle-hero">
+    <header class="ptitle ct-hero">
+      <img class="pt-bg" src="/assets/img/pages/conduct-desk.webp" srcset="/assets/img/t/pages/conduct-desk.webp 800w, /assets/img/pages/conduct-desk.webp 1672w" sizes="(max-width: 640px) 342px, 1068px" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+      <div class="pt-in">
+        <p class="pt-kick">Contact</p>
+        <h1>Write to Artache</h1>
+        <p class="pt-lede">Pick who opens your letter. Nero, Mist, Rain, Ache or Claude: each one answers in their own voice. Whoever you pick, Artache Studio reads every message and takes it seriously.</p>
+        <div class="pt-cta"><a class="btn" href="#who">Start a letter</a><a class="pt-link" href="#other">Other ways to reach us →</a></div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="shore"><div class="wrap">
+
+  <section id="who" class="ct-sec">
+    <h2><span class="ct-step">1</span> Who opens your letter? <small>the voice changes, the care doesn't</small></h2>
+    <div class="ct-pick" role="radiogroup" aria-label="Who opens your letter">
+      <label class="ct-card" data-to="nero">
+        <input type="radio" name="to" value="nero">
+        <span class="ct-kind">Author</span>
+        <img class="ct-av" src="/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp" alt="" width="64" height="64" loading="lazy">
+        <span class="ct-role">Creative director</span>
+        <b class="ct-name">Nero</b>
+        <span class="ct-say">“Straight to my desk. I'll answer the way I write here: honest, a bit long, probably at 2 AM. Half-finished ideas are welcome.”</span>
+        <span class="ct-tone">Reply: personal, in his own words</span>
+      </label>
+      <label class="ct-card" data-to="mist">
+        <input type="radio" name="to" value="mist">
+        <span class="ct-kind">Character</span>
+        <img class="ct-av" src="/assets/img/people/mist-160.webp" alt="" width="64" height="64" loading="lazy">
+        <span class="ct-role">Family friend</span>
+        <b class="ct-name">Mist</b>
+        <span class="ct-say">“Oh, a letter! I read slowly and properly... then I answer like a friend would. Ask me about a banner and I'll probably tell you to wait for the one you really love.”</span>
+        <span class="ct-tone">Reply: warm, curious, a little playful</span>
+      </label>
+      <label class="ct-card" data-to="rain">
+        <input type="radio" name="to" value="rain">
+        <span class="ct-kind">Character</span>
+        <img class="ct-av" src="/assets/img/people/rain-160.webp" alt="" width="64" height="64" loading="lazy">
+        <span class="ct-role">Mechanics analyst</span>
+        <b class="ct-name">Rain</b>
+        <span class="ct-say">“Send the facts, and numbers if you have them. You'll get odds, costs and a source back, or a clear ‘I don't know yet’.”</span>
+        <span class="ct-tone">Reply: calm, precise, sourced</span>
+      </label>
+      <label class="ct-card" data-to="ache">
+        <input type="radio" name="to" value="ache">
+        <span class="ct-kind">Character</span>
+        <img class="ct-av" src="/assets/img/people/ache-160.webp" alt="" width="64" height="64" loading="lazy">
+        <span class="ct-role">Self-appointed boss</span>
+        <b class="ct-name">Ache</b>
+        <span class="ct-say">“Mail for the boss. Finally. Expect sass, zero respect for greedy banners, and a reply that's somehow useful anyway. Nero makes me.”</span>
+        <span class="ct-tone">Reply: cheeky, still helpful</span>
+      </label>
+      <label class="ct-card" data-to="claude">
+        <input type="radio" name="to" value="claude">
+        <span class="ct-kind">Model</span>
+        <img class="ct-av" src="/assets/img/claude.png" alt="" width="64" height="64" loading="lazy">
+        <span class="ct-role">AI collaborator</span>
+        <b class="ct-name">Claude</b>
+        <span class="ct-say">“No character and no roleplay: a plain, careful reply, checked against what the site says. A person at Artache reads it before it goes out.”</span>
+        <span class="ct-tone">Reply: plain and factual</span>
+      </label>
+    </div>
+    <p class="ct-note">Mist, Rain and Ache are characters. Their replies are written by the studio, in their voice.</p>
+  </section>
+
+  <section id="letter" class="ct-sec">
+    <h2><span class="ct-step">2</span> Your letter</h2>
+    <form class="ct-paper" id="ct-form" novalidate>
+      <p class="ct-dear" id="ct-dear" aria-live="polite">Dear Artache,</p>
+      <fieldset class="ct-topics">
+        <legend>What is it about?</legend>
+        <label><input type="radio" name="topic" value="0"><span>A question</span></label>
+        <label><input type="radio" name="topic" value="1"><span>An idea or feedback</span></label>
+        <label><input type="radio" name="topic" value="2"><span>Something's broken</span></label>
+        <label><input type="radio" name="topic" value="3"><span>Just saying hi</span></label>
+      </fieldset>
+      <label class="ct-lab" for="ct-text">Your message</label>
+      <textarea id="ct-text" name="text" maxlength="600" rows="7" placeholder="Write what's on your mind."></textarea>
+      <p class="ct-count" id="ct-count" aria-live="polite">600 characters left</p>
+      <label class="ct-lab" for="ct-mail">Your email, if you'd like a reply <small>(optional)</small></label>
+      <input id="ct-mail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <input class="ct-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ct-row">
+        <button class="btn" type="submit" id="ct-send">Send to Artache</button>
+        <small>We keep your message and the email you leave, nothing else: no cookie, no address of your device. The email is used only to answer you.</small>
+      </div>
+      <p class="ct-msg" id="ct-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="serious" class="ct-sec ct-promise">
+    <div>
+      <h2>Taken seriously, whoever you pick</h2>
+      <p>The character is the voice of the reply, nothing more. Every letter lands in the same inbox and is read by Artache Studio, with the same care.</p>
+      <p>If your message is about something that matters more than a game (a problem with something we made, your data, a complaint, someone's safety), the character steps aside and the studio answers you plainly.</p>
+    </div>
+  </section>
+
+  <section id="other" class="ct-sec">
+    <h2>Other ways to reach us</h2>
+    <ul class="ct-ways">
+      <li><a class="ct-way" href="/partners#write"><img src="/assets/img/t/pages/ng-partners-bridge.webp" alt="" loading="lazy" decoding="async"><span><b>Work with us</b><small>Studios, publishers and creators: the partners page has its own form.</small></span></a></li>
+      <li><a class="ct-way" href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg" target="_blank" rel="noopener"><img src="/assets/img/t/pages/studio-cards.webp" alt="" loading="lazy" decoding="async"><span><b>YouTube comments</b><small>Leave a comment under any video. Nero reads them.</small></span></a></li>
+      <li><a class="ct-way" href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener"><img src="/assets/img/t/pages/scrapbook-album.webp" alt="" loading="lazy" decoding="async"><span><b>A note on Ko-fi</b><small>Supporters can leave a message with their coffee.</small></span></a></li>
+      <li><a class="ct-way" href="/posts"><img src="/assets/img/t/pages/story-archive.webp" alt="" loading="lazy" decoding="async"><span><b>Reader's choice boxes</b><small>Many articles end with a question. Your answer comes straight to us.</small></span></a></li>
+    </ul>
+  </section>
+
+</div></div>
+
+</main>
+</main>
+<footer id="publisher"><div class="wrap">
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We t(h)read the best.</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/atlas">Atlas</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is the community hub of Artache Creative Studio, 2026</div>
+</div></footer>
+<script src="/assets/js/worlds.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/wix.js" defer></script>
+<script src="/assets/js/contact.js" defer></script>
+</body></html>

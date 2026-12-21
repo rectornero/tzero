@@ -221,7 +221,7 @@
       }
       for (const l of list) {
         const li = el('li'), t = el('div');
-        t.append(el('b', '', (l.label ? '“' + l.label + '”' : 'No choice') + ' · /post/' + l.post));
+        t.append(el('b', '', (l.label ? '“' + l.label + '”' : 'No choice') + ' · ' + (l.post === 'contact' || l.post === 'partners' ? '/' + l.post : '/post/' + l.post)));
         if (l.text) t.append(el('p', 'sd-letter', l.text));
         t.append(el('small', '', (l.question || l.box)));
         li.append(t, el('time', '', when(l.at)), button('Delete', async () => {
