@@ -861,6 +861,11 @@
   function drawRoom(G, r, ng, post, N) {
     document.title = pageTitle(r.name);
     window.WIX && WIX.seo('/games/' + r.key, [r.take || r.blurb, (r.name + ' on TZERØ: ' + (r.count ? r.count + ' article' + (r.count > 1 ? 's' : '') : 'its room') + (r.maker ? ', a game by ' + r.maker : '') + '. Reviews, guides, patch history and the Compass reading.')].filter(Boolean).join(' '));
+    // In Italian, the description in Italian too: the room's take from the dictionary (when it has one) and the same line
+    if (window.WIX && window.TZI18N && TZI18N.lang === 'it' && TZI18N.ready) TZI18N.ready.then(() => {
+      const take = r.take || r.blurb, it = take && TZI18N.t ? TZI18N.t(take) : '';
+      WIX.seo('/games/' + r.key, [it !== take && it, r.name + ' su TZERØ: ' + (r.count ? r.count + (r.count > 1 ? ' articoli' : ' articolo') : 'la sua stanza') + (r.maker ? ', un gioco di ' + r.maker : '') + '. Recensioni, guide, storia delle patch e la lettura Compass.'].filter(Boolean).join(' '));
+    });
     const gmTop = document.querySelector('.gm-intro'); if (gmTop) gmTop.hidden = true;
     // Videos first, then only the articles that are not a video's written twin (Nero, 17 Dec 2026): an article whose
     // picture is its YouTube thumbnail joins the video list and leaves the article lists

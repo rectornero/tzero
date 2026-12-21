@@ -119,6 +119,9 @@
     obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     const te = document.querySelector('title');
     if (te) new MutationObserver((r, o) => { title(); o.takeRecords() }).observe(te, { childList: true, characterData: true, subtree: true });
+    // A page script that sets its own description later (game rooms, /games, /people: WIX.seo) gets the Italian again
+    const md = document.querySelector('meta[name=description]');
+    if (md) new MutationObserver((r, o) => { title(); o.takeRecords() }).observe(md, { attributes: true, attributeFilter: ['content'] });
   }
 
   const dict = fetch('/assets/i18n/it.json?v=' + V).then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -132,5 +135,6 @@
     RE = ((d && d.re) || []).map(([a, b]) => { try { return [new RegExp(a), b] } catch (e) { return null } }).filter(Boolean);
     window.TZI18N.t = k => lookup(norm(k), true) ?? k;
     run();
-  }).catch(() => root.classList.remove('tz-it-wait'));
+    if (window.TZI18N.done) TZI18N.done();
+  }).catch(() => { root.classList.remove('tz-it-wait'); if (window.TZI18N && TZI18N.done) TZI18N.done() });
 })();

@@ -24,6 +24,9 @@ for (const p of ['/post/' + encodeURIComponent(one) + '.html', '/post/' + encode
   ok([200, 301, 308].includes(r.status), `${p} ${r.status}`);
 }
 { const r = await get('/some-old-wix-page'), t = await r.text(); ok(r.status === 404 && t.includes("This page isn't here"), '/some-old-wix-page shows the not-here page') }
+// Italian for search engines (build.mjs): pages and the sitemap name each page's ?lang=it version
+{ const r = await get('/sitemap.xml'), t = await r.text(); ok(r.ok && t.includes('xmlns:xhtml') && t.includes('<loc>https://tzero.live/studio?lang=it</loc>'), '/sitemap.xml lists the Italian addresses') }
+{ const r = await get('/studio'), t = await r.text(); ok(t.includes('<link rel="alternate" hreflang="it" href="https://tzero.live/studio?lang=it">'), '/studio names its Italian version (hreflang)') }
 { const r = await get('/embed'); ok((r.headers.get('content-security-policy') || '').includes("connect-src 'none'"), '/embed has the no-network policy') }
 { const r = await get('/admin/site'); ok((r.headers.get('x-robots-tag') || '').includes('noindex') && r.headers.get('cache-control') === 'no-store', '/admin/site headers') }
 let same = 0, diff = [];
