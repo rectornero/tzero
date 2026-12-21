@@ -66,9 +66,10 @@ window.WIX = (() => {
     return CATEGORIES['6fecd53b-e26c-46ca-a508-d8b36cda3c3b'];
   }
 
+  // The cover's alt text: media.altText (editor, AI desk, tools/alt-text), else the Wix image's own, else the title
   function cover(post) {
     const img = post.media && post.media.wixMedia && post.media.wixMedia.image;
-    return img ? { url: mediaUrl(img.url || img.id), width: img.width, height: img.height, alt: post.title } : null;
+    return img ? { url: mediaUrl(img.url || img.id), width: img.width, height: img.height, alt: post.media.altText || img.altText || post.title } : null;
   }
 
   function lineKey(post) { return LINE_KEYS[post.slug] || 'post-' + category(post).key }
