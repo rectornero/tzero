@@ -7,8 +7,11 @@ tzero.live runs on Cloudflare Pages (free plan). Every push to `main` deploys th
 Netlify skips every build (`ignore = "exit 0"`). The functions in `netlify/functions/` still hold all server code; on
 Cloudflare they run through `functions/` + `cloudflare/app.mjs`, and "Netlify Blobs" means one D1 table
 (`cloudflare/blobs-d1.mjs`). Keep `_redirects` and the `[[headers]]` in `netlify.toml` as the source of rules:
-`cloudflare/build.mjs` converts them (at most 100 dynamic rules; the build stops past that) and adds `?v=<hash>` to every
-local CSS/JS address in the pages and in scripts that load other scripts. It also pairs every page that has an Italian version with it for
+`cloudflare/build.mjs` converts them (at most 100 dynamic rules; the build stops past that) and points every local CSS/JS
+address in the pages and in scripts that load other scripts at a copy `/v/<hash>/assets/...` kept a year (since 21 Dec
+2026; an old hash goes to the plain file; dynamically added scripts should use a plain quoted `/assets/js/x.js` so the
+build can version them). Pictures are cached a day: give a REPLACED picture a new file name, or visitors see the old one
+up to a day. It also pairs every page that has an Italian version with it for
 search engines (21 Dec 2026): hreflang en / it (`?lang=it`) / x-default next to the canonical, the same pairs in the
 deployed sitemap plus the Italian addresses (articles only when `post-data/it/<slug>.json` exists); `lang.js` keeps
 them in step with canonicals that scripts set, and in Italian points the canonical at `?lang=it`. Free limits: 100,000 function runs and

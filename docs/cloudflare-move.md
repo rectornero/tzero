@@ -29,11 +29,17 @@ Differences from Netlify, on purpose:
   60 s), a heart writes its new counts into the cache, and signed-in requests always skip it. A cache miss reads
   about 4 rows from D1. Free plan: 100,000 function runs and 5 million rows read a day. On `*.pages.dev` the cache may
   do nothing (`X-TZ-Edge: miss` every time); on tzero.live the second read shows `hit`.
-- `build.mjs` also adds `?v=<hash>` to every local `/assets/css/*.css` and `/assets/js/*.js` address in the pages and
-  in scripts that load others (scene.js, post.js, save.js, newsletter.js, embed-host.js), so a release is fetched at
-  once. Headers stay `max-age=0, must-revalidate` (`_headers` can't tell versioned requests apart).
+- `build.mjs` also points every local `/assets/css/*.css` and `/assets/js/*.js` address in the pages and in scripts
+  that load others (scene.js, post.js, save.js, newsletter.js, embed-host.js, lang.js) at a copy
+  `/v/<first 10 hex of SHA-256>/assets/...` (since 21 Dec 2026; was `?v=<hash>` from 7 Dec), so a release is fetched at
+  once and returning visitors don't re-check ~15 files per page. `/v/*` is `public, max-age=31536000, immutable`; the
+  plain files stay `max-age=0, must-revalidate` (the zone's Browser Cache TTL makes that 4 h on tzero.live). Each copy
+  has a self-rewrite rule at the top of `_redirects` (Cloudflare applies rules before files) and one rule at the END
+  sends any other `/v/:hash/assets/:dir/:file` (old hash) to the plain file with a 302. Placed first, that rule made
+  `wrangler pages dev` answer 404 for `/admin/site`. Pictures (`/assets/img/*`) stay a day + a week stale-while-revalidate:
+  give a replaced picture a new file name.
 - `/post/<slug>.html` and `/post/<slug>/` answer 301 to `/post/<slug>` (`_redirects`). Cloudflare allows 100 dynamic
-  rules (splats, placeholders) and 2,000 static ones; `build.mjs` stops the deploy past either (11 dynamic now).
+  rules (splats, placeholders) and 2,000 static ones; `build.mjs` stops the deploy past either (12 dynamic on 21 Dec 2026).
 - Pictures upload up to 1.9 MB (D1 rows hold 2 MB; Netlify allowed 2.0 MB).
 - GitHub sign-in to `/admin` works only on `tzero.live` (the GitHub app's callback address), so on `*.pages.dev`
   test the site, the AI desk and the public pages; test sign-in after the domain switch.

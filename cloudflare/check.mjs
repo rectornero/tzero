@@ -42,7 +42,16 @@ ok(same === posts.length, `frozen articles identical: ${same} of ${posts.length}
 { // kept in the edge cache 60 s, never in the browser (a *.pages.dev address may not cache: a miss twice is only a note)
   const a = await get('/api/site/studio'), b = await get('/api/site/studio');
   ok(a.ok && b.ok && b.headers.get('cache-control') === 'public, max-age=0, must-revalidate', `/api/site/studio edge cache: ${a.headers.get('x-tz-edge')} then ${b.headers.get('x-tz-edge')}`) }
-{ const t = await (await get('/')).text(), m = t.match(/\/assets\/css\/site\.css\?v=([0-9a-f]{10})/); ok(Boolean(m), 'scripts and styles carry a version: ' + (m ? m[0] : 'none')) }
+{ // scripts and styles are named by their versioned copy (/v/<hash>/assets/...), kept a year; an old hash goes to the plain file
+  const t = await (await get('/')).text(), m = t.match(/\/v\/[0-9a-f]{10}\/assets\/css\/site\.css/);
+  ok(Boolean(m), 'scripts and styles carry a version: ' + (m ? m[0] : 'none'));
+  if (m) { const r = await get(m[0]); ok(r.status === 200 && /immutable/.test(r.headers.get('cache-control') || '') && /css/.test(r.headers.get('content-type') || ''), `${m[0]} ${r.status} ${r.headers.get('cache-control')}`) }
+  // scene.js (on every page) loads site.js: both by their copies
+  const j = t.match(/\/v\/[0-9a-f]{10}\/assets\/js\/scene\.js/), sc = j ? await get(j[0]) : null, st = sc ? await sc.text() : '';
+  const k = st.match(/\/v\/[0-9a-f]{10}\/assets\/js\/site\.js/), si = k ? await get(k[0]) : null;
+  ok(Boolean(sc && sc.status === 200 && si && si.status === 200 && /javascript/.test(si.headers.get('content-type') || '')), `scene.js -> site.js copies: ${j ? j[0] : 'none'} ${sc && sc.status}, ${k ? k[0] : 'none'} ${si && si.status}`)
+  const old = await get('/v/0000000000/assets/css/site.css'); ok([301, 302, 307, 308].includes(old.status) && (old.headers.get('location') || '').endsWith('/assets/css/site.css'), `old version -> ${old.status} ${old.headers.get('location')}`)
+  const plain = await get('/assets/css/site.css'); ok(plain.status === 200 && !/immutable/.test(plain.headers.get('cache-control') || ''), `plain /assets/css/site.css ${plain.status} ${plain.headers.get('cache-control')}`) }
 { const r = await get('/api/votes'), j = await r.json().catch(() => null); ok(r.ok && j && j.counts, `/api/votes ${r.status}; hearts total: ${j && j.counts ? Object.values(j.counts).reduce((a, b) => a + b, 0) : '?'}`) }
 { const r = await get('/api/content'), j = await r.json().catch(() => null); ok(r.ok, `/api/content ${r.status}; published articles: ${j && Array.isArray(j.posts) ? j.posts.length : JSON.stringify(j).slice(0, 80)}`) }
 { const r = await get('/api/auth/login'); ok(r.status === 302 && (r.headers.get('location') || '').includes('client_id=Iv23liAKITdgwIHpJ1L8'), `/api/auth/login ${r.status}`) }

@@ -8,9 +8,14 @@
 //  - 404.html: a plain "not here" page (the Netlify catch-all sent unknown addresses to journal.tzero.live,
 //    which is being shut down).
 //  - Versioned scripts and styles: every local /assets/css/*.css and /assets/js/*.js that a page (or a script that
-//    loads another one, like scene.js) names gets ?v=<first 10 hex of its content's SHA-256>, so a release is
-//    fetched at a new address at once instead of after the browser's cached copy runs out. The headers stay as
-//    they are (Cloudflare's _headers can't tell a versioned request from a plain one).
+//    loads another one, like scene.js) names is copied to /v/<first 10 hex of its content's SHA-256>/assets/... and
+//    the page names that copy, so a release is fetched at a new address at once. The copies never change, so
+//    /v/* is cached for a year ("immutable", netlify.toml); the plain files stay (same text) for anything that asks
+//    for them by their old name. An address with an old hash (a page left open across a release) goes to the
+//    plain file: each copy gets a rule that rewrites it to itself, then one rule sends any other /v/ address
+//    to /assets/... (Cloudflare applies rules before files, so without the self-rules the copies would be
+//    redirected too). Placeholders stay whole segments: '/post/:slug.html' once made Cloudflare drop every later
+//    rule (7 Dec 2026).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -48,13 +53,9 @@ for (const line of read('_redirects').split('\n')) {
   }
   out.push(`${from} ${to} ${code}`);
 }
-write('_redirects', out.join('\n') + '\n');
-// Cloudflare Pages takes at most 2,000 static and 100 dynamic (splat or :placeholder) rules; past that it drops the rest
-const rules = out.map(l => l.trim()).filter(l => l && !l.startsWith('#')), dynamic = rules.filter(l => /[*:]/.test(l.split(/\s+/)[0])).length;
-if (dynamic > 100 || rules.length - dynamic > 2000) { console.error(`Too many rules for Cloudflare: ${dynamic} dynamic (max 100), ${rules.length - dynamic} static (max 2000)`); process.exit(1) }
 
 // ---- Versioned scripts and styles ----
-const SKIP = new Set(['node_modules', '.git', '.github', 'tools', 'docs', 'cloudflare', 'netlify', 'functions']);
+const SKIP = new Set(['node_modules', '.git', '.github', 'tools', 'docs', 'cloudflare', 'netlify', 'functions', 'v']);
 function files(dir, ext, list = []) {
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const rel = dir ? dir + '/' + e.name : e.name;
@@ -63,8 +64,9 @@ function files(dir, ext, list = []) {
   }
   return list;
 }
-// A reference to one of our scripts or styles inside quotes, with or without an older ?v= (so running twice is safe)
-const REF = /(["'`])(\/assets\/(?:js\/[\w.-]+\.js|css\/[\w.-]+\.css))(?:\?v=[0-9a-f]+)?(?=\1)/g;
+// A reference to one of our scripts or styles inside quotes, plain, as /v/<hash>/... or with the older ?v=<hash>
+// (so running twice is safe: deploy.sh's copy mode builds twice)
+const REF = /(["'`])(?:\/v\/[0-9a-f]{10})?(\/assets\/(?:js\/[\w.-]+\.js|css\/[\w.-]+\.css))(?:\?v=[0-9a-f]+)?(?=\1)/g;
 const version = {}, busy = new Set();
 // A script's own version covers the versions of the scripts it loads, so a change anywhere reaches the page
 function versionOf(url) {
@@ -81,13 +83,33 @@ function versionOf(url) {
   return (version[url] = crypto.createHash('sha256').update(text).digest('hex').slice(0, 10));
 }
 function stamp(text) {
-  return text.replace(REF, (m, q, url) => { const v = versionOf(url); return v ? q + url + '?v=' + v : m });
+  return text.replace(REF, (m, q, url) => { const v = versionOf(url); return v ? q + '/v/' + v + url : q + url });
 }
 let stamped = 0;
 for (const f of files('', '.html')) {
   const t = read(f), n = t.replace(/(<(?:link|script)\b[^>]*?\s(?:href|src)=)("[^"]*")/gi, (m, head, val) => head + stamp(val));
   if (n !== t) { write(f, n); stamped++ }
 }
+// The copies, written after every file is stamped (a script's text is final once its version is known)
+fs.rmSync(path.join(ROOT, 'v'), { recursive: true, force: true });
+const own = [];
+for (const [url, v] of Object.entries(version).sort()) {
+  if (!v) continue;
+  const to = path.join(ROOT, 'v', v, url.slice(1));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, url.slice(1)), to);
+  own.push(`/v/${v}${url} /v/${v}${url} 200`);
+}
+// The self-rules go first; the catch-all for old hashes goes LAST: placed first, it made `wrangler pages dev` answer
+// 404 for /admin/site (the rewrites after it stopped working). The 302 also gets the year-long header of /v/*: harmless,
+// an old hash only ever needs the current plain file (which revalidates).
+out.unshift('# Versioned scripts and styles (cloudflare/build.mjs): each copy is served as itself', ...own);
+out.push('# Any other /v/ address (an old hash, from a page left open across a release) goes to the current plain file', '/v/:hash/assets/:dir/:file /assets/:dir/:file 302');
+
+write('_redirects', out.join('\n') + '\n');
+// Cloudflare Pages takes at most 2,000 static and 100 dynamic (splat or :placeholder) rules; past that it drops the rest
+const rules = out.map(l => l.trim()).filter(l => l && !l.startsWith('#')), dynamic = rules.filter(l => /[*:]/.test(l.split(/\s+/)[0])).length;
+if (dynamic > 100 || rules.length - dynamic > 2000) { console.error(`Too many rules for Cloudflare: ${dynamic} dynamic (max 100), ${rules.length - dynamic} static (max 2000)`); process.exit(1) }
 
 // Italian for search engines (21 Dec 2026). The Italian mode is the same page at ?lang=it (lang.js), so each page
 // that has an Italian version names both, next to its canonical: hreflang en (the page), it (?lang=it) and x-default

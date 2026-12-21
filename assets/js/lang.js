@@ -85,6 +85,7 @@
   if (lang !== 'it') return;
   root.lang = 'it';
   root.classList.add('tz-it', 'tz-it-wait');
-  const s = document.createElement('script'); s.src = '/assets/js/i18n.js?v=' + V; s.async = true;
+  // the deploy step names i18n.js's versioned copy here (/v/<hash>/assets/js/i18n.js)
+  const s = document.createElement('script'); s.src = '/assets/js/i18n.js'; s.async = true;
   document.head.appendChild(s);
 })();
