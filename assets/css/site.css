@@ -321,3 +321,25 @@ html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
 .art-flipbtn[aria-pressed="true"],.ch-flipbtn[aria-pressed="true"],.gm-flipbtn[aria-pressed="true"]{background:#fff;color:#13224b}
 /* One look for every ranked six (Nero, 17 Dec 19:37): no white panel behind the Articles and Channel sixes, like Games */
 .art-six.art-six,.ch-best.ch-best{padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+
+/* ---------- Phone polish (21 Dec 2026, thread "Polish the site for phones") ----------
+   Touch screens: the small links and buttons that were under 44 px get a finger-sized hit area. Most grow an invisible
+   ::after or padding with a matching negative margin, so nothing on the page moves or looks different. */
+@media (pointer:coarse){
+  html body a.brand{padding-block:10px;margin-block:-10px}
+  html body>header .main-nav a{min-width:44px}
+  html body .crumbs a{display:inline-block;padding:15px 3px;margin:-15px -3px}
+  html body :is(.post-meta a.tag,.gm-jump a,.gm-yt-btn,.gm-sub-sm,.share-btn,.shelf-tabs a){position:relative}
+  html body .gm-play::after,html body .post-meta a.tag::after,html body .gm-jump a::after,html body .gm-yt-btn::after,
+  html body .gm-sub-sm::after,html body .share-btn::after,html body .shelf-tabs a::after{content:"";position:absolute;inset:-6px -2px}
+  html body .gm-play::after{inset:-10px -6px}
+  html body .post-meta a.tag::after{inset:-9px -4px}
+  html body :is(.gm-genre-link,.gm-strip-foot a,.save-jump,.cta2,.band-h a,.pt-link,.gm-art figcaption a){display:inline-block;padding-block:13px;margin-block:-13px}
+  html body footer#publisher strong a{padding-block:12px;margin-block:-2px}
+  html body .dk-btn{width:44px;height:44px}
+  html body .h-link{width:44px;height:44px;margin:-4px -4px -6px}
+  /* the "Also in the journal" and shelf lists on game rooms: one finger-sized row per article */
+  html body :is(.gm-rel,.gm-shelf) ul{gap:0}
+  html body :is(.gm-rel,.gm-shelf) li{align-items:center}
+  html body :is(.gm-rel,.gm-shelf) li a{display:block;padding-block:11px}
+}
