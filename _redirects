@@ -48,6 +48,9 @@
 /conduct                 /atlas         301
 /next-gen                /next-gen.html 200
 /compass                 /compass.html  200
+# Artache tools that are not games (Nero, 19 Dec 2026)
+/tools                   /tools.html    200
+/tools/launcher          /tools-launcher.html 200
 /nextgen                 /next-gen      301
 /next-gen-gacha          /next-gen      301
 /partners                /partners.html 200

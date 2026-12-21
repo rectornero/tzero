@@ -26,6 +26,12 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
+  for = "/feeds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=1800"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
   for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

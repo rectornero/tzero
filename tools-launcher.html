@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<script src="/assets/js/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/img/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,400;1,400&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/worlds.css">
+<link rel="stylesheet" href="/assets/css/compact.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<title>TZERØ Launcher: a game launcher for your time and money | TZERØ</title>
+<meta name="description" content="A free game launcher for Windows by Artache: your library, a budget with waits before bigger buys, a quiet play journal and a gentle play timer. Runs only on your PC.">
+<link rel="canonical" href="https://tzero.live/tools/launcher">
+<meta property="og:site_name" content="TZERØ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tzero.live/tools/launcher">
+<meta property="og:title" content="TZERØ Launcher: a game launcher for your time and money | TZERØ">
+<meta property="og:description" content="A free game launcher for Windows by Artache: your library, a budget with waits before bigger buys, a quiet play journal and a gentle play timer. Runs only on your PC.">
+<meta property="og:image" content="https://tzero.live/assets/img/tools/launcher/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The TZERØ Launcher box: Your games. Your time. Your wallet.">
+<meta name="twitter:card" content="summary_large_image">
+</head><body class="reading tools-page">
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/channel">Channel</a><a href="/posts">Articles</a><a href="/games">Games</a><a href="/studio">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button></div>
+</div></header>
+<main id="main" class="tl">
+<div class="wrap">
+  <p class="kick"><a href="/tools">Tools</a> · TZERØ Launcher</p>
+  <section class="tl-hero">
+    <img class="box" src="/assets/img/tools/launcher/box.webp" srcset="/assets/img/tools/launcher/box-560.webp 560w, /assets/img/tools/launcher/box.webp 1122w" sizes="(max-width: 900px) 340px, 420px" width="1122" height="1402" alt="The TZERØ Launcher box: the title over fanned-out glowing cards in coral and pink, with the line Your games. Your time. Your wallet.">
+    <div>
+      <p class="kick">A tool by Artache · Windows · first version</p>
+      <h1>TZERØ Launcher</h1>
+      <p class="lede">A game launcher for people who love collecting games, gacha included, and want to keep their time and money their own.</p>
+      <p>All your games in one window, a budget that makes you wait a little before bigger buys, a quiet journal of how each session felt, and a play timer that reminds you without ever closing your game.</p>
+      <div class="tl-row">
+        <a class="tl-btn" href="/downloads/tzero-launcher-0.1.zip" download>Download for Windows <small>(zip, 6 MB)</small></a>
+        <a class="tl-btn ghost" href="#start">Quick start</a>
+        <a class="tl-btn ghost" href="#manual">Manual</a>
+      </div>
+      <ul class="tl-facts">
+        <li>Free</li><li>Runs only on your PC</li><li>Nothing about you is sent anywhere</li><li>Version 0.1</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tl-sec" id="look" aria-labelledby="h-look">
+    <h2 id="h-look">A look inside</h2>
+    <p class="sub">Real screenshots of version 0.1, with the example games it comes with: every game we cover on TZERØ.</p>
+    <div class="tl-board">
+      <figure class="tl-card wide"><a class="zoom" href="/assets/img/tools/launcher/spotlight-zzz.webp"><img src="/assets/img/tools/launcher/spotlight-zzz-800.webp" srcset="/assets/img/tools/launcher/spotlight-zzz-800.webp 800w, /assets/img/tools/launcher/spotlight-zzz.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" width="1600" height="956" loading="lazy" alt="Spotlight view: Zenless Zone Zero's key art fills the window, with a big Play button, a timer, notes, and TZERØ's articles about the game on the right."></a>
+        <figcaption><b>Spotlight</b>The game you pick fills the window. Play, set a timer, keep notes, and read what TZERØ wrote about it.</figcaption></figure>
+      <figure class="tl-card narrow"><a class="zoom" href="/assets/img/tools/launcher/checkin.webp"><img src="/assets/img/tools/launcher/checkin-800.webp" width="920" height="1520" loading="lazy" alt="The small check-in window: How was Zenless Zone Zero? Five faces, a note, where I left off, an idea for an article, and gems now."></a>
+        <figcaption><b>After you play</b>A small window asks how it was. Skip is always fine.</figcaption></figure>
+      <figure class="tl-card"><a class="zoom" href="/assets/img/tools/launcher/library-studio.webp"><img src="/assets/img/tools/launcher/library-studio-800.webp" srcset="/assets/img/tools/launcher/library-studio-800.webp 800w, /assets/img/tools/launcher/library-studio.webp 1600w" sizes="(max-width: 900px) 100vw, 560px" width="1600" height="956" loading="lazy" alt="Library view grouped by studio: Artache, HoYoverse and Bushiroad, each with its games as picture cards."></a>
+        <figcaption><b>Library by studio, genre or launcher</b>Your shelf, sorted the way you think about it.</figcaption></figure>
+      <figure class="tl-card"><a class="zoom" href="/assets/img/tools/launcher/wallet-games.webp"><img src="/assets/img/tools/launcher/wallet-games-800.webp" srcset="/assets/img/tools/launcher/wallet-games-800.webp 800w, /assets/img/tools/launcher/wallet-games.webp 1600w" sizes="(max-width: 900px) 100vw, 560px" width="1600" height="1000" loading="lazy" alt="The Wallet: two funds, Games you own and New things, and a list of games with a budget switch and the euros left for each."></a>
+        <figcaption><b>Wallet</b>A monthly budget in euros, per game, with a switch for each one.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tl-sec" id="start" aria-labelledby="h-start">
+    <h2 id="h-start">Quick start</h2>
+    <p class="sub">Five minutes, once. You need Windows 10 or 11 and Python, which is free.</p>
+    <ol class="tl-steps">
+      <li><b>Get Python</b>Install Python 3.11 or newer from <a href="https://www.python.org/downloads/windows/" rel="noopener">python.org</a>. In the installer, tick <code>Add python.exe to PATH</code>.</li>
+      <li><b>Download and unzip</b><a href="/downloads/tzero-launcher-0.1.zip" download>Download the zip</a>, right-click it, choose <code>Extract All</code>, and put the folder wherever you like, for example on your Desktop.</li>
+      <li><b>Open it</b>Double-click <code>TZERØ Launcher.pyw</code> inside the folder. The launcher opens in its own window.</li>
+      <li><b>Make it yours</b>Drag your games' shortcuts onto the window. Remove the examples you don't play: right-click, then <code>Remove</code>.</li>
+    </ol>
+  </section>
+
+  <section class="tl-sec" id="manual" aria-labelledby="h-manual">
+    <h2 id="h-manual">Manual</h2>
+    <ul class="tl-toc">
+      <li><a href="#m-library">Your library</a></li><li><a href="#m-add">Adding games</a></li><li><a href="#m-timer">Play timer</a></li>
+      <li><a href="#m-wallet">Wallet</a></li><li><a href="#m-buy">Buying something</a></li><li><a href="#m-journal">Journal and check-in</a></li>
+      <li><a href="#m-creators">Articles and your creators</a></li><li><a href="#m-more">Guests and screenshots</a></li><li><a href="#m-privacy">What it keeps</a></li><li><a href="#m-faq">Questions</a></li>
+    </ul>
+
+    <article class="tl-ch" id="m-library">
+      <div class="pic"><img src="/assets/img/tools/launcher/library-800.webp" srcset="/assets/img/tools/launcher/library-800.webp 800w, /assets/img/tools/launcher/library.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Library view grouped by genre: open-world and action RPGs, then story games and visual novels."></div>
+      <div>
+        <h3>Your library</h3>
+        <p>Three views, switched at the top of the window:</p>
+        <ul>
+          <li><b>Spotlight</b>: one game at a time, big. Browse with the arrow keys or the strip at the bottom.</li>
+          <li><b>Library</b>: picture cards grouped by <b>Genre</b>, <b>Studio</b>, <b>Launcher</b> or <b>Tag</b>.</li>
+          <li><b>Play Log</b>: the same games as a table, with when you last played each one.</li>
+        </ul>
+        <p><b>Favourites</b> and <b>Recent</b> are filters beside <b>Library</b>. Search with <code>/</code>, or type <code>#tag</code> to filter by tag.</p>
+        <p class="tip">Keys: ← → browse · Enter plays · / search · Esc closes.</p>
+      </div>
+    </article>
+
+    <article class="tl-ch flip" id="m-add">
+      <div class="pic"><img src="/assets/img/tools/launcher/playlog-800.webp" srcset="/assets/img/tools/launcher/playlog-800.webp 800w, /assets/img/tools/launcher/playlog.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Play Log view: a table of games with their picture, launcher, last played date and a Play button."></div>
+      <div>
+        <h3>Adding games and pictures</h3>
+        <ul>
+          <li><b>Add a game</b>: drag its shortcut (a <code>.lnk</code> from your Desktop or Start menu, or a Steam <code>.url</code>) onto the window, or copy it into the <code>Shortcuts</code> folder.</li>
+          <li><b>Change a picture</b>: click the picture icon or the picture itself, then drop an image, paste one with Ctrl+V, or paste an image link. A picture named like the game in the <code>covers</code> folder is picked up by itself.</li>
+          <li><b>Organise</b>: right-click a game to play, favourite, edit, hide or remove it. Drag cards to reorder while sorting is "My order". Tags and notes are in ✎ Edit.</li>
+          <li><b>Remove</b> moves the shortcut to <code>Shortcuts\_removed</code>. Nothing is deleted.</li>
+        </ul>
+        <p class="tip">The examples: Genshin Impact, Honkai: Star Rail, Zenless Zone Zero and Petit Planet start through HoYoPlay from its usual place (<code>C:\Program Files\HoYoPlay</code>). The other examples open the game's page on TZERØ. Swap in your own shortcut for the games you play.</p>
+      </div>
+    </article>
+
+    <article class="tl-ch" id="m-timer">
+      <div class="pic"><img src="/assets/img/tools/launcher/timer-800.webp" srcset="/assets/img/tools/launcher/timer-800.webp 800w, /assets/img/tools/launcher/timer.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Honkai: Star Rail in Spotlight, with the timer beside Play set to 1 hour."></div>
+      <div>
+        <h3>Play timer and reminders</h3>
+        <ul>
+          <li>Beside <b>Play</b>, use <b>−</b> and <b>+</b> to set a timer in 15-minute steps. No timer is the default.</li>
+          <li>It starts when you press Play. When it's up you hear a chime and a small note appears in a corner: <i>"Time to log out, if you want to"</i>, with <b>+15 min</b> or <b>OK</b>.</li>
+          <li>For longer timers, a quiet note comes 10 minutes before the end, so you can find a good spot to stop.</li>
+          <li>It never closes your game.</li>
+          <li><b>🧺 Laundry</b> is a reminder for something away from the PC. Change its name and minutes to anything you like.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-ch flip" id="m-wallet">
+      <div class="pic"><img src="/assets/img/tools/launcher/wallet-setup-800.webp" srcset="/assets/img/tools/launcher/wallet-setup-800.webp 800w, /assets/img/tools/launcher/wallet-setup.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="1000" loading="lazy" alt="Wallet setup: money per month for games you own and for new things, subscriptions at once, a yearly limit per game, hours before the gem shop opens, and the waits."></div>
+      <div>
+        <h3>Wallet: your money, your rules</h3>
+        <p>Open <b>Wallet</b> at the top. The first time, press the gear for <b>Setup</b> and set your own numbers. Every number on this page is a setting.</p>
+        <ul class="tl-rules">
+          <li><b>Two funds a month</b>"Games you own" (passes, top-ups, skins) and "New things" (new games, DLC). New-things money can roll over.</li>
+          <li><b>A budget per game</b>Switch a game on and type its euros a month, or let the switched-on games share what's left.</li>
+          <li><b>A yearly limit per game</b>Everything you spend inside one game, in one calendar year.</li>
+          <li><b>Subscriptions at once</b>How many game subscriptions and monthly passes may run together (2 to start).</li>
+          <li><b>Gem shop hours</b>Optional: the gem shop of a game opens only after this many hours of play. 0 keeps it always open.</li>
+          <li><b>My shop</b>A wish list. New games wait there a few days (3 to start) before you can buy them.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-ch" id="m-buy">
+      <div class="pic"><img src="/assets/img/tools/launcher/buy-800.webp" srcset="/assets/img/tools/launcher/buy-800.webp 800w, /assets/img/tools/launcher/buy.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="1000" loading="lazy" alt="Buy for Zenless Zone Zero: 30 euros, with the note Waits 3 days, then you decide, and boxes for a character buy and for active passes."></div>
+      <div>
+        <h3>Buying something</h3>
+        <p>Tap a game, type how much, and press <b>Start the wait</b>. Small buys (up to €5 to start) are logged at once. Bigger ones wait, then a window asks <b>Buy it</b> or <b>Drop it</b>. What you drop shows up as "saved by waiting".</p>
+        <ul>
+          <li><b>Passes, subscriptions and new things</b> wait 60 minutes.</li>
+          <li><b>Top-ups, bundles and skins</b> wait one day for every €10, at most 7 days.</li>
+          <li>A gem-shop buy needs the game's monthly pass and battle pass to be active, and a buy <b>for a character</b> has to reach a guarantee.</li>
+          <li>Bought it already? Tick <b>I already bought it</b> and it's logged as it happened. If that takes a game past its yearly limit, the game pauses for 12 months; a smaller overspend comes off next month.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-ch flip" id="m-journal">
+      <div class="pic tall"><img src="/assets/img/tools/launcher/checkin-800.webp" width="920" height="1520" loading="lazy" alt="The check-in window after a session, with five faces and optional notes."></div>
+      <div>
+        <h3>Journal and check-in</h3>
+        <p>After a real session (5 active minutes or more), a small window asks how it was: a face, a note, where you left off, an idea, and optionally how many gems you have now or a voice memo. Everything is optional.</p>
+        <ul>
+          <li>The game's <b>Journal</b> tab shows your sessions by date with faces, notes and pictures, and compares how play days and buying days felt.</li>
+          <li><b>Where I left off</b> appears quietly under the game's title next time.</li>
+          <li><b>Your year</b> (top of the window) is your year in games: the games you played most, how it felt, best moments, your pictures and what waiting saved you. It never shows hours.</li>
+          <li><b>Pulls</b> keeps your pity count and tells you how far a guarantee is.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-ch" id="m-creators">
+      <div class="pic"><img src="/assets/img/tools/launcher/creators-800.webp" srcset="/assets/img/tools/launcher/creators-800.webp 800w, /assets/img/tools/launcher/creators.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Honkai: Star Rail in Spotlight. On the right, the Articles tab shows a YouTube video from a creator, and under it the Sources box: Show TZERØ articles, the list of creators, and a box to paste a YouTube channel address."></div>
+      <div>
+        <h3>Articles and your own creators</h3>
+        <p>The <b>Articles</b> tab on the right shows what's been made about the game you're looking at.</p>
+        <ul>
+          <li><b>TZERØ</b> is there from the start: our articles about the game, newest first.</li>
+          <li><b>Your creators</b>: open <b>Sources</b> at the bottom of the tab, paste a YouTube channel address (like <code>youtube.com/@creator</code>) and press <b>Add</b>. Their latest videos show up under every game whose name is in the video title.</li>
+          <li>Untick <b>Show TZERØ articles</b> if you'd rather see only your creators. Remove a creator with ✕.</li>
+          <li><b>Suggested by TZERØ</b>: a few videos a day about the characters on the current banners. If you flagged characters in the News tab, you only see theirs.</li>
+        </ul>
+        <p><b>Banners, events and codes stay fresh by themselves.</b> Once a day we publish a small list of facts on tzero.live: current banners, events, redeem codes, character lists and suggested videos, each with its source. The launcher reads it when it starts and every 6 hours, and keeps the last copy for when you're offline.</p>
+        <p class="tip">The launcher reads only each channel's public list of its latest 15 videos, at most every 3 hours. No YouTube account, no sign-in.</p>
+      </div>
+    </article>
+
+    <article class="tl-ch flip" id="m-more">
+      <div class="pic"><img src="/assets/img/tools/launcher/spotlight-wuwa-800.webp" srcset="/assets/img/tools/launcher/spotlight-wuwa-800.webp 800w, /assets/img/tools/launcher/spotlight-wuwa.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="956" loading="lazy" alt="Wuthering Waves in Spotlight, with the Articles, Screenshots, Footage and Journal tabs on the right."></div>
+      <div>
+        <h3>Guests and screenshots</h3>
+        <ul>
+          <li><b>Guest playing</b> (top of the window): a friend is playing, so nothing is tracked or filed. It switches off when the launcher restarts.</li>
+          <li><b>Screenshots</b>: press Print Screen while you play and the picture is filed under that game. Ctrl+Alt+S grabs just the game window.</li>
+          <li><b>Polaroid</b>: from any screenshot, drag to blur names and IDs, add a note, and copy it to paste in a chat.</li>
+          <li><b>Footage</b>: clips you make with Windows' own Game Bar (Win+G) while a game is in front show up under that game.</li>
+          <li><b>Recording</b> isn't in this version yet. It will come once it films only the game window, never the rest of your screen.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="tl-ch" id="m-privacy">
+      <div class="pic"><img src="/assets/img/tools/launcher/wallet-800.webp" srcset="/assets/img/tools/launcher/wallet-800.webp 800w, /assets/img/tools/launcher/wallet.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="1000" loading="lazy" alt="The Wallet's home: a ring with the money left this month, and the two funds under it."></div>
+      <div>
+        <h3>What it keeps, and where</h3>
+        <p>Everything stays in the launcher's <code>data</code> folder on your PC. Nothing about you is sent anywhere.</p>
+        <ul>
+          <li><b>Play sessions</b> per game: start, end and active minutes, counted only while the game is in front and you use keyboard, mouse or a controller. The numbers aren't shown; they feed the Wallet and Your year.</li>
+          <li><b>Your check-ins and your Wallet.</b></li>
+          <li><b>Screenshots</b>, only if you use them, in the <code>journal</code> folder.</li>
+        </ul>
+        <p>It doesn't read game files or memory, adds no overlay to games, and doesn't track anything outside games. It downloads only TZERØ's public pages and daily list (articles, banners, events, codes, characters), and the public video lists of the YouTube creators you add. None of these downloads carries anything about you.</p>
+        <p class="tip">To start over, close the launcher and empty the <code>data</code> folder.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="tl-sec tl-faq" id="m-faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <details><summary>Double-clicking TZERØ Launcher.pyw does nothing</summary><p>Python isn't installed, or Windows doesn't know it opens <code>.pyw</code> files. Install it from python.org with <code>Add python.exe to PATH</code> ticked, then try again. You can also right-click the file, choose <code>Open with</code>, and pick Python.</p></details>
+    <details><summary>Windows shows a "Windows protected your PC" warning</summary><p>Windows warns about files downloaded from the internet that it doesn't know yet. The launcher is plain Python you can read in the <code>app</code> folder. Choose <code>More info</code>, then <code>Run anyway</code>, only if you're comfortable with that.</p></details>
+    <details><summary>Play doesn't start an example game</summary><p>The HoYoverse examples look for HoYoPlay in <code>C:\Program Files\HoYoPlay</code>. If it's somewhere else, remove the example and drag in your own shortcut. The other examples open their TZERØ page on purpose.</p></details>
+    <details><summary>A creator's video doesn't show under a game</summary><p>Only videos whose title names the game show up, by its full name (or its initials for long names, like ZZZ). The launcher also sees only a channel's 15 newest videos, so older ones drop off.</p></details>
+    <details><summary>What's the Artache logo at the top right?</summary><p>That's us: the studio that makes the launcher. Clicking it opens tzero.live in your browser. That's the only place we show up; there are no ads or pop-ups.</p></details>
+    <details><summary>How do I close it?</summary><p>Close the window. The launcher stops by itself a little later. After an update, close it, wait a minute and open it again.</p></details>
+    <details><summary>Does it work on Mac or Linux?</summary><p>Not yet. Version 0.1 is for Windows 10 and 11.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. It's a first version we share as is, with rough edges. Tell us what you find with the form below.</p></details>
+  </section>
+
+  <section class="tl-sec" id="notes" aria-labelledby="h-notes">
+    <h2 id="h-notes">Version notes</h2>
+    <p><b>0.1</b> · 19 December 2026 · First public version. Library, Wallet, Journal, play timer, Your year, Guest playing. Articles from TZERØ and from YouTube creators you add. Banners, events, codes and characters from TZERØ's daily list. It comes with every game TZERØ covers as an example.</p>
+  </section>
+
+  <section class="tl-sec" id="write" aria-labelledby="h-write">
+    <h2 id="h-write">Tell us what you think</h2>
+    <form class="ng-suggest" data-post="tools-launcher" data-box="feedback" data-question="TZERØ Launcher feedback from /tools/launcher"><label for="tl-fb">What worked, what broke, what you'd like next</label><textarea id="tl-fb" name="text" maxlength="600" rows="5" aria-describedby="tl-fb-note"></textarea><input class="ng-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="ng-row"><button class="btn" type="submit">Send</button><small id="tl-fb-note">Want an answer? Add your email address in the message. We keep what you write and nothing else: no cookie, no address of your device.</small></div><p class="ng-msg" role="status"></p></form>
+  </section>
+</div>
+</main>
+<footer id="publisher"><div class="wrap">
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We t(h)read the best.</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/atlas">Atlas</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/tools">Tools</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is the community hub of Artache Creative Studio, 2026</div>
+</div></footer>
+<script src="/assets/js/worlds.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/wix.js" defer></script>
+<script src="/assets/js/nextgen-page.js" defer></script>
+</body></html>

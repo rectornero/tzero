@@ -1,0 +1,248 @@
+## 1
+<1>Strumenti</1> · TZERØ Launcher
+## 2
+La scatola del TZERØ Launcher: il titolo sopra carte luminose aperte a ventaglio, in corallo e rosa, con la frase Your games. Your time. Your wallet.
+## 3
+Uno strumento di Artache · Windows · prima versione
+## 4
+Un launcher per chi ama collezionare giochi, gacha compresi, e vuole che il proprio tempo e i propri soldi restino suoi.
+## 5
+Tutti i tuoi giochi in una finestra, un budget che ti fa aspettare un po' prima degli acquisti più grandi, un diario tranquillo di come è andata ogni sessione e un timer che te lo ricorda senza mai chiudere il gioco.
+## 6
+Gira solo sul tuo PC
+## 7
+Niente di te viene inviato da nessuna parte
+## 8
+Uno sguardo dentro
+## 9
+Vista Spotlight: la key art di Zenless Zone Zero riempie la finestra, con un grande pulsante Play, un timer, le note e gli articoli di TZERØ sul gioco a destra.
+## 10
+<1>Spotlight</1>Il gioco che scegli riempie la finestra. Gioca, imposta un timer, prendi appunti e leggi cosa ne ha scritto TZERØ.
+## 11
+La piccola finestra del check-in: How was Zenless Zone Zero? Cinque faccine, una nota, dove eri rimasto, un'idea per un articolo e le gemme che hai ora.
+## 12
+<1>Dopo aver giocato</1>Una piccola finestra ti chiede com'è andata. Saltarla va sempre bene.
+## 13
+Vista Library raggruppata per studio: Artache, HoYoverse e Bushiroad, ognuno con i suoi giochi come carte illustrate.
+## 14
+<1>Library per studio, genere o launcher</1>Il tuo scaffale, ordinato come lo pensi tu.
+## 15
+Il Wallet: due fondi, Games you own e New things, e un elenco di giochi con un interruttore del budget e gli euro rimasti per ciascuno.
+## 16
+<1>Wallet</1>Un budget mensile in euro, per gioco, con un interruttore per ognuno.
+## 17
+Per iniziare
+## 18
+<1>Scarica ed estrai</1><2>Scarica lo zip</2>, fai clic destro, scegli <3>Estrai tutto</3> e metti la cartella dove vuoi, per esempio sul Desktop.
+## 19
+<1>Aprilo</1>Fai doppio clic su <2>TZERØ Launcher.pyw</2> dentro la cartella. Il launcher si apre nella sua finestra.
+## 20
+<1>Rendilo tuo</1>Trascina sulla finestra i collegamenti dei tuoi giochi. Togli gli esempi che non giochi: clic destro, poi <2>Remove</2>.
+## 21
+Manuale
+## 22
+<1>La tua libreria</1>
+## 23
+<1>Aggiungere giochi</1>
+## 24
+<1>Timer di gioco</1>
+## 25
+<1>Wallet</1>
+## 26
+<1>Comprare qualcosa</1>
+## 27
+<1>Diario e check-in</1>
+## 28
+<1>Articoli e i tuoi creator</1>
+## 29
+<1>Ospiti e screenshot</1>
+## 30
+<1>Cosa conserva</1>
+## 31
+<1>Domande</1>
+## 32
+Vista Library raggruppata per genere: open world e GDR d'azione, poi giochi narrativi e visual novel.
+## 33
+Tre viste, da cambiare in cima alla finestra:
+## 34
+<1>Spotlight</1>: un gioco alla volta, in grande. Scorri con le frecce o con la striscia in basso.
+## 35
+<1>Library</1>: carte illustrate raggruppate per <2>Genre</2>, <3>Studio</3>, <4>Launcher</4> o <5>Tag</5>.
+## 36
+<1>Play Log</1>: gli stessi giochi in una tabella, con l'ultima volta che hai giocato a ciascuno.
+## 37
+<1>Favourites</1> e <2>Recent</2> sono filtri accanto a <3>Library</3>. Cerca con <4>/</4>, oppure scrivi <5>#tag</5> per filtrare per tag.
+## 38
+Tasti: ← → scorri · Invio gioca · / cerca · Esc chiude.
+## 39
+Vista Play Log: una tabella di giochi con immagine, launcher, data dell'ultima partita e un pulsante Play.
+## 40
+Aggiungere giochi e immagini
+## 41
+<1>Aggiungi un gioco</1>: trascina il suo collegamento (un <2>.lnk</2> dal Desktop o dal menu Start, o un <3>.url</3> di Steam) sulla finestra, oppure copialo nella cartella <4>Shortcuts</4>.
+## 42
+<1>Cambia un'immagine</1>: fai clic sull'icona dell'immagine o sull'immagine stessa, poi trascina un'immagine, incollala con Ctrl+V o incolla un link a un'immagine. Un'immagine con il nome del gioco nella cartella <2>covers</2> viene presa da sola.
+## 43
+<1>Organizza</1>: clic destro su un gioco per giocarlo, metterlo tra i preferiti, modificarlo, nasconderlo o toglierlo. Trascina le carte per riordinarle quando l'ordinamento è "My order". Tag e note sono in ✎ Edit.
+## 44
+<1>Remove</1> sposta il collegamento in <2>Shortcuts\_removed</2>. Non si cancella niente.
+## 45
+Gli esempi: Genshin Impact, Honkai: Star Rail, Zenless Zone Zero e Petit Planet si avviano con HoYoPlay dalla sua cartella abituale (<1>C:\Program Files\HoYoPlay</1>). Gli altri esempi aprono la pagina del gioco su TZERØ. Metti il tuo collegamento al posto loro per i giochi a cui giochi.
+## 46
+Timer di gioco e promemoria
+## 47
+Non chiude mai il tuo gioco.
+## 48
+<1>🧺 Laundry</1> è un promemoria per qualcosa lontano dal PC. Cambiane nome e minuti come preferisci.
+## 49
+Impostazioni del Wallet: soldi al mese per i giochi che hai e per le cose nuove, abbonamenti attivi insieme, un limite annuale per gioco, ore prima che si apra il negozio di gemme, e le attese.
+## 50
+Wallet: i tuoi soldi, le tue regole
+## 51
+Apri <1>Wallet</1> in alto. La prima volta, premi l'ingranaggio per <2>Setup</2> e scegli i tuoi numeri. Ogni numero di questa pagina è un'impostazione.
+## 52
+<1>Due fondi al mese</1>"Games you own" (pass, ricariche, skin) e "New things" (giochi nuovi, DLC). I soldi di New things possono passare al mese dopo.
+## 53
+<1>Un budget per gioco</1>Attiva un gioco e scrivi i suoi euro al mese, oppure lascia che i giochi attivi si dividano quello che resta.
+## 54
+<1>Un limite annuale per gioco</1>Tutto quello che spendi dentro un gioco, in un anno solare.
+## 55
+Un acquisto nel negozio di gemme richiede che il pass mensile e il battle pass del gioco siano attivi, e un acquisto <1>per un personaggio</1> deve arrivare a una garanzia.
+## 56
+La finestra del check-in dopo una sessione, con cinque faccine e note facoltative.
+## 57
+La scheda <1>Journal</1> del gioco mostra le tue sessioni per data con faccine, note e immagini, e confronta come ti sei sentito nei giorni di gioco e in quelli di acquisto.
+## 58
+<1>Where I left off</1> compare discreto sotto il titolo del gioco la volta dopo.
+## 59
+<1>Your year</1> (in cima alla finestra) è il tuo anno nei giochi: quelli a cui hai giocato di più, come ti sei sentito, i momenti migliori, le tue immagini e quanto ti ha fatto risparmiare l'attesa. Non mostra mai le ore.
+## 60
+<1>Pulls</1> tiene il conto della tua pity e ti dice quanto manca a una garanzia.
+## 61
+Honkai: Star Rail in Spotlight. A destra, la scheda Articles mostra un video YouTube di un creator, e sotto il riquadro Sources: Show TZERØ articles, l'elenco dei creator e una casella per incollare l'indirizzo di un canale YouTube.
+## 62
+Articoli e i tuoi creator
+## 63
+La scheda <1>Articles</1> a destra mostra cosa è stato fatto sul gioco che stai guardando.
+## 64
+<1>TZERØ</1> c'è fin dall'inizio: i nostri articoli sul gioco, dal più recente.
+## 65
+<1>I tuoi creator</1>: apri <2>Sources</2> in fondo alla scheda, incolla l'indirizzo di un canale YouTube (come <3>youtube.com/@creator</3>) e premi <4>Add</4>. I suoi ultimi video compaiono sotto ogni gioco il cui nome è nel titolo del video.
+## 66
+Togli la spunta a <1>Show TZERØ articles</1> se preferisci vedere solo i tuoi creator. Togli un creator con ✕.
+## 67
+<1>Suggested by TZERØ</1>: qualche video al giorno sui personaggi dei banner in corso. Se hai segnato dei personaggi nella scheda News, vedi solo i loro.
+## 68
+Wuthering Waves in Spotlight, con le schede Articles, Screenshots, Footage e Journal a destra.
+## 69
+<1>Guest playing</1> (in cima alla finestra): gioca un amico, quindi niente viene registrato o archiviato. Si spegne quando il launcher riparte.
+## 70
+<1>Screenshots</1>: premi Stamp mentre giochi e l'immagine viene archiviata sotto quel gioco. Ctrl+Alt+S cattura solo la finestra del gioco.
+## 71
+<1>Polaroid</1>: da qualsiasi screenshot, trascina per sfocare nomi e ID, aggiungi una nota e copiala per incollarla in una chat.
+## 72
+<1>Footage</1>: le clip che fai con la Game Bar di Windows (Win+G) mentre un gioco è in primo piano compaiono sotto quel gioco.
+## 73
+<1>La registrazione</1> non c'è ancora in questa versione. Arriverà quando riprenderà solo la finestra del gioco, mai il resto dello schermo.
+## 74
+La home del Wallet: un anello con i soldi rimasti questo mese, e sotto i due fondi.
+## 75
+Cosa conserva, e dove
+## 76
+Tutto resta nella cartella <1>data</1> del launcher, sul tuo PC. Niente di te viene inviato da nessuna parte.
+## 77
+<1>Sessioni di gioco</1> per gioco: inizio, fine e minuti attivi, contati solo mentre il gioco è in primo piano e usi tastiera, mouse o controller. I numeri non vengono mostrati: servono al Wallet e a Your year.
+## 78
+<1>I tuoi check-in e il tuo Wallet.</1>
+## 79
+<1>Gli screenshot</1>, solo se li usi, nella cartella <2>journal</2>.
+## 80
+Non legge i file o la memoria dei giochi, non aggiunge overlay ai giochi e non traccia niente fuori dai giochi. Scarica solo le pagine pubbliche di TZERØ e la sua lista giornaliera (articoli, banner, eventi, codici, personaggi), più gli elenchi pubblici dei video dei creator YouTube che aggiungi. Nessuno di questi download porta con sé qualcosa su di te.
+## 81
+Per ricominciare da capo, chiudi il launcher e svuota la cartella <1>data</1>.
+## 82
+Il doppio clic su TZERØ Launcher.pyw non fa niente
+## 83
+Python non è installato, oppure Windows non sa che apre i file <1>.pyw</1>. Installalo da python.org con <2>Add python.exe to PATH</2> spuntato, poi riprova. Puoi anche fare clic destro sul file, scegliere <3>Apri con</3> e selezionare Python.
+## 84
+Windows mostra l'avviso "PC protetto da Windows"
+## 85
+Windows avvisa per i file scaricati da internet che non conosce ancora. Il launcher è semplice Python che puoi leggere nella cartella <1>app</1>. Scegli <2>Ulteriori informazioni</2>, poi <3>Esegui comunque</3>, solo se ti senti tranquillo.
+## 86
+Play non avvia un gioco di esempio
+## 87
+Gli esempi HoYoverse cercano HoYoPlay in <1>C:\Program Files\HoYoPlay</1>. Se è da un'altra parte, togli l'esempio e trascina dentro il tuo collegamento. Gli altri esempi aprono apposta la loro pagina su TZERØ.
+## 88
+Il video di un creator non compare sotto un gioco
+## 89
+Cos'è il logo Artache in alto a destra?
+## 90
+Siamo noi: lo studio che fa il launcher. Facendo clic si apre tzero.live nel browser. È l'unico posto in cui compariamo: niente pubblicità né pop-up.
+## 91
+Come lo chiudo?
+## 92
+Chiudi la finestra. Il launcher si ferma da solo poco dopo. Dopo un aggiornamento, chiudilo, aspetta un minuto e riaprilo.
+## 93
+Funziona su Mac o Linux?
+## 94
+È gratis?
+## 95
+Sì. È una prima versione che condividiamo così com'è, con qualche spigolo. Raccontaci cosa trovi con il modulo qui sotto.
+## 96
+Note di versione
+## 97
+Dicci cosa ne pensi
+## 98
+Cosa ha funzionato, cosa si è rotto, cosa vorresti dopo
+## 99
+Vuoi una risposta? Aggiungi il tuo indirizzo email nel messaggio. Conserviamo quello che scrivi e nient'altro: niente cookie, nessun indirizzo del tuo dispositivo.
+## 100
+TZERØ Launcher: un launcher per il tuo tempo e i tuoi soldi | TZERØ
+## 101
+Un launcher gratuito per Windows di Artache: la tua libreria, un budget con attese prima degli acquisti più grandi, un diario di gioco tranquillo e un timer gentile. Gira solo sul tuo PC.
+## 102
+<1>Scarica per Windows <2>(zip, # MB)</2></1> <3>Per iniziare</3> <4>Manuale</4>
+## 103
+Versione #
+## 104
+Screenshot veri della versione #, con i giochi di esempio inclusi: tutti i giochi di cui parliamo su TZERØ.
+## 105
+Cinque minuti, una volta sola. Ti servono Windows # o # e Python, che è gratis.
+## 106
+<1>Installa Python</1>Installa Python # o più recente da <2>python.org</2>. Nell'installer, spunta <3>Add python.exe to PATH</3>.
+## 107
+Honkai: Star Rail in Spotlight, con il timer accanto a Play impostato su # ora.
+## 108
+Accanto a <1>Play</1>, usa <2>−</2> e <3>+</3> per impostare un timer a passi di # minuti. Di base non c'è nessun timer.
+## 109
+Parte quando premi Play. Allo scadere senti un suono e in un angolo compare una piccola nota: <1>"Time to log out, if you want to"</1> (è ora di uscire, se vuoi), con <2>+# min</2> oppure <3>OK</3>.
+## 110
+Con i timer più lunghi, una nota discreta arriva # minuti prima della fine, così puoi trovare un buon punto per fermarti.
+## 111
+<1>Abbonamenti insieme</1>Quanti abbonamenti e pass mensili possono essere attivi allo stesso tempo (# per cominciare).
+## 112
+<1>Ore per il negozio di gemme</1>Facoltativo: il negozio di gemme di un gioco si apre solo dopo queste ore di gioco. # lo lascia sempre aperto.
+## 113
+<1>My shop</1>Una lista dei desideri. I giochi nuovi aspettano lì qualche giorno (# per cominciare) prima che tu possa comprarli.
+## 114
+Buy per Zenless Zone Zero: # euro, con la nota Waits # days, then you decide, e le caselle per un acquisto per un personaggio e per i pass attivi.
+## 115
+Tocca un gioco, scrivi quanto, e premi <1>Start the wait</1>. Gli acquisti piccoli (fino a €# per cominciare) vengono registrati subito. Quelli più grandi aspettano, poi una finestra chiede <2>Buy it</2> o <3>Drop it</3>. Quello che lasci perdere compare come "saved by waiting" (risparmiato aspettando).
+## 116
+<1>Pass, abbonamenti e cose nuove</1> aspettano # minuti.
+## 117
+<1>Ricariche, bundle e skin</1> aspettano un giorno ogni €#, al massimo # giorni.
+## 118
+L'hai già comprato? Spunta <1>I already bought it</1> e viene registrato come è andata. Se così un gioco supera il suo limite annuale, il gioco va in pausa per # mesi; uno sforamento più piccolo viene tolto dal mese dopo.
+## 119
+Dopo una vera sessione (# minuti attivi o più), una piccola finestra ti chiede com'è andata: una faccina, una nota, dove sei rimasto, un'idea e, se vuoi, quante gemme hai ora o un memo vocale. Tutto è facoltativo.
+## 120
+<1>Banner, eventi e codici si aggiornano da soli.</1> Una volta al giorno pubblichiamo su tzero.live una piccola lista di fatti: banner in corso, eventi, codici da riscattare, elenchi dei personaggi e video suggeriti, ognuno con la sua fonte. Il launcher la legge all'avvio e ogni # ore, e tiene l'ultima copia per quando sei offline.
+## 121
+Il launcher legge solo l'elenco pubblico degli ultimi # video di ogni canale, al massimo ogni # ore. Nessun account YouTube, nessun accesso.
+## 122
+Compaiono solo i video il cui titolo nomina il gioco, con il nome completo (o le iniziali per i nomi lunghi, come ZZZ). Il launcher vede anche solo gli ultimi # video di un canale, quindi quelli più vecchi spariscono.
+## 123
+Non ancora. La versione # è per Windows # e #.
+## 124
+<1>#</1> · # dicembre # · Prima versione pubblica. Library, Wallet, Journal, timer di gioco, Your year, Guest playing. Articoli da TZERØ e dai creator YouTube che aggiungi. Banner, eventi, codici e personaggi dalla lista giornaliera di TZERØ. Include come esempio tutti i giochi di cui parla TZERØ.

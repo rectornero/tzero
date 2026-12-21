@@ -28,7 +28,7 @@ head_start = tpl[:tpl.index('<title>')].replace('<link rel="stylesheet" href="/a
 header = tpl[tpl.index('<canvas id="bg"'):tpl.index('</header>') + len('</header>')].replace(' aria-current="page"', '')
 footer = tpl[tpl.index('<footer id="publisher">'):tpl.index('</footer>') + len('</footer>')]
 if 'href="/next-gen"' not in footer:  # the release footer sweep may have added them already
-    footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
+    footer = footer.replace('<a href="/games">Games</a>', '<a href="/games">Games</a> · <a href="/next-gen">Next-gen</a> · <a href="/tools">Tools</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a>', 1)
 scripts = '\n'.join(s for s in re.findall(r'<script src="[^"]+" defer></script>', tpl) if 'games.js' not in s)
 
 def page(path, title, desc, body, cls):
