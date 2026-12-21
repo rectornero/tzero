@@ -52,6 +52,20 @@ const GAMES = [];
     ['cg-shot-story-grimgor-720x1280', 'Story: Grimgor greets a greenhorn at his fence', 'Grimgor in the story'],
     ['cg-shot-victory-720x1280', 'Victory, 3-1 against Grimgor', 'Victory'],
   ].map(([n, alt, cap]) => fig(P(n), alt, cap, '(max-width: 640px) 45vw, 300px')).join('');
+  // Short clips from the pack (cg/clips, dev captures with no sound), re-encoded to 540x960 H.264 for the page in
+  // assets/video/jj/contrary-garden/ (poster = a frame at 3 s, assets/img/jj/contrary-garden/<clip>-poster.webp). The
+  // same clips go to YouTube as Shorts (kit: /mnt/project-files/jamjars-pages/youtube-kit.md); when Nero uploads one,
+  // put its video id in `yt` and the page links it. No autoplay: the reader presses play.
+  const CLIPS = [
+    { n: 'cg-clip-plot-splatter', cap: 'Merging on the Quiet Plot', alt: 'Plants merging on the Quiet Plot, petals and sap flying', yt: '' },
+    { n: 'cg-clip-card-battle', cap: 'One round of the Card Run', alt: 'A Card Run round against Grimgor: plants fighting on the grid after FIGHT', yt: '', note: 'older battle screen' },
+    { n: 'cg-clip-ten-pull', cap: 'Ripping ten seed packets', alt: 'A ten-pull at the Merch Stand: swiping across ten seed packets to rip them open', yt: '' },
+  ];
+  const clips = CLIPS.map(c => {
+    const v = `/assets/video/jj/${G}/${c.n}.mp4`, poster = P(c.n + '-poster');
+    if (!fs.existsSync(path.join(ROOT, v))) return '';
+    return `<figure><video controls muted playsinline preload="none" width="540" height="960"${poster ? ` poster="${poster.full}"` : ''} aria-label="${esc(c.alt)}"><source src="${v}" type="video/mp4"></video><figcaption>${esc(c.cap)}${c.note ? ` <span>(${esc(c.note)})</span>` : ''}${c.yt ? ` · <a href="https://www.youtube.com/shorts/${c.yt}">on YouTube</a>` : ''}</figcaption></figure>`;
+  }).join('');
   const vorga = P('cg-art-mother-vorga-transparent'), stand = P('cg-art-merch-stand-night-1920x1080'), god = P('cg-art-plant-god-daisy-1456x819');
   GAMES.push({
     key: G, theme: 'jj-garden',
@@ -86,6 +100,7 @@ ${vorga ? `<figure class="jj-vorga">${img(vorga, 'Mother Vorga, judge of the Tri
 <div class="jj-art2">${fig(stand, 'The Merch Stand at night: seed packets on a thorny wooden counter under purple curtains and a blood moon', 'The Merch Stand, behind every banner', '(max-width: 640px) 90vw, 480px')}${fig(god, 'The Plant God of the daisy ladder', 'A Plant God, the top of the daisy ladder (art in progress)', '(max-width: 640px) 90vw, 480px')}</div>
 </section>
 ${shots ? `<section class="jj-sec" id="gallery"><h2>From the test build</h2><div class="jj-phones">${shots}</div><p class="jj-note">Real screens from the 0.16.8 Android test build.</p></section>` : ''}
+${clips ? `<section class="jj-sec" id="clips"><h2>See it move</h2><div class="jj-phones jj-clips">${clips}</div><p class="jj-note">Short captures from the test builds of 10 December, with no sound.</p></section>` : ''}
 <section class="jj-sec" id="status"><h2>Status and what's next</h2>
 <p class="jj-lead"><b>In development.</b> The current Android test build is 0.16.8. Contrary Garden is coming to itch.io as a one-time purchase, with Google Play later. The store link goes here once the page exists.</p>
 <div class="jj-follow"><a class="jj-btn" href="#letters">Get a letter when it's out</a> <a class="jj-btn ghost" href="/games">All games</a></div>
@@ -101,6 +116,8 @@ ${HONEST}
 .jj-garden .jj-modes>div:nth-child(3){background:#bfe3c8}.jj-garden .jj-modes>div:nth-child(4){background:#e9dcf2}
 .jj-garden .jj-hero-in .jj-kick{color:#bfe3c8}.jj-garden .jj-hook2{color:#f7e3d7}
 .jj-garden .jj-phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jj-clips video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#1c0d24}.jj-clips figcaption span{opacity:.8}.jj-clips a{color:#e9dcf2}
+@media (max-width:640px){.jj-garden .jj-clips{grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto}}
 .jj-tagline{width:min(400px,70vw);height:auto;margin-top:-6px}
 .jj-vorga{float:right;width:200px;margin:0 0 10px 20px;text-align:center;font-size:14px}.jj-vorga img{width:100%;height:auto}
 .jj-art2{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -195,6 +212,58 @@ html.jj-gated body>*:not(.jj-gate){visibility:hidden}
   });
 }
 
+// ---------------------------------------------------------------- page kits (tools/studio-games/<page>.json)
+// Nero's picks, 18 Dec 2026: the top shows a muted gameplay loop, the genre in one line, "for fans of" and Play or the
+// next milestone; then a light fair-play strip, dated postcards and the crew's lines. Format: tools/studio-games/README.md
+const CREW = [['nero', 'Nero', 'Creative director', '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp'],
+  ['mist', 'Mist', 'Family friend', '/assets/img/people/mist-2-160.webp'], ['rain', 'Rain', 'Mechanics analyst', '/assets/img/people/rain-160.webp'],
+  ['claude', 'Claude', 'AI collaborator', '/assets/img/claude.png']];
+const day = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+function kitOf(g) {
+  const f = path.join(ROOT, 'tools/studio-games', g.key + '.json');
+  if (!fs.existsSync(f)) return null;
+  const k = JSON.parse(fs.readFileSync(f, 'utf8')), P = n => pic(g.key, n);
+  const v = k.loop && `/assets/video/jj/${g.key}/${k.loop.clip}.mp4`, poster = k.loop && P(k.loop.clip + '-poster');
+  // the loop plays by itself, muted, only when the reader allows motion; otherwise it waits on its poster with controls
+  const loop = v && fs.existsSync(path.join(ROOT, v)) ? `<figure class="jj-loop"><video muted loop playsinline preload="metadata" width="540" height="960" data-loop${poster ? ` poster="${poster.full}"` : ''} aria-label="${esc(k.loop.alt)}"><source src="${v}" type="video/mp4"></video><figcaption>${esc(k.stage)}${k.version ? ' ' + esc(k.version) : ''} · real play, no sound</figcaption></figure>` : '';
+  const go = k.play && k.play.url ? `<a class="jj-btn jj-play" href="${esc(k.play.url)}">▶ ${esc(k.play.label || 'Play it')}</a>` : k.next ? `<p class="jj-next"><b>Next:</b> ${esc(k.next)}</p>` : '';
+  const top = `<div class="jj-kit"><p class="jj-genre">${esc(k.genre)}</p>${k.fansOf && k.fansOf.length ? `<p class="jj-fans">For fans of ${k.fansOf.map(esc).join(' and ')}</p>` : ''}${go}</div>`;
+  const strip = k.fairplay && k.fairplay.length ? `<section class="jj-fair" aria-label="Fair play at a glance"><ul>${k.fairplay.map(([a, b]) => `<li><small>${esc(a)}</small><b>${esc(b)}</b></li>`).join('')}${k.platforms ? `<li><small>Plays on</small><b>${k.platforms.map(esc).join(', ')}</b></li>` : ''}</ul></section>` : '';
+  const cards = (k.postcards || []).map(c => { const p = P(c.pic); return `<li class="jj-pc">${p ? img(p, '', '(max-width: 640px) 40vw, 200px') : ''}<div><time datetime="${esc(c.date)}">${day(c.date)}</time><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></li>` }).join('');
+  const logs = (k.devlogs || []).map(d => `<li><a href="/post/${esc(d.slug)}">${esc(d.title)}</a> <time datetime="${esc(d.date)}">${day(d.date)}</time></li>`).join('');
+  const news = cards || logs ? `<section class="jj-sec" id="changes"><h2>What changed</h2>${cards ? `<ul class="jj-pcs">${cards}</ul>` : ''}${logs ? `<h3>Devlogs</h3><ul class="jj-logs">${logs}</ul>` : ''}</section>` : '';
+  const said = CREW.filter(([c]) => k.crew && k.crew[c] && !(c === 'mist' && g.gate)).map(([c, n, role, src]) => `<figure class="jj-said"><img src="${src}" alt="" width="44" height="44" loading="lazy"><figcaption><b>${n}</b><small>${role}</small></figcaption><blockquote>${esc(k.crew[c])}</blockquote></figure>`).join('');
+  const crew = said ? `<section class="jj-sec jj-crew" id="crew"><h2>What the crew says</h2>${said}</section>` : '';
+  return { loop, top, body: strip + news + crew };
+}
+const LOOP_JS = `<script>(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('video[data-loop]').forEach(function(v){if(still){v.controls=true;return}v.autoplay=true;var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})})})();</script>`;
+const KIT_CSS = `
+.jj-hero.has-loop .jj-hero-in{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:clamp(18px,4vw,48px)}
+.jj-hero.has-loop .jj-hero-in>*{grid-column:1}
+.jj-loop{grid-column:2!important;grid-row:1 / span 9;margin:0;width:clamp(170px,22vw,260px);border-radius:22px;overflow:hidden;border:4px solid rgba(255,255,255,.85);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);background:#000;text-shadow:none!important}
+.jj-loop video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.jj-loop figcaption{font-size:13px;padding:6px 10px;background:rgba(0,0,0,.75);color:#fff}
+.jj-kit{display:grid;gap:6px;margin-top:4px}
+.jj-genre{margin:0;font-size:18px;font-weight:800}
+.jj-fans{margin:0;font-size:16px;opacity:.92}
+.jj-next{margin:4px 0 0;font-size:16px}
+.jj-play{justify-self:start;margin-top:6px;font-size:18px}
+.jj-fair ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.jj-fair li{align-content:start;background:var(--jj-card);border:1px solid var(--jj-line);border-radius:12px;padding:10px 14px;display:grid;gap:2px}
+.jj-fair small{font-size:13px;opacity:.8}.jj-fair b{font-size:16px;line-height:1.3}
+.jj-pcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.jj-pc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;background:var(--jj-card);border:1px solid var(--jj-line);border-radius:14px;padding:10px;transform:rotate(-.6deg)}
+.jj-pc:nth-child(2n){transform:rotate(.6deg)}
+.jj-pc img{width:96px;height:128px;object-fit:cover;border-radius:8px}
+.jj-pc time{font-size:13px;opacity:.8}.jj-pc h3{font-size:19px!important;margin:2px 0 4px!important}.jj-pc p{margin:0;font-size:15px!important;line-height:1.45}
+.jj-logs{padding-left:1.2em;font-size:17px}
+.jj-said{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;margin:0 0 14px;align-items:start}
+.jj-said img{grid-row:1 / span 2;border-radius:50%;width:44px;height:44px;object-fit:cover;background:var(--jj-card)}
+.jj-said figcaption{display:flex;gap:8px;align-items:baseline}.jj-said figcaption small{font-size:13px;opacity:.8}
+.jj-said blockquote{margin:2px 0 0;font-size:17px;line-height:1.5;max-width:68ch}
+@media (max-width:640px){.jj-hero.has-loop .jj-hero-in{grid-template-columns:minmax(0,1fr)}.jj-loop{grid-column:1!important;grid-row:auto;width:min(190px,52vw);justify-self:start;margin-top:8px}.jj-loop figcaption{font-size:12px}.jj-pc{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.jj-pc{transform:none!important}}`;
+
 const BASE = `
 .jj-page{background:var(--jj-bg);color:var(--jj-ink)}
 .jj-page main{font-family:var(--jj-text)}
@@ -246,6 +315,12 @@ document.body.prepend(g);var b=g.querySelector('#jj-enter');b.focus();
 b.addEventListener('click',function(){try{sessionStorage.setItem('jj-18','yes')}catch(e){}d.classList.remove('jj-gated');g.remove()})})();</script>`;
 
 for (const g of GAMES) {
+  const kit = kitOf(g);
+  if (kit) {
+    if (kit.loop) g.head = g.head.replace('<header class="jj-hero">', '<header class="jj-hero has-loop">').replace(/<\/div><\/header>$/, kit.top + kit.loop + '</div></header>');
+    else g.head = g.head.replace(/<\/div><\/header>$/, kit.top + '</div></header>');
+    g.body = kit.body + g.body; g.css += KIT_CSS; g.js = LOOP_JS;
+  }
   const url = 'https://tzero.live/' + g.key;
   const share = g.share;
   const html = `<!doctype html><html lang="en"><head>
@@ -282,7 +357,7 @@ ${g.gate ? GATE_BODY + '\n' : ''}${top}<main id="main">
 ${g.head}
 <div class="jj-body">${g.body}
 </div>
-</main>${bottom}`;
+</main>${g.js || ''}${bottom}`;
   fs.writeFileSync(path.join(ROOT, g.key + '.html'), html);
 }
 console.log('own game pages:', GAMES.map(g => g.key + '.html').join(', '));
