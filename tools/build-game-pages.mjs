@@ -5,6 +5,7 @@
 // the room, not "Games". Unknown /games/<key> addresses get the real 404 page (no /games/* rewrite any more).
 // Run by tools/build-games.mjs after it writes assets/games.json; on its own:  node tools/build-game-pages.mjs
 import fs from 'node:fs'; import path from 'node:path';
+import { STUDIO, IDS, trail, script } from './seo/ld.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const G = JSON.parse(read('assets/games.json'));
@@ -82,11 +83,13 @@ function reading(r) {
   return bits.length ? 'The Compass: ' + bits.join(' · ') + '.' : '';
 }
 
-const ld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
+// the page's data, its breadcrumb trail (the same steps as its crumbs) and the studio (tools/seo/ld.mjs)
+const SITE_NODE = { '@type': 'WebSite', '@id': IDS.site, name: 'TZERØ', url: SITE + '/' };
+const ld = (o, last) => { const { '@context': c, ...node } = o; return script({ '@context': c, '@graph': [node, trail([['TZERØ', '/'], ['Games', '/games'], [last]]), STUDIO] }) };
 const crumbs = last => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">TZERØ</a><span>/</span><a href="/games">Games</a><span>/</span><span>${esc(last)}</span></nav>`;
 
 // one page from the games.html template
-function page({ path: p, title, desc, image, imageAlt, data, body }) {
+function page({ path: p, title, desc, image, imageAlt, data, body, crumb }) {
   const url = SITE + p, ogTitle = title.replace(/\s*\|\s*TZERØ$/, '');
   let h = TEMPLATE;
   // replacements are functions, so a "$" in a room's text is never read as a pattern
@@ -101,7 +104,7 @@ function page({ path: p, title, desc, image, imageAlt, data, body }) {
       `<meta property="og:image" content="${esc(SITE + image)}">` + (dim ? `\n<meta property="og:image:width" content="${dim[0]}">\n<meta property="og:image:height" content="${dim[1]}">` : ''));
     sub(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(imageAlt)}">`);
   }
-  sub(/<meta name="twitter:card" content="[^"]*">/, m => `${m}\n<link rel="canonical" href="${esc(url)}">\n${ld(data)}`);
+  sub(/<meta name="twitter:card" content="[^"]*">/, m => `${m}\n<link rel="canonical" href="${esc(url)}">\n${ld(data, crumb)}`);
   // the /games heading stays in the page (games.js needs it for the index) but hidden: the room has its own
   sub(/<div class="games gm-intro">/, '<div class="games gm-intro" hidden>');
   sub(/(<section id="games" class="games" aria-busy="true">)[\s\S]*?(<\/section>)/, (m, a, b) => a + '<div class="gm-static">' + body + '</div>' + b);
@@ -119,17 +122,17 @@ for (const r of Object.values(G.rooms)) {
   const imageAlt = r.art && r.art.src ? r.name + (r.ours ? ', art by Artache' : ' key art') : r.cover ? r.name : 'The TZERØ logo, The Videogame Journal, over art from our own games';
   const plat = platforms(r);
   const data = shelf
-    ? { '@context': 'https://schema.org', '@type': 'CollectionPage', name: r.name, description: desc, url: SITE + p, image: SITE + image, isPartOf: { '@type': 'WebSite', name: 'TZERØ', url: SITE + '/' } }
+    ? { '@context': 'https://schema.org', '@type': 'CollectionPage', name: r.name, description: desc, url: SITE + p, image: SITE + image, isPartOf: SITE_NODE }
     : { '@context': 'https://schema.org', '@type': 'VideoGame', name: r.name, url: SITE + p, image: SITE + image, description: r.take || desc,
         ...(genreName(r.genre) ? { genre: genreName(r.genre) } : {}),
-        ...(r.maker ? { publisher: { '@type': 'Organization', name: r.ours ? 'Artache Creative Studio' : r.maker } } : {}),
+        ...(r.maker ? { publisher: r.ours ? { '@id': IDS.studio } : { '@type': 'Organization', name: r.maker } } : {}),
         ...(plat.length ? { gamePlatform: plat } : {}) };
   const meta = [r.maker, shelf ? '' : genreName(r.genre), r.count ? plural(r.count, 'article') : ''].filter(Boolean).join(' · ');
   const body = crumbs(r.name) + `<h1>${esc(r.name)}</h1>` + (meta ? `<p class="gm-maker">${esc(meta)}</p>` : '') +
     (r.take || r.blurb ? `<p>${esc(r.take || r.blurb)}</p>` : '') +
     (shelf ? '' : `<p>${esc(reading(r))} <a href="/compass">How the Compass works →</a></p>`) +
     `<p><a href="/games">← All games</a></p>`;
-  write(r.key, page({ path: p, title: pageTitle(r.name), desc, image, imageAlt, data, body }));
+  write(r.key, page({ path: p, title: pageTitle(r.name), desc, image, imageAlt, data, body, crumb: r.name }));
 }
 
 // the single-player showcase (games.js drawSolo)
@@ -141,8 +144,8 @@ for (const r of Object.values(G.rooms)) {
     '<ul>' + solo.map(r => `<li><a href="/games/${esc(r.key)}">${esc(r.name)}</a></li>`).join('') + '</ul>' +
     '<p><a href="/compass">How the Compass works →</a> · <a href="/games">← All games</a></p>';
   const data = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Single-player games', description: desc, url: SITE + '/games/single-player',
-    hasPart: solo.map(r => ({ '@type': 'VideoGame', name: r.name, url: SITE + '/games/' + r.key })) };
-  write('single-player', page({ path: '/games/single-player', title: pageTitle('Single-player games'), desc, image: lead ? lead.art.src : null, imageAlt: lead ? lead.name + ' key art' : '', data, body }));
+    isPartOf: SITE_NODE, hasPart: solo.map(r => ({ '@type': 'VideoGame', name: r.name, url: SITE + '/games/' + r.key })) };
+  write('single-player', page({ path: '/games/single-player', title: pageTitle('Single-player games'), desc, image: lead ? lead.art.src : null, imageAlt: lead ? lead.name + ' key art' : '', data, body, crumb: 'Single-player' }));
 }
 
 // rooms that are gone lose their page (their address then gets the 404 page)
