@@ -141,7 +141,7 @@ for (const slug of new Set(filled.filter(f => f.kind !== 'cover').map(f => f.slu
   if (!fs.existsSync(file)) { problems.push(slug + ': no Italian copy in tools/i18n/it'); continue }
   const it = parse(fs.readFileSync(file, 'utf8')), post = JSON.parse(fs.readFileSync(rel('post-data', slug + '.json'), 'utf8')), ss = slots(post);
   for (const f of filled.filter(f => f.slug === slug && f.kind !== 'cover')) {
-    const s = ss.find(s => s.get() === f.r.en && (f.r.pic ? s.url.includes(f.pic) : true));
+    const s = ss.find(s => s.kind !== 'cover' && s.get() === f.r.en && (f.r.pic ? s.url.includes(f.pic) : true));
     if (!s) { problems.push(slug + ': alt "' + f.r.en.slice(0, 40) + '" not found after the freeze'); continue }
     it.set(s.id, one(f.r.it));
   }
