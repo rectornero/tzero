@@ -134,3 +134,19 @@ Il canale potrebbe concentrarsi, per caso, sui giochi street fantasy, quanto a q
 A proposito, mi chiedo cosa faranno con Ananta, e se riuscirà a reggere le grandi aspettative di molti.
 ## b62
 Ed è tutto! Il vostro host, Nero Atlas, vi saluta!
+## b14.alt
+Schermata squadra di Lost Void in Zenless Zone Zero: tutti gli Agenti a livello 60, selezionabili.
+## b20.alt
+Gameplay di Zenless Zone Zero: la versione S-Rank di Billy attacca da una moto rossa, tra numeri di danno.
+## b27.alt
+Selettore dei temi del menu con il tema "San-Z", indicato come ottenibile in un evento a tempo.
+## b30.alt
+Il tema di base Random Play del menu, aperto accanto al personaggio del giocatore in città.
+## b38.alt
+Catalogo personaggi del Divergent Universe di Honkai: Star Rail, con personaggi di prova a livello 80.
+## b43.alt
+Battaglia in Honkai: Star Rail: un attacco esplode in luce rosa e dorata.
+## b46.alt
+Battaglia in Honkai: Star Rail: un'accecante esplosione dorata riempie lo schermo sopra la squadra di quattro.
+## b55.alt
+Gameplay di Neverness to Everness: un personaggio scatta in una strada piena di graffiti, con una scia di luce rossa.

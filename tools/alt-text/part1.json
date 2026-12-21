@@ -1,0 +1,938 @@
+[
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_946c39bcf15f48af80f58c03fe327f89",
+  "en": "Signal Search banner art: Astra Yao, long dark hair and a red and white stage outfit, holding a golden staff beside her W-Engine Elegant Vanity.",
+  "it": "Banner della Ricerca di segnali: Astra Yao, lunghi capelli scuri e un abito di scena rosso e bianco, con uno scettro dorato accanto al suo W-Engine Elegant Vanity."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_e1b4a4f3157b4bc4bc05db940abc0c77",
+  "en": "Animated clip: Astra Yao singing on a stage bathed in pink light and sparkles.",
+  "it": "Clip animata: Astra Yao canta su un palco immerso in luce rosa e scintille."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_2f7e897c902f45d1ad32ecd3930c8ba7",
+  "en": "Signal Search banner art: Evelyn, short blonde hair and a long black coat, beside her W-Engine Heartstring Nocturne.",
+  "it": "Banner della Ricerca di segnali: Evelyn, capelli biondi corti e un lungo cappotto nero, accanto al suo W-Engine Heartstring Nocturne."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_481d2d7ebf634de999a9c6bdb6f1d045",
+  "en": "Animated clip from the program: a low camera angle on Evelyn's coat as she moves through a fight.",
+  "it": "Clip animata dal programma: un'inquadratura dal basso sul cappotto di Evelyn mentre si muove in combattimento."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_53396ff12c2c4a719bb71e5fe77e72d7",
+  "en": "S-Rank card art of Ellen Joe, a maid with short black hair, red eyes and a shark tail, holding her giant scissor blade.",
+  "it": "Illustrazione S-Rank di Ellen Joe, una cameriera con capelli neri corti, occhi rossi e coda da squalo, con la sua enorme lama a forbice."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_080bad75b0a1495fa19ac323cf884489",
+  "en": "Animated clip of Ellen fighting; the first frame is almost black.",
+  "it": "Clip animata di Ellen in combattimento; il primo fotogramma è quasi nero."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_52ebda8be94446c5abcef9c6626f32ff",
+  "en": "Signal Search banner art: Qingyi, an android with long green twin tails, leaping with her baton beside her W-Engine Ice-Jade Teapot.",
+  "it": "Banner della Ricerca di segnali: Qingyi, un'androide con lunghi codini verdi, in salto con il suo bastone accanto al W-Engine Ice-Jade Teapot."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_ffc391abc68b4a96b6e0d12c46c9df81",
+  "en": "Version 1.5 slide \"All-new outfits\": three outfit cards for Astra (Chandelier), Ellen (On Campus) and Nicole (Cunning Cutie).",
+  "it": "Slide della versione 1.5 \"Nuovi outfit\": tre carte costume per Astra (Chandelier), Ellen (On Campus) e Nicole (Cunning Cutie)."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_c13d48da60a24222bf835aeb1dec4a14",
+  "en": "Version 1.5 slide for the new gameplay mode Endless Tower: The Last Stand, showing a tall tower with numbered floors.",
+  "it": "Slide della versione 1.5 per la nuova modalità Endless Tower: The Last Stand, con un'alta torre a piani numerati."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_54521f2e6680477da6de2f132b05558f",
+  "en": "Version 1.5 slide for the event Hollow Zero: Cleanse Calamity, with a character in glasses reaching toward a green glow.",
+  "it": "Slide della versione 1.5 per l'evento Hollow Zero: Cleanse Calamity, con un personaggio con gli occhiali che tende la mano verso una luce verde."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_908d141293fb40d98afcf6dc50958acc",
+  "en": "Frame from the livestream: the Cleanse Calamity reward list, three tiers of Polychrome rewards.",
+  "it": "Fotogramma della diretta: la lista premi di Cleanse Calamity, tre livelli di ricompense in Polychrome."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_f760375696614fceb02f3b5c89d90b3d",
+  "en": "Version 1.5 slide for Mach 25, a single-player arcade racing game down an orange corridor.",
+  "it": "Slide della versione 1.5 per Mach 25, un gioco arcade di corsa in singolo lungo un corridoio arancione."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_865973139342437bbf1574f06afc243b",
+  "en": "Version 1.5 slide for Bizarre Brigade: Shared Dream, a two-player co-op arcade mode shown on an arcade cabinet screen.",
+  "it": "Slide della versione 1.5 per Bizarre Brigade: Shared Dream, una modalità arcade cooperativa per due giocatori, mostrata sullo schermo di un cabinato."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_80b753dbef7d4465af2c85a32d5bbdad",
+  "en": "Event slide \"The Day of Brilliant Wishes\": Bangboo and Eous celebrating under fireworks in New Eridu.",
+  "it": "Slide dell'evento \"The Day of Brilliant Wishes\": Bangboo ed Eous festeggiano sotto i fuochi d'artificio a New Eridu."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_4d4502f6a2b14ff3a0302b7da2b51e2f",
+  "en": "Event slide \"Elpis Ultimate Angler Championship\": Qingyi and friends fishing at a harbour.",
+  "it": "Slide dell'evento \"Elpis Ultimate Angler Championship\": Qingyi e amici pescano in un porto."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_e323002012524e0ebdadd9f291d739ed",
+  "en": "Event slide \"Godfinger Ultimate Showdown\": a cartoon character and a taxi bursting out of a colourful video game screen.",
+  "it": "Slide dell'evento \"Godfinger Ultimate Showdown\": un personaggio cartoon e un taxi escono da uno schermo di videogioco coloratissimo."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_ebf625e4896446c684d9a104432a2f07",
+  "en": "Event slide \"Click Click Hollow Reporter\": a Bangboo posing in front of an explosion with a big BOOM.",
+  "it": "Slide dell'evento \"Click Click Hollow Reporter\": un Bangboo in posa davanti a un'esplosione con un grande BOOM."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_1db7e75ab8794c7f9b7eeb8a77e65f45",
+  "en": "Event slide \"Today's Recommended Film\": video tapes scattered under the words Random Play.",
+  "it": "Slide dell'evento \"Today's Recommended Film\": videocassette sparse sotto la scritta Random Play."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_d4728b8e9daa43a3bf199855c69953d8",
+  "en": "Event slide \"A Dream Come True at Last\": chibi characters floating through a purple dream.",
+  "it": "Slide dell'evento \"A Dream Come True at Last\": personaggi chibi che fluttuano in un sogno viola."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_f1ec40f2490e4edbaefb385972679ba7",
+  "en": "Double rewards event art: a red-haired character at a desk with a sign reading Double.",
+  "it": "Illustrazione dell'evento a ricompense doppie: un personaggio dai capelli rossi a una scrivania con un cartello Double."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_b089e8722c2c4a0b961d732dd68f6e30",
+  "en": "Double rewards event art: a man in a suit beside a board of target posters marked x2.",
+  "it": "Illustrazione dell'evento a ricompense doppie: un uomo in completo accanto a una bacheca di bersagli segnati x2."
+ },
+ {
+  "slug": "1-5-patch-special-program-recap-discussion-zenless-zone-zero",
+  "pic": "38ba49_0023054583c24851bc0454aa66774541",
+  "en": "A small Bangboo in a red cap and jacket inside a gift box display, with presents around it.",
+  "it": "Un piccolo Bangboo con berretto e giacca rossi dentro una confezione regalo, circondato da pacchi."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "cover",
+  "en": "Zenless Zone Zero characters behind the words \"Patch 2.5 in less than 10 minutes\".",
+  "it": "Personaggi di Zenless Zone Zero dietro la scritta \"Patch 2.5 in less than 10 minutes\"."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_9c8553494c7c47f5b2f5ce5e7dc38867",
+  "en": "In-game Festival Special screen: a 20% off first ten-pull on a new channel, with Ye Shunguang and Jane featured.",
+  "it": "Schermata Festival Special nel gioco: sconto del 20% sulla prima decina in un nuovo canale, con Ye Shunguang e Jane in evidenza."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_28b2028cbfb642508a9d68a7c14984a4",
+  "en": "In-game banner \"Light Upon Fingertips\" for Ye Shunguang, a swordswoman with long brown hair and animal ears.",
+  "it": "Banner nel gioco \"Light Upon Fingertips\" per Ye Shunguang, una spadaccina con lunghi capelli castani e orecchie animali."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_c8af3aafc1024a228ece325fcf389694",
+  "en": "Post from the Angels of Delusion account with a pink-framed picture of the idol group, captioned \"It's not an official beginning, but it's kind of a start.\"",
+  "it": "Post dell'account Angels of Delusion con una foto del gruppo idol in una cornice rosa, con la frase \"It's not an official beginning, but it's kind of a start.\""
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_0fd7b9fa851c4a74b82b184f9a6a6c2f",
+  "en": "In-game pop-up inviting the player to claim Zhao, a pink-haired support with braids, plus upgrade supplies.",
+  "it": "Pop-up nel gioco che invita a ottenere Zhao, una supporto dai capelli rosa con le trecce, più materiali di potenziamento."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_bc2e1439bd9449e494a7eb22e82cb20e",
+  "en": "Reward screen \"Obtained\": Zhao, 100 Prototype Seals, 75 Senior Investigator logs and 200,000 Denny.",
+  "it": "Schermata premi \"Obtained\": Zhao, 100 Prototype Seal, 75 registri Senior Investigator e 200.000 Denny."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_ed00ae42915c43d589f5cf29b7983512",
+  "en": "Pop-up \"New Eridu City Fund Reward Update!\" listing the rewards of the battle pass upgrade.",
+  "it": "Pop-up \"New Eridu City Fund Reward Update!\" con le ricompense del pass battaglia potenziato."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_afe50721867f4f3fa6c28610de8ae4ee",
+  "en": "W-Engine exchange shop showing ten W-Engines on sale, each for 4 tokens.",
+  "it": "Negozio di scambio dei W-Engine con dieci W-Engine in vendita, ciascuno a 4 gettoni."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_521ffa03816d4a50beed22b1ed1cf354",
+  "en": "Pop-up \"Choose your New Eridu City Fund rewards\": pick base and advanced rewards before confirming.",
+  "it": "Pop-up \"Choose your New Eridu City Fund rewards\": si scelgono le ricompense base e avanzate prima di confermare."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_e2169f2bbf1b4616a54001ee2259bc53",
+  "en": "Battle pass comparison: Growth Plan upgrade at €9.99 next to the MAXI Premium Plan at €19.99, with their rewards.",
+  "it": "Confronto del pass battaglia: il potenziamento Growth Plan a 9,99 € accanto al Premium Plan MAXI a 19,99 €, con le relative ricompense."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_cf85aa20f8a64641a7debd84096c61b8",
+  "en": "Menu theme picker showing the Random Play theme, a premium plan reward that restyles the main menu.",
+  "it": "Selettore dei temi del menu con il tema Random Play, una ricompensa del piano premium che cambia lo stile del menu principale."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_dbbede05dafd4c9ba7f90d7285dff2cb",
+  "en": "Potential Vision screen: a close-up of a character's face beside six talent slots.",
+  "it": "Schermata Potential Vision: primo piano del volto di un personaggio accanto a sei slot talento."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_60b2fd7209a6484ead71649ba4e33931",
+  "en": "Event screen \"Filmgoer Thank-You Gift\": reward track up to 15,000 points, with an S-Rank W-Engine and an S-Rank Agent to redeem.",
+  "it": "Schermata dell'evento \"Filmgoer Thank-You Gift\": percorso premi fino a 15.000 punti, con un W-Engine S-Rank e un Agente S-Rank da riscattare."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_2c370e874a184207a4d5824afbbd726f",
+  "en": "Menu theme picker showing the \"San-Z\" theme, a graffiti-styled main menu earned in a limited-time event.",
+  "it": "Selettore dei temi del menu con il tema \"San-Z\", un menu principale in stile graffiti ottenuto in un evento a tempo."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_d613001740f249278ff806c33749717d",
+  "en": "Shop page \"Today's Outfit\": six character outfits, including Jane Doe's at 100% off and Ye Shunguang's at 20% off.",
+  "it": "Pagina del negozio \"Today's Outfit\": sei costumi, tra cui quello di Jane Doe scontato del 100% e quello di Ye Shunguang del 20%."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_183fb6124282460d943a04b0f15906bf",
+  "en": "Shop page for the Dawn Seeker's Ticket at €3.99: log in for 10 days to collect currency rewards.",
+  "it": "Pagina del negozio per il Dawn Seeker's Ticket a 3,99 €: accedendo per 10 giorni si ottengono ricompense in valuta."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_c5c6690a5e1d499bbfaebab1710baff5",
+  "en": "Bundle shop with six packs, from a €14.99 limited gift to packs bought with in-game currency.",
+  "it": "Negozio dei bundle con sei pacchetti, da un regalo limitato a 14,99 € a pacchetti acquistabili con valuta di gioco."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_df405a9147d54f978f12ca4c55e9c3bd",
+  "en": "In-game mail \"A Special Reward Dedicated to All Proxies\": the team's New Year letter with 1,000 premium currency attached.",
+  "it": "Posta nel gioco \"A Special Reward Dedicated to All Proxies\": la lettera di Capodanno del team con 1.000 di valuta premium allegati."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_aa13913195524e23b9b6dc6525a3713c",
+  "en": "Outpost (guild) page for a group called TZERØ, level 1, one member, tagged Famous Scenes, Quality Time, Tactics Review and Signal Collectors.",
+  "it": "Pagina dell'Avamposto (gilda) di un gruppo chiamato TZERØ, livello 1, un membro, con i tag Famous Scenes, Quality Time, Tactics Review e Signal Collectors."
+ },
+ {
+  "slug": "10-reasons-why-zzz-is-now-my-favorite-gacha",
+  "pic": "38ba49_da923843ea3a4a4084e2929abd96f9a4",
+  "en": "New Shiyu Defense map: five numbered domination stages on a red background.",
+  "it": "Nuova mappa di Shiyu Defense: cinque stadi di dominazione numerati su sfondo rosso."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "cover",
+  "en": "A band of armoured adventurers on a cliff, watching the sun set.",
+  "it": "Un gruppo di avventurieri in armatura su una scogliera osserva il tramonto."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_938c1206fa9d43119410b8afc710847e",
+  "en": "Wuthering Waves key art: a lone figure on a cliff above a misty, ruined landscape.",
+  "it": "Key art di Wuthering Waves: una figura solitaria su una scogliera sopra un paesaggio di rovine avvolto nella nebbia."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_32d22c880b1940859505431cc3a74de5",
+  "en": "Genshin Impact key art: the main characters leaping together across the sky.",
+  "it": "Key art di Genshin Impact: i protagonisti saltano insieme nel cielo."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_bce42c9229fb4e7c88eb89e495677340",
+  "en": "Tower of Fantasy key art: two girls floating face to face in blue water.",
+  "it": "Key art di Tower of Fantasy: due ragazze fluttuano faccia a faccia nell'acqua azzurra."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_79421a5e9a6b4f87aa7efb8d4641285c",
+  "en": "Honkai: Star Rail key art: the grey-haired Trailblazer in a black and yellow jacket, in a snowy city.",
+  "it": "Key art di Honkai: Star Rail: il Pioniere dai capelli grigi con giacca nera e gialla, in una città innevata."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_9cac5f4afb8249088cd8dbad429bf58c",
+  "en": "Alice Fiction key art: three characters with oversized weapons in a neon city street.",
+  "it": "Key art di Alice Fiction: tre personaggi con armi enormi in una strada al neon."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_b1e9033a62de4ff3810f6d2b4057d448",
+  "en": "Epic Seven key art: the logo surrounded by its heroes in a bright fantasy sky.",
+  "it": "Key art di Epic Seven: il logo circondato dagli eroi in un luminoso cielo fantasy."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_1dcf06c6795a4f5ca3ea98411c4b661e",
+  "en": "Aether Gazer key art: a team of fighters around a pink burst of light, with the line \"Join forces and protect the future\".",
+  "it": "Key art di Aether Gazer: una squadra di combattenti attorno a un'esplosione di luce rosa, con la frase \"Join forces and protect the future\"."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_849092e0a76c43e5ac67a39bf47a3648",
+  "en": "Zenless Zone Zero key art: the sibling Proxies Wise and Belle sitting on a pavement with Bangboo and a watermelon.",
+  "it": "Key art di Zenless Zone Zero: i fratelli Proxy Wise e Belle seduti sul marciapiede con dei Bangboo e un'anguria."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_9f5c2d8ac2bb4deb9d6dbd2f03a52829",
+  "en": "Arknights key art: Amiya, a girl with long rabbit ears, standing in a dark ruined city.",
+  "it": "Key art di Arknights: Amiya, una ragazza con lunghe orecchie da coniglio, in una città buia e in rovina."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_d5ab2d3eebcf46599ff43522fa3d7ffd",
+  "en": "Cardfight!! Vanguard Dear Days key art: seven characters holding cards over a starry background.",
+  "it": "Key art di Cardfight!! Vanguard Dear Days: sette personaggi con delle carte in mano su uno sfondo stellato."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_3d6109b312784ddd8568b95a02ee78ad",
+  "en": "Yu-Gi-Oh! Master Duel key art: a golden mechanical dragon above the logo.",
+  "it": "Key art di Yu-Gi-Oh! Master Duel: un drago meccanico dorato sopra il logo."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_71037cec7962400680e25fb9a7aff489",
+  "en": "Pokémon Trading Card Game Pocket logo.",
+  "it": "Logo di Pokémon Trading Card Game Pocket."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_e6c92ac505a24f9ba574a5170054583d",
+  "en": "BanG Dream! Girls Band Party! cover art: a group of girls in winter clothes posing together under bare trees.",
+  "it": "Copertina di BanG Dream! Girls Band Party!: un gruppo di ragazze in abiti invernali in posa insieme sotto alberi spogli."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_854da6affa1d4e58b4ab0d929d3ea682",
+  "en": "Project Sekai: Colorful Stage feat. Hatsune Miku key art: Miku and the game's singers leaping on a bright stage.",
+  "it": "Key art di Project Sekai: Colorful Stage feat. Hatsune Miku: Miku e i cantanti del gioco saltano su un palco luminoso."
+ },
+ {
+  "slug": "adventurers-guild-featured-content-cycle",
+  "pic": "38ba49_3ffb662359944e6aa5a71efaa47c6e6b",
+  "en": "Ensemble Stars!! art: four boy idols cheering on a confetti-filled stage.",
+  "it": "Illustrazione di Ensemble Stars!!: quattro idol ragazzi esultano su un palco pieno di coriandoli."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "cover",
+  "en": "A Zenless Zone Zero squad screen full of unlocked characters, under the words \"All Characters Unlocked? ZZZ vs HSR\".",
+  "it": "Una schermata squadra di Zenless Zone Zero piena di personaggi sbloccati, sotto la scritta \"All Characters Unlocked? ZZZ vs HSR\"."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_595e9722603b4b4dbd1c2cc20f5f794b",
+  "en": "Lost Void squad screen in Zenless Zone Zero: every Agent at level 60, available to pick.",
+  "it": "Schermata squadra di Lost Void in Zenless Zone Zero: tutti gli Agenti a livello 60, selezionabili."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_488eff60d75740129373c5da9d12f71b",
+  "en": "Zenless Zone Zero gameplay: Billy's S-Rank version attacking from a red motorcycle, damage numbers flying.",
+  "it": "Gameplay di Zenless Zone Zero: la versione S-Rank di Billy attacca da una moto rossa, tra numeri di danno."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_f4df80aa60394228b47f6a4ac7a7e6d2",
+  "en": "Menu theme picker with the \"San-Z\" theme, marked as obtained in a limited-time event.",
+  "it": "Selettore dei temi del menu con il tema \"San-Z\", indicato come ottenibile in un evento a tempo."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_f18fd046e53c4cda993190617bad0673",
+  "en": "The default Random Play menu theme, open next to the player character in the city.",
+  "it": "Il tema di base Random Play del menu, aperto accanto al personaggio del giocatore in città."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_2eaf518482a2483298ab01ae9ff617ac",
+  "en": "Honkai: Star Rail Divergent Universe character catalog, with trial characters at level 80.",
+  "it": "Catalogo personaggi del Divergent Universe di Honkai: Star Rail, con personaggi di prova a livello 80."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_68009fbb2eb64f479fe653c82f209e9b",
+  "en": "Honkai: Star Rail battle: an attack explodes in bright pink and gold light.",
+  "it": "Battaglia in Honkai: Star Rail: un attacco esplode in luce rosa e dorata."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_04ec8221f79746b289a6237dccc91950",
+  "en": "Honkai: Star Rail battle: a blinding golden burst fills the screen above the party of four.",
+  "it": "Battaglia in Honkai: Star Rail: un'accecante esplosione dorata riempie lo schermo sopra la squadra di quattro."
+ },
+ {
+  "slug": "all-characters-zzz-vs-hsr",
+  "pic": "38ba49_dccb403199464909a13899374be5c5ae",
+  "en": "Neverness to Everness gameplay: a character dashing through a graffiti-covered street, trailing red light.",
+  "it": "Gameplay di Neverness to Everness: un personaggio scatta in una strada piena di graffiti, con una scia di luce rossa."
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "cover",
+  "en": "The Angel Beats! logo over an aerial view of the school, with a piano in silhouette.",
+  "it": "Il logo di Angel Beats! sopra una veduta aerea della scuola, con un pianoforte in silhouette."
+ },
+ {
+  "slug": "beyond-not-against",
+  "pic": "cover",
+  "en": "A handwritten letter on a windowsill at sunset, beside an open glowing capsule toy, the sea outside.",
+  "it": "Una lettera scritta a mano sul davanzale al tramonto, accanto a una capsula giocattolo aperta e luminosa, con il mare fuori."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_12a3e03c184042138994e767e653a74e",
+  "en": "The new Nero Atlas character model: a young man with light brown hair in a dark blazer, waistcoat and tie, a badge on his sleeve.",
+  "it": "Il nuovo modello del personaggio Nero Atlas: un giovane con capelli castano chiaro in blazer scuro, gilet e cravatta, con uno stemma sulla manica."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_4a9abcc7466f44a0b503872b9ce932f9",
+  "en": "Close-up of the badge on Nero's sleeve: a golden shield with the TZERØ mark and a star.",
+  "it": "Dettaglio dello stemma sulla manica di Nero: uno scudo dorato con il marchio TZERØ e una stella."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_e51b610c91f545028a54c0b65687f6e6",
+  "en": "Nero's old and new models side by side: on the left with glasses and a red waistcoat, on the right the grown-up version without glasses.",
+  "it": "I modelli vecchio e nuovo di Nero affiancati: a sinistra con occhiali e gilet rosso, a destra la versione cresciuta senza occhiali."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_4b8f096a083848d7aa55a2d57490cdca",
+  "en": "Zenless Zone Zero art: Belle raising a sparkle beside Wise and a crowd of Agents.",
+  "it": "Illustrazione di Zenless Zone Zero: Belle alza una scintilla accanto a Wise e a un gruppo di Agenti."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_2ea8cebc3a7443fab228055ee5a2eca0",
+  "en": "Honkai: Star Rail key art: the Trailblazer in a black and yellow jacket.",
+  "it": "Key art di Honkai: Star Rail: il Pioniere con giacca nera e gialla."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_5d776bdb986c4ddf989e8105b7a4d50c",
+  "en": "Final Fantasy XIV: Endwalker key art: the Scions gathered under a blue and pink sky.",
+  "it": "Key art di Final Fantasy XIV: Endwalker: gli Scions riuniti sotto un cielo blu e rosa."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_1f6533e743e347539379e768438d8813",
+  "en": "Pokémon Legends: Z-A Nintendo Switch 2 Edition cover: trainers and Pokémon in Lumiose City at night.",
+  "it": "Copertina di Pokémon Legends: Z-A Nintendo Switch 2 Edition: allenatori e Pokémon a Luminopoli di notte."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_a7452353c8774a09a549596ca901b0af",
+  "en": "Pokémon Unite key art: Pikachu throwing a glowing ball above the logo.",
+  "it": "Key art di Pokémon Unite: Pikachu lancia una sfera luminosa sopra il logo."
+ },
+ {
+  "slug": "brand-new-days-tzerø-s-horizons-for-2026",
+  "pic": "38ba49_e6c92ac505a24f9ba574a5170054583d",
+  "en": "BanG Dream! Girls Band Party! cover art: a group of girls in winter clothes posing together under bare trees.",
+  "it": "Copertina di BanG Dream! Girls Band Party!: un gruppo di ragazze in abiti invernali in posa insieme sotto alberi spogli."
+ },
+ {
+  "slug": "breaking-the-habit",
+  "pic": "38ba49_d7e66aba2cd5496f9389bf2498f4b14b",
+  "en": "Two characters looking out at a planet from a space station window.",
+  "it": "Due personaggi osservano un pianeta dal finestrone di una stazione spaziale."
+ },
+ {
+  "slug": "breaking-the-habit",
+  "pic": "38ba49_011311047133498fa59e30da8e1e6a02",
+  "en": "Final Fantasy XIV: the forest city of Gridania, wooden houses around a glowing blue crystal in sunlight.",
+  "it": "Final Fantasy XIV: la città-foresta di Gridania, case di legno attorno a un cristallo blu luminoso illuminato dal sole."
+ },
+ {
+  "slug": "breaking-the-habit",
+  "pic": "38ba49_e36a1413eaa54bdeaaa648db51a01ea9",
+  "en": "Zenless Zone Zero event screen \"Filmgoer Thank-You Gift\": a reward track up to 15,000 points, with an S-Rank W-Engine and Agent to redeem.",
+  "it": "Schermata dell'evento di Zenless Zone Zero \"Filmgoer Thank-You Gift\": un percorso premi fino a 15.000 punti, con un W-Engine e un Agente S-Rank da riscattare."
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "cover",
+  "en": "Persona 5 scene where Makoto says \"It's mind control... They've been purposefully driven into a state of overadaptation.\"",
+  "it": "Scena di Persona 5 in cui Makoto dice \"It's mind control... They've been purposefully driven into a state of overadaptation.\""
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_aa158a3e99d44b488afdaaa268677f62",
+  "en": "Persona 5 scene where Morgana says \"Well I mean, they're overworked, brainwashed, AND forced to go up against an impossible enemy.\"",
+  "it": "Scena di Persona 5 in cui Morgana dice \"Well I mean, they're overworked, brainwashed, AND forced to go up against an impossible enemy.\""
+ },
+ {
+  "slug": "devlog-1-free-and-miriam",
+  "pic": "cover",
+  "en": "A sea view from a rusty railing at sunset, with the line \"This is the first time I don't lean on the fence by myself.\"",
+  "it": "Vista sul mare da una ringhiera arrugginita al tramonto, con la frase \"This is the first time I don't lean on the fence by myself.\""
+ },
+ {
+  "slug": "from-zerø",
+  "pic": "38ba49_fef72b8098ef4f77be51e1304ce5ce15",
+  "en": "A golden hexagonal game currency token.",
+  "it": "Un gettone dorato esagonale, una valuta di gioco."
+ },
+ {
+  "slug": "from-zerø",
+  "pic": "38ba49_e9932c52bc99481683be89cc733fd1f6",
+  "en": "Second-hand marketplace search for \"shark scale\": Beyblade X tops resold at around €60 each.",
+  "it": "Ricerca su un sito dell'usato per \"shark scale\": trottole Beyblade X rivendute a circa 60 € l'una."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_4ca0a3ad67ff441e9905348b8e18e9a5",
+  "en": "Arknights: Endfield headhunting banner for Laevatain, a red-haired operator, with the pity counter on screen.",
+  "it": "Banner di reclutamento di Arknights: Endfield per Laevatain, un'operatrice dai capelli rossi, con il contatore della pity a schermo."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_b6b9af09d7754f1ca4379bda6922843c",
+  "en": "Headhunting Details table: the featured operator rotates out after three banners.",
+  "it": "Tabella Headhunting Details: l'operatore in evidenza esce dopo tre banner."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_7d5edfdfe46d44b3b5a09dfab31ce642",
+  "en": "Genshin Impact banner \"Ballad in Goblets\" for Venti, the Windborne Bard.",
+  "it": "Banner di Genshin Impact \"Ballad in Goblets\" per Venti, il Bardo del vento."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_7b63a69d50d843d3ae4fea4e3bcf1355",
+  "en": "Genshin Impact weapon banner \"Epitome Invocation\" with Wolf's Gravestone and Staff of Homa.",
+  "it": "Banner armi di Genshin Impact \"Epitome Invocation\" con Wolf's Gravestone e Staff of Homa."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_08f09b97eb21413dab17429b1aadc8f6",
+  "en": "Honkai: Star Rail Eidolon screen for The Herta, six portraits around a glowing centre, Eidolon 2 \"Wind Through Keyhole\" selected.",
+  "it": "Schermata degli Eidolon di Honkai: Star Rail per The Herta, sei ritratti attorno a un centro luminoso, con l'Eidolon 2 \"Wind Through Keyhole\" selezionato."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_67c65885259b47bb86554438659eb474",
+  "en": "Wuthering Waves weapon banner \"Absolute Pulsation\": the chosen 5-star weapon is guaranteed within 80 pulls.",
+  "it": "Banner armi di Wuthering Waves \"Absolute Pulsation\": l'arma a 5 stelle scelta è garantita entro 80 tentativi."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_18881d3c953b42f69cf8a110c23562ae",
+  "en": "Zenless Zone Zero Signal Search rerun poster: Alice, Soldier 0 Anby and Astra Yao, with first S-Rank guaranteed and 20% off the first ten-pull.",
+  "it": "Poster delle riproposte della Ricerca di segnali di Zenless Zone Zero: Alice, Soldier 0 Anby e Astra Yao, con il primo S-Rank garantito e il 20% di sconto sulla prima decina."
+ },
+ {
+  "slug": "gacha-changes-2026",
+  "pic": "38ba49_cd32aebcfd694055a2dc5e130969dcb8",
+  "en": "Arknights: Endfield acquisition center: weapons on a rack that can be bought with points instead of pulled.",
+  "it": "Centro acquisizioni di Arknights: Endfield: armi su una rastrelliera acquistabili con punti invece che con le estrazioni."
+ },
+ {
+  "slug": "game-design-bits-ren-py-visual-novel-making",
+  "pic": "cover",
+  "en": "The Doki Doki Literature Club title screen, four schoolgirls beside the menu.",
+  "it": "La schermata del titolo di Doki Doki Literature Club, quattro studentesse accanto al menu."
+ },
+ {
+  "slug": "genshin-impact-main-events",
+  "pic": "cover",
+  "en": "Genshin Impact's Nahida, a small girl with white hair, on a glowing swing in a green forest.",
+  "it": "Nahida di Genshin Impact, una bambina dai capelli bianchi, su un'altalena luminosa in una foresta verde."
+ },
+ {
+  "slug": "genshin-impact-main-events",
+  "pic": "38ba49_734ca117de7d442191cda2b615b8dcab",
+  "en": "Nahida from Genshin Impact on a glowing vine swing in a forest clearing.",
+  "it": "Nahida di Genshin Impact su un'altalena di rampicanti luminosi in una radura."
+ },
+ {
+  "slug": "how-not-to-play-rhythm-games",
+  "pic": "cover",
+  "en": "BanG Dream! event screen for \"Go! Phantom Thieves of Twilight\", with event points and ranking #3552.",
+  "it": "Schermata dell'evento di BanG Dream! \"Go! Phantom Thieves of Twilight\", con i punti evento e la posizione #3552 in classifica."
+ },
+ {
+  "slug": "how-not-to-play-rhythm-games",
+  "pic": "38ba49_675bdc8e95774e8aac29cce0c05ae843",
+  "en": "BanG Dream! event screen: 15,491 event points, rank #3552, the next story unlocked at 6,509 points.",
+  "it": "Schermata evento di BanG Dream!: 15.491 punti evento, posizione #3552, la prossima storia si sblocca a 6.509 punti."
+ },
+ {
+  "slug": "how-not-to-play-rhythm-games",
+  "pic": "38ba49_1c0ebf332f93440d9e7fe815a53f2b53",
+  "en": "BanG Dream! event ranking: the top three players, with the Girls Band Party logo and characters on the right.",
+  "it": "Classifica di un evento di BanG Dream!: i primi tre giocatori, con il logo di Girls Band Party e i personaggi a destra."
+ },
+ {
+  "slug": "how-not-to-play-rhythm-games",
+  "pic": "38ba49_21b77d68b8b04ac8b95d0b5238697295",
+  "en": "Project Sekai gacha \"Fluffy Dreamland\": drop rates increased for limited-time characters, with Emu Otori featured.",
+  "it": "Gacha di Project Sekai \"Fluffy Dreamland\": probabilità aumentate per personaggi a tempo limitato, con Emu Otori in evidenza."
+ },
+ {
+  "slug": "how-not-to-play-rhythm-games",
+  "pic": "38ba49_75e87ac5fc3540f08b9d984815e82fc2",
+  "en": "Cover of the song \"EXIST\" by RAISE A SUILEN: white brush lettering over teal marbled paint.",
+  "it": "Copertina del brano \"EXIST\" dei RAISE A SUILEN: scritta bianca a pennello su vernice marmorizzata verde acqua."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "cover",
+  "en": "A tilted screenshot of The Herta's six Eidolons in Honkai: Star Rail.",
+  "it": "Uno screenshot inclinato dei sei Eidolon di The Herta in Honkai: Star Rail."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_86783c2ad37e4c7d8cb1c8d34f467fc5",
+  "en": "Pokémon Red and Blue: Pallet Town on the Game Boy, three small houses inside a fence.",
+  "it": "Pokémon Rosso e Blu: Biancavilla sul Game Boy, tre casette dentro un recinto."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_3aae4273a3f946eaaee0f0fb27588c43",
+  "en": "Ultima Online: a player's house with a garden full of plants, seen from above, with the round minimap.",
+  "it": "Ultima Online: la casa di un giocatore con un giardino pieno di piante, vista dall'alto, con la minimappa rotonda."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_02a4b3ec403f4ce1bae0f09537016691",
+  "en": "Final Fantasy XIV: Gridania's crystal plaza, wooden buildings and a blue crystal among trees.",
+  "it": "Final Fantasy XIV: la piazza del cristallo di Gridania, edifici di legno e un cristallo blu tra gli alberi."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_f5a310b4a4e54b2d9291f5acc463b5fc",
+  "en": "Genshin Impact: a wide view of green hills, a lake and a city under a blue sky, with the logo in the corner.",
+  "it": "Genshin Impact: un'ampia veduta di colline verdi, un lago e una città sotto il cielo azzurro, con il logo nell'angolo."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_ed2ebcc44f984154870243fb4cfe43ee",
+  "en": "Genshin Impact wish screen for the \"Ballad in Goblets\" banner featuring Venti.",
+  "it": "Schermata dei desideri di Genshin Impact per il banner \"Ballad in Goblets\" con Venti."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_96977e9160394b5da9bb8667c196ed21",
+  "en": "A Genshin Impact party of four: Chongyun, Barbara, Sucrose and Diona.",
+  "it": "Una squadra di quattro in Genshin Impact: Chongyun, Barbara, Sucrose e Diona."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_8a301ae26c4145e094706b1fb605c411",
+  "en": "Albedo, a blond alchemist, standing on the snowy mountain of Dragonspine in Genshin Impact.",
+  "it": "Albedo, un alchimista biondo, sulla montagna innevata di Dragonspine in Genshin Impact."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_346f2baa17af4f0e8d24693b426fced7",
+  "en": "Tower of Fantasy: two characters looking over a wide valley with a river and distant towers.",
+  "it": "Tower of Fantasy: due personaggi osservano un'ampia valle con un fiume e torri in lontananza."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_7b78773c42e84557bd9cd53677c919b2",
+  "en": "Genshin Impact item card for Dodoco Tales, a limited 4-star catalyst book.",
+  "it": "Scheda oggetto di Genshin Impact per Dodoco Tales, un catalizzatore a 4 stelle a tempo limitato."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_1ec8880e25374b3db991bfaff46ec3b9",
+  "en": "An old planning board of game banners sorted into columns by genre: action RPG, RPG, MMO, trading card game, rhythm game, tower defense and MOBA.",
+  "it": "Una vecchia bacheca di pianificazione con i banner dei giochi ordinati in colonne per genere: action RPG, RPG, MMO, gioco di carte collezionabili, rhythm game, tower defense e MOBA."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_b690e1b895d8471f87bf5b4af6e24ad1",
+  "en": "The Herta's six Eidolons in Honkai: Star Rail, shown tilted like a magazine page.",
+  "it": "I sei Eidolon di The Herta in Honkai: Star Rail, inclinati come una pagina di rivista."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_52343db8550240e78fc1794778c66ef2",
+  "en": "Zenless Zone Zero event screen \"Filmgoer Thank-You Gift\" with its reward track.",
+  "it": "Schermata dell'evento di Zenless Zone Zero \"Filmgoer Thank-You Gift\" con il percorso premi."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_07679c68142a47ad813b84d533b73582",
+  "en": "Persona 3 Reload key art: the protagonist sinking through deep blue water, beside the P3 Reload logo.",
+  "it": "Key art di Persona 3 Reload: il protagonista sprofonda nell'acqua blu intenso, accanto al logo P3 Reload."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_1a9a9395831c436bad7e582e6778956b",
+  "en": "Pokémon Legends: Z-A key art: trainers and Pokémon facing a giant Pokémon in Lumiose City at night.",
+  "it": "Key art di Pokémon Legends: Z-A: allenatori e Pokémon davanti a un Pokémon gigante a Luminopoli di notte."
+ },
+ {
+  "slug": "how-striving-for-beauty-led-me-astray",
+  "pic": "38ba49_53745342abc14167876f6b9959d6c74a",
+  "en": "Ratchet & Clank: Rift Apart key art: Ratchet and Rivet charging out of a purple rift.",
+  "it": "Key art di Ratchet & Clank: Rift Apart: Ratchet e Rivet escono di corsa da una fenditura viola."
+ },
+ {
+  "slug": "ideator-claude-tester-how-starchasers-gets-made",
+  "pic": "cover",
+  "en": "A small airship sailing through a purple night sky past a trail of stars and planets.",
+  "it": "Una piccola aeronave naviga in un cielo notturno viola lungo una scia di stelle e pianeti."
+ },
+ {
+  "slug": "introducing-tzero-a-resource-optimal-tiering-team",
+  "pic": "cover",
+  "en": "The TZERO banner, \"Team Zero-Errors & Resource Optimization\", with a star emblem.",
+  "it": "Il banner di TZERO, \"Team Zero-Errors & Resource Optimization\", con un emblema a stella."
+ },
+ {
+  "slug": "introducing-tzero-a-resource-optimal-tiering-team",
+  "pic": "38ba49_b96808b6a3ae4b459ae923f609264d3e",
+  "en": "The TZERO banner: \"Team Zero-Errors & Resource Optimization\", with a bronze star emblem.",
+  "it": "Il banner di TZERO: \"Team Zero-Errors & Resource Optimization\", con un emblema a stella color bronzo."
+ },
+ {
+  "slug": "introducing-tzero-a-resource-optimal-tiering-team",
+  "pic": "38ba49_6121d1473fa8439aac2b26cb6434dbec",
+  "en": "A rainbow star icon, BanG Dream!'s premium currency.",
+  "it": "Un'icona a stella arcobaleno, la valuta premium di BanG Dream!."
+ },
+ {
+  "slug": "introducing-tzero-a-resource-optimal-tiering-team",
+  "pic": "38ba49_b9c626ca91ec43e499b1a25b5a8bd52f",
+  "en": "BanG Dream! \"Dream Festival\" gacha banner: 4-star drop rates doubled.",
+  "it": "Banner del gacha \"Dream Festival\" di BanG Dream!: probabilità delle carte a 4 stelle raddoppiate."
+ },
+ {
+  "slug": "introducing-tzero-a-resource-optimal-tiering-team",
+  "pic": "38ba49_ba21b01fb3aa4fbab0460cb0ac94dcb6",
+  "en": "BanG Dream! event gift box contents: 180 items left in box 6, from 100,000 coins to tickets and stars.",
+  "it": "Contenuto della scatola regalo di un evento di BanG Dream!: 180 oggetti rimasti nella scatola 6, da 100.000 monete a biglietti e stelle."
+ },
+ {
+  "slug": "introducing-tzero-a-resource-optimal-tiering-team",
+  "pic": "38ba49_31d92190fb804811aa33ea939a729b5f",
+  "en": "A grid of BanG Dream! event banners sorted by year, from 2017 to 2023.",
+  "it": "Una griglia di banner degli eventi di BanG Dream! ordinati per anno, dal 2017 al 2023."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "cover",
+  "en": "The Beyblade X banner with three young bladers holding their launchers.",
+  "it": "Il banner di Beyblade X con tre giovani blader che impugnano i lanciatori."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_a6f2055e79a54d03ad66be795143283f",
+  "en": "Second-hand marketplace search for \"shark scale\": Beyblade X tops listed from about €65 to €180.",
+  "it": "Ricerca su un sito dell'usato per \"shark scale\": trottole Beyblade X in vendita da circa 65 a 180 €."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_dc0b5be1f42e49ba91d326fb5bd903b6",
+  "en": "Three Beyblade X combos laid out on printed deck cards, each with blade, ratchet and bit.",
+  "it": "Tre combo di Beyblade X disposte su carte deck stampate, ognuna con lama, ratchet e bit."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_811bd32562bb44d2a1e65a27a0fcfed3",
+  "en": "Box of the Beyblade X CX-00 Evangelion Deck Set, with three Evangelion-themed tops.",
+  "it": "Confezione del Beyblade X CX-00 Evangelion Deck Set, con tre trottole a tema Evangelion."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_acde168482404fbaaaa690bcd6a66fd7",
+  "en": "The Shark Scale blade: a silver and purple Beyblade X blade with a shark emblem in the centre.",
+  "it": "La lama Shark Scale: una lama Beyblade X argento e viola con l'emblema di uno squalo al centro."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_8cd3942db42d47f4bb0811ecfb91d7db",
+  "en": "A blue Beyblade X ratchet, the ring that joins blade and bit.",
+  "it": "Un ratchet blu di Beyblade X, l'anello che unisce lama e bit."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_a76b635152624209971e50ce7a615f71",
+  "en": "A red Beyblade X bit, the tip a top spins on.",
+  "it": "Un bit rosso di Beyblade X, la punta su cui gira la trottola."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_a9728880d1b24a16b4882b50fa05f0ab",
+  "en": "Hasbro Beyblade X Winder Launcher in its package.",
+  "it": "Il Winder Launcher di Beyblade X della Hasbro nella sua confezione."
+ },
+ {
+  "slug": "introduction-to-beyblade-x",
+  "pic": "38ba49_cc238cb424f84870aaf72b712a7272e7",
+  "en": "The Beyblade X Xtreme stadium: a clear arena with a green rail around its edge.",
+  "it": "Lo stadio Xtreme di Beyblade X: un'arena trasparente con un binario verde lungo il bordo."
+ },
+ {
+  "slug": "just-don-t-play-gacha-games-and-social-relevance",
+  "pic": "cover",
+  "en": "Cardfight!! Vanguard anime characters in school uniforms under cherry blossoms.",
+  "it": "Personaggi dell'anime Cardfight!! Vanguard in uniforme scolastica sotto i ciliegi in fiore."
+ },
+ {
+  "slug": "just-don-t-play-gacha-games-and-social-relevance",
+  "pic": "38ba49_f7954ba8d6cb4b4aa788edf3fc46edbb",
+  "en": "Tower of Fantasy weapons screen: an SSR blade at level 140 with its stats.",
+  "it": "Schermata delle armi di Tower of Fantasy: una lama SSR al livello 140 con le sue statistiche."
+ },
+ {
+  "slug": "looking-for-tzerø-experiencing-beauty-in-games",
+  "pic": "38ba49_a76899da7aa545f898d5bb0e2add246e",
+  "en": "Zenless Zone Zero: a character striking amid lightning in front of a huge orange \"WIPEOUT\".",
+  "it": "Zenless Zone Zero: un personaggio colpisce tra i fulmini davanti a una grande scritta arancione \"WIPEOUT\"."
+ },
+ {
+  "slug": "looking-for-tzerø-experiencing-beauty-in-games",
+  "pic": "38ba49_d2cc4104869d4a4aa5c965206a365192",
+  "en": "Log Horizon anime art: a band of adventurers posing together.",
+  "it": "Illustrazione dell'anime Log Horizon: un gruppo di avventurieri in posa insieme."
+ },
+ {
+  "slug": "madoka-walpurgisnacht-rising-worst-film-best-ending",
+  "pic": "madoka-walpurgisnacht/homura-magical-girl",
+  "en": "Homura as a magical girl, in a white and grey outfit with dark tights.",
+  "it": "Homura come ragazza magica, in un abito bianco e grigio con calze scure."
+ },
+ {
+  "slug": "madoka-walpurgisnacht-rising-worst-film-best-ending",
+  "pic": "madoka-walpurgisnacht/homura-ordinary",
+  "en": "Homura as a schoolgirl, in a cream school uniform and plaid skirt.",
+  "it": "Homura come studentessa, in uniforme scolastica color crema e gonna a quadri."
+ },
+ {
+  "slug": "madoka-walpurgisnacht-rising-worst-film-best-ending",
+  "pic": "madoka-walpurgisnacht/madoka-magical-girl",
+  "en": "Madoka as a magical girl, in a pink frilled dress, one leg raised.",
+  "it": "Madoka come ragazza magica, in un abito rosa con balze, una gamba sollevata."
+ },
+ {
+  "slug": "madoka-walpurgisnacht-rising-worst-film-best-ending",
+  "pic": "madoka-walpurgisnacht/madoka-ordinary",
+  "en": "Madoka as a schoolgirl, in a cream school uniform and plaid skirt.",
+  "it": "Madoka come studentessa, in uniforme scolastica color crema e gonna a quadri."
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_573a36c8edc94c65b2247a22af801355",
+  "en": "Haruhi Suzumiya frowning straight at the viewer",
+  "it": "Haruhi Suzumiya guarda accigliata dritto verso chi osserva"
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_4a751bdae66f4c978452c57c0a440cb5",
+  "en": "The SSS members gathered in a dark room around a lit screen, planning their next mission",
+  "it": "I membri della SSS riuniti in una stanza buia attorno a uno schermo acceso, mentre pianificano la prossima missione"
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_41a1697b74c0425f9ea4555b46898ef1",
+  "en": "Girls Dead Monster playing live on a stage under bright lights",
+  "it": "Le Girls Dead Monster suonano dal vivo su un palco sotto luci intense"
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_99bc2cdb1ccf4cc29729f282d9bd0db2",
+  "en": "Kanade Tachibana, the white-haired student council president, on the school rooftop",
+  "it": "Kanade Tachibana, la presidente del consiglio studentesco dai capelli bianchi, sul tetto della scuola"
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_06edc55ee75e4131a06d0808750328bb",
+  "en": "Yuri and Otonashi face to face, very close",
+  "it": "Yuri e Otonashi faccia a faccia, vicinissimi"
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_fe9002029085489386e01f8241d03b61",
+  "en": "SSS members sent flying in one of the series' slapstick deaths",
+  "it": "Membri della SSS sbalzati in aria in una delle morti comiche della serie"
+ },
+ {
+  "slug": "angel-beats-review",
+  "pic": "38ba49_41c3fb4c89b04cfc854077850c9859d2",
+  "en": "Otonashi pulling a face at a startled classmate",
+  "it": "Otonashi fa una smorfia a un compagno di classe sorpreso"
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_4210bb6da2d04e18acc6f92fc24ad368",
+  "en": "Persona 5 Palace scene with a worker's whisper: \"I was told that others have high hopes for me\"",
+  "it": "Scena di un Palazzo di Persona 5 con il sussurro di un lavoratore: \"I was told that others have high hopes for me\""
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_19dbf2045ecc42ce8e60c1420e79f803",
+  "en": "Persona 5 Palace scene with a worker's whisper: \"I am better than them! I have to work harder than anyone else!\"",
+  "it": "Scena di un Palazzo di Persona 5 con il sussurro di un lavoratore: \"I am better than them! I have to work harder than anyone else!\""
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_fd1c4d5b07724389ba53d2cf176e98e2",
+  "en": "Persona 5 Palace scene with a whisper: \"Life is only work, they make you surrender your hopes, dreams, personality\"",
+  "it": "Scena di un Palazzo di Persona 5 con un sussurro: \"Life is only work, they make you surrender your hopes, dreams, personality\""
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_62b88b70e81449aa979f8854edd985aa",
+  "en": "Makoto in Persona 5: \"It's mind control… They've been purposefully driven into a state of overadaptation.\"",
+  "it": "Makoto in Persona 5: \"It's mind control… They've been purposefully driven into a state of overadaptation.\""
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_3101f52612e442fca09b10cf60f59aa7",
+  "en": "Ryuji in Persona 5: the workers still respect their boss even though they see coworkers collapse from overwork",
+  "it": "Ryuji in Persona 5: i lavoratori rispettano ancora il loro capo anche se vedono i colleghi crollare per il troppo lavoro"
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_e6c11fcd9efd453a81679fb80ec5e9c7",
+  "en": "Yusuke in Persona 5: \"When a person is continually faced with oppression, they come to welcome its presence.\"",
+  "it": "Yusuke in Persona 5: \"When a person is continually faced with oppression, they come to welcome its presence.\""
+ },
+ {
+  "slug": "consulting-firms-identity-persona-5",
+  "pic": "38ba49_7f1195742b9b49f58429c72280ea9ca4",
+  "en": "Yusuke in Persona 5: \"The employees are being dumped into that incinerator…!\"",
+  "it": "Yusuke in Persona 5: \"The employees are being dumped into that incinerator…!\""
+ }
+]

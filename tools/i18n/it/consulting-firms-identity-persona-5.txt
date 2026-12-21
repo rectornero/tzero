@@ -7,7 +7,7 @@ Premessa Sto giocando a Persona 5, uno splendido videogioco slice-of-life sulla 
 ## b1
 Fase 1: costruire grandi aspettative
 ## b2.alt
-cfa_expectations.jpg
+Scena di un Palazzo di Persona 5 con il sussurro di un lavoratore: "I was told that others have high hopes for me"
 ## b3
 Ho deciso di entrare in una società di consulenza per questo: <1>grandi aspettative</1>. Ti dicono che avrai splendide opportunità di carriera, un terreno fertile per far crescere le tue competenze, e ti dicono anche che guadagnerai bene se continui a puntare in alto. Questo, ovviamente, crea aspettative.
 ## b4
@@ -21,7 +21,7 @@ Però non puoi saperlo, nella Fase 1. La Fase 1 è solo bella. Arrivi al lavoro 
 ## b8
 Fase 2: essere all'altezza delle aspettative
 ## b9.alt
-cfa_living_up.jpg
+Scena di un Palazzo di Persona 5 con il sussurro di un lavoratore: "I am better than them! I have to work harder than anyone else!"
 ## b10
 Con il passare dei giorni ti chiedono di impegnarti di più. Ti assegnano più compiti, e ti fai l'illusione che significhi che ti considerano bravo, quindi ti chiedono di più. O che il progetto sia così figo che serve qualcuno di bravo. Cioè tu.
 ## b11
@@ -41,7 +41,7 @@ Quindi hai iniziato a lavorare con grandi aspettative, e ci stai stando dietro c
 ## b18
 Fase 3: convivere con le aspettative
 ## b19.alt
-cfa_losing_hopes.jpg
+Scena di un Palazzo di Persona 5 con un sussurro: "Life is only work, they make you surrender your hopes, dreams, personality"
 ## b20
 Ricordo un giorno (che non è stato il mio ultimo) in cui mi sono sorpreso a dire "Il caffè col gelato è l'unico momento di felicità della mia giornata". Credo di essere stato almeno serio a metà. Il mio manager ha riso, chiedendomi come potessi uscirmene con una cosa del genere.
 ## b21
@@ -53,21 +53,21 @@ Beh, la cosa è precipitata in fretta verso l'abisso. Stavo scendendo la mia sca
 ## b24
 <1>Erano le </1><2>dieci di sera</2><3>. Ero in ufficio, </3><4>a lavorare</4><5>.</5> Ho fatto una breve chiamata con un amico, dicendogli "Sto bene. Mi sento a casa." Mi fa… paura, ripensarci. Ero in una stanza vuota, da solo, senza luce del sole, senza speranze, né sogni, né personalità. Ero vuoto. Ma non riuscivo a sentirlo. Mi sembrava solo… comodo.
 ## b25.alt
-cfa_mindcontrol.jpg
+Makoto in Persona 5: "It's mind control… They've been purposefully driven into a state of overadaptation."
 ## b26
 C'è di più:<1> quando ti ritrovi in quello stato, devi giustificarlo a te stesso</1>. Hai rinunciato a tutto tranne il lavoro, quindi il lavoro deve piacerti. Significa che ci sei dentro al 200%, e che… probabilmente ami il tuo manager.
 ## b27.alt
-stoccolma.jpg
+Ryuji in Persona 5: i lavoratori rispettano ancora il loro capo anche se vedono i colleghi crollare per il troppo lavoro
 ## b28
 Le persone intorno a te stanno perdendo tutto ciò che hanno. Come detto prima: speranze, sogni, personalità. Qualsiasi obiezione possa sollevare un maniaco del lavoro viene travolta dal fatto che <1>NON LASCI LA TUA POSTAZIONE fino a sera tardi</1><2>.</2> A quell'ora sei esausto. Rinunci automaticamente alla vita sociale per sopravvivere. Non te ne rendi del tutto conto, però. Pensi che sia normale. Anch'io pensavo che fosse normale.
 ## b29.alt
-lobotomised.jpg
+Yusuke in Persona 5: "When a person is continually faced with oppression, they come to welcome its presence."
 ## b30
 Per loro è partita vinta. Per te è game over. A questo punto non puoi fare nulla. Oppure, forse, sei abbastanza fortunato che succeda e basta…
 ## b31
 Fase 4: convivere con le aspettative BURNOUT
 ## b32.alt
-askingair
+Scena di Persona 5 in cui Morgana dice "Well I mean, they're overworked, brainwashed, AND forced to go up against an impossible enemy."
 ## b33
 Ero stanco. Molto stanco, intendo: assonnato. Avevo anche qualche problema in famiglia, quindi ero assonnato e preoccupato. Uno dei miei manager teneva alta la pressione sul mio lavoro, lamentandosi in modo passivo del mio basso rendimento. Ho preso l'iniziativa e ne ho parlato con l'altro manager. Mi ha detto che era un problema, che dovevo continuare così. Gli ho detto che non potevo, che ero senza risorse, che mi serviva aiuto, che le cose si potevano gestire meglio. Mi ha risposto:
 ## b34
@@ -81,7 +81,7 @@ Beh, ho rifiutato. Questo mi ha portato alla Fase 5.
 ## b38
 Fase 5: dimissioni forzate
 ## b39.alt
-dismissal.jpg
+Yusuke in Persona 5: "The employees are being dumped into that incinerator…!"
 ## b40
 Oh, bene. Quindi restavo. Non potevano farci nulla, avevo un contratto solido. Oppure… potevano?
 ## b41

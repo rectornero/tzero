@@ -292,3 +292,47 @@ Evelyn Chevalier
 Ellen Joe
 ## b139.poll3
 Qinyi
+## b6.alt
+Banner della Ricerca di segnali: Astra Yao, lunghi capelli scuri e un abito di scena rosso e bianco, con uno scettro dorato accanto al suo W-Engine Elegant Vanity.
+## b28.alt
+Clip animata: Astra Yao canta su un palco immerso in luce rosa e scintille.
+## b34.alt
+Banner della Ricerca di segnali: Evelyn, capelli biondi corti e un lungo cappotto nero, accanto al suo W-Engine Heartstring Nocturne.
+## b46.alt
+Clip animata dal programma: un'inquadratura dal basso sul cappotto di Evelyn mentre si muove in combattimento.
+## b50.alt
+Illustrazione S-Rank di Ellen Joe, una cameriera con capelli neri corti, occhi rossi e coda da squalo, con la sua enorme lama a forbice.
+## b62.alt
+Clip animata di Ellen in combattimento; il primo fotogramma è quasi nero.
+## b69.alt
+Banner della Ricerca di segnali: Qingyi, un'androide con lunghi codini verdi, in salto con il suo bastone accanto al W-Engine Ice-Jade Teapot.
+## b91.alt
+Slide della versione 1.5 "Nuovi outfit": tre carte costume per Astra (Chandelier), Ellen (On Campus) e Nicole (Cunning Cutie).
+## b105.alt
+Slide della versione 1.5 per la nuova modalità Endless Tower: The Last Stand, con un'alta torre a piani numerati.
+## b109.alt
+Slide della versione 1.5 per l'evento Hollow Zero: Cleanse Calamity, con un personaggio con gli occhiali che tende la mano verso una luce verde.
+## b111.alt
+Fotogramma della diretta: la lista premi di Cleanse Calamity, tre livelli di ricompense in Polychrome.
+## b113.alt
+Slide della versione 1.5 per Mach 25, un gioco arcade di corsa in singolo lungo un corridoio arancione.
+## b115.alt
+Slide della versione 1.5 per Bizarre Brigade: Shared Dream, una modalità arcade cooperativa per due giocatori, mostrata sullo schermo di un cabinato.
+## b124.g0.alt
+Slide dell'evento "The Day of Brilliant Wishes": Bangboo ed Eous festeggiano sotto i fuochi d'artificio a New Eridu.
+## b124.g1.alt
+Slide dell'evento "Elpis Ultimate Angler Championship": Qingyi e amici pescano in un porto.
+## b124.g2.alt
+Slide dell'evento "Godfinger Ultimate Showdown": un personaggio cartoon e un taxi escono da uno schermo di videogioco coloratissimo.
+## b124.g3.alt
+Slide dell'evento "Click Click Hollow Reporter": un Bangboo in posa davanti a un'esplosione con un grande BOOM.
+## b124.g4.alt
+Slide dell'evento "Today's Recommended Film": videocassette sparse sotto la scritta Random Play.
+## b124.g5.alt
+Slide dell'evento "A Dream Come True at Last": personaggi chibi che fluttuano in un sogno viola.
+## b124.g6.alt
+Illustrazione dell'evento a ricompense doppie: un personaggio dai capelli rossi a una scrivania con un cartello Double.
+## b124.g7.alt
+Illustrazione dell'evento a ricompense doppie: un uomo in completo accanto a una bacheca di bersagli segnati x2.
+## b134.alt
+Un piccolo Bangboo con berretto e giacca rossi dentro una confezione regalo, circondato da pacchi.

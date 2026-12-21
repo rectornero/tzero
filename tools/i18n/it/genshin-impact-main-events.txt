@@ -32,3 +32,5 @@ I personaggi (sbloccarne di nuovi, la loro storia, il gameplay)
 La storia (storia principale e storie degli eventi principali)
 ## b4.poll3
 Eventi / gioco tranquillo (ottenere ricompense, fare il resto con calma)
+## b1.alt
+Nahida di Genshin Impact su un'altalena di rampicanti luminosi in una radura.
