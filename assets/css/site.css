@@ -329,7 +329,7 @@ html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
   html body a.brand{padding-block:10px;margin-block:-10px}
   html body>header .main-nav a{min-width:44px}
   html body .crumbs a{display:inline-block;padding:15px 3px;margin:-15px -3px}
-  html body :is(.gm-play,.post-meta a.tag,.gm-jump a,.gm-yt-btn,.gm-sub-sm,.share-btn,.shelf-tabs a){position:relative}
+  html body :is(.post-meta a.tag,.gm-jump a,.gm-yt-btn,.gm-sub-sm,.share-btn,.shelf-tabs a){position:relative}
   html body .gm-play::after,html body .post-meta a.tag::after,html body .gm-jump a::after,html body .gm-yt-btn::after,
   html body .gm-sub-sm::after,html body .share-btn::after,html body .shelf-tabs a::after{content:"";position:absolute;inset:-6px -2px}
   html body .gm-play::after{inset:-10px -6px}

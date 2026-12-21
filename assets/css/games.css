@@ -831,27 +831,23 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-write:focus-visible{outline:3px solid var(--red,#d7182a);outline-offset:2px}
 
 /* ---------- Phone polish (21 Dec 2026, thread "Polish the site for phones") ----------
-   Card gauges: labels at the 12 px floor; on phones the row takes the card's full width under the postage stamp, so
+   Card gauges: labels at the 12 px floor; the row takes the card's full width under the postage stamp, so
    "Divertimento" (Italian) no longer runs into Libertà, and the article count moves up beside the stamp. */
 .cp-three.mini .cp-k{font-size:12px;letter-spacing:.04em}
 .cp-three.mini{align-items:start}
-@media (max-width:640px){
-  .cp-three.mini{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:6px}
-  .cp-three.mini .cp-obj{width:auto}
-  .gm-card.pc .gm-body{grid-auto-flow:row dense}
-  .gm-card.pc .gm-body > .cp-three.mini{grid-column:1 / -1}
-}
+.cp-three.mini{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:6px}
+.cp-three.mini .cp-obj{width:auto}
+.gm-card.pc .gm-body{grid-auto-flow:row dense}
+.gm-card.pc .gm-body > .cp-three.mini{grid-column:1 / -1}
 /* the stamp's "PRICE" label sat under the picture's caption band: the stamp now sits on top; its words at 12 px */
 .gm-card.pc .gm-body > .pc-marks{z-index:2}
 .pc-k{font-size:12px;letter-spacing:.08em}
 .pc-stamp-in small{font-size:12px}
-/* phones: a slightly wider, taller stamp area, so "personaggio" fits on one line and the round postmark sits under
+/* a slightly wider, taller stamp area, so "personaggio" fits on one line and the round postmark sits under
    the stamp's words instead of on them */
-@media (max-width:640px){
-  .gm-card.pc .pc-marks:not(.big){width:110px;height:158px}
-  .gm-card.pc .pc-marks:not(.big) .pc-stamp{width:96px}
-  .pc-stamp-in small{overflow-wrap:normal;hyphens:auto}
-}
+.gm-card.pc .pc-marks:not(.big){width:110px;height:158px}
+.gm-card.pc .pc-marks:not(.big) .pc-stamp{width:96px}
+.pc-stamp-in small{overflow-wrap:normal;hyphens:auto}
 /* Artache's own games as postcards (rooms' "Next in" rows): the card is highlighted (light text for a dark card) but
    its postcard body is cream, so "In the works" and the other small words were cream on cream. Dark text again. */
 .gm-card.hl.pc .gm-body{color:var(--ink)}
