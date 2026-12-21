@@ -7,27 +7,27 @@
 .post,.card,.side-box{background-color:var(--paper)}
 
 /* ---------- the worlds ---------- */
-:root[data-world=starchasers],.ad-sheet[data-world=starchasers]{
+:root[data-world=starchasers],.tza-sheet[data-world=starchasers]{
   --sun:#17123a;--sand:#221b4d;--sky:#3b2e6e;--b1:#7a5aa8;--b2:#8b6fd6;--b3:#4b3592;--abyss:#120e2e;--ink:#1c1740;--soft:#5a5285;
   --page-ink:#f3eeff;--page-soft:#bdb2e6;--paper:#fcfbff;--w-accent:#ffd27a;
   --display:"Space Grotesk","Geist",system-ui,sans-serif;--mono:"Pixelify Sans","Geist Mono",ui-monospace,monospace}
-:root[data-world=liminal-outliers],.ad-sheet[data-world=liminal-outliers]{
+:root[data-world=liminal-outliers],.tza-sheet[data-world=liminal-outliers]{
   --sun:#eef3f1;--sand:#e3ebe8;--sky:#d3e3e2;--b1:#b4cdce;--b2:#4f8a8f;--b3:#2f5f66;--abyss:#1f2b2e;--ink:#1f2b2e;--soft:#5c6f72;
   --paper:#fdfefd;--w-accent:#8cc63f;
   --display:"Fraunces",Georgia,serif;--mono:"IBM Plex Mono","Geist Mono",ui-monospace,monospace}
-:root[data-world=deadend],.ad-sheet[data-world=deadend]{
+:root[data-world=deadend],.tza-sheet[data-world=deadend]{
   --sun:#15111d;--sand:#1f1828;--sky:#2b2036;--b1:#5a3d52;--b2:#c26a2a;--b3:#8e4517;--abyss:#120d18;--ink:#231b21;--soft:#6b5a60;
   --page-ink:#f3e9dc;--page-soft:#bba99a;--paper:#f8f2e8;--w-accent:#ffb347;
   --display:"Playfair Display",Georgia,serif;--mono:"Courier Prime","Geist Mono",ui-monospace,monospace}
-:root[data-world=overgame],.ad-sheet[data-world=overgame]{
+:root[data-world=overgame],.tza-sheet[data-world=overgame]{
   --sun:#0e0b12;--sand:#17121c;--sky:#241520;--b1:#4a1a26;--b2:#c9283a;--b3:#7a1420;--abyss:#0a080d;--ink:#1a1216;--soft:#6a5459;
   --page-ink:#f6eef0;--page-soft:#b8a0a6;--paper:#fbf8f8;--w-accent:#ff3b4e;
   --display:"Bebas Neue","Geist",system-ui,sans-serif;--mono:"JetBrains Mono","Geist Mono",ui-monospace,monospace}
-:root[data-world=ai-ice],.ad-sheet[data-world=ai-ice]{
+:root[data-world=ai-ice],.tza-sheet[data-world=ai-ice]{
   --sun:#0b1433;--sand:#0f2140;--sky:#123a52;--b1:#2f6f86;--b2:#2a8ea0;--b3:#1d6474;--abyss:#081029;--ink:#14203d;--soft:#56688c;
-  --page-ink:#eaf6ff;--page-soft:#a8c4dc;--paper:#f8fbff;--w-accent:#ffcf9a;
+  --page-ink:#eaf6ff;--page-soft:#a8c4dc;--paper:#f8fbff;--w-accent:#7fd0f5;
   --display:"Unbounded","Geist",system-ui,sans-serif;--body:"Outfit","Geist",system-ui,sans-serif}
-:root[data-world=archive],.ad-sheet[data-world=archive]{
+:root[data-world=archive],.tza-sheet[data-world=archive]{
   --sun:#f4ead6;--sand:#efe0c2;--sky:#e8d4ae;--b1:#d9bb8a;--b2:#a8642e;--b3:#7a4520;--abyss:#3a2616;--ink:#2e2015;--soft:#76604a;
   --paper:#fffaf0;--w-accent:#b5652b;
   --display:"Fraunces",Georgia,serif;--mono:"Special Elite","Geist Mono",ui-monospace,monospace}
@@ -86,7 +86,7 @@ header .wrap{flex-wrap:nowrap}
 }
 
 /* ---------- the atlas (opens from the chip) ---------- */
-.atlas{position:fixed;z-index:40;width:min(360px,calc(100vw - 16px));background:#fff;color:#13224b;border-radius:16px;padding:14px;box-shadow:0 30px 60px -24px rgba(10,14,40,.6);border:1px solid rgba(26,90,166,.15);animation:pop .25s cubic-bezier(.3,1.6,.5,1)}
+.atlas{position:fixed;z-index:40;width:min(360px,calc(100vw - 16px));background:#fff;color:#13224b;border-radius:16px;padding:14px;box-shadow:0 30px 60px -24px rgba(10,14,40,.6);border:1px solid rgba(26,90,166,.15);overflow-y:auto;overscroll-behavior:contain;animation:pop .25s cubic-bezier(.3,1.6,.5,1)}
 .atlas-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 6px 10px}
 .atlas-head b{font:800 20px "Geist",system-ui,sans-serif}
 .atlas-head span{font:12px "Geist Mono",monospace;color:#47648c}
@@ -115,7 +115,7 @@ header .wrap{flex-wrap:nowrap}
 .card[data-world=liminal-outliers],.world-strip[data-world=liminal-outliers]{--wc:#4f8a8f;--wg:#8cc63f}
 .card[data-world=deadend],.world-strip[data-world=deadend]{--wc:#8e4517;--wg:#ffb347}
 .card[data-world=overgame],.world-strip[data-world=overgame]{--wc:#7a1420;--wg:#ff3b4e}
-.card[data-world=ai-ice],.world-strip[data-world=ai-ice]{--wc:#1d6474;--wg:#ffcf9a}
+.card[data-world=ai-ice],.world-strip[data-world=ai-ice]{--wc:#1d6474;--wg:#7fd0f5}
 .card[data-world=archive],.world-strip[data-world=archive]{--wc:#7a4520;--wg:#e0a86a}
 
 /* ---------- cards in a world ---------- */
@@ -157,9 +157,12 @@ header .wrap{flex-wrap:nowrap}
 .arrival[data-to=liminal-outliers]{--wc:#2f5f66;--wg:#8cc63f}
 .arrival[data-to=deadend]{--wc:#1f1828;--wg:#ffb347}
 .arrival[data-to=overgame]{--wc:#17121c;--wg:#ff3b4e}
-.arrival[data-to=ai-ice]{--wc:#0f2140;--wg:#ffcf9a}
+.arrival[data-to=ai-ice]{--wc:#0f2140;--wg:#7fd0f5}
 .arrival[data-to=archive]{--wc:#3a2616;--wg:#e0a86a}
 .arrival[data-to=tzero]{--wc:#13224b;--wg:#d7182a}
+.arrival[data-to=contrary-garden]{--wc:#1d4a2a;--wg:#9be37a}
+.arrival[data-to=our-place]{--wc:#7a2552;--wg:#ffb6d3}
+.arrival[data-to=survivathon]{--wc:#4a1f3d;--wg:#ff9ccf}
 .gate{position:absolute;top:0;bottom:0;width:50.5%;background:var(--wc);animation:gate-in .38s cubic-bezier(.7,0,.3,1) both}
 .gate-l{left:0;transform-origin:left}.gate-r{right:0;transform-origin:right}
 .gate::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--wg);opacity:.8}
@@ -340,18 +343,18 @@ a.dep-row:hover,a.dep-row:focus-visible{background:rgba(255,255,255,.07);transfo
 .ns-go{font:500 13px "Geist Mono",monospace;color:var(--wg,#ffd27a);margin-top:4px}
 .next-stop[data-world=starchasers]{--wc:#2a2163;--wg:#ffd27a}.next-stop[data-world=liminal-outliers]{--wc:#2f5f66;--wg:#8cc63f}
 .next-stop[data-world=deadend]{--wc:#2b2036;--wg:#ffb347}.next-stop[data-world=overgame]{--wc:#2a0d14;--wg:#ff3b4e}
-.next-stop[data-world=ai-ice]{--wc:#0f2a48;--wg:#ffcf9a}.next-stop[data-world=archive]{--wc:#5a3a20;--wg:#e0a86a}
+.next-stop[data-world=ai-ice]{--wc:#0f2a48;--wg:#7fd0f5}.next-stop[data-world=archive]{--wc:#5a3a20;--wg:#e0a86a}
 :root[data-dark] .hero-links a{background:rgba(255,255,255,.08)}
 :root[data-dark] .hw-pill{background:rgba(255,255,255,.08);color:var(--page-ink)}
 :root[data-dark] .hw-pill:hover{background:rgba(255,255,255,.16)}
 
-/* ---------- readability pass (the owner 07:07: some text wasn't readable on sub-interfaces) ---------- */
+/* ---------- readability pass (Nero 07:07: some text wasn't readable on sub-interfaces) ---------- */
 :root .tweaks-pop .skin,:root[data-dark] .tweaks-pop .skin{color:#13224b;border-color:rgba(26,90,166,.25)}
 :root[data-dark] :is(.letter,.sc-member,.sc-soon-box,.cassette .lbl,.pal,.atlas,.chat,.say){color:var(--ink)}
 :root[data-dark] .letter .stamp{color:#fff}
 .ws-code{color:#14121c}
 :root:not([data-dark])[data-world] .shelf-head .tag{color:var(--b3)}
-:root[data-world=liminal-outliers],.ad-sheet[data-world=liminal-outliers]{--w-accent:#5e9a1f}
+:root[data-world=liminal-outliers],.tza-sheet[data-world=liminal-outliers]{--w-accent:#5e9a1f}
 :root[data-dark] .btn{background:var(--w-accent);color:#14121c}
 :root[data-dark] .story-band .btn{background:var(--w-accent);color:#14121c}
 :root[data-dark] .side-avatar{background:var(--w-accent);color:#14121c}
@@ -359,7 +362,7 @@ a.dep-row:hover,a.dep-row:focus-visible{background:rgba(255,255,255,.07);transfo
 header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--sun) 92%,transparent)}
 :root[data-dark] header{background:color-mix(in srgb,var(--sun) 90%,transparent)}
 
-/* ---------- denser cards everywhere (the owner, 11 Nov: "cards still waste space") ---------- */
+/* ---------- denser cards everywhere (Nero, 11 Nov: "cards still waste space") ---------- */
 .grid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;align-items:start}
 .card{padding:14px 16px 16px;gap:6px;border-radius:14px}
 .card-pic{margin:-14px -16px 4px;width:calc(100% + 32px);aspect-ratio:2/1;border-radius:13px 13px 0 0}
@@ -400,7 +403,7 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 /* picture stand-ins: the journal's star on the world colour, never a flat block */
 .row .rp,.ticket .tk-ph{background:var(--wc,#13224b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' fill-opacity='.85' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center/34% no-repeat}
 
-/* ---------- games from other studios (the owner, 3 Dec 2026) ----------
+/* ---------- games from other studios (Nero, 3 Dec 2026) ----------
    An article about another studio's game wears that game, not the Archive: the game's key art, blurred under a dark
    veil tinted with its colour, behind the white paper (like the Starchasers card on /games he liked), its name on the
    strip and in the crumbs. worlds.js sets --game-acc, --game-art and --game-pos from assets/game-of.json. */
@@ -422,13 +425,13 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .world-strip[data-world=game] .ws-name{font:700 19px/1.1 "Bricolage Grotesque","Geist",system-ui,sans-serif}
 .world-strip[data-world=game] .ws-genre{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;opacity:.85}
 .world-strip[data-world=game] .ws-go{text-shadow:0 1px 6px rgba(0,0,0,.5)}
-/* the travel chip's icon is a windrose since 3 Dec 2026 (the owner: the planet looked like an eye); the needle sways a little */
+/* the travel chip's icon is a windrose since 3 Dec 2026 (Nero: the planet looked like an eye); the needle sways a little */
 .wc-rose{width:20px;height:20px}
 .wc-rose .needle{transform-origin:12px 12px;animation:wc-sway 6s ease-in-out infinite}
 @keyframes wc-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 .world-chip:hover .wc-rose .needle{animation-duration:1.6s}
 @media (prefers-reduced-motion:reduce){.wc-rose .needle{animation:none}}
-/* Readable in every palette (the owner, 3 Dec 2026): Ache's chat is always a white card, so its options keep light buttons
+/* Readable in every palette (Nero, 3 Dec 2026): Ache's chat is always a white card, so its options keep light buttons
    with navy text in the dark worlds too; the settings hint loses its fade; homepage bands sit on fixed cream paper */
 :root[data-dark] .chat button{background:#fffaf0;color:#13224b;border-color:#8cc8f2}
 :root[data-dark] .chat button:hover{border-color:#d7182a;color:#b01322}
@@ -444,3 +447,23 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in
 .pass-end small,.dep-head,.hw-pill i{font-size:12px}
 .card .tag{color:color-mix(in srgb,var(--b2) 82%,#000)}
 .card-world{color:color-mix(in srgb,var(--wc) 78%,#000)}.card-world i{background:color-mix(in srgb,var(--wc) 78%,#000)}
+
+/* Atlas (Nero, 17 Dec 2026): TZERØ is the home port, not a game: blue with white text; game rows show their rank */
+.atlas-row.atlas-home{background:#1a3fa6;color:#fff;border-radius:10px}
+.atlas-row.atlas-home .atlas-txt b,.atlas-row.atlas-home .atlas-txt small,.atlas-row.atlas-home .atlas-code{color:#fff}
+.atlas-row.atlas-home .atlas-code{background:rgba(255,255,255,.18);border-color:transparent}
+
+/* One colour per destination, the same in the Atlas menu, on the page and in the travel (Nero, 17 Dec 2026 19:39):
+   TZERØ red, Contrary Quest yellow, Liminal Outliers green, Contrary Cards light blue, Conquest pink,
+   LimOut: Overgame a deeper red, Contrary Garden its own forest green */
+.atlas-row[data-w]{--wt:#fff}
+.atlas-row[data-w=tzero]{--wc:#d7182a}
+.atlas-row[data-w=starchasers]{--wc:#f2b705;--wt:#2a1d00}
+.atlas-row[data-w=liminal-outliers]{--wc:#6fa82a;--wt:#fff}
+.atlas-row[data-w=ai-ice]{--wc:#4fb8e8;--wt:#06263a}
+.atlas-row[data-w=survivathon]{--wc:#e0559b}
+.atlas-row[data-w=overgame]{--wc:#9e1233}
+.atlas-row[data-w=contrary-garden]{--wc:#2f7a3a}
+.atlas-row[data-w] .atlas-code{background:var(--wc);color:var(--wt)}
+.atlas-row.atlas-home{background:#d7182a}
+.atlas-row.atlas-home:hover,.atlas-row.atlas-home:focus-visible{background:#b3121f}

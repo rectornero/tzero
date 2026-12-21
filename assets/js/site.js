@@ -1,4 +1,4 @@
-/* The site desk, applied: what the owner sets at /admin/site reaches every page here, without a deploy.
+/* The site desk, applied: what Nero sets at /admin/site reaches every page here, without a deploy.
    scene.js starts the one request (window.TZSITE = GET /api/site, cached on Netlify's CDN) and loads this file.
    It draws the notice bar, hides what was taken down (pages, posts, pictures), turns switches off, swaps the
    homepage's first polaroid and tags the article of Ache's news moment. The last answer is remembered in this
@@ -37,7 +37,7 @@
     box.append(el('p', 'tz-rest-k', 'Resting'), el('h1', '', 'This page is resting for now.'), el('p', '', note || 'We took it down for a while. It may come back redrawn.'));
     const a = el('a', 'btn', 'Back to the front page'); a.href = '/'; box.append(a);
     head.after(box);
-    document.title = 'Resting · Artache';
+    document.title = 'Resting · TZERØ';
     let m = document.querySelector('meta[name=robots]'); if (!m) { m = el('meta'); m.name = 'robots'; document.head.appendChild(m) } m.content = 'noindex';
   }
   function takedowns(s) {
@@ -74,7 +74,7 @@
     document.body.prepend(bar);
   }
 
-  // The homepage's first polaroid, when the owner set their own pick
+  // The homepage's first polaroid, when Nero set his own pick
   function pick(s) {
     const p = s.home && s.home.pick, pol = document.querySelector('.polaroid[data-pick="a"]');
     if (!p || !pol || pol.dataset.set) return;
@@ -191,7 +191,7 @@
     const grid = document.querySelector('[data-crew-grid]');
     let made = false;
     for (const [k, p] of Object.entries(c)) {
-      if (!CREW_KEY.test(k) || !p || typeof p !== 'object' || k === 'nero') continue; // no founder card since 15 Dec 2026
+      if (!CREW_KEY.test(k) || !p || typeof p !== 'object') continue;
       let card = document.querySelector('[data-crew="' + k + '"]');
       if (!card && grid) { // a crew member the deployed page has no card for yet
         card = el('div', 'card tilt member'); card.dataset.crew = k; card.dataset.crewMade = '1'; card.dataset.say = 'studio';
@@ -225,6 +225,16 @@
     let t = null;
     new MutationObserver(() => { if (!S || t) return; t = setTimeout(() => { t = null; sweep(S); pick(S) }, 120) }).observe(document.body, { childList: true, subtree: true });
   };
+  // The way in for Nero and the team (20 Dec 2026, "I don't see the log in option"): a small "Sign in" at the end of every
+  // footer, to /admin. Once he has signed in on this browser it reads "Editor". Readers see one plain link, nothing more.
+  function signIn() {
+    const f = document.querySelector('footer#publisher .wrap > div:last-child, body > footer .wrap > div:last-child');
+    if (!f || f.querySelector('.tz-signin')) return;
+    let team = false; try { team = localStorage.getItem('tz-editor') === 'owner' } catch (e) {}
+    const l = el('a', 'tz-signin', team ? 'Editor' : 'Sign in'); l.href = '/admin'; l.rel = 'nofollow';
+    f.append(' · ', l);
+  }
+  if (document.body) signIn(); else addEventListener('DOMContentLoaded', signIn);
   if (cached) css(cached); // pictures taken down never flash
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

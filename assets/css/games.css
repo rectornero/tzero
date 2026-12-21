@@ -56,7 +56,7 @@
 .gm-roomhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,#fff),#fff 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
 .gm-roomhead h1{font:800 clamp(36px,5.4vw,64px)/1 var(--display);letter-spacing:-.035em;margin:8px 0 4px;color:var(--ink)}
 .gm-info{display:flex;flex-direction:column;gap:8px}
-.gm-enter{align-self:flex-start;margin-top:6px}
+
 .gm-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0 0}
 .gm-meter.big{flex-wrap:wrap;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:14px;padding:14px 16px;align-content:flex-start}
 .gm-meter.big .gm-bar{max-width:none;height:8px}
@@ -98,7 +98,7 @@
 .gm-meter.big .gm-good,.gm-meter.big .gm-gap,.gm-meter.big .gm-method,.gm-crit,.gm-mfoot,.gm-sources{font-family:var(--body);color:var(--ink)}
 .gm-art{position:relative}.gm-art.big figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);border-radius:8px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(19,34,75,.15)}.gm-art figcaption a{color:var(--ink)}
 
-/* Round 4 of the owner's review (2 Dec 2026): genre stripes with the GPT emblems, our games highlighted (inverted on a quiet
+/* Round 4 of Nero's review (2 Dec 2026): genre stripes with the GPT emblems, our games highlighted (inverted on a quiet
    blue, as on the old Wix shelf), (round 5 changes below). */
 .gm-jump a{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px}
 .gm-jump a.gm-more{padding:7px 12px}
@@ -122,7 +122,7 @@
 .gm-score b{font:800 22px/1 var(--display);color:var(--ink)}.gm-card.hl .gm-score b{color:#fff}
 .gm-score small{font:12px var(--mono);color:var(--soft)}.gm-card.hl .gm-score small{color:#b9c8e4}
 @media (max-width:760px){.gm-gh{grid-template-columns:auto minmax(0,1fr);padding:12px 14px 12px 10px}.gm-gh .gm-emblem{width:48px;height:48px}.gm-gh .gm-n{grid-column:2;justify-self:start}}
-/* Round 5 (the owner, 2 Dec 2026): softer genre stripes and frames, our games on a deep blue, the title on a stripe in the card's
+/* Round 5 (Nero, 2 Dec 2026): softer genre stripes and frames, our games on a deep blue, the title on a stripe in the card's
    opposite colour, and the Freedom meter as a score alone (the radar read badly). Text contrast checked: >= 4.6 on the
    stripes, >= 3.6 for the large card titles on their bands. */
 .gm-gh{background:color-mix(in srgb,var(--gc) 16%,#fffaf2);border:1.5px solid color-mix(in srgb,var(--gc) 32%,#fffaf2);box-shadow:none;color:var(--ink)}
@@ -137,8 +137,8 @@
 .gm-meter:not(.big){display:flex;align-items:baseline;gap:10px}
 .gm-meter.big .gm-score{flex-basis:100%}
 .gm-meter:not(.big){flex-wrap:wrap;row-gap:2px}.gm-label{white-space:nowrap}
-/* Round 6 (the owner, 2 Dec 2026: titles "bland", "maybe the font", blue "should be darker"), steered by the style check in
-   /mnt/project-files/ui/style-check: every part the owner liked carries a picture, so the stripes carry the genre's key art and
+/* Round 6 (Nero, 2 Dec 2026: titles "bland", "maybe the font", blue "should be darker"), steered by the style check in
+   /mnt/project-files/ui/style-check: every part Nero liked carries a picture, so the stripes carry the genre's key art and
    the card title sits over the bottom of its own art; the highlight is a darker, calmer navy; titles in Bricolage Grotesque. */
 .gm-genre{--tf:"Bricolage Grotesque",var(--display);--veil:color-mix(in srgb,var(--gc) 26%,#141a2c)}
 .gm-gh{position:relative;overflow:hidden;isolation:isolate;min-height:112px;padding:16px 22px 16px 16px;border:0;border-radius:18px;color:#fff;
@@ -174,7 +174,7 @@
 @media (max-width:760px){.gm-gh-art{inset:0;opacity:.5}.gm-gh::before{background:color-mix(in srgb,var(--veil) 78%,transparent)}.gm-ght{max-width:none}}
 .gm-gh-credit{margin:-10px 4px 14px;text-align:right;font:12px var(--mono);color:var(--soft)}
 .gm-credits{margin:28px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.gm-credits b{color:var(--ink)}
-/* Round 7 (the owner, 2 Dec 2026): the title band ends flush on the white body, a calmer fade, the developer in light italics under
+/* Round 7 (Nero, 2 Dec 2026): the title band ends flush on the white body, a calmer fade, the developer in light italics under
    the title, and the stripe's three pictures cross-fading into each other instead of meeting at hard edges. */
 .gm-card .gm-art{position:relative}
 .gm-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:40px 14px 11px;
@@ -197,7 +197,7 @@
 .gm-gh-art{position:absolute}
 @media (max-width:760px){.gm-gh::before{background:color-mix(in srgb,var(--veil) 86%,transparent)}}
 
-/* ---- The TZERØ Compass (the owner, 2-3 Dec 2026): three objects on each card (star sticker = Fun, compass seal = Freedom,
+/* ---- The TZERØ Compass (Nero, 2-3 Dec 2026): three objects on each card (star sticker = Fun, compass seal = Freedom,
    shop tag = Price) and the Analysis section in each room. One calm hue for measures, no red alarms (not a judge). */
 .games{--cp-free:#1d6f86;--cp-free-soft:#e1eff3;--cp-gold:#e3a400;--cp-gold-ink:#5a3e00;--cp-tag:#fff8e6;--cp-tag-line:#d9c28a}
 .cp-three{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;margin:4px 0 0}
@@ -293,7 +293,7 @@
 .cp-ftop .cp-seal{flex:none}.cp-plist li b{text-align:right}
 @media (max-width:560px){.cp-plist li{grid-template-columns:1fr}.cp-plist li b{text-align:left}}
 
-/* Article cards in a room (the owner, 3 Dec 2026): one shape for every piece, banner, title, description */
+/* Article cards in a room (Nero, 3 Dec 2026): one shape for every piece, banner, title, description */
 .gm-arts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .gm-arts li{display:flex;min-width:0}
 .gm-art-card{display:flex;flex-direction:column;width:100%;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 12px 26px -16px rgba(12,16,30,.45);transition:transform .2s,box-shadow .2s}
@@ -311,7 +311,7 @@
 /* Start here: the same card, wide, on the game's dark colour */
 .gm-arts.big{grid-template-columns:1fr;margin-top:8px}
 .gm-arts.big .gm-art-card{flex-direction:row;background:color-mix(in srgb,var(--acc) 18%,#121728);color:#fff;position:relative;isolation:isolate}
-/* like the Starchasers card the owner liked: the banner itself, blurred and dark, under the text */
+/* like the Starchasers card Nero liked: the banner itself, blurred and dark, under the text */
 .gm-arts.big .gm-art-body{position:relative}
 .gm-arts.big .gm-art-body::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--ban,none) center/cover;filter:blur(22px) saturate(1.35) brightness(.72);opacity:.9}
 .gm-arts.big .gm-art-body{overflow:hidden}
@@ -331,7 +331,7 @@
 :root[data-dark] .gm-room .gm-sec h2 small,:root[data-dark] .gm-room > .gm-sec .gm-hint{color:var(--page-soft)}
 :root[data-dark] .gm-room > .gm-foot,:root[data-dark] .gm-room > .gm-foot a{color:var(--page-soft)}
 :root[data-dark] .gm-road a{color:color-mix(in srgb,var(--w-accent) 78%,#fff)}
-/* Single-player games (the owner, 3 Dec 2026): on /games only their stripe, as a link to their showcase page */
+/* Single-player games (Nero, 3 Dec 2026): on /games only their stripe, as a link to their showcase page */
 a.gm-gh{text-decoration:none;transition:transform .2s,box-shadow .2s}
 a.gm-gh:hover{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(12,16,30,.6)}
 .gm-go{display:inline-block;margin-top:6px;font:600 12.5px var(--mono);letter-spacing:.04em;color:#fff}
@@ -345,12 +345,12 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 /* on a game's dark backdrop the Analysis sits on paper, like the article sheets */
 :root[data-dark] .gm-room > .cp-analysis{background:var(--paper,#fff);color:#13224b;--ink:#13224b;--soft:#47648c;--page-ink:#13224b;--page-soft:#47648c;border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
 .gm-solo .gm-gh-art img,.gm-teaser .gm-gh-art img{filter:saturate(.95)}
-/* ---- Compass round 2 (the owner, 3 Dec 2026) ----
+/* ---- Compass round 2 (Nero, 3 Dec 2026) ----
    The seal is tinted by how close Freedom is to 100: green 70+, blue 40-69, red under 40 (our own colours, not a
    review-site badge: Licensing LIC-046). Price tags show one real figure and a few words, shaped like a paper shop tag,
-   and never overflow the card. Fun shows our reception estimate until the owner signs their own stars. */
+   and never overflow the card. Fun shows our reception estimate until Nero signs his own stars. */
 .cp-seal.t-hi,.cp-free.t-hi{--cp-free:#2f7d4a;--cp-free-soft:#e2f2e7;--cp-free-arc:#2f8f52}
-.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#7a5600;--cp-free-soft:#fbefc4;--cp-free-arc:#f0b400} /* golden amber (the owner, 4 Dec 2026): a yellow arc far from the red (hue 45 vs 2) and a dark golden-brown number (6.6:1 on white); not a review site's yellow */
+.cp-seal.t-mid,.cp-free.t-mid{--cp-free:#7a5600;--cp-free-soft:#fbefc4;--cp-free-arc:#f0b400} /* golden amber (Nero, 4 Dec 2026): a yellow arc far from the red (hue 45 vs 2) and a dark golden-brown number (6.6:1 on white); not a review site's yellow */
 .cp-seal.t-lo,.cp-free.t-lo{--cp-free:#b0413e;--cp-free-soft:#f8e4e2;--cp-free-arc:#c4443f}
 .cp-seal.t-good,.cp-free.t-good{--cp-free:#1d6a9e;--cp-free-soft:#e0edf8;--cp-free-arc:#2b86c5}
 .cp-free.t-hi small,.cp-free.t-good small,.cp-free.t-mid small,.cp-free.t-lo small{color:var(--cp-free);font-weight:600}
@@ -384,14 +384,14 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-key-more{margin:8px 0 2px;font-size:13px;color:var(--soft)}.cp-key-more a{color:var(--red);font-weight:600}
 .cp-tag small{font:500 12px/1.2 var(--body);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cp-key-i .cp-tag{width:auto;min-width:118px;max-width:150px}
-/* tags never pass the card's edge (the owner, 3 Dec: "over the limit of the card, being cut"): the captions under the sticker
+/* tags never pass the card's edge (Nero, 3 Dec: "over the limit of the card, being cut"): the captions under the sticker
    and the seal wrap inside their own column, and on a narrow card the tag takes its own full-width row */
 .gm-body{container-type:inline-size}
 .cp-obj>small{white-space:normal;text-align:center;max-width:68px}
 .cp-price .cp-tag{align-self:flex-start;width:max-content;max-width:100%}
 .cp-tag small{max-width:150px}
 .cp-price{padding:0 2px 2px 0}
-/* audience (single-player showcase, the owner 3 Dec 2026): five steps from Casual to Hardcore, in the same family as the seal */
+/* audience (single-player showcase, Nero 3 Dec 2026): five steps from Casual to Hardcore, in the same family as the seal */
 .cp-aud{min-width:0}
 .cp-aud-scale{display:flex;align-items:flex-end;gap:3px;height:34px;padding:4px 2px}
 .cp-aud-scale i{display:block;width:8px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -406,7 +406,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-audbox .cp-aud{flex-direction:row;align-items:center;gap:10px}.cp-audbox .cp-aud .cp-k{display:none}.cp-audbox .cp-aud small{max-width:none}
 .cp-aud>small{white-space:nowrap}
 
-/* a shelf header on its own picture (The Videogame Journal, the owner 3 Dec 2026) */
+/* a shelf header on its own picture (The Videogame Journal, Nero 3 Dec 2026) */
 .gm-roomhead.gm-covered{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1fr);min-height:clamp(220px,26vw,320px);align-items:end;
   padding:clamp(20px,3vw,34px);border:0;color:#fff;background:#141a2c var(--cover) center 40%/cover no-repeat;box-shadow:0 22px 40px -28px rgba(12,18,38,.9)}
 .gm-roomhead.gm-covered::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,18,34,.86),rgba(14,18,34,.55) 55%,rgba(14,18,34,.1)),linear-gradient(0deg,rgba(14,18,34,.5),transparent 60%)}
@@ -414,7 +414,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-covered .gm-stats,.gm-covered .gm-take{color:rgba(255,255,255,.88)}
 .gm-covered .gm-info{max-width:640px}
 .gm-ban img{color:transparent} /* a picture that fails to load never shows its alt text over the card */
-/* Compass row, round 5 (the owner, 3 Dec 2026): three equal columns, each centred on the same middle line (label, object,
+/* Compass row, round 5 (Nero, 3 Dec 2026): three equal columns, each centred on the same middle line (label, object,
    caption); the tag holds only the figure; rounded, lit stars; the likely range flanks the compass */
 .cp-three{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;align-items:start;gap:4px 6px}
 .cp-obj{display:grid;grid-template-rows:auto 50px auto;justify-items:center;align-items:center;row-gap:3px;text-align:center;width:100%}
@@ -494,7 +494,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .cp-three.big .cp-rg{font-size:12px;min-width:12px}
   .cp-three.big .cp-price .cp-tag b{font-size:14.5px}
 }
-/* the Freedom gauge (the owner, 4 Dec 2026): a rounded half circle instead of the compass needle; the number is the focus */
+/* the Freedom gauge (Nero, 4 Dec 2026): a rounded half circle instead of the compass needle; the number is the focus */
 .cp-gauge .cp-g-track{fill:none;stroke:var(--cp-free-soft,color-mix(in srgb,var(--ink) 12%,transparent));stroke-width:13;stroke-linecap:round}
 .cp-gauge.t-none .cp-g-track{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
 .cp-gauge .cp-g-fill{fill:none;stroke:var(--cp-free-arc,var(--cp-free));stroke-width:13;stroke-linecap:round}
@@ -502,7 +502,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-gauge .cp-seal-v{font:800 34px var(--display);fill:var(--cp-free,var(--soft));letter-spacing:-.03em}
 .gm-card.hl .cp-gauge .cp-g-track{stroke:rgba(255,255,255,.16)}
 .gm-card.hl .cp-gauge .cp-seal-v{fill:#e8ecf7}
-/* Fun as a score out of 10 (the owner, 4 Dec 2026) */
+/* Fun as a score out of 10 (Nero, 4 Dec 2026) */
 .cp-score{display:inline-flex;align-items:baseline;gap:2px;color:var(--cp-free,var(--ink));line-height:1}
 .cp-score.t-hi{--cp-free:#2f7d4a}.cp-score.t-good{--cp-free:#1d6a9e}.cp-score.t-mid{--cp-free:#7a5600}.cp-score.t-lo{--cp-free:#b0413e}
 .cp-score b{font:800 30px/1 var(--display);letter-spacing:-.03em}
@@ -511,7 +511,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-three.big .cp-score b{font-size:40px}
 .gm-card.hl .cp-score{color:#fff}.gm-card.hl .cp-score.t-hi{color:#7fd39a}.gm-card.hl .cp-score.t-mid{color:#f3c64a}.gm-card.hl .cp-score.t-good{color:#8cc4f0}.gm-card.hl .cp-score.t-lo{color:#f08a83}.gm-card.hl .cp-score i{color:#aab6d3}.gm-card.hl .cp-score.none b{color:rgba(255,255,255,.3)}
 @container (max-width:230px){ .cp-three:not(.big) .cp-score b{font-size:26px} }
-/* Commitment (the owner, 4 Dec 2026): hours as a big number, the level word under it; no bars, so it can't read as popularity */
+/* Commitment (Nero, 4 Dec 2026): hours as a big number, the level word under it; no bars, so it can't read as popularity */
 .cp-hours{display:inline-flex;align-items:baseline;gap:2px;color:#5b3fb0;line-height:1}
 .cp-hours b{font:800 30px/1 var(--display);letter-spacing:-.03em}
 .cp-hours i{font:700 14px var(--display);font-style:normal}
@@ -536,7 +536,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-key-aud{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:118px}
 .cp-key-aud .cp-aud{display:inline-flex}
 .cp-key-aud small.cp-aud-l{font:700 12px/1.2 var(--display);color:var(--cp-h);background:var(--cp-h-soft);border-radius:999px;padding:2px 8px}
-/* 7 Dec 2026: colour key as chips, what a room holds, empty rooms, the owner's videos, articles where a game comes up */
+/* 7 Dec 2026: colour key as chips, what a room holds, empty rooms, Nero's videos, articles where a game comes up */
 .cp-how-read{display:flex;flex-direction:column;gap:6px}
 .cp-how-read p{margin:4px 0 0;font:13px/1.45 var(--body);color:var(--soft)}
 .cp-scale{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
@@ -635,7 +635,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-made .gm-card h3{font-size:19px}.gm-made .gm-take{font-size:15px}
 @media (max-width:1020px){.gm-made .gm-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 
-/* ---------- Travel, not a dashboard (the owner, 12 Dec 2026): game cards are postcards ----------
+/* ---------- Travel, not a dashboard (Nero, 12 Dec 2026): game cards are postcards ----------
    The price is the postage stamp, the time is the round postmark (weeks of free play, hours, or the years we've visited),
    the game's line is handwriting. Fun and Freedom live in each game's Analysis. */
 .gm-card.pc .gm-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:4px;align-content:start;
@@ -673,7 +673,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-meter.cp-panel.big{flex-direction:column;align-items:stretch}
 .cp-panel.big .pc-marks.big{margin-top:10px}
 .pc-facts{font-family:var(--body,"Geist"),system-ui,sans-serif}
-/* the room's postcard: the owner's note, handwritten title, cream paper */
+/* the room's postcard: Nero's note, handwritten title, cream paper */
 .gm-note.pc-note{background:#fffdf7 repeating-linear-gradient(transparent 0 27px,rgba(19,34,75,.06) 27px 28px);border:1px solid rgba(19,34,75,.14);
   border-left:1px solid rgba(19,34,75,.14);border-radius:6px;box-shadow:0 10px 26px rgba(19,34,75,.12);transform:rotate(-.6deg);padding:18px 20px 16px}
 .pc-note-h{font:600 34px/1.05 "Caveat",cursive;color:#23305e;margin:6px 0 2px}
@@ -685,7 +685,7 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-meter.cp-panel.big>.gm-mfoot,.gm-meter.cp-panel.big>.gm-ytline{flex-basis:auto}
 .cp-panel.big .pc-marks.big{align-self:center}
 .cp-panel.big .pc-facts{font-size:15px;margin-top:12px}
-/* lesson learned first, the studio's inspiration under it (the owner, 12 Dec 2026) */
+/* lesson learned first, the studio's inspiration under it (Nero, 12 Dec 2026) */
 .pc-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .gm-note.pc-note.pc-insp{transform:rotate(.5deg);background-color:#f7fbff}
 .pc-insp p{font-size:15px;line-height:1.55;color:var(--ink)}
@@ -704,6 +704,122 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .pp-mrz{grid-column:1/-1;margin:8px 0 0!important;padding-top:8px;border-top:1px dashed rgba(19,34,75,.2);font:500 12px/1.5 var(--mono)!important;letter-spacing:.12em;color:#7782a8!important;overflow:hidden;white-space:nowrap}
 @container (max-width:460px){.cp-panel.big .pp-page{grid-template-columns:1fr}.pp-visa{min-height:170px}}
 .cp-panel.big .pp-page{flex:1 1 auto}
+/* The room's numbers strip (Nero, 17 Dec 2026: content first): a white card like the head, readable captions */
+.gm-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:#fff;color:#13224b;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px -24px rgba(10,14,40,.55)}
+.gm-strip .cp-three{flex:1 1 100%}
+.gm-strip .cp-obj small,.gm-strip .cp-k{color:#47648c;font-size:13px}
+.gm-strip .gm-mfoot,.gm-strip .gm-ytline{margin:0}
+.gm-strip .gm-ytline{flex:1 1 100%}
+.gm-more-vids>summary{display:inline-block;cursor:pointer;list-style:none;margin:12px 0;padding:10px 18px;border-radius:99px;background:#d7182a;color:#fff;font-weight:600}
+.gm-more-vids>summary::-webkit-details-marker{display:none}
+.gm-more-vids[open]>summary{display:none}
+/* Takes under the numbers (Nero, 17 Dec 2026): a face, a name, one line */
+.gm-takes{display:grid;gap:10px;margin:16px 0 0;background:#fff;color:#13224b;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -24px rgba(10,14,40,.55)}
+.gm-take-row{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;margin:0;padding:8px 0;border-top:1px solid #e6ebf3}
+.gm-take-row:first-child{border-top:0}
+.gm-take-row img{grid-row:1/3;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #13224b}
+.gm-take-row figcaption{display:flex;gap:8px;align-items:baseline}
+.gm-take-row figcaption b{font-size:16px}
+.gm-take-row figcaption small{font-size:13px;color:#bd6a40;font-weight:600}
+.gm-take-row blockquote{margin:2px 0 0;font-size:16px;line-height:1.45}
+.gm-strip .cp-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gm-strip .cp-obj{min-width:0;align-items:center;text-align:center}
+.gm-room .gm-takes{padding:14px 16px}
+.gm-strip .cp-low{display:none}
+/* Compact room head (Nero, 17 Dec 2026): picture first, small grey italic take under it */
+.gm-take-cap{margin:8px 2px 0;font-size:13px;font-style:italic;line-height:1.4;color:#6b7a94}
+.gm-roomhead .gm-stats .gm-maker{font:inherit;color:inherit;margin:0}
+.gm-roomhead .gm-info h1{margin:6px 0 2px}
+@media (max-width:640px){.gm-roomhead{gap:12px;padding:12px}.gm-roomhead h1{font-size:30px}}
+.gm-artbox{min-width:0}
+.gm-strip-foot{flex:1 1 100%;margin:2px 0 0;text-align:center;font-size:13px}
+.gm-strip-foot a{color:#6b7a94}
+.gm-yt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gm-yt-head h2{margin:0}
+.gm-sub-sm{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#d7182a;color:#fff;font-weight:600;text-decoration:none}
+/* Play: a power button on the picture's top right, to the game's official page or store (Nero, 17 Dec 2026) */
+.gm-cardbox,.gm-artbox{position:relative}
+.gm-cardbox>.gm-card{height:100%}
+.gm-play{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#d7182a;color:#fff;font-size:22px;line-height:1;text-decoration:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);border:2px solid #fff}
+.gm-play:hover,.gm-play:focus-visible{background:#a81020}
+/* Games page (Nero, 17 Dec 2026): six on show, New tags, Fun/Freedom/Price on the cards, the rest in All games */
+.gm-new{display:inline-block;padding:2px 9px;border-radius:99px;background:#d7182a;color:#fff;font:700 12px var(--mono,monospace);letter-spacing:.04em;text-transform:uppercase}
+.gm-scores{display:flex;gap:14px;margin:8px 0 0;flex-wrap:wrap}
+.gm-scores span{display:flex;flex-direction:column;line-height:1.1}
+.gm-scores small{font-size:12px;color:#6b7a94}
+.gm-scores b{font-size:18px;color:#13224b}
+.gm-archive{margin:28px 0 0;border-radius:18px;background:rgba(255,255,255,.9);color:#13224b;padding:4px 16px}
+.gm-archive>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:14px 0;font:700 20px var(--display,system-ui)}
+.gm-archive>summary::-webkit-details-marker{display:none}
+.gm-archive>summary small{font:600 14px var(--mono,monospace);color:#6b7a94}
+.gm-archive>summary::after{content:"＋";font-size:22px}
+.gm-archive[open]>summary::after{content:"－"}
+.gm-ajump{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;position:sticky;top:0;z-index:4}
+.gm-ajump a{flex:none;padding:8px 14px;border-radius:99px;background:#13224b;color:#fff;font-size:14px;text-decoration:none;white-space:nowrap}
+.gm-show .gm-take,.gm-show .pc-marks,.gm-show .gm-inside{display:none}
+@media (max-width:640px){
+  .gm-show .gm-grid,.gm-made .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  .gm-show .gm-title,.gm-made .gm-title{font-size:17px}
+  .gm-show .gm-dev,.gm-made .gm-dev{font-size:12px}
+  .gm-made .gm-take{font-size:14px}
+  .gm-show .gm-scores{gap:10px}.gm-show .gm-scores b{font-size:16px}
+  .gm-show .gm-play{width:36px;height:36px;font-size:18px;top:6px;right:6px}
+}
+.gm-trying{background:#13224b}
 
-/* 15 Dec 2026: Freedom and price readings are off the site */
-.cp-free,.cp-price,.cp-freebox,.cp-pricebox,.pc-stamp,.cp-scale{display:none!important}
+/* the six flip to the games Nero still plays sometimes (17 Dec 2026), ranked 1-6 */
+.gm-flipbtn { margin-top: .5rem; font: 600 .9rem/1 inherit; padding: .55rem .9rem; border-radius: 999px; border: 1px solid #13224b; background: #fff; color: #13224b; cursor: pointer; }
+.gm-flipbtn[aria-pressed="true"] { background: #13224b; color: #fff; }
+.gm-flip { perspective: 1400px; }
+.gm-flip-in { display: grid; height: 100%; transition: transform .6s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.gm-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-width: 0; }
+.gm-face > * { height: 100%; }
+.gm-back { transform: rotateY(180deg); }
+.gm-flipgrid.is-flipped .gm-flip-in { transform: rotateY(180deg); }
+.gm-flip:nth-child(2) .gm-flip-in { transition-delay: .05s } .gm-flip:nth-child(3) .gm-flip-in { transition-delay: .1s }
+.gm-flip:nth-child(4) .gm-flip-in { transition-delay: .15s } .gm-flip:nth-child(5) .gm-flip-in { transition-delay: .2s } .gm-flip:nth-child(6) .gm-flip-in { transition-delay: .25s }
+@media (prefers-reduced-motion: reduce) { .gm-flip-in { transition: none } }
+.gm-show .gm-cardbox { position: relative; }
+.gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
+.gm-back .gm-status { display: none; }
+
+/* phones: the six as a swipe row, the second six as another below; no flip (Nero, 17 Dec 2026) */
+.gm-swipe-hint, .gm-sometimes-h, .gm-sometimes-row { display: none; }
+@media (max-width:640px) {
+  .gm-show .gm-flipbtn, .gm-show .gm-back { display: none; }
+  .gm-show .gm-flip-in { transform: none !important; }
+  .gm-show .gm-grid.gm-flipgrid, .gm-show .gm-sometimes-row { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .gm-show .gm-grid::-webkit-scrollbar { display: none; }
+  .gm-show .gm-flip, .gm-show .gm-sometimes-row > * { flex: 0 0 78%; scroll-snap-align: start; }
+  .gm-swipe-hint { display: block; margin: 2px 0 0; font-size: 13px; color: #6b7280; text-align: right; }
+  .gm-sometimes-h { display: block; margin: 22px 0 8px; font-size: 22px; }
+  .gm-show .gm-sometimes-row .gm-status { display: none; }
+}
+.gm-made .gm-rank{background:#fff;color:#13224b}
+
+/* Play (Nero, 17 Dec 2026): the red power button read as "turn off"; now a white pill that says Play */
+.gm-play{width:auto!important;height:auto!important;padding:7px 13px 7px 11px;border-radius:999px;background:#fff;color:#13224b;font:800 13px/1 inherit!important;letter-spacing:.01em;border:0;box-shadow:0 4px 14px -4px rgba(0,0,0,.55)}
+.gm-play:hover,.gm-play:focus-visible{background:#13224b;color:#fff}
+.gm-show .gm-play{padding:6px 10px 6px 9px;font-size:12px!important}
+/* Card gauges (Nero, 17 Dec 19:10): the room's own marks, small, so the card does not grow. No captions on cards. */
+.cp-three.mini{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0}
+.cp-three.mini .cp-obj{display:flex;align-items:center;gap:6px;min-width:0}
+.cp-three.mini .cp-k{font-size:10.5px;letter-spacing:.08em;margin:0}
+.cp-three.mini .cp-obj>small{display:none}
+.cp-three.mini .cp-seal{width:38px;height:38px}
+.cp-three.mini .cp-sticker{width:auto;height:auto;padding:0;border:0;box-shadow:none;background:none}
+.cp-three.mini .cp-sticker b{font-size:20px}
+.cp-three.mini .cp-sticker small,.cp-three.mini .cp-sticker span:not(:first-child){display:none}
+.cp-three.mini .cp-tag{padding:3px 8px 3px 16px}
+.cp-three.mini .cp-tag b{font-size:14px}
+/* Nero, 17 Dec 19:30: card Fun numbers uniform: no "one source" chip on cards (the room keeps it; aria-label still says it) */
+.cp-three.mini .cp-score.low{border:0;padding:0;background:none}
+.cp-three.mini .cp-low{display:none}
+.cp-three.mini .cp-obj{justify-content:center}
+/* Made by Artache (Nero, 17 Dec 19:30): faces stay in the picture; no Artache chip inside the Artache section */
+.gm-card.ours .gm-art img{object-position:50% 22%}
+.gm-made .gm-ours{display:none}
+/* "Write an article" on a game's room, Nero only (20 Dec 2026): same pill as "Edit article", pushed to the row's end */
+.gm-write{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--ink,#13224b);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;text-decoration:none;min-height:36px;border:1px solid rgba(255,255,255,.25)}
+.gm-write:hover,.gm-write:focus-visible{background:var(--red,#d7182a);color:#fff}
+.gm-write:focus-visible{outline:3px solid var(--red,#d7182a);outline-offset:2px}

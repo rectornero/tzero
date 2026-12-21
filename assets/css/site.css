@@ -1,6 +1,6 @@
 /* Layout: a living seascape. Sunlit sky over waves that swell under the cursor; TZERØ floats on the water in red. Below, the shore: light yellow sand with blue cards. Single bright look by choice. */
 :root{
-  --sun:#fff6cf; --sand:#fdf0bf; --sky:#cfeaff; --b1:#8cc8f2; --b2:#3d8fd6; --b3:#1a5aa6; --abyss:#13224b; --red:#c4404a; --coral:#f15e63; --peri:#ada7cd; --peri-soft:#e6e4f3; --butter:#fbd499; --cream:#fae7db; --ink:#13224b; --soft:#47648c;
+  --sun:#fff6cf; --sand:#fdf0bf; --sky:#cfeaff; --b1:#8cc8f2; --b2:#3d8fd6; --b3:#1a5aa6; --abyss:#13224b; --red:#d7182a; --ink:#13224b; --soft:#47648c;
   --display:"Geist",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
   color-scheme:light;
 }
@@ -116,7 +116,7 @@ footer strong{color:var(--sun);font-family:var(--display)}
 .reel{width:42px;height:42px;border-radius:50%;border:4px dotted rgba(255,255,255,.85);animation:spin 5s linear infinite;animation-play-state:paused}
 .cassette:hover .reel{animation-play-state:running}
 .cassette p{margin:4px 2px 0;font-size:14px;opacity:.85}
-#thread{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#thread{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none} /* above the sticky header (z 5): Ache never slips behind the menu bar (Nero, 17 Dec 2026) */
 .memory{position:fixed;z-index:25;pointer-events:none;font-family:"Caveat",cursive;font-size:28px;color:var(--ink);white-space:nowrap;animation:float 3.6s ease-out forwards}
 @keyframes float{0%{opacity:0;transform:translate(-50%,0) rotate(-3deg)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-90px) rotate(2deg)}}
 @media (max-width:760px){.hero2{grid-template-columns:minmax(0,1fr)}.board{min-height:320px}}
@@ -233,7 +233,7 @@ body.lowbat,body.lowbat *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://ww
 @media (max-width:640px){.tz-rest{margin:8vh 16px}}
 body.grab-ache,body.grab-ache *{cursor:pointer!important}
 
-/* Picture slots (the owner, 29 Nov 2026: no code-drawn pictures). A slot marks where a GPT Images picture goes; the list of
+/* Picture slots (Nero, 29 Nov 2026: no code-drawn pictures). A slot marks where a GPT Images picture goes; the list of
    open slots is /mnt/project-files/worldbuild/gpt-slots-2026-11-29.md. In articles: an IMAGE whose url is "slot:<id>". */
 .gpt-slot .slot-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:var(--slot-ratio,16/9);
   width:100%;box-sizing:border-box;padding:18px;border:2px dashed color-mix(in srgb,var(--red,#d7182a) 70%,transparent);border-radius:14px;
@@ -302,3 +302,22 @@ html body>header{top:calc(env(safe-area-inset-top,0px) - var(--hdr-hide,0px))}
 
 /* text for screen readers only (a heading that names a list the eye already sees) */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Rank tokens (Nero, 17 Dec 19:06): small coloured icons instead of number stickers; the number stays beside the icon
+   so the order is explicit. Icons are UI symbols (allowed), one colour per place. */
+.rk.rk{display:inline-flex;align-items:center;gap:4px;width:auto;min-width:0;height:auto;padding:3px 9px 3px 5px;border-radius:999px;background:#fff;color:#13224b;font:800 14px/1 var(--body,inherit);font-style:normal;box-shadow:0 1px 3px rgba(19,34,75,.28);border:1px solid rgba(19,34,75,.08)}
+.rk i{display:block;width:19px;height:19px;background:var(--rkc,#13224b);-webkit-mask:var(--rki) center/contain no-repeat;mask:var(--rki) center/contain no-repeat}
+.rk[data-rk="1"]{--rkc:#d49a0c;--rki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h4l2 5 2-5h4l-3.6 7.4A6.5 6.5 0 1 1 9.6 9.4z'/%3E%3C/svg%3E")}
+.rk[data-rk="2"]{--rkc:#8a97ab;--rki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h4l2 5 2-5h4l-3.6 7.4A6.5 6.5 0 1 1 9.6 9.4z'/%3E%3C/svg%3E")}
+.rk[data-rk="3"]{--rkc:#b0602f;--rki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h4l2 5 2-5h4l-3.6 7.4A6.5 6.5 0 1 1 9.6 9.4z'/%3E%3C/svg%3E")}
+
+/* Nero, 17 Dec 19:30: medals only for 1 to 3 (gold, silver, bronze); 4 and on are the plain number badge */
+.rk:not([data-rk="1"]):not([data-rk="2"]):not([data-rk="3"]) i{display:none}
+.rk:not([data-rk="1"]):not([data-rk="2"]):not([data-rk="3"]){padding:3px 9px}
+.card-pic.tall{object-fit:contain;background:#13224b}
+/* The flip to the next six (Nero, 17 Dec 19:35: "something I don't notice"): beside the heading, filled, plain words */
+.art-flipbtn.art-flipbtn,.ch-flipbtn.ch-flipbtn,.gm-flipbtn.gm-flipbtn{margin:0;align-self:center;font:700 14px/1 var(--body,inherit);padding:9px 15px;border-radius:999px;border:1.5px solid #13224b;background:#13224b;color:#fff;cursor:pointer;box-shadow:0 2px 8px -3px rgba(19,34,75,.5)}
+.art-flipbtn:hover,.ch-flipbtn:hover,.gm-flipbtn:hover{background:#1a3fa6;border-color:#1a3fa6}
+.art-flipbtn[aria-pressed="true"],.ch-flipbtn[aria-pressed="true"],.gm-flipbtn[aria-pressed="true"]{background:#fff;color:#13224b}
+/* One look for every ranked six (Nero, 17 Dec 19:37): no white panel behind the Articles and Channel sixes, like Games */
+.art-six.art-six,.ch-best.ch-best{padding:0;background:none;border:0;box-shadow:none;border-radius:0}

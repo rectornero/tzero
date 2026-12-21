@@ -2,21 +2,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/assets/img/star.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,wght@0,400;1,400&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/admin.css">
-<title>Site pages · Artache</title>
+<title>Site pages · TZERØ</title>
 </head><body class="admin ap-page">
-<header class="ad-top"><div class="ad-bar">
-  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>Artache</span></a>
-  <a class="ad-where" href="/admin">Editor</a><span class="ad-where">/ Site pages</span>
-  <span class="ad-grow"></span>
-  <span class="ad-status" id="status" role="status"></span>
+<header class="tza-top"><div class="tza-bar">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <a class="tza-where" href="/admin">Editor</a><span class="tza-where">/ Site pages</span>
+  <span class="tza-grow"></span>
+  <span class="tza-status" id="status" role="status"></span>
 </div></header>
 
-<section class="ad-gate" id="gate" hidden>
-  <div class="ad-gate-card">
+<section class="tza-gate" id="gate" hidden>
+  <div class="tza-gate-card">
     <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
     <h1>Site pages</h1>
     <p id="gate-msg">Loading…</p>
@@ -28,7 +28,7 @@
   <div class="ap-bar">
     <label class="ap-pick">Page<select id="page" aria-label="Page to edit"></select></label>
     <div class="ap-size" role="group" aria-label="Screen size"><button type="button" id="sz-desk" aria-pressed="true">Computer</button><button type="button" id="sz-phone" aria-pressed="false">Phone</button></div>
-    <span class="ad-grow"></span>
+    <span class="tza-grow"></span>
     <span class="ap-count" id="count"></span>
     <select id="history" aria-label="Earlier versions"><option value="">History…</option></select>
     <button class="btn ghost" id="unpublish" type="button" hidden>Back to the deployed page</button>
@@ -39,9 +39,9 @@
   <div class="ap-wrap">
     <div class="ap-stage" id="stage"><iframe id="frame" title="The page you are editing"></iframe></div>
     <aside class="ap-side" id="side" aria-live="polite">
-      <p class="ad-empty" id="side-empty">Pick something on the page.</p>
+      <p class="tza-empty" id="side-empty">Pick something on the page.</p>
       <div id="side-piece" hidden>
-        <span class="ad-chip" id="piece-kind"></span>
+        <span class="tza-chip" id="piece-kind"></span>
         <p class="ap-what" id="piece-what"></p>
         <div class="ap-pic" id="pic-tools" hidden>
           <img id="pic-now" alt="">
@@ -54,7 +54,7 @@
           <button class="btn ghost" id="restore" type="button">Back to the original</button>
         </div>
       </div>
-      <h3 class="ad-h">Changes on this page</h3>
+      <h3 class="tza-h">Changes on this page</h3>
       <ol class="ap-list" id="list"></ol>
     </aside>
   </div>

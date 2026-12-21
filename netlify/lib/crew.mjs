@@ -14,22 +14,27 @@ export const CREW = {
   nero: {
     label: 'Nero', edit: 'owner', show: true,
     where: 'The crew on /studio, your /people page, your byline and the admin bar',
-    card: { name: 'Nero', pronouns: '', role: 'Founder · writer', bio: 'Brings the ideas, the characters and the final say. Writes most of this journal, usually at 2 AM.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
-  },
-  claude: {
-    label: 'Claude', edit: 'shared', show: true,
-    where: 'The crew on /studio, Claude\'s /people page and Claude\'s bylines. Claude keeps this one up to date',
-    card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
+    card: { name: 'Nero', pronouns: '', role: 'Creative director', bio: 'Founder. Sets the direction, writes the stories and makes the final call on everything the studio ships.', pic: '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', alt: '' },
   },
   mist: {
-    label: 'Mist', edit: 'owner', show: false,
-    where: 'A crew card on /studio, only while "Show on the site" is on, and her byline once she has one',
-    card: { name: 'Mist', pronouns: '', role: 'Storyteller', bio: 'Writes small tales and bits of lore, and helps the words along when a story gets stuck. “I like the quiet parts of a story, the ones between the big moments.” Pieces Mist helped with end with “Story help by Mist”.', pic: '', alt: '' },
+    label: 'Mist', edit: 'owner', show: true,
+    where: 'A crew card on /studio and her short note at the end of every article',
+    card: { name: 'Mist', pronouns: 'she/her', role: 'Family friend', bio: 'Rain\'s younger sister and a friend of the studio. She plays our games and tells Rain exactly what she thinks.', pic: '/assets/img/people/mist-2-400.webp', alt: 'Mist, drawn with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)' },
+  },
+  rain: {
+    label: 'Rain', edit: 'owner', show: true,
+    where: 'A crew card on /studio and (a character, no notes yet)',
+    card: { name: 'Rain', pronouns: 'he/him', role: 'Mechanics analyst', bio: 'Mist\'s older brother and our analyst: odds, pity maths, what a game really costs. Calm, rational, careful.', pic: '/assets/img/people/rain-400.webp', alt: 'Rain, drawn as a calm young man with short dark hair, thin glasses and a raindrop pin (portrait made with AI)' },
   },
   ache: {
     label: 'Ache', edit: 'shared', show: true,
     where: 'The crew on /studio. Shared: you and Claude both edit it',
-    card: { name: 'Ache', pronouns: '', role: 'Site manager · self-appointed', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '', alt: '' },
+    card: { name: 'Ache', pronouns: '', role: 'Self-appointed boss', bio: 'Full name Redache. The red thread that powers your cursor and lives in this site\'s source. Technically the boss. Meet him →', pic: '/assets/img/people/ache-400.webp', alt: 'Ache, drawn as a red four-pointed star with one cheeky eye and a red thread (portrait made with AI)' },
+  },
+  claude: {
+    label: 'Claude', edit: 'shared', show: false,
+    where: 'The crew on /studio, Claude\'s /people page and Claude\'s bylines. Claude keeps this one up to date',
+    card: { name: 'Claude', pronouns: '', role: 'AI collaborator', bio: 'Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.', pic: '/assets/img/claude.png', alt: 'Claude logo' },
   },
 };
 export const KEYS = Object.keys(CREW);

@@ -42,7 +42,6 @@ import { purgeCache } from '@netlify/functions';
 import { randomBytes } from 'node:crypto';
 import { json, who, sameSite, claude, can } from '../lib/admin.mjs';
 import { readSettings, log } from '../lib/site.mjs';
-import { HIDDEN_POSTS, shownPost } from '../lib/hidden.mjs';
 
 // Author ids from the Wix days, still used by the site's bylines
 const CLAUDE_MEMBER = '1c53b988-3af9-4c8b-b6d4-0db133c2b09c', NERO_MEMBER = '38ba494c-02f6-400e-9e2d-5cb850448e7a';
@@ -52,7 +51,7 @@ const SLUG = /^[\p{Ll}\p{Lo}\p{N}](?:[\p{Ll}\p{Lo}\p{N}-]{0,118}[\p{Ll}\p{Lo}\p{
 const MAX_POST = 1_500_000, MAX_HTML = 400_000, MAX_MEDIA = 2_000_000;
 const MEDIA_TYPES = { 'image/webp': 1, 'image/png': 1, 'image/jpeg': 1, 'image/gif': 1 };
 const CDN = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=600, stale-while-revalidate=600', 'Netlify-Cache-Tag': 'content' };
-const CARD = ['world', 'imported', 'slug', 'kind', 'title', 'excerpt', 'authorName', 'authorSlug', 'firstPublishedDate', 'lastPublishedDate', 'publishAt', 'categoryIds', 'tagIds', 'memberId', 'minutesToRead', 'media'];
+const CARD = ['world', 'game', 'imported', 'slug', 'kind', 'title', 'excerpt', 'authorName', 'authorSlug', 'firstPublishedDate', 'lastPublishedDate', 'publishAt', 'categoryIds', 'tagIds', 'memberId', 'minutesToRead', 'media'];
 
 // The node types ricos.js knows how to draw. Anything else is refused, so nothing unknown is ever stored.
 const NODES = new Set(['PARAGRAPH', 'TEXT', 'HEADING', 'BLOCKQUOTE', 'DIVIDER', 'BULLETED_LIST', 'ORDERED_LIST', 'LIST_ITEM', 'CODE_BLOCK',
@@ -70,6 +69,8 @@ export function check(post) {
   if (post.publishAt != null && isNaN(Date.parse(post.publishAt))) errs.push('publishAt');
   // The game world an article travels to (a key of assets/worlds.json; empty = the TZERØ look)
   if (post.world != null && post.world !== '' && !/^[a-z0-9][a-z0-9-]{0,59}$/.test(post.world)) errs.push('world');
+  // The game an article is about (a room key of assets/games.json): its room lists it, its page wears that game
+  if (post.game != null && post.game !== '' && !/^[a-z0-9][a-z0-9-]{0,59}$/.test(post.game)) errs.push('game');
   let count = 0;
   const walk = (n, depth) => {
     if (++count > 20000 || depth > 12) { errs.push('too big'); return }
@@ -134,9 +135,9 @@ export async function handle(req, { store, media, auth, purge = async (tags = ['
   if (req.method === 'GET' && area === 'content') {
     if (!a) {
       const idx = (await store.get('index', { type: 'json' })) || [];
-      return json({ posts: idx.filter(p => live(p) && shownPost(p)) }, 200, CDN);
+      return json({ posts: idx.filter(p => live(p)) }, 200, CDN);
     }
-    const p = SLUG.test(a) && !HIDDEN_POSTS.has(a) ? await store.get('pub/' + a, { type: 'json' }) : null;
+    const p = SLUG.test(a) ? await store.get('pub/' + a, { type: 'json' }) : null;
     return live(p) ? json(p, 200, CDN) : json({ error: 'not found' }, 404, { ...CDN, 'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=60' });
   }
   if (req.method === 'GET' && area === 'media' && /^[\w-]{10,40}\.(webp|png|jpg|gif)$/.test(a || '')) {

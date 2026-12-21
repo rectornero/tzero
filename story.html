@@ -1,0 +1,597 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<script src="/assets/js/lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/assets/img/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@300;400;600;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/worlds.css">
+<link rel="stylesheet" href="/assets/css/studio.css">
+<link rel="stylesheet" href="/assets/css/story.css">
+<link rel="canonical" href="https://tzero.live/story">
+<title>The story so far · TZERØ</title>
+<meta name="description" content="How TZERØ got here, from RectorNews in 2017 through the gacha years to Artache Creative Studio: save points, old anime reviews and the posts that tell the story.">
+<meta property="og:site_name" content="TZERØ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The story so far · TZERØ">
+<meta property="og:description" content="Nine years, one journal: how TZERØ got here.">
+<meta property="og:url" content="https://tzero.live/story">
+<meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The TZERØ logo, The Videogame Journal, over art from our own games">
+<meta name="twitter:card" content="summary_large_image">
+</head><body class="studio-page story-page">
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="thread" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <a class="brand" href="/"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span>TZER<b>Ø</b></span></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/channel">Channel</a><a href="/posts">Articles</a><a href="/games">Games</a><a href="/studio" aria-current="page">Artache</a></nav><div class="hud"><button class="hud-btn" id="search-btn" type="button" aria-label="Search everything" title="Search articles, worlds and tools (/)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><kbd>/</kbd></button><button class="world-chip" id="world-chip" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="wc-globe wc-rose" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M12 5.4l1 5.6 5.6 1-5.6 1-1 5.6-1-5.6-5.6-1 5.6-1z" fill="currentColor" opacity=".45" transform="rotate(45 12 12)"/><g class="needle"><path d="M12 1.6l1.7 8.7 8.7 1.7-8.7 1.7-1.7 8.7-1.7-8.7-8.7-1.7 8.7-1.7z" fill="currentColor"/><path d="M12 1.6l1.7 8.7L12 12l-1.7-1.7z" fill="#d7182a"/></g><circle cx="12" cy="12" r="1.2" fill="#fffaf0"/></svg><span class="wc-name">Travel</span></button><button class="slot" id="slot" type="button" aria-label="Put Ache to sleep" title="Ache's bed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/><path class="lid" d="M9.6 12.4q2.4 1.6 4.8 0"/></svg><span class="zz">z</span></button></div>
+</div></header>
+<main id="main">
+
+<div class="sea">
+  <div class="sunball" aria-hidden="true"></div>
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="wrap ptitle-hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/studio">Artache</a><span>/</span><span>Our story</span></nav>
+    <header class="ptitle pt-split" style="--pt-pos:70% 50%;--pt-mid:.22">
+      <img class="pt-bg" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 389px, 1068px" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+      <div class="pt-in">
+        <p class="pt-kick">Continue? · <span id="n-articles-kick">185</span> posts since 2017</p>
+        <h1>The story <em>so far</em></h1>
+        <p class="pt-lede">Nine years, one journal. How TZERØ got here, told by the posts that were there.</p>
+        <div class="pt-cta"><a data-say="story" class="btn" href="#saves">Load the first save</a><a class="pt-link" href="#loop">Or skip to the gacha years →</a></div>
+      </div>
+      <nav class="pt-doors" aria-label="On this page"><p class="pt-h">On this page</p><a class="pt-door" href="#saves"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:60% 80%"></span><span><b>Save points</b><small>Eleven saves, oldest first</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#loop"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:30% 70%"></span><span><b>Inside the Loop</b><small>The gacha years, kept on purpose</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#shelf"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:45% 55%"></span><span><b>The tape shelf</b><small>Reviews and tidbits since 2017</small></span><span class="pt-arrow" aria-hidden="true">→</span></a><a class="pt-door" href="#slots"><span class="pt-th"><img class="zoom" src="/assets/img/pages/story-archive.webp" srcset="/assets/img/t/pages/story-archive.webp 800w, /assets/img/pages/story-archive.webp 1672w" sizes="(max-width: 640px) 180px, 248px" alt="" decoding="async" style="--o:92% 40%"></span><span><b>Save slots</b><small>Every Artache project</small></span><span class="pt-arrow" aria-hidden="true">→</span></a></nav>
+    </header>
+  </div>
+</div>
+
+<div class="shore"><div class="wrap">
+
+  <ul class="facts" aria-label="TZERØ at a glance">
+    <li><b>2017</b><span>first post, 25 August</span></li>
+    <li><b id="n-articles">185</b><span>posts so far</span></li>
+    <li><b>98</b><span>posts in 2024 alone</span></li>
+    <li><b>1</b><span>name, many meanings</span></li>
+  </ul>
+
+  <section id="name">
+    <h2>What's in a name <small>turn the dial</small></h2>
+    <div class="dial tilt" data-say="save">
+      <div class="dial-word" aria-live="polite"><span id="dial-word">TZERØ</span></div>
+      <p class="dial-line" id="dial-line">T-zero: the moment things start. A journal by Artache Creative Studio.</p>
+      <div class="dial-years" role="group" aria-label="Pick a year"><button type="button" class="dial-y" data-i="0" aria-pressed="false">2017</button><button type="button" class="dial-y" data-i="1" aria-pressed="false">2023</button><button type="button" class="dial-y" data-i="2" aria-pressed="false">2025</button><button type="button" class="dial-y" data-i="3" aria-pressed="false">2026</button><button type="button" class="dial-y" data-i="4" aria-pressed="true">now</button></div>
+    </div>
+  </section>
+
+  <section id="saves">
+    <h2>Save points <small>eleven saves, oldest first</small></h2>
+    <ol class="saves">
+      <li class="thread-line" aria-hidden="true"><i></i></li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>01</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 01 · Aug–Dec 2017</span>
+          <h3>RectorNews <small>the first journal</small></h3>
+          <p>Before it had a name, it had a schedule. RectorNews, from RectorStudio, ran anime reviews, Overwatch hero breakdowns and notes on making visual novels. In December the timetable went, and a person showed up instead.</p>
+          <blockquote><p>So yes, I will use more “I”</p><a href="/post/nero-s-nightly-considerations">from Nero’s Nightly Considerations</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/consulting-firms-identity-persona-5">Consulting Firms, Identity &amp; Persona 5</a></li><li><a href="/post/nero-s-nightly-considerations">Nero’s Nightly Considerations</a></li><li><a href="/post/mawaru-penguindrum-review">Mawaru Penguindrum – Review</a></li></ul>
+          
+        </div>
+      </article>
+    </li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>02</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 02 · 2018–2022</span>
+          <h3>The quiet years <small>mostly offline</small></h3>
+          <p>A last run of reviews in 2018, and LimOut: Lost Memories, Nero&#x27;s first visual novel, written alone in Ren&#x27;Py. Then four years without a post, until a Pokémon Violet blind run in December 2022.</p>
+          <blockquote><p>it’s a story of men doing what the system can’t.</p><a href="/post/psycho-pass-review">from Psycho-Pass – Review</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/psycho-pass-review">Psycho-Pass – Review</a></li><li><a href="/post/spice-and-wolf-review">Spice and Wolf – Review</a></li><li><a href="/post/pokémon-violet-blind-run">Pokémon Violet - Blind Run</a></li></ul>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_fed5ef21c87a447ba67f0c3718317126.webp" alt="" loading="lazy"><figcaption>2018 → 2022</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>03</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 03 · Feb 2023</span>
+          <h3>TZERO, the team <small>a BanG Dream tiering team</small></h3>
+          <p>The name arrives, without the slash. TZERO is a rhythm-game tiering team built around spending little, born from noticing how much the events really cost.</p>
+          <blockquote><p>TZERO stands for &quot;T0&quot; (standing outside the first position of a ladder, as we achieve other goals besides tiering)</p><a href="/post/introducing-tzero-a-resource-optimal-tiering-team">from Introducing TZERO: A Resource-Optimal Tiering Team</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/introducing-tzero-a-resource-optimal-tiering-team">Introducing TZERO: A Resource-Optimal Tiering Team</a></li><li><a href="/post/how-not-to-play-rhythm-games">How (not to) Play Rhythm Games</a></li></ul>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_1b3be0970824468db72e06a6b16b991b.webp" alt="" loading="lazy"><figcaption>TZERO, 2023</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="loop">
+      <div class="save-mark" aria-hidden="true"><span>04</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 04 · May–Aug 2023</span>
+          <h3>Spend rationally <small>the first warnings</small></h3>
+          <p>Honkai: Star Rail launches and the essays start asking what subscriptions and battle passes really take from you. The answers are already TZERØ&#x27;s, two years early.</p>
+          <blockquote><p>Games should never make someone feel trapped, even if the reward seem worth it</p><a href="/post/spending-rationally-episode-2-battle-passes">from &quot;Spending Rationally&quot;, Episode 2: Battle Passes</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/spend-rationally-the-hidden-costs-of-gacha-game-subscriptions">&quot;Spend Rationally&quot;: The Hidden Costs of Gacha Game Subscriptions</a></li><li><a href="/post/spending-rationally-episode-2-battle-passes">&quot;Spending Rationally&quot;, Episode 2: Battle Passes</a></li><li><a href="/post/just-don-t-play-gacha-games-and-social-relevance">&quot;Just Don&#x27;t Play&quot;: TCGs, Gacha Games and Social Relevance</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="/post/bushiroad-aiming-to-be-the-1-tcg-company"><img src="https://i.ytimg.com/vi/XjLE2zzUAnI/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Bushiroad Aiming to be The #1 TCG Company?</span></a></li></ul></div>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_5ba067d90a6448ecbe9d6abc9dd53d37.webp" alt="" loading="lazy"><figcaption>spend rationally</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="loop">
+      <div class="save-mark" aria-hidden="true"><span>05</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 05 · 2024</span>
+          <h3>The Adventurers Guild <small>inside the loop</small></h3>
+          <p>Nero&#x27;s Coffee becomes the Adventurers Guild: YouTube, Twitch, fifteen gacha games and a new guide every few days. 98 posts in one year, the busiest TZERØ has ever been. Most of them are what this journal now says no to.</p>
+          <blockquote><p>We&#x27;ll be kind of your weekly press about the gacha world.</p><a href="/post/adventurers-guild-featured-content-cycle">from Adventurers Guild: Featured Content Cycle</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/adventurers-guild-featured-content-cycle">Adventurers Guild: Featured Content Cycle</a></li><li><a href="/post/the-day-we-gathered-here">The Day We Gathered Here</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="https://www.youtube.com/watch?v=_UcumVa9xLY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/_UcumVa9xLY/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Channel Introduction</span></a></li><li><a href="/post/what-brought-me-back-to-genshin-impact"><img src="https://i.ytimg.com/vi/zx3-n_Zjg9E/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>What Brought Me Back to...</span></a></li><li><a href="/post/march-2024-meta-account-building-honkai-star-rail"><img src="https://i.ytimg.com/vi/BqSZgwZKMVk/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>March 2024 Meta Account Building</span></a></li><li><a href="/post/first-impressions-early-review-zenless-zone-zero"><img src="https://i.ytimg.com/vi/NRrSHRXC6mc/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>First Impressions &amp; Early Review</span></a></li></ul></div>
+          <a class="save-jump" href="#loop">Step inside the loop ↓</a>
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_80d2d9fab4a0420c8aee234f3f7652b5.webp" alt="" loading="lazy"><figcaption>the day we gathered here</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="loop">
+      <div class="save-mark" aria-hidden="true"><span>06</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 06 · Oct–Dec 2024</span>
+          <h3>The Videogame Journal <small>first try at leaving</small></h3>
+          <p>A video about quitting, then one about going back three days later. The channel is renamed The Videogame Journal: unedited, diary-like. And for the first time, a promise that the writing will live on tzero.live.</p>
+          <blockquote><p>Know that much content will end up on tzero.live</p><a href="/post/a-channel-for-everyone">from A Channel for Everyone</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/why-i-thought-i-d-quit-gacha-games">Why I *Thought* I&#x27;d Quit Gacha Games</a></li><li><a href="/post/back-to-gacha-my-mistakes-with-hsr">Back to Gacha &amp; My Mistakes With HSR</a></li><li><a href="/post/a-channel-for-everyone">A Channel for Everyone</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="/post/why-i-thought-i-d-quit-gacha-games"><img src="https://i.ytimg.com/vi/-pw43LO2xqE/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Why I *Thought* I&#x27;d Quit Gacha Games</span></a></li><li><a href="/post/back-to-gacha-my-mistakes-with-hsr"><img src="https://i.ytimg.com/vi/PjIW8Jfr5bE/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Back to Gacha &amp; My Mistakes With HSR</span></a></li><li><a href="/post/the-videogame-journal-backstory"><img src="https://i.ytimg.com/vi/zjVZOmhtQKQ/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>The Videogame Journal - Backstory</span></a></li><li><a href="/post/the-videogame-journal-what-to-expect-in-2025"><img src="https://i.ytimg.com/vi/PJAePg61KLc/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>The Videogame Journal: What to Expect in 2025</span></a></li></ul></div>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_5270e432e42144e49cb1b48b507dbe54.webp" alt="" loading="lazy"><figcaption>logging in</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>07</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 07 · Jan–Feb 2025</span>
+          <h3>A radical decision <small>the first big try</small></h3>
+          <p>Nero announces quitting every gacha game. It won’t hold yet, but days later the old videos go private and a new word appears in the journal for the first time: Artache.</p>
+          <blockquote><p>With Artache, I want to bring game making in the hands of everyone.</p><a href="/post/our-voyage-s-future">from Our Voyage&#x27;s Future</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/quitting-gacha">A Radical Decision Changes My Life and The Journal</a></li><li><a href="/post/our-voyage-s-future">Our Voyage&#x27;s Future</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="https://www.youtube.com/watch?v=9acFZJDnVJo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/9acFZJDnVJo/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>My Greatest Mistake</span></a></li><li><a href="https://www.youtube.com/watch?v=TxVK_MiHfTk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/TxVK_MiHfTk/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>The End of the Journey</span></a></li><li><a href="https://www.youtube.com/watch?v=ut9ccsD0U4w" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/ut9ccsD0U4w/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>My New Direction for the Video Game Journal</span></a></li><li><a href="https://www.youtube.com/watch?v=X-HeGh9yfKM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/X-HeGh9yfKM/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>ZZZ Without Gacha: Is it Possible?</span></a></li></ul></div>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_3fb1187529294630925d125a7f7faca8.webp" alt="" loading="lazy"><figcaption>a card on the desk</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>08</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 08 · 2025</span>
+          <h3>TZERØ, with the slash <small>the cost reviewer</small></h3>
+          <p>The Ø appears. TZERØ becomes a voice that rates what card games and gachas really cost, and still gets pulled back in now and then. The loop doesn&#x27;t let go in one go.</p>
+          <blockquote><p>Pull because you&#x27;re excited. Not because you&#x27;re afraid to miss out.</p><a href="/post/saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail">from Saber vs Phainon: Collection Pressure, Regret, and Choosing with Intention</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/vanguard-dear-days-cost-model">Cost Models in Card Game Simulators &amp; Vanguard Dear Days Controversy</a></li><li><a href="/post/the-real-problem-with-shadowverse-worlds-beyond">The Real Problem with Shadowverse: Worlds Beyond</a></li><li><a href="/post/saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail">Saber vs Phainon: Collection Pressure, Regret, and Choosing with Intention</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="https://www.youtube.com/watch?v=IA5VU-MOJRg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/IA5VU-MOJRg/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>I Am Back!</span></a></li><li><a href="https://www.youtube.com/watch?v=Yn_DlujuBeE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Yn_DlujuBeE/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Making Tough Choices in Gacha Games: Saber vs. Phainon</span></a></li><li><a href="https://www.youtube.com/watch?v=0mja3C5t_4o" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0mja3C5t_4o/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Time over Monetization: The Real Issue</span></a></li></ul></div>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_a7da15d8e62846de90c3ac4458f811bf.webp" alt="" loading="lazy"><figcaption>cost models</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>09</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 09 · Dec 2025–Feb 2026</span>
+          <h3>Looking for beauty <small>a new aim</small></h3>
+          <p>Optimizing stops being the point. A new logo, a group of friends writing in several languages, and one simple aim. In February Nero leaves the Hoyoverse games behind.</p>
+          <blockquote><p>finding beauty in games.</p><a href="/post/looking-for-tzerø-experiencing-beauty-in-games">from Looking for TZERØ - Experiencing Beauty in Games</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/looking-for-tzerø-experiencing-beauty-in-games">Looking for TZERØ - Experiencing Beauty in Games</a></li><li><a href="/post/brand-new-days-tzerø-s-horizons-for-2026">Brand New Days: TZERØ&#x27;s Horizons for 2026</a></li><li><a href="/post/breaking-the-habit">Breaking the Habit, With Hoyoverse and YouTube</a></li><li><a href="/post/how-striving-for-beauty-led-me-astray">How Striving For Beauty Led Me Astray</a></li><li><a href="/post/the-endless-endgame-paradox">The Endless Endgame Paradox</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="https://www.youtube.com/watch?v=kwxGNxQyz80" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/kwxGNxQyz80/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Am I Leaving Despite the Updates?</span></a></li><li><a href="https://www.youtube.com/watch?v=SB19bctBiFU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/SB19bctBiFU/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>All&#x27;Alba del Lancio</span></a></li><li><a href="https://www.youtube.com/watch?v=bVgGclL9hKY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/bVgGclL9hKY/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Ratchet &amp; Clank (2016)</span></a></li></ul></div>
+          
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_4a9abcc7466f44a0b503872b9ce932f9.webp" alt="" loading="lazy"><figcaption>the 2026 logo</figcaption></figure>
+      </article>
+    </li>
+    <li class="save" data-say="story">
+      <div class="save-mark" aria-hidden="true"><span>10</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 10 · Jun 2026</span>
+          <h3>From ZERØ <small>starting over</small></h3>
+          <p>A restart with a plan: play for free, practise missing out, and find people who want the same. Having the most with the least.</p>
+          <blockquote><p>&quot;Missing out&quot; should be seen as a victory</p><a href="/post/from-zerø">from From ZERØ</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/from-zerø">From ZERØ</a></li></ul>
+          <div class="save-vids"><p class="save-vids-h">▶ Watch from this save</p><ul><li><a href="/post/starter-series-tyranitar-whimsical-tricks-pokémon-champions"><img src="https://i.ytimg.com/vi/LL49-95DmHU/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Starter Series: Tyranitar - Whimsical Tricks</span></a></li><li><a href="https://www.youtube.com/watch?v=0Qr7imS2218" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0Qr7imS2218/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Hoyoverse Biggest Change: ZZZ vs HSR</span></a></li><li><a href="/post/game-overview-neverness-to-everness"><img src="https://i.ytimg.com/vi/CxjEeeRMcUs/mqdefault.jpg" alt="" width="160" height="90" loading="lazy" decoding="async"><span>Game Overview</span></a></li></ul></div>
+          
+        </div>
+      </article>
+    </li>
+    <li class="save" data-say="artache">
+      <div class="save-mark" aria-hidden="true"><span>11</span></div>
+      <article class="save-card tilt">
+        <div class="save-text">
+          <span class="tag">Save 11 · Oct 2026</span>
+          <h3>Artache opens <small>the studio</small></h3>
+          <p>Art plus heartache. A small studio that makes stories you can play, with AI and for people, and TZERØ becomes its journal. You are reading the newest save.</p>
+          <blockquote><p>Results will come when they come. The making is the point.</p><a href="/post/artache-a-studio-opens-its-doors">from Artache: a studio opens its doors</a></blockquote>
+          <ul class="save-posts" aria-label="Read from this save"><li><a href="/post/artache-a-studio-opens-its-doors">Artache: a studio opens its doors</a></li></ul>
+          <a class="save-jump" href="/studio">Meet the studio →</a>
+        </div>
+        <figure class="polaroid save-pic"><span class="tape"></span><img class="whole" src="/assets/img/wix/t/38ba49_021b19076f3040548fb6adcac745effc.webp" alt="" loading="lazy"><figcaption>doors open</figcaption></figure>
+      </article>
+    </li>
+    </ol>
+    <p class="note">Every quote is copied from the post it links to. The old posts keep their original words, typos included.</p>
+  </section>
+
+  <section id="loop" class="loop">
+    <h2>Inside the Loop <small>the gacha years, kept on purpose</small></h2>
+    <div class="loop-intro">
+      <p>In 2024 TZERØ published guides, tier lists and banner advice for gacha games, sometimes several a week. They're still here, each with a note: <em>I made this while I was caught in the gacha loop.</em> Not as advice. As a record of what the loop looks like from inside, next to the essays written on the way out.</p>
+      <a class="btn ghost" href="/posts/tags/inside-the-loop">Open the whole room <span>→</span></a>
+    </div>
+    <div class="loop-grid">
+      <figure class="pile card" data-say="loop">
+        <span class="tag">Guides per month, 2024</span>
+        <ol class="pile-bars" aria-label="Gacha guides published per month in 2024"><li style="--n:7" data-n="7"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Mar</b><span class="pile-n">7</span></li><li style="--n:0" data-n="0"><span class="pile-stack" aria-hidden="true"></span><b>Apr</b><span class="pile-n">0</span></li><li style="--n:0" data-n="0"><span class="pile-stack" aria-hidden="true"></span><b>May</b><span class="pile-n">0</span></li><li style="--n:10" data-n="10"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Jun</b><span class="pile-n">10</span></li><li style="--n:9" data-n="9"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Jul</b><span class="pile-n">9</span></li><li style="--n:17" data-n="17"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Aug</b><span class="pile-n">17</span></li><li style="--n:9" data-n="9"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Sep</b><span class="pile-n">9</span></li><li style="--n:12" data-n="12"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Oct</b><span class="pile-n">12</span></li><li style="--n:10" data-n="10"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Nov</b><span class="pile-n">10</span></li><li style="--n:11" data-n="11"><span class="pile-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Dec</b><span class="pile-n">11</span></li></ol>
+        <figcaption>Every tile is one guide. August: seventeen.</figcaption>
+      </figure>
+      <div class="banner card" data-say="banner">
+        <span class="tag">The honest banner</span>
+        <h3>Pull for a post</h3>
+        <p class="banner-sub">Rates: 100% something to read. No pity, no timer, no currency. 22 posts in the pool.</p>
+        <p class="banner-rates"><span class="r5">★★★★★ 6 essays from the way out</span><span class="r4">★★★★ 5 guides that tried to save you money</span><span class="r3">★★★ 11 guides from inside the loop</span></p>
+        <div class="banner-slot" id="pull-out" aria-live="polite"><span class="banner-idle">Ø</span></div>
+        <div class="banner-row"><button type="button" class="btn" id="pull-btn">Pull ×1 · free</button><span class="banner-count" id="pull-count">Pulls 0 · spent €0</span></div>
+      </div>
+    </div>
+    <figure class="receipt" data-say="receipt" aria-label="What the loop cost, from Nero's own posts">
+      <div class="rc-paper">
+        <span class="rc-head">TZERØ GENERAL STORE<br>receipt · the gacha years</span>
+        <div class="rc-row plan"><span>The plan, May 2023<small>a 6€ pass now and then: “Stop whenever you get to 60€ (if ever).”</small></span><b>60€</b></div>
+        <div class="rc-sep"></div>
+        <div class="rc-row"><span>Albedo, Genshin Impact<small>“That's gonna be a one-of”, I think I thought.</small></span><b>~100€</b></div>
+        <div class="rc-row"><span>One character’s talents<small>spent feeling forced or compelled by the system</small></span><b>500€</b></div>
+        <div class="rc-row"><span>The Herta, Honkai: Star Rail<small>Eidolons and weapons. Then came the first try at quitting.</small></span><b>1500€</b></div>
+        <div class="rc-sep"></div>
+        <div class="rc-row total"><span>Total named in the posts</span><b>2100€</b></div>
+        <div class="rc-row"><span>Over the plan</span><b class="rc-red">×35</b></div>
+        <span class="rc-foot">no refunds · characters can’t be transferred · thank you for playing</span>
+      </div>
+      <figcaption>
+        <span class="tag">The receipt</span>
+        <h3>What the loop cost, in Nero’s own numbers</h3>
+        <p>Every amount is from Nero’s posts, and only the ones written down. The plan was sixty euros over almost two years. Nobody plans the rest; the game plans it for you.</p>
+        <ul class="rc-src">
+          <li><a href="/post/spend-rationally-the-hidden-costs-of-gacha-game-subscriptions">The 60€ plan: Spend Rationally (2023)</a></li>
+          <li><a href="/post/how-striving-for-beauty-led-me-astray">Albedo: How Striving For Beauty Led Me Astray</a></li>
+          <li><a href="/post/from-zerø">The talents: From ZERØ</a></li>
+          <li><a href="/post/quitting-gacha">The Herta: A Radical Decision (2025)</a></li>
+        </ul>
+      </figcaption>
+    </figure>
+    <script type="application/json" id="loop-pool">[{"s": "spend-rationally-the-hidden-costs-of-gacha-game-subscriptions", "t": "\"Spend Rationally\": The Hidden Costs of Gacha Game Subscriptions", "g": "", "d": "2023-05", "k": "essay", "r": 5}, {"s": "spending-rationally-episode-2-battle-passes", "t": "\"Spending Rationally\", Episode 2: Battle Passes", "g": "", "d": "2023-05", "k": "essay", "r": 5}, {"s": "1st-anniversary-banners-honkai-star-rail", "t": "1st Anniversary Banners", "g": "Honkai: Star Rail", "d": "2024-03", "k": "guide", "r": 3}, {"s": "1-0-pull-priorities-jiyan-yinlin-wuthering-waves", "t": "1.0 Pull Priorities: Jiyan & Yinlin", "g": "Wuthering Waves", "d": "2024-06", "k": "guide", "r": 3}, {"s": "last-minute-focus-yinlin-weapon-banners-wuthering-waves", "t": "Last Minute Focus: Yinlin & Weapon Banners", "g": "Wuthering Waves", "d": "2024-06", "k": "guide", "r": 3}, {"s": "quick-reroll-guide-sword-of-convallaria", "t": "Quick Reroll Guide", "g": "Sword of Convallaria", "d": "2024-08", "k": "guide", "r": 3}, {"s": "zhu-yuan-last-minute-impressions-zenless-zone-zero", "t": "Zhu Yuan - Last Minute Impressions", "g": "Zenless Zone Zero", "d": "2024-08", "k": "guide", "r": 3}, {"s": "pulling-for-edda-and-going-all-in-sword-of-convallaria", "t": "Pulling for Edda, and going ALL IN", "g": "Sword of Convallaria", "d": "2024-08", "k": "guide", "r": 3}, {"s": "2-5-banners-tierlist-honkai-star-rail", "t": "2.5 Banners Tierlist", "g": "Honkai Star Rail", "d": "2024-09", "k": "guide", "r": 3}, {"s": "why-i-thought-i-d-quit-gacha-games", "t": "Why I *Thought* I'd Quit Gacha Games", "g": "", "d": "2024-10", "k": "essay", "r": 5}, {"s": "back-to-gacha-my-mistakes-with-hsr", "t": "Back to Gacha & My Mistakes With HSR", "g": "", "d": "2024-10", "k": "essay", "r": 5}, {"s": "how-to-best-spend-gems-pokémon-unite", "t": "How to Best Spend Gems", "g": "Pokémon Unite", "d": "2024-10", "k": "guide", "r": 4}, {"s": "sensor-tower-gacha-revenue-analysis-september-2024", "t": "Sensor Tower Gacha Revenue Analysis: September 2024", "g": "", "d": "2024-10", "k": "guide", "r": 4}, {"s": "tickets-expire-pokémon-unite", "t": "TICKETS EXPIRE!!", "g": "Pokémon Unite", "d": "2024-10", "k": "guide", "r": 3}, {"s": "halloweeen-rewards-f2p-p2w-pokémon-unite", "t": "Halloweeen Rewards! F2P & P2W", "g": "Pokémon Unite", "d": "2024-10", "k": "guide", "r": 4}, {"s": "should-you-pull-rappa-honkai-star-rail", "t": "Should You Pull? Rappa", "g": "Honkai Star Rail", "d": "2024-10", "k": "guide", "r": 3}, {"s": "start-with-your-favorite-element-now-nov-2024-anniversary-aether-gazer", "t": "Start With Your Favorite Element Now! (Nov 2024 Anniversary)", "g": "Aether Gazer", "d": "2024-11", "k": "guide", "r": 3}, {"s": "new-gacha-rates-ninetales-legendary-skin-pokémon-unite", "t": "New Gacha Rates & Ninetales Legendary Skin", "g": "Pokémon Unite", "d": "2024-11", "k": "guide", "r": 3}, {"s": "s-verthandi-event-made-easy-get-an-s-rank-character-for-free-aether-gazer", "t": "S Verthandi Event Made Easy! Get an S-Rank Character for Free!", "g": "Aether Gazer", "d": "2024-12", "k": "guide", "r": 4}, {"s": "quitting-gacha", "t": "A Radical Decision Changes My Life and The Journal", "g": "", "d": "2025-01", "k": "essay", "r": 5}, {"s": "breaking-the-habit", "t": "Breaking the Habit, With Hoyoverse and YouTube", "g": "", "d": "2026-02", "k": "essay", "r": 5}, {"s": "1-2-free-s-rank-selector-best-pick-neverness-to-everness", "t": "1.2 FREE S-Rank Selector: Best Pick?", "g": "Neverness to Everness", "d": "2026-07", "k": "guide", "r": 4}]</script>
+  </section>
+
+  <section id="shelf">
+    <h2>The tape shelf <small>reviews and tidbits since 2017</small></h2>
+    <p class="shelf-intro">Before the gacha years there were anime reviews with a score and a one-word verdict, a hero-by-hero look at how Overwatch feels, and notes on making visual novels. Every case shows its cover: tap one to turn it over and read the back, tap again to play it.</p>
+    <div class="chips" role="group" aria-label="Filter the shelf"><button type="button" class="chip" data-k="all" aria-pressed="true">All 28</button><button type="button" class="chip" data-k="anime" aria-pressed="false">Anime 12</button><button type="button" class="chip" data-k="game" aria-pressed="false">Game 6</button><button type="button" class="chip" data-k="design" aria-pressed="false">Design 7</button><button type="button" class="chip" data-k="tidbit" aria-pressed="false">Tidbit 3</button></div>
+    <ul class="tapes" id="tapes">
+      <li class="tape-item" data-kind="tidbit" data-say="shelf">
+        <a class="case k-tidbit" href="/post/consulting-firms-identity-persona-5"><span class="case-in">
+          <span class="face back"><span class="case-band">Tidbit · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“There is NO opportunity in big consulting firms. They make you feel right, but it’s just illusion.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-08-25</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_02a0862bb84343d9a8d69178279aa3f1.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Consulting Firms, Identity &amp; Persona 5</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/mawaru-penguindrum-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">10/10 – MASTERPIECE</span>
+            <span class="case-hook">“Each piece found its place and nothing seems useless anymore.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-07</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_77a1b91d73c444d4911699178ad9ab8e.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Mawaru Penguindrum – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/overwatch-heroes-ux"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“The keyword here is, indeed, “fun”: I play Overwatch for fun”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-14</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_ae96a827eeeb4f15bc2b7d7da5acedd8.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Heroes UX</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/overwatch-hero-ux-symmetra"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">9/10 (final fun rating)</span>
+            <span class="case-hook">“you find yourself with a glowing blue stream that wrecks through anything, even mechs”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-14</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_598fec510ef742ab9740a4cd936a5731.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: Symmetra</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/overwatch-hero-ux-torbjörn"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">9.5/10 (final fun rating)</span>
+            <span class="case-hook">“Who doesn’t love turrets?”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-19</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_555ff19455ca4ef5854443d637cce1b7.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: Torbjörn</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/overwatch-hero-ux-d-va"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">8/10 (final fun rating)</span>
+            <span class="case-hook">“Boosters actually boost D.VA fun!”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-27</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_7f718fc713ce4e418870778cb60047ea.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Overwatch Hero UX</span><b>Overwatch Hero UX: D.VA</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/no-game-no-life-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7.5/10 – interesting</span>
+            <span class="case-hook">“Do not contemplate failure / constraints, focus on success / options.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-09-29</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_648cb20c11d841d6ba6f9217a581d5fb.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>No Game No Life – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/terror-in-resonance-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">6.5/10 – okay (Lisa is, though, a 10/10)</span>
+            <span class="case-hook">“I’d say that we can notice happiness better when life is harsh.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-10-02</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_445ea17590c54de6a54c9bb19e097e75.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Terror In Resonance – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="game" data-say="shelf">
+        <a class="case k-game" href="/post/nier-automata-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Game · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7/10 – could have been better</span>
+            <span class="case-hook">“Nier:Automata failed to ignite in me passion.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-10-05</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_de4b016346be4d85a4a908cedabe95f3.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Nier:Automata – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="tidbit" data-say="shelf">
+        <a class="case k-tidbit" href="/post/press-review-06-12-2017"><span class="case-in">
+          <span class="face back"><span class="case-band">Tidbit · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">Weekly roundup: EA’s Battlefront 2 “Lootgate”, Mega Man 11’s reveal, Overwatch eSports and Hunter x Hunter’s return.</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-06</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_4fa5130f2a504acba484808dd06d4dc1.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Press Review</span><b>Press Review – 06/12/2017</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/mp4s-mawaru-penguindrum-analysis"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“Mawaru Penguindrum is a labyrinth of symbols, each episode having multiple levels of interpretation.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-07</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_507e9626838a44dead10edcb4be26bb6.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S: Mawaru Penguindrum Analysis</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/mp4s-01-the-bell-of-fate-tolls"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“Fate in Mawaru Penguindrum is seen from a sociological – and human – point of view”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-07</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_632fc8a3db9f46339fc206504fb25a5d.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S #01 – The Bell of Fate Tolls</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/game-design-bits-ren-py-visual-novel-making"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“Making visual novel is both literature and cinema”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-11</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_30ec55e2f2974757acece240472c5e11.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Game Design Bits</span><b>Game Design Bits – Ren’Py Visual Novel Making</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/mp4s-02-risky-survival-strategy"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2017</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“For the author, Fate is clearly determined by psychological traumas.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2017-12-14</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_a2b165cbf62741a881c88fb5f6afe98c.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">MP4S</span><b>MP4S #02 – Risky Survival Strategy</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/re-zero-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7/10 – good (character art is really nice)</span>
+            <span class="case-hook">“This is, for sure, the path to become a villain.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-02-22</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_7d4aec439d3c4f65bb0bba9252d463a2.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Re:Zero – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/angel-beats-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7.5/10 – good (can’t stop repeating themes in my head)</span>
+            <span class="case-hook">“The promise was fulfilled: Angel Beats made me laugh as much as I cried.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-08-30</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_0b2d3e769a2d47b9a48959275826d953.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Angel Beats! – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/spice-and-wolf-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">8.5/10 – very good</span>
+            <span class="case-hook">“something extraordinary out of the ordinary. Which is how I’d describe the entire series.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-09-22</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_a8d751429c904a2bb2e74cbae1907f8a.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Spice and Wolf – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/spice-and-wolf-s2-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">7.5/10 – good (the feeling has been kept alive)</span>
+            <span class="case-hook">“If the first part is an 8.5 and the second is a 5, we have a 7.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-09-28</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_f77b0600fd53438b8953ce4ba77423ec.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Spice and Wolf (S2) – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/new-game-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“New Game!” is a splendid, fun anime, which still feels “real” in its scenes.</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-10-02</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_dd93554e935841c3b924354b97538304.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>New Game! – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="anime" data-say="shelf">
+        <a class="case k-anime" href="/post/psycho-pass-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Anime · 2018</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">9/10 – impressive</span>
+            <span class="case-hook">“it’s a story of men doing what the system can’t.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2018-10-25</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_6fc9e863adac493fa1837835f593e14f.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Psycho-Pass – Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="tidbit" data-say="shelf">
+        <a class="case k-tidbit" href="/post/pokémon-violet-blind-run"><span class="case-in">
+          <span class="face back"><span class="case-band">Tidbit · 2022</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“Now that the ninth generation is out, this will be my main content for a while!”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2022-12-15</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_b7da1751e79e41aa8e9703babdd47582.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Pokémon Violet - Blind Run</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/how-not-to-play-rhythm-games"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2023</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“Is a png that says &quot;1st&quot; enough for this hell?”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2023-06-18</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_675bdc8e95774e8aac29cce0c05ae843.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>How (not to) Play Rhythm Games</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="game" data-say="shelf">
+        <a class="case k-game" href="/post/coromon-videogame-reviews"><span class="case-in">
+          <span class="face back"><span class="case-band">Game · 2024</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">A first look at Coromon’s pixel art, side quests and Titan Battles; full review after the main story.</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2024-10-20</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><span class="ph3" aria-hidden="true">▶</span><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">Videogame Reviews</span><b>Coromon</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="game" data-say="shelf">
+        <a class="case k-game" href="/post/temtem-preview"><span class="case-in">
+          <span class="face back"><span class="case-band">Game · 2024</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“it&#x27;s one of the main reasons why I play games: make meaningful encounters that tell stories.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2024-10-31</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_b382ff23efca424396fcd16d5316218b.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>TemTem - Overview</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="design" data-say="shelf">
+        <a class="case k-design" href="/post/lets-talk-about-gacha-rhythm-games"><span class="case-in">
+          <span class="face back"><span class="case-band">Design · 2024</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">“I attempted this challenge once, and got third place in a very popular event.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2024-12-12</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_034b5034f2ee4220ac42aa76e59c12a6.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Let&#x27;s Talk About Gacha Rhythm Games</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="game" data-say="shelf">
+        <a class="case k-game" href="/post/shadowverse-worlds-beyond-review"><span class="case-in">
+          <span class="face back"><span class="case-band">Game · 2025</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">3/5: Acceptable</span>
+            <span class="case-hook">“Monetization isn’t generous, but it’s not predatory either”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2025-07-22</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_c60fbd70ac9b40c8a2e7c9ff34b31af4.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">TZERØ Review</span><b>Shadowverse: Worlds Beyond: Review</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="game" data-say="shelf">
+        <a class="case k-game" href="/post/ratchet-clank-2016"><span class="case-in">
+          <span class="face back"><span class="case-band">Game · 2026</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span><span class="tape-score">8/10 - Amazing!</span>
+            <span class="case-hook">“great games come from dedication, and attention to detail.”</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2026-02-10</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_978e5be6822c49c899889e06eb7fcc7a.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><span class="tag">TZERØ Review</span><b>Ratchet &amp; Clank (2016)</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+      <li class="tape-item" data-kind="game" data-say="shelf">
+        <a class="case k-game" href="/post/introduction-to-beyblade-x"><span class="case-in">
+          <span class="face back"><span class="case-band">Game · 2026</span><span class="vhs-window" aria-hidden="true"><i></i><i></i></span>
+            <span class="case-hook">Beyblade X is secretly a card-based autobattler: collect parts, build a three-bey deck, launch, then watch.</span>
+            <span class="case-foot"><span class="barcode" aria-hidden="true"></span><span>2026-06-09</span></span>
+            <span class="case-hint" aria-hidden="true">tap again ▶</span></span>
+          <span class="face front"><img src="/assets/img/wix/t/38ba49_b8e5aa8a43404d288231130937ec07d2.webp" alt="" loading="lazy"><span class="vhs-logo" aria-hidden="true">VHS</span><span class="case-title"><b>Introduction to Beyblade X</b><span class="vhs-house">TZERØ Home Video</span></span>
+            <span class="case-hint" aria-hidden="true">tap to flip ↻</span></span>
+        </span></a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="slots">
+    <h2>Save slots <small><span class="dot"></span>more coming</small></h2>
+    <div class="grid slots"><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic dark"><img src="/assets/img/t/400/games/og-deadend.webp" alt="Elise outside a café at night" loading="lazy" decoding="async" style="object-position:50% 25%"></span><span class="slot-state">Loading…</span><h3>LimOut: Lost Memories</h3><span class="meta">2018 · 2026</span><p>Nero&#x27;s first visual novel, a noir written alone in 2018. Looked after again.</p></a><div class="wip wip-slot" data-say="wip" role="group" aria-label="Contrary Quest: under construction"><div class="wip-tapes" aria-hidden="true"><div class="wip-tape t1"><span>UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN · UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN ·&nbsp;</span></div><div class="wip-tape t2"><span>WET INK · HARD HATS ONLY · DO NOT FEED THE HERO · WET INK · HARD HATS ONLY · DO NOT FEED THE HERO ·&nbsp;</span></div></div><span class="wip-hat" aria-hidden="true">⛑️</span><div class="wip-body"><span class="tag">2025 · being redrawn</span><h3>ContraryQuest</h3><p>Saving… paused. Every character is being redrawn.</p><p class="wip-sign" aria-live="polite">Hard hats only beyond this point.</p><button class="wip-poke" type="button">Poke the tape</button></div></div><a class="slot-card tilt st-saved" data-say="slot" href="/studio#workbench"><span class="sc-pic"><img src="/assets/img/games/lmo-sea-fence.webp" alt="Liminal Outliers: a fence by a pale sea" loading="lazy" decoding="async"></span><span class="slot-state">Saved</span><h3>Liminal Outliers</h3><span class="meta">2026</span><p>The first Artache visual novel: Miriam, 18, and a white nine-storey block by the sea.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic contain navy"><img src="/assets/img/games/ice-stars-reach.webp" alt="AI◆ICE card art, work in progress" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>AI◆ICE</h3><span class="meta">in the works</span><p>A card game where two dreams meet and both players shake hands. Open gacha, no paid draws.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic"><img src="/assets/img/games/ovg-ranking.webp" srcset="/assets/img/t/games/ovg-ranking.webp 800w, /assets/img/games/ovg-ranking.webp 960w" sizes="(max-width: 640px) 338px, 201px" alt="Overgame ranking screen" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>Overgame</h3><span class="meta">rules v1.0.6</span><p>Everyone sees your Zone. No one sees your deals. A social strategy game that lasts weeks.</p></a><a class="slot-card tilt st-loading" data-say="slot" href="/studio#projects"><span class="sc-pic"><img src="/assets/img/pages/story-intent.webp" srcset="/assets/img/t/pages/story-intent.webp 800w, /assets/img/pages/story-intent.webp 1672w" sizes="(max-width: 640px) 376px, 223px" alt="Artache Intent, the script editor" width="1672" height="941" loading="lazy" decoding="async"></span><span class="slot-state">Loading…</span><h3>Artache Intent</h3><span class="meta">coming</span><p>The script editor Nero writes in, for Ren’Py and RPG Maker MV writers.</p></a><div class="slot-card tilt st-empty" data-say="slot"><span class="sc-pic contain"><img src="/assets/img/stickers/heartache.webp" alt="Ache, guarding the slot" loading="lazy" decoding="async"></span><span class="slot-state">Empty</span><h3>Empty slot</h3><span class="meta">soon</span><p>This one is reserved. Ache is guarding it.</p></div></div>
+    <p class="note">Every Artache project has a slot now. They turn from Loading to Saved as each one ships.</p>
+  </section>
+
+</div></div>
+
+</main>
+<footer id="publisher"><div class="wrap">
+  <div><strong><a href="/studio">Published by Artache Creative Studio</a></strong><br>With AI. For People. AI opens paths. We t(h)read the best.</div>
+  <div><a href="/story">Our story</a> · <a href="/studio">Meet the studio</a> · <a href="/redache">Where Ache lives</a> · <a href="/posts">Articles</a> · <a href="/games">Games</a> · <a href="/atlas">Atlas</a> · <a href="/compass">Compass</a> · <a href="/next-gen">Next-gen</a> · <a href="/partners">Work with us</a> · <a href="/timeline">Timeline</a> · <a href="/posts/categories/archive">Archive</a><br><a href="https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> · <a href="https://ko-fi.com/neroatlas" target="_blank" rel="noopener">Ko-fi</a><br>TZERØ is the community hub of Artache Creative Studio, 2026</div>
+</div></footer>
+<script src="/assets/js/worlds.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/wip.js" defer></script>
+<script src="/assets/js/wix.js" defer></script>
+<script src="/assets/js/story.js" defer></script>
+<script type="application/json" id="dial-data">[{"y": "2017", "word": "RectorNews", "line": "The blog of RectorStudio. Reviews, news, and a strict weekly schedule."}, {"y": "2023", "word": "TZERO", "line": "\"T0\": standing outside the first place of a ladder. Also Team Zero Errors & Resource Optimization."}, {"y": "2025", "word": "TZERØ", "line": "The slash arrives. A voice that rates what games really cost."}, {"y": "2026", "word": "t0", "line": "Going beyond the meta, looking for a tier that belongs only to you."}, {"y": "now", "word": "TZERØ", "line": "T-zero: the moment things start. A journal by Artache Creative Studio."}]</script>
+</body></html>

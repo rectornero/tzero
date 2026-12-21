@@ -4,3 +4,5 @@ __pycache__/
 .wrangler/
 tools/i18n/en/
 tools/i18n/missing.json
+assets/diary-seed.json
+assets/diary-photos.json

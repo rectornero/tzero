@@ -9,15 +9,14 @@ window.WIX = (() => {
   const CATEGORIES = {
     '986847d2-3b96-464b-8b8b-338e07845d9c': { label: 'Devlog', key: 'devlog' },
     'de8055a9-ce06-426e-a47f-d860d026981f': { label: 'Studio', key: 'studio' },
-    '6fecd53b-e26c-46ca-a508-d8b36cda3c3b': { label: 'Archive', key: 'archive' },
+    '6fecd53b-e26c-46ca-a508-d8b36cda3c3b': { label: 'Journal', key: 'archive' },
   };
   const AUTHORS = {
-    '38ba494c-02f6-400e-9e2d-5cb850448e7a': 'Artache',
+    '38ba494c-02f6-400e-9e2d-5cb850448e7a': 'Nero',
     '1c53b988-3af9-4c8b-b6d4-0db133c2b09c': 'Claude',
   };
-  // Wix posts kept off this site for now (the owner, 11 Nov 2026: Contrary Quest is hidden until its characters are redrawn)
-  // + the owner, 15 Dec 2026: articles tied to the channel or to the owner as a persona, hidden for review (tools/hidden.json)
-  const HIDDEN = new Set(['contrary-quest-devlog-1', '1-0-metagame-analysis-zenless-zone-zero', '1-0-pull-priorities-jiyan-yinlin-wuthering-waves', '1-1-quality-of-life-changes-wuthering-waves', '1-2-free-s-rank-selector-best-pick-neverness-to-everness', '1-5-patch-special-program-recap-discussion-zenless-zone-zero', '10-reasons-why-zzz-is-now-my-favorite-gacha', '1st-anniversary-banners-honkai-star-rail', '2-5-banners-tierlist-honkai-star-rail', '2-5-special-program-discussion-honkai-star-rail', '5-0-livestream-flash-news-genshin-could-genshin-impact', '7-2-tournament-player-talks-pokémon-tcg-pocket', 'a-channel-for-everyone', 'account-build-guide-version-1-1-wuthering-waves', 'account-build-skill-point-focus-tierlist-v-2-1-honkai-star-rail', 'acheron-nihility-focus-tierlist-v-2-1-honkai-star-rail', 'addressing-the-controversy-revisiting-e1-e2-tier-list-honkai-star-rail', 'adventurers-guild-featured-content-cycle', 'aether-gazer-in-2024-what-s-new-aether-gazer', 'all-characters-zzz-vs-hsr', 'all-meta-decks-for-each-pack-pokémon-tcg-pocket', 'angel-beats-review', 'back-to-gacha-my-mistakes-with-hsr', 'beginner-guide-pulls-shop-ash-echoes', 'best-pokémon-for-beginners-tierlist-oct-2024-pokémon-unite', 'beyond-not-against', 'brand-new-days-tzerø-s-horizons-for-2026', 'breaking-the-habit', 'bushiroad-aiming-to-be-the-1-tcg-company', 'catersaur-ex-single-line-pokémon-tcg-pocket', 'catersaur-ex-the-tiniest-meta-contender-pokémon-tcg-pocket', 'celebi-ex-serperior-f2p-deck-pokémon-tcg-pocket', 'chain-attacks-update-zenless-zone-zero', 'character-discussion-simona-sword-of-convallaria', 'character-guide-danjin-wuthering-waves', 'character-guide-gengchen-aether-gazer', 'character-guide-lingguang-aether-gazer', 'character-guide-robin-honkai-star-rail', 'character-guides-leonide-sword-of-convallaria', 'character-starter-guide-col-sword-of-convallaria', 'character-starter-guide-faycal-sword-of-convallaria', 'character-starter-guide-maitha-sword-of-convallaria', 'cocoa-character-guide-sword-of-convallaria', 'consulting-firms-identity-persona-5', 'coromon-videogame-reviews', 'dailies-building-made-easy-aether-gazer', 'dark-dark-darkrai-pokémon-unite', 'devlog-1-free-and-miriam', 'eidolon-1-2-tierlist-honkai-star-rail', 'ellen-trailer-reaction-zenless-zone-zero', 'emergency-patch-oct-19-darkrai-buff-pokémon-unite', 'epic-standard-weapons-tierlist-girls-frontline-2', 'essential-beginners-guide-girls-frontline-2', 'first-impressions-early-review-zenless-zone-zero', 'first-impressions-gameplay-review-girls-frontline-2-exilium', 'first-impressions-sword-of-convallaria', 'freezing-rush-part-2-patch-nov-1-2024-pokémon-unite', 'freezing-rush-patch-breakdown-pokémon-unite', 'from-zerø', 'gacha-changes-2026', 'game-design-bits-ren-py-visual-novel-making', 'game-overview-neverness-to-everness', 'gearing-leadership-easy-guide-ash-echoes', 'genetic-apex-trainer-cards-tierlist-pokémon-tcg-pocket', 'genshin-impact-main-events', 'global-launch-tips-gameplay-and-what-to-expect-pokémon-tcg-pocket', 'guides-made-easy-jinhsi-wuthering-waves', 'halloweeen-rewards-f2p-p2w-pokémon-unite', 'hollow-zero-in-depth-review-zenless-zone-zero', 'how-i-kept-going-back-honkai-star-rail', 'how-not-to-play-rhythm-games', 'how-striving-for-beauty-led-me-astray', 'how-to-best-spend-gems-pokémon-unite', 'how-to-keep-playing-and-avoiding-gacha-addiction-pokémon-unite', 'hsr-s-meta-future-talk-part-1-3', 'ideator-claude-tester-how-starchasers-gets-made', 'imaginarium-theater-starter-guide-genshin-impact', 'in-depth-guide-anomalies-zenless-zone-zero', 'introducing-tzero-a-resource-optimal-tiering-team', 'introduction-to-beyblade-x', 'jade-pure-fiction-meta-follow-up-best-support-honkai-star-rail', 'jinhsi-needs-a-specific-sub-dps-type-wuthering-waves', 'jinwu-character-guide-aether-gazer', 'july-24-big-team-announcement-zenless-zone-zero', 'just-don-t-play-gacha-games-and-social-relevance', 'last-minute-focus-yinlin-weapon-banners-wuthering-waves', 'lets-talk-about-gacha-rhythm-games', 'looking-for-tzerø-experiencing-beauty-in-games', 'machamp-ex-pokémon-tcg-pocket', 'madoka-walpurgisnacht-rising-worst-film-best-ending', 'march-2024-meta-account-building-honkai-star-rail', 'mawaru-penguindrum-review', 'meowchamp-ex-pokémon-tcg-pocket', 'miguel-character-guide-sword-of-convallaria', 'momo-skill-gear-priorities-sword-of-convallaria', 'mp4s-01-the-bell-of-fate-tolls', 'mp4s-02-risky-survival-strategy', 'mp4s-mawaru-penguindrum-analysis', 'my-journey-honkai-star-rail', 'nero-on-the-end-of-unite', 'nero-on-uchikoshi-and-ai', 'nero-s-nightly-considerations', 'new-gacha-rates-ninetales-legendary-skin-pokémon-unite', 'new-game-review', 'new-year-weekly-schedule', 'nier-automata-review', 'no-game-no-life-review', 'ocarina-of-time-is-back-and-safe-is-fine', 'our-voyage-s-future', 'overexplained-guide-momo-sword-of-convallaria', 'overexplained-guide-simona-sword-of-convallaria', 'overwatch-hero-ux-d-va', 'overwatch-hero-ux-symmetra', 'overwatch-hero-ux-torbjörn', 'overwatch-heroes-ux', 'patch-2-4-to-2-5-best-choices-for-your-account-honkai-star-rail', 'petit-planet-banners-what-an-outfit-costs', 'play-first-film-later', 'pokemon-champions-didnt-kill-the-gamble-it-killed-the-wait', 'pokemon-unite-is-ending', 'pokémon-unite-master-rank-with-you', 'pokémon-violet-blind-run', 'post-christmas-patch-scizor-darkrai-pokémon-unite', 'prerelease-live-first-impressions-zenless-zone-zero', 'press-review-06-12-2017', 'press-review-13-12-2017', 'psycho-pass-review', 'pulling-for-edda-and-going-all-in-sword-of-convallaria', 'quick-reroll-guide-sword-of-convallaria', 'quitting-gacha', 'ratchet-clank-2016', 're-zero-review', 'recruitment-tips-roster-building-pokémon-champions', 's-verthandi-event-made-easy-get-an-s-rank-character-for-free-aether-gazer', 'saber-vs-phainon-collection-pressure-regret-and-choosing-with-intention-honkai-star-rail', 'sakurai-doesnt-use-ai-and-still-says-dont-ignore-it', 'sensor-tower-gacha-revenue-analysis-september-2024', 'shadowverse-worlds-beyond-review', 'should-you-pull-rappa-honkai-star-rail', 'spend-rationally-the-hidden-costs-of-gacha-game-subscriptions', 'spending-rationally-episode-2-battle-passes', 'spice-and-wolf-review', 'spice-and-wolf-s2-review', 'starchasers-five-hundred-decisions', 'starchasers-interview-nero-the-patch-we-didnt-plan', 'starchasers-studio-notes-our-cast', 'starchasers-studio-notes-the-art-wave', 'starchasers-studio-notes-the-cost-of-remembering', 'start-with-your-favorite-element-now-nov-2024-anniversary-aether-gazer', 'starter-series-tyranitar-whimsical-tricks-pokémon-champions', 'state-of-aether-gazer-2026', 'state-of-ash-echoes-2026', 'state-of-genshin-impact-2026', 'state-of-girls-frontline-2-2026', 'state-of-honkai-star-rail-2026', 'state-of-pokemon-tcg-pocket-2026', 'state-of-shadowverse-worlds-beyond-2026', 'state-of-sword-of-convallaria-2026', 'state-of-vanguard-dear-days-2026', 'state-of-wuthering-waves-2026', 'steam-is-filling-up-with-clones-nero-isnt-worried', 'suzume-closes-every-door', 'tarot-whispers-tierlist-sword-of-convallaria', 'temtem-preview', 'temtem-videogame-reviews', 'terror-in-resonance-review', 'the-day-we-gathered-here', 'the-endless-endgame-paradox', 'the-firefly-drama-a-psychological-standpoint-honkai-star-rail', 'the-real-problem-with-shadowverse-worlds-beyond', 'the-star-rail-situation-jul-2025', 'the-videogame-journal-backstory', 'the-videogame-journal-what-to-expect-in-2025', 'tickets-expire-pokémon-unite', 'to-play-or-not-to-play-the-gacha-game-dilemma', 'ultimate-account-build-guide-summer-2024-honkai-star-rail', 'ultimate-guide-characters-ash-echoes', 'ultimate-guide-memory-traces-ash-echoes', 'ultimate-guide-nexus-ash-echoes', 'vanguard-dear-days-cost-model', 'w-engines-tierlist-zenless-zone-zero', 'what-a-small-studio-keeps-from-bioware', 'what-brought-me-back-to-genshin-impact', 'why-i-chose-feixiao-as-my-main-honkai-star-rail', 'why-i-thought-i-d-quit-gacha-games', 'zhu-yuan-last-minute-impressions-zenless-zone-zero']);
+  // Wix posts kept off this site for now (Nero, 11 Nov 2026: Contrary Quest is hidden until its characters are redrawn)
+  const HIDDEN = new Set(['contrary-quest-devlog-1']);
   const shown = p => !HIDDEN.has(p.slug);
   // Posts that have their own critter lines in lines.json
   const LINE_KEYS = {
@@ -96,7 +95,7 @@ window.WIX = (() => {
     const d = desc && String(desc).replace(/\s+/g, ' ').trim();
     const clip = d && d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d;
     set('meta[name="description"]', clip); set('meta[property="og:description"]', clip);
-    set('meta[property="og:title"]', document.title.replace(/\s*[|·]\s*(Artache|Artache)$/, ''));
+    set('meta[property="og:title"]', document.title.replace(/\s*[|·]\s*TZERØ$/, ''));
     set('meta[property="og:url"]', l.href);
   }
   // The smaller twin of one of the site's own pictures: 800px in /assets/img/t/ (tools/thumbs.py; share/ and worlds/ have none)
@@ -136,7 +135,7 @@ window.WIX = (() => {
       const ours = new Set((frozen || []).map(p => p.slug));
       const fresh = (live || []).filter(p => (p.kind || 'article') === 'article' && (!p.imported || ours.has(p.slug))).map(p => ({ ...p, own: true, live: true }));
       const seen = new Set(fresh.map(p => p.slug));
-      return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).filter(shown).sort(byDate);
+      return fresh.concat((frozen || []).filter(p => !seen.has(p.slug))).sort(byDate);
     }).then(list => window.TZI18N ? TZI18N.cards(list) : list);
     return ownCards;
   }
@@ -213,9 +212,11 @@ window.WIX = (() => {
     // One page of a listing: all posts, a category or a tag. Resolves { posts, total }.
     // All posts and the sections come from the site's own data (all() above). A tag page still asks Wix for the
     // archive posts with that tag (search.json doesn't carry tags); the own posts with it come first.
-    async list({ category, tag, offset = 0, limit = 24 } = {}) {
+    async list({ category, tag, games, offset = 0, limit = 24 } = {}) {
       if (!tag) {
-        const posts = (await all()).filter(p => !category || (p.categoryIds || []).includes(category));
+        // games: the articles about a game we play, i.e. those with a game room (assets/game-of.json, Nero 17 Dec 2026)
+        const of = games ? ((await fetch('/assets/game-of.json').then(r => r.json()).catch(() => ({}))).of || {}) : null;
+        const posts = (await all()).filter(p => (!category || (p.categoryIds || []).includes(category)) && (!of || of[p.slug]));
         return { posts: posts.slice(offset, offset + limit), total: posts.length };
       }
       const mine = (await own()).filter(p => (p.tagIds || []).includes(tag));
@@ -234,7 +235,7 @@ window.WIX = (() => {
       return j.tag ? { id: j.tag.id, label: j.tag.label } : null;
     },
     // Links to tzero.live pages become local paths (same tab). The old Wix journal is being unpublished
-    // (the owner, 29 Nov 2026), so nothing points there any more. Anything else is not ours: null.
+    // (Nero, 29 Nov 2026), so nothing points there any more. Anything else is not ours: null.
     localHref(url) {
       let u; try { u = new URL(url, location.href) } catch (e) { return null }
       if (!OWN_HOSTS.test(u.hostname) && u.host !== location.host) return null;
@@ -258,8 +259,8 @@ window.WIX = (() => {
     thumb,
     fit,
     seo,
-    author: post => post.authorName || AUTHORS[post.memberId] || 'Artache',
-    // The author's profile page (people who write here since the editor; the owner and Claude too)
+    author: post => post.authorName || AUTHORS[post.memberId] || 'TZERØ',
+    // The author's profile page (people who write here since the editor; Nero and Claude too)
     authorUrl: post => post.authorSlug ? '/people/' + encodeURIComponent(post.authorSlug) : null,
     lineKey,
     date: iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
@@ -289,13 +290,15 @@ window.WIX = (() => {
         img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
         img.onerror = () => { if (img.src !== new URL(full, location.href).href && small !== full) { img.src = full; return } img.remove(); a.classList.remove('has-pic') };
         // YouTube answers a removed video with a 120px grey stand-in instead of an error
-        img.onload = () => img.naturalWidth <= 120 && img.onerror();
+        // a tall picture (a card scan, a poster) shows whole instead of being cut (Nero, 17 Dec 2026)
+        img.onload = () => { if (img.naturalWidth <= 120) return img.onerror(); if (img.naturalHeight > img.naturalWidth * 1.05) img.classList.add('tall') };
         a.prepend(img);
         a.classList.add('has-pic');
       };
       const c = cover(post);
       if (c) pic(c.url);
-      else cardPics().then(m => m[post.slug] && pic(m[post.slug]));
+      // no picture at all: the TZERØ share picture, so the grid keeps its shape (Nero, 17 Dec 2026)
+      else cardPics().then(m => pic(m[post.slug] || '/assets/img/share/tzero.jpg'));
       return a;
     },
   };

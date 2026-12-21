@@ -1,4 +1,4 @@
-/* Compact page tops (the owner, 5 Dec 2026: "the Games page has a top part that is not content").
+/* Compact page tops (Nero, 5 Dec 2026: "the Games page has a top part that is not content").
    Listing pages (/games, /posts) open with a slim title row and their filters, so the first cards sit in the first screen.
    Loaded after the page's own styles. Text stays at 12 px or more (accessibility first). */
 
@@ -33,3 +33,60 @@
   .games-page .gm-head .sub{font-size:14px}
 }
 .games-page main.wrap #games{padding-top:6px}.games-page .gm-intro{margin-bottom:0}
+/* Articles: Nero's twelve, ranked (17 Dec 2026): six on the front, flip to 7-12 on computers, two swipe rows on phones */
+.art-six{margin:0 0 30px;padding:18px;border-radius:18px;background:#fff;border:1px solid #e3e6ee;box-shadow:0 2px 10px rgba(19,34,75,.06)}
+.art-six-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:8px;margin:0 0 14px}
+.art-six h2{font-size:clamp(22px,2.4vw,28px);margin:0;letter-spacing:-.02em}
+.art-six-head p{margin:0;font-size:15px;color:#5b6170;flex:1 1 200px}
+.art-flipbtn{font:600 .9rem/1 inherit;padding:.55rem .9rem;border-radius:999px;border:1px solid #13224b;background:#fff;color:#13224b;cursor:pointer}
+.art-flipbtn[aria-pressed="true"]{background:#13224b;color:#fff}
+.art-six-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.art-flip{perspective:1600px;min-width:0}
+.art-flip-in{display:grid;height:100%;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.art-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.art-back{transform:rotateY(180deg)}
+.art-six-grid.is-flipped .art-flip-in{transform:rotateY(180deg)}
+.art-flip:nth-child(2) .art-flip-in{transition-delay:.05s}.art-flip:nth-child(3) .art-flip-in{transition-delay:.1s}.art-flip:nth-child(4) .art-flip-in{transition-delay:.15s}.art-flip:nth-child(5) .art-flip-in{transition-delay:.2s}.art-flip:nth-child(6) .art-flip-in{transition-delay:.25s}
+@media (prefers-reduced-motion:reduce){.art-flip-in{transition:none}}
+.art-six-card{display:flex;flex-direction:column;gap:8px;min-width:0;height:100%}
+.art-six-card > :last-child{flex:1}
+.art-six-tags{display:flex;align-items:center;gap:8px}
+.art-rank{flex:none;min-width:1.7rem;height:1.7rem;display:grid;place-items:center;border-radius:50%;background:#13224b;color:#fff;font:800 .95rem/1 inherit}
+.art-more-h,.art-more-row{display:none!important}
+.art-all-h{font-size:clamp(22px,2.4vw,28px);margin:0 0 14px;padding-top:22px;border-top:2px solid #13224b;letter-spacing:-.02em}
+@media (max-width:640px){
+  .art-six{padding:14px}
+  .art-flipbtn,.art-back{display:none}
+  .art-flip-in{transform:none!important}
+  .art-more-h{display:block!important;margin:18px 0 8px;font-size:19px}
+  .art-six-grid{border:0!important;background:none!important;box-shadow:none!important;align-items:flex-start;display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 10px;scrollbar-width:none}
+  .art-six-grid::-webkit-scrollbar{display:none}
+  .art-six-grid > *{flex:0 0 78%;scroll-snap-align:start}
+}
+/* Page tops (Nero, 17 Dec 19:05): the short grey line sits UNDER the title, never beside it */
+.games-page .gm-head,.shelf-page .shelf-head{row-gap:6px}
+.games-page .gm-head .sub{flex:1 1 100%;max-width:none;order:2}
+.games-page .gm-head .gm-cp-line{order:3}
+.shelf-page .shelf-head p{flex:1 1 100%;max-width:none;order:2;color:var(--soft)}
+.shelf-page .shelf-head .shelf-tabs{order:1;margin-left:auto}
+.games-page .gm-head .gm-jump{order:3;flex-basis:100%}
+
+/* Articles on phones (Nero, 18 Dec 2026: "why are the cards different from the ones in videos in shape?"): the same
+   card as the Channel's All videos, two to a row, picture on top at 16:9, then the title and the date */
+@media (max-width:640px){
+  .shelf-page .grid:not(.art-six-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  .shelf-page .grid>.card,.shelf-page .grid>.card.has-pic,.shelf-page .art-six-card>.card,.shelf-page .art-six-card>.card.has-pic{display:flex;flex-direction:column;gap:3px;padding:0 0 11px;border:1px solid #e3e6ee;border-radius:12px;overflow:hidden;background:#fff;box-shadow:none}
+  .shelf-page .grid>.card+.card{border-top:1px solid #e3e6ee}
+  .shelf-page .grid>.card[data-world],.shelf-page .art-six-card>.card[data-world]{box-shadow:none}
+  .shelf-page .grid>.card>*,.shelf-page .art-six-card>.card>*{margin-left:11px;margin-right:11px}
+  .shelf-page .grid>.card.has-pic .card-pic,.shelf-page .art-six-card>.card.has-pic .card-pic{margin:0 0 6px;width:100%;height:auto;aspect-ratio:16/9;border-radius:0;align-self:stretch}
+  .shelf-page .grid>.card h3,.shelf-page .grid>.card h4,.shelf-page .art-six-card>.card h3{font-size:14.5px;line-height:1.25;-webkit-line-clamp:3}
+  .shelf-page .grid>.card .tag,.shelf-page .art-six-card>.card .tag{font-size:11px}
+  .shelf-page .grid>.card .meta,.shelf-page .art-six-card>.card .meta{font-size:12px}
+  .shelf-page .grid>.card:not(.has-pic),.shelf-page .art-six-card>.card:not(.has-pic){padding:12px 0 11px}
+  /* Nero's twelve (Nero, 19 Dec 2026: "the 6+6 articles now don't pan on the phone, and they are still in a different format"):
+     the two rows swipe sideways again inside the page, and each card is the same video-style card as the list below */
+  .shelf-page .art-six .art-six-grid{display:flex!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 10px;max-width:100%}
+  .shelf-page .art-six .art-six-grid>*{flex:0 0 62%;min-width:0;scroll-snap-align:start}
+  .shelf-page .art-six-card>.card{flex:1;height:auto}
+}

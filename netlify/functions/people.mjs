@@ -30,7 +30,6 @@ export async function handle(req, { auth, gh = fetch, purge = async () => { try 
   if (area === 'people' && req.method === 'GET') {
     const team = await people(auth);
     const list = Object.values(team).filter(p => p.active || p.role === 'owner' || p.id === ADMIN_ID).map(publicProfile)
-      .filter(p => p.role !== 'Founder' && p.slug !== 'nero') // the owner's own profile is not public since 15 Dec 2026
       .sort((a, b) => (a.role === 'Founder' ? -1 : b.role === 'Founder' ? 1 : a.name.localeCompare(b.name)));
     return json({ people: list }, 200, CDN);
   }

@@ -1,4 +1,4 @@
-/* /admin/pages: the hand-written pages (home, studio, starchasers…) edited in place, for the owner and the admins.
+/* /admin/pages: the hand-written pages (home, studio, starchasers…) edited in place, for Nero and the admins.
    The real page opens below in a frame (?tz-edit=1, same site); every piece of it that is in the deployed file
    (text blocks, pictures, picture slots) can be rewritten, swapped or hidden. Edits are saved through
    /api/settings/page/<page> (netlify/functions/site.mjs, checked in netlify/lib/pages.mjs) and reach readers in the
@@ -211,7 +211,7 @@
   const gate = msg => { $('app').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = msg };
   (async () => {
     try { await loadPages(decodeURIComponent(location.hash.slice(1))) }
-    catch (e) { return gate(e.status === 401 ? 'Sign in with GitHub first, then come back here.' : e.status === 403 ? 'Site pages are for the owner and the admins.' : 'The editor\'s server is not reachable: ' + e.message) }
+    catch (e) { return gate(e.status === 401 ? 'Sign in with GitHub first, then come back here.' : e.status === 403 ? 'Site pages are for Nero and the admins.' : 'The editor\'s server is not reachable: ' + e.message) }
     $('gate').hidden = true; $('app').hidden = false;
     open($('page').value).catch(e => status('The page did not open: ' + e.message, true));
   })();

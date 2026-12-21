@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Geist:wght@400;600&family=Caveat:wght@500;600&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="/diary.css">
+<title>Mist's Diary</title>
+<link rel="canonical" href="https://mistsdiary.pages.dev/">
+<meta property="og:site_name" content="Mist's Diary">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mist's Diary">
+<meta property="og:url" content="https://mistsdiary.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fbf6ef">
+</head><body>
+<a class="skip" href="#book">Skip to the notebook</a>
+
+<h1 class="sr">Mist's Diary</h1>
+
+<div class="book" id="book" tabindex="-1">
+  <div class="tag" aria-hidden="true"><span>Mist's Diary</span></div>
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pages" id="pages">
+
+    <!-- The cover: the notebook lands closed, opens, and leafs forward to today (the last written page) -->
+    <section class="page cover" data-sec="cover" aria-label="The cover">
+      <p class="cover-t">Mist's Diary</p>
+    </section>
+
+    <!-- the days, Playing and Making pages are drawn by diary.js from /api/book (written in the editor), or the seed /book.json -->
+    <noscript><section class="page"><h2>This diary needs JavaScript to turn its pages.</h2></section></noscript>
+
+    <section class="page back" data-sec="back" aria-label="The last page">
+      <h2 id="back-t"></h2>
+      <p id="back-p"></p>
+    </section>
+
+  </div>
+  <div class="turn">
+    <button type="button" class="t-prev" id="prev" aria-label="Turn back a page (a day earlier)">←</button>
+    <span class="pno"><span id="pno" aria-live="polite"></span><span class="lamps" id="lamps" aria-hidden="true"></span></span>
+    <button type="button" class="t-next" id="next" aria-label="Turn forward a page">→</button>
+  </div>
+</div>
+
+
+<dialog class="peek" id="peek" aria-labelledby="peek-name">
+  <figure><img id="peek-img" alt=""><figcaption><b id="peek-name"></b> <a id="peek-credit" target="_blank" rel="noopener"></a></figcaption></figure>
+  <form method="dialog"><button class="close sr-f" type="submit">Put it back</button></form>
+</dialog>
+<link rel="stylesheet" href="/parts/binding.css">
+<link rel="stylesheet" href="/parts/scribble.css">
+<script src="/parts/scribble.js" defer></script>
+<script src="/parts/binding.js" defer></script>
+<script src="/diary.js" defer></script>
+</body></html>

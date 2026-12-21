@@ -1,5 +1,5 @@
-/* /admin/lines: Ache's script editor, for the owner only. It starts from /assets/lines.json (every set Ache can say) and
-   lays the owner's saved draft on top. Only the sets they touches are saved, through /api/admin/lines (content.mjs);
+/* /admin/lines: Ache's script editor, for Nero only. It starts from /assets/lines.json (every set Ache can say) and
+   lays Nero's saved draft on top. Only the sets he touches are saved, through /api/admin/lines (content.mjs);
    Publish puts them live at once, no deploy: scene.js reads /api/lines over lines.json.
    Lines are plain text everywhere (the site only puts them in textContent). */
 (() => {
@@ -77,11 +77,11 @@
       const sec = el('section', 'al-set'); sec.id = 'set-' + k;
       const head = el('div', 'al-sh'); head.append(el('h2', '', k), el('p', '', where));
       if (touched.has(k)) {
-        const reset = el('button', 'ad-link', 'Back to the original'); reset.type = 'button';
+        const reset = el('button', 'tza-link', 'Back to the original'); reset.type = 'button';
         reset.onclick = () => { topics[k] = { lines: fresh(k) }; touched.delete(k); dirty = true; $('save').disabled = $('publish').disabled = false; render(); summary() };
         head.append(reset);
       }
-      if (liveOf(k)) head.append(el('span', 'ad-chip', 'Your version is live'));
+      if (liveOf(k)) head.append(el('span', 'tza-chip', 'Your version is live'));
       sec.append(head);
       const tn = el('textarea', 'al-note'); tn.rows = 1; tn.value = t.note || ''; tn.placeholder = 'Your thoughts on this set, for Claude (tone, what\'s missing, what to cut)…';
       tn.oninput = () => { t.note = tn.value; mark(k) };
@@ -145,7 +145,7 @@
       [base, mine] = await Promise.all([fetch('/assets/lines.json', { cache: 'no-store' }).then(r => r.json()), api('/api/admin/lines')]);
     } catch (e) {
       if (e.status === 401) return gate('Sign in with GitHub first, then come back here.');
-      if (e.status === 403) return gate('Ache\'s lines are the owner\'s. This page is theirs.');
+      if (e.status === 403) return gate('Ache\'s lines are Nero\'s. This page is his.');
       return gate('Couldn\'t load the lines: ' + e.message);
     }
     published = mine.published;
@@ -165,7 +165,7 @@
   let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim().toLowerCase(); render() }, 200) };
   addEventListener('beforeunload', e => { if (dirty) e.preventDefault() });
   // The bar with Save and Publish sticks right under the site header, whatever its height
-  const fit = () => document.documentElement.style.setProperty('--al-top', document.querySelector('.ad-top').offsetHeight + 'px');
-  new ResizeObserver(fit).observe(document.querySelector('.ad-top')); fit();
+  const fit = () => document.documentElement.style.setProperty('--al-top', document.querySelector('.tza-top').offsetHeight + 'px');
+  new ResizeObserver(fit).observe(document.querySelector('.tza-top')); fit();
   load();
 })();

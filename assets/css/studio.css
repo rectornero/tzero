@@ -20,7 +20,7 @@
 .eq-op{color:var(--soft);font-weight:300}
 .eq-result{padding:0 14px 4px;border-radius:12px;background:var(--abyss);color:var(--sun)}
 .eq-result i{color:var(--b1)}
-.equation:hover .eq-word i{color:#fc5c65} /* the old Wix coral, warmer than the brand red (the owner, 4 Dec 2026) */
+.equation:hover .eq-word i{color:#fc5c65} /* the old Wix coral, warmer than the brand red (Nero, 4 Dec 2026) */
 .eq-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin-top:22px;font-size:18px;color:var(--soft);max-width:860px}
 .eq-notes p{margin:0}
 .eq-notes em{font-family:"Caveat",cursive;font-style:normal;font-size:1.45em;color:var(--ink)}
@@ -29,14 +29,14 @@
 
 /* What we make */
 .make{position:relative}
-/* every card gets a picture (the owner, 3 Dec 2026): GPT pictures, LIC-051 */
+/* every card gets a picture (Nero, 3 Dec 2026): GPT pictures, LIC-051 */
 .make-pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#16130f}
 .make-ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--b2) 12%,#fff);margin-bottom:4px}
 .make-ico svg{width:34px;height:34px;fill:none;stroke:var(--b3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .make:hover .make-ico svg{transform:rotate(-8deg) scale(1.12);stroke:var(--red)}
 a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 
-/* Method: AI opens paths, people thread the best */
+/* Method: AI opens paths, people t(h)read the best */
 .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .m-ai,.m-people{position:relative;border-radius:14px;padding:clamp(22px,3.4vw,34px);min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
 .m-ai{background:var(--abyss);color:var(--sky)}
@@ -53,6 +53,28 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 .method:hover .threadline path,.m-people.drawn .threadline path{stroke-dashoffset:0}
 .method:hover .threadline circle,.m-people.drawn .threadline circle{opacity:1}
 @keyframes march{to{stroke-dashoffset:-22}}
+/* One card, two layers (Nero 19 Dec 2026): "AI opens paths" crossfades into "We t(h)read the best", where the red
+   thread picks one of the AI's dashed paths. Loops while on screen, pauses on hover/focus, stacked when motion is reduced. */
+.method-one{grid-template-columns:minmax(0,1fr);gap:0;border-radius:14px;box-shadow:0 24px 50px -30px rgba(26,90,166,.5);outline-offset:4px}
+.method-one .m-layer{grid-area:1/1;box-shadow:none}
+.method-one .m-people{opacity:0}
+.method-one .paths-faint path{stroke:var(--b2);opacity:.28;animation:none}
+.method-one .h-paren{color:var(--red)}
+.method-one.run .m-people{animation:mfade 12s ease-in-out infinite}
+.method-one.run .m-ai{animation:mfade 12s ease-in-out infinite reverse}
+.method-one.run .threadline path{animation:mthread 12s ease-in-out infinite}
+.method-one.run .threadline circle{animation:mdot 12s ease-in-out infinite}
+.method-one:hover .m-layer,.method-one:hover .threadline *,.method-one:focus-within .m-layer,.method-one:focus-within .threadline *{animation-play-state:paused}
+@keyframes mfade{0%,38%{opacity:0}48%,88%{opacity:1}98%,100%{opacity:0}}
+@keyframes mthread{0%,44%{stroke-dashoffset:420}64%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:420}}
+@keyframes mdot{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .method-one{gap:20px;box-shadow:none}
+  .method-one .m-layer{grid-area:auto;animation:none!important}
+  .method-one .m-people{opacity:1;box-shadow:0 24px 50px -30px rgba(26,90,166,.5)}
+  .method-one .threadline path{stroke-dashoffset:0;animation:none}
+  .method-one .threadline circle{opacity:1;animation:none}
+}
 .iam{margin:22px 0 0;padding:18px 24px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--sun) 70%,#fff);border-radius:0 12px 12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .iam b{font-family:var(--display);font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em}
 .iam span{font-family:"Caveat",cursive;font-size:24px;color:var(--soft)}
@@ -91,7 +113,7 @@ a.make h4::after,a.make h3::after{content:" →";color:var(--b2)}
 .member .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--abyss);color:var(--sun);font-family:var(--display);font-weight:800;font-size:24px;margin-bottom:4px;image-rendering:pixelated}
 .av-claude{image-rendering:auto!important;background:#faf8f4!important;border:1px solid rgba(26,90,166,.12)}
 
-.av-ache{background:color-mix(in srgb,var(--red) 10%,#fff)!important}
+.av-ache{background:color-mix(in srgb,var(--red) 10%,#fff)!important;box-shadow:inset 0 0 0 2px #342e46}
 .av-ache svg{width:34px;height:34px;fill:var(--red);animation:spin 9s linear infinite}
 .av-ache circle{fill:#fff}
 /* Crew profiles from /admin/profiles: an uploaded picture, a letter while there is none, pronouns after the name */
@@ -113,7 +135,7 @@ a.member:hover h4,a.member:hover h3{color:var(--red)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
 .btn.ghost:hover{border-color:var(--red);color:var(--red)}
 .studio-page section{scroll-margin-top:80px}
-.studio-page .shore section:last-child{padding-bottom:88px}
+.studio-page .shore section:last-child{padding-bottom:32px}
 
 @media (prefers-reduced-motion:reduce){.eq-heart,.paths path,.studio-title .h1-star,.av-ache svg{animation:none}}
 /* The current page in the header nav */
@@ -145,12 +167,12 @@ nav a[aria-current=page]{color:var(--red)}
 .pic-note b{color:var(--red);font-weight:500}
 .conduct .note .try{color:var(--b3);font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--b3) 40%,transparent);white-space:nowrap}
 .conduct .note .try:hover{color:var(--red)}
-/* Starchasers + ContraryQuest lead the workbench (the owner, 2026-11-06: "bump both up") */
+/* Starchasers + ContraryQuest lead the workbench (Nero, 2026-11-06: "bump both up") */
 .projects.lead{margin:0 0 26px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
 .projects.lead h4,.projects.lead h3{font-size:clamp(22px,2.6vw,30px)}
 /* title on the navy page-title panel (2 Dec 2026) */
 .ptitle .studio-title{display:flex;font-size:clamp(56px,9vw,120px);color:#fff}
-.ptitle .studio-title .ache{color:#ff5a5f} /* warm coral (the owner, 3 Dec: not the blue) */
+.ptitle .studio-title .ache{color:#ff5a5f} /* warm coral (Nero, 3 Dec: not the blue) */
 .eq-heart{cursor:default}
 /* On the workbench: picture cards in the homepage's language (picture behind, text on a dark band, genre tab),
    a bento instead of the old mix of white boxes (2 Dec 2026) */
@@ -188,14 +210,56 @@ nav a[aria-current=page]{color:var(--red)}
 @media (max-width:560px){.wbc,.wb-lead .wbc{min-height:330px}.wbc::after,.wb-wide .wbc::after{background:linear-gradient(180deg,rgba(13,22,52,0) 8%,rgba(13,22,52,.78) 40%,rgba(13,22,52,.96))}.wb-lead .wbc-in b{font-size:28px}}
 /* in a dark world every .btn takes the accent: the secondary ones stay outlined, so the letters stay the one main ask */
 :root[data-dark] .follow-links .btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--b2) 45%,transparent)}
+/* crew cards (Nero, 17 Dec 2026: bios match in length and card form): same height, tag on one line */
+.grid.crew{align-items:stretch}
+.grid.crew>.member{height:100%;box-sizing:border-box}
+.grid.crew>.member .tag{white-space:nowrap}
 
-/* Mist's card (16 Dec 2026): her picture, and where to find her, @mistsdiary everywhere */
-.member[data-crew="mist"]{background:linear-gradient(160deg,color-mix(in srgb,var(--peri-soft) 80%,#fff),#fff 60%,color-mix(in srgb,var(--butter) 22%,#fff))}
-.member[data-crew="mist"] .avatar{border:3px solid #fff;box-shadow:0 0 0 2px var(--butter)}
-.crew-links{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0}
-.crew-links a{display:inline-block;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--peri) 75%,transparent);color:#13224b;font-size:13.5px;font-weight:600;text-decoration:none}
-.crew-links a:hover{border-color:var(--coral);color:var(--red)}
-.crew-handle{margin:8px 0 0;font:500 13px var(--mono);color:#47648c}
-:root[data-dark] .member[data-crew="mist"]{background:#262840}
-:root[data-dark] .crew-links a{background:#1c1e33;color:#f3f1fb;border-color:#4a4870}
-:root[data-dark] .crew-handle{color:#c9c6e6}
+.crew-ai-note{margin:10px 0 0;font-size:13px;color:#6b6b78}
+.grid.crew>.member{position:relative}
+.member .kind{position:absolute;top:18px;right:20px;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#9a9aa6;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.06)}
+.grid.crew .member .tag{color:#bd6a40;font-weight:600;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(90,40,10,.08)}
+.grid.crew>.member-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;height:auto;padding-right:150px}
+.member-wide .tag{display:block;margin-bottom:6px}
+.member-wide h3{margin:0}
+.member-wide .avatar{flex:none;margin:0}
+.member-wide p{margin:.3em 0 0}
+@media (max-width:640px){.grid.crew>.member-wide{flex-direction:column;align-items:flex-start;padding-right:24px}}
+
+
+/* Rebuild, 17 Dec 2026 (Nero: "more professional, more serious, stronger"): ranked workbench, How we work, quieter cards */
+.wb-rank{align-self:flex-start;display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;margin:0 0 6px;border-radius:50%;background:#fff;color:#13224b;font:800 .95rem/1 var(--display);font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.wb-lead .wb-rank,.wb-wide .wb-rank{width:2.2rem;height:2.2rem;font-size:1.15rem}
+.wb-series{align-self:flex-start;margin:0 0 6px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.wb-rank+.wb-series{margin-top:-2px}
+.wbc-noart .gpt-slot{position:absolute;inset:0;margin:0;z-index:-2}
+.wbc-noart .slot-box{height:100%;aspect-ratio:auto;border-radius:0}
+.wbc-noart .slot-box{justify-content:flex-start;padding-top:18px}
+
+/* Nero's walkthrough, 17 Dec 2026 */
+.studio-page .shore section{padding-block:26px}
+.studio-page .shore .facts+section{padding-top:40px}
+.studio-page .shore h2{margin-bottom:14px}
+.studio-page #letters,.studio-page .letters{margin-top:8px}
+/* the name: light card, "Art" dark blue, "ache" coral */
+.eq-result{background:#e3eefb;color:var(--ink);border:1px solid rgba(26,90,166,.18)}
+.eq-result i,.eq-word i{color:#e0474f}
+.eq-word i,.eq-result i{transition:color .4s,text-shadow .4s}
+.equation:hover .eq-word i,.equation:hover .eq-result i{color:#ff4f5a;text-shadow:0 0 18px rgba(255,79,90,.45)}
+.eq-result{transition:background .4s,box-shadow .4s}
+.equation:hover .eq-result{background:#d6e6fa;box-shadow:0 0 0 4px rgba(255,79,90,.14)}
+/* the two method cards on phones: no tall empty box, the drawing sits above the words */
+@media (max-width:760px){
+  .m-ai,.m-people{min-height:0;padding-top:118px}
+  .paths,.threadline{height:92px;inset:14px 14px auto}
+  .method h3{font-size:26px}
+}
+/* GPT Images card, same form as Claude's */
+.member .av-tool{display:grid;place-items:center;background:#eef2f8;border-radius:50%}
+.member .av-tool svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wb-rk{align-self:flex-start;margin:0 0 6px}
+.wb-lead .wb-rk,.wb-wide .wb-rk{font-size:16px;padding:4px 11px 4px 6px}.wb-lead .wb-rk i,.wb-wide .wb-rk i{width:22px;height:22px}
+
+/* Claude and GPT Images side by side, half and half (Nero, 17 Dec 2026) */
+.grid.crew>.member-wide{grid-column:span 2;padding-right:24px;padding-top:44px}
+@media (max-width:900px){.grid.crew>.member-wide{grid-column:1/-1}}

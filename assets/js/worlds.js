@@ -2,8 +2,8 @@
    ("world": "<key>" in its post data; the list is assets/worlds.json). Entering a world swaps the page's
    colours and type (assets/css/worlds.css) and the living scene behind it (scene.js draws the scene for
    <html data-world>). Crossing from one world to another plays the travel pass BEFORE the page changes
-   (the owner, 29 Nov 2026: it used to play after the new page loaded, the wrong order); the new page then just opens
-   in its world. Hovering things never changes the page's look any more (the owner, 29 Nov: it flickered).
+   (Nero, 29 Nov 2026: it used to play after the new page loaded, the wrong order); the new page then just opens
+   in its world. Hovering things never changes the page's look any more (Nero, 29 Nov: it flickered).
    The header chip opens the Atlas: every destination, with a passport stamp for each one visited.
    Pages that know their world up front say so with <html data-world="...">; articles and listings call
    TZW.enter() once their post is known. Everything is colour, type and scenery: no character art. */
@@ -40,17 +40,17 @@ window.TZW = (() => {
     if (!post.own && (post.categoryIds || []).includes(ARCHIVE_CAT)) return 'archive';
     return '';
   }
-  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'Artache', code: 'TZ0', genre: '', tagline: '' };
+  const info = k => k === 'game' ? gameInfo() : REG[k || 'tzero'] || REG.tzero || { name: 'TZERØ', code: 'TZ0', genre: '', tagline: '' };
 
-  // Games from other studios (the owner, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
+  // Games from other studios (Nero, 3 Dec 2026): an article about one wears that game (its key art, blurred, behind the
   // page; its colour; its name on the strip), not the Archive. The Archive look stays for old studio notes and
   // pieces that belong to no one game. assets/game-of.json comes from tools/build-games.mjs.
   let GAMES = null, GAME = null;
   const games = () => GAMES || (GAMES = fetch('/assets/game-of.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
-  // known up front (12 Dec 2026, the owner: pages flashed the Archive look before a game's own): an article that wears a
+  // known up front (12 Dec 2026, Nero: pages flashed the Archive look before a game's own): an article that wears a
   // game never travels through the Archive's gates
   let GOF = null; games().then(j => { GOF = j });
-  const gameOf = slug => games().then(j => { const k = j.of && j.of[slug]; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
+  const gameOf = (slug, pick) => games().then(j => { const k = (j.of && j.of[slug]) || pick; return k && j.rooms && j.rooms[k] ? { key: k, ...j.rooms[k] } : null });
   function gameInfo() {
     const g = GAME || {};
     return { name: g.n || 'Games', code: g.code || 'GAME', genre: g.g || '', home: g.key ? '/games/' + g.key : '/games', dark: true,
@@ -105,7 +105,7 @@ window.TZW = (() => {
     const A = info(to), F = info(from);
     const pass = el('div', 'pass');
     const top = el('div', 'pass-top');
-    top.append(el('span', '', 'Artache · travel log'), el('span', '', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })));
+    top.append(el('span', '', 'TZERØ · travel log'), el('span', '', new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })));
     const route = el('div', 'pass-route');
     const a = el('div', 'pass-end'); a.append(el('small', '', 'from'), el('b', '', F.code), el('span', '', F.name));
     const b = el('div', 'pass-end'); b.append(el('small', '', 'to'), el('b', '', A.code), el('span', '', A.name));
@@ -157,7 +157,7 @@ window.TZW = (() => {
       if (!calm()) arrive(own || t.to);
     }
   } catch (e) {}
-  // The arrival (the owner, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
+  // The arrival (Nero, 3 Dec 2026: the doors shut on departure but never opened): the new page starts behind the same
   // closed gates, in the destination's colours, and they slide apart. Reduced motion or Motion: Still skips it.
   function arrive(to) {
     const box = el('div', 'arrival arrive'); box.setAttribute('aria-hidden', 'true'); box.dataset.to = /^[a-z0-9-]{1,40}$/.test(to || '') ? to : 'tzero';
@@ -172,7 +172,8 @@ window.TZW = (() => {
     const box = a.closest('[data-w],[data-world]');
     if (box && box !== root) return box.dataset.w || box.dataset.world || '';
     const path = a.pathname.replace(/\/$/, '') || '/';
-    for (const k in REG) if ((REG[k].home || '/posts/worlds/' + k) === path) return k;
+    // pages of our own games travel too, each with its own colours (Nero, 17 Dec 2026: Contrary Garden green, Our Place pink)
+    for (const k in REG) if (!REG[k].hidden && (REG[k].home || '/posts/worlds/' + k) === path) return k;
     const m = path.match(/^\/posts\/worlds\/([a-z0-9-]+)$/); if (m) return m[1];
     return null;
   }
@@ -189,7 +190,7 @@ window.TZW = (() => {
     e.preventDefault(); travel(a.href, to);
   });
 
-  // Hover previews are off since 29 Nov 2026 (the owner: the interface switching on hover flickers and isn't needed).
+  // Hover previews are off since 29 Nov 2026 (Nero: the interface switching on hover flickers and isn't needed).
   // Kept as no-ops so older callers don't break.
   function preview() {}
   function unpreview() {}
@@ -217,10 +218,12 @@ window.TZW = (() => {
     if (atlas) { closeAtlas(true); return }
     const a0 = document.activeElement; opener = a0 && a0 !== document.body && (a0.id === 'portal' || a0 === c) ? a0 : c;
     atlas = el('div', 'atlas'); atlas.setAttribute('role', 'dialog'); atlas.setAttribute('aria-label', 'Atlas of game worlds'); atlas.setAttribute('aria-modal', 'true');
-    const s = stamps(), keys = Object.keys(REG).filter(k => !REG[k].hidden);
-    const seen = keys.filter(k => s[k]).length;
+    // Nero, 17 Dec 2026: the home port first (it is not a game), then our games in his ranking; no passport stamps here;
+    // worlds marked "atlas": false (the old archive, games folded into a series) stay off the list
+    const keys = Object.keys(REG).filter(k => !REG[k].hidden && REG[k].atlas !== false)
+      .sort((x, y) => (x === 'tzero' ? -1 : y === 'tzero' ? 1 : (REG[x].rank || 99) - (REG[y].rank || 99)));
     const head = el('div', 'atlas-head');
-    head.append(el('b', '', 'Atlas'), el('span', '', 'Passport: ' + seen + ' of ' + keys.length + ' worlds stamped'));
+    head.append(el('b', '', 'Atlas'), el('span', '', 'Our games, ranked by Nero'));
     const list = el('ol', 'atlas-list');
     const here = root.dataset.world || 'tzero';
     keys.forEach(k => {
@@ -229,15 +232,17 @@ window.TZW = (() => {
       if (k === here) a.setAttribute('aria-current', 'true');
       const code = el('span', 'atlas-code', W.code);
       const txt = el('span', 'atlas-txt'); txt.append(el('b', '', W.name), el('small', '', W.genre));
-      const st = el('span', 'atlas-stamp' + (s[k] ? ' on' : ''), s[k] ? '✦' : '');
-      st.title = s[k] ? 'Stamped ' + s[k] : 'Not visited yet';
-      a.append(code, txt, st); li.append(a); list.append(li);
+      if (k === 'tzero') a.classList.add('atlas-home');
+      else if (W.rank) code.textContent = W.rank;
+      a.append(code, txt); li.append(a); list.append(li);
     });
     atlas.append(head, list, el('p', 'atlas-note', 'Every article lives in a game world. Read one and the page travels there.'));
     document.body.appendChild(atlas);
     const r = c.getBoundingClientRect();
     atlas.style.top = (r.bottom + 10) + 'px';
-    atlas.style.right = Math.max(8, innerWidth - r.right) + 'px';
+    // Keep the whole atlas on screen (Nero, 17 Dec 2026: half of it hid past the left edge on his phone)
+    atlas.style.right = Math.max(8, Math.min(innerWidth - r.right, innerWidth - atlas.offsetWidth - 8)) + 'px';
+    atlas.style.maxHeight = Math.max(200, innerHeight - r.bottom - 22) + 'px';
     c.setAttribute('aria-expanded', 'true');
     setTimeout(() => addEventListener('pointerdown', outside), 0);
     addEventListener('keydown', esc);

@@ -13,11 +13,11 @@ const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/
 const ep=LETTERS.provider&&LETTERS.id&&ENDPOINT[LETTERS.provider]?ENDPOINT[LETTERS.provider](LETTERS.id):null;
 const sec=document.createElement('section');sec.id='letters';sec.className='letters';sec.setAttribute('aria-labelledby','letters-h');
 sec.innerHTML=`<div class="wrap"><div class="letter">
-  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2.1 7.1L12 17l-6.3 4 2.1-7.1L2 9.3l7.4-.4z"/></svg><span>Artache</span></div>
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2.1 7.1L12 17l-6.3 4 2.1-7.1L2 9.3l7.4-.4z"/></svg><span>TZERØ</span></div>
   <div class="copy">
     <p class="kicker">Letters from the shore</p>
     <h2 id="letters-h">New stories, straight to your inbox.</h2>
-    <p>One letter a month: new readings of the games we play, Starchasers devlogs, and what readers chose. About once a month, never more than once a week. No spam, no tracking games, leave in one click.</p>
+    <p>One letter a month: new Compass readings (Fun, Freedom, the real price) of the games you collect, Starchasers devlogs, and what readers chose. About once a month, never more than once a week. No spam, no tracking games, leave in one click.</p>
   </div>
   <form class="sign" method="post" target="letters-sink" novalidate>
     <label for="letters-mail" class="sr">Your email</label>
@@ -25,7 +25,7 @@ sec.innerHTML=`<div class="wrap"><div class="letter">
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
 </div></div><iframe name="letters-sink" title="" hidden></iframe>`;
-foot.before(sec);
+(document.querySelector('body > .ticker') || foot).before(sec); // the homepage's Just arrived bar sits on the footer (Nero, 17 Dec 2026)
 const form=sec.querySelector('form'),mail=sec.querySelector('input'),btn=sec.querySelector('button'),msg=sec.querySelector('.msg'),sink=sec.querySelector('iframe');
 const say=(t,k)=>{msg.textContent=t;msg.dataset.k=k||''};
 if(!ep){mail.disabled=btn.disabled=true;btn.querySelector('span').textContent='Opening soon';say('The first letter is being written. Sign-ups open very soon.');return}

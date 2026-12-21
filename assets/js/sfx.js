@@ -1,13 +1,13 @@
 // LIC-049: all sounds synthesized here, no samples or audio files. A recorded or AI sound needs its own register entry.
-/* Sound effects (the owner, 3 Dec 2026: "bring back the audio, in the form of sound effects").
+/* Sound effects (Nero, 3 Dec 2026: "bring back the audio, in the form of sound effects").
    Short interface sounds only: no music, no voices, nothing plays on page load.
    - Every sound is synthesized here with Web Audio: no audio files, nothing downloaded, nothing licensed, no AI audio
      (Licensing LIC-049, own-made).
-   - OFF by default. "Sound: Off / On" in page settings (the sliders button) switches it, remembered in this browser
-     (localStorage tz-sfx). The sound of 2 Dec and before used tz-sound; that key is ignored so everyone starts silent.
+   - ON for everyone (Nero, 17 Dec 2026: the page settings menu is gone). Was off by default with a switch until then
+     (localStorage tz-sfx, now cleared). The older tz-sound key is ignored.
    - Autoplay rules: the audio engine is only created after a real click, tap or key press. After a reload with sound on,
      it waits for the first one; hover ticks before that are skipped, never queued.
-   - No open audio channel while quiet (the owner, 4 Dec 2026: their speakers buzz while a page holds the sound card open):
+   - No open audio channel while quiet (Nero, 4 Dec 2026: his speakers buzz while a page holds the sound card open):
      with sound off nothing is ever created, and with sound on the engine is CLOSED 3 s after the last sound and
      opened again for the next one. So the device is only in use for a few seconds around each sound.
    - Reduced motion or Motion: Still = no hover ticks and no travel sequence (the click still answers, once).
@@ -16,18 +16,22 @@
 (() => {
   if (window.TZSFX) return;
   const KEY = 'tz-sfx', root = document.documentElement;
-  let on = false, ac = null, out = null, noiseBuf = null, lastHover = 0, hoverEl = null, quietUntil = 0, idle = null;
-  try { on = localStorage.getItem(KEY) === '1' } catch (e) {}
+  let on = true, ac = null, out = null, noiseBuf = null, lastHover = 0, hoverEl = null, quietUntil = 0, idle = null;
+  // Sound effects are on for everyone (Nero, 17 Dec 2026: no settings menu, "leave sound effects on")
+  try { localStorage.removeItem(KEY) } catch (e) {}
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === '2';
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const live = () => ac && ac.state === 'running';
+  // No sound effects on phones (Nero, 17 Dec 2026: they glitched, and late sounds are worse): computers only
+  const LEAD = .005, IDLE = 3000;
+  if (matchMedia('(pointer: coarse)').matches) on = false;
   // after a first gesture on this page the browser lets audio start again without a new one
   const activated = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
   function shut() {
     clearTimeout(idle); idle = null;
     if (ac) { const a = ac; ac = out = noiseBuf = null; a.close().catch(() => {}) }
   }
-  function rest(ms) { clearTimeout(idle); idle = setTimeout(shut, ms || 3000) }
+  function rest(ms) { clearTimeout(idle); idle = setTimeout(shut, ms || IDLE) }
 
   // Only ever called from inside a user gesture (click, key, the toggle), so the browser lets the audio start.
   function wake() {
@@ -96,7 +100,7 @@
     if ((!on && !force) || !BOOK[k] || document.hidden) return;
     if (!ac) { if (!activated()) return; wake() } // never before the reader's first gesture
     if (!ac) return;
-    const go = () => { if (!ac || !live()) return; try { BOOK[k](ac.currentTime + .005) } catch (e) {} rest(3000) };
+    const go = () => { if (!ac || !live()) return; try { BOOK[k](ac.currentTime + LEAD) } catch (e) {} rest() };
     if (live()) go(); else { const t0 = performance.now(); ac.resume().then(() => { if (performance.now() - t0 < 200) go() }).catch(() => {}) }
   }
 

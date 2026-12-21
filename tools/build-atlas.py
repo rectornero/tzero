@@ -15,10 +15,10 @@ meta = f'''<title>Atlas of inspirations | TZERØ</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atlas of inspirations | TZERØ">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="https://tzero.live/assets/img/share/artache.jpg">
+<meta property="og:image" content="https://tzero.live/assets/img/share/tzero.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Artache logo over art from our own games">
+<meta property="og:image:alt" content="The TZERØ logo, The Videogame Journal, over art from our own games">
 <meta name="twitter:card" content="summary_large_image">
 </head><body class="reading games-page atlas-page">
 '''
@@ -30,7 +30,9 @@ def art(k):
     s = a.get('src') or r.get('cover') or ''
     return s, a.get('pos', '50% 30%')
 places = []
-for i, s in enumerate(A['studios'], 1):
+# games off the public lists (18 Dec 2026) leave the Atlas, and a stop with none left waits until one comes back
+STOPS = [t for t in ({**s, 'games': [k for k in s['games'] if k in G]} for s in A['studios']) if t['games']]
+for i, s in enumerate(STOPS, 1):
     pics = [art(k) for k in s['games'] if art(k)[0]][:3]
     fig = ''.join(f'<img src="{e(p)}" alt="" loading="lazy" decoding="async" style="object-position:{e(pos)}">' for p, pos in pics)
     games = ''.join(f'<li><a href="/games/{k}">{e(G[k]["name"])}</a></li>' for k in s['games'])

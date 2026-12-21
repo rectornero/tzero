@@ -1,4 +1,4 @@
-/* /admin: the owner's WYSIWYG editor. Articles and pages are written on a sheet that looks like the published post and
+/* /admin: Nero's WYSIWYG editor. Articles and pages are written on a sheet that looks like the published post and
    saved through /api/admin (netlify/functions/content.mjs) as Ricos JSON, the format ricos.js already draws.
    Safety: the sheet's HTML is never saved. On save, and on every paste, it is read back node by node into plain
    Ricos (text, a few marks, safe links); anything else is dropped. Pictures, videos, scenes and crafted blocks are
@@ -16,7 +16,7 @@
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
 
   let local = false;          // no server: drafts live in this browser only
-  let me = { role: 'owner', name: 'the owner', slug: 'nero' }; // who is signed in (from /api/auth/me)
+  let me = { role: 'owner', name: 'Nero', slug: 'nero' }; // who is signed in (from /api/auth/me)
   let doc = null;             // { slug, kind, published, savedAt }
   let dirty = false;
 
@@ -30,7 +30,7 @@
   }
   const status = (t, bad) => { const s = $('status'); s.textContent = t; s.classList.toggle('bad', Boolean(bad)) };
 
-  // ---- Fingerprint: the same 8 characters Claude posts with any code it gives the owner ----
+  // ---- Fingerprint: the same 8 characters Claude posts with any code it gives Nero ----
   async function fingerprint(code) {
     const norm = String(code).replace(/\r\n?/g, '\n').trim();
     const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(norm)));
@@ -187,14 +187,14 @@
   const LABEL = { IMAGE: 'Picture', GALLERY: 'Gallery', VIDEO: 'YouTube', HTML: 'Scene code', BUTTON: 'Button', TABLE: 'Table', CODE_BLOCK: 'Code', vn: 'Visual novel', hotspots: 'Hotspots', compare: 'Before / after', cards: 'Flip cards', slides: 'Story slides', ache: "Ache's lines", ask: "Reader's choice", POLL: 'Poll (kept from the original)', AUDIO: 'Audio (kept from the original)', EMBED: 'Embed (kept from the original)', GIF: 'GIF (kept from the original)', LINK_PREVIEW: 'Link card (kept from the original)', APP_EMBED: 'App box (kept from the original)', FILE: 'File (kept from the original)' };
   const kindOf = n => n.type === 'TZ_BLOCK' ? n.blockData && n.blockData.kind : n.type;
   function atom(node) {
-    const box = el('figure', 'ad-atom');
+    const box = el('figure', 'tza-atom');
     box.contentEditable = 'false';
     box.dataset.node = JSON.stringify(node);
-    const bar = el('div', 'ad-atom-bar');
-    const label = el('span', 'ad-atom-label', LABEL[kindOf(node)] || node.type);
+    const bar = el('div', 'tza-atom-bar');
+    const label = el('span', 'tza-atom-label', LABEL[kindOf(node)] || node.type);
     bar.append(label);
     const btn = (t, title, fn) => { const b = el('button', '', t); b.type = 'button'; b.title = title; b.onclick = e => { e.preventDefault(); fn() }; bar.append(b); return b };
-    const view = el('div', 'ad-atom-view');
+    const view = el('div', 'tza-atom-view');
     if (node.type === 'HTML') {
       const code = (node.htmlData && node.htmlData.html) || '';
       fingerprint(code).then(f => { label.textContent = 'Scene code · ' + f; box.dataset.fp = f });
@@ -206,7 +206,7 @@
       view.append(sceneCard(code, h));
     } else {
       const r = RICOS.render({ nodes: [node] });
-      view.append(r.childNodes.length ? r : el('p', 'ad-empty', 'Nothing to show yet: edit it'));
+      view.append(r.childNodes.length ? r : el('p', 'tza-empty', 'Nothing to show yet: edit it'));
     }
     if (CRAFTS.can(node)) btn('✎ Edit', 'Edit', () => CRAFTS.edit(node).then(n => n && box.replaceWith(atom(n))).then(changed));
     btn('↑', 'Move up', () => { const p = box.previousElementSibling; if (p) { p.before(box); changed() } });
@@ -216,7 +216,7 @@
     return box;
   }
   function sceneCard(code, h) {
-    const c = el('div', 'ad-scene-card');
+    const c = el('div', 'tza-scene-card');
     c.append(el('b', '', 'Interactive scene'), el('span', '', Math.round(code.length / 100) / 10 + ' KB · ' + (h === 'auto' ? 'fits its content' : (parseInt(h, 10) || 480) + ' px tall') + ' · press Run to play it here'));
     return c;
   }
@@ -333,6 +333,7 @@
     const when = $('f-when').value;
     post.publishAt = when ? new Date(when).toISOString() : null;
     if ($('f-world').value) post.world = $('f-world').value;
+    if ($('f-game').value) post.game = $('f-game').value;
     return post;
   }
 
@@ -353,6 +354,7 @@
     $('f-author').value = post.memberId === CLAUDE ? CLAUDE : doc.old || (post.authorSlug && post.authorSlug !== me.slug) ? 'keep' : 'self';
     doc.author = post.authorName || (window.WIX ? WIX.author(post) : '');
     setWorld(post.world || '');
+    setGame(post.game || '');
     const seoT = ((post.seoData && post.seoData.tags) || []).find(t => t.type === 'title');
     $('f-seo').value = seoT && seoT.children.replace(/ \| TZERØ$/, '') !== post.title ? seoT.children.replace(/ \| TZERØ$/, '') : '';
     $('f-when').value = post.publishAt ? new Date(new Date(post.publishAt).getTime() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';
@@ -382,11 +384,30 @@
     const sel = $('f-world'), cur = sel.value;
     WORLDS = worlds || {};
     for (const [key, w] of Object.entries(worlds || {})) {
-      if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(key) || [...sel.options].some(o => o.value === key)) continue;
+      if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(key) || (w && w.page) || [...sel.options].some(o => o.value === key)) continue;
       const o = el('option', '', ((w && w.name) || key) + (w && w.hidden ? ' (hidden for now)' : '')); o.value = key; o.disabled = Boolean(w && w.hidden);
       sel.append(o);
     }
     setWorld(cur);
+  });
+
+  // The game the article is about (a room of assets/games.json): its room on /games lists it as soon as it is published,
+  // and its page wears that game. "Write an article" on a game's page opens /admin#new/<room> with it already set.
+  let ROOMS = {};
+  function setGame(key) {
+    const sel = $('f-game');
+    if (key && ![...sel.options].some(o => o.value === key)) { const o = el('option', '', (ROOMS[key] && ROOMS[key].name) || key); o.value = key; sel.append(o) }
+    sel.value = key;
+  }
+  $('f-game').addEventListener('change', changed);
+  const roomsReady = fetch('/assets/games.json').then(r => r.ok ? r.json() : null).catch(() => null).then(G => {
+    const sel = $('f-game'), cur = sel.value, shelves = new Set((G && G.shelves) || []);
+    ROOMS = (G && G.rooms) || {};
+    Object.values(ROOMS).filter(r => r && r.key && !shelves.has(r.key)).sort((a, b) => a.name.localeCompare(b.name)).forEach(r => {
+      if ([...sel.options].some(o => o.value === r.key)) { [...sel.options].find(o => o.value === r.key).textContent = r.name; return }
+      const o = el('option', '', r.name + (r.ours ? ' (Artache)' : '')); o.value = r.key; sel.append(o);
+    });
+    setGame(cur);
   });
 
   function setCover(c) {
@@ -504,7 +525,7 @@
     for (const x of [body]) x.contentEditable = on ? 'false' : 'true';
     for (const x of [title, dek]) x.contentEditable = on ? 'false' : 'plaintext-only';
     $('preview').textContent = on ? 'Back to editing' : 'Preview';
-    if (on) { const p = el('div', 'post-body ad-previewbody'); p.id = 'pv'; p.append(RICOS.render({ nodes: toRicos(body) })); body.hidden = true; body.after(p) }
+    if (on) { const p = el('div', 'post-body tza-previewbody'); p.id = 'pv'; p.append(RICOS.render({ nodes: toRicos(body) })); body.hidden = true; body.after(p) }
     else { const p = $('pv'); if (p) p.remove(); body.hidden = false }
   };
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(false) } });
@@ -517,13 +538,13 @@
     mineSlugs = new Set(items.map(it => it.slug)); drawOnsite();
     const nav = $('items');
     nav.replaceChildren(...items.map(it => {
-      const a = el('button', 'ad-item' + (doc && doc.slug === it.slug ? ' on' : '')); a.type = 'button';
+      const a = el('button', 'tza-item' + (doc && doc.slug === it.slug ? ' on' : '')); a.type = 'button';
       const st = it.published ? (it.publishAt && Date.parse(it.publishAt) > Date.now() ? 'Scheduled' : 'Live') : 'Draft';
-      a.append(el('b', '', it.title || it.slug), el('span', 'ad-chip ' + st.toLowerCase(), (it.kind === 'page' ? 'Page · ' : '') + st));
+      a.append(el('b', '', it.title || it.slug), el('span', 'tza-chip ' + st.toLowerCase(), (it.kind === 'page' ? 'Page · ' : '') + st));
       a.onclick = () => open(it.slug);
       return a;
     }));
-    if (!items.length) nav.append(el('p', 'ad-empty', 'Nothing here yet. Start an article!'));
+    if (!items.length) nav.append(el('p', 'tza-empty', 'Nothing here yet. Start an article!'));
   }
   async function open(slug) {
     if (dirty && !(await CRAFTS.confirm('Leave this draft? Unsaved changes are kept only in this browser\'s crash copy.'))) return;
@@ -544,22 +565,26 @@
     const words = q.split(/\s+/).filter(Boolean);
     const hits = onsite.filter(p => !mineSlugs.has(p.s) && words.every(w => (p.t + ' ' + p.s + ' ' + (p.c || '')).toLowerCase().includes(w)));
     nav.replaceChildren(...hits.slice(0, q ? 40 : 12).map(p => {
-      const a = el('button', 'ad-item' + (doc && doc.slug === p.s ? ' on' : '')); a.type = 'button';
-      a.append(el('b', '', p.t), el('span', 'ad-chip', (p.c || 'Article') + (p.d ? ' · ' + p.d.slice(0, 4) : '')));
+      const a = el('button', 'tza-item' + (doc && doc.slug === p.s ? ' on' : '')); a.type = 'button';
+      a.append(el('b', '', p.t), el('span', 'tza-chip', (p.c || 'Article') + (p.d ? ' · ' + p.d.slice(0, 4) : '')));
       a.onclick = () => open(p.s).catch(e => status('Could not open it: ' + e.message, true));
       return a;
     }));
     const more = hits.length - nav.childElementCount;
-    if (more > 0) nav.append(el('p', 'ad-empty', more + ' more: type to narrow it down'));
-    if (!hits.length) nav.append(el('p', 'ad-empty', 'Nothing matches.'));
+    if (more > 0) nav.append(el('p', 'tza-empty', more + ' more: type to narrow it down'));
+    if (!hits.length) nav.append(el('p', 'tza-empty', 'Nothing matches.'));
   }
   function loadOnsite() {
     if (local || onsite || !$('onsite')) return;
     fetch('/assets/search.json').then(r => r.ok ? r.json() : []).then(a => { onsite = (a || []).filter(p => p && p.s && p.t && !p.p); drawOnsite() }).catch(() => {});
     $('onsite-q').addEventListener('input', drawOnsite);
   }
-  function fresh(kind) {
-    load({ kind, title: '', excerpt: '', richContent: { nodes: kind === 'article' ? [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: 'STUDIO NOTES  ·  ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(), decorations: KICKER } }] }] : [] } });
+  // A new article; from a game's page (/admin#new/<room>) it is set up for that game: Game, its world for our own
+  // games (Devlog section), and the game's name in the kicker line
+  function fresh(kind, room) {
+    const label = room ? room.name.toUpperCase() : 'STUDIO NOTES';
+    load({ kind, title: '', excerpt: '', game: room ? room.key : '', world: room && room.ours && room.world ? room.world : '', categoryIds: room && room.ours ? ['986847d2-3b96-464b-8b8b-338e07845d9c'] : undefined,
+      richContent: { nodes: kind === 'article' ? [{ type: 'PARAGRAPH', nodes: [{ type: 'TEXT', textData: { text: label + '  ·  ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase(), decorations: KICKER } }] }] : [] } });
     title.focus();
   }
   $('new-article').onclick = () => fresh('article');
@@ -572,6 +597,8 @@
 
   // ---- Start ----
   function gate(msg) {
+    // the page asked for (an article, or "new/<game>" from a game's page) survives the trip to GitHub and back
+    try { if (location.hash.length > 1) sessionStorage.setItem('tz-admin-want', location.hash) } catch (e) {}
     $('app').hidden = true; $('gate').hidden = false;
     if (msg) $('gate-msg').textContent = msg;
   }
@@ -581,8 +608,21 @@
     fresh('article');
     // Claude's requests wait on the site desk: say so here, and open the draft a desk link points to (/admin#slug)
     if (!local && (me.role === 'owner' || me.role === 'admin')) api('/api/settings/proposals').then(r => { const n = (r.proposals || []).length; if (n) { const c = $('desk-chip'); c.textContent = 'Claude is waiting: ' + n; c.classList.add('live') } }).catch(() => {});
+    try { const w = sessionStorage.getItem('tz-admin-want'); sessionStorage.removeItem('tz-admin-want'); if (w && location.hash.length < 2) history.replaceState(null, '', w) } catch (e) {}
     const want = location.hash.slice(1);
     let wanted = ''; try { wanted = decodeURIComponent(want) } catch (e) {}
+    const forGame = /^new\/([a-z0-9][a-z0-9-]{0,59})$/.exec(wanted);
+    if (forGame) {
+      if (!local && (me.role === 'owner' || me.role === 'admin')) loadOnsite();
+      roomsReady.then(() => {
+        const r = ROOMS[forGame[1]];
+        if (!r) { status('No game called “' + forGame[1] + '”. Pick one under Settings → Game.', true); return }
+        fresh('article', r); dirty = false;
+        status('New article about ' + r.name + ': its game' + (r.ours && r.world ? ', world' : '') + ' and kicker are set. Write a title to start.');
+        try { history.replaceState(null, '', location.pathname) } catch (e) {}
+      });
+      return list();
+    }
     if (!local && (me.role === 'owner' || me.role === 'admin')) loadOnsite();
     if (!local && SLUG.test(wanted)) { open(wanted).catch(e => status('Could not open “' + wanted + '”: ' + (e.message === 'not found' ? 'it is not saved in the site yet (an old Wix-only post). Pick it from On the site or start it new.' : e.message), true)); return list() }
     if (wip && wip.post && (wip.post.title || (wip.post.richContent.nodes || []).length > 1) && Date.now() - wip.at < 7 * 864e5) {
@@ -590,7 +630,7 @@
     }
     list();
   }
-  // Article pages show "Edit article" only to the owner: they can't read the session cookie (HttpOnly), so the editor leaves
+  // Article pages show "Edit article" only to Nero: they can't read the session cookie (HttpOnly), so the editor leaves
   // this hint, and an article page that finds it asks /api/auth/me once before drawing the button (readers never ask)
   const hint = on => { try { on ? localStorage.setItem('tz-editor', 'owner') : localStorage.removeItem('tz-editor') } catch (e) {} };
   function become(who) {
@@ -606,7 +646,7 @@
     if (!r.ok) hint(false);
     if (r.ok) { become(await r.json()); $('who').textContent = 'Signed in as ' + me.login; $('signout').hidden = false; start(); return }
     const j = await r.json().catch(() => ({}));
-    gate(why === 'denied' ? 'That GitHub account is not on the team. Ask the owner for an invite.' : why ? 'Sign-in did not finish. Try again.' : j.ready === false ? 'GitHub sign-in is not set up yet. You can still try the editor here; drafts stay in this browser.' : '');
+    gate(why === 'denied' ? 'That GitHub account is not on the team. Ask Nero for an invite.' : why ? 'Sign-in did not finish. Try again.' : j.ready === false ? 'GitHub sign-in is not set up yet. You can still try the editor here; drafts stay in this browser.' : '');
   }).catch(() => gate('The editor\'s server is not reachable. You can still try it here; drafts stay in this browser.'));
 
   window.ADMIN = { atom, fingerprint, api, isLocal: () => local, changed, status, me: () => me, list,

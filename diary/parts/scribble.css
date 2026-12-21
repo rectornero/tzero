@@ -1,0 +1,52 @@
+/* Mist's pencil (parts/scribble.js): the guesses get a box she scribbled round them, the hearts and stars are drawn by hand
+   and coloured in with a back-and-forth pencil. This file loads before diary.css, so the overrides carry !important. */
+
+/* ---- a guess: words inside a hand-drawn enclosure, no flat pill ---- */
+.guesses li>span.scr-guess{position:relative;isolation:isolate;z-index:0;background:none!important;border-radius:0!important;
+  padding:13px 24px 15px 25px!important;color:#4c4b6d}
+.scr-box{position:absolute;left:0;top:0;z-index:-1;overflow:visible;pointer-events:none}
+.scr-box path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scr-box .scr-wash{fill:#e9e8f4;opacity:.62;stroke:none}
+.scr-box .scr-ink{stroke:#8b88ad;stroke-width:1.9;opacity:.92;filter:url(#scr-grain)}
+.scr-box .scr-ink2{stroke:#8b88ad;stroke-width:.9;opacity:.38;transform:translate(.8px,.6px)}
+.guesses{gap:12px!important}
+
+/* ---- the drawings (hearts, stars) ---- */
+.scr-heart path,.scr-mark path,.scr-ghost path{fill:none!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  animation:none!important;transition:none!important}
+.scr-heart .scr-line,.scr-mark .scr-line,.scr-ghost .scr-line{stroke-width:2.3!important;stroke-dasharray:100 120!important;filter:url(#scr-grain)}
+.scr-heart .scr-fill path,.scr-mark .scr-fill path,.scr-ghost .scr-fill path{stroke-width:1.9!important;stroke-dasharray:100 120!important;opacity:.82}
+.scr-heart .scr-intent,.scr-mark .scr-intent,.scr-ghost .scr-intent{stroke:#b3b0cc!important;stroke-width:1.8!important;stroke-dasharray:2.5 3.5!important;opacity:0;transition:opacity .3s!important}
+/* drawn: the line, then the colour (no !important on the offset, or it would beat the animation) */
+svg.scr-d path.scr-line,svg.scr-d g.scr-fill path{stroke-dashoffset:101}
+svg.scr-d.scr-on path.scr-line,svg.scr-d.scr-on g.scr-fill path{stroke-dashoffset:0}
+.scr-anim .scr-line{animation:scr-line .6s cubic-bezier(.4,.1,.5,1) both!important}
+.scr-anim .scr-fill path{animation:scr-line var(--dur,.15s) var(--del,.6s) linear both!important}
+@keyframes scr-line{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}
+/* colours */
+.scr-heart .scr-line,.scr-heart .scr-fill path,.mark-heart .scr-line,.mark-heart .scr-fill path{stroke:#f0706a!important}
+.mark-star .scr-line{stroke:#6d6a8f!important}
+.mark-star .scr-fill path{stroke:#fdd891!important;opacity:1;stroke-width:2.2!important}
+
+/* the heart on a guess: nothing until the pencil comes near */
+.heart.scr svg.scr-heart{width:34px!important;height:34px!important;overflow:visible;fill:none!important}
+.heart.scr{color:inherit!important;transform:none!important}
+.guesses li.phantom .heart.scr .scr-intent,.heart.scr:focus-visible .scr-intent{opacity:1}
+@media (hover:hover){.guesses li:hover .heart.scr .scr-intent{opacity:.85}}
+.heart.scr .scr-on .scr-intent{opacity:0!important}
+/* touching a heart that is already drawn: it fades a little, as if the eraser were coming */
+.guesses li.phantom .heart.scr .scr-on .scr-fill,.guesses li.phantom .heart.scr .scr-on .scr-line{opacity:.38;transition:opacity .3s}
+
+/* pencil marks on the page: same pencil, a little bigger */
+.mark.scr svg{overflow:visible}
+/* the choices: a dotted promise of the exact heart or star that will be drawn */
+.ghost.scr .scr-line,.ghost.scr .scr-fill{opacity:0}
+.ghost.scr .scr-intent{opacity:1}
+.ghost.scr:hover .scr-line,.ghost.scr:focus-visible .scr-line{opacity:1;stroke:#f0706a!important}
+.ghost.scr:hover .scr-fill,.ghost.scr:focus-visible .scr-fill{opacity:.35}
+.ghost-heart.scr .scr-fill path{stroke:#f0706a!important}
+.ghost-star.scr .scr-fill path{stroke:#f6c25f!important}
+.ghost-star.scr:hover .scr-line,.ghost-star.scr:focus-visible .scr-line{stroke:#6d6a8f!important}
+.ghost.scr svg{width:34px!important;height:34px!important;overflow:visible}
+
+@media (prefers-reduced-motion:reduce){.scr-anim .scr-line,.scr-anim .scr-fill path{animation:none!important}}

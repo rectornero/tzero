@@ -1,0 +1,543 @@
+/* Mist's Diary: a ring notebook (Nero, 16 Dec 2026: "an interactable ring notebook as the page... rings on the left";
+   "flipping the page brings you one day back, and there may be a calendar too"). The front page is today. Bookmarks on
+   the right edge (on top on phones) open the Days, Playing and Making sections. Pages turn around the rings.
+   Readability first: 18 px text on plain paper, dusky blue ink #4c4b6d (7.8:1), coral #bf4a42 for small accents (4.6:1),
+   butter and periwinkle for soft fills. Everything round; nothing sharp. */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--ink:#4c4b6d;--soft:#625f82;--coral:#f0706a;--coral-ink:#bf4a42;--butter:#fdd891;--peri:#ababcf;--peri-soft:#e9e8f4;
+  --paper:#fffdf8;--page:#f6efe6;--serif:"Fraunces",Georgia,serif;--sans:"Geist",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;min-height:100vh;background-attachment:fixed!important;color:var(--ink);font:18px/1.65 var(--sans);overflow-x:hidden;
+  background:radial-gradient(70% 50% at 85% 0%,#ebe9f6,transparent 70%),radial-gradient(60% 40% at 5% 95%,rgba(253,216,145,.35),transparent 70%),var(--page)}
+::selection{background:var(--butter);color:var(--ink)}
+.skip{position:fixed;left:12px;top:12px;transform:translateY(-200%);z-index:50;padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none}
+.skip:focus{transform:none}
+:focus-visible{outline:3px solid var(--coral-ink);outline-offset:3px;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit}
+
+/* the top: who, and the calendar */
+
+/* the notebook */
+.book{position:relative;max-width:760px;margin:0 auto 60px;padding:64px 64px 0 58px}
+.pages{position:relative;display:grid;perspective:2200px}
+.page{grid-area:1/1;position:relative;min-height:560px;padding:34px clamp(22px,4vw,46px) 30px clamp(34px,5vw,54px);background-color:var(--paper);
+  border-radius:8px 26px 26px 8px;
+  transform-origin:left center;transition:transform .75s cubic-bezier(.55,.05,.3,1),opacity .15s 0s,visibility 0s 0s;backface-visibility:hidden;
+  --rule:rgba(110,130,190,.16);
+  background-image:linear-gradient(90deg,rgba(76,75,109,.10),transparent 26px),
+    linear-gradient(90deg,transparent 30px,rgba(240,112,106,.45) 30px 31.5px,transparent 31.5px 34px,rgba(240,112,106,.25) 34px 35px,transparent 35px),
+    repeating-linear-gradient(180deg,transparent 0 23px,var(--rule) 23px 24px),
+    var(--grain);
+  background-position:0 0,0 0,0 22px,0 0;background-repeat:no-repeat,no-repeat,repeat,repeat;background-size:100% 100%,100% 100%,100% calc(100% - 44px),180px 180px;
+  box-shadow:inset 0 1px 0 #fff,inset -1px 0 0 rgba(76,75,109,.06),
+    2px 2px 0 -1px #f4efe6,4px 4px 0 -1px #ece5d9,6px 6px 0 -2px #e4dccd,
+    0 30px 50px -28px rgba(56,50,90,.55),0 2px 6px -2px rgba(76,75,109,.18)}
+.page.under{pointer-events:none}
+.page.under.deep{visibility:hidden}
+.page.gone{transform:rotateY(-105deg);opacity:0;visibility:hidden;pointer-events:none;transition:transform .75s cubic-bezier(.55,.05,.3,1),opacity .25s .5s,visibility 0s .75s}
+.book.landing .page{transition:none!important}
+.book.still .page{transition:opacity .25s}.book.still .page.gone{transform:none}
+
+/* the cover: velvety soft blue-green, plain on purpose (no stickers, no logo) */
+.page.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:12px 32px 32px 12px;
+  background-color:#8fc7c1;background-image:radial-gradient(120% 80% at 25% 15%,rgba(255,255,255,.28),transparent 60%),radial-gradient(90% 70% at 85% 95%,rgba(30,70,80,.28),transparent 70%),var(--grain),var(--grain);
+  background-size:auto,auto,90px 90px,140px 140px;
+  box-shadow:inset 0 0 0 10px #8fc7c1,inset 0 0 0 11.5px rgba(255,255,255,.55),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -14px 30px rgba(30,70,80,.18),
+    2px 2px 0 -1px #f4efe6,4px 4px 0 -1px #ece5d9,6px 6px 0 -2px #e4dccd,0 30px 50px -28px rgba(56,50,90,.6)}
+.page.cover::before{content:"";position:absolute;inset:12px;border-radius:6px 24px 24px 6px;border:2px dashed rgba(255,255,255,.55);pointer-events:none}
+.page.cover::after{content:"";position:absolute;top:-1px;bottom:-1px;right:clamp(24px,7%,58px);width:16px;border-radius:6px;
+  background:linear-gradient(90deg,#d95c57,#f0706a 35%,#f7948f 50%,#f0706a 65%,#c9504b);box-shadow:2px 0 3px rgba(40,30,60,.25),-2px 0 3px rgba(40,30,60,.15)}
+.cover-t{box-shadow:0 6px 0 -2px rgba(30,70,80,.18),inset 0 -2px 0 rgba(76,75,109,.08);margin:0!important;padding:14px 30px 16px;border-radius:20px;background:rgba(255,253,248,.92);color:var(--ink);font:600 30px/1.1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 96}
+.cover-s{margin:4px 0 0!important;font-size:15px;color:#22403f}
+
+/* the rings on the left */
+.rings{position:absolute;left:22px;top:84px;bottom:104px;width:60px;display:flex;flex-direction:column;justify-content:space-around;z-index:5;pointer-events:none}
+.rings i{position:relative;display:block;width:60px;height:30px}
+/* the punched hole in the paper */
+.rings i::before{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#cfc8bb,#efe9df 70%);box-shadow:inset 0 2px 2px rgba(56,50,90,.45),0 1px 0 #fff}
+/* the wire loop: two flat tones and a highlight streak (cel shading) */
+.rings i::after{content:"";position:absolute;left:0;right:8px;top:2px;bottom:6px;border-radius:50%;
+  border:5px solid #9d9ab8;border-top-color:#d6d4e8;border-left-color:#bcb9d3;border-bottom-color:#7d7a9c;
+  box-shadow:inset 1px 2px 0 -1px rgba(255,255,255,.9),0 4px 3px -2px rgba(56,50,90,.35);transform:rotate(-7deg)}
+
+/* bookmarks */
+.marks{position:absolute;right:16px;top:40px;display:flex;flex-direction:column;gap:10px;z-index:6}
+.marks button{min-height:44px;min-width:48px;padding:10px 12px 10px 20px;border:0;border-radius:0 18px 18px 0;cursor:pointer;font:600 14px var(--sans);color:var(--ink);
+  writing-mode:vertical-rl;transform:translateX(-14px);transition:transform .3s;box-shadow:0 8px 16px -10px rgba(76,75,109,.6)}
+.marks button:hover,.marks button[aria-current=true]{transform:translateX(0)}
+.m-days{background:var(--butter)}.m-play{background:#d9d7f0}.m-make{background:#fbd3cd}
+
+/* page content */
+.date{margin:0;font:600 14px var(--sans);color:var(--coral-ink);letter-spacing:.02em}
+.today{display:inline-block;margin-left:6px;padding:1px 9px 2px;border-radius:99px;background:var(--butter);color:var(--ink);font-size:12.5px}
+.page h2{margin:4px 0 12px;font:600 clamp(26px,4vw,34px)/1.15 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72}
+.page p{margin:0 0 12px;max-width:32em}
+.small{font-size:15px;color:var(--soft)}
+.hint{position:absolute;left:clamp(34px,5vw,54px);bottom:22px;margin:0!important;font-size:14px;color:var(--soft)}
+.sec-k{display:inline-block;margin:0 0 6px!important;padding:3px 14px 4px;border-radius:14px 14px 14px 4px;font:600 13px var(--sans);background:var(--butter)}
+.divider[data-sec=playing] .sec-k{background:#d9d7f0}.divider[data-sec=making] .sec-k{background:#fbd3cd}
+.divider h2{font-size:clamp(32px,5vw,44px);margin-top:12px}
+.divider{display:flex;flex-direction:column;justify-content:center}
+
+/* guesses */
+.guesses{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.guesses li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guesses li>span{flex:1;min-width:0;padding:9px 16px 10px 18px;border-radius:22px;background:var(--peri-soft);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.ideas-k{margin:18px 0 0!important;font:600 13px var(--sans);color:var(--soft);letter-spacing:.02em}
+.guesses li{flex-wrap:nowrap;align-items:center;gap:6px}
+.heart{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;cursor:pointer;color:#b3b0cc;transition:color .25s,transform .25s}
+
+.heart:hover{color:var(--coral)}
+.heart[aria-pressed=true]{color:var(--coral)}
+.heart.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.3)}}
+
+
+/* a game, almost hidden: a little photo taped into the corner */
+.pbox{position:absolute;right:22px;top:22px;width:150px;z-index:2}
+.pcredit{display:block;margin-top:9px;font:12px/1.3 var(--sans);color:var(--soft);text-align:right;text-decoration:underline;text-underline-offset:2px}
+.photo{position:relative;display:block;width:100%;padding:5px;border:0;border-radius:18px;cursor:pointer;background:#fff;
+  box-shadow:0 10px 22px -10px rgba(76,75,109,.6);transform:rotate(4deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border-radius:13px;background:var(--peri-soft)}
+.photo:hover,.photo:focus-visible{transform:rotate(0) scale(1.07)}
+.page:has(.photo) h2,.page:has(.photo) .date{padding-right:160px}
+
+/* our games: the picture sits under a paper flap */
+.flap{position:relative;margin:18px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#eee8f5;box-shadow:0 12px 26px -16px rgba(76,75,109,.6)}
+.flap img{width:100%;height:100%;object-fit:cover;display:block}
+.flap-cover{position:absolute;inset:0;border:0;border-radius:22px;cursor:pointer;font:600 17px var(--sans);color:var(--ink);
+  background:repeating-linear-gradient(0deg,#fffaf1 0 26px,#f3ece0 26px 27px);transform-origin:50% 0;transition:transform .6s cubic-bezier(.5,.1,.3,1),opacity .4s .2s}
+.flap-cover::after{content:"";position:absolute;left:50%;top:-6px;width:70px;height:18px;margin-left:-35px;border-radius:4px;background:rgba(240,112,106,.55);transform:rotate(-3deg)}
+.flap.open .flap-cover{transform:perspective(900px) rotateX(-88deg);opacity:0;pointer-events:none}
+
+/* turning */
+.turn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+/* touch first: the arrows are only for keyboards and screen readers, and appear when focused */
+.turn button{position:absolute;opacity:0;pointer-events:none}
+.turn button:focus-visible{position:static;opacity:1;pointer-events:auto}
+.turn:focus-within{min-height:52px}
+.pno{font-size:14px!important}
+.turn button{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 20px -10px rgba(76,75,109,.8)}
+.turn button:disabled{background:#cfcde0;cursor:default;box-shadow:none}
+.pno{min-width:170px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:15px;color:var(--soft)}
+.lamps{display:flex;gap:5px;justify-content:center;margin-top:6px}
+.lamps i{width:8px;height:8px;border-radius:50%;background:#e3e0ee;transition:background .5s,box-shadow .5s}
+.lamps i.lit{background:#fcc97a;box-shadow:0 0 8px 2px rgba(253,200,120,.7)}
+.lamps i.here{outline:2px solid var(--coral);outline-offset:1px}
+
+/* dialogs */
+dialog{border:0;padding:0;border-radius:28px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(40,30,60,.6)}
+dialog::backdrop{background:rgba(76,75,109,.45);backdrop-filter:blur(3px)}
+.peek{max-width:min(720px,calc(100vw - 32px))}
+.peek figure{margin:0}.peek img{display:block;width:100%;height:auto}
+.peek figcaption{padding:14px 20px 4px;font-size:16px}.peek figcaption a{color:var(--soft);font-size:14px}
+dialog form{padding:6px 16px 16px;text-align:right}
+.close{font:600 15px var(--sans);color:#fff;background:var(--ink);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;min-height:44px}
+.cal{width:min(380px,calc(100vw - 32px));padding-top:18px}
+.cal h2{font:600 24px var(--serif);font-variation-settings:"SOFT" 100}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 14px}
+.cal-grid .dow{font-size:12.5px;color:var(--soft);text-align:center;padding:4px 0}
+.cal-grid button,.cal-grid span.d{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:15px;border:0;background:transparent}
+.cal-grid span.d{color:#a9a7bd}
+.cal-grid button{background:var(--butter);font-weight:600;cursor:pointer}
+.cal-grid button:hover{background:#fcc97a}
+.cal-grid button.is-today{box-shadow:0 0 0 2px var(--coral-ink)}
+.cal-grid button[aria-current=true]{background:var(--ink);color:#fff}
+
+/* phones: rings stay left, bookmarks move to the top edge (the space above the page) */
+@media (max-width:640px){
+  body{font-size:17px}
+  .book{padding:46px 12px 0 30px}
+  .rings{left:4px;width:42px;top:64px}
+  .rings i{width:42px;height:22px}
+  .rings i::before{width:9px;height:9px;margin-top:-4.5px;right:4px}
+  .rings i::after{border-width:4px;right:6px}
+  .marks{position:absolute;right:14px;left:auto;top:0;flex-direction:row;gap:6px}
+  .marks button{writing-mode:horizontal-tb;transform:translateY(8px);border-radius:16px 16px 0 0;padding:8px 14px 16px}
+  .marks button:hover,.marks button[aria-current=true]{transform:translateY(0)}
+  .page{min-height:520px;padding:26px 18px 26px 30px;border-radius:6px 22px 22px 6px;background-image:linear-gradient(90deg,transparent 16px,rgba(240,112,106,.22) 16px 17.5px,transparent 17.5px)}
+  .pbox{position:relative;right:auto;top:auto;width:150px;margin:0;height:calc(var(--lh) * 6)}
+  .pcredit{text-align:left}
+  .photo{transform:rotate(-2deg)}
+  .page:has(.photo) h2,.page:has(.photo) .date{padding-right:0}
+  .hint{position:static;margin-top:14px!important}
+  .cover-t{font-size:24px;padding:12px 22px 14px;margin-right:30px!important}
+}
+@media (prefers-reduced-motion:reduce){.page,.page.gone{transition:opacity .2s!important;transform:none!important}.flap-cover,.photo,.marks button,.heart{transition:none;animation:none}}
+
+.cal-head{display:flex;align-items:center;gap:8px;margin:0 14px 10px}
+.cal-head h2{flex:1;margin:0;text-align:center}
+.cal-head button{width:44px;height:44px;border-radius:50%;border:1.5px solid #d9d7ea;background:#fff;cursor:pointer;font-size:18px}
+.cal-head button:disabled{opacity:.35;cursor:default}
+
+/* the name lives on a paper tag tied to the top ring */
+.tag{position:absolute;left:66px;top:6px;z-index:7;transform:rotate(-4deg);transform-origin:0 50%;pointer-events:none}
+.tag::before{content:"";position:absolute;left:-30px;top:24px;width:42px;height:2px;background:#c9a98f;border-radius:2px;transform:rotate(24deg);transform-origin:0 0}
+.tag span{position:relative;display:block;padding:9px 20px 10px 30px;font:600 21px/1 "Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 72;color:var(--ink);
+  background-color:#fbf1df;background-image:var(--grain);border-radius:10px 16px 16px 10px;
+  clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);border-radius:0 14px 14px 0;
+  box-shadow:inset 0 -2px 0 rgba(120,90,60,.12)}
+.tag span::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--page);box-shadow:inset 0 1px 2px rgba(56,50,90,.4)}
+.tag{filter:drop-shadow(0 6px 6px rgba(56,50,90,.22))}
+.m-cal{background:#fff}
+/* the heart: a coral line that draws itself, then fills */
+.heart svg{width:24px;height:24px}
+.heart svg path{fill:transparent;stroke:transparent;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:64;stroke-dashoffset:0;transition:fill .35s .45s,stroke .2s}
+.heart[aria-pressed=true] svg{fill:none}
+.heart[aria-pressed=true] svg path{stroke:var(--coral);fill:var(--coral)}
+.heart.draw svg path{animation:draw .55s ease-out}
+.heart:focus-visible svg path{stroke:#b3b0cc}
+.guesses li{cursor:pointer}
+@keyframes draw{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+.heart.pop{animation:none}
+@media (max-width:640px){
+  .book{padding:58px 12px 0 30px;margin-top:6px}
+  .tag{left:34px;top:4px}.tag span{font-size:18px;padding:8px 14px 9px 28px}
+  .rings{top:76px}
+  .marks{top:4px}
+  .marks button{padding:8px 11px 16px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.heart.draw svg path{animation:none}}
+
+/* page corners: a soft curl at the bottom corners turns the page */
+.corner{position:absolute;bottom:0;width:58px;height:58px;border:0;padding:0;background:transparent;cursor:pointer;z-index:6}
+.corner-next{right:64px;bottom:54px}
+.corner-prev{left:58px;bottom:54px}
+.corner-next::before{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:0 0 22px 0;
+  background:linear-gradient(135deg,transparent 48%,#ece4d6 50%,#f8f2e8 70%,#e9e0cf);box-shadow:-3px -3px 6px -3px rgba(56,50,90,.25);transition:width .3s,height .3s}
+.corner-next:hover::before{width:42px;height:42px}
+.corner-prev::before{content:"";position:absolute;left:0;bottom:0;width:0;height:0}
+/* marks */
+.ink{position:absolute;inset:0;pointer-events:none;z-index:3}
+.mark{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:auto;cursor:pointer;transform:rotate(var(--r))}
+.mark svg{width:100%;height:100%;overflow:visible}
+.mark path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
+.mark-heart path{stroke:var(--coral);fill:rgba(240,112,106,.85)}
+.mark-star path{stroke:#6d6a8f;fill:rgba(253,216,145,.9)}
+.mark-note{width:auto;height:auto;margin:-14px 0 0 -10px;min-width:60px}
+.mark-note svg{position:absolute;left:0;right:0;bottom:-12px;width:100%;height:20px}
+.mark-note path{stroke:var(--coral)}
+.mark-note span{display:block;max-width:15em;font:500 23px/1.1 "Caveat",cursive;color:#5a5876;white-space:pre-wrap}
+.mark.drawing path{animation:inkdraw .7s ease-out both}
+.mark-heart.drawing path,.mark-star.drawing path{animation:inkdraw .7s ease-out both,inkfill .4s .6s both}
+.mark-note.drawing span{animation:inkfade .6s both}
+@keyframes inkdraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes inkfill{from{fill-opacity:0}to{fill-opacity:1}}
+@keyframes inkfade{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.mark.rubbing{animation:rub .4s both}@keyframes rub{to{opacity:0;filter:blur(3px)}}
+/* the phantom: what the pencil could draw */
+.chooser{position:absolute;z-index:8;display:flex;gap:6px;transform:translate(-50%,-115%);padding:6px;border-radius:22px;background:rgba(255,253,248,.85);
+  box-shadow:0 8px 20px -12px rgba(56,50,90,.6);animation:inkfade .25s both}
+.ghost{min-width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:2px;padding:0 8px;border:0;border-radius:16px;background:transparent;cursor:pointer;
+  font:500 20px "Caveat",cursive;color:var(--soft)}
+.ghost svg{width:30px;height:30px}
+.ghost path{fill:none;stroke:#a9a6c4;stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round;stroke-linejoin:round}
+.ghost:hover path,.ghost:focus-visible path{stroke:var(--coral);stroke-dasharray:none}
+.ghost-note svg{width:22px}
+.note-in{position:absolute;z-index:9;transform:translate(-10px,-60%)}
+.note-in input{width:min(15em,60vw);padding:4px 8px;border:0;border-bottom:2px dashed var(--coral);background:rgba(255,253,248,.9);font:500 24px "Caveat",cursive;color:#5a5876;outline:none}
+.guesses li.phantom .heart svg path{stroke:#b3b0cc;stroke-dasharray:4 4}
+.guesses li.phantom .heart[aria-pressed=true] svg path{fill-opacity:.35}
+.page:not(.cover):not(.divider){cursor:crosshair}
+@media (max-width:640px){.pencil{right:20px;bottom:6px;width:96px;height:16px}.corner-next{right:12px;bottom:52px}.corner-prev{left:30px;bottom:52px}}
+@media (prefers-reduced-motion:reduce){.mark.drawing path,.mark.drawing span,.chooser{animation:none}}
+.cal-i{display:none}
+@media (max-width:640px){
+  .tag{left:30px;top:2px}.tag span{font-size:16px;padding:7px 12px 8px 26px}
+  .marks{left:auto;right:12px;gap:4px}
+  .marks button{padding:8px 10px 16px;font-size:13px;min-width:44px}
+  .cal-w{display:none}.cal-i{display:inline;font-size:17px;line-height:1}
+}
+@media (max-width:400px){.tag span{font-size:15px}.marks .m-days{display:none}}
+
+/* real objects only: no bookmarks, no calendar, no page labels (kept for screen readers) */
+.marks,.lamps{display:none!important}
+.pno{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.turn{margin-top:0;min-height:0}
+.sr-f{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr-f:focus-visible{position:static;width:auto;height:auto;clip:auto}
+/* pictures are taped onto the page; touch one and it peels off */
+.photo{overflow:visible;border-radius:6px;padding:6px 6px 8px;background:#fff;transform:rotate(3deg)}
+.photo img{border-radius:3px}
+.photo::before,.photo::after{content:"";position:absolute;width:46px;height:16px;border-radius:3px;background:rgba(253,216,145,.72);
+  box-shadow:0 1px 1px rgba(120,90,40,.12);mix-blend-mode:multiply}
+.photo::before{left:-14px;top:-4px;transform:rotate(-38deg)}
+.photo::after{right:-14px;bottom:-2px;transform:rotate(-34deg);background:rgba(240,112,106,.38)}
+.photo:hover,.photo:focus-visible{transform:rotate(1deg) translateY(-2px)}
+.photo.peeled{transform:rotate(-8deg) translate(-6px,-10px) scale(.96);opacity:.0;transition:transform .35s,opacity .3s .15s}
+/* the unstuck picture, held up over the page */
+dialog.peek{background:#fff;padding:12px 12px 14px;border-radius:8px;transform:rotate(-1.5deg);box-shadow:0 40px 80px -30px rgba(40,30,60,.7)}
+dialog.peek img{border-radius:4px}
+dialog.peek figcaption{padding:10px 6px 0;font:500 22px/1.2 "Caveat",cursive;color:#5a5876}
+dialog.peek figcaption a{font:13px var(--sans);color:var(--soft)}
+dialog.peek form{padding:0}
+dialog.peek::backdrop{background:rgba(76,75,109,.25);backdrop-filter:blur(2px)}
+@media (max-width:640px){.book{padding-top:54px}}
+
+/* two pencils rest under the page; touch one to pick it up */
+.pencils{position:absolute;right:70px;bottom:6px;display:flex;flex-direction:column;gap:2px;z-index:6}
+.pen{width:120px;height:26px;padding:3px 0;border:0;background:transparent;cursor:pointer;transition:transform .3s;filter:drop-shadow(0 3px 2px rgba(56,50,90,.28))}
+.pen svg{display:block;width:100%;height:20px;transform:scaleX(var(--wear,1));transform-origin:100% 50%;transition:transform .6s}
+.pen[aria-pressed=true]{transform:translateX(-10px)}
+.pen.lifted{opacity:.25}
+.pen.turned{transform:translateX(-10px) scale(1.25)}
+.pen.turned .tape{fill:#fffaf0;stroke:#f0706a;stroke-width:.6;stroke-dasharray:1.5 1.5}
+.hand{position:absolute;left:-2px;top:-10px;width:120px;height:20px;z-index:20;pointer-events:none;opacity:0;transform-origin:2px 10px;
+  transition:transform .35s cubic-bezier(.4,.1,.2,1),opacity .2s;filter:drop-shadow(0 6px 4px rgba(56,50,90,.3))}
+.hand.on{opacity:1}
+.hand svg{display:block;width:100%;height:100%}
+.tape-in{position:absolute;right:84px;bottom:40px;z-index:21}
+.tape-in input,.sign input{width:11em;padding:2px 8px;border:0;border-bottom:2px dashed var(--coral);background:#fffaf0;font:500 24px "Caveat",cursive;color:#4c4b6d;outline:none}
+/* ink */
+.mark-heart.pen-graphite .scr-line,.mark-heart.pen-graphite .scr-fill path{stroke:#6d6a8f!important}
+.mark-heart.pen-graphite .scr-fill path{opacity:.55}
+.mark{pointer-events:none}
+.who,.who-wait{position:absolute;white-space:nowrap;font:500 17px/1 "Caveat",cursive;color:#6d6a8f}
+.mark .who,.mark .who-wait{left:30px;top:26px}
+.pen-coral .who{color:#bf4a42}
+.who-wait svg{width:42px;height:10px;display:block}
+.who-wait path{fill:none;stroke:#a9a6c4;stroke-width:1.6;stroke-linecap:round}
+.uline{position:absolute;inset:0;pointer-events:none}
+.useg{position:absolute;height:10px}
+.useg svg{display:block;width:100%;height:10px;overflow:visible}
+.useg path{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.pen-graphite .useg path{stroke:#7d7a9c}.pen-coral .useg path{stroke:#f0706a}
+.uline.drawing .useg path{animation:inkdraw .6s ease-out both}
+.uline .who,.uline .who-wait{font-size:16px}
+/* the inside cover: names signed by hand */
+.page.inside{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(60px,12vw,120px)}
+.signed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font:500 30px/1.25 "Caveat",cursive;color:#5a5876}
+.signed li:nth-child(odd){transform:rotate(-1.5deg)}.signed li:nth-child(even){transform:rotate(1deg) translateX(14px)}
+.signed .mist{font-size:40px;color:var(--ink);margin-bottom:10px}
+.signed .blank{position:relative;width:min(16em,70%);height:40px;border-bottom:2px dotted #b9b6cf;transform:none}
+.signed .blank .sign{position:absolute;inset:0}
+.signed .blank .sign input{width:100%;height:100%;background:transparent;border:0;padding:0 4px}
+.signed .lying{position:absolute;right:-30px;bottom:-12px;width:110px;transform:rotate(-8deg);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(56,50,90,.28))}
+.signed .lying svg{display:block;width:100%}
+.signed .sign:focus-within + .lying{opacity:.3}
+@media (max-width:640px){.pencils{right:16px;bottom:4px}.pen{width:92px;height:22px}.pen svg{height:16px}.hand{width:96px;height:16px;top:-8px}.tape-in{right:24px;bottom:44px}}
+@media (prefers-reduced-motion:reduce){.hand,.pen{transition:none}.uline.drawing .useg path{animation:none}}
+.book{padding-bottom:64px}
+
+/* Mist writes neatly, on the rules: every line of her text sits on a ruled line (30 px apart).
+   --rule-y moves the rules to meet the handwriting's baseline. */
+:root{--lh:30px;--rule-y:-6px;--h2lh:40px;--hand:"Patrick Hand","Caveat",cursive}
+.book .page:not(.cover){padding-top:calc(var(--lh) * 2);padding-bottom:calc(var(--lh) * 2);font:21px/var(--lh) var(--hand);
+  background-image:linear-gradient(90deg,rgba(76,75,109,.10),transparent 26px),
+    linear-gradient(90deg,transparent 30px,rgba(240,112,106,.45) 30px 31.5px,transparent 31.5px 34px,rgba(240,112,106,.25) 34px 35px,transparent 35px),
+    repeating-linear-gradient(180deg,transparent 0 calc(var(--lh) - 1px),rgba(110,130,190,.22) calc(var(--lh) - 1px) var(--lh)),
+    var(--grain);
+  background-position:0 0,0 0,0 calc(var(--rule-y) + var(--lh)),0 0;background-repeat:no-repeat,no-repeat,repeat-y,repeat;background-size:100% 100%,100% 100%,100% var(--lh),180px 180px}
+.book .page:not(.cover) h2{margin:0;padding-top:calc(var(--lh) * 2 - var(--h2lh));font:400 34px/var(--h2lh) var(--hand);font-variation-settings:normal;letter-spacing:.01em}
+.book .page:not(.cover) p{margin:0 0 var(--lh);line-height:var(--lh)}
+.book .page:not(.cover) .date{margin:0;font:400 20px/var(--lh) var(--hand);letter-spacing:.02em}
+.book .page:not(.cover) .ideas-k{margin:0!important;font:400 19px/var(--lh) var(--hand);color:var(--soft)}
+.book .page:not(.cover) .sec-k{margin:0!important;line-height:24px;font:400 18px/24px var(--hand);vertical-align:top}
+.book .page:not(.cover) .small{font-size:18px}
+.book .guesses{margin:0 0 var(--lh);gap:0!important}
+.book .guesses li{line-height:var(--lh)}
+.book .guesses li>span,.book .guesses li>span.scr-guess{padding:7px 18px!important;margin:-7px 0!important;font-size:20px;line-height:var(--lh)}
+.book .guesses li + li{margin-top:var(--lh)}
+.book .flap{margin-top:0}
+.book .divider{justify-content:flex-start;padding-top:calc(var(--lh) * 5)}
+.book .divider h2{font-size:42px!important}
+.signed{font-family:var(--hand)!important;line-height:var(--lh)!important;font-size:26px!important;gap:0!important}
+.signed .mist{font-size:34px!important;line-height:calc(var(--lh) * 2)}
+.signed li{transform:none!important}
+.signed .blank{height:var(--lh)}
+.book .page.inside{justify-content:flex-start;padding-top:120px}
+/* phones: narrower rules (Nero, 17 Dec 2026: "rules look a little bit tall") */
+@media (max-width:640px){:root{--lh:25px;--h2lh:34px;--rule-y:-4px}.book .page:not(.cover){font-size:18px;padding-left:48px;padding-right:16px}.book .page:not(.cover) h2{font-size:27px}.book .page:not(.cover) .date{font-size:17px}.book .my-guesses li{font-size:17px}.book .page:not(.cover) .ideas-k{font-size:16px}.signed{font-size:22px!important}.signed .mist{font-size:28px!important}.book .divider h2{font-size:34px!important}}
+
+/* the gift tag: it drops from above onto the heart, swings on its string, then settles; "from" is printed, the line is yours */
+.gift{position:absolute;z-index:40;width:220px;transform-origin:8px 0;animation:tagdrop .9s cubic-bezier(.3,.6,.4,1) both;pointer-events:auto}
+@keyframes tagdrop{0%{transform:translateY(-110vh) rotate(-14deg)}55%{transform:translateY(6px) rotate(7deg)}72%{transform:translateY(-2px) rotate(-4deg)}86%{transform:translateY(0) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+.gift .string{position:absolute;left:-6px;top:-22px;width:40px;height:30px;overflow:visible}
+.gift.left .string{left:auto;right:-6px;transform:scaleX(-1)}
+.gift .string path{fill:none;stroke:#c9a27e;stroke-width:1.4;stroke-linecap:round}
+.gift .tag-card{position:relative;display:flex;align-items:baseline;gap:8px;padding:10px 16px 12px 30px;background:#efdcb8;
+  clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);filter:drop-shadow(0 4px 4px rgba(56,50,90,.25));
+  background-image:radial-gradient(circle at 14px 50%,transparent 4px,rgba(201,162,126,.9) 4px 5.4px,transparent 5.5px)}
+.gift .from{font:600 11px/1 Geist,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7d6a4f}
+.gift input,.gift .wrote{flex:1;min-width:0;padding:0 4px;border:0;border-bottom:2px dotted #9c8768;background:transparent;font:500 24px/1.2 "Caveat",cursive;color:#4c4b6d;outline:none}
+.gift.fly{animation:tagfly .7s ease-in both}
+.gift.lift{animation:taglift .4s ease-in both}
+@keyframes taglift{to{transform:translateY(-60px) rotate(8deg);opacity:0}}
+@keyframes tagfly{to{transform:translate(-40vw,-30vh) rotate(-24deg) scale(.5);opacity:0}}
+/* names on the inside cover: each in its writer's own hand, on the rules */
+.signed li.theirs{font-family:"Caveat",cursive!important;font-size:28px!important;align-self:flex-start}
+.signed li.just{clip-path:inset(-6px 100% -6px 0)}
+.signed li.just.write{animation:writeon var(--dur,1.4s) linear forwards}
+@keyframes writeon{to{clip-path:inset(-6px 0 -6px 0)}}
+.book.held{cursor:progress}
+@media (prefers-reduced-motion:reduce){.gift,.gift.fly,.gift.lift{animation:none}.signed li.just{clip-path:none}}
+
+.hand{z-index:45}
+
+/* polaroids glued on the page: white frame, deeper at the bottom; a glossy glue spot at the top is what holds it */
+.polaroid{position:absolute;z-index:6;margin:0;padding:0;border:0;background:none;cursor:zoom-in;transform:translate(-50%,-12px) rotate(var(--r,0deg));transform-origin:50% 12px;
+  filter:drop-shadow(0 6px 6px rgba(56,50,90,.22)) drop-shadow(0 1px 1px rgba(56,50,90,.2))}
+.polaroid .shot{display:block;padding:6% 6% 0;background:#fdfcf8;border-radius:2px}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e9e7ef;filter:saturate(.92) contrast(.97)}
+.polaroid .cap{display:block;min-height:1.6em;padding:4% 6% 7%;background:#fdfcf8;border-radius:0 0 2px 2px;font:400 15px/1.3 var(--hand);color:#4c4b6d;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.polaroid .glue{position:absolute;left:50%;top:4px;width:18px;height:14px;margin-left:-9px;border-radius:50% 46% 52% 48%;
+  background:radial-gradient(60% 50% at 35% 30%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),rgba(236,232,214,.55);box-shadow:inset 0 -1px 2px rgba(120,110,80,.25)}
+.polaroid:focus-visible{outline:3px solid var(--coral-ink,#bf4a42);outline-offset:4px}
+.book{transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-origin:0 0}
+body.closer{overflow:hidden;touch-action:none}
+body.closer .book{cursor:grab}
+body.closer .polaroid{cursor:zoom-out}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
+body.panning .book{transition:none}
+
+/* Mist's guesses: plain neat lines, a small dash in front */
+.book .my-guesses{list-style:none;margin:0 0 var(--lh);padding:0}
+.book .my-guesses li{position:relative;padding-left:22px;line-height:var(--lh);font-size:20px}
+.book .my-guesses li::before{content:"";position:absolute;left:4px;top:calc(var(--lh) / 2);width:10px;height:1.6px;border-radius:2px;background:#8b88ad}
+/* the ink pen: stars with an ink outline and a butter fill; its underlines and words in ink */
+.mark-star.pen-ink .scr-line{stroke:#3f3d66!important}
+.pen-ink .useg path{stroke:#3f3d66}
+
+/* words written with the pen, anywhere */
+.mark-words{position:absolute;z-index:7;transform:translate(-4px,-22px) rotate(var(--r,0deg));white-space:nowrap;pointer-events:none;display:flex;align-items:baseline;gap:8px}
+.mark-words .words{font:500 23px/1.1 "Caveat",cursive;color:#3f3d66}
+.mark-words .who-wait{display:inline-block;height:12px}
+.mark-words.drawing .words{animation:wordsin .6s ease-out both}
+@keyframes wordsin{from{clip-path:inset(-6px 100% -6px 0)}to{clip-path:inset(-6px 0 -6px 0)}}
+.mark-words.writing{pointer-events:auto}
+.mark-words.writing input{width:min(16em,60vw);border:0;background:transparent;outline:none;padding:0;font:500 23px/1.1 "Caveat",cursive;color:#3f3d66;caret-color:#3f3d66}
+.pen.dry{animation:pendry .5s ease-in-out}
+@keyframes pendry{20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.mark-words.drawing .words,.pen.dry{animation:none}}
+.mark-words .who,.mark-words .who-wait{position:static!important;transform:none!important;margin:0}
+.mark-words .who-wait svg{width:100%;height:12px}
+@media (max-width:640px){.book .my-guesses li{font-size:17px}.book .my-guesses li::before{top:calc(var(--lh) / 2)}}
+
+/* the yellow pencil: stars, and soft shading over a phrase */
+.uline.shade .useg{border-radius:4px 7px 5px 6px;background:repeating-linear-gradient(-62deg,rgba(246,196,83,.55) 0 2.5px,rgba(253,216,145,.38) 2.5px 5px);mix-blend-mode:multiply}
+.uline.shade.drawing .useg{animation:shadein .6s ease-out both}
+@keyframes shadein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.mark-star.pen-yellow .scr-line{stroke:#d9a234!important}
+@media (prefers-reduced-motion:reduce){.uline.shade.drawing .useg{animation:none}}
+/* three tools in the tray under the page */
+.book{padding-bottom:96px}
+.corner-next{bottom:86px}.corner-prev{bottom:86px}
+@media (max-width:640px){.book{padding-bottom:92px}.corner-next,.corner-prev{bottom:84px}}
+
+/* which tool is in hand (Nero, 17 Dec 2026: "it's not apparent you are about to do so"): the chosen tool shows its
+   mark beside it, and on a computer the pointer over the page becomes that tool */
+.pen{position:relative}
+.pen .what{position:absolute;left:-24px;top:50%;transform:translateY(-50%) scale(.6);opacity:0;font:600 17px/1 var(--hand);transition:opacity .2s,transform .2s;pointer-events:none}
+.pen-coral .what{color:#f0706a}.pen-yellow .what{color:#d9a234}.pen-ink .what{color:#3f3d66;font-size:15px}
+.pen[aria-pressed=true] .what{opacity:1;transform:translateY(-50%) scale(1)}
+.pen[aria-pressed=true]{transform:translateX(-16px) rotate(-4deg)}
+.pen[aria-pressed=false]{opacity:.8}
+@media (hover:hover) and (pointer:fine){
+  .book[data-pen=coral] .page:not(.cover){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate%28-45 14 14%29'%3E%3Crect x='9' y='11' width='16' height='6' rx='2' fill='%23f7a29d' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M9 11 L2 14 L9 17 Z' fill='%23f4ecd9' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M2 14 L4.5 13 L4.5 15 Z' fill='%23f0706a'/%3E%3C/g%3E%3C/svg%3E") 4 24,crosshair}
+  .book[data-pen=yellow] .page:not(.cover){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate%28-45 14 14%29'%3E%3Crect x='9' y='11' width='16' height='6' rx='2' fill='%23fdd891' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M9 11 L2 14 L9 17 Z' fill='%23f4ecd9' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M2 14 L4.5 13 L4.5 15 Z' fill='%23d9a234'/%3E%3C/g%3E%3C/svg%3E") 4 24,crosshair}
+  .book[data-pen=ink] .page:not(.cover){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg transform='rotate%28-45 14 14%29'%3E%3Crect x='9' y='11' width='16' height='6' rx='2' fill='%235b5a86' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M9 11 L2 14 L9 17 Z' fill='%23f4ecd9' stroke='%234c4b6d' stroke-width='1'/%3E%3Cpath d='M2 14 L4.5 13 L4.5 15 Z' fill='%233f3d66'/%3E%3C/g%3E%3C/svg%3E") 4 24,text}
+}
+.mark.fading,.uline.fading{opacity:0;transition:opacity .5s}
+
+/* formatting Mist writes with the writing app (Nero, 17 Dec 2026: "format things properly"): still her handwriting */
+.page strong{font-weight:700}
+.page em{font-style:italic}
+.page u{text-decoration:underline 1.5px var(--coral);text-underline-offset:4px}
+.page s{text-decoration:line-through 1.6px;text-decoration-color:rgba(76,75,109,.8)}
+.page mark{color:inherit;background:linear-gradient(100deg,transparent .2em,rgba(253,216,145,.85) .35em,rgba(253,216,145,.7) calc(100% - .35em),transparent calc(100% - .2em));padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.book .page:not(.cover) p.hd{font-size:27px;color:var(--coral-ink)}
+.page p.list span{display:block;padding-left:1.1em;position:relative}
+.page p.list span::before{content:"";position:absolute;left:.25em;top:calc(var(--lh,30px) / 2 - 3px);width:6px;height:6px;border-radius:50%;background:var(--coral)}
+
+/* Mist's note under the tools: a paper slip beside the pencils; the tool in hand gets its line inked darker */
+.pen-note{position:absolute;right:210px;bottom:4px;z-index:5;width:min(330px,calc(100% - 300px));padding:7px 14px 8px;background:#fffdf6;border-radius:3px 10px 4px 12px;
+  transform:rotate(-1.2deg);box-shadow:0 6px 12px -8px rgba(56,50,90,.45),0 1px 2px rgba(56,50,90,.12);font:400 15px/1.25 var(--hand);color:var(--soft)}
+.pen-note p{margin:0 0 2px;opacity:.62;transition:opacity .25s,color .25s}
+.pen-note p:last-child{margin:0;font-size:14px}
+.book[data-pen=ink] .pen-note .for-ink,.book[data-pen=coral] .pen-note .for-coral,.book[data-pen=yellow] .pen-note .for-yellow{opacity:1;color:var(--ink)}
+.book[data-pen=coral] .pen-note .for-coral{color:var(--coral-ink)}
+.pencils[hidden]~.pen-note{display:none}
+@media (max-width:640px){.pen-note{right:118px;left:22px;width:auto;font-size:13.5px;line-height:1.2;padding:6px 10px 7px}.pen-note p:last-child{font-size:12.5px}}
+/* room for Mist's note under the page */
+.book{padding-bottom:172px}.corner-next,.corner-prev{bottom:162px}.rings{bottom:180px}
+@media (max-width:640px){.book{padding-bottom:196px}.corner-next,.corner-prev{bottom:188px}.rings{bottom:204px}.pen-note{right:132px}}
+
+/* PC fixes (Nero, 17 Dec 2026 evening): turning pages pass UNDER Mist's note and the pencils, never over them;
+   each tool's mark sits right at its pencil's tip, however worn the pencil is */
+.pen-note{z-index:30}.pencils{z-index:31}
+.pen .what{left:calc(120px * (1 - var(--wear,1)) - 20px)}
+@media (max-width:640px){.pen .what{left:calc(92px * (1 - var(--wear,1)) - 18px)}}
+.pen[aria-pressed=true]{transform:translateX(-10px) rotate(-4deg)}
+.pen-note .tired{display:none;margin-top:4px;color:var(--coral-ink);opacity:1}
+.pen-note.is-tired .tired{display:block}
+
+/* glued flat (Nero, 17 Dec 2026: "if you glue something very well, it sticks to the page"; no glue drips, she is exact):
+   no shadow, no glue spot; a polaroid keeps only a hairline edge. Stickers have no frame. Drawings sit on the paper. */
+.polaroid{filter:none;transform:translate(-50%,0) rotate(var(--r,0deg));transform-origin:50% 50%}
+.polaroid .shot,.polaroid .cap{box-shadow:none}
+.polaroid:not(.sticker){outline:1px solid rgba(76,75,109,.12);outline-offset:0}
+.polaroid .glue{display:none}
+.polaroid.sticker{cursor:default;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.polaroid.sticker img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:none;filter:none}
+/* photos are stickers too (Nero, 20 Dec 2026): a white sticker edge cut to a shape, no polaroid frame, no caption */
+.polaroid.snap{outline:0}
+.polaroid.snap .shot{padding:4%;background:#fff;border-radius:10px}
+.polaroid.snap img{border-radius:7px;filter:none}
+.polaroid.shape-circle .shot,.polaroid.shape-circle img{border-radius:50%}
+.polaroid.shape-heart .shot,.polaroid.shape-star .shot{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 2 52 2 30 2 14 14 3 28 3c10 0 18 5 22 13C54 8 62 3 72 3c14 0 26 11 26 27 0 22-18 40-48 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 2 52 2 30 2 14 14 3 28 3c10 0 18 5 22 13C54 8 62 3 72 3c14 0 26 11 26 27 0 22-18 40-48 62z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.polaroid.shape-star .shot{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 32 35 3-27 22 9 35-30-19-30 19 9-35L2 37l35-3z' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 32 35 3-27 22 9 35-30-19-30 19 9-35L2 37l35-3z' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.polaroid.shape-heart img,.polaroid.shape-star img{border-radius:0;-webkit-mask:inherit;mask:inherit;transform:scale(.9)}
+.wrapf{pointer-events:none}
+.drawn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+.drawn path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* a free line after each title (Nero, 17 Dec 2026, on trial) */
+.book .page:not(.cover) h2{margin-bottom:var(--lh)}
+/* what the tool in hand will do (Nero: "it feels like you don't have any way to tell what you're doing"): the other
+   tools rest further back, and on a computer a faint mark of the tool follows the pointer over the page */
+.pen[aria-pressed=false]{opacity:.55}
+.ghost{position:absolute;z-index:44;pointer-events:none;font:400 30px/1 var(--hand);opacity:0;transform:translate(-50%,-60%);transition:opacity .15s}
+.ghost.on{opacity:.35}
+.book[data-pen=coral] .ghost{color:#f0706a}.book[data-pen=yellow] .ghost{color:#d9a234}.book[data-pen=ink] .ghost{color:#3f3d66;font-size:22px}
+
+/* Mist's thoughts: a tiny cloud of her handwriting */
+.thought{position:absolute;z-index:60;margin:0;padding:8px 14px 9px;border-radius:18px 18px 18px 6px;background:#fffdf6;color:var(--ink);
+  font:400 17px/1.25 var(--hand);box-shadow:0 8px 18px -10px rgba(56,50,90,.55),0 0 0 1px rgba(171,171,207,.45);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.thought.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.thought{transition:none}}
+/* the ♥ ★ Aa beside the pencils are gone (Nero, 17 Dec 2026: "that must go"): the lifted pencil, the pointer and Mist's thoughts say it */
+.pen .what{display:none}
+.pen-note.is-tired .tired{display:none!important}
+
+/* the wheel (Nero, 17 Dec 2026): three round tokens fan out around the tap */
+.wheel{position:absolute;z-index:58;width:0;height:0}
+.wheel[hidden]{display:none}
+.wheel button{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  font:400 26px/1 var(--hand);background:#fffdf6;box-shadow:0 8px 16px -8px rgba(56,50,90,.6),0 0 0 1.5px rgba(171,171,207,.55);transition:transform .22s cubic-bezier(.3,1.4,.5,1),opacity .2s;opacity:0}
+.wheel .w-coral{color:#f0706a}.wheel .w-yellow{color:#d9a234}.wheel .w-ink{color:#3f3d66;font-size:21px}
+.wheel.on button{opacity:1}
+.wheel.on .w-coral{transform:translate(-58px,-34px)}.wheel.on .w-yellow{transform:translate(0,-66px)}.wheel.on .w-ink{transform:translate(58px,-34px)}
+.wheel button:hover,.wheel button:focus-visible{box-shadow:0 8px 16px -8px rgba(56,50,90,.6),0 0 0 3px currentColor}
+@media (prefers-reduced-motion:reduce){.wheel button{transition:none}}
+/* the pencils no longer shrink as a whole: their tips do */
+.pen svg{transform:none!important}
+/* the name after written words sits after them on the same line, never over them */
+.mark-words .who,.mark-words .who-wait{position:static;left:auto;top:auto;margin-left:2px}
+/* Mist's note under the tools is gone (Nero, 17 Dec 2026: "the note must go"); the wheel and her thoughts explain */
+.pen-note{display:none!important}
+.book{padding-bottom:64px}.corner-next,.corner-prev{bottom:56px}.rings{bottom:104px}
+@media (max-width:640px){.book{padding-bottom:92px}.corner-next,.corner-prev{bottom:84px}.rings{bottom:104px}}
+.page .ai-note{position:absolute;right:clamp(22px,4vw,46px);bottom:8px;margin:0;font:12px/1.3 Geist,system-ui,sans-serif;color:#6d6a8f;letter-spacing:.02em;pointer-events:none}
+/* no animations (Nero, 20 Dec 2026: "remove animations, if that is the problem"): everything still happens, at once */
+.book.still .page,.book.still .page.gone{transition:none!important;transform:none!important}
+*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}
+/* turn buttons drawn at the foot of every page (20 Dec 2026); the old corner curls step aside */
+.corner{display:none!important}
+.page .turn{position:absolute;bottom:calc(var(--lh) * .35);z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px 10px;border:0;background:none;cursor:pointer;color:#4c4b6d;font:400 20px/1 var(--hand)}
+.page .turn svg{width:46px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.page .turn span{border-bottom:2px dashed rgba(240,112,106,.55);padding-bottom:1px}
+.page .turn-back{left:clamp(30px,5vw,54px)}.page .turn-on{right:clamp(14px,3vw,36px)}
+.page .turn:hover{color:#bf4a42}.page .turn:focus-visible{outline:2px dashed #bf4a42;outline-offset:2px;border-radius:12px}
+.page.cover .turn{color:#fffdf8}
+.page .ai-note{right:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--lh) * .35 + 44px)}
