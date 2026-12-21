@@ -830,24 +830,28 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-write:hover,.gm-write:focus-visible{background:var(--red,#d7182a);color:#fff}
 .gm-write:focus-visible{outline:3px solid var(--red,#d7182a);outline-offset:2px}
 
-/* ---------- Phone polish (21 Dec 2026, thread "Polish the site for phones") ----------
-   Card gauges: labels at the 12 px floor; the row takes the card's full width under the postage stamp, so
-   "Divertimento" (Italian) no longer runs into Libertà, and the article count moves up beside the stamp. */
+/* ---------- Phone polish (21 Dec 2026, thread "Polish the site for phones"; reworked 22 Dec after Nero's "After is
+   literally broken") ----------
+   The postcard keeps its shape: words and gauges on the left, stamp and postmark on the right, nothing floating.
+   - gauge labels at the 12 px floor, the three gauges spaced by their own width (no overlap in Italian)
+   - the stamp sits just under the picture instead of half over it, so its "PRICE" label is never hidden
+   - when a card is too narrow for all three gauges beside the stamp (Italian on phones), the gauges' price tag
+     steps aside: the stamp right next to it already shows the same price */
 .cp-three.mini .cp-k{font-size:12px;letter-spacing:.04em}
-.cp-three.mini{align-items:start}
-.cp-three.mini{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:6px}
+.cp-three.mini .cp-k:lang(it){letter-spacing:0} /* "Divertimento" is long: no extra tracking */
+.cp-three.mini{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:start;column-gap:6px}
 .cp-three.mini .cp-obj{width:auto}
-.gm-card.pc .gm-body{grid-auto-flow:row dense}
-.gm-card.pc .gm-body > .cp-three.mini{grid-column:1 / -1}
-/* the stamp's "PRICE" label sat under the picture's caption band: the stamp now sits on top; its words at 12 px */
-.gm-card.pc .gm-body > .pc-marks{z-index:2}
+.gm-card.pc .gm-body{container:gm-pc / inline-size}
+.gm-card.pc .gm-body > .pc-marks{margin-top:4px}
+/* the round postmark cancels the stamp's lower-left corner, like a real one, instead of sitting on its words */
+.gm-card.pc .pc-marks:not(.big) .pc-post{left:-32px;bottom:6px}
+.gm-card.pc .gm-body:has(> .pc-marks .pc-post) > .gm-inside{padding-right:26px} /* its words wrap before the postmark */
 .pc-k{font-size:12px;letter-spacing:.08em}
-.pc-stamp-in small{font-size:12px}
-/* a slightly wider, taller stamp area, so "personaggio" fits on one line and the round postmark sits under
-   the stamp's words instead of on them */
-.gm-card.pc .pc-marks:not(.big){width:110px;height:158px}
-.gm-card.pc .pc-marks:not(.big) .pc-stamp{width:96px}
-.pc-stamp-in small{overflow-wrap:normal;hyphens:auto}
+.pc-stamp-in small{font-size:12px;overflow-wrap:normal;hyphens:auto}
+@container gm-pc (max-width:380px){
+  .gm-card.pc:not(.gm-show *) > .gm-body:has(> .pc-marks .pc-stamp) .cp-three.mini .cp-price:lang(it){display:none}
+  .gm-card.pc:not(.gm-show *) > .gm-body:has(> .pc-marks .pc-stamp) .cp-three.mini:lang(it){grid-template-columns:repeat(2,auto);justify-content:start;column-gap:18px}
+}
 /* Artache's own games as postcards (rooms' "Next in" rows): the card is highlighted (light text for a dark card) but
    its postcard body is cream, so "In the works" and the other small words were cream on cream. Dark text again. */
 .gm-card.hl.pc .gm-body{color:var(--ink)}
