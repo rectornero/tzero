@@ -128,3 +128,11 @@ Grazie! Nero legge ogni lettera.
 Walpurgisnacht: Rising
 ## spoilers.note
 Parla di tutto il film, dalla prima scena all'ultima, finale compreso. Se non l'hai ancora visto, ci piacerebbe che lo vedessi prima, e poi tornassi qui.
+## b30.block.altBefore
+Homura come ragazza magica, in un abito bianco e grigio con calze scure.
+## b30.block.altAfter
+Homura come studentessa, in uniforme scolastica color crema e gonna a quadri.
+## b31.block.altBefore
+Madoka come ragazza magica, in un abito rosa con balze, una gamba sollevata.
+## b31.block.altAfter
+Madoka come studentessa, in uniforme scolastica color crema e gonna a quadri.

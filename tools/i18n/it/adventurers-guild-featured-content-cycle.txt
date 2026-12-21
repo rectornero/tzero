@@ -54,3 +54,33 @@ Questi ruoli ruoteranno in base all’interesse espresso dalla community e alla 
 I nuovi giochi verranno scelti con sondaggi alla community, tra quelli che lo staff è disponibile a seguire.
 ## b20
 Per qualsiasi domanda, sentitevi liberi di commentare qui sotto l’articolo!
+## b14.g0.alt
+Key art di Wuthering Waves: una figura solitaria su una scogliera sopra un paesaggio di rovine avvolto nella nebbia.
+## b14.g1.alt
+Key art di Genshin Impact: i protagonisti saltano insieme nel cielo.
+## b14.g2.alt
+Key art di Tower of Fantasy: due ragazze fluttuano faccia a faccia nell'acqua azzurra.
+## b14.g3.alt
+Key art di Honkai: Star Rail: il Pioniere dai capelli grigi con giacca nera e gialla, in una città innevata.
+## b14.g4.alt
+Key art di Alice Fiction: tre personaggi con armi enormi in una strada al neon.
+## b14.g5.alt
+Key art di Epic Seven: il logo circondato dagli eroi in un luminoso cielo fantasy.
+## b14.g6.alt
+Key art di Aether Gazer: una squadra di combattenti attorno a un'esplosione di luce rosa, con la frase "Join forces and protect the future".
+## b14.g7.alt
+Key art di Zenless Zone Zero: i fratelli Proxy Wise e Belle seduti sul marciapiede con dei Bangboo e un'anguria.
+## b14.g8.alt
+Key art di Arknights: Amiya, una ragazza con lunghe orecchie da coniglio, in una città buia e in rovina.
+## b14.g9.alt
+Key art di Cardfight!! Vanguard Dear Days: sette personaggi con delle carte in mano su uno sfondo stellato.
+## b14.g10.alt
+Key art di Yu-Gi-Oh! Master Duel: un drago meccanico dorato sopra il logo.
+## b14.g11.alt
+Logo di Pokémon Trading Card Game Pocket.
+## b14.g12.alt
+Copertina di BanG Dream! Girls Band Party!: un gruppo di ragazze in abiti invernali in posa insieme sotto alberi spogli.
+## b14.g13.alt
+Key art di Project Sekai: Colorful Stage feat. Hatsune Miku: Miku e i cantanti del gioco saltano su un palco luminoso.
+## b14.g14.alt
+Illustrazione di Ensemble Stars!!: quattro idol ragazzi esultano su un palco pieno di coriandoli.
