@@ -1146,7 +1146,9 @@
       "labelBefore": "Magical girl",
       "labelAfter": "Schoolgirl",
       "caption": "Homura, magical girl and schoolgirl. Character art: ©Magica Quartet/Aniplex, Madoka Project.",
-      "start": 50
+      "start": 50,
+      "altBefore": "Homura as a magical girl, in a white and grey outfit with dark tights.",
+      "altAfter": "Homura as a schoolgirl, in a cream school uniform and plaid skirt."
      }
     }
    },
@@ -1162,7 +1164,9 @@
       "labelBefore": "Magical girl",
       "labelAfter": "Schoolgirl",
       "caption": "Madoka, magical girl and schoolgirl. Character art: ©Magica Quartet/Aniplex, Madoka Project.",
-      "start": 50
+      "start": 50,
+      "altBefore": "Madoka as a magical girl, in a pink frilled dress, one leg raised.",
+      "altAfter": "Madoka as a schoolgirl, in a cream school uniform and plaid skirt."
      }
     }
    },

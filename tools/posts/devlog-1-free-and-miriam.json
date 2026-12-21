@@ -19,11 +19,13 @@
    "image": {
     "url": "/assets/img/posts/devlog-1-free-and-miriam/sea-fence.jpg",
     "width": 960,
-    "height": 540
+    "height": 540,
+    "altText": "A sea view from a rusty railing at sunset, with the line \"This is the first time I don't lean on the fence by myself.\""
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "A sea view from a rusty railing at sunset, with the line \"This is the first time I don't lean on the fence by myself.\""
  },
  "seoData": {
   "tags": [

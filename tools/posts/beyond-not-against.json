@@ -18,11 +18,13 @@
    "image": {
     "url": "/assets/img/posts/next-gen/beyond-not-against.webp",
     "width": 1672,
-    "height": 941
+    "height": 941,
+    "altText": "A handwritten letter on a windowsill at sunset, beside an open glowing capsule toy, the sea outside."
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "A handwritten letter on a windowsill at sunset, beside an open glowing capsule toy, the sea outside."
  },
  "seoData": {
   "tags": [

@@ -102,3 +102,11 @@ Ignora tutto il resto. Sii felice. Cerca le persone senza restare intrappolato i
 Il vostro compagno amante dei rhythm game,
 ## b66
 <1>Nero</1>
+## b15.alt
+Schermata evento di BanG Dream!: 15.491 punti evento, posizione #3552, la prossima storia si sblocca a 6.509 punti.
+## b27.alt
+Classifica di un evento di BanG Dream!: i primi tre giocatori, con il logo di Girls Band Party e i personaggi a destra.
+## b32.alt
+Gacha di Project Sekai "Fluffy Dreamland": probabilità aumentate per personaggi a tempo limitato, con Emu Otori in evidenza.
+## b36.alt
+Copertina del brano "EXIST" dei RAISE A SUILEN: scritta bianca a pennello su vernice marmorizzata verde acqua.

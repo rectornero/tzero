@@ -188,3 +188,19 @@ Conclusione
 Il problema centrale del gacha non è mai stata la casualità in sé, ma <1>come il rischio è stato stratificato e accumulato</1> nel tempo.
 ## b40
 Endfield rappresenta un tentativo, ancora imperfetto ma deliberato, di sciogliere quell’accumulo.
+## b8.alt
+Banner di reclutamento di Arknights: Endfield per Laevatain, un'operatrice dai capelli rossi, con il contatore della pity a schermo.
+## b10.alt
+Tabella Headhunting Details: l'operatore in evidenza esce dopo tre banner.
+## b15.alt
+Banner di Genshin Impact "Ballad in Goblets" per Venti, il Bardo del vento.
+## b19.alt
+Banner armi di Genshin Impact "Epitome Invocation" con Wolf's Gravestone e Staff of Homa.
+## b23.alt
+Schermata degli Eidolon di Honkai: Star Rail per The Herta, sei ritratti attorno a un centro luminoso, con l'Eidolon 2 "Wind Through Keyhole" selezionato.
+## b27.alt
+Banner armi di Wuthering Waves "Absolute Pulsation": l'arma a 5 stelle scelta è garantita entro 80 tentativi.
+## b31.alt
+Poster delle riproposte della Ricerca di segnali di Zenless Zone Zero: Alice, Soldier 0 Anby e Astra Yao, con il primo S-Rank garantito e il 20% di sconto sulla prima decina.
+## b35.alt
+Centro acquisizioni di Arknights: Endfield: armi su una rastrelliera acquistabili con punti invece che con le estrazioni.

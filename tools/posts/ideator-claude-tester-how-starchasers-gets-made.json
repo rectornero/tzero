@@ -19,11 +19,13 @@
    "image": {
     "url": "/assets/img/starchasers/title-key-art.webp",
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "altText": "A small airship sailing through a purple night sky past a trail of stars and planets."
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "A small airship sailing through a purple night sky past a trail of stars and planets."
  },
  "seoData": {
   "tags": [

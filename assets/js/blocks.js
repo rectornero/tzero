@@ -122,10 +122,10 @@ window.TZBLOCKS = (() => {
     return box;
   }
 
-  /* Before / after: { before, after, labelBefore, labelAfter, start } */
+  /* Before / after: { before, after, labelBefore, labelAfter, altBefore?, altAfter?, start } (alt falls back to the label) */
   function compare(d) {
     const box = el('figure', 'tzb tzb-compare'), wrap = el('div', 'cmp-wrap');
-    const a = img(d.after, d.labelAfter, 'cmp-after'), top = el('div', 'cmp-top'), b = img(d.before, d.labelBefore, 'cmp-before');
+    const a = img(d.after, d.altAfter || d.labelAfter, 'cmp-after'), top = el('div', 'cmp-top'), b = img(d.before, d.altBefore || d.labelBefore, 'cmp-before');
     top.append(b);
     const handle = el('div', 'cmp-handle'), range = el('input', 'cmp-range');
     range.type = 'range'; range.min = 0; range.max = 100; range.step = .1;
