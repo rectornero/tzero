@@ -1,0 +1,34 @@
+## 1
+The studio behind Artache
+## 2
+You'll see how things are made, decision by decision, here on Artache: the ugly first versions and why they changed.
+## 3
+Our horizon <1>Artache: the moment when an adventure starts</1>
+## 4
+<1>Capcom</1><2>Cacciare insieme: mostri grandi, armi più grandi, amici a portata di chiamata.</2>
+## 5
+<1/><2>DATE</2><3>Dating sim</3>
+## 6
+<1>Artache Suite · coming</1><2>Artache Intent</2><3>A script editor for Ren’Py and RPG Maker MV writers: Draft, Play and Code versions of every script, linked sheets, Claude with your own key. We write in it every day.</3>
+## 7
+Also from the studio: Novaula, a class platform in daily use, and a book on the studio’s way of working, in progress. Games for players and tools for people making games with AI: a free course on that is planned, here on Artache.
+## 8
+Lead · storyteller
+## 9
+Mist <1>she/her</1>
+## 10
+Leads the studio: brings the ideas, the stories and the final say. Writes the tales and the lore our games grow from.
+## 11
+Helps run Artache and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.
+## 12
+Artache Creative Studio | Artache
+## 13
+<1>“Say what inspires us in each company, and take the next step together with everyone.”</1><2>The studio’s mission, December #.</2>
+## 14
+<1>Episodic visual novel · Ren'Py</1><2>Liminal Outliers</2><3>Miriam, #, lives in a white nine-storey block of flats in a seaside town, and things there feel surreal, uncanny, slightly off. This is where our writing hours go right now.</3><4>Follow the devlog →</4>
+## 15
+<1>Noir visual novel · since #</1><2>LimOut: Lost Memories</2><3>Our first visual novel, written in #, where the thrillers started. It’s being looked after again.</3>
+## 16
+<1>L'album di Ache</1><2/><3>Conosci lo studio</3> <4>·</4> <5>Starchasers</5> <6>·</6> <7>Atlante</7> <8>·</8> <9>Dove vive Ache</9> <10>·</10> <11>Giochi</11><12/><13>Artache Creative Studio, #</13>
+## 17
+Artache is the small creative studio behind Artache: visual novels, card games and small #D worlds, made with AI, for people. Now in the works: Liminal Outliers.

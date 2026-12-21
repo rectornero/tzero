@@ -1,0 +1,98 @@
+## 1
+Enter
+## 2
+The Night Pier at Halcyon Springs at dusk, lanterns along a wooden pier and a lighthouse across the water
+## 3
+Aria, Charlotte, Clem, Delia and Mara in their own outfits
+## 4
+An Artache Jam Jar · in development
+## 5
+<1>Contrary Quest</1><2>Our Place</2>
+## 6
+Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out.
+## 7
+Windows
+## 8
+The ship <1>Contrary</1> is tied up at <2>Halcyon Springs</2>, a seaside resort with hot springs, and shore leave is the crew's holiday. Spend the days as friends and the evenings on dates: pick the place, say the right thing, earn the hearts. They ask about you, remember your answers and plan dates of their own. What happens after the door closes stays off screen; the morning tells you it went well.
+## 9
+Who you can date
+## 10
+Everyone here is an adult, at their canon age.
+## 11
+Aria
+## 12
+Charlotte
+## 13
+Clem
+## 14
+Delia
+## 15
+Mara
+## 16
+How an evening goes
+## 17
+<1>Morning.</1> Breakfast with the crew, and a day card that remembers last night.
+## 18
+<1>Afternoon.</1> Time on the ship.
+## 19
+<1>Evening.</1> Pick who and where: her room, the Lantern Market, the Night Pier, the Lighthouse Gallery or the Cliff Path. You talk on letter paper, with a pink-pen margin.
+## 20
+<1>In between.</1> Her messages, group chats and calls, notes under her door, photo-booth strips, rainy evenings.
+## 21
+The phone: the crew group chat
+## 22
+The crew group chat
+## 23
+The Lantern Market on a rainy evening, lanterns reflected in the wet stones
+## 24
+Rainy evenings change the places
+## 25
+Relationships go from getting to know each other, to dating, to together, and they only grow: <1>nothing fades while you're away.</1> The Keepsake Capsule is a free parody gacha for postcards, with no money on chance.
+## 26
+See you on the Night Pier.
+## 27
+An evening with Clem on the bar terrace
+## 28
+An evening with Clem
+## 29
+An evening with Delia in her garden
+## 30
+An evening with Delia
+## 31
+The letter-paper text box with pink-pen options, Aria at the Lantern Market
+## 32
+Talking on letter paper
+## 33
+Clem behind her bar
+## 34
+Clem winks across her bar
+## 35
+Clem at the bar
+## 36
+Delia in the dock garden at sunset
+## 37
+Delia in the dock garden
+## 38
+<1>All games</1>
+## 39
+Contrary Quest: Our Place | TZERØ
+## 40
+This page is for adults (#+).
+## 41
+<1>#+</1> For adults (#+). Romance and intimacy, kept off screen.
+## 42
+Test builds #
+## 43
+<1/><2>Aria <3>#</3></2><4>Soft and dreamy.</4>
+## 44
+<1/><2>Charlotte <3>#</3></2><4>The alchemist.</4>
+## 45
+<1/><2>Clem <3>#</3></2><4>A lively barkeeper with secrets.</4>
+## 46
+<1/><2>Delia <3>#</3></2><4>The poised warden of the resonance hall.</4>
+## 47
+<1/><2>Mara <3>#</3></2><4>Bouncy and athletic.</4>
+## 48
+<1>In development</1>, with Windows and Android test builds at #. Our Place is an "after the tour" side story of <2>Contrary Quest: Starchasers</2>, in its own continuity, so it comes out after Starchasers. There's no store page, date or price yet.
+## 49
+Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (#+) from Artache, in development for Windows and Android.

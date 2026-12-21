@@ -390,7 +390,9 @@
     return (!w || w === 'archive' ? TZW.gameOf(post.slug || slug, post.game) : Promise.resolve(null))
       .then(g => g ? TZW.enterGame(g) : TZW.enter(w)).then(() => post);
   }) : post;
-  source.then(withWorld).then(post => {
+  // Italian mode: the article's Italian copy (lang.js)
+  const inLang = post => post && window.TZI18N ? TZI18N.post(post) : post;
+  source.then(inLang).then(withWorld).then(post => {
     if (!post) throw new Error('missing');
     if (!document.documentElement.hasAttribute('data-frozen') && !document.querySelector('[data-frozen]')) document.title = post.title + ' · TZERØ';
     if (!document.querySelector('link[rel=canonical]')) {
@@ -442,6 +444,12 @@
     const wk = window.TZW ? (game() ? 'game' : TZW.of(post)) : '';
     if (wk) sheet.append(TZW.strip(wk));
     sheet.append(head);
+    if (post.i18nMissing || post.i18nOlder) {
+      const n = el('p', 'i18n-note', post.i18nMissing ? 'Questo articolo non è ancora tradotto: qui sotto lo trovi in inglese.' : 'Traduzione di una versione precedente: l’originale inglese è stato aggiornato da allora.');
+      n.lang = 'it'; sheet.append(n);
+      if (post.i18nMissing) { head.lang = 'en'; body.lang = 'en' }
+    }
+
     if (ng && ng.then) sheet.append(thenNow(ng));
     if (post.spoilers) sheet.append(spoilerStop(post, body));
     if (post.ache) sheet.append(acheNote(post));

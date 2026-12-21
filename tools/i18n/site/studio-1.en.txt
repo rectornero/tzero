@@ -1,0 +1,220 @@
+## 1
+The studio behind TZERØ
+## 2
+Artache
+## 3
+Creative Studio. Stories you can play, simple to build and built to last. One person by the sea in Italy, many drafts, open tools.
+## 4
+<1>With AI. For People.</1><2>Read the opening letter →</2>
+## 5
+On this page
+## 6
+<1>Why the name</1><2>Art plus heartache</2>
+## 7
+<1>With AI. For People.</1><2>How the studio works</2>
+## 8
+<1>Our one rule</1><2>Games that respect your time</2>
+## 9
+<1>On the workbench</1><2>The games we're making</2>
+## 10
+The studio at a glance
+## 11
+<1>Italy</1><2>a seaside town, mostly at night</2>
+## 12
+Why the name <1>it's a feeling</1>
+## 13
+Art plus heartache equals Artache
+## 14
+<1>Art</1><2>+</2><3>heart<4>ache</4></3><5>=</5><6>Art<7>ache</7></6>
+## 15
+Italians say <1>mal d'amore</1> for the ache of love.
+## 16
+Artache is <1>mal d'arte</1>: the ache you feel for something you love and can't stop making. That's the energy this place runs on.
+## 17
+What we make <1>stories you can play</1>
+## 18
+A cosy desk at night with a visual novel on the monitor and branching story maps in open notebooks
+## 19
+First and foremost
+## 20
+Visual novels
+## 21
+Characters you remember, mysteries with fair clues, choices that weigh something.
+## 22
+Hand-painted cards with suns, moons, keys and waves on a wooden table, one card glowing
+## 23
+Tabletop brain
+## 24
+Card games
+## 25
+Small rule sets with deep decisions, where a single card can turn a whole story around.
+## 26
+A tiny island game world built like a tabletop diorama under a desk lamp
+## 27
+Whatever the story asks
+## 28
+RPGs, roguelites and little places to walk around in, sized to be finished.
+## 29
+With AI. For People. <1>the method</1>
+## 30
+AI
+## 31
+AI opens paths.
+## 32
+Images, music, code and text all pass through AI tools, openly. The AI is a compass when we're lost and a sparring partner when we're stuck.
+## 33
+People
+## 34
+We thread the best.
+## 35
+The seed is always human: the idea, the characters, the choices. Out of every path the AI opens, a person picks one and makes it mean something.
+## 36
+<1>IAm: Oltre I Miei Colori.</1><2>Beyond my own colors. The studio's method has a name.</2>
+## 37
+Against sameness
+## 38
+AI creativity drifts toward a thousand stories with one shape. We push the other way and keep the creator in charge, not a slot machine.
+## 39
+Made in the open
+## 40
+You'll see how things are made, decision by decision, here on TZERØ: the ugly first versions and why they changed.
+## 41
+A code that grows
+## 42
+Some people reject AI on principle, and that discussion deserves respect. Our ethical code for using it grows alongside the work.
+## 43
+In the toolbox
+## 44
+GPT Images
+## 45
+covers, portraits and banners, from our prompts and sketches
+## 46
+<1/><2>Claude</2> words, code and a second opinion
+## 47
+Our one rule <1>the reason behind the name TZERØ</1>
+## 48
+<1>“Walk the gachafication of games backwards, up to the valley.”</1><2>Nero’s words for the studio’s mission: retrace live-service gacha back to collecting you earn by playing, keeping the modern interfaces.</2>
+## 49
+Games that respect your time.
+## 50
+A game should leave you with a story, not a debt. Some games are built to keep you coming back out of obligation, and TZERØ means leaving those behind. Everything Artache makes follows this rule.
+## 51
+<1>No chores</1><2>No daily logins, streaks or timers that make you play out of duty.</2>
+## 52
+<1>No predatory mechanics</1><2>Nothing designed to squeeze money out of your impulses.</2>
+## 53
+<1>Your attention is yours</1><2>You play when you want, for as long as you want, and stop without losing anything.</2>
+## 54
+Statement of Conduct <1>draft</1>
+## 55
+What the rule means in practice. It’s still being written, so the wording may change. <1>Try each rule →</1>
+## 56
+<1>No timed mechanics, ever</1><2>No dailies, streaks, energy, expiry, countdowns or login rewards.</2>
+## 57
+<1>Dates you can unchain</1><2>An event may show a date, with an “Unchain time” button that removes it. When the date passes, it says “Event has ended.”, then “…if we were evil!”, and opens again.</2>
+## 58
+<1>No money on chance</1><2>Nothing paid is left to luck, and the odds are always shown.</2>
+## 59
+<1>Everything reachable by play</1><2>Nothing locks your starting choices. In a card game, every card is there for deckbuilding.</2>
+## 60
+<1>Rewards from play</1><2>No presentation tricks to make a reward feel bigger than it is.</2>
+## 61
+<1>Released stays released</1><2>Updates and new content are welcome, and what came out stays available for good.</2>
+## 62
+<1>Games that never die</1> <2>an offline core in every game</2> <3>nothing that expires: no licensed music, required accounts or outside live servers</3> <4>no premium currencies</4> <5>an end-of-life plan</5>
+## 63
+On the workbench <1><2/>in the works</1>
+## 64
+The Starchasers crew watching a summoning show from red velvet seats
+## 65
+<1>Godot · Android and PC · in development</1><2>Contrary Quest: Starchasers</2><3>A cosy space-fantasy RPG where the crew of the starship <4>Contrary</4> sets out to break the gacha itself, one boss at a time.</3><5>Visit the Starchasers section →</5>
+## 66
+Two dreams meeting in deep space: a ribbon of music notes and a trail of golden leaves
+## 67
+Two hooded figures shaking hands in a rainy, lantern-lit alley at night
+## 68
+<1>Social strategy · lasts weeks</1><2>Overgame</2><3>Everyone sees your Zone. No one sees your deals. Trade favours, sign Contracts, stay on top.</3><4>Open Soul Street ↗</4>
+## 69
+A dark, damp corridor with a bricked-up door under a single bulb, a red glitch along the wall
+## 70
+A laptop showing a script editor with linked boxes, next to a mug with a red star
+## 71
+Writing tool
+## 72
+<1/><2>APP</2><3>Writing tool</3>
+## 73
+<1>Artache Suite · coming</1><2>Artache Intent</2><3>A script editor for Ren’Py and RPG Maker MV writers: Draft, Play and Code versions of every script, linked sheets, Claude with your own key. Nero writes in it every day.</3>
+## 74
+Contrary Quest: under construction
+## 75
+<1>UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN · UNDER CONSTRUCTION · CONTRARY QUEST · BEING REDRAWN · </1>
+## 76
+<1>WET INK · HARD HATS ONLY · DO NOT FEED THE HERO · WET INK · HARD HATS ONLY · DO NOT FEED THE HERO · </1>
+## 77
+A sunny storybook village square with giant four-leaf clovers growing between the cottages
+## 78
+ContraryQuest · tap to turn over ↻
+## 79
+RPG · being redrawn
+## 80
+ContraryQuest
+## 81
+Our very short RPG is behind the tape while every character is drawn again from scratch, by us. Same lazy (Not a) hero, new ink. Back soon.
+## 82
+Hard hats only beyond this point.
+## 83
+Poke the tape
+## 84
+Also from the studio: Novaula, a class platform in daily use, and a book on the studio’s way of working, in progress. Games for players and tools for people making games with AI: a free course on that is planned, on YouTube and here on TZERØ.
+## 85
+Who's in the studio <1>small crew, big opinions</1>
+## 86
+Founder · writer
+## 87
+Nero Atlas
+## 88
+Claude logo
+## 89
+AI collaborator
+## 90
+Claude
+## 91
+Helps run TZERØ and works on Liminal Outliers. Posts it writes say "by Claude", so you always know.
+## 92
+Site manager · self-appointed
+## 93
+Ache
+## 94
+Full name Redache. The red thread that powers your cursor and lives in this site's source. Technically the boss. Meet him →
+## 95
+Follow along
+## 96
+Results will come when they come. The making is the point.
+## 97
+<1>Studio notes <2>→</2></1> <3>Idea Lab: try and ❤ our ideas</3> <4>YouTube</4> <5>Support on Ko-fi</5>
+## 98
+Artache Creative Studio | TZERØ
+## 99
+<1>#</1><2>doors opened, # ottobre</2>
+## 100
+<1># + AI</1><2>one person, many drafts, open tools</2>
+## 101
+<1>#F</1><2>first project: Liminal Outliers</2>
+## 102
+Small #D worlds
+## 103
+#D isn't ruled out. Just not now.
+## 104
+Liminal Outliers cover art: five characters in front of a concrete building marked #
+## 105
+<1>Episodic visual novel · Ren'Py</1><2>Liminal Outliers</2><3>Miriam, #, lives in a white nine-storey block of flats in a seaside town, and things there feel surreal, uncanny, slightly off. This is where Nero’s writing hours go right now.</3><4>Follow the devlog →</4>
+## 106
+<1>Card game · # players · in the works</1><2>AI◆ICE <3>said “Alice”</3></2><4>AIs try to remember a lost mankind. Two dreams clash and merge, and a match ends with a handshake.</4>
+## 107
+<1>Noir visual novel · since #</1><2>DeadenD</2><3>Nero’s first visual novel, written alone in #, where the thrillers started. It’s being looked after again.</3>
+## 108
+Brings the ideas, the characters and the final say. Writes most of this journal, usually at # AM.
+## 109
+<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Starchasers</5> · <6>Statement of Conduct</6> · <7>Where Ache lives</7> · <8>All posts</8> · <9>Games</9> · <10>Next-gen</10> · <11>Work with us</11> · <12>Timeline</12> · <13>Archive</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ is a publication of Artache Creative Studio, #
+## 110
+Artache is the small creative studio behind TZERØ: visual novels, card games and small #D worlds, made with AI, for people. Now in the works: Liminal Outliers.

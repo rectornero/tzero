@@ -1,0 +1,8 @@
+## 4
+Shell sorgente di Artache. Ache è in ascolto. Scegli un comando qui sotto.
+## 5
+Ecco come Ache vede Artache: da dietro. Torna sul <1>lato frontale</1> e clicca la stella rossa appesa a un filo per acchiapparlo.
+## 6
+Redache: la creaturina che vive nel sorgente · Artache
+## 7
+Ecco Redache, Ache per gli amici: la stella rossa a quattro punte appesa a un filo che manda avanti Artache da dentro il codice sorgente della pagina.

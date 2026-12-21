@@ -1,0 +1,96 @@
+## 1
+Entra
+## 2
+Il Night Pier di Halcyon Springs al tramonto, lanterne lungo un molo di legno e un faro oltre l'acqua
+## 3
+Aria, Charlotte, Clem, Delia e Mara con i loro outfit
+## 4
+Un Jam Jar di Artache · in sviluppo
+## 6
+Licenza a terra a Halcyon Springs, e finalmente hai trovato il coraggio di chiedere a qualcuno di uscire.
+## 7
+=
+## 9
+Con chi puoi uscire
+## 10
+Qui sono tutti adulti, alla loro età canonica.
+## 11
+=
+## 12
+=
+## 13
+=
+## 14
+=
+## 15
+=
+## 16
+Come va una serata
+## 21
+Il telefono: la chat di gruppo dell'equipaggio
+## 22
+La chat di gruppo dell'equipaggio
+## 23
+Il Lantern Market in una sera di pioggia, lanterne riflesse sulle pietre bagnate
+## 24
+Le sere di pioggia cambiano i luoghi
+## 26
+Ci vediamo al Night Pier.
+## 27
+Una serata con Clem sulla terrazza del bar
+## 28
+Una serata con Clem
+## 29
+Una serata con Delia nel suo giardino
+## 30
+Una serata con Delia
+## 31
+Il riquadro di testo su carta da lettere con le opzioni a penna rosa, Aria al Lantern Market
+## 32
+Parlare su carta da lettere
+## 33
+Clem dietro il suo bancone
+## 34
+Clem fa l'occhiolino dal suo bancone
+## 35
+Clem al bar
+## 36
+Delia nel giardino del molo al tramonto
+## 37
+Delia nel giardino del molo
+## 39
+=
+## 40
+Questa pagina è per adulti (#+).
+## 42
+Build di prova #
+## 49
+Licenza a terra a Halcyon Springs, e finalmente hai trovato il coraggio di chiedere a qualcuno di uscire. Un gioco romantico per adulti (#+) di Artache, in sviluppo per Windows e Android.
+## 8
+La nave <1>Contrary</1> è ormeggiata a <2>Halcyon Springs</2>, una località di mare con sorgenti termali, e la licenza a terra è la vacanza dell'equipaggio. Passa le giornate da amici e le serate agli appuntamenti: scegli il posto, di' la cosa giusta, guadagna i cuori. Ti fanno domande su di te, ricordano le tue risposte e organizzano appuntamenti tutti loro. Ciò che succede dopo che la porta si chiude resta fuori scena; il mattino ti dice che è andata bene.
+## 17
+<1>Mattina.</1> Colazione con l'equipaggio, e una carta del giorno che ricorda la sera prima.
+## 18
+<1>Pomeriggio.</1> Tempo sulla nave.
+## 19
+<1>Sera.</1> Scegli chi e dove: la sua stanza, il Lantern Market, il Night Pier, la Lighthouse Gallery o il Cliff Path. Parlate su carta da lettere, con un margine a penna rosa.
+## 20
+<1>Nel mezzo.</1> I suoi messaggi, chat di gruppo e chiamate, biglietti sotto la porta, strisce di cabina fotografica, sere di pioggia.
+## 25
+Le relazioni vanno dal conoscersi, all'uscire insieme, allo stare insieme, e crescono soltanto: <1>nulla svanisce mentre sei via.</1> La Keepsake Capsule è un gacha parodia gratuito per cartoline, senza soldi sulla fortuna.
+## 38
+<1>Tutti i giochi</1>
+## 41
+<1>#+</1> Per adulti (#+). Romanticismo e intimità, tenuti fuori scena.
+## 43
+<1/><2>Aria <3>#</3></2><4>Dolce e sognante.</4>
+## 44
+<1/><2>Charlotte <3>#</3></2><4>L'alchimista.</4>
+## 45
+<1/><2>Clem <3>#</3></2><4>Una barista vivace con dei segreti.</4>
+## 46
+<1/><2>Delia <3>#</3></2><4>La composta custode della sala della risonanza.</4>
+## 47
+<1/><2>Mara <3>#</3></2><4>Vivace e atletica.</4>
+## 48
+<1>In sviluppo</1>, con build di prova per Windows e Android alla #. Our Place è una storia secondaria "dopo il tour" di <2>Contrary Quest: Starchasers</2>, in una sua continuità, quindi uscirà dopo Starchasers. Non ci sono ancora pagina sullo store, data o prezzo.

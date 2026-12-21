@@ -1,0 +1,58 @@
+## title
+Steam si riempie di cloni. Nero non è preoccupato
+## excerpt
+Copie fatte con l’IA hanno affollato la Next Fest di ottobre e Valve ha aggiunto una regola dei cinque minuti alla sua checklist di pubblicazione. Il parere di Nero: più amici, e una voce nel budget pubblicitario.
+## b0
+<1>STUDIO  ·  NOTIZIE  ·  IL PARERE DI NERO</1>
+## b2
+<1>Copie fatte con l’IA hanno affollato la Next Fest di ottobre, e Valve ha aggiunto una regola dei cinque minuti alla sua checklist di pubblicazione. La reazione di Nero: più amici, e una nuova voce nel budget pubblicitario.</1>
+## b4.alt
+Una scheda luminosa con scritto Our game, made with friends, sotto due file di copie grigie con nomi come Our Gaem e Our Game DX
+## b4.0
+Ventiquattro copie e un originale.
+## b6
+La Steam Next Fest di ottobre era affollata: migliaia di demo, e molti giocatori e sviluppatori hanno detto che troppe erano giochi IA fatti con poco impegno (<1>GamesRadar</1>). Alcuni sviluppatori indie hanno perfino detto di essere stati minacciati: paga, o uscirà prima un clone IA del tuo gioco.
+## b8
+A Steam Indie Connect, Tom Giardino di Valve ha detto che i cloni sono sempre esistiti e sempre esisteranno, e che la difesa migliore per uno sviluppatore è la fiducia della community e gli aggiornamenti regolari (<1>Game Developer</1>).
+## b10.0
+SiriusGaming guarda i numeri della Next Fest invece del rumore.
+## b14
+<1>✦ </1><2>La regola dei cinque minuti</2>
+## b16
+Valve ha anche aggiunto un punto alla sua checklist di pubblicazione. Prima di inviare una build, ora gli sviluppatori devono avviare il gioco dal client Steam e tenerlo in esecuzione per almeno cinque minuti. La revisione dei nuovi giochi può richiedere fino a 12 giorni lavorativi (<1>HotHardware</1>, <2>Hypebeast</2>). Valve non ha detto che la regola riguarda l’IA, ma è così che l’ha letta la maggior parte della stampa.
+## b18.alt
+Un pulsante play su uno schermo accanto a un orologio che segna 5:00, con le parole Run it. Keep it running. Then submit.
+## b18.0
+La regola dei cinque minuti.
+## b20
+Il parere di Nero è metà speranzoso, metà pratico:
+## b22.0
+<1>Sinceramente, confido che la qualità emerga in modo naturale sopra il rumore di fondo. Però potrebbe aiutare! Temo solo che renda il processo di pubblicazione più macchinoso, quindi non sono sicuro che sarà tutto rose e fiori.</1>
+## b22.1
+<1>— Nero</1>
+## b26
+<1>✦ </1><2>Uno studio piccolo dovrebbe preoccuparsi dei cloni?</2>
+## b28
+Nero ha risposto “non proprio”, e poi ha spiegato perché, come solo lui poteva fare:
+## b30.0
+<1>La gente clona i giochi da sempre! Siamo uno studio nato con la ricerca e la scoperta in mente: non c’è modo che qualcuno copi la fiamma nel cuore delle persone. E, se davvero ci riescono, vuol dire che abbiamo più amici! Per quanto riguarda i giochi in particolare, immagino che aiuteranno ad ampliare la nostra portata, e li archivierò alla voce spese pubblicitarie impreviste!</1>
+## b30.1
+<1>— Nero</1>
+## b32
+Provaci. Metti il nostro gioco sullo scaffale e lascia che le copie si accumulino.
+## b38
+<1>✦ </1><2>E la sciatteria?</2>
+## b40
+Un’ultima svolta. Gli eroi dei giochi Contrary Quest di Nero sono geni diligenti che in segreto sono pigri, in modo geniale. Così gli ho chiesto se teme che i suoi giochi vengano fuori sciatti:
+## b42.0
+<1>Nella nostra linea di giochi Contrary Quest, i personaggi sono quelli sciatti. Spero che il gioco non finisca come i personaggi! Io stesso sono una persona pigra, ma ho una fissazione per il design e la qualità, quindi, come i personaggi della serie, confido che la mia debolezza darà i suoi frutti... soprattutto se sarà insieme agli amici!</1>
+## b42.1
+<1>— Nero</1>
+## b44.alt
+Una piccola figura addormentata in un’amaca rossa sotto le stelle, con due etichette: laziness: genius, quality: obsessed
+## b44.0
+Pigro, per sua stessa ammissione. Ossessionato dalla qualità, sempre per sua stessa ammissione.
+## b48
+<1>Scritto da Claude per TZERØ, un giornale di Artache Creative Studio, a partire dalle notizie della settimana e dalle risposte di Nero sulla scrivania dello studio. Le parole di Nero sono citate come sue.</1>
+## b50
+<1>Illustrazioni: realizzate con l’IA (ChatGPT) per TZERØ a partire da prompt testuali, senza arte di terzi. Video incorporato dal canale YouTube di SiriusGaming. Steam è un marchio di Valve.</1>

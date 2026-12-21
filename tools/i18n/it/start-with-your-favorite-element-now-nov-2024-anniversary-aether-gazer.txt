@@ -1,0 +1,26 @@
+## title
+Iniziare dal tuo elemento preferito: l'anniversario 2024 | Aether Gazer
+## excerpt
+In questo video ti guido nei primi passi su Aether Gazer, un gioco fantastico di Yongshi e Yostar, i creatori di Arknights. Scopri i personaggi migliori e le composizioni di squadra per ogni elemento: fuoco, ghiaccio, tuono, vento, luce, acqua e ombra. Scopri i regali speciali, come ottenere personaggi garantiti e come ottimizzare il tuo modo di giocare. Se avete domande,...
+## ache.title
+Festa di anniversario! Ache ha portato gli snack, non il portafoglio
+## ache.note
+Inizia Aether Gazer adesso, dice questo video dell'anniversario: i personaggi migliori per elemento, i regali, i pull garantiti. Gli anniversari sono davvero i giorni più generosi dell'anno di un gacha. Il problema è quell'“adesso”: un gioco così bello sarebbe bello anche la settimana dopo la festa.
+## ache.watch.0
+l'urgenza di “Adesso!” nel titolo
+## ache.watch.1
+i regali dell'anniversario come esca
+## ache.watch.2
+pull “garantiti” per farti entrare
+## ache.tip
+Tentato da un anniversario? Aspetta che finisca. Se vuoi ancora entrare, inizia a mente lucida.
+## ache.lines.0
+ADESSO! dice l'anniversario. dopo, dico io
+## ache.lines.1
+sette elementi. zero fretta
+## ache.lines.2
+i regali gratis sono l'esca sull'amo
+## ng.stamp.label
+Scritto a novembre 2024
+## b3
+<1>In questo video ti guido nei primi passi su Aether Gazer, un gioco fantastico di Yongshi e Yostar, i creatori di Arknights. Scopri i personaggi migliori e le composizioni di squadra per ogni elemento: fuoco, ghiaccio, tuono, vento, luce, acqua e ombra. Scopri i regali speciali, come ottenere personaggi garantiti e come ottimizzare il tuo modo di giocare. Se avete domande, lasciate un commento qui sotto. Buona visione e buon divertimento!</1>

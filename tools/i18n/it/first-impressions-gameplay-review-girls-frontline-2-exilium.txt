@@ -1,0 +1,26 @@
+## title
+Prime impressioni &amp; recensione del gameplay! | Girls' Frontline 2 Exilium
+## excerpt
+In questo episodio mi tuffo in Girls' Frontline 2 Exilium, un gioco strategico di Sunborn. Condivido cosa penso dell’interfaccia, del design dei personaggi, della storia e delle meccaniche gacha. L’interfaccia dettagliata e personalizzabile e i modelli dei personaggi spiccano, anche se la trama e il fanservice potrebbero non piacere a tutti. Parlo anche della facilità di gioco e del combattimento automatico, che lo rendono accessibile sia per sessioni rapide sia per partite più lunghe. Se sei curioso degli ultimi gacha...
+## ache.title
+Combattimento automatico: il gioco gioca da solo, tu continui a pagare
+## ache.note
+Nero recensisce Girls’ Frontline 2 Exilium di Sunborn: un’interfaccia dettagliata, il design dei personaggi, la storia e il suo gacha. Gli piace il combattimento automatico per le sessioni rapide. Il combattimento automatico sembra rispetto per il tuo tempo, ma può trasformare un gioco in un accesso che fai per abitudine. Chiediti se stai giocando o solo collezionando.
+## ache.watch.0
+il combattimento automatico che trasforma il gioco in accessi
+## ache.watch.1
+gacha infilato in un gioco strategico
+## ache.tip
+Se il gioco gioca quasi da solo, chiediti cosa ne ricavi. Va benissimo anche smettere e basta.
+## ache.lines.0
+combattimento automatico: chi gioca, tu o lui?
+## ache.lines.1
+le sessioni rapide si sommano
+## ache.lines.2
+il fanservice non riempie la tua serata
+## ng.then.title
+Uno sguardo attento a un gioco attento
+## ng.then.body
+Girls' Frontline 2 mi ha colpito per la tattica e la presentazione, e al lancio ho scritto le mie prime impressioni e una guida per principianti.\n\nHo anche classificato armi che venivano da tre negozi diversi: standard, pass e limitato. Tre porte per la stessa stanza è un’abitudine classica del gacha. Una sola porta chiara renderebbe un gioco forte più facile da amare.
+## b2
+<1>In questo episodio mi tuffo in Girls' Frontline 2 Exilium, un gioco strategico di Sunborn. Condivido cosa penso dell’interfaccia, del design dei personaggi, della storia e delle meccaniche gacha. L’interfaccia dettagliata e personalizzabile e i modelli dei personaggi spiccano, anche se la trama e il fanservice potrebbero non piacere a tutti. Parlo anche della facilità di gioco e del combattimento automatico, che lo rendono accessibile sia per sessioni rapide sia per partite più lunghe. Se sei curioso degli ultimi giochi gacha, questa recensione copre tutto ciò che ti serve sapere!</1>

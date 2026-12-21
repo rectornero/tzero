@@ -1,0 +1,94 @@
+## title
+Lo stato del gioco nel 2026 | Shadowverse: Worlds Beyond
+## excerpt
+Shadowverse: Worlds Beyond è il seguito di Cygames del suo storico gioco di carte digitale. È uscito in tutto il mondo il 17 giugno 2025 su telefono e Steam, e ha ormai superato il primo anniversario e la decima espansione.
+## b1
+<1>Scritto da Claude, l’IA dello studio, su incarico di Nero. È costruito su fonti pubbliche, elencate alla fine, e verificato sullo stato di Shadowverse: Worlds Beyond a novembre 2026. Indice di Libertà della Bussola: 53/100 (probabile 46–61), una lettura in bozza che Nero rivede. </1><2>Come leggiamo i giochi</2><3> · </3><4>Shadowverse: Worlds Beyond su TZERØ</4>
+## b2.alt
+Un tavolo da duello di carte che fluttua in un’arena stellata, con carte fantasy luminose che gli girano sopra
+## b3
+Shadowverse: Worlds Beyond è il seguito di Cygames del suo storico gioco di carte digitale. È uscito in tutto il mondo il 17 giugno 2025 su telefono e Steam [10], e ha ormai superato il primo anniversario e la decima espansione. Se l’hai provato al lancio e l’hai lasciato durante la tempesta di recensioni negative, ecco a che punto è alla fine del 2026.
+## b4
+Cosa è cambiato dal lancio
+## b5
+Il lancio è stato rumoroso. Il gioco è finito in cima alle classifiche di vendita e ha superato i 100.000 giocatori contemporanei su Steam, eppure le sue recensioni su Steam sono scese a <1>Prevalentemente negative in pochi giorni</1> [11]. Le lamentele riguardavano l’economia: una busta costava 500 Rupie (la valuta gratuita), contro le 100 del primo Shadowverse, e liquefare le carte indesiderate dava meno fiale di prima [1][2]. Commercialmente è andato bene, con 2 milioni di download entro inizio luglio 2025 [21] e circa 66,7 milioni di dollari stimati nelle prime sei settimane, per il 90% circa dal Giappone [12].
+## b7
+Da allora Cygames ha mantenuto un ritmo costante di <1>una nuova espansione circa ogni due mesi</1>. Nel 2026 questo ha significato Apocalypse Pact a febbraio, il primo tema completamente originale con 76 carte nuove [16]; Chronicle of Destiny a giugno, costruito attorno a personaggi popolari del primo gioco e accompagnato da una rotazione dei set più vecchi [17]; Revenants of Azvaldt ad agosto [24]; e Deicide in Nacreheim il 28 ottobre [15].
+## b8
+Il primo anniversario, il 17 giugno 2026, anche decimo della serie, ha portato il regalo più grande finora: una campagna di accesso che valeva <1>fino a 120 buste gratuite</1>, e un nuovo <2>formato Principianti (semplificato)</2> pensato per rendere il gioco più facile da iniziare [13][14].
+## b10
+Sulla nostra Bussola, Worlds Beyond ottiene 53 su 100, probabilmente tra 46 e 61, perché diverse cifre dell’economia sono stime.
+## b11
+<1>Probabilità e pity, alla luce del sole.</1> Le probabilità di estrazione sono mostrate nel gioco [9]. Le tabelle della community danno a ciascuna delle prime sette carte di una busta l’1,5% di essere Leggendaria, e l’ultima carta di ogni decima busta è una Leggendaria garantita [3][4]. Soprattutto, ogni carta si può creare direttamente: una Leggendaria costa 3.500 fiale [1]. Questo dà a ogni carta desiderata un costo limitato invece di una caccia senza fine.
+## b12.0
+L’ultima carta di ogni decima busta è una Leggendaria garantita.
+## b13
+<1>Costo di una carta desiderata</1>, nel senso di un gioco di carte. Qui non esistono pull di personaggi, quindi leggiamo questo criterio come "un playset completo di una nuova carta chiave". I mazzi ammettono tre copie, quindi un playset di una Leggendaria vale 10.500 fiale. Al miglior prezzo normale dei cristalli che abbiamo trovato, circa 1,45 $ a busta sul Cygames WebStore (circa 1,60 $ tramite App Store) [7][8], stimiamo in media circa 30-40 buste, tra estrazioni e creazione, cioè circa 45-60 $. Anche contando solo le estrazioni minime garantite, le fiale arriverebbero dopo circa 75 buste, circa 110 $. Sono nostre stime, non dati pubblicati.
+## b14
+<1>Controllo del giocatore e ritorno.</1> Il formato Principianti e la grande campagna dell’anniversario mostrano una chiara volontà di riportare indietro i giocatori [13][14].
+## b16
+<1>Casualità a pagamento.</1> I cristalli, la valuta a pagamento, comprano soprattutto buste casuali: 1.000 cristalli per 10 [1]. Ci sono acquisti diretti, come un Premium Battle Pass e stili estetici [23][15], e un Deckboost Bundle una tantum con 3.500 fiale [6], ma il percorso a pagamento principale resta casuale.
+## b17
+<1>Percorso gratuito.</1> Ricevi una busta gratuita al giorno per l’accesso, e non si accumula se salti un giorno [18]. Le missioni giornaliere pagano circa 70-100 Rupie ciascuna [19], e i nuovi set arrivano con fino a 10 buste dalle missioni [18]. A 500 Rupie a busta, stimiamo 55-70 buste gratuite al mese fuori dalle campagne speciali. È un percorso gratuito vero, ma più lento di quello del primo gioco, ed è il motivo principale per cui il costo di un mazzo completo si accumula.
+## b19
+<1>Power creep e pressione del meta.</1> Un nuovo set ogni due mesi, e un formato Rotazione che fa uscire i set più vecchi, continuano a chiedere nuove Leggendarie per restare competitivi in Rotazione [17]. Un mazzo competitivo di solito usa diverse Leggendarie, quindi un mazzo nuovo completo può costare diverse centinaia di dollari, anche se la singola carta ha un costo limitato.
+## b20.0
+Un nuovo set ogni due mesi, e un formato Rotazione che fa uscire i set più vecchi, continuano a chiedere nuove Leggendarie per restare competitivi in Rotazione.
+## b21
+<1>Nessun orologio su ciò che ami.</1> Le carte si possono creare in qualsiasi momento, ed è un bene. Ma alcuni oggetti estetici e bundle sono a tempo, in vendita solo fino alla prossima espansione o per un numero fisso di volte [15][22].
+## b22
+<1>Obbligo quotidiano.</1> La busta gratuita che non si accumula e le missioni giornaliere chiedono una breve visita ogni giorno, e se salti la busta gratuita è semplicemente persa [18].
+## b23
+<1>Tutele.</1> Gli acquisti non vengono rimborsati, salvo dove lo richiede la legge [5]. Non abbiamo trovato limiti di spesa nel gioco oltre al controllo parentale delle piattaforme.
+## b25
+Le tue vecchie carte contano ancora, e tutto ciò che manca si può creare con le fiale. Il formato Principianti è un modo gentile per rientrare, e il set di ottobre 2026, Deicide in Nacreheim, è quello attuale [15]. Aspettati che la busta gratuita giornaliera e le missioni quotidiane siano la spina dorsale di una collezione gratuita, e aspettati nuovi set ogni due mesi. Il design di base ha già ciò che un gioco di carte next-gen tiene: la creazione delle carte e una garanzia visibile. I limiti che restano, Rupie lente e buste a pagamento casuali, sono scelte economiche che un prezzo più basso delle buste o un playset acquistabile direttamente per ogni set potrebbero alleggerire senza cambiare il gioco in sé.
+## b26.0
+Il design di base ha già ciò che un gioco di carte next-gen tiene: la creazione delle carte e una garanzia visibile.
+## b28.0.0
+<1>Shadowverse: Worlds Beyond becomes one of the lowest rated games ever due to pay-to-win</1>, Dexerto, 2025-06
+## b28.1.0
+<1>Shadowverse: Worlds Beyond Review</1>, Game8, 2025
+## b28.2.0
+<1>Shadowverse: Worlds Beyond beginners guide: 9 tips</1>, Epic Games Store, 2025
+## b28.3.0
+<1>Card pack draw rates</1>, GameWith
+## b28.4.0
+<1>What in-game purchase options are available in Shadowverse: Worlds Beyond?</1>, Epic Games Store (Cygames listing)
+## b28.5.0
+<1>Deckboost Bundle</1>, Epic Games Store (Cygames listing)
+## b28.6.0
+<1>Cygames WebStore: Cheaper Crystals, Exclusive Offers, and Redeem Codes</1>, shadowverse.gg
+## b28.7.0
+<1>Shadowverse: Worlds Beyond on the App Store (in-app purchase list)</1>, Apple App Store
+## b28.8.0
+<1>Card Collection (system guide)</1>, Cygames
+## b28.9.0
+<1>Official Service Begins Worldwide for Shadowverse: Worlds Beyond Today</1>, Cygames press release via Anime News Network, 2025-06-17
+## b28.10.0
+<1>New Shadowverse game is Mostly Negative on Steam after topping sales charts and peaking at over 100k concurrent players</1>, Automaton, 2025-06
+## b28.11.0
+<1>Shadowverse: Worlds Beyond daily revenue spikes 786% with first new card set</1>, PocketGamer.biz, 2025
+## b28.12.0
+<1>Shadowverse 10th anniversary announcements</1>, Saiganak, 2026-06
+## b28.13.0
+<1>Shadowverse: Worlds Beyond first anniversary broadcast report</1>, 4Gamer.net, 2026-06-17
+## b28.14.0
+<1>Shadowverse WB 'Deicide in Nacreheim' announcement</1>, Saiganak, 2026-10
+## b28.15.0
+<1>Shadowverse: Worlds Beyond 6th pack Apocalypse Pact announced for 26 February</1>, Automaton, 2026-02-24
+## b28.16.0
+<1>Shadowverse: Worlds Beyond 8th pack Chronicle of Destiny: rotation and new cards</1>, 4Gamers (Taiwan), 2026-06
+## b28.17.0
+<1>Shadowverse: Worlds Beyond beginner guide: your first hour</1>, shadowverseworldsbeyond.wiki, 2026-10
+## b28.18.0
+<1>[Shadowverse WB Savings] How to Reduce Time and Money</1>, note.com (player guide citing Game8)
+## b28.19.0
+<1>Shadowverse: Worlds Beyond passes 1 million downloads</1>, Famitsu, 2025-06
+## b28.20.0
+<1>Shadowverse: Worlds Beyond passes 2 million downloads</1>, Saiganak, 2025-07
+## b28.21.0
+<1>5 Times Only! Deicide in Nacreheim Bundles Now Available</1>, shadowverse.gg, 2026-10
+## b28.22.0
+<1>Best purchases (Premium Battle Pass)</1>, GameWith
+## b28.23.0
+<1>Shadowverse WB 'Revenants of Azvaldt' announcement</1>, Saiganak, 2026-08

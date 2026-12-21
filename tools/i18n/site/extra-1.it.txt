@@ -1,0 +1,72 @@
+## 1
+Suono: acceso
+## 2
+Ache: acceso
+## 3
+Movimento: Leggero
+## 4
+Movimento: Fermo
+## 5
+Animazione di sfondo: Leggera
+## 6
+Animazione di sfondo: Ferma
+## 7
+Aspetto: Estate
+## 8
+Aspetto: Autunno
+## 9
+Aspetto: Inverno
+## 10
+Aspetto: Primavera
+## 11
+Estate
+## 12
+Autunno
+## 13
+Inverno
+## 14
+Primavera
+## 15
+Vecchie skin, dal primo sito
+## 16
+Copia il link
+## 17
+Link copiato
+## 18
+Continua a leggere
+## 19
+Fresco dal diario
+## 20
+Tutto su questo gioco →
+## 21
+Allora e oggi
+## 22
+Dove trovare aiuto
+## 23
+La nota di Ache
+## 24
+Il consiglio di Ache
+## 25
+Occhio
+## 26
+Parte di
+## 27
+Parte di una serie
+## 28
+Postfazione, 2026
+## 29
+una nota dal 2026
+## 30
+Chiudi questo avviso
+## 31
+Apri
+## 32
+A riposo
+## 33
+Questa pagina per ora è a riposo.
+## 34
+L'abbiamo tolta per un po'. Potrebbe tornare ridisegnata.
+## 35
+Torna alla prima pagina
+## 36
+Avviso

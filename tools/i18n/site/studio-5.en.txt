@@ -1,0 +1,80 @@
+## 1
+An independent game studio making RPGs, visual novels and card games. It uses AI openly in every step and puts a person behind every decision.
+## 2
+On the workbench <1>ranked by Nero</1>
+## 3
+Art is the making. Heartache is what caring about it costs.
+## 4
+Artache is the ache you feel for something you love and can't stop making. That's the energy this studio runs on.
+## 5
+AI opens paths, then we t(h)read the best. Hover or focus to pause.
+## 6
+Images, music, code and text all pass through AI tools, openly. The AI is a compass when the way is lost and a sparring partner when the work is stuck.
+## 7
+We t<1>(h)</1>read the best.
+## 8
+The seed is always human: the idea, the characters, the choices. Out of every path the AI opens, a person picks one, treads it and makes it mean something.
+## 9
+covers, portraits and banners, from Nero's prompts and sketches
+## 10
+The team <1>one author, three characters, two models</1>
+## 11
+Author
+## 12
+Creative director
+## 13
+Founder. Sets the direction, writes the stories and makes the final call on everything the studio ships.
+## 14
+Character
+## 15
+Mist, drawn with a dark bob, blue eyes and a coral branch hair clip (portrait made with AI)
+## 16
+Family friend
+## 17
+Rain's younger sister and a friend of the studio. She plays Artache's games and tells Rain exactly what she thinks.
+## 18
+Rain, drawn as a calm young man with short dark hair, thin glasses and a raindrop pin (portrait made with AI)
+## 19
+Mechanics analyst
+## 20
+Rain
+## 21
+Mist's older brother and the studio's analyst: odds, pity maths, what a game really costs. Calm, rational, careful.
+## 22
+Ache, drawn as a red four-pointed star with one cheeky eye and a red thread (portrait made with AI)
+## 23
+Self-appointed boss
+## 24
+Model
+## 25
+An AI model by Anthropic. It writes the articles signed "by Claude", builds this site and keeps the studio's notes.
+## 26
+An image model by OpenAI. It paints covers, banners and the portraits of Mist, Rain and Ache from Nero's prompts and sketches.
+## 27
+Mist, Rain and Ache's portraits were made with AI.
+## 28
+Artache Creative Studio is an independent game studio: RPGs, visual novels and card games, made with AI, for people. Six games on the workbench, ranked.
+## 29
+<1>See the games</1><2>The story, from # →</2>
+## 30
+<1>#</1><2>first post; the studio since Oct #</2>
+## 31
+<1>#</1><2>games, # projects on the workbench</2>
+## 32
+<1>#</1><2>articles in the journal</2>
+## 33
+<1><2/>#</1><3>Godot · Android and PC · in development</3><4>Contrary Quest: Starchasers</4><5>A space-fantasy RPG: the crew of the starship <6>Contrary</6> sets out to free the gacha itself, one boss at a time. The series also holds the original Contrary Quest RPG, Our Place, Conquest and Cometchasers.</5><7>Visit the Starchasers section →</7>
+## 34
+<1><2/>#</1><3>Episodic visual novel · Ren'Py</3><4>Liminal Outliers</4><5>Miriam, #, lives in a white nine-storey block of flats in a seaside town, and things there feel surreal, uncanny, slightly off. The series also holds LimOut: Lost Memories, the # noir where it started.</5><6>Follow the devlog →</6>
+## 35
+<1><2/>#</1><3>Card game · # players · in the works</3><4>Contrary Cards</4><5>A two-player card game of deep-space nostalgia. Two dreams clash and merge, and a match ends with a handshake.</5>
+## 36
+<1><2/>#</1><3>Starchasers series</3><4>CQ: Conquest · planned</4><5>Contrary Quest: Conquest</5><6>Il prossimo in the Contrary Quest world. Planning starts after # dicembre.</6><7>See the room →</7>
+## 37
+<1><2/>#</1><3>Social strategy · lasts weeks</3><4>LimOut: Overgame</4><5>Everyone sees your Zone. No one sees your deals. Trade favours, sign Contracts, stay on top.</5><6>Open Soul Street ↗</6>
+## 38
+<1><2/>#</1><3>Jam Jars · Android</3><4>Contrary Garden</4><5>Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battles.</5><6>Visit the page →</6>
+## 39
+<1>Starchasers series</1><2>Jam Jars · dating sim · #+</2><3>Contrary Quest: Our Place</3><4>Shore leave at Halcyon Springs with the Starchasers crew. A dating sim for adults (#+).</4><5>Visit the page (#+) →</5>
+## 40
+<1>Liminal Outliers series</1><2>Noir visual novel · since #</2><3>LimOut: Lost Memories</3><4>Nero’s first visual novel, written alone in #. Now part of Liminal Outliers.</4>

@@ -325,6 +325,7 @@ for (const g of GAMES) {
   const share = g.share;
   const html = `<!doctype html><html lang="en"><head>
 <meta charset="utf-8">
+<script src="/assets/js/lang.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${g.gate ? GATE_HEAD + '\n' : ''}<link rel="icon" href="/assets/img/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">

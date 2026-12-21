@@ -1,0 +1,180 @@
+## 1
+La <1>Compass</1>
+## 2
+Tre letture per ogni gioco, mai fuse in un unico voto: Divertimento, Libertà e Prezzo. Questa pagina mostra come nasce ciascuna, così chiunque può controllarla, discuterla o prenderla in prestito.
+## 3
+<1>In questa pagina</1><2>Tre letture</2><3>La Libertà, misura per misura</3><4>Non un giudice</4><5>Tutte le letture</5>
+## 4
+Tre letture, tenute separate
+## 5
+Libertà · misurata
+## 6
+Prezzo · un cartellino reale
+## 7
+Perché non un unico punteggio? Perché un gioco può essere divertente e poco libero, o libero e noioso, ed è proprio di questo compromesso che parla il <1>gacha di nuova generazione</1>. Un voto unico lo nasconderebbe. Accanto a queste tre letture, la pagina di ogni gioco descrive <2>cosa offre</2> in sei liste (significato, crescita, connessione, espressione, maestria, accesso), come descrizioni, non come voti.
+## 8
+La Libertà, misura per misura
+## 9
+Il metodo segue il manuale dell’OCSE e del Centro comune di ricerca dell’UE sugli indicatori compositi. I pesi seguono le prove: i soldi contano di più perché la casualità a pagamento è il danno meglio documentato nella ricerca sui giochi.
+## 10
+Quanto costa ottenere ciò che vuoi, e se a deciderlo è il caso.
+## 11
+Misura
+## 12
+Cosa contiamo
+## 13
+Riferimenti
+## 14
+Casualità a pagamento
+## 15
+% dei tipi di oggetti che contano per la potenza venduti solo come estrazioni casuali
+## 16
+Prezzo di un’unità desiderata
+## 17
+EUR, media, miglior pacchetto normale, senza bonus del primo acquisto
+## 18
+Prezzo di un’unità completa
+## 19
+EUR, costo atteso per portare al massimo un’unità + oggetto distintivo
+## 20
+Via gratuita
+## 21
+Se prezzi e probabilità sono mostrati chiaramente, in soldi veri.
+## 22
+Chiarezza di prezzi e probabilità
+## 23
+quota degli otto controlli soddisfatti, pesata per quanti regolatori chiedono ciascuno
+## 24
+Quanto il gioco chiede alle tue giornate, e quanto costa saltare.
+## 25
+Minuti al giorno
+## 26
+Tolleranza ai giorni saltati
+## 27
+Nessuna penalità di serie
+## 28
+Se ciò che hai perso torna, e se i contenuti restano.
+## 29
+Attesa per un’unità persa
+## 30
+Contenuti che restano
+## 31
+% di storia + eventi ancora giocabili in seguito
+## 32
+Tutela dei minori, uno shop tranquillo e nessuna pressione a comprare sempre il più nuovo.
+## 33
+Minori e limiti
+## 34
+quota dei tre controlli soddisfatti
+## 35
+Shop tranquillo
+## 36
+Pressione del power creep
+## 37
+Come si combinano i numeri
+## 38
+Dentro una dimensione, si fa la media delle misure. Tra le dimensioni usiamo una media geometrica pesata, così una dimensione molto bassa non può essere ricomprata dalle altre.
+## 39
+Una dimensione ha bisogno di almeno due terzi delle sue misure; altrimenti il gioco riporta “dati insufficienti”. Non riempiamo mai i vuoti in silenzio.
+## 40
+I prezzi gacha sono calcolati esattamente dalle probabilità e dalla pity pubblicate (una catena di Markov, non una simulazione), al miglior pacchetto normale, senza bonus del primo acquisto. Dove un prezzo in euro non è confermato usiamo la fascia identica in dollari e lo diciamo.
+## 41
+Ogni misura dice da dove viene: misurata da noi, dall’editore, calcolata dai numeri dell’editore, riportata da stampa o giocatori, oppure una nostra stima.
+## 42
+Nella pagina di ogni gioco puoi impostare i tuoi pesi; le schede mostrano poi il tuo numero, segnato “i tuoi pesi”. Resta nel tuo browser.
+## 43
+Non un giudice
+## 44
+Noi misuriamo; tu decidi. Queste sono le regole a cui ci teniamo.
+## 45
+Descriviamo, non comandiamo: niente “evita”, niente “devi”. Colori calmi, nessun allarme rosso.
+## 46
+Il metodo viene prima delle letture e cambia alla luce del sole, con un registro delle modifiche datato.
+## 47
+I nostri giochi sono misurati con le stesse regole quando sono giocabili, e le loro letture sono controllate da qualcuno esterno allo studio.
+## 48
+Gli studi possono rispondere: mandaci i fatti e pubblichiamo le correzioni con una nota datata. Nessuno studio può pagare per cambiare una lettura.
+## 49
+L’IA fa parte del processo, apertamente: Claude, l’IA dello studio, raccoglie fatti pubblici e fa i calcoli; Nero rivede ogni lettura e firma di persona le stelle del Divertimento.
+## 50
+Ogni affermazione porta il suo livello di prova e le sue fonti, elencate nella pagina del gioco.
+## 51
+Tutte le letture
+## 52
+Limiti che conosciamo
+## 53
+Gran parte della ricerca sui danni è trasversale e basata su autovalutazioni, soprattutto da campioni occidentali. La pesiamo, non la esageriamo.
+## 54
+Molti dati sono ancora stime: minuti al giorno, entrate gratuite, quanti contenuti restano. Li stiamo misurando gioco per gioco, e gli intervalli si restringono man mano.
+## 55
+I dati della community (statistiche d’uso, conteggi delle entrate gratuite) pendono verso i giocatori molto coinvolti.
+## 56
+Registro delle modifiche
+## 57
+La Compass | TZERØ
+## 58
+TZERØ · come leggiamo i giochi · metodo #, bozza
+## 59
+Divertimento · su #
+## 60
+Un punteggio su #. Quando Nero ha valutato un gioco, il voto è suo, firmato e apertamente personale (“il voto di Nero”): valuta dopo abbastanza ore perché abbia senso, rispondendo a sette domande prese dalla ricerca sull’esperienza di gioco (maestria, libertà di scelta, curiosità, immersione, significato, attrito e la sensazione complessiva), e dice quando la pensa diversamente dagli store. I giochi live restano “provvisori” per un po’ e vengono ridatati dopo i grandi aggiornamenti. Fino ad allora, la scheda mostra <1>la nostra stima</1>, calcolata apertamente: leggiamo a mano ogni punteggio sulla pagina a cui rimanda (critica di Metacritic e OpenCritic, utenti di Metacritic, quota di recensioni positive su Steam, medie di Google Play e App Store), portiamo ognuno su una scala da # a # (un # su # diventa #, un #% diventa #), facciamo la media separata di critica e giocatori, e prendiamo le due come metà uguali, mostrate su # con un decimale. La scheda dice su quante fonti si basa, e nomina la fonte quando è una sola (“solo giocatori Steam”); le pagine degli store con meno di circa # valutazioni non contano. Le medie degli store tendono a essere più alte dei siti di recensioni, quindi un punteggio da una sola fonte è il tipo più debole. Ogni fonte è elencata, datata e collegata nella pagina del gioco. È una nostra stima, non il punteggio di un sito.
+## 61
+Quanto spazio un gioco lascia ai tuoi soldi, al tuo tempo e alla tua attenzione, da # a #, con l’intervallo in cui probabilmente si trova. Tredici fatti pubblici in cinque dimensioni, riferimenti fissi e calcoli pubblicati qui sotto. È il contributo proprio di TZERØ, e quello su cui mettiamo più cura. L’indicatore è un semicerchio che si riempie da # a sinistra a # a destra, con la lettura come numero grande, colorata in base a quanto è vicina a #: <1>verde</1> da #, <2>blu</2> da # a #, <3>giallo</3> da # a #, <4>rosso</4> sotto # (il Divertimento usa gli stessi quattro colori, su #). L’intervallo probabile è nell’Analisi di ogni gioco.
+## 62
+Una cifra e poche parole, come un cartellino in negozio: “€ # tutto incluso” per un gioco a prezzo pieno, “€ # per personaggio #★” per un gioco gacha. Partiamo da quanto costa in media la cosa che vuoi, non da “gratis per iniziare”: quella frase è vera ma non dice nulla, e invita in modo fuorviante. La cifra è calcolata dalle probabilità e dalla pity pubblicate, al miglior pacchetto normale; la pagina di ogni gioco la spiega e aggiunge quanto tempo serve al gioco gratuito per arrivare alla stessa cosa.
+## 63
+Soldi <1>peso #</1>
+## 64
+€ # = # · € # (un gioco completo) = # · € # = #, su una curva logaritmica
+## 65
+€ # = # · € # = # · € # = #, su una curva logaritmica
+## 66
+unità in evidenza ogni # giorni dalle entrate gratuite ricorrenti
+## 67
+# o più = # · # = #
+## 68
+Chiarezza <1>peso #</1>
+## 69
+quota pesata di # controlli su cui i regolatori convergono (#-#)
+## 70
+Gli otto controlli di chiarezza e i loro pesi (quanti regolatori ed enti dei consumatori chiedono ciascuno): probabilità nella schermata d’acquisto #; prezzo in soldi veri accanto ai prezzi virtuali #; una sola valuta, che vale #:# #; regole e contatore della pity mostrati #; pacchetti allineati al costo di un’estrazione #; cambi di probabilità annunciati #; # giorni di cronologia delle estrazioni #; rimborso della valuta non usata #.
+## 71
+Tempo <1>peso #</1>
+## 72
+minuti cronometrati per raccogliere il valore di un giorno, mediana di # giorni
+## 73
+# min = # · # min = #
+## 74
+% delle entrate gratuite settimanali conservate giocando # giorni a settimana
+## 75
+# = saltare un giorno non azzera mai nulla; # = le serie si azzerano
+## 76
+nessuna penalità = # · serie azzerate = #
+## 77
+Permanenza <1>peso #</1>
+## 78
+giorni mediani tra un banner limitato e il suo ritorno (# = non se ne va mai)
+## 79
+non se ne va mai = # · # giorni = # · # giorni = #, su una curva logaritmica
+## 80
+Tutela <1>peso #</1>
+## 81
+lista: verifica dell’età/consenso, strumento di limite di spesa, classificazione d’età corretta (#-#)
+## 82
+pop-up a pagamento o offerte a tempo visti in # giorni di accessi
+## 83
+% dei posti nelle migliori squadre di endgame occupati da unità delle ultime # versioni
+## 84
+Ogni misura è portata su #–# rispetto a riferimenti fissi, mai rispetto agli altri giochi, così una lettura non può muoversi solo perché è cambiato un altro gioco. Soldi e tempi d’attesa usano curve logaritmiche: i primi € # contano più dei successivi.
+## 85
+L’intervallo probabile viene da # esecuzioni che lasciano muovere le nostre stime nei loro intervalli, oscillare i pesi intorno a quelli pubblicati e cambiare la regola di combinazione un quarto delle volte. I giochi i cui intervalli si sovrappongono sono di fatto alla pari.
+## 86
+Le tre letture restano separate, e la scala lascia margine: nessun gioco che seguiamo arriva a #.
+## 87
+Letture di dicembre #, bozze che Nero rivede prima che contino. I giochi i cui intervalli si sovrappongono sono di fatto alla pari, quindi leggi l’ordine con elasticità. Le letture provvisorie sono state fatte prima del lancio di un gioco e vengono rifatte sulla versione di lancio. Dati ancora insufficienti: Beyblade X, Honkai: Nexus Anima. I giochi per giocatore singolo che compri una volta non hanno una scala di Libertà: stanno nella loro vetrina con il cartellino del prezzo, il Divertimento e l’Impegno (ore della storia principale, colorate per livello dal verde acqua per Leggero al prugna per Hardcore). Il Divertimento mostra la nostra stima su # da critica, giocatori e store finché Nero non firma il suo voto.
+## 88
+Questo è il metodo #. Uno studio completo, con ogni fonte, è in preparazione per la pubblicazione.
+## 89
+<1>Dicembre # · #</1>: la Compass sostituisce il Freedom meter a nove criteri di novembre #. Le letture sono più basse per la maggior parte dei giochi gacha perché il prezzo di un personaggio desiderato ora è misurato rispetto al prezzo di un gioco completo.
+## 90
+Come TZERØ legge i giochi: Divertimento (su #), Libertà (misurata, da # a # con un intervallo probabile) e Prezzo, tenuti separati. Il metodo, ogni misura e ogni lettura.

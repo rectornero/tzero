@@ -1,0 +1,78 @@
+## 1
+TZER<1>Ø</1>
+## 2
+<1>OMORI</1><2>OMOCAT</2>
+## 3
+<1>Metaphor: ReFantazio</1><2>Atlus</2>
+## 4
+<1>Coromon</1><2>TRAGsoft</2>
+## 5
+Artache Creative Studio
+## 6
+<1>Guadagna</1><2>Gli adesivi di Ache</2><3>Earned by reading and exploring.</3><4><5/></4>
+## 7
+REDACHE
+## 8
+MOUSE
+## 9
+LMO
+## 10
+DED
+## 11
+OVG
+## 12
+ICE
+## 13
+ARC
+## 14
+esc
+## 15
+Starchasers
+## 16
+Liminal Outliers
+## 17
+DeadenD
+## 18
+Overgame
+## 19
+AI-ICE
+## 20
+Studio
+## 21
+<1># First Light</1><2>IO Interactive</2>
+## 22
+<1>Persona # Reload</1><2>Atlus</2>
+## 23
+<1>TZ#</1><2>I banner di Petit Planet: ogni vicino è gratis, quindi quanto costa un outfit?</2><3># dic</3>
+## 24
+<1>TZ#</1><2>Oltre, non contro: una lettera aperta sul gacha next-gen</2><3># nov</3>
+## 25
+<1>SC#</1><2>Cinquecento decisioni: come si decide Starchasers</2><3># nov</3>
+## 26
+<1>TZ#</1><2>Lo stato del gioco nel # | Aether Gazer</2><3># nov</3>
+## 27
+<1>TZ#</1><2>Lo stato del gioco nel # | Ash Echoes</2><3># nov</3>
+## 28
+<1>TZ#</1><2>Lo stato del gioco nel # | Genshin Impact</2><3># nov</3>
+## 29
+<1>TZ#</1><2>Lo stato del gioco nel # | Girls' Frontline #: Exilium</2><3># nov</3>
+## 30
+<1>TZ#</1><2>Lo stato del gioco nel # | Honkai: Star Rail</2><3># nov</3>
+## 31
+<1>L'album di Ache</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Where Ache lives</5> · <6>Tutti gli articoli</6> · <7>Giochi</7> · <8>Next-gen</8> · <9>Lavora &lt;#&gt;con noi&lt;/#&gt;</9> · <10>Timeline</10> · <11>Archive</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ is a publication of Artache Creative Studio, #
+## 32
+TZ#
+## 33
+SC#
+## 34
+<1>I banner di Petit Planet: ogni vicino è gratis, quindi quanto costa un outfit?</1><2>Studio · # Dec # · # min</2>
+## 35
+<1>Oltre, non contro: una lettera aperta sul gacha next-gen</1><2>Studio · # Nov # · # min</2>
+## 36
+<1>Cinquecento decisioni: come si decide Starchasers</1><2>Studio · # Nov # · # min</2>
+## 37
+<1>Lo stato del gioco nel # | Aether Gazer</1><2>Studio · # Nov # · # min</2>
+## 38
+<1>Lo stato del gioco nel # | Ash Echoes</1><2>Studio · # Nov # · # min</2>
+## 39
+<1>Lo stato del gioco nel # | Genshin Impact</1><2>Studio · # Nov # · # min</2>

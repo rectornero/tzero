@@ -1,0 +1,24 @@
+## title
+Guida spiegata fin troppo: Momo | Sword of Convallaria
+## excerpt
+Ciao a tutti e benvenuti alla prima guida spiegata fin troppo di Sword of Convallaria. Questa serie analizzerà i personaggi in profondità, a partire da Momo, una tank e sub-DPS. La guida è stata richiesta da BRXYE. Anche se le informazioni sono frammentarie per via delle prime fasi della versione globale, esploriamo le abilità chiave di Momo, Doom Waken e Repulsion Barrier, l’arma e il ninnolo consigliati e le strategie per le build PvM e PvP. Un grazie speciale a @iceyfun7410 per aver condiviso le immagini PvP di Taiwan....
+## ache.title
+Spiegata fin troppo, e non è ancora la sua forma finale
+## ache.note
+Una guida a Momo “spiegata fin troppo”, ricostruita da informazioni iniziali frammentarie e immagini PvP di Taiwan, che finisce con “restate sintonizzati” per la sua ultima forma. Ecco il trucco: un’unità non è mai finita. C’è sempre un’altra forma, un altro ninnolo o un’altra build PvP, e studiare server più avanti dei tuoi ti fa sentire indietro prima ancora di cominciare.
+## ache.watch.0
+una forma finale che ancora non c’è
+## ache.watch.1
+build PvP che chiedono di più
+## ache.watch.2
+altri server che mostrano cosa viene “dopo”
+## ache.tip
+Considera finito un personaggio quando è divertente, non quando è completo. “Completo” continua a spostarsi.
+## ache.lines.0
+spiegata fin troppo. io direi investita fin troppo
+## ache.lines.1
+la sua ultima forma? i miei ultimi nervi
+## ache.lines.2
+PvP più gacha vuol dire pagare per stare al passo
+## b2
+<1>Ciao a tutti e benvenuti alla prima guida spiegata fin troppo di Sword of Convallaria. Questa serie analizzerà i personaggi in profondità, a partire da Momo, una tank e sub-DPS. La guida è stata richiesta da BRXYE. Anche se le informazioni sono frammentarie per via delle prime fasi della versione globale, esploriamo le abilità chiave di Momo, Doom Waken e Repulsion Barrier, l’arma e il ninnolo consigliati e le strategie per le build PvM e PvP. Un grazie speciale a @iceyfun7410 per aver condiviso le immagini PvP di Taiwan. Restate sintonizzati per altri dettagli mentre sblocchiamo la sua ultima forma.</1>
