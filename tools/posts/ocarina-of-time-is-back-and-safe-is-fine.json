@@ -141,12 +141,12 @@
      },
      "image": {
       "src": {
-       "url": "/assets/img/posts/news-2026-11/oot-field.webp"
+       "url": "/assets/img/games/press/zelda-ocarina-of-time.webp"
       },
-      "width": 1672,
-      "height": 941
+      "width": 800,
+      "height": 450
      },
-     "altText": "A morning field with rolling green hills, a dirt path and a small figure at its start"
+     "altText": "Ocarina of Time key art: Link on a rearing Epona in Hyrule Field, Death Mountain behind"
     }
    },
    {
@@ -650,43 +650,6 @@
     "paragraphData": {}
    },
    {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [
-     {
-      "type": "CAPTION",
-      "id": "",
-      "nodes": [
-       {
-        "type": "TEXT",
-        "id": "",
-        "nodes": [],
-        "textData": {
-         "text": "“Can you take the game out of the console?”",
-         "decorations": []
-        }
-       }
-      ]
-     }
-    ],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/news-2026-11/oot-shop.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "A boy at a shop counter pointing at a purple box tied with a red ribbon and a game case with a sailboat on it, while a puzzled shopkeeper looks on"
-    }
-   },
-   {
     "type": "PARAGRAPH",
     "id": "",
     "nodes": [],
@@ -837,43 +800,6 @@
     "id": "",
     "nodes": [],
     "paragraphData": {}
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [
-     {
-      "type": "CAPTION",
-      "id": "",
-      "nodes": [
-       {
-        "type": "TEXT",
-        "id": "",
-        "nodes": [],
-        "textData": {
-         "text": "The gate, still closed.",
-         "decorations": []
-        }
-       }
-      ]
-     }
-    ],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/news-2026-11/oot-gate.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "A pair of closed wooden town gates at night"
-    }
    },
    {
     "type": "PARAGRAPH",
@@ -1335,9 +1261,9 @@
  "media": {
   "wixMedia": {
    "image": {
-    "url": "/assets/img/posts/news-2026-11/oot-field.webp",
-    "width": 1672,
-    "height": 941
+    "url": "/assets/img/games/press/zelda-ocarina-of-time.webp",
+    "width": 800,
+    "height": 450
    }
   },
   "displayed": true,

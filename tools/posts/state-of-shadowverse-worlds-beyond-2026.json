@@ -16,9 +16,9 @@
  "media": {
   "wixMedia": {
    "image": {
-    "url": "/assets/img/posts/state-2026/shadowverse-worlds-beyond.webp",
-    "width": 1672,
-    "height": 941
+    "url": "/assets/img/share/tzero.jpg",
+    "width": 1200,
+    "height": 630
    }
   },
   "displayed": true,
@@ -144,27 +144,6 @@
      }
     ],
     "paragraphData": {}
-   },
-   {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/state-2026/shadowverse-worlds-beyond.webp"
-      },
-      "width": 1672,
-      "height": 941
-     },
-     "altText": "A card duel table floating in a starry arena, glowing fantasy cards circling above"
-    }
    },
    {
     "type": "PARAGRAPH",

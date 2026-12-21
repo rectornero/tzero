@@ -720,43 +720,6 @@
     "paragraphData": {}
    },
    {
-    "type": "IMAGE",
-    "id": "",
-    "nodes": [
-     {
-      "type": "CAPTION",
-      "id": "",
-      "nodes": [
-       {
-        "type": "TEXT",
-        "id": "",
-        "nodes": [],
-        "textData": {
-         "text": "In Petit Planet, what's on sale is how you and your planet look.",
-         "decorations": []
-        }
-       }
-      ]
-     }
-    ],
-    "imageData": {
-     "containerData": {
-      "width": {
-       "size": "CONTENT"
-      },
-      "alignment": "CENTER"
-     },
-     "image": {
-      "src": {
-       "url": "/assets/img/posts/petit-planet/what-you-cant-buy.webp"
-      },
-      "width": 1280,
-      "height": 720
-     },
-     "altText": "A tiny planet garden at dusk with an empty clothes rack and a little fabric stall under a striped awning"
-    }
-   },
-   {
     "type": "PARAGRAPH",
     "id": "",
     "nodes": [
