@@ -5,7 +5,7 @@ Questa analisi contiene spoiler. Un inizio fuorviante: «Odio la parola “desti
 ## b2
 Un inizio fuorviante
 ## b3.alt
-mp_1_2.png
+Un ornamento dorato con una stella, dalla sigla di apertura di Mawaru Penguindrum
 ## b4
 <1>&lt;&lt;Odio la parola “destino”. Nascita, incontri, separazioni, successi e fallimenti, fortune e sfortune nella vita. Se le nostre vite sono già scolpite nella pietra dal destino, allora perché nasciamo? C’è chi nasce in famiglie ricche, chi nasce da madri bellissime, e chi nasce in mezzo alla guerra o alla povertà. Se tutto questo è causato dal destino, allora Dio è incredibilmente ingiusto e crudele. Perché, da quel giorno, nessuno di noi ha avuto un futuro, e l’unica cosa certa era che non saremmo mai diventati niente.&gt;&gt; – Shouma Takakura</1>
 ## b5
@@ -17,23 +17,23 @@ Era fuorviante, di sicuro. <1>Il destino in Mawaru Penguindrum è visto da un pu
 ## b8
 Primo simbolo: la ventola
 ## b9.alt
-mp_1_3.png
+Primo piano della ventola dentro il condizionatore di casa Takakura
 ## b10
 La prima inquadratura dopo la sigla è sulla ventola del condizionatore di casa Takakura. Non è un caso, perché richiama il Child Broiler, metafora dell’omologazione della società.
 ## b11
 Famiglia e cibo
 ## b12.alt
-mp_1_4.png
+I tre fratelli Takakura a tavola insieme nella loro casa piena di colori
 ## b13
 Il cibo ha un ruolo importante, perché è visto come un modo per mostrare amore e gratitudine. Nella prima scena si vede facilmente quanto i tre Takakura siano legati.
 ## b15.alt
-mp_1_5
+Un cartello in stile metropolitana con la scritta 回想, "Flashback", che apre una scena di ricordi
 ## b16
 In questo anime i flashback sono usati molto come strumento narrativo. Funzionano bene per tutta la storia.
 ## b17
 La malattia
 ## b18.alt
-mp_1_6.png
+Il medico di Himari davanti a una parete di scansioni cerebrali
 ## b19
 Farei notare che il medico non specifica mai che tipo di malattia abbia Himari. Sugli schermi del medico si vedono alcune immagini del cervello, ma non sappiamo davvero se riguardino Himari o no.
 ## b20
@@ -43,7 +43,7 @@ Dal punto di vista psicologico, la sua malattia potrebbe essere un trauma, nato 
 ## b22
 Le (inutili) contromisure dei medici normali, però, non c’entrano con questo. Si parla del polso, e la crisi è sempre rapida e drastica.
 ## b23.alt
-mp_1_7
+Himari, con il cappello a pinguino, è seduta nel letto d'ospedale mentre Shoma e Kanba la guardano, in una stanza inondata di rosso
 ## b24
 Quando compare Inagi, Himari cambia personalità, ed è determinata e forte. Si potrebbe interpretare come “voglia di vivere”, soprattutto quando scopriamo che “Momoka è il cappello”. Ci sarebbe tanto da dire su Momoka, ma è chiaramente speranza e amore per chiunque la conosca.
 ## b25
@@ -51,7 +51,7 @@ Quando compare Inagi, Himari cambia personalità, ed è determinata e forte. Si 
 ## b26
 I pinguini
 ## b27.alt
-mp_1_8.png
+Primo piano di uno dei pinguini
 ## b28
 I pinguini rappresentano il personaggio a cui sono associati. Il pinguino di Shouma ama mangiare e pulire, e questo ricorda un po’ la mente semplice e responsabile di Shouma. È il primo pinguino a comparire, mentre gli porta l’ombrello: un’altra azione responsabile, no?
 ## b29
@@ -59,7 +59,7 @@ Il pinguino di Kanba di solito è di cattivo umore, e gli piace infastidire le r
 ## b30
 L’anima di Kanba e la strategia di sopravvivenza
 ## b31.alt
-mp_1_9.png
+La sagoma di Kanba avvolta da nastri mentre cede una parte della sua anima
 ## b32
 Kanba sacrifica la propria anima (energia vitale?) per far funzionare la strategia di sopravvivenza di Inagi.
 ## b33
