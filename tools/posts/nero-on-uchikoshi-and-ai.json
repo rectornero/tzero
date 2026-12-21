@@ -18,11 +18,13 @@
    "image": {
     "url": "/assets/img/posts/uchikoshi-crash-keys/crash-keys-site.jpg",
     "width": 1280,
-    "height": 635
+    "height": 635,
+    "altText": "The CRASH KEYS official website: a glitchy pixel logo with a keyhole in the C, a coded message below it, and a violet moon"
    }
   },
   "displayed": true,
-  "custom": true
+  "custom": true,
+  "altText": "The CRASH KEYS official website: a glitchy pixel logo with a keyhole in the C, a coded message below it, and a violet moon"
  },
  "seoData": {
   "tags": [

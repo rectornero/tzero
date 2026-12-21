@@ -150,3 +150,45 @@ L'ambientazione colorata, gli effetti e il tono complessivo dell'avventura e dei
 Credo che questo titolo onori molto bene il suo nome, e ricordi che i grandi giochi nascono dalla dedizione e dalla cura del dettaglio.
 ## b103
 Spero che la storia vi sia piaciuta, e spero di rivedervi presto!
+## b5.g0.alt
+Ratchet combatte contro dei robot in una giungla aliena viola
+## b5.g1.alt
+La ruota delle armi aperta sul Pyrocitor in una giungla aliena viola
+## b8.alt
+Capitan Qwark nel suo costume verde da supereroe, mentre mostra i muscoli
+## b16.alt
+La ruota delle armi aperta sul Groovibomb durante uno scontro
+## b22.alt
+Il Pixelizer: una grossa arma blu costruita attorno a un vecchio schermo televisivo
+## b26.alt
+Un guanto d'arme oro e rosso sormontato da una palla da discoteca
+## b33.alt
+Un grappolo di cristalli blu e verdi
+## b37.alt
+La griglia di potenziamento delle armi: nodi esagonali a nido d'ape, con Impact Damage selezionato
+## b44.g0.alt
+Ratchet corre in una piazza verde di una città soleggiata
+## b44.g1.alt
+Un combattimento tra astronavi in mezzo a torri altissime
+## b44.g2.alt
+Ratchet su un pontile galleggiante sopra l'acqua azzurra, accanto a un uomo in camicia hawaiana
+## b44.g3.alt
+Ratchet affronta dei nemici su una terrazza con pareti di vetro sopra una costa rocciosa
+## b44.g4.alt
+Una strada di città di notte illuminata da insegne al neon verdi e arancioni
+## b44.g5.alt
+Ratchet su una piattaforma rotonda sopra una vasca bassa di coralli viola
+## b44.g6.alt
+Ratchet prende la mira attraverso una porta verso nemici avvolti da un gas tossico verde
+## b54.alt
+Una gara in hoverboard: Ratchet sfreccia su una pista dai bordi gialli in riva al mare, giro 3 di 3
+## b57.alt
+Una battaglia spaziale vista dalla nave di Ratchet, con la missione "Take down Victor Von Ion"
+## b60.alt
+Il minigioco di hackeraggio: linee laser verdi su anelli rotanti dentro un cerchio
+## b63.alt
+Clank corre nella stiva in fiamme di una nave mentre un raggio laser la attraversa
+## b67.alt
+Clank cammina su un percorso di piastrelle sopra acqua scura in una fabbrica, verso un ologramma blu
+## b95.alt
+Ratchet davanti a una gigantesca creatura-cervello rossa in un deserto arancione

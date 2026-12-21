@@ -32,3 +32,5 @@ Il meta del gioco (le tattiche più efficaci disponibili) cambia quasi a ogni pa
 <1>Mi piacerebbe che vi uniste alle mie partite, così da continuare a imparare insieme!</1> Siete anche invitati a chiedere qualsiasi cosa in live: sarò felice di fare una pausa e spiegare tutto ciò che volete capire meglio. E, naturalmente, sono aperto anche ai suggerimenti, perché ho ancora molto da imparare!
 ## b12
 Molti creator hanno anticipato una patch che permetterà ai giocatori di regalare licenze e battle pass: <1>aspettatevi dei giveaway se la notizia sarà confermata ufficialmente!</1>
+## b1.alt
+Key art di Pokémon UNITE: Snorlax, Venusaur, Gengar e Lucario caricano contro Charizard, Blastoise, Greninja e Pikachu davanti allo stadio
