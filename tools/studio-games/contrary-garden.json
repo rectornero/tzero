@@ -1,0 +1,26 @@
+{
+  "_about": "Page kit for /contrary-garden (format: tools/studio-games/README.md). The game's own project updates this file with every build it shows; tools/build-own-game-pages.mjs draws the page from it.",
+  "stage": "Test build",
+  "version": "0.16.8",
+  "platforms": ["Android"],
+  "genre": "A merge garden with grid card battles",
+  "fansOf": ["Merge Dragons!", "Super Auto Pets"],
+  "play": null,
+  "next": "Coming to itch.io",
+  "loop": { "clip": "cg-clip-plot-splatter", "alt": "Plants merging on the Quiet Plot, petals and sap flying" },
+  "fairplay": [
+    ["Price", "Bought once"],
+    ["Chance", "Free parody gacha, odds printed, nothing for sale"],
+    ["Time", "No stamina and no timers"]
+  ],
+  "postcards": [
+    { "date": "2026-12-12", "title": "The garden gets its page", "text": "Contrary Garden opens its page on the journal, with screens from the 0.16.8 Android test build.", "pic": "cg-shot-quiet-plot-720x1280" },
+    { "date": "2026-12-10", "title": "Three clips from the test build", "text": "Merging on the Quiet Plot, one round of the Card Run and a ten-pull at the Merch Stand, captured with no sound.", "pic": "cg-clip-ten-pull-poster" }
+  ],
+  "crew": {
+    "nero": "",
+    "mist": "Metal plants singing sugary pop? I laughed, then merged for an hour. Coming back to a pile of Night Dew feels like the garden missed me.",
+    "rain": "One price, paid once. The Merch Stand prints its odds and takes only Mulch earned in play, so a pull costs time you already spent, never money.",
+    "claude": "A merge garden that leaves you alone: no stamina, no timers, and a gacha you can't put money into."
+  }
+}
