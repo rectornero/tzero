@@ -5,6 +5,38 @@
  ],
  "re": [
   [
+   "^On average, (per .+): about (\\d+) days of free play, about (\\d+) days with the monthly pass \\(our estimate from the free income\\)$",
+   "In media, ⟦$1⟧: circa $2 giorni di gioco gratis, circa $3 giorni con il pass mensile (nostra stima dalle entrate gratuite)"
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days of free play \\(our estimate from the free income\\)$",
+   "In media, ⟦$1⟧: circa $2 giorni di gioco gratis (nostra stima dalle entrate gratuite)"
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days of free play, about (\\d+) days with the monthly pass$",
+   "In media, ⟦$1⟧: circa $2 giorni di gioco gratis, circa $3 giorni con il pass mensile"
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days of free play$",
+   "In media, ⟦$1⟧: circa $2 giorni di gioco gratis"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now|Paused|Coming soon|Upcoming|In the works), on average, (per .+): about (\\d+) days of free play, about (\\d+) days with the monthly pass$",
+   "$1: ⟦$2⟧, in media, ⟦$3⟧: circa $4 giorni di gioco gratis, circa $5 giorni con il pass mensile"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now|Paused|Coming soon|Upcoming|In the works), on average, (per .+): about (\\d+) days of free play$",
+   "$1: ⟦$2⟧, in media, ⟦$3⟧: circa $4 giorni di gioco gratis"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now|Paused|Coming soon|Upcoming|In the works), free$",
+   "$1: ⟦$2⟧, gratis"
+  ],
+  [
+   "^Free play in (.+): $",
+   "Gioco gratis in $1: "
+  ],
+  [
    "^(\\d+) min read$",
    "$1 min di lettura"
   ],

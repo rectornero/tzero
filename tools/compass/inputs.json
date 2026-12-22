@@ -94,6 +94,11 @@
     "stars": 3.5,
     "date": "2026-12-19",
     "note": "Nero: \"The story mode feels slow, even though the setting is inspiring and the gameplay fun. Also, now it's hard to handle with so many characters.\""
+   },
+   "pass": {
+    "note": "HoYoverse monthly pass (Welkin Moon / Express Supply Pass / Inter-Knot Membership): 300 + 90 a day for 30 days = 3,000 premium currency = 18.75 pulls; a limited 5★/S-rank takes about 93.75 pulls on average (62.5 per top-rarity pull × 1.5 for the 50/50). Read 22 Dec 2026.",
+    "pulls30": 18.75,
+    "perUnit": 93.75
    }
   },
   "honkai-star-rail": {
@@ -192,6 +197,11 @@
     "stars": 4.0,
     "date": "2026-12-19",
     "note": "Nero: \"Better handling, better story reading, more polished.\""
+   },
+   "pass": {
+    "note": "HoYoverse monthly pass (Welkin Moon / Express Supply Pass / Inter-Knot Membership): 300 + 90 a day for 30 days = 3,000 premium currency = 18.75 pulls; a limited 5★/S-rank takes about 93.75 pulls on average (62.5 per top-rarity pull × 1.5 for the 50/50). Read 22 Dec 2026.",
+    "pulls30": 18.75,
+    "perUnit": 93.75
    }
   },
   "zenless-zone-zero": {
@@ -285,6 +295,11 @@
     "stars": 4.5,
     "date": "2026-12-19",
     "note": "Nero: \"Dynamic and straight to the point, very stylish. Handling and story still a bit slow.\""
+   },
+   "pass": {
+    "note": "HoYoverse monthly pass (Welkin Moon / Express Supply Pass / Inter-Knot Membership): 300 + 90 a day for 30 days = 3,000 premium currency = 18.75 pulls; a limited 5★/S-rank takes about 93.75 pulls on average (62.5 per top-rarity pull × 1.5 for the 50/50). Read 22 Dec 2026.",
+    "pulls30": 18.75,
+    "perUnit": 93.75
    }
   },
   "wuthering-waves": {
