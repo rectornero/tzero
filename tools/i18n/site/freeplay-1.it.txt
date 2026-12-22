@@ -24,3 +24,11 @@ per membro #★ in evidenza
 giorni
 ## 13
 g
+## 14
+Giorni
+## 15
+gratis
+## 16
+Giorni: non ancora letto
+## 17
+Prezzi in euro al miglior pacchetto normale, senza bonus del primo acquisto, calcolati esattamente dalle probabilità e dalla pity pubblicate. I “giorni gratis” (sulle schede) sono il tempo che le entrate gratuite di un giocatore che accede ogni giorno impiegano, in media, per arrivare a un’unità voluta; “con il pass mensile” aggiunge la valuta giornaliera del pass, e non è mai contato come gratis.

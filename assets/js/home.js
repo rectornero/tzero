@@ -94,9 +94,9 @@
     // free play in days, on average, in place of the price on free-to-play games (Nero, 22 Dec 2026; same as /games)
     if (cg.price.days && !r.ours && !r.solo && !cg.solo) {
       const per = /^per /.test(unit) ? unit : 'per ' + (unit || 'wanted unit'), p = cg.price;
-      const say = 'On average, ' + per + ': about ' + p.days + ' days of free play' + (p.daysPass ? ', about ' + p.daysPass + ' days with the monthly pass' : '');
+      const say = 'On average, ' + per + ': about ' + p.days + ' days free' + (p.daysPass ? ', about ' + p.daysPass + ' days with the monthly pass' : '');
       const a = el('a', 'cmp-chip cmp-stamp'); a.href = '/games/' + r.key + '#meter'; a.title = say + ' (our estimate from the free income)';
-      a.append(el('span', 'sr', 'Free play in ' + r.name + ': '), el('b', '', '~' + p.days + ' days'), document.createTextNode(unit ? ' ' + unit : ''));
+      a.append(el('span', 'sr', 'Days in ' + r.name + ': '), el('b', '', '~' + p.days + ' days free'), document.createTextNode(unit ? ' ' + unit : ''));
       return a;
     }
     const fg = cg.price.fig || cg.price.big;

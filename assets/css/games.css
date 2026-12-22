@@ -858,22 +858,20 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .gm-card.hl.pc .gm-status{background:color-mix(in srgb,var(--acc,#13224b) 16%,#fff);color:var(--ink)}
 .gm-card.hl.pc .gm-take{color:#23305e}
 .gm-card.hl.pc :is(.gm-maker,.gm-stats,.gm-label,.gm-pending,.gm-meter,.cp-k,.cp-obj small,.gm-inside){color:var(--soft)}
-/* Free play in days (Nero, 22 Dec 2026): the monthly-pass line under the days, one line, never clipped */
+/* Days in place of the price (Nero, 22 Dec 2026): the monthly-pass line under the days, one line, never clipped */
 .cp-tag small.fp-pass{display:block;overflow:visible;-webkit-line-clamp:unset;white-space:nowrap;max-width:none;font:600 12px/1.3 var(--body);color:#6b5326;text-overflow:clip}
 .pc-stamp-in small.fp-pass{display:block;font-weight:700}
-.cp-tag b .fp-l{margin-left:.22em}.cp-tag b .fp-s{display:none}
+.cp-tag b .fp-l{margin-left:.22em}
 .cp-three.mini:not(.gm-show *) .cp-tag b .fp-l,.cp-three.mini:not(.gm-show *) .cp-tag small.fp-pass{display:none}
-.cp-three.mini:not(.gm-show *) .cp-tag b .fp-s{display:inline}
 .cp-three.big .cp-tag small.fp-pass{white-space:normal}
-.pc-stamp b .fp-l{display:none}.pc-stamp b .fp-s{display:inline}
+.pc-stamp b .fp-l{display:none}
 @media (max-width:400px){
-  .gm-show .cp-three.mini .cp-tag b .fp-l{display:none}.gm-show .cp-three.mini .cp-tag b .fp-s{display:inline}
   .gm-show .cp-three.mini .cp-tag small.fp-pass{white-space:normal;max-width:8.5ch}
   .gm-show .cp-three.mini .cp-price .cp-tag:has(.fp-pass){padding:4px 5px 4px 14px}
   .gm-show .cp-three.mini .cp-price .cp-tag:has(.fp-pass) .cp-hole{left:5px}
   .gm-show .cp-three.mini{column-gap:4px}
 }
-/* the calendar page for free play (22 Dec 2026): a coloured binding strip on top, no hole, no dashed shop edge */
+/* the calendar page for the days (22 Dec 2026): a coloured binding strip on top, no hole, no dashed shop edge */
 .cp-tag.cp-cal{background:#fffdf7;border:1.5px solid #cbbd98;border-radius:6px;padding:9px 9px 4px!important;text-align:center;overflow:hidden;clip-path:none;transform:none;box-shadow:0 2px 0 #e7dcc0}
 .cp-tag.cp-cal::after{content:none}
 .cp-tag.cp-cal::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;margin:0;border:0;border-radius:0;background:var(--acc,#c8361f);width:auto}

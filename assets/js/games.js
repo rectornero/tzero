@@ -179,7 +179,7 @@
     o.title = au ? 'Commitment: ' + au.label + (au.hours ? ', about ' + au.hours + ' hours for the main story (our estimate)' : '') + '. Casual fits easily into your days; Hardcore asks the most' : 'Commitment: not read yet';
     return o;
   }
-  // Free play in place of the price (Nero, 22 Dec 2026: "remove the prices, and say how much game time is required to have
+  // Days in place of the price (Nero, 22 Dec 2026: "remove the prices, and say how much game time is required to have
   // one character in days"; "on average", not "guaranteed"): days = 42 / the featured units the free income buys every six
   // weeks (Compass input M4, tools/compass/build.py). Games you buy once keep their price (no character to wait for); a game
   // with nothing read yet shows a dash, never a made-up figure. null = not a free-to-play game: the old price path.
@@ -189,19 +189,19 @@
     if (p && p.days) {
       // Nero's format (22 Dec 2026): "One character, on average: ~110 days free, ~80 days with the monthly pass"
       const per = /^per /.test(p.unit || '') ? p.unit : 'per ' + (p.unit || 'wanted unit');
-      const say = 'on average, ' + per + ': about ' + p.days + ' days of free play' + (p.daysPass ? ', about ' + p.daysPass + ' days with the monthly pass' : '');
-      return { v: '~' + p.days + ' days', pass: p.daysPass ? '~' + p.daysPass + ' with pass' : '', avg: true, cap: unit, tip: say.replace(/^./, c => c.toUpperCase()) + ' (our estimate from the free income)', say };
+      const say = 'on average, ' + per + ': about ' + p.days + ' days free' + (p.daysPass ? ', about ' + p.daysPass + ' days with the monthly pass' : '');
+      return { v: '~' + p.days + ' free', pass: p.daysPass ? '~' + p.daysPass + ' with pass' : '', avg: true, cap: unit, tip: say.replace(/^./, c => c.toUpperCase()) + ' (our estimate from the free income)', say };
     }
     if (cg.kind === 'free') return { v: 'Free', cap: unit, tip: (p && p.small) || 'Free', say: 'free' };
-    return { v: '–', cap: unit || 'checking', tip: 'Free play: not read yet', say: '' };
+    return { v: '–', cap: unit || 'checking', tip: 'Days: not read yet', say: '' };
   }
   // the caption under a free-play figure: "on average" and what it buys, as two pieces (so each has its Italian)
   function fpCap(f) { const s = el('small'); if (f.avg) s.append(el('span', '', 'on average'), ' '); s.append(el('span', '', f.cap)); return s }
   // the figure itself, with the monthly pass under it where we read the pass
   // "~52 days" in full; in the small rows outside the ranked sheets, "~52d" (CSS swaps the two), so three gauges still fit
   function fpFig(f, cls) {
-    const m = /^~(\d+) days$/.exec(f.v), b = el('b', cls || '');
-    if (m) b.append(el('span', 'fp-n', '~' + m[1]), el('span', 'fp-l', 'days'), el('span', 'fp-s', 'd')); else b.textContent = f.v;
+    const m = /^~(\d+) free$/.exec(f.v), b = el('b', cls || '');
+    if (m) b.append(el('span', 'fp-n', '~' + m[1]), el('span', 'fp-l', 'free')); else b.textContent = f.v;
     return f.pass ? [b, el('small', 'fp-pass', f.pass)] : [b];
   }
   // the three objects: a star sticker (Fun), the compass seal (Freedom) and a shop tag (Price, or Free play)
@@ -236,7 +236,7 @@
       fr.title = f ? 'Freedom ' + f.v + ' of 100 (' + TINT[tint(f.v)] + ')' + (f.band ? ', likely between ' + f.band[0] + ' and ' + f.band[1] : '') + (f.mine ? ' (with your weights)' : '') + (cg.provisional ? '. Provisional: read before launch from what the studio has said' : '') : 'Freedom: no reading yet';
     }
     const fp = freePlay(r, cg);
-    const pr = el('div', 'cp-obj cp-price' + (fp ? ' cp-days' : '')); pr.append(el('span', 'cp-k', fp ? 'Free play' : 'Price'));
+    const pr = el('div', 'cp-obj cp-price' + (fp ? ' cp-days' : '')); pr.append(el('span', 'cp-k', fp ? 'Days' : 'Price'));
     // free play wears a small calendar page, not a shop tag (Nero, 22 Dec 2026: "you still use a price tag icon")
     const tag = el('span', 'cp-tag' + (fp ? ' cp-cal' : '')); if (!fp) tag.append(el('i', 'cp-hole'));
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
@@ -273,10 +273,10 @@
     const box = el('div', 'pc-marks' + (big ? ' big' : ''));
     const st = el('div', 'pc-stamp'); const sin = el('div', 'pc-stamp-in');
     const fp = freePlay(r, cg);
-    if (fp) { sin.append(fpFig(fp, fp.v.replace(/ days$/, 'd').length > 4 ? 'long' : '')[0], el('small', '', fp.cap)); st.title = fp.tip; st.classList.add('days') } // "~45d" on the stamp (CSS)
+    if (fp) { sin.append(fpFig(fp, fp.v.length > 4 ? 'long' : '')[0], el('small', '', fp.cap)); st.title = fp.tip; st.classList.add('days') } // "~45d" on the stamp (CSS)
     else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; sin.append(el('b', fg.length > 4 ? 'long' : '', fg), el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1‑$2'))); st.title = 'Price: ' + cg.price.big + (cg.price.small ? ' · ' + cg.price.small : '') }
     else { sin.append(el('b', '', '–'), el('small', '', r.ours ? 'when it ships' : 'checking')); st.title = 'Price: not read yet' }
-    sin.prepend(el('span', 'pc-k', fp ? 'Free play' : 'Price')); st.append(sin);
+    sin.prepend(el('span', 'pc-k', fp ? 'Days' : 'Price')); st.append(sin);
     const pm = el('div', 'pc-post'), au = cg && cg.audience;
     // the weeks of free play moved into the stamp as days (22 Dec 2026), so the postmark shows the visits
     const wk = !fp && cg && cg.price && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(cg.price.small || '');
@@ -345,7 +345,7 @@
       if (fv) bits.push(['Fun', (Math.round(fv * 10) / 10).toFixed(1)]);
       if (fr) bits.push(['Freedom', fr.v + '/100']); else if (cg.audience && cg.audience.hours) bits.push(['Story', cg.audience.hours + 'h']);
       const fp = freePlay(r, cg);
-      if (fp) { if (fp.v !== '–') bits.push(['Free play', fp.v + (fp.pass ? ' · ' + fp.pass : '')]) } else if (cg.price && cg.price.fig && cg.price.fig !== '€?') bits.push(['Price', cg.price.fig]);
+      if (fp) { if (fp.v !== '–') bits.push(['Days', fp.v + (fp.pass ? ' · ' + fp.pass : '')]) } else if (cg.price && cg.price.fig && cg.price.fig !== '€?') bits.push(['Price', cg.price.fig]);
       // the same gauges as inside the rooms (Nero, 17 Dec 2026 19:10: "why don't we have the gauge thing on the front?")
       if (bits.length && !slim) { const t3 = three(r, cg, false); t3.classList.add('mini'); body.append(t3) }
       else if (bits.length) { const sl = el('p', 'gm-scores'); bits.forEach(([k, v]) => { const sp = el('span'); sp.append(el('small', '', k), el('b', '', v)); sl.append(sp) }); body.append(sl) } }
@@ -385,7 +385,7 @@
     field('Destination', r.name, true);
     field('Issued by', r.maker);
     const pr = cg && cg.price, fpp = freePlay(r, cg);
-    if (fpp) { if (fpp.say) field('Free play', fpp.say.replace(/^./, c => c.toUpperCase())) }
+    if (fpp) { if (fpp.say) field('Days', fpp.say.replace(/^./, c => c.toUpperCase())) }
     else if (pr && pr.fig) field('Price of a wish', pr.fig + (pr.unit ? ' ' + pr.unit : ''));
     else if (pr) field('Price', (pr.small || pr.big).replace(/^./, c => c.toUpperCase()));
     const wk = !fpp && pr && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || '');
@@ -423,6 +423,8 @@
     const out = [], pr = cg.price;
     if (pr && pr.fig === '€?') out.push('No fixed price yet: ' + (pr.unit || 'not announced') + '.');
     else if (cg.audience && cg.audience.hours && pr && pr.fig) out.push(pr.fig + ' once, about ' + cg.audience.hours + ' hours of play.');
+    // days, not euros (Nero, 22 Dec 2026), wherever the free-play reading exists
+    else if (pr && pr.days && cg.kind === 'gacha') out.push('On average, ' + (/^per /.test(pr.unit || '') ? pr.unit : 'per ' + (pr.unit || 'wanted unit')) + ': about ' + pr.days + ' days free' + (pr.daysPass ? ', about ' + pr.daysPass + ' days with the monthly pass.' : '.'))
     else if (pr && pr.fig) { const wk = /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || ''); out.push(pr.fig + ' ' + (pr.unit || '') + ' on average' + (wk ? ', or about ' + wk[1] + ' weeks of free play.' : '.')) }
     if (cg.index != null && cg.dims) {
       const d = Object.entries(cg.dims).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
@@ -520,7 +522,7 @@
       if (d.kind === 'gacha') { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
       else { pi('Price of what you want', 'M2'); pi('Everything, all in', 'M3') }
       if (pl.childNodes.length) pr.append(pl);
-      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Weeks of free play" is how long the free income of a player who logs in takes to reach the same unit.'));
+      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Days free" (on the cards) is how long the free income of a player who logs in takes to reach one wanted unit, on average; "with the monthly pass" adds the pass\'s daily currency, and is never counted as free.'));
       grid.append(fun, pr);
       box.append(grid);
       // Freedom
