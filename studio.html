@@ -84,7 +84,7 @@
 
   <section id="method">
     <h2>With AI. For People. <small>the method</small></h2>
-    <div class="method method-one" tabindex="0" aria-label="AI opens paths, then we t(h)read the best. Hover or focus to pause.">
+    <div class="method method-one">
       <div class="m-ai m-layer">
         <svg class="paths" viewBox="0 0 300 140" aria-hidden="true"><path d="M10 120C70 120 80 70 140 70S210 20 290 20"/><path d="M10 120C80 120 100 100 160 100S230 70 290 70"/><path d="M10 120C90 120 120 125 180 125S240 110 290 118"/><path d="M140 70C180 70 200 95 240 95S270 92 290 95"/></svg>
         <span class="tag">AI</span>
@@ -129,6 +129,4 @@
 <script src="/assets/js/tools.js" defer></script>
 <script src="/assets/js/scene.js" defer></script>
 <script src="/assets/js/wix.js" defer></script>
-<script>/* The method card crossfades from "AI opens paths" to "We t(h)read the best" only while it is on screen */
-addEventListener('DOMContentLoaded',()=>{const el=document.querySelector('.method-one');if(!el)return;if(!window.IntersectionObserver){el.classList.add('run');return}new IntersectionObserver(es=>{el.classList.toggle('run',es[0].isIntersecting)},{threshold:.35}).observe(el)});</script>
 </body></html>
