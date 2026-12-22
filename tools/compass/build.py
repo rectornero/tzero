@@ -72,12 +72,30 @@ def reception(g):
 
 def price(g, x):
     if g.get('price'):
-        return {**g['price'], **({'fig': g['tag']['fig'], 'unit': g['tag']['unit']} if g.get('tag') else {})}
+        out = {**g['price'], **({'fig': g['tag']['fig'], 'unit': g['tag']['unit']} if g.get('tag') else {})}
+        if g['kind'] == 'gacha' and x.get('M4'): out['days'] = max(1, round(42 / x['M4']))
+        return out
     if g['kind'] == 'gacha' and x.get('M2') is not None:
         weeks = max(1, round(6 / x['M4'])) if x.get('M4') else None
         unit = g.get('unitShort') or g['unit'].replace('a wanted ', 'wanted ')
         out = {'big': 'Free to start', 'small': f'{unit}: €{x["M2"]:,.0f}' + (f' or about {weeks} weeks of free play' if weeks else '')}
         if g.get('tag'): out.update(fig=g['tag']['fig'], unit=g['tag']['unit'])
+        # days of free play for one wanted unit, on average (Nero, 22 Dec 2026: "remove the prices, and say how much game
+        # time is required to have one character in days"; "on average", not "guaranteed"): M4 is how many featured units the
+        # free income buys every 6 weeks, so 42 days / M4. The cards show this in place of the euro figure.
+        if x.get('M4'): out['days'] = max(1, round(42 / x['M4']))
+        # the same with the game's monthly pass (Nero, 22 Dec 2026: "~X days free, ~Y days with the monthly pass"), only where
+        # inputs.json holds the pass's real numbers: its pulls per 30 days and the average pulls one wanted unit takes
+        # where we re-read the free income per version from current counts (Nero, 22 Dec 2026: "How can it be 52 days with all
+        # the patch's materials?", "Re-check everything"), that wins over M4
+        inc = g.get('income')
+        if inc:
+            # pulls: free limited pulls in one version of `period` days; passPulls: what the monthly pass adds in that time;
+            # perUnit: pulls one wanted unit takes on average under the game's own pity rules
+            out['days'] = max(1, round(inc['period'] * inc['perUnit'] / inc['pulls']))
+            if inc.get('passPulls'): out['daysPass'] = max(1, round(inc['period'] * inc['perUnit'] / (inc['pulls'] + inc['passPulls'])))
+            # the room's Analysis sentence says weeks: keep it in step with the re-read days
+            out['small'] = f'{unit}: €{x["M2"]:,.0f} or about {max(1, round(out["days"] / 7))} weeks of free play'
         return out
     return {'big': '?', 'small': 'not enough data yet'}
 

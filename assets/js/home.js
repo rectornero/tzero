@@ -90,7 +90,16 @@
     // Travel, not a dashboard (Nero, 12 Dec 2026): the shelf card's chip is a small postage stamp with the price, the
     // hard number he loves; Fun and Freedom live in each game's room
     const cg = CP[r.key]; if (!cg || !cg.price) return null;
-    const fg = cg.price.fig || cg.price.big, unit = cg.price.unit || '';
+    const unit = cg.price.unit || '';
+    // free play in days, on average, in place of the price on free-to-play games (Nero, 22 Dec 2026; same as /games)
+    if (cg.price.days && !r.ours && !r.solo && !cg.solo) {
+      const per = /^per /.test(unit) ? unit : 'per ' + (unit || 'wanted unit'), p = cg.price;
+      const say = 'On average, ' + per + ': about ' + p.days + ' days free' + (p.daysPass ? ', about ' + p.daysPass + ' days with the monthly pass' : '');
+      const a = el('a', 'cmp-chip cmp-stamp'); a.href = '/games/' + r.key + '#meter'; a.title = say + ' (our estimate from the free income)';
+      a.append(el('span', 'sr', 'Days in ' + r.name + ': '), el('b', '', '~' + p.days + ' days free'), document.createTextNode(unit ? ' ' + unit : ''));
+      return a;
+    }
+    const fg = cg.price.fig || cg.price.big;
     const a = el('a', 'cmp-chip cmp-stamp'); a.href = '/games/' + r.key + '#meter'; a.title = 'Price: ' + cg.price.big + (cg.price.small ? ' · ' + cg.price.small : '');
     a.append(el('span', 'sr', 'Price of ' + r.name + ': '), el('b', '', fg), document.createTextNode(unit ? ' ' + unit : ''));
     return a;

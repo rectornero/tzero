@@ -179,7 +179,32 @@
     o.title = au ? 'Commitment: ' + au.label + (au.hours ? ', about ' + au.hours + ' hours for the main story (our estimate)' : '') + '. Casual fits easily into your days; Hardcore asks the most' : 'Commitment: not read yet';
     return o;
   }
-  // the three objects: a star sticker (Fun), the compass seal (Freedom) and a shop tag (Price)
+  // Days in place of the price (Nero, 22 Dec 2026: "remove the prices, and say how much game time is required to have
+  // one character in days"; "on average", not "guaranteed"): days = 42 / the featured units the free income buys every six
+  // weeks (Compass input M4, tools/compass/build.py). Games you buy once keep their price (no character to wait for); a game
+  // with nothing read yet shows a dash, never a made-up figure. null = not a free-to-play game: the old price path.
+  function freePlay(r, cg) {
+    const p = cg && cg.price; if (!cg || r.ours || r.solo || cg.solo || (cg.kind !== 'gacha' && cg.kind !== 'free')) return null;
+    const unit = ((p && p.unit) || '').replace(/(\w)-(\w)/g, '$1\u2011$2');
+    if (p && p.days) {
+      // Nero's format (22 Dec 2026): "One character, on average: ~110 days free, ~80 days with the monthly pass"
+      const per = /^per /.test(p.unit || '') ? p.unit : 'per ' + (p.unit || 'wanted unit');
+      const say = 'on average, ' + per + ': about ' + p.days + ' days free' + (p.daysPass ? ', about ' + p.daysPass + ' days with the monthly pass' : '');
+      return { v: '~' + p.days + ' free', pass: p.daysPass ? '~' + p.daysPass + ' with pass' : '', avg: true, cap: unit, tip: say.replace(/^./, c => c.toUpperCase()) + ' (our estimate from the free income)', say };
+    }
+    if (cg.kind === 'free') return { v: 'Free', cap: unit, tip: (p && p.small) || 'Free', say: 'free' };
+    return { v: '–', cap: unit || 'checking', tip: 'Days: not read yet', say: '' };
+  }
+  // the caption under a free-play figure: "on average" and what it buys, as two pieces (so each has its Italian)
+  function fpCap(f) { const s = el('small'); if (f.avg) s.append(el('span', '', 'on average'), ' '); s.append(el('span', '', f.cap)); return s }
+  // the figure itself, with the monthly pass under it where we read the pass
+  // "~52 days" in full; in the small rows outside the ranked sheets, "~52d" (CSS swaps the two), so three gauges still fit
+  function fpFig(f, cls) {
+    const m = /^~(\d+) free$/.exec(f.v), b = el('b', cls || '');
+    if (m) b.append(el('span', 'fp-n', '~' + m[1]), el('span', 'fp-l', 'free')); else b.textContent = f.v;
+    return f.pass ? [b, el('small', 'fp-pass', f.pass)] : [b];
+  }
+  // the three objects: a star sticker (Fun), the compass seal (Freedom) and a shop tag (Price, or Free play)
   function three(r, cg, big) {
     const row = el('div', 'cp-three' + (big ? ' big' : ''));
     const fun = el('div', 'cp-obj cp-fun'); fun.append(el('span', 'cp-k', 'Fun'));
@@ -210,11 +235,14 @@
       if (cg && cg.provisional) fr.classList.add('prov');
       fr.title = f ? 'Freedom ' + f.v + ' of 100 (' + TINT[tint(f.v)] + ')' + (f.band ? ', likely between ' + f.band[0] + ' and ' + f.band[1] : '') + (f.mine ? ' (with your weights)' : '') + (cg.provisional ? '. Provisional: read before launch from what the studio has said' : '') : 'Freedom: no reading yet';
     }
-    const pr = el('div', 'cp-obj cp-price'); pr.append(el('span', 'cp-k', 'Price'));
-    const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
+    const fp = freePlay(r, cg);
+    const pr = el('div', 'cp-obj cp-price' + (fp ? ' cp-days' : '')); pr.append(el('span', 'cp-k', fp ? 'Days' : 'Price'));
+    // free play wears a small calendar page, not a shop tag (Nero, 22 Dec 2026: "you still use a price tag icon")
+    const tag = el('span', 'cp-tag' + (fp ? ' cp-cal' : '')); if (!fp) tag.append(el('i', 'cp-hole'));
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
-    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
+    if (fp) { if (fp.v.length > 4) tag.classList.add('long'); tag.append(...fpFig(fp)); pr.append(tag, fpCap(fp)); pr.title = fp.tip }
+    else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
     else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
     row.append(fun, fr, pr);
     return row;
@@ -244,11 +272,14 @@
   function postcardMarks(r, cg, big) {
     const box = el('div', 'pc-marks' + (big ? ' big' : ''));
     const st = el('div', 'pc-stamp'); const sin = el('div', 'pc-stamp-in');
-    if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; sin.append(el('b', fg.length > 4 ? 'long' : '', fg), el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1‑$2'))); st.title = 'Price: ' + cg.price.big + (cg.price.small ? ' · ' + cg.price.small : '') }
+    const fp = freePlay(r, cg);
+    if (fp) { sin.append(fpFig(fp, fp.v.length > 4 ? 'long' : '')[0], el('small', '', fp.cap)); st.title = fp.tip; st.classList.add('days') } // "~45d" on the stamp (CSS)
+    else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; sin.append(el('b', fg.length > 4 ? 'long' : '', fg), el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1‑$2'))); st.title = 'Price: ' + cg.price.big + (cg.price.small ? ' · ' + cg.price.small : '') }
     else { sin.append(el('b', '', '–'), el('small', '', r.ours ? 'when it ships' : 'checking')); st.title = 'Price: not read yet' }
-    sin.prepend(el('span', 'pc-k', 'Price')); st.append(sin);
+    sin.prepend(el('span', 'pc-k', fp ? 'Days' : 'Price')); st.append(sin);
     const pm = el('div', 'pc-post'), au = cg && cg.audience;
-    const wk = cg && cg.price && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(cg.price.small || '');
+    // the weeks of free play moved into the stamp as days (22 Dec 2026), so the postmark shows the visits
+    const wk = !fp && cg && cg.price && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(cg.price.small || '');
     let v, ring, tip;
     if ((r.solo || (cg && cg.solo)) && au && au.hours) { v = au.hours + 'h'; ring = 'MAIN STORY · ' + au.label.toUpperCase(); tip = 'About ' + au.hours + ' hours for the main story (our estimate): ' + au.label; pm.classList.add('l' + (au.level || 0)) }
     else if (wk) { v = wk[1] + 'wk'; ring = 'OR FREE · WEEKS OF PLAY'; tip = 'Or about ' + wk[1] + ' weeks of free play for the same thing' }
@@ -268,6 +299,7 @@
     if (r.status) bits.push(r.label || STATUS[r.status] || r.status);
     if (r.adult) bits.push('for adults, 18+');
     if (r.solo || (cg && cg.solo)) { const au = cg && cg.audience; if (au && au.hours) bits.push('about ' + au.hours + ' hours for the main story') }
+    else if (freePlay(r, cg)) { const fp = freePlay(r, cg); if (fp.say) bits.push(fp.say); return r.name + (bits.length ? ': ' + bits.join(', ') : '') }
     else { const wk = cg && cg.price && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(cg.price.small || ''); if (wk && cg.price) { bits.push((cg.price.fig || cg.price.big) + ' ' + (cg.price.unit || '') + ', or about ' + wk[1] + ' weeks of free play'); return r.name + ': ' + bits.join(', ') } }
     if (cg && cg.price) bits.push((cg.price.fig || cg.price.big) + (cg.price.unit ? ' ' + cg.price.unit : ''));
     return r.name + (bits.length ? ': ' + bits.join(', ') : '');
@@ -286,7 +318,8 @@
   }
   function card(r, ng, g, slim) {
     // our own games are the highlighted ones: inverted, on a deep blue (Nero, 2 Dec 2026, as on the old Wix shelf; deep blue in round 5)
-    const c = a((r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key), 'gm-card' + (r.ours ? ' ours hl' : '')); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
+    // a card with no page behind it yet (no article or video, 22 Dec 2026) is a plain card, not a link
+    const c = r.nopage ? el('div', 'gm-card gm-nopage') : a((r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key), 'gm-card' + (r.ours ? ' ours hl' : '')); if (r.nopage) c.setAttribute('role', 'group'); c.style.setProperty('--acc', r.accent || 'var(--red)'); c.dataset.say = 'world';
     if (g && g.color) c.style.setProperty('--gc', g.color);
     // the title sits over the bottom of the card's art on a dark band (rounds 5-6); our highlighted cards also carry their
     // own art, blurred and dark, under the body (style check: a flat navy read as "bad")
@@ -311,7 +344,8 @@
     if (!r.ours) { const cg = C.games[r.key] || {}, bits = [], fv = funOf(r), fr = freedom(cg);
       if (fv) bits.push(['Fun', (Math.round(fv * 10) / 10).toFixed(1)]);
       if (fr) bits.push(['Freedom', fr.v + '/100']); else if (cg.audience && cg.audience.hours) bits.push(['Story', cg.audience.hours + 'h']);
-      if (cg.price && cg.price.fig && cg.price.fig !== '€?') bits.push(['Price', cg.price.fig]);
+      const fp = freePlay(r, cg);
+      if (fp) { if (fp.v !== '–') bits.push(['Days', fp.v + (fp.pass ? ' · ' + fp.pass : '')]) } else if (cg.price && cg.price.fig && cg.price.fig !== '€?') bits.push(['Price', cg.price.fig]);
       // the same gauges as inside the rooms (Nero, 17 Dec 2026 19:10: "why don't we have the gauge thing on the front?")
       if (bits.length && !slim) { const t3 = three(r, cg, false); t3.classList.add('mini'); body.append(t3) }
       else if (bits.length) { const sl = el('p', 'gm-scores'); bits.forEach(([k, v]) => { const sp = el('span'); sp.append(el('small', '', k), el('b', '', v)); sl.append(sp) }); body.append(sl) } }
@@ -350,17 +384,18 @@
     const field = (k, v, big) => { if (!v) return; const d = el('div', 'pp-f' + (big ? ' big' : '')); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d) };
     field('Destination', r.name, true);
     field('Issued by', r.maker);
-    const pr = cg && cg.price;
-    if (pr && pr.fig) field('Price of a wish', pr.fig + (pr.unit ? ' ' + pr.unit : ''));
+    const pr = cg && cg.price, fpp = freePlay(r, cg);
+    if (fpp) { if (fpp.say) field('Days', fpp.say.replace(/^./, c => c.toUpperCase())) }
+    else if (pr && pr.fig) field('Price of a wish', pr.fig + (pr.unit ? ' ' + pr.unit : ''));
     else if (pr) field('Price', (pr.small || pr.big).replace(/^./, c => c.toUpperCase()));
-    const wk = pr && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || '');
+    const wk = !fpp && pr && /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || '');
     if (wk) field('Or, for free', 'about ' + wk[1] + ' weeks of play');
     const au = cg && cg.audience; if (au && au.hours) field('Main story', 'about ' + au.hours + ' hours · ' + au.label);
     if (r.count) field('Visits', plural(r.count, 'article') + ' · ' + years(r.years));
     const mrz = el('p', 'pp-mrz'); mrz.setAttribute('aria-hidden', 'true');
     const code = s => String(s || '').toUpperCase().normalize('NFD').replace(/[^A-Z0-9]+/g, '<');
     const l1 = ('P<TZR' + code(r.name) + '<<' + code(r.maker)).padEnd(44, '<').slice(0, 44);
-    const l2 = (code((cg && cg.asOf) || '') + '<' + code(pr && pr.fig ? pr.fig.replace('€', 'EUR') : '') + '<<T0').padEnd(44, '<').slice(0, 44);
+    const l2 = (code((cg && cg.asOf) || '') + '<' + code(fpp ? (pr && pr.days ? pr.days + 'D' : '') : pr && pr.fig ? pr.fig.replace('€', 'EUR') : '') + '<<T0').padEnd(44, '<').slice(0, 44);
     mrz.append(l1, el('br'), l2); pp.append(mrz);
     box.append(pp);
     const f = el('p', 'gm-mfoot'); f.append(a('#analysis', '', 'Fun, Freedom and the full analysis ↓'), ' · ', a('/compass', '', 'How we measure →'));
@@ -388,6 +423,8 @@
     const out = [], pr = cg.price;
     if (pr && pr.fig === '€?') out.push('No fixed price yet: ' + (pr.unit || 'not announced') + '.');
     else if (cg.audience && cg.audience.hours && pr && pr.fig) out.push(pr.fig + ' once, about ' + cg.audience.hours + ' hours of play.');
+    // days, not euros (Nero, 22 Dec 2026), wherever the free-play reading exists
+    else if (pr && pr.days && cg.kind === 'gacha') out.push('On average, ' + (/^per /.test(pr.unit || '') ? pr.unit : 'per ' + (pr.unit || 'wanted unit')) + ': about ' + pr.days + ' days free' + (pr.daysPass ? ', about ' + pr.daysPass + ' days with the monthly pass.' : '.'))
     else if (pr && pr.fig) { const wk = /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || ''); out.push(pr.fig + ' ' + (pr.unit || '') + ' on average' + (wk ? ', or about ' + wk[1] + ' weeks of free play.' : '.')) }
     if (cg.index != null && cg.dims) {
       const d = Object.entries(cg.dims).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
@@ -485,7 +522,7 @@
       if (d.kind === 'gacha') { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
       else { pi('Price of what you want', 'M2'); pi('Everything, all in', 'M3') }
       if (pl.childNodes.length) pr.append(pl);
-      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Weeks of free play" is how long the free income of a player who logs in takes to reach the same unit.'));
+      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Days free" (on the cards) is how long the free income of a player who logs in takes to reach one wanted unit, on average; "with the monthly pass" adds the pass\'s daily currency, and is never counted as free.'));
       grid.append(fun, pr);
       box.append(grid);
       // Freedom
@@ -671,9 +708,11 @@
     }
     // Made by Artache (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
     // Six on show (Nero, 17 Dec 2026): the games he plays now, the newest first; everything else in "All games" below
-    const SHOW = [...(G.showcase || []), G.trying].map(k => k && G.rooms[k]).filter(Boolean);
+    // a ranked game with no page yet still has its card (Nero, 22 Dec 2026: full sheets), from G.cardOnly
+    const ranked0 = k => k && (G.rooms[k] || (G.cardOnly || {})[k]);
+    const SHOW = [...(G.showcase || []), G.trying].map(ranked0).filter(Boolean);
     // the back of the six (Nero, 17 Dec 2026): one button flips every card to the games he still plays sometimes, ranked 1-6
-    const BACK = (G.sometimes || []).map(k => G.rooms[k]).filter(Boolean);
+    const BACK = (G.sometimes || []).map(ranked0).filter(Boolean);
     if (SHOW.length) {
       const s = el('section', 'gm-genre gm-show'); s.id = 'playing';
       const h = el('div', 'gm-made-h'), t = el('h2', '', 'Games we play'), sub = el('p', '', 'Nero\'s picks, ranked. Tap Play to try one yourself.');

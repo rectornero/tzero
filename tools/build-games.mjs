@@ -317,7 +317,12 @@ for (const [k, as] of Object.entries(SHOW_AS)) { const r = out.rooms[k], o = out
 for (const [k, as] of Object.entries(SHOW_AS)) { const r = out.rooms[k], o = out.rooms[as.also]; if (r && r.bare && o && !o.bare) { delete r.bare; r.home = '/games/' + o.key } }
 const offList = {};
 for (const [k, r] of Object.entries(out.rooms)) if (r.bare) { delete r.bare; offList[k] = r; delete out.rooms[k] }
-for (const key of ['showcase', 'sometimes', 'fresh']) out[key] = out[key].filter(k => out.rooms[k]);
+// Full sheets (Nero, 22 Dec 2026: "When I asked to cut the game pages, I didn't mean the game cards"; "the interesting thing
+// was having full sheets!"): a ranked game with no article or video yet keeps its card in his six, with no page behind it.
+// Its room stays off every list (above) and comes back by itself once we write or film something.
+out.cardOnly = {};
+for (const k of [...out.showcase, ...out.sometimes]) if (!out.rooms[k] && offList[k]) { const { posts, rel, yt, ...c } = offList[k]; out.cardOnly[k] = { ...c, nopage: true } }
+for (const key of ['showcase', 'sometimes', 'fresh']) out[key] = out[key].filter(k => out.rooms[k] || out.cardOnly[k]);
 if (out.trying && !out.rooms[out.trying]) out.trying = null;
 fs.writeFileSync(path.join(ROOT, 'tools/games/off-list.json'), JSON.stringify({ _about: 'Games taken off the public lists (Nero, 18 Dec 2026): no article or video of ours yet. Built by tools/build-games.mjs; they come back by themselves once one exists.', rooms: offList }, null, 1));
 fs.writeFileSync(path.join(ROOT, 'assets/games.json'), JSON.stringify(out));

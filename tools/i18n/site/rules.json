@@ -5,6 +5,54 @@
  ],
  "re": [
   [
+   "^On average, (per .+): about (\\d+) days free, about (\\d+) days with the monthly pass\\. Freedom (\\d+) of (\\d+): generous with (.+) \\((\\d+)\\), tight on (.+) \\((\\d+)\\)\\.$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis, circa $3 giorni con il pass mensile. Libertà $4 su $5: più generoso su ⟦$6⟧ ($7), più stretto su ⟦$8⟧ ($9)."
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free\\. Freedom (\\d+) of (\\d+): generous with (.+) \\((\\d+)\\), tight on (.+) \\((\\d+)\\)\\.$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis. Libertà $3 su $4: più generoso su ⟦$5⟧ ($6), più stretto su ⟦$7⟧ ($8)."
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free, about (\\d+) days with the monthly pass\\.$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis, circa $3 giorni con il pass mensile."
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free\\.$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis."
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free, about (\\d+) days with the monthly pass \\(our estimate from the free income\\)$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis, circa $3 giorni con il pass mensile (nostra stima dalle entrate gratuite)"
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free \\(our estimate from the free income\\)$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis (nostra stima dalle entrate gratuite)"
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free, about (\\d+) days with the monthly pass$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis, circa $3 giorni con il pass mensile"
+  ],
+  [
+   "^On average, (per .+): about (\\d+) days free$",
+   "In media, ⟦$1⟧: circa $2 giorni gratis"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now|Paused|Coming soon|Upcoming|In the works), on average, (per .+): about (\\d+) days free, about (\\d+) days with the monthly pass$",
+   "$1: ⟦$2⟧, in media, ⟦$3⟧: circa $4 giorni gratis, circa $5 giorni con il pass mensile"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now|Paused|Coming soon|Upcoming|In the works), on average, (per .+): about (\\d+) days free$",
+   "$1: ⟦$2⟧, in media, ⟦$3⟧: circa $4 giorni gratis"
+  ],
+  [
+   "^(.+): (Playing|Left|Out now|Paused|Coming soon|Upcoming|In the works), free$",
+   "$1: ⟦$2⟧, gratis"
+  ],
+  [
+   "^Days in (.+): $",
+   "Giorni in $1: "
+  ],
+  [
    "^(\\d+) min read$",
    "$1 min di lettura"
   ],
