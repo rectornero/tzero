@@ -873,3 +873,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .gm-show .cp-three.mini .cp-price .cp-tag:has(.fp-pass) .cp-hole{left:5px}
   .gm-show .cp-three.mini{column-gap:4px}
 }
+/* the calendar page for free play (22 Dec 2026): a coloured binding strip on top, no hole, no dashed shop edge */
+.cp-tag.cp-cal{background:#fffdf7;border:1.5px solid #cbbd98;border-radius:6px;padding:9px 9px 4px!important;text-align:center;overflow:hidden;clip-path:none;transform:none;box-shadow:0 2px 0 #e7dcc0}
+.cp-tag.cp-cal::after{content:none}
+.cp-tag.cp-cal::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;margin:0;border:0;border-radius:0;background:var(--acc,#c8361f);width:auto}
+.cp-tag.cp-cal b{color:#13224b}
+.gm-card.hl .cp-tag.cp-cal{background:#fffdf7}

@@ -237,7 +237,8 @@
     }
     const fp = freePlay(r, cg);
     const pr = el('div', 'cp-obj cp-price' + (fp ? ' cp-days' : '')); pr.append(el('span', 'cp-k', fp ? 'Free play' : 'Price'));
-    const tag = el('span', 'cp-tag'); tag.append(el('i', 'cp-hole'));
+    // free play wears a small calendar page, not a shop tag (Nero, 22 Dec 2026: "you still use a price tag icon")
+    const tag = el('span', 'cp-tag' + (fp ? ' cp-cal' : '')); if (!fp) tag.append(el('i', 'cp-hole'));
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
     if (fp) { if (fp.v.length > 4) tag.classList.add('long'); tag.append(...fpFig(fp)); pr.append(tag, fpCap(fp)); pr.title = fp.tip }
