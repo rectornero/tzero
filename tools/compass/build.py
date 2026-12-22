@@ -94,6 +94,8 @@ def price(g, x):
             # perUnit: pulls one wanted unit takes on average under the game's own pity rules
             out['days'] = max(1, round(inc['period'] * inc['perUnit'] / inc['pulls']))
             if inc.get('passPulls'): out['daysPass'] = max(1, round(inc['period'] * inc['perUnit'] / (inc['pulls'] + inc['passPulls'])))
+            # the room's Analysis sentence says weeks: keep it in step with the re-read days
+            out['small'] = f'{unit}: €{x["M2"]:,.0f} or about {max(1, round(out["days"] / 7))} weeks of free play'
         return out
     return {'big': '?', 'small': 'not enough data yet'}
 

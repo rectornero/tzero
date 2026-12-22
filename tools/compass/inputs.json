@@ -3109,6 +3109,12 @@
     "stars": 3.5,
     "date": "2026-12-19",
     "note": "Nero: \"Fun, but too complex.\""
+   },
+   "income": {
+    "pulls": 28,
+    "period": 30,
+    "perUnit": 70.0,
+    "note": "Re-read 22 Dec 2026: about 27-30 free pulls a month from dailies, events, story and guild (chaoszeronightmare.info breakdown; shattered.io says 15-20, so this is the generous end). 1% base, soft pity from 58 (+4.5%), hard 70, 50/50 with carry-over (gachatiers.com): 70 pulls per limited Combatant on average (simulated). No monthly-pass figure found."
    }
   },
   "blue-protocol-star-resonance": {
