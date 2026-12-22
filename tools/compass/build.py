@@ -86,13 +86,14 @@ def price(g, x):
         if x.get('M4'): out['days'] = max(1, round(42 / x['M4']))
         # the same with the game's monthly pass (Nero, 22 Dec 2026: "~X days free, ~Y days with the monthly pass"), only where
         # inputs.json holds the pass's real numbers: its pulls per 30 days and the average pulls one wanted unit takes
-        # where we re-read the free income per patch from current counts (Nero, 22 Dec 2026: "How can it be 52 days with all
-        # the patch's materials?"), that wins over M4: pulls6w free limited pulls per 6-week patch, perUnit pulls one wanted
-        # unit takes on average, pass30 the monthly pass's pulls per 30 days
+        # where we re-read the free income per version from current counts (Nero, 22 Dec 2026: "How can it be 52 days with all
+        # the patch's materials?", "Re-check everything"), that wins over M4
         inc = g.get('income')
         if inc:
-            out['days'] = max(1, round(42 * inc['perUnit'] / inc['pulls6w']))
-            if inc.get('pass30'): out['daysPass'] = max(1, round(42 * inc['perUnit'] / (inc['pulls6w'] + inc['pass30'] * 42 / 30)))
+            # pulls: free limited pulls in one version of `period` days; passPulls: what the monthly pass adds in that time;
+            # perUnit: pulls one wanted unit takes on average under the game's own pity rules
+            out['days'] = max(1, round(inc['period'] * inc['perUnit'] / inc['pulls']))
+            if inc.get('passPulls'): out['daysPass'] = max(1, round(inc['period'] * inc['perUnit'] / (inc['pulls'] + inc['passPulls'])))
         return out
     return {'big': '?', 'small': 'not enough data yet'}
 
