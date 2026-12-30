@@ -42,22 +42,18 @@
   <canvas id="waves" aria-hidden="true"></canvas>
   <div class="open-veil" aria-hidden="true"></div>
   <div class="wrap open-in">
-    <!-- Masthead back (Nero, 30 Dec 2026: "no big floating TZERØ title as before") -->
-    <div class="mast">
-      <h1 class="mark" id="open-h" aria-label="TZERØ: Off the Main Quest."><span class="l" aria-hidden="true">T</span><span class="l" aria-hidden="true">Z</span><span class="l" aria-hidden="true">E</span><span class="l" aria-hidden="true">R</span><button class="portal" id="portal" type="button" aria-label="Ø: open the atlas of game worlds"><span class="pt-window" aria-hidden="true"><i></i></span><span class="pt-glyph" aria-hidden="true">Ø</span></button></h1>
-      <div class="mast-side">
-        <p class="mast-kick">Off the Main Quest.</p>
-        <p class="mast-line">Gacha, traditional RPGs and anime where the story matters: what we love in them, what they cost, and where they can go next. And the home of <b>Contrary Quest</b>.</p>
-        <button class="open-search" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="os-ph">Search <b>185</b> articles</span><kbd aria-hidden="true">/</kbd></button>
-      </div>
-    </div>
-    <div class="badge badge-main badge-shelf" id="studio" role="region" aria-labelledby="studio-h">
+    <!-- Nero, 30 Dec 2026: "Header is wasting space, when everything could happen on the card itself": the floating TZERØ
+         title, the motto, the line, search and the buttons all live on one card. -->
+    <div class="badge badge-main badge-shelf badge-hero" id="studio" role="region" aria-labelledby="open-h">
       <div class="pt-type badge-type" aria-hidden="true"><span class="pt-ring">Ø</span><svg class="pt-star" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div>
-      <h2 id="studio-h" class="badge-logo badge-head">The games we play, <em>and the one we make.</em></h2>
+      <div class="badge-mast">
+        <h1 class="mark" id="open-h" aria-label="TZERØ: Off the Main Quest."><span class="l" aria-hidden="true">T</span><span class="l" aria-hidden="true">Z</span><span class="l" aria-hidden="true">E</span><span class="l" aria-hidden="true">R</span><button class="portal" id="portal" type="button" aria-label="Ø: open the atlas of game worlds"><span class="pt-window" aria-hidden="true"><i></i></span><span class="pt-glyph" aria-hidden="true">Ø</span></button></h1>
+        <p class="badge-motto2">Off the Main Quest.</p>
+      </div>
       <div class="badge-txt">
-        <p class="badge-kick">Welcome to TZERØ.</p>
-        <p class="badge-lede">Stories you can play, simple to build and built to last. One person, many drafts.</p>
+        <p class="badge-lede">Gacha, traditional RPGs and anime where the story matters: what we love in them, what they cost, and where they can go next. And the home of <b>Contrary Quest</b>.</p>
         <ul class="badge-facts"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 14.5h-4l-.7 1.1A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.6" cy="13" r=".6" fill="currentColor"/></svg><span><b id="n-games">1</b> flagship game in the works</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span><b id="n-articles">185</b> articles since 2017</span></li></ul>
+        <button class="open-search" id="open-search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="os-ph">Search <b>185</b> articles</span><kbd aria-hidden="true">/</kbd></button>
         <p class="badge-cta"><a class="cta" href="/studio">Meet the studio <span aria-hidden="true">→</span></a><a class="cta2" href="/story" data-say="story">Read the story</a></p>
       </div>
     </div>
@@ -67,7 +63,7 @@
 <main class="home-main" id="now">
 
   <section class="band wrap" id="our-games" aria-labelledby="og-h">
-    <div class="band-h"><div><p class="eyebrow">01 · Our games</p><h2 id="og-h">What we're making</h2><p class="og-sub">One flagship, one side project.</p></div><a href="/studio#workbench">On the workbench →</a></div>
+    <div class="band-h band-slim"><h2 id="og-h">What we're making <small>one flagship, one side project</small></h2><a href="/studio#workbench">On the workbench →</a></div>
     <!-- Nero, 30 Dec 2026: Contrary Quest is the flagship and gets one page; ConQuest carries on beside it; every other
          game is paused. No AI art showcases our games, so these two cards are words until real screenshots arrive. -->
     <ul class="og-grid og-focus">

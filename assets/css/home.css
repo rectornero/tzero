@@ -431,3 +431,19 @@ body > .ticker{margin:0}
 .type-bg{top:auto;bottom:-.28em;transform:rotate(-6deg);-webkit-text-stroke-color:rgba(163,39,31,.17)}
 .og-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.2)}
 .badge-type .pt-ring{-webkit-text-stroke-color:rgba(255,90,95,.26)}
+/* the header lives on the card (Nero, 30 Dec 2026) */
+.badge-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0;padding:clamp(24px,3.4vw,42px)}
+.badge-mast{display:grid;gap:12px;align-content:center}
+.badge-hero .mark{color:#fbf8f1;font-size:clamp(64px,9vw,136px);text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.badge-hero .portal{color:#ff5a5f}
+.badge-motto2{margin:0;font:800 clamp(24px,2.8vw,38px)/1.05 var(--display);letter-spacing:-.02em;color:#ffb4a8}
+.badge-hero .badge-lede{max-width:44ch}
+.badge-hero .badge-facts{margin-bottom:14px}
+.badge-hero .open-search{margin:0 0 16px;max-width:420px}
+.badge-hero .pt-ring{-webkit-text-stroke-color:rgba(255,90,95,.22)}
+.badge-hero .pt-star{left:auto;right:6%;top:10%;width:clamp(44px,5vw,70px)}
+.band-slim{align-items:baseline}
+.band-slim h2{margin:0;font-size:clamp(26px,3vw,36px)}
+.band-slim h2 small{margin-left:10px;font:500 14px var(--body);letter-spacing:0;color:#47648c}
+@media (max-width:640px){.badge-hero{grid-template-columns:minmax(0,1fr)}.badge-hero .mark{font-size:clamp(56px,17vw,90px)}}
+.badge-hero .pt-star{right:auto;left:47%;top:12%}
