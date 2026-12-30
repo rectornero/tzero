@@ -378,3 +378,21 @@ body > .ticker{margin:0}
 .extras-h{margin-top:clamp(34px,4vw,52px)!important;padding-top:16px;border-top:2px solid #13224b;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#13224b;margin-bottom:14px}
 .extras-h{border-top:0;padding-top:0}.extras-h::before{content:"";display:block;height:2px;background:#13224b;margin-bottom:16px}
 .extras-h{display:block}
+/* Our games band (Nero, 30 Dec 2026): Contrary Quest as the flagship, ConQuest beside it, the rest paused. Word cards on
+   parchment until real screenshots arrive (no AI art on our games, no code-drawn pictures). */
+.og-grid.og-focus{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:none}
+.og-words .pc{min-height:250px;display:flex;align-items:flex-end;background:#f4ecd9;color:#2a1d12;border:1px solid #d9c7a3;border-radius:var(--r,16px);text-decoration:none}
+.og-words .pc-in{position:static;background:none;padding:clamp(18px,3vw,30px);display:grid;gap:8px;text-shadow:none}
+.og-words .pc-in small{color:#6b4e1f!important}
+.og-words .pc-in b{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,52px);line-height:1;color:#2a1d12}
+.og-words .pc-in>span{display:block!important;color:#2a1d12;font-size:17px;line-height:1.5;max-width:52ch}
+.og-words .pc-in .go{color:#8e2119;font-weight:700}
+.og-cq .cq-c{color:#a3271f}
+.og-side .pc{background:#e6eedb;border-color:#b9c9a4}
+.og-side .pc-in b{font-size:clamp(28px,3.4vw,40px)}
+.og-words .pc:hover,.og-words .pc:focus-visible{border-color:#8e2119}
+.og-paused{margin:14px 0 0;font-size:16px;line-height:1.6;max-width:80ch}
+@media (max-width:640px){.og-grid.og-focus{grid-template-columns:minmax(0,1fr)}.og-words .pc{min-height:0}}
+.og-words .pc::after{display:none}
+.og-words .pc-in .go{background:none;padding:0;margin-top:4px;font:700 15px var(--display)}
+.og-paused a{text-decoration:underline;text-underline-offset:2px}

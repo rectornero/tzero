@@ -1,0 +1,214 @@
+## 1
+Un gioco di punta, un progetto parallelo.
+## 2
+<1><2><3>Gioco di punta · GdR fantasy tradizionale · in sviluppo</3><4><5>C</5>ontrary Quest</4><6>Antieroi che scappano dalla missione principale per provare a vivere una vita felice. Sono degli outsider, e non ci riescono granché. Difficile dall'inizio alla fine, senza gioco automatico.</6><7>Visita la pagina →</7></2></1>
+## 3
+<1><2><3>Progetto parallelo · roguelite</3><4>ConQuest</4><5>Il nostro roguelite continua accanto al gioco di punta, con una nuova veste nel mondo fantasy di Contrary Quest.</5><6>Vedi la sua stanza →</6></2></1>
+## 4
+<1><2>Pubblicato da Artache Creative Studio</2></1><3/>Dalle persone. Per le persone.
+## 5
+=
+## 6
+=
+## 7
+Il nostro gioco di punta e il suo progetto parallelo.
+## 8
+Contrary Quest: il nostro gioco, di punta · in sviluppo
+## 9
+<1>Spazio per un'immagine</1><2>Gli screenshot dalla build arriveranno più avanti</2>
+## 10
+Contrary Quest: Conquest: il nostro gioco, progetto parallelo · in lavorazione
+## 11
+Sul banco di lavoro <1>un gioco di punta, un progetto parallelo</1>
+## 12
+<1><2><3>Gioco di punta · GdR fantasy tradizionale · in sviluppo</3><4><5>C</5>ontrary Quest</4><6>Antieroi che scappano dalla missione principale per provare a vivere una vita felice. Sono degli outsider, e non ci riescono granché. Un gioco difficile, senza gioco automatico, dove tutto è una scoperta. La raccolta di creature e una simulazione di vita arriveranno più avanti, come Contrary Worlds.</6><7>Visita la pagina →</7></2></1>
+## 13
+In pausa per ora
+## 14
+Dalle persone. Per le persone. <1>il metodo</1>
+## 15
+Artisti fin dall'inizio.
+## 16
+I giochi sono fatti da persone: le idee, le storie, i personaggi e le scelte. Artache dà spazio agli artisti fin dal primo giorno: personaggi e mostri vengono da pochi artisti scelti da noi, da commissioni, o dalle mani di Nero e del team. Le mappe sono disegnate a mano dal gruppo REFMAP.
+## 17
+L'IA resta uno strumento discreto.
+## 18
+La usiamo soprattutto per il codice, per editor che ci aiutano a creare e per piccoli tocchi di interfaccia, animazione e particelle. <1>Come usiamo l'IA</1>
+## 19
+Come usiamo l'IA <1>in breve</1>
+## 20
+<1>Niente arte IA su personaggi o mostri.</1> Vengono dai pacchetti di pochi artisti, da commissioni, o dalle mani di Nero e del team. Le mappe sono disegnate a mano dal gruppo REFMAP.
+## 21
+<1>L'IA aiuta nel resto.</1> Soprattutto nel codice, per tagliare il lavoro ripetitivo e costruire editor che sostengono la nostra creatività, più piccoli dettagli di interfaccia, animazione e particelle. Claude scrive anche gli articoli firmati "di Claude".
+## 22
+<1>IA e arte restano separate.</1> Racconteremo come le teniamo distinte e come usiamo ciascuna in modo giusto, perché il lavoro fatto dalle persone va protetto.
+## 23
+<1>Mostriamo come nascono le cose.</1> Niente lezioni: mostriamo il nostro lavoro, e le critiche sono benvenute, anche da chi non è d'accordo con questo uso dell'IA.
+## 24
+Alcune immagini più vecchie su questo sito, e i ritratti di Mist, Rain e Ache, sono state fatte con l'IA. Lo dicono dove compaiono.
+## 25
+Un modello di immagini di OpenAI. Ha fatto i ritratti di Mist, Rain e Ache e alcune copertine più vecchie, dai prompt e dagli schizzi di Nero. Non fa arte per i nostri giochi.
+## 26
+Artache Creative Studio è uno studio di giochi indipendente: GdR, visual novel e giochi di carte, fatti dalle persone, per le persone. Contrary Quest, un GdR fantasy tradizionale, è il gioco di punta.
+## 27
+Un mondo di Artache · in archivio
+## 28
+Il piano era un inizio gratuito, poi ogni boss come un capitolo della storia. Il gioco non uscirà; ora lo studio lavora a <1>Contrary Quest</1>.
+## 29
+Vedi Contrary Quest <1>→</1>
+## 30
+Un Jam Jar di Artache · in pausa
+## 31
+<1>Prossimo passo:</1> in pausa mentre lo studio lavora a Contrary Quest
+## 32
+<1>Vedi Contrary Quest</1> <2>Tutti i giochi</2>
+## 33
+Arte creata con GPT Images dal reparto arte di Artache a partire dai nostri design; codice e testi con Claude; regia di Nero. <1>Dalle persone. Per le persone.</1> <2>Artache Creative Studio</2>
+## 34
+Piante metal che cantano J-pop zuccheroso, in un giardino dove fare giardinaggio è tabù. Un giardino da unire con battaglie di carte su griglia, dai Jam Jars di Artache, in pausa per ora.
+## 35
+Il gioco di punta di Artache · in sviluppo
+## 36
+<1><2>C</2>ontrary Quest</1><3>Un GdR fantasy tradizionale</3>
+## 37
+Antieroi che scappano dalla missione principale per provare a vivere una vita felice.
+## 38
+Sono degli outsider, e non ci riescono granché.
+## 39
+GdR fantasy
+## 40
+Niente gioco automatico
+## 41
+Da qualche parte in questo mondo c'è una missione principale, e un eroe che dovrebbe affrontarla. Il nostro gruppo se ne va. Vuole qualcosa di più piccolo e più difficile da trovare: <1>una vita felice</1>. Sono degli outsider, non dei prescelti, e continuano a sbagliare.
+## 42
+Questo è Contrary Quest come doveva essere fin dall'inizio: un GdR fantasy tradizionale.
+## 43
+Difficile dall'inizio alla fine
+## 44
+Tutto è una scoperta
+## 45
+Più avanti: Contrary Worlds
+## 46
+La raccolta di creature e una simulazione di vita arriveranno più avanti, con il nome Contrary Worlds.
+## 47
+Come nasce
+## 48
+Personaggi e mostri sono disegnati da persone: comprati come pacchetti da pochi artisti scelti da noi (Archeia, per esempio), o disegnati a mano da Nero e dal team. Teniamo corta la lista degli artisti, perché il gioco abbia un solo stile. Le mappe sono disegnate a mano dal gruppo REFMAP.
+## 49
+L'IA si usa per interfaccia, animazioni ed effetti particellari, mai per personaggi o mostri. Più di tutto aiuta con il codice: taglia il lavoro ripetitivo e ci permette di costruire editor che sostengono la nostra creatività. Mostriamo come nasce il gioco man mano, e le critiche sono benvenute. <1>Come usiamo l'IA</1>
+## 50
+Gli screenshot dalla build compariranno qui man mano che il gioco cresce.
+## 51
+In parallelo: ConQuest
+## 52
+ConQuest, il nostro roguelite, continua come progetto parallelo, legato stretto all'arte e al mondo di Contrary Quest. Potrà restare un gioco a sé, o diventare un gioco extra o una modalità dentro Contrary Quest. <1>Vedi la sua stanza</1>
+## 53
+<1>In sviluppo.</1> Non ci sono ancora data, prezzo o pagina nello store. I devlog compariranno nella <2>sezione Devlog</2>.
+## 54
+Da dove viene
+## 55
+Contrary Quest è il gioco di punta di Artache Creative Studio: un GdR fantasy tradizionale su antieroi che scappano dalla missione principale per provare a vivere una vita felice. Difficile, senza gioco automatico. In sviluppo.
+## 56
+Punti di salvataggio <1>dodici salvataggi, dal più vecchio</1>
+## 57
+Ritorno alla missione <1>un gioco di punta</1>
+## 58
+Così Artache torna dove tutto è cominciato: <1>Contrary Quest</1>, un GdR fantasy tradizionale su antieroi che scappano dalla missione principale per provare a vivere una vita felice. Personaggi e mostri vengono dagli artisti, le mappe dal gruppo REFMAP, e l'IA resta uno strumento discreto. Starchasers è chiuso e resta in archivio; ogni altro progetto riposa, tranne ConQuest. Stai leggendo l'ultimo salvataggio.
+## 59
+<1>Starchasers, in archivio</1>
+## 60
+<1>Come usiamo l'IA</1>
+## 61
+In pausa
+## 62
+Di nuovo il gioco di punta dello studio, un GdR fantasy tradizionale. Ora i suoi personaggi vengono dagli artisti. <1>Vedi la pagina →</1>
+## 63
+Ogni progetto di Artache ha uno slot. Contrary Quest è quello che si sta scrivendo ora; gli altri riposano finché non sarà più avanti.
+## 64
+Ritorno a Contrary Quest
+## 65
+Starchasers chiude e resta in archivio. Contrary Quest, un GdR fantasy tradizionale, diventa il gioco di punta, il motto diventa “By People. For People.”, e gli altri giochi riposano per un po'.
+## 66
+Il nostro GdR fantasy tradizionale: antieroi che scappano dalla missione principale per provare a vivere una vita felice. Difficile, senza gioco automatico.
+## 67
+<1>Artache</1><2>Di punta · in sviluppo</2><3>GdR a turni e tattici</3>
+## 68
+<1>Artache</1><2>Di punta · in sviluppo</2>
+## 69
+Contrary Cards: il nostro gioco, in pausa
+## 70
+<1>Artache</1><2>In pausa</2>
+## 71
+<1>Artache</1><2>In pausa</2><3>Giochi di carte</3>
+## 72
+Contrary Garden: My Grass Looks Darker: il nostro gioco, in pausa
+## 73
+LimOut: Overgame: il nostro gioco, in pausa
+## 74
+Liminal Outliers: il nostro gioco, in pausa
+## 75
+Il nostro roguelite, che continua come progetto parallelo e prende una nuova veste nel mondo fantasy di Contrary Quest.
+## 76
+<1>Artache</1><2>Progetto parallelo · in lavorazione</2><3>GdR open world e d’azione</3>
+## 77
+=
+## 78
+=
+## 79
+<1>Artache</1><2>In pausa</2><3>Competitivi e strategici</3>
+## 80
+<1>Artache</1><2>In pausa</2><3>Giochi narrativi e visual novel</3>
+## 81
+LimOut: Lost Memories: il nostro gioco, in pausa
+## 82
+<1>#</1> gioco di punta in lavorazione
+## 83
+<1>In pausa per ora:</1> <2>Liminal Outliers</2>, <3>LimOut: Lost Memories</3>, <4>Contrary Cards</4>, <5>LimOut: Overgame</5>, <6>Contrary Garden</6> e <7>Our Place</7>. <8>Starchasers</8> ha chiuso il # dicembre # e resta in archivio.
+## 84
+<1><2/>#</1><3>Artache</3><4>Di punta · in sviluppo</4>
+## 85
+<1><2/>#</1><3>Artache</3><4>Progetto parallelo · in lavorazione</4>
+## 86
+<1>In pausa o in archivio: </1><2>Contrary Quest: Starchasers</2> (in archivio · chiuso il # dic #), <3>Contrary Cards</3> (in pausa), <4>LimOut: Overgame</4> (in pausa), <5>Liminal Outliers</5> (in pausa), <6>LimOut: Lost Memories</6> (in pausa), <7>Contrary Garden: My Grass Looks Darker</7> (in pausa) e <8>Contrary Quest: Our Place</8> (in pausa).
+## 87
+<1>#</1><2>gioco di punta, un progetto parallelo</2>
+## 88
+<1># + artisti</1><2>un autore, artisti scelti da noi, l'IA come strumento discreto</2>
+## 89
+<1>Contrary Quest: Starchasers</1>, il nostro GdR fantascientifico, ha chiuso il # dicembre #. La sua pagina e i suoi devlog restano in archivio, così com'erano.
+## 90
+<1>In archivio.</1> Starchasers ha chiuso il # dicembre #. Ora il gioco di punta dello studio è <2>Contrary Quest</2>, un GdR fantasy tradizionale. Questa pagina e i suoi devlog restano così com'erano.
+## 91
+Chiuso il # dicembre #.
+## 92
+Un accogliente GdR gacha fantascientifico in cui l'equipaggio dell'astronave Contrary parte per liberare il gacha stesso, un boss alla volta. Pixel art, fatto in Godot, per Android e PC. In archivio: chiuso il # dicembre #.
+## 93
+<1>In pausa.</1> Contrary Garden riposa mentre lo studio lavora a <2>Contrary Quest</2>. L'ultima build di prova per Android è la #. Quando tornerà, è ancora pensato per itch.io con un acquisto unico.
+## 94
+<1>In pausa</1>, con build di prova per Windows e Android alla #. Our Place è nato come storia secondaria "dopo il tour" di <2>Contrary Quest: Starchasers</2>, che ha chiuso il # dicembre #. Ora lo studio lavora a <3>Contrary Quest</3>. Non ci sono pagina nello store, data o prezzo.
+## 95
+Licenza a terra a Halcyon Springs, e finalmente hai il coraggio di chiedere a qualcuno di uscire. Un gioco romantico per adulti (#+) di Artache, in pausa per ora.
+## 96
+Per un po' la serie è andata nello spazio, come <1>Contrary Quest: Starchasers</1>. Starchasers ha chiuso il # dicembre #; la sua pagina e i suoi devlog restano in archivio, così com'erano.
+## 97
+=
+## 98
+# · di nuovo il gioco di punta
+## 99
+<1>Starchasers, in archivio</1> <2>dicembre #</2>
+## 100
+Contrary Quest: Starchasers: il nostro gioco, in archivio · chiuso il # dic #
+## 101
+<1>Artache</1><2>In archivio · chiuso il # dic #</2>
+## 102
+Il nostro GdR fantascientifico, chiuso il # dicembre #. La sua pagina e i suoi devlog restano in archivio.
+## 103
+<1>Artache</1><2>In archivio · chiuso il # dic #</2><3>GdR a turni e tattici</3>
+## 104
+Il nostro GdR fantascientifico, chiuso il # dicembre #. La sua pagina e i suoi devlog restano in archivio. Contrary Quest: Starchasers su TZERØ: # articoli, un gioco di…
+## 105
+Contrary Quest: Our Place: il nostro gioco, in pausa, per adulti, #+
+## 106
+<1>Artache</1><2>In pausa</2><3>#+</3>
+## 107
+<1>Artache</1><2>In pausa</2><3>#+</3><4>Giochi narrativi e visual novel</4>

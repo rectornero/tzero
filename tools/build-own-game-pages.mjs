@@ -36,7 +36,7 @@ const VALUES = `<ul class="jj-values">
 <li>No timers and no streaks</li>
 <li>An "Unchain time" button next to every date</li>
 </ul>`;
-const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>With AI. For People.</b> <a href="/studio">Artache Creative Studio</a></p>`;
+const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>By People. For People.</b> <a href="/studio">Artache Creative Studio</a></p>`;
 
 const GAMES = [];
 
@@ -71,11 +71,11 @@ const GAMES = [];
     key: G, theme: 'jj-garden',
     fonts: 'family=Metal+Mania&family=New+Rocker&family=Inter:wght@400;600;800',
     title: 'Contrary Garden: My Grass Looks Darker', short: 'Contrary Garden',
-    desc: 'Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache\'s Jam Jars, in development for Android.',
+    desc: 'Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache\'s Jam Jars, paused for now.',
     share: P('cg-social-card-1200x630') || hero, shareAlt: 'Contrary Garden: My Grass Looks Darker',
     head: `<header class="jj-hero">${img(hero, 'A Skulled One gardener tends metal flowers under a blood moon', '100vw', { cls: 'jj-hero-bg', eager: true })}
 <div class="jj-hero-in">
-<p class="jj-kick">An Artache Jam Jar · in development · coming to itch.io</p>
+<p class="jj-kick">An Artache Jam Jar · paused</p>
 <h1>${logo ? img(logo, 'Contrary Garden: My Grass Looks Darker', '(max-width: 640px) 90vw, 560px', { cls: 'jj-logo', eager: true }) + img(tagline, '', '(max-width: 640px) 70vw, 400px', { cls: 'jj-tagline', eager: true }) : '<span class="jj-title">Contrary Garden</span><span class="jj-sub">My Grass Looks Darker</span>'}</h1>
 <p class="jj-hook">Metal plants that sing sugary J-pop, in a garden where gardening is taboo.</p>
 <p class="jj-hook2">The only enemy in this garden is the gardener.</p>
@@ -102,8 +102,8 @@ ${vorga ? `<figure class="jj-vorga">${img(vorga, 'Mother Vorga, judge of the Tri
 ${shots ? `<section class="jj-sec" id="gallery"><h2>From the test build</h2><div class="jj-phones">${shots}</div><p class="jj-note">Real screens from the 0.16.8 Android test build.</p></section>` : ''}
 ${clips ? `<section class="jj-sec" id="clips"><h2>See it move</h2><div class="jj-phones jj-clips">${clips}</div><p class="jj-note">Short captures from the test builds of 10 December, with no sound.</p></section>` : ''}
 <section class="jj-sec" id="status"><h2>Status and what's next</h2>
-<p class="jj-lead"><b>In development.</b> The current Android test build is 0.16.8. Contrary Garden is coming to itch.io as a one-time purchase, with Google Play later. The store link goes here once the page exists.</p>
-<div class="jj-follow"><a class="jj-btn" href="#letters">Get a letter when it's out</a> <a class="jj-btn ghost" href="/games">All games</a></div>
+<p class="jj-lead"><b>Paused.</b> Contrary Garden is resting while the studio works on <a href="/contrary-quest">Contrary Quest</a>. The last Android test build is 0.16.8. When it comes back, it's still meant for itch.io as a one-time purchase.</p>
+<div class="jj-follow"><a class="jj-btn" href="/contrary-quest">See Contrary Quest</a> <a class="jj-btn ghost" href="/games">All games</a></div>
 </section>
 <section class="jj-sec" id="credits"><h2>Our rules, and who made it</h2>
 ${VALUES}
@@ -147,11 +147,11 @@ ${HONEST}
     key: G, theme: 'jj-place', gate: true,
     fonts: 'family=Cinzel:wght@600;700&family=Nunito:wght@400;700&family=Caveat:wght@600',
     title: 'Contrary Quest: Our Place', short: 'Our Place',
-    desc: 'Shore leave at Halcyon Springs, and you\'ve finally got the nerve to ask someone out. A romance game for adults (18+) from Artache, in development for Windows and Android.',
+    desc: 'Shore leave at Halcyon Springs, and you\'ve finally got the nerve to ask someone out. A romance game for adults (18+) from Artache, paused for now.',
     share: P('op-social-card-1200x630') || hero, shareAlt: 'Contrary Quest: Our Place',
     head: `<header class="jj-hero">${img(hero, 'The Night Pier at Halcyon Springs at dusk, lanterns along a wooden pier and a lighthouse across the water', '100vw', { cls: 'jj-hero-bg', eager: true })}${img(lineup, 'Aria, Charlotte, Clem, Delia and Mara in their own outfits', '(max-width: 760px) 90vw, 560px', { cls: 'jj-lineup', eager: true })}
 <div class="jj-hero-in">
-<p class="jj-kick">An Artache Jam Jar · in development</p>
+<p class="jj-kick">An Artache Jam Jar · paused</p>
 <h1><span class="jj-sub">Contrary Quest</span><span class="jj-title">Our Place</span></h1>
 <p class="jj-rating"><b>18+</b> For adults (18+). Romance and intimacy, kept off screen.</p>
 <p class="jj-hook">Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out.</p>
@@ -178,7 +178,7 @@ ${HONEST}
 </section>
 ${shots ? `<section class="jj-sec" id="gallery"><h2>From the test build</h2><div class="jj-wide">${shots}</div></section>` : ''}
 <section class="jj-sec" id="status"><h2>Status</h2>
-<p class="jj-lead"><b>In development</b>, with Windows and Android test builds at 1.9.3. Our Place is an "after the tour" side story of <a href="/starchasers">Contrary Quest: Starchasers</a>, in its own continuity, so it comes out after Starchasers. There's no store page, date or price yet.</p>
+<p class="jj-lead"><b>Paused</b>, with Windows and Android test builds at 1.9.3. Our Place began as an "after the tour" side story of <a href="/starchasers">Contrary Quest: Starchasers</a>, which was sunset on 30 December 2026. The studio is working on <a href="/contrary-quest">Contrary Quest</a> now. There's no store page, date or price.</p>
 <div class="jj-follow"><a class="jj-btn ghost" href="/games">All games</a></div>
 </section>
 <section class="jj-sec" id="credits"><h2>Our rules, and who made it</h2>
@@ -209,6 +209,73 @@ ${HONEST}
 html.jj-gated body>*:not(.jj-gate){visibility:hidden}
 @media (max-width:900px){.jj-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.jj-wide{grid-template-columns:minmax(0,1fr)}}`,
+  });
+}
+
+// ---------------------------------------------------------------- Contrary Quest (CQRPG), the studio's flagship
+// Nero's brief, 30 Dec 2026: Starchasers is sunset; the flagship is Contrary Quest, a traditional fantasy RPG, "as the
+// game was first meant to be". One single page for the project. No AI art showcases it: characters and monsters come
+// from artists (asset packs, commissions, Nero's and the team's own drawings), maps are hand-drawn by the REFMAP group.
+// Until real screenshots from the build arrive, the page is words only (no AI pictures, no code-drawn ones).
+// Copy rules: plain, only what the brief says; no date, price, platform or store link the game hasn't got.
+{
+  const G = 'contrary-quest';
+  GAMES.push({
+    key: G, theme: 'jj-quest',
+    fonts: 'family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;600;800',
+    title: 'Contrary Quest', short: 'Contrary Quest',
+    desc: 'Contrary Quest is the flagship of Artache Creative Studio: a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. Hard, with no auto-play. In development.',
+    share: null, shareAlt: 'Contrary Quest',
+    head: `<header class="jj-hero">
+<div class="jj-hero-in">
+<p class="jj-kick">Artache's flagship · in development</p>
+<h1><span class="jj-title"><span class="cq-c">C</span>ontrary Quest</span><span class="jj-sub">A traditional fantasy RPG</span></h1>
+<p class="jj-hook">Antiheroes who run away from the main quest to try to live a happy life.</p>
+<p class="jj-hook2">They're outliers, and they aren't very good at it.</p>
+<ul class="jj-chips" aria-label="At a glance"><li>Fantasy RPG</li><li>Hard all the way</li><li>No auto-play</li><li>In development</li></ul>
+</div></header>`,
+    body: `
+<section class="jj-sec" id="pitch"><h2>The pitch</h2>
+<p class="jj-lead">Somewhere in this world there's a main quest, and a hero who is supposed to take it. Our party walks away from it. They want something smaller and harder to find: <b>a happy life</b>. They're outliers, not chosen ones, and they keep getting it wrong.</p>
+<p>The main story is very hard on purpose. Not being a hero, and still moving forward on the main path, can be extremely hard, and the game wants you to feel that.</p>
+<p>This is Contrary Quest as it was first meant to be: a traditional fantasy RPG.</p>
+</section>
+<section class="jj-sec" id="play"><h2>How it plays</h2>
+<div class="jj-modes">
+<div><h3>Hard, all the way</h3><p>A game that keeps challenging you, from the first road to the last. Fights ask for your attention every turn.</p></div>
+<div><h3>No auto-play</h3><p>You play every turn yourself. There's no auto-battle to leave running.</p></div>
+<div><h3>Everything is a discovery</h3><p>Places, people and ways to play are there to be found, not handed out on a list.</p></div>
+<div><h3>Later: Contrary Worlds</h3><p>Creature collection and a life-sim come later, under the name Contrary Worlds.</p></div>
+</div>
+</section>
+<section class="jj-sec" id="made"><h2>How it's made</h2>
+<p class="jj-lead">Characters and monsters are drawn by people: bought as asset packs from a few artists we chose (Archeia, for one), or drawn by hand by Nero and the team. We keep the list of artists short, so the game has one look. The maps are hand-drawn by the REFMAP group.</p>
+<p>For the main characters, we may go back to the pack the game started with, or commission all of them as one of the first big steps.</p>
+<p>AI is used for the interface, animations and particle effects, never for characters or monsters. Most of all it helps with code: it cuts repetitive work and lets us build editors that support our own creativity. We show how the game is made as we go, and criticism is welcome. <a href="/studio#ai">How we use AI</a></p>
+<p class="cq-shots">Screenshots from the build will appear here as the game grows.</p>
+</section>
+<section class="jj-sec" id="side"><h2>On the side: ConQuest</h2>
+<p>ConQuest, our roguelite, carries on as a side project, tightly knit with Contrary Quest's art and world. It may stay a game of its own, or become an extra game or a mode inside Contrary Quest. <a href="/games/survivathon">See its room</a></p>
+</section>
+<section class="jj-sec" id="status"><h2>Status</h2>
+<p class="jj-lead"><b>In development.</b> There's no date, price or store page yet. Devlogs will show up in the <a href="/posts/categories/devlog">Devlog section</a>.</p>
+<div class="jj-follow"><a class="jj-btn" href="/studio">Meet the studio</a> <a class="jj-btn ghost" href="/games">All games</a></div>
+</section>
+<section class="jj-sec" id="history"><h2>Where it comes from</h2>
+<p>For a while the series went to space, as <a href="/starchasers">Contrary Quest: Starchasers</a>. Starchasers was sunset on 30 December 2026; its page and devlogs stay in the archive, as they were.</p>
+</section>`,
+    css: `
+.jj-quest{--jj-bg:#f4ecd9;--jj-ink:#2a1d12;--jj-card:#fbf6ea;--jj-acc:#a3271f;--jj-acc-ink:#8e2119;--jj-head:"IM Fell English",Georgia,serif;--jj-text:"Inter",system-ui,sans-serif;--jj-hero:#2d3b26;--jj-line:#d9c7a3}
+.jj-quest .jj-hero{min-height:min(62vh,520px);background:radial-gradient(120% 90% at 20% 0%,#4b5e3b 0%,#2d3b26 55%,#1d2618 100%)}
+.jj-quest .jj-hero::after{background:linear-gradient(0deg,rgba(18,24,14,.7) 0%,rgba(18,24,14,0) 70%)}
+.jj-quest .jj-title{font-family:"IM Fell English",Georgia,serif;font-weight:400;letter-spacing:0!important}
+.jj-quest .jj-hero h1 span{letter-spacing:0!important;word-spacing:normal}
+.jj-quest .cq-c{color:#e0574a}
+.jj-quest .jj-sub{font-family:"IM Fell English SC",Georgia,serif}
+.jj-quest .jj-kick{color:#e6d9b8}.jj-quest .jj-hook2{color:#f4ecd9;font-style:italic}
+.jj-quest .jj-modes>div{background:var(--jj-card);border:1px solid var(--jj-line)}
+.jj-quest .jj-modes>div:nth-child(4){background:#e6eedb}
+.cq-shots{border:2px dashed var(--jj-line);border-radius:14px;padding:18px 20px;font-size:16px!important;max-width:none!important}`,
   });
 }
 

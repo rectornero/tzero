@@ -58,7 +58,8 @@
       else if (big && r.art.from) { const c = el('figcaption', '', 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
       f.classList.add('gpt-slot'); f.dataset.slot = 'keyart-' + r.key;
-      const b = el('div', 'slot-box'); b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', 'Picture coming with the next GPT Images pass'));
+      const b = el('div', 'slot-box'); // our own games show no AI art (Nero, 30 Dec 2026): their slot waits for real screenshots from the build
+      b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', r.ours ? 'Screenshots from the build come later' : 'Picture coming with the next GPT Images pass'));
       f.append(b);
     }
     return f;
@@ -755,7 +756,7 @@
     const ours = OO.map(k => G.rooms[k]).filter(Boolean);
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made gm-show'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, ranked by Nero.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our flagship and its side project.'));
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       ours.forEach((r, i) => {
         const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
@@ -764,7 +765,15 @@
         const top = b.querySelector('.gm-top'); (top || b).prepend(n);
         const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
       });
-      s.append(h, grid); parts.push(s);
+      s.append(h, grid);
+      // the paused and archived ones (Nero, 30 Dec 2026), as one line of links under the two cards
+      const rest = Object.values(G.rooms).filter(r => r.ours && !OO.includes(r.key));
+      if (rest.length) {
+        const p = el('p', 'gm-paused'); p.append(el('b', '', 'Paused or archived: '));
+        rest.forEach((r, i) => { if (i) p.append(i === rest.length - 1 ? ' and ' : ', '); const l = a(r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key, '', r.name); p.append(l); p.append(' (' + (r.label || STATUS[r.status] || r.status).toLowerCase() + ')') });
+        p.append('.'); s.append(p);
+      }
+      parts.push(s);
     }
     const allOwners = new Set(), arch = [];
     [...G.genres, SOLO].forEach(g => {
