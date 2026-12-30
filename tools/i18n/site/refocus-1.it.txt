@@ -93,7 +93,7 @@ La raccolta di creature e una simulazione di vita arriveranno più avanti, con i
 ## 47
 Come nasce
 ## 48
-Personaggi e mostri sono disegnati da persone: comprati come pacchetti da pochi artisti scelti da noi (Archeia, per esempio), o disegnati a mano da Nero e dal team. Teniamo corta la lista degli artisti, perché il gioco abbia un solo stile. Le mappe sono disegnate a mano dal gruppo REFMAP.
+Personaggi e mostri sono disegnati da persone: comprati come pacchetti da pochi artisti scelti da noi (Aekashics, per esempio), o disegnati a mano da Nero e dal team. Teniamo corta la lista degli artisti, perché il gioco abbia un solo stile. Le mappe sono disegnate a mano dal gruppo REFMAP.
 ## 49
 L'IA si usa per interfaccia, animazioni ed effetti particellari, mai per personaggi o mostri. Più di tutto aiuta con il codice: taglia il lavoro ripetitivo e ci permette di costruire editor che sostengono la nostra creatività. Mostriamo come nasce il gioco man mano, e le critiche sono benvenute. <1>Come usiamo l'IA</1>
 ## 50

@@ -23,7 +23,7 @@ La trama principale ti mette alla prova dalla prima strada all'ultima. I combatt
 ## 12
 Evocazioni e contratti
 ## 13
-Il gacha resta nei nostri giochi, nel modo di questo mondo. Lavoriamo a due idee, forse a entrambe: un portale di evocazione che chiama mostri a lavorare per te nella tua città, e un portale dove firmi contratti con nuovi membri del gruppo. Si basa sui mostri di Archeia o sul cast principale. Nessun altro personaggio si aggiunge finché non è disegnato, o finché non troviamo nuovi asset pack validi e coerenti con la direzione artistica del gioco.
+Il gacha resta nei nostri giochi, nel modo di questo mondo. Lavoriamo a due idee, forse a entrambe: un portale di evocazione che chiama mostri a lavorare per te nella tua città, e un portale dove firmi contratti con nuovi membri del gruppo. Si basa sui mostri disegnati da Aekashics, o sul cast principale. Nessun altro personaggio si aggiunge finché non è disegnato, o finché non troviamo nuovi asset pack validi e coerenti con la direzione artistica del gioco. Le evocazioni non si comprano mai con soldi veri: il gioco si vende a capitoli, e sono i capitoli quello che paghi.
 ## 14
 Scegli chi apre la tua lettera. Nero, Mist, Ache o Claude: ognuno risponde con la propria voce. Chiunque tu scelga, Artache Studio legge ogni messaggio e lo prende sul serio.
 ## 15

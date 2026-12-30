@@ -23,7 +23,7 @@ The main line keeps challenging you, from the first road to the last. Fights ask
 ## 12
 Summons and contracts
 ## 13
-Gacha stays in our games, in this world's own way. We're working on two ideas, maybe both: a summoning gate that calls monsters to work for you in your town, and a portal where you sign contracts with new members of your party. It's built on Archeia's monsters or the main cast. No other characters join until they're drawn, or until we find good new asset packs that fit the game's art direction.
+Gacha stays in our games, in this world's own way. We're working on two ideas, maybe both: a summoning gate that calls monsters to work for you in your town, and a portal where you sign contracts with new members of your party. It's built on monsters drawn by Aekashics, or on the main cast. No other characters join until they're drawn, or until we find good new asset packs that fit the game's art direction. Summons are never bought with real money: the game is sold in chapters, and the chapters are what you pay for.
 ## 14
 Pick who opens your letter. Nero, Mist, Ache or Claude: each one answers in their own voice. Whoever you pick, Artache Studio reads every message and takes it seriously.
 ## 15

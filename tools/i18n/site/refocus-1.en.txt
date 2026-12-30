@@ -93,7 +93,7 @@ Creature collection and a life-sim come later, under the name Contrary Worlds.
 ## 47
 How it's made
 ## 48
-Characters and monsters are drawn by people: bought as asset packs from a few artists we chose (Archeia, for one), or drawn by hand by Nero and the team. We keep the list of artists short, so the game has one look. The maps are hand-drawn by the REFMAP group.
+Characters and monsters are drawn by people: bought as asset packs from a few artists we chose (Aekashics, for one), or drawn by hand by Nero and the team. We keep the list of artists short, so the game has one look. The maps are hand-drawn by the REFMAP group.
 ## 49
 AI is used for the interface, animations and particle effects, never for characters or monsters. Most of all it helps with code: it cuts repetitive work and lets us build editors that support our own creativity. We show how the game is made as we go, and criticism is welcome. <1>How we use AI</1>
 ## 50
