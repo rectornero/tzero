@@ -417,3 +417,17 @@ body > .ticker{margin:0}
 .og-chips a::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a43a}
 .og-chips a:hover,.og-chips a:focus-visible{border-color:#13224b}
 .og-p-arch{margin:10px 0 0;font-size:14.5px;color:#47648c}.og-p-arch a{color:#13224b;text-decoration:underline;text-underline-offset:2px}
+/* 30 Dec 2026 (Nero: "Why a P5 background for our studio's card? Why no background for our games?"): no third-party art on
+   our own cards. The badge carries the TZERØ type emblem; our game cards carry a big outlined word as their picture. */
+.badge-type{border-radius:inherit;background:radial-gradient(70% 90% at 30% 40%,#26427f 0%,#13224b 65%)}
+.badge-type .pt-ring{right:auto;left:-2%;-webkit-text-stroke-color:rgba(255,90,95,.4)}
+.badge-type .pt-star{right:auto;left:30%;top:16%}
+.badge-shelf::after{background:linear-gradient(90deg,rgba(19,34,75,.25) 0%,rgba(19,34,75,.35) 45%,rgba(19,34,75,.7) 70%,rgba(19,34,75,.75) 100%)!important}
+.og-words .pc{position:relative;overflow:hidden;isolation:isolate}
+.type-bg{position:absolute;right:-.06em;top:50%;z-index:-1;transform:translateY(-50%) rotate(-6deg);font:400 clamp(150px,19vw,260px)/1 "IM Fell English",Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(163,39,31,.32);pointer-events:none;white-space:nowrap}
+.og-cq .type-bg,.wb-cq .type-bg{background:linear-gradient(180deg,rgba(163,39,31,.10),rgba(163,39,31,.02));-webkit-background-clip:text;background-clip:text}
+.og-cq .pc::before,.wb-cq .wbc::before{content:"";position:absolute;inset:10px;z-index:-1;border:1px solid rgba(142,33,25,.28);border-radius:12px;pointer-events:none}
+.og-side .type-bg,.wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.35);font-size:clamp(120px,14vw,190px)}
+.type-bg{top:auto;bottom:-.28em;transform:rotate(-6deg);-webkit-text-stroke-color:rgba(163,39,31,.17)}
+.og-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.2)}
+.badge-type .pt-ring{-webkit-text-stroke-color:rgba(255,90,95,.26)}

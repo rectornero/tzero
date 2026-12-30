@@ -290,3 +290,9 @@ nav a[aria-current=page]{color:var(--red)}
 .wb-paused li a{font:800 16px/1.2 var(--display);color:#13224b;text-decoration:none}
 .wb-paused li a:hover{text-decoration:underline}
 .wb-paused li span{font-size:13.5px;color:#47648c}
+.wb-words .wbc{position:relative;overflow:hidden;isolation:isolate}
+.wb-words .type-bg{position:absolute;right:-.06em;top:50%;z-index:-1;transform:translateY(-50%) rotate(-6deg);font:400 clamp(150px,19vw,250px)/1 "IM Fell English",Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(163,39,31,.32);pointer-events:none;white-space:nowrap}
+.wb-cq .wbc::before{content:"";position:absolute;inset:10px;z-index:-1;border:1px solid rgba(142,33,25,.28);border-radius:12px;pointer-events:none}
+.wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.35);font-size:clamp(110px,13vw,180px)}
+.wb-words .type-bg{top:auto;bottom:-.28em;transform:rotate(-6deg);-webkit-text-stroke-color:rgba(163,39,31,.17)}
+.wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.2)}
