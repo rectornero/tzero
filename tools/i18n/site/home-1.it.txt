@@ -205,7 +205,7 @@ Esci
 ## 110
 il primo salvataggio
 ## 111
-TZERØ: un diario di TZERØ
+TZERØ
 ## 112
 TZERØ è il diario di TZERØ: devlog, note dallo studio e saggi sui giochi che rispettano il tuo tempo. With AI. For People.
 ## 113

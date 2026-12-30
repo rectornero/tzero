@@ -473,3 +473,5 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
   .pt-art img:nth-child(n+2){display:none}
   .pt-credit{top:min(56vw,270px);bottom:auto;margin-top:-22px}
 }
+.pt-archived{margin-top:12px;padding:10px 14px;border-left:3px solid #ffd27a;border-radius:8px;background:rgba(13,22,52,.55);font-size:15.5px!important}
+.pt-archived b{color:#ffd27a}
