@@ -301,7 +301,7 @@ window.WIX = (() => {
       const c = cover(post);
       if (c) pic(c.url);
       // no picture at all: the TZERØ share picture, so the grid keeps its shape (Nero, 17 Dec 2026)
-      else cardPics().then(m => pic(m[post.slug] || '/assets/img/share/tzero-journal.jpg'));
+      else cardPics().then(m => pic(m[post.slug] || '/assets/img/share/tzero-quest.jpg'));
       return a;
     },
   };

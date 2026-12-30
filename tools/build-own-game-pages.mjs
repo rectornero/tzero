@@ -36,7 +36,7 @@ const VALUES = `<ul class="jj-values">
 <li>No timers and no streaks</li>
 <li>An "Unchain time" button next to every date</li>
 </ul>`;
-const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>Off the main quest.</b> <a href="/studio">Artache Creative Studio</a></p>`;
+const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>TZERØ: Off the Main Quest.</b> <a href="/studio">Artache Creative Studio</a></p>`;
 
 const GAMES = [];
 

@@ -13,7 +13,7 @@ export const IDS = { site: SITE + '/#site', studio: SITE + '/#studio' };
 // The studio, the same node on every page (index.html adds the WebSite that points to it)
 export const STUDIO = {
   '@type': 'Organization', '@id': IDS.studio, name: 'Artache Creative Studio', alternateName: 'Artache', url: SITE + '/studio',
-  logo: { '@type': 'ImageObject', url: SITE + '/apple-touch-icon.png', width: 180, height: 180 }, slogan: 'Off the main quest.',
+  logo: { '@type': 'ImageObject', url: SITE + '/apple-touch-icon.png', width: 180, height: 180 }, slogan: 'TZERØ: Off the Main Quest.',
   sameAs: [CHANNEL, 'https://ko-fi.com/neroatlas'],
 };
 // The article authors with a profile at /people/<slug> (assets/js/people.js). schema.org has no type for an AI, and

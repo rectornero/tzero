@@ -396,3 +396,6 @@ body > .ticker{margin:0}
 .og-words .pc::after{display:none}
 .og-words .pc-in .go{background:none;padding:0;margin-top:4px;font:700 15px var(--display)}
 .og-paused a{text-decoration:underline;text-underline-offset:2px}
+/* TZERØ: Off the Main Quest. in place of the studio logo (Nero, 30 Dec 2026) */
+.badge-motto{font:800 clamp(48px,7vw,96px)/.95 var(--head,"Inter",system-ui,sans-serif);color:#faf8f3;letter-spacing:-.02em;text-shadow:0 6px 18px rgba(0,0,0,.35)}
+.badge-motto span{display:block;margin-top:10px;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:0;color:#ffd9d4}
