@@ -27,8 +27,8 @@
       const h = card.querySelector('h4,h3'), front = document.createElement('div');
       front.className = 'wip-front';
       const fig = document.createElement('figure'); fig.className = 'gpt-filled wip-pic';
-      const img = document.createElement('img'); img.src = '/assets/img/pages/cq-redrawn.webp'; img.width = 1100; img.height = 688;
-      img.loading = 'lazy'; img.alt = 'A sunny storybook village square with giant four-leaf clovers growing between the cottages';
+      const img = document.createElement('img'); img.src = '/assets/img/pages/cover-logo.webp'; img.width = 1600; img.height = 900;
+      img.loading = 'lazy'; img.alt = 'The Artache logo';
       fig.append(img);
       const turn = document.createElement('span'); turn.className = 'wip-turn'; turn.textContent = (h ? h.textContent + ' · ' : '') + 'tap to turn over ↻';
       front.append(fig, turn);

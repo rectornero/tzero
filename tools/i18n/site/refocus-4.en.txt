@@ -57,7 +57,7 @@ So Artache goes back to where it began: <1>Contrary Quest</1>, a traditional fan
 ## 43
 Characters and monsters come from people: asset packs by artists we chose, commissions, and drawings by hand. The maps come from the REFMAP group. AI stays a quiet tool, mostly for code and editors, and the making is shown openly. Starchasers is sunset and kept in the archive. Every other project rests, except ConQuest. Rain retires; Mist stays, drawn by Nero, as the softer voice of the site. The journal keeps writing about gacha games, traditional RPGs and anime where the story matters. You are reading the newest save.
 ## 44
-Starchasers is sunset and kept in the archive. Contrary Quest, a traditional fantasy RPG, becomes the flagship, with art by people and AI as a quiet tool. The motto becomes “By People. For People.”, ConQuest carries on beside it, and the other games rest for a while.
+Starchasers is sunset and kept in the archive. Contrary Quest, a traditional fantasy RPG, becomes the flagship, with art by people and AI as a quiet tool. The motto becomes “Off the main quest.”, ConQuest carries on beside it, and the other games rest for a while.
 ## 45
 <1>All<2>#</2></1><3>Gacha<4>#</4></3><5>RPGs<6>#</6></5><7>Anime<8>#</8></7><9>Devlog<10>#</10></9><11>Studio<12>#</12></11>
 ## 46
@@ -70,3 +70,5 @@ Traditional RPGs: reviews and long reads.
 Anime where the story matters: reviews and long reads.
 ## 50
 RPGs
+## 60
+How we work <1>the method</1>

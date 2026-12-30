@@ -57,7 +57,7 @@ Così Artache torna da dove era partito: <1>Contrary Quest</1>, un GdR fantasy t
 ## 43
 Personaggi e mostri vengono dalle persone: asset pack di artisti che abbiamo scelto, commissioni e disegni a mano. Le mappe vengono dal gruppo REFMAP. L'IA resta uno strumento discreto, soprattutto per il codice e gli editor, e il lavoro si mostra apertamente. Starchasers chiude e resta nell'archivio. Ogni altro progetto riposa, tranne ConQuest. Rain va in pensione; Mist resta, disegnata da Nero, come la voce più dolce del sito. Il diario continua a scrivere di gacha, GdR tradizionali e anime in cui la storia conta. Stai leggendo il salvataggio più recente.
 ## 44
-Starchasers chiude e resta nell'archivio. Contrary Quest, un GdR fantasy tradizionale, diventa il gioco di punta, con arte fatta da persone e l'IA come strumento discreto. Il motto diventa “Dalle persone. Per le persone.”, ConQuest continua al suo fianco, e gli altri giochi riposano per un po'.
+Starchasers chiude e resta nell'archivio. Contrary Quest, un GdR fantasy tradizionale, diventa il gioco di punta, con arte fatta da persone e l'IA come strumento discreto. Il motto diventa “Fuori dalla missione principale.”, ConQuest continua al suo fianco, e gli altri giochi riposano per un po'.
 ## 45
 <1>Tutti<2>#</2></1><3>Gacha<4>#</4></3><5>GdR<6>#</6></5><7>Anime<8>#</8></7><9>Devlog<10>#</10></9><11>Studio<12>#</12></11>
 ## 46
@@ -70,3 +70,5 @@ GdR tradizionali: recensioni e letture lunghe.
 Anime in cui la storia conta: recensioni e letture lunghe.
 ## 50
 GdR
+## 60
+Come lavoriamo <1>il metodo</1>

@@ -59,7 +59,7 @@
     } else {
       f.classList.add('gpt-slot'); f.dataset.slot = 'keyart-' + r.key;
       const b = el('div', 'slot-box'); // our own games show no AI art (Nero, 30 Dec 2026): their slot waits for real screenshots from the build
-      b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', r.ours ? 'Screenshots from the build come later' : 'Picture coming with the next GPT Images pass'));
+      b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', r.ours ? 'Screenshots from the build come later' : 'Picture coming later'));
       f.append(b);
     }
     return f;
@@ -306,6 +306,11 @@
     return r.name + (bits.length ? ': ' + bits.join(', ') : '');
   }
   // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
+  const HALT = {
+    paused: 'In December 2026 the studio chose to put its time into one game, Contrary Quest, with ConQuest beside it, so this one rests for now.',
+    ended: 'This game was sunset on 30 December 2026, when the studio went back to Contrary Quest. Its page stays as a record.',
+    art: 'Its pictures were made with AI, which is no longer how we show characters. How its characters will be made if it comes back (artists\' packs, commissions or drawings by hand) is on hold.',
+  };
   // Play (Nero, 17 Dec 2026): a power button to the game's official page or store, for the games we play (never ours yet)
   const playHref = r => !r.ours && r.status !== 'upcoming' && (r.play || (r.art && r.art.href)) && !/bluestacks\.com/.test(r.play || r.art.href) ? (r.play || r.art.href) : '';
   function playBtn(r) {
@@ -733,7 +738,7 @@
       }
       parts.push(s);
     }
-    // Made by Artache, Nero's ranking 1-6 (17 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
+    // Made by Artache (was Nero's ranking 1-6, 17 Dec 2026; unranked since 30 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
     // Liminal Outliers); same grid as the six above, a swipe row on phones
     const OO = G.oursOrder || [], WITH = G.oursWith || {};
     const ours = OO.map(k => G.rooms[k]).filter(Boolean);
@@ -744,8 +749,7 @@
       ours.forEach((r, i) => {
         const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
         const b = el('div', 'gm-cardbox'); b.append(card(rr, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true));
-        const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1));
-        const top = b.querySelector('.gm-top'); (top || b).prepend(n);
+        // no 1, 2 ranking on our own games any more (Nero, 30 Dec 2026): two active games, side by side
         const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
       });
       s.append(h, grid);
@@ -935,7 +939,15 @@
       head.append(box) }
     else if (r.take) info.append(el('p', 'gm-take big', r.take));
     head.append(info);
-    wrap.append(crumbs, head);
+    wrap.append(crumbs);
+    // paused and archived games of ours say why on top, and that their character art is on hold (Nero, 30 Dec 2026)
+    if (r.ours && (r.status === 'paused' || r.status === 'ended')) {
+      const h = el('aside', 'gm-halt'); h.setAttribute('role', 'note');
+      h.append(el('b', '', r.status === 'ended' ? 'Archived. ' : 'Paused. '), r.status === 'ended' ? HALT.ended : HALT.paused, ' ', r.art && r.art.src ? HALT.art + ' ' : '');
+      h.append(a('/contrary-quest', '', 'See Contrary Quest'));
+      wrap.append(h);
+    }
+    wrap.append(head);
     let NOTE = null;
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');

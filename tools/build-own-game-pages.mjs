@@ -36,7 +36,7 @@ const VALUES = `<ul class="jj-values">
 <li>No timers and no streaks</li>
 <li>An "Unchain time" button next to every date</li>
 </ul>`;
-const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>By People. For People.</b> <a href="/studio">Artache Creative Studio</a></p>`;
+const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>Off the main quest.</b> <a href="/studio">Artache Creative Studio</a></p>`;
 
 const GAMES = [];
 
@@ -82,6 +82,7 @@ const GAMES = [];
 <ul class="jj-chips" aria-label="At a glance"><li>Android</li><li>Test build 0.16.8</li><li>Rating to be confirmed</li></ul>
 </div></header>`,
     body: `
+<p class="jj-halt" role="note"><b>Paused.</b> In December 2026 the studio chose to put its time into one game, Contrary Quest, with ConQuest beside it, so this one rests for now. Its pictures were made with AI, which is no longer how we show characters. How its characters will be made if it comes back (artists' packs, commissions or drawings by hand) is on hold. <a href="/contrary-quest">See Contrary Quest</a></p>
 <section class="jj-sec" id="pitch"><h2>The pitch</h2>
 <p class="jj-lead">Among the <b>Skulled Ones</b>, goat-skulled folk who think war is normal and gardening is shameful, you're <b>Little Thirteen</b>, a greenhorn with greening horns and a secret plot. Merge thistles and roses up to Titans, Colossi and Plant Gods, fuse them into hybrids, and take them into grid card battles against the neighbours who run the Gardening Inquiry.</p>
 </section>
@@ -158,6 +159,7 @@ ${HONEST}
 <ul class="jj-chips" aria-label="At a glance"><li>Windows</li><li>Android</li><li>Test builds 1.9.3</li></ul>
 </div></header>`,
     body: `
+<p class="jj-halt" role="note"><b>Paused.</b> In December 2026 the studio chose to put its time into one game, Contrary Quest, with ConQuest beside it, so this one rests for now. Its pictures were made with AI, which is no longer how we show characters. How its characters will be made if it comes back (artists' packs, commissions or drawings by hand) is on hold. <a href="/contrary-quest">See Contrary Quest</a></p>
 <section class="jj-sec" id="pitch"><h2>The pitch</h2>
 <p class="jj-lead">The ship <em>Contrary</em> is tied up at <b>Halcyon Springs</b>, a seaside resort with hot springs, and shore leave is the crew's holiday. Spend the days as friends and the evenings on dates: pick the place, say the right thing, earn the hearts. They ask about you, remember your answers and plan dates of their own. What happens after the door closes stays off screen; the morning tells you it went well.</p>
 </section>
@@ -373,6 +375,8 @@ const BASE = `
 .jj-values{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:17px}
 .jj-values li::before{content:"✦ ";color:var(--jj-acc-ink)}
 .jj-honest{font-size:15px!important}
+.jj-halt{margin:28px 0 0;padding:14px 18px;border:1px solid var(--jj-line);border-left:4px solid var(--jj-acc);border-radius:12px;background:var(--jj-card);font-size:16px!important;line-height:1.55;max-width:80ch!important}
+.jj-halt a{color:var(--jj-acc-ink,var(--jj-acc));font-weight:600}
 .jj-body p a,.jj-body li a{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:760px){.jj-modes{grid-template-columns:minmax(0,1fr)}.jj-garden .jj-phones{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
 

@@ -19,7 +19,7 @@ Oltre i giochi
 ## 14
 <1>Gioca</1><2>Idea Lab</2><3>Un piccolo giocattolo per ogni gioco di Artache.</3>
 ## 16
-<1><2>Pubblicato da Artache Creative Studio</2></1><3/>Dalle persone. Per le persone.
+<1><2>Pubblicato da Artache Creative Studio</2></1><3/>Fuori dalla missione principale.
 ## 18
 <1>Contrary Quest</1><2>GdR fantasy spaziale</2>
 ## 19

@@ -176,7 +176,7 @@ window.RICOS = (() => {
           fig.classList.add('gpt-slot'); fig.dataset.slot = url.slice(5);
           if (img.width && img.height) fig.style.setProperty('--slot-ratio', img.width + '/' + img.height);
           const box = el('div', 'slot-box'), tag = el('span', 'slot-tag'), what = el('span', 'slot-what'), id = el('small', 'slot-id');
-          tag.textContent = 'Picture slot · GPT Images pass pending'; what.textContent = d.altText || ''; id.textContent = url.slice(5);
+          tag.textContent = 'Picture slot · picture to come'; what.textContent = d.altText || ''; id.textContent = url.slice(5);
           box.append(tag, what, id); fig.appendChild(box);
           const c = caption(n); if (c) fig.appendChild(c);
           return fig;
