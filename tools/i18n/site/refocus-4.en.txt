@@ -48,3 +48,25 @@ Places, people and ways to play are there to be found, not handed out on a list.
 For the main characters, we may go back to the pack the game started with, or commission all of them as one of the first big steps.
 ## 25
 Contrary Quest | TZERØ
+## 40
+Save # · Dec #
+## 41
+Starchasers taught the studio three things. A game whose whole look leaned on AI art came out looking artificial. Many projects at once left little room for the one that mattered. And a game born to break gacha, close to the games that inspired it, started from a negative place.
+## 42
+So Artache goes back to where it began: <1>Contrary Quest</1>, a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. The main line is hard on purpose, and well hidden around it are ways to skip its hardest parts, some of them glitches put there on purpose. Gacha stays, in the world's own way: summons and contracts, never bought with real money. The game will be sold in chapters.
+## 43
+Characters and monsters come from people: asset packs by artists we chose, commissions, and drawings by hand. The maps come from the REFMAP group. AI stays a quiet tool, mostly for code and editors, and the making is shown openly. Starchasers is sunset and kept in the archive. Every other project rests, except ConQuest. Rain retires; Mist stays, drawn by Nero, as the softer voice of the site. The journal keeps writing about gacha games, traditional RPGs and anime where the story matters. You are reading the newest save.
+## 44
+Starchasers is sunset and kept in the archive. Contrary Quest, a traditional fantasy RPG, becomes the flagship, with art by people and AI as a quiet tool. The motto becomes “By People. For People.”, ConQuest carries on beside it, and the other games rest for a while.
+## 45
+<1>All<2>#</2></1><3>Gacha<4>#</4></3><5>RPGs<6>#</6></5><7>Anime<8>#</8></7><9>Devlog<10>#</10></9><11>Studio<12>#</12></11>
+## 46
+<1>All</1><2>Gacha</2><3>RPGs</3><4>Anime</4><5>Devlog</5><6>Studio</6>
+## 47
+Gacha games: guides, reviews, news and long reads.
+## 48
+Traditional RPGs: reviews and long reads.
+## 49
+Anime where the story matters: reviews and long reads.
+## 50
+RPGs

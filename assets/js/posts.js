@@ -13,7 +13,12 @@
     studio: 'News and choices from Artache Creative Studio.',
     archive: "TZERØ's early issues, 2017 to 2026: guides, reviews and essays.",
     games: 'Every article about a game we play, newest first.',
+    gacha: 'Gacha games: guides, reviews, news and long reads.',
+    rpg: 'Traditional RPGs: reviews and long reads.',
+    anime: 'Anime where the story matters: reviews and long reads.',
   };
+  // Sections drawn from the site's own data (Nero, 30 Dec 2026): /posts/categories/<key>
+  const SECTIONS = { gacha: 'Gacha', rpg: 'RPGs', anime: 'Anime' };
   const EMPTY = {
     devlog: 'No devlogs yet. The first one is being written: the tape is still rewinding.',
   };
@@ -124,6 +129,7 @@
   btn.onclick = () => page().catch(() => { btn.disabled = false; btn.textContent = 'Try again' });
 
   const find = kind === 'categories' && slug === 'games' ? Promise.resolve({ games: true, label: 'Games' })
+    : kind === 'categories' && SECTIONS[slug] ? Promise.resolve({ section: slug, label: SECTIONS[slug] })
     : kind === 'categories' ? WIX.categoryBySlug(slug) : kind === 'tags' ? WIX.tagBySlug(slug)
     : kind === 'worlds' ? (window.TZW ? TZW.ready.then(reg => { // a renamed world keeps its key in the code and lives at its home address (DeadenD -> LimOut: Lost Memories, 12 Dec 2026)
         if (!reg[slug]) slug = Object.keys(reg).find(k => reg[k].home === '/posts/worlds/' + slug) || slug; return reg }).then(reg => reg[slug] && !reg[slug].hidden ? { label: reg[slug].name, world: reg[slug] } : null) : Promise.resolve(null))
@@ -131,12 +137,13 @@
   // Article counts on the tabs (underline + counts, Nero 17 Dec 2026)
   document.querySelectorAll('.shelf-tabs a').forEach(a => {
     const h = a.getAttribute('href'), k = (/\/posts\/categories\/([^/]+)$/.exec(h) || [])[1];
-    const q = !k ? Promise.resolve({}) : k === 'games' ? Promise.resolve({ games: true }) : WIX.categoryBySlug(k).then(c => c ? { category: c.id } : null);
+    const q = !k ? Promise.resolve({}) : k === 'games' ? Promise.resolve({ games: true }) : SECTIONS[k] ? Promise.resolve({ section: k }) : WIX.categoryBySlug(k).then(c => c ? { category: c.id } : null);
     q.then(f => f && WIX.list({ ...f, limit: 0 })).then(r => { if (r && r.total) { const s = document.createElement('sup'); s.textContent = r.total; a.append(s) } }).catch(() => {});
   });
   find.then(found => {
     if (kind && !found) throw new Error('missing');
     if (found && found.games) { filter = { games: true }; show('Games', 'Section', BLURBS.games, '/posts/categories/games') }
+    else if (found && found.section) { filter = { section: found.section }; show(found.label, 'Section', BLURBS[found.section], '/posts/categories/' + found.section) }
     else if (kind === 'categories') { filter = { category: found.id }; show(found.label, 'Section', BLURBS[slug] || 'Posts in ' + found.label + '.', '/posts/categories/' + slug) }
     else if (kind === 'worlds') { TZW.enter(slug); show(found.label, 'World · ' + found.world.code, found.world.tagline, '') }
     else if (kind === 'tags') { filter = { tag: found.id }; show('#' + found.label, 'Tag', 'Posts tagged ' + found.label + '.', '') }

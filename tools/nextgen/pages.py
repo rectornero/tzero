@@ -275,6 +275,7 @@ TIMELINE = [
      ['what-a-small-studio-keeps-from-bioware', 'devlog-1-free-and-miriam']),
     ('Nov 2026', 'Next-gen', 'The journal lands on tzero.live, the motto becomes “With AI. For People.”, and the gacha years come back home with a note on top.',
      ['starchasers-five-hundred-decisions', 'beyond-not-against']),
+    # Dec 2026 'Back to Contrary Quest' (links pages, not posts) is hand-written in timeline.html: keep it if you rebuild.
 ]
 
 def timeline():

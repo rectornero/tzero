@@ -341,6 +341,23 @@ for (const r of Object.values(out.rooms)) {
   gameOf.rooms[r.key] = { n: r.name, a: r.accent || '', m: r.maker || '', art: r.art.src, pos: r.art.pos || '', code: r.tag || g.tag || '', g: g.name || '' };
   r.posts.forEach(p => { gameOf.of[p.s] = r.key });
 }
+// Article sections on /posts (Nero's brief, 30 Dec 2026): gacha games, traditional RPGs, and anime where the story matters.
+// gacha = rooms the Compass reads as gacha, plus gacha essays and guides on the shelves; rpg = role-playing games outside
+// gacha (our own Contrary Quest included); anime = the Anime shelf. A post may sit in more than one section.
+const COMPASS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/compass.json'), 'utf8'));
+const RPG_ROOMS = ['contrary-quest', 'persona-5', 'nier-automata', 'zelda-ocarina-of-time', 'pokemon-violet', 'coromon', 'temtem'];
+const GACHA_WORDS = /gacha|ash-echoes|pok[eé]mon-unite|-unite$|battle-passes/i;
+gameOf.sec = {};
+const addSec = (slug, k) => { (gameOf.sec[slug] = gameOf.sec[slug] || []).includes(k) || gameOf.sec[slug].push(k) };
+for (const r of Object.values(out.rooms)) {
+  const shelf = SHELVES.some(s => s.key === r.key);
+  for (const p of r.posts) {
+    if (!shelf && (COMPASS.games[r.key] || {}).kind === 'gacha') addSec(p.s, 'gacha');
+    if (shelf && r.key !== 'anime' && (GACHA_WORDS.test(p.s) || /gacha/i.test(p.t))) addSec(p.s, 'gacha');
+    if (RPG_ROOMS.includes(r.key)) addSec(p.s, 'rpg');
+    if (r.key === 'anime') addSec(p.s, 'anime');
+  }
+}
 fs.writeFileSync(path.join(ROOT, 'assets/game-of.json'), JSON.stringify(gameOf));
 const n = Object.values(out.rooms).reduce((a, r) => a + r.count, 0);
 console.log('games.json:', Object.keys(out.rooms).length, 'rooms,', n, 'posts' + (loose.length ? '; filed under Across games by default: ' + loose.join(', ') : ''));

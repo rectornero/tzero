@@ -48,3 +48,25 @@ Luoghi, persone e modi di giocare sono lì da scoprire, non consegnati in una li
 Per i personaggi principali potremmo tornare al pack con cui il gioco è nato, oppure commissionarli tutti come uno dei primi grandi passi.
 ## 25
 =
+## 40
+Salvataggio # · dic #
+## 41
+Starchasers ha insegnato tre cose allo studio. Un gioco il cui aspetto si reggeva tutto sull'arte fatta con l'IA è venuto fuori artificiale. Tanti progetti insieme lasciavano poco spazio a quello che contava. E un gioco nato per rompere il gacha, vicino ai giochi che lo avevano ispirato, partiva da un punto negativo.
+## 42
+Così Artache torna da dove era partito: <1>Contrary Quest</1>, un GdR fantasy tradizionale su antieroi che scappano dalla missione principale per provare a vivere una vita felice. La trama principale è difficile di proposito, e ben nascoste intorno ci sono vie per saltarne le parti più dure, alcune sono glitch messi lì apposta. Il gacha resta, nel modo di questo mondo: evocazioni e contratti, mai comprati con soldi veri. Il gioco sarà venduto a capitoli.
+## 43
+Personaggi e mostri vengono dalle persone: asset pack di artisti che abbiamo scelto, commissioni e disegni a mano. Le mappe vengono dal gruppo REFMAP. L'IA resta uno strumento discreto, soprattutto per il codice e gli editor, e il lavoro si mostra apertamente. Starchasers chiude e resta nell'archivio. Ogni altro progetto riposa, tranne ConQuest. Rain va in pensione; Mist resta, disegnata da Nero, come la voce più dolce del sito. Il diario continua a scrivere di gacha, GdR tradizionali e anime in cui la storia conta. Stai leggendo il salvataggio più recente.
+## 44
+Starchasers chiude e resta nell'archivio. Contrary Quest, un GdR fantasy tradizionale, diventa il gioco di punta, con arte fatta da persone e l'IA come strumento discreto. Il motto diventa “Dalle persone. Per le persone.”, ConQuest continua al suo fianco, e gli altri giochi riposano per un po'.
+## 45
+<1>Tutti<2>#</2></1><3>Gacha<4>#</4></3><5>GdR<6>#</6></5><7>Anime<8>#</8></7><9>Devlog<10>#</10></9><11>Studio<12>#</12></11>
+## 46
+<1>Tutti</1><2>Gacha</2><3>GdR</3><4>Anime</4><5>Devlog</5><6>Studio</6>
+## 47
+Giochi gacha: guide, recensioni, notizie e letture lunghe.
+## 48
+GdR tradizionali: recensioni e letture lunghe.
+## 49
+Anime in cui la storia conta: recensioni e letture lunghe.
+## 50
+GdR
