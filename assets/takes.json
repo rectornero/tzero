@@ -1,5 +1,5 @@
 {
-  "_about": "One short take per game room (Nero, 17 Dec 2026): Mist (how it feels, never on 18+ games or Contrary Garden) and Claude. Rain's line is drawn from the Compass numbers by games.js; Nero's from his own 'Then and now' note in nextgen.json.",
+  "_about": "One short take per game room (Nero, 17 Dec 2026): Mist (how it feels, never on 18+ games or Contrary Garden) and Claude (Rain's numbers line retired 30 Dec 2026); Nero's from his own 'Then and now' note in nextgen.json.",
   "genshin-impact": {
     "mist": "Teyvat is still the prettiest place to wander. Explore all you like, and pull only for someone you truly love.",
     "claude": "A huge, generous world to explore for free. The cost lives in characters and their copies, so its score is about spending, not about the exploring."
@@ -165,7 +165,7 @@
     "claude": "Our own two-player card game of deep-space nostalgia, still in the works."
   },
   "overgame": {
-    "mist": "A strategy game where secret deals matter? Rain would be scary at this.",
+    "mist": "A strategy game where secret deals matter? I'd give my plans away just by smiling.",
     "claude": "Our social strategy game, still in the works: your Zone is public, your deals are not."
   },
   "liminal-outliers": {

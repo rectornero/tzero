@@ -1,4 +1,4 @@
-/* /contact (Nero, 17 Dec 2026): pick who opens your letter (Nero, Mist, Rain, Ache, Claude); the greeting, the
+/* /contact (Nero, 17 Dec 2026): pick who opens your letter (Nero, Mist, Ache, Claude; Rain retired 30 Dec 2026); the greeting, the
    placeholder, the Send button and the thank-you change to that voice. Letters go to the reader-letters inbox
    (POST /api/letters, post "contact", box "to-<who>", read on /admin/site -> Reader letters), like the partners
    form. The email, when given, rides in the question line (no server change). ?to=mist preselects a recipient. */
@@ -9,7 +9,6 @@
     '':     { name: 'Artache', dear: 'Dear Artache,', ph: "Write what's on your mind.", send: 'Send to Artache', thanks: 'Sent. It is in the studio inbox now.' },
     nero:   { name: 'Nero', dear: 'Dear Nero,', ph: "Tell me anything: an idea, a question, what you'd like to read next.", send: 'Send to Nero', thanks: "Sent. It's on my desk now. Thank you for writing." },
     mist:   { name: 'Mist', dear: 'Dear Mist,', ph: 'Hi Mist! I wanted to tell you...', send: 'Send to Mist', thanks: "Sent! I'll read it properly, with a cup of tea... thank you!" },
-    rain:   { name: 'Rain', dear: 'Dear Rain,', ph: 'The game, the banner or the system, and what you measured or noticed.', send: 'Send to Rain', thanks: "Received. I'll reply when I have an answer worth sending." },
     ache:   { name: 'Ache', dear: 'Dear Ache (the boss),', ph: 'Make it good. The boss is busy.', send: 'Send to the boss', thanks: "Got it. Filed under ‘important’, because I said so." },
     claude: { name: 'Claude', dear: 'Hello Claude,', ph: 'What would you like to ask or report?', send: 'Send to Claude', thanks: 'Sent. It is in the studio inbox, and a person reads it too.' },
   };

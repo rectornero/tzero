@@ -415,32 +415,15 @@
     const f = el('p', 'gm-strip-foot'); f.append(a('/compass', '', 'How we measure')); box.append(f);
     return box;
   }
-  // Takes (Nero, 17 Dec 2026): one line each from Nero (his own note), Rain (only the Compass numbers), Mist and Claude
+  // Takes (Nero, 17 Dec 2026): one line each from Nero (his own note), Mist and Claude (Rain retired 30 Dec 2026)
   let TAKES = null;
   const takesReady = fetch('/assets/takes.json').then(x => x.ok ? x.json() : {}).catch(() => ({})).then(j => { TAKES = j });
-  const DIMW = { money: 'money', clarity: 'clear odds', time: 'your time', permanence: 'what you keep', protection: 'player protection' };
-  function rainLine(cg, r) {
-    if (!cg || !(cg.price || cg.index != null) || (r && r.ours)) return '';
-    const out = [], pr = cg.price;
-    if (pr && pr.fig === '€?') out.push('No fixed price yet: ' + (pr.unit || 'not announced') + '.');
-    else if (cg.audience && cg.audience.hours && pr && pr.fig) out.push(pr.fig + ' once, about ' + cg.audience.hours + ' hours of play.');
-    // days, not euros (Nero, 22 Dec 2026), wherever the free-play reading exists
-    else if (pr && pr.days && cg.kind === 'gacha') out.push('On average, ' + (/^per /.test(pr.unit || '') ? pr.unit : 'per ' + (pr.unit || 'wanted unit')) + ': about ' + pr.days + ' days free' + (pr.daysPass ? ', about ' + pr.daysPass + ' days with the monthly pass.' : '.'))
-    else if (pr && pr.fig) { const wk = /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || ''); out.push(pr.fig + ' ' + (pr.unit || '') + ' on average' + (wk ? ', or about ' + wk[1] + ' weeks of free play.' : '.')) }
-    if (cg.index != null && cg.dims) {
-      const d = Object.entries(cg.dims).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
-      const hi = d[0], lo = d[d.length - 1];
-      out.push('Freedom ' + cg.index + ' of 100' + (hi && lo && hi !== lo ? ': generous with ' + DIMW[hi[0]] + ' (' + hi[1] + '), tight on ' + DIMW[lo[0]] + ' (' + lo[1] + ').' : '.'));
-    }
-    return out.join(' ');
-  }
   function takes(r, cg, ng) {
     const t = (TAKES && TAKES[r.key]) || {}, rows = [];
     const first = s => (String(s || '').split(/\n\n+/)[0].match(/^.+?[.!?](?=\s|$)/) || [''])[0];
     const nero = first(ng && ng.note);
     if (nero) rows.push(['Nero', 'Creative director', '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', nero]);
-    const rl = rainLine(cg, r); if (rl) rows.push(['Rain', 'Mechanics analyst', '/assets/img/people/rain-160.webp', rl]);
-    if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Family friend', '/assets/img/people/mist-2-160.webp', t.mist]);
+    if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Softer voice', '/assets/img/people/mist-2-160.webp', t.mist]);
     if (t.claude) rows.push(['Claude', 'AI collaborator', '/assets/img/claude.png', t.claude]);
     if (!rows.length) return null;
     const s = el('section', 'gm-takes'); s.setAttribute('aria-label', 'Takes on ' + r.name);

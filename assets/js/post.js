@@ -245,7 +245,7 @@
     main.append(el('span', 'mist-kicker', 'Mist’s note'), el('p', 'mist-line', line));
     const sign = el('span', 'mist-sign');
     const who = el('a', '', 'Mist'); who.href = '/studio#people';
-    sign.append('— ', who, ', Rain’s sister and a friend of the studio · a character, portrait made with AI');
+    sign.append('— ', who, ', the softer voice of the site · a character from Nero’s drawing, finished with AI');
     main.append(sign);
     box.append(pic, main);
     return box;
