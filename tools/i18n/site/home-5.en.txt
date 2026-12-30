@@ -1,15 +1,15 @@
 ## 1
-<1>Home</1><2>Canale</2><3>Articoli</3><4>Giochi</4><5>Artache</5>
+<1>Home</1><2>Canale</2><3>Articoli</3><4>Giochi</4><5>TZERØ</5>
 ## 2
-TZERØ, the Artache community hub
+TZERØ
 ## 3
-Welcome to TZERØ, the community hub of Artache Creative Studio.
+Welcome to TZERØ.
 ## 4
 Stories you can play, simple to build and built to last. One person, many drafts.
 ## 5
 <1>Conosci lo studio →</1><2>Read the story</2>
 ## 6
-What Artache is making
+What TZERØ is making
 ## 7
 Ranked by Nero.
 ## 8
@@ -25,11 +25,11 @@ Contrary Garden key art: metal plants in a dark garden
 ## 13
 Beyond the games
 ## 14
-<1>Play</1><2>Idea Lab</2><3>One small toy for each Artache game.</3>
+<1>Play</1><2>Idea Lab</2><3>One small toy for each TZERØ game.</3>
 ## 15
-<1>Viaggia</1><2>Atlante delle ispirazioni</2><3>What inspires Artache in each studio, and the Hourizon with them.</3>
+<1>Viaggia</1><2>Atlante delle ispirazioni</2><3>What inspires TZERØ in each studio, and the Hourizon with them.</3>
 ## 16
-<1><2>Published by Artache Creative Studio</2></1><3/>Off the main quest.
+<1><2>Published by TZERØ</2></1><3/>Off the main quest.
 ## 17
 <1>Atlante</1><2>Our games, ranked by Nero</2>
 ## 18
@@ -43,7 +43,7 @@ Beyond the games
 ## 22
 <1>Contrary Garden</1><2>merge garden and card battles</2>
 ## 23
-TZERØ · the Artache community hub: gacha and collection games
+TZERØ: gacha and collection games
 ## 24
 Contrary Quest
 ## 25
@@ -57,7 +57,7 @@ The Journal
 ## 29
 Contrary Quest: Conquest
 ## 30
-# · Artache games
+# · TZERØ games
 ## 31
 Number #
 ## 32

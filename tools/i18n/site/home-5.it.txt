@@ -1,11 +1,11 @@
 ## 2
-TZERØ, il punto d'incontro della community di Artache
+TZERØ
 ## 3
-Benvenuti su TZERØ, il punto d'incontro della community di Artache Creative Studio.
+Benvenuti su TZERØ.
 ## 4
 Storie che si giocano, semplici da costruire e fatte per durare. Una persona, tante bozze.
 ## 6
-Cosa sta creando Artache
+Cosa sta creando TZERØ
 ## 7
 In classifica secondo Nero.
 ## 8
@@ -17,9 +17,9 @@ Key art di Contrary Garden: piante di metallo in un giardino scuro
 ## 13
 Oltre i giochi
 ## 14
-<1>Gioca</1><2>Idea Lab</2><3>Un piccolo giocattolo per ogni gioco di Artache.</3>
+<1>Gioca</1><2>Idea Lab</2><3>Un piccolo giocattolo per ogni gioco di TZERØ.</3>
 ## 16
-<1><2>Pubblicato da Artache Creative Studio</2></1><3/>Fuori dalla missione principale.
+<1><2>Pubblicato da TZERØ</2></1><3/>Fuori dalla missione principale.
 ## 18
 <1>Contrary Quest</1><2>GdR fantasy spaziale</2>
 ## 19
@@ -31,11 +31,11 @@ Oltre i giochi
 ## 22
 <1>Contrary Garden</1><2>giardino da unire e battaglie di carte</2>
 ## 23
-TZERØ · il punto d'incontro della community di Artache: giochi gacha e da collezione
+TZERØ: giochi gacha e da collezione
 ## 28
 Il Journal
 ## 30
-# · giochi Artache
+# · giochi TZERØ
 ## 31
 Numero #
 ## 32

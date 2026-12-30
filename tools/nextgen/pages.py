@@ -75,12 +75,12 @@ TABLE = [('Pulls', 'Bought with money, random', 'Earned by playing'), ('What you
 def nextgen():
     # STALE since 12 Dec 2026: next-gen.html is now edited by hand (Atlas wave: principles gone, 'Already doing it' column).
     # Don't regenerate next-gen.html from here without porting those changes first.
-    b = hero('TZERØ · Artache Creative Studio · a standard in the making', 'Next-gen <span>gacha</span>',
+    b = hero('TZERØ · a standard in the making', 'Next-gen <span>gacha</span>',
              '“A gacha that supports challenges, but doesn’t rely on unchangeable regret. Freedom over constraints.” — Nero',
              [('The principles', '#principles'), ('The Compass', '#meter'), ('Help', '#help'), ('Work with us', '/partners')])
     b += '<div class="shore"><div class="wrap ng-wrap">\n'
     b += ('<section class="ng-sec ng-stance" id="stance"><h2>Beyond, not against</h2>'
-          '<p class="ng-lead">TZERØ and Artache make next-gen gacha, from inside the genre. We keep what gacha does well: the art, the animation, '
+          '<p class="ng-lead">TZERØ make next-gen gacha, from inside the genre. We keep what gacha does well: the art, the animation, '
           'the feeling of a reward, character stories, resource management. We leave behind what makes it costly: paying for luck, and scarcity on a timer.</p>'
           '<p>We go beyond classic gacha, never against it. Opposition creates friction and wastes the energy that should go into making games. '
           'We change the genre the way genres change: by making a better one, and by showing everyone how we did it.</p>'
@@ -125,7 +125,7 @@ def nextgen():
           '<a href="/design-studies"><b>Design studies</b><span>Analyses, with 2026 afterwords</span></a>'
           '<a href="/timeline"><b>Timeline</b><span>How the journal got here</span></a></div></section>\n')
     b += '</div></div>'
-    page('next-gen', 'Next-gen gacha', 'What next-gen gacha means for TZERØ and Artache: six draft principles readers can heart, the Compass readings of every game, and where to find help.', b, 'ng-standard')
+    page('next-gen', 'Next-gen gacha', 'What next-gen gacha means for TZERØ: six draft principles readers can heart, the Compass readings of every game, and where to find help.', b, 'ng-standard')
 
 # ---------- the Compass (/compass and the readings table on /next-gen) ----------
 CP = json.load(open(os.path.join(ROOT, 'assets/compass.json')))
@@ -212,7 +212,7 @@ def compass():
 
 # ---------- /partners ----------
 def partners():
-    b = hero('Artache Creative Studio · for studios and publishers', 'Work <span>with us</span>',
+    b = hero('TZERØ · for studios and publishers', 'Work <span>with us</span>',
              'We are open for business with studios moving toward <a class="ng-term" href="/next-gen">next-gen gacha</a>. Honest, public, and on good terms.',
              [('Why we’re open', '#why'), ('What we offer', '#offer'), ('How it works', '#how'), ('Write to us', '#write')])
     b += '<div class="shore"><div class="wrap ng-wrap">\n'
@@ -250,7 +250,7 @@ def partners():
           '<div class="ng-row"><button class="btn" type="submit">Send</button><small>Your note goes only to Nero. We keep what you write and nothing else: no cookie, no address of your device.</small></div>'
           '<p class="ng-msg" role="status"></p></form></section>\n')
     b += '</div></div>'
-    page('partners', 'Work with us', 'Artache and TZERØ are open for business with studios moving toward next-gen gacha: honest coverage, Compass readings, design conversations and collaborations, always disclosed.', b, 'ng-partners')
+    page('partners', 'Work with us', 'TZERØ are open for business with studios moving toward next-gen gacha: honest coverage, Compass readings, design conversations and collaborations, always disclosed.', b, 'ng-partners')
 
 # ---------- /timeline ----------
 TIMELINE = [
@@ -271,7 +271,7 @@ TIMELINE = [
     ('Early 2026', 'Brand new days', 'Horizons for 2026, breaking the habit, and what striving for beauty taught me.',
      ['brand-new-days-tzerø-s-horizons-for-2026', 'breaking-the-habit', 'the-endless-endgame-paradox']),
     ('Jun 2026', 'From ZERØ', 'Starting again from zero, and new games to discover.', ['from-zerø', 'game-overview-neverness-to-everness']),
-    ('Oct 2026', 'Our own home, our own studio', 'TZERØ moves to its own site, published by Artache Creative Studio. The first Starchasers devlog.',
+    ('Oct 2026', 'Our own home, our own studio', 'TZERØ moves to its own site. The first Starchasers devlog.',
      ['what-a-small-studio-keeps-from-bioware', 'devlog-1-free-and-miriam']),
     ('Nov 2026', 'Next-gen', 'The journal lands on tzero.live, the motto becomes “With AI. For People.”, and the gacha years come back home with a note on top.',
      ['starchasers-five-hundred-decisions', 'beyond-not-against']),

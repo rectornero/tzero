@@ -1,7 +1,7 @@
 /* Turns a Wix post's rich content (Ricos JSON) into DOM nodes in the TZERØ style.
    Built with createElement/textContent only, so post text is never parsed as HTML. */
 window.RICOS = (() => {
-  // Wix colors from the Artache house style map to the site's tokens, so they follow the skin
+  // Wix colors from the TZERØ house style map to the site's tokens, so they follow the skin
   const COLORS = { '#0a1f44': 'var(--ink)', '#13224b': 'var(--ink)', '#d0021b': 'var(--red)', '#d7182a': 'var(--red)', '#6b7280': 'var(--soft)' };
   // Other text colours are kept, darkened just enough to read on the white paper (WCAG AA, 4.5:1)
   function readable(c) {

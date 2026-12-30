@@ -25,11 +25,11 @@ Evocazioni e contratti
 ## 13
 Il gacha resta nei nostri giochi, nel modo di questo mondo. Lavoriamo a due idee, forse a entrambe: un portale di evocazione che chiama mostri a lavorare per te nella tua città, e un portale dove firmi contratti con nuovi membri del gruppo. Si basa sui mostri disegnati da Aekashics, o sul cast principale. Nessun altro personaggio si aggiunge finché non è disegnato, o finché non troviamo nuovi asset pack validi e coerenti con la direzione artistica del gioco. Le evocazioni non si comprano mai con soldi veri: il gioco si vende a capitoli, e sono i capitoli quello che paghi.
 ## 14
-Scegli chi apre la tua lettera. Nero, Mist, Ache o Claude: ognuno risponde con la propria voce. Chiunque tu scelga, Artache Studio legge ogni messaggio e lo prende sul serio.
+Scegli chi apre la tua lettera. Nero, Mist, Ache o Claude: ognuno risponde con la propria voce. Chiunque tu scelga, TZERØ legge ogni messaggio e lo prende sul serio.
 ## 15
 Mist e Ache sono personaggi. Le loro risposte le scrive lo studio, con la loro voce.
 ## 16
-Contatta Artache Creative Studio, lo studio dietro TZERØ. Scegli chi apre la tua lettera: Nero, Mist, Ache o Claude. Cambia la voce della risposta; ogni messaggio viene letto e preso sul serio.
+Contatta TZERØ, lo studio dietro TZERØ. Scegli chi apre la tua lettera: Nero, Mist, Ache o Claude. Cambia la voce della risposta; ogni messaggio viene letto e preso sul serio.
 ## 17
 Un gioco di strategia dove contano gli accordi segreti? Svelerei i miei piani solo sorridendo.
 ## 18
@@ -53,7 +53,7 @@ Salvataggio # · dic #
 ## 41
 Starchasers ha insegnato tre cose allo studio. Un gioco il cui aspetto si reggeva tutto sull'arte fatta con l'IA è venuto fuori artificiale. Tanti progetti insieme lasciavano poco spazio a quello che contava. E un gioco nato per rompere il gacha, vicino ai giochi che lo avevano ispirato, partiva da un punto negativo.
 ## 42
-Così Artache torna da dove era partito: <1>Contrary Quest</1>, un GdR fantasy tradizionale su antieroi che scappano dalla missione principale per provare a vivere una vita felice. La trama principale è difficile di proposito, e ben nascoste intorno ci sono vie per saltarne le parti più dure, alcune sono glitch messi lì apposta. Il gacha resta, nel modo di questo mondo: evocazioni e contratti, mai comprati con soldi veri. Il gioco sarà venduto a capitoli.
+Così TZERØ torna da dove era partito: <1>Contrary Quest</1>, un GdR fantasy tradizionale su antieroi che scappano dalla missione principale per provare a vivere una vita felice. La trama principale è difficile di proposito, e ben nascoste intorno ci sono vie per saltarne le parti più dure, alcune sono glitch messi lì apposta. Il gacha resta, nel modo di questo mondo: evocazioni e contratti, mai comprati con soldi veri. Il gioco sarà venduto a capitoli.
 ## 43
 Personaggi e mostri vengono dalle persone: asset pack di artisti che abbiamo scelto, commissioni e disegni a mano. Le mappe vengono dal gruppo REFMAP. L'IA resta uno strumento discreto, soprattutto per il codice e gli editor, e il lavoro si mostra apertamente. Starchasers chiude e resta nell'archivio. Ogni altro progetto riposa, tranne ConQuest. Rain va in pensione; Mist resta, disegnata da Nero, come la voce più dolce del sito. Il diario continua a scrivere di gacha, GdR tradizionali e anime in cui la storia conta. Stai leggendo il salvataggio più recente.
 ## 44

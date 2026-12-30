@@ -7,7 +7,7 @@ TZER<1>Ø</1>
 ## 4
 <1>Coromon</1><2>TRAGsoft</2>
 ## 5
-Artache Creative Studio
+TZERØ
 ## 6
 <1>Guadagna</1><2>Gli adesivi di Ache</2><3>Earned by reading and exploring.</3><4><5/></4>
 ## 7
@@ -59,7 +59,7 @@ Studio
 ## 30
 <1>TZ#</1><2>Lo stato del gioco nel # | Honkai: Star Rail</2><3># nov</3>
 ## 31
-<1>L'album di Ache</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Where Ache lives</5> · <6>Tutti gli articoli</6> · <7>Giochi</7> · <8>Next-gen</8> · <9>Lavora &lt;#&gt;con noi&lt;/#&gt;</9> · <10>Timeline</10> · <11>Archive</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ is a publication of Artache Creative Studio, #
+<1>L'album di Ache</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Where Ache lives</5> · <6>Tutti gli articoli</6> · <7>Giochi</7> · <8>Next-gen</8> · <9>Lavora &lt;#&gt;con noi&lt;/#&gt;</9> · <10>Timeline</10> · <11>Archive</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ, #
 ## 32
 TZ#
 ## 33

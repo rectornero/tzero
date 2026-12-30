@@ -25,11 +25,11 @@ Summons and contracts
 ## 13
 Gacha stays in our games, in this world's own way. We're working on two ideas, maybe both: a summoning gate that calls monsters to work for you in your town, and a portal where you sign contracts with new members of your party. It's built on monsters drawn by Aekashics, or on the main cast. No other characters join until they're drawn, or until we find good new asset packs that fit the game's art direction. Summons are never bought with real money: the game is sold in chapters, and the chapters are what you pay for.
 ## 14
-Pick who opens your letter. Nero, Mist, Ache or Claude: each one answers in their own voice. Whoever you pick, Artache Studio reads every message and takes it seriously.
+Pick who opens your letter. Nero, Mist, Ache or Claude: each one answers in their own voice. Whoever you pick, TZERØ reads every message and takes it seriously.
 ## 15
 Mist and Ache are characters. Their replies are written by the studio, in their voice.
 ## 16
-Contact Artache Creative Studio, the studio behind TZERØ. Pick who opens your letter: Nero, Mist, Ache or Claude. The voice of the reply changes; every message is read and taken seriously.
+Contact TZERØ. Pick who opens your letter: Nero, Mist, Ache or Claude. The voice of the reply changes; every message is read and taken seriously.
 ## 17
 A strategy game where secret deals matter? I'd give my plans away just by smiling.
 ## 18
@@ -53,7 +53,7 @@ Save # · Dec #
 ## 41
 Starchasers taught the studio three things. A game whose whole look leaned on AI art came out looking artificial. Many projects at once left little room for the one that mattered. And a game born to break gacha, close to the games that inspired it, started from a negative place.
 ## 42
-So Artache goes back to where it began: <1>Contrary Quest</1>, a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. The main line is hard on purpose, and well hidden around it are ways to skip its hardest parts, some of them glitches put there on purpose. Gacha stays, in the world's own way: summons and contracts, never bought with real money. The game will be sold in chapters.
+So TZERØ goes back to where it began: <1>Contrary Quest</1>, a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. The main line is hard on purpose, and well hidden around it are ways to skip its hardest parts, some of them glitches put there on purpose. Gacha stays, in the world's own way: summons and contracts, never bought with real money. The game will be sold in chapters.
 ## 43
 Characters and monsters come from people: asset packs by artists we chose, commissions, and drawings by hand. The maps come from the REFMAP group. AI stays a quiet tool, mostly for code and editors, and the making is shown openly. Starchasers is sunset and kept in the archive. Every other project rests, except ConQuest. Rain retires; Mist stays, drawn by Nero, as the softer voice of the site. The journal keeps writing about gacha games, traditional RPGs and anime where the story matters. You are reading the newest save.
 ## 44

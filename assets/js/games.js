@@ -305,7 +305,7 @@
     if (cg && cg.price) bits.push((cg.price.fig || cg.price.big) + (cg.price.unit ? ' ' + cg.price.unit : ''));
     return r.name + (bits.length ? ': ' + bits.join(', ') : '');
   }
-  // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
+  // slim: no Compass row (the Made by TZERØ row, where every value would be a blank until launch)
   const HALT = {
     paused: 'In December 2026 the studio chose to put its time into one game, Contrary Quest, with ConQuest beside it, so this one rests for now.',
     ended: 'This game was sunset on 30 December 2026, when the studio went back to Contrary Quest. Its page stays as a record.',
@@ -339,7 +339,7 @@
     fig.append(cap); c.append(fig);
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
-    if (r.ours) top.append(el('span', 'gm-ours', 'Artache'));
+    if (r.ours) top.append(el('span', 'gm-ours', 'TZERØ'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
@@ -663,7 +663,7 @@
     head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
     // three stops (Nero, 17 Dec 2026): what we play, what we make, everything else
-    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', 'Made by Artache'), a('#all', 'gm-more', 'All games'));
+    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', 'Made by TZERØ'), a('#all', 'gm-more', 'All games'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
     // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
@@ -695,7 +695,7 @@
       // an unknown room is not a page of its own: keep it out of search (7 Dec 2026 review, soft 404s)
       if (!document.querySelector('meta[name="robots"]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m) }
     }
-    // Made by Artache (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
+    // Made by TZERØ (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
     // Six on show (Nero, 17 Dec 2026): the games he plays now, the newest first; everything else in "All games" below
     // a ranked game with no page yet still has its card (Nero, 22 Dec 2026: full sheets), from G.cardOnly
     const ranked0 = k => k && (G.rooms[k] || (G.cardOnly || {})[k]);
@@ -738,13 +738,13 @@
       }
       parts.push(s);
     }
-    // Made by Artache (was Nero's ranking 1-6, 17 Dec 2026; unranked since 30 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
+    // Made by TZERØ (was Nero's ranking 1-6, 17 Dec 2026; unranked since 30 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
     // Liminal Outliers); same grid as the six above, a swipe row on phones
     const OO = G.oursOrder || [], WITH = G.oursWith || {};
     const ours = OO.map(k => G.rooms[k]).filter(Boolean);
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made gm-show'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our flagship and its side project.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by TZERØ'), el('p', '', 'Our flagship and its side project.'));
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       ours.forEach((r, i) => {
         const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
@@ -921,7 +921,7 @@
     const head = el('div', 'gm-roomhead');
     const info = el('div', 'gm-info');
     const top = el('div', 'gm-top');
-    if (r.ours) top.append(el('span', 'gm-ours', 'Artache'));
+    if (r.ours) top.append(el('span', 'gm-ours', 'TZERØ'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }

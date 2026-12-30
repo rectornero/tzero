@@ -21,13 +21,13 @@ Lo studio in breve
 ## 12
 Perché il nome <1>è una sensazione</1>
 ## 13
-Art più heartache fa Artache
+Art più heartache fa TZERØ
 ## 14
 =
 ## 15
 In italiano si dice <1>mal d'amore</1> per il dolore dell'amore.
 ## 16
-Artache è <1>mal d'arte</1>: il dolore che senti per qualcosa che ami e che non riesci a smettere di creare. È l'energia che fa andare avanti questo posto.
+TZERØ è <1>mal d'arte</1>: il dolore che senti per qualcosa che ami e che non riesci a smettere di creare. È l'energia che fa andare avanti questo posto.
 ## 17
 Cosa facciamo <1>storie da giocare</1>
 ## 18
@@ -93,7 +93,7 @@ La nostra unica regola <1>il motivo dietro il nome TZERØ</1>
 ## 49
 Giochi che rispettano il tuo tempo.
 ## 50
-Un gioco dovrebbe lasciarti una storia, non un debito. Alcuni giochi sono costruiti per farti tornare per senso del dovere, e TZERØ significa lasciarseli alle spalle. Tutto ciò che Artache crea segue questa regola.
+Un gioco dovrebbe lasciarti una storia, non un debito. Alcuni giochi sono costruiti per farti tornare per senso del dovere, e TZERØ significa lasciarseli alle spalle. Tutto ciò che TZERØ crea segue questa regola.
 ## 51
 <1>Niente obblighi</1><2>Niente login giornalieri, serie o timer che ti fanno giocare per dovere.</2>
 ## 52
@@ -139,7 +139,7 @@ Strumento di scrittura
 ## 72
 <1/><2>APP</2><3>Strumento di scrittura</3>
 ## 73
-<1>Artache Suite · in arrivo</1><2>Artache Intent</2><3>Un editor di copioni per chi scrive con Ren’Py e RPG Maker MV: versioni Bozza, Gioco e Codice di ogni copione, schede collegate, Claude con la tua chiave. Nero ci scrive ogni giorno.</3>
+<1>TZERØ Suite · in arrivo</1><2>Intent</2><3>Un editor di copioni per chi scrive con Ren’Py e RPG Maker MV: versioni Bozza, Gioco e Codice di ogni copione, schede collegate, Claude con la tua chiave. Nero ci scrive ogni giorno.</3>
 ## 74
 Contrary Quest: lavori in corso
 ## 75
@@ -181,7 +181,7 @@ I risultati arriveranno quando arriveranno. Il punto è il fare.
 ## 97
 <1>Note dallo studio <2>→</2></1> <3>Idea Lab: prova e metti ❤ alle nostre idee</3> <4>YouTube</4> <5>Sostienici su Ko-fi</5>
 ## 98
-Artache Creative Studio | TZERØ
+Studio | TZERØ
 ## 99
 <1>#</1><2>porte aperte, # ottobre</2>
 ## 100
@@ -203,6 +203,6 @@ Copertina di Liminal Outliers: cinque personaggi davanti a un edificio di cement
 ## 108
 Porta le idee, i personaggi e l'ultima parola. Scrive la maggior parte di questo diario, di solito alle # di notte.
 ## 109
-<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Starchasers</5> · <6>Dichiarazione di condotta</6> · <7>Dove vive Ache</7> · <8>Tutti gli articoli</8> · <9>Giochi</9> · <10>Next-gen</10> · <11>Lavora con noi</11> · <12>Cronologia</12> · <13>Archivio</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ è una pubblicazione di Artache Creative Studio, #
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Starchasers</5> · <6>Dichiarazione di condotta</6> · <7>Dove vive Ache</7> · <8>Tutti gli articoli</8> · <9>Giochi</9> · <10>Next-gen</10> · <11>Lavora con noi</11> · <12>Cronologia</12> · <13>Archivio</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ, #
 ## 110
-Artache è il piccolo studio creativo dietro TZERØ: visual novel, giochi di carte e piccoli mondi #D, fatti con l'IA, per le persone. Ora in lavorazione: Liminal Outliers.
+TZERØ è il piccolo studio creativo dietro TZERØ: visual novel, giochi di carte e piccoli mondi #D, fatti con l'IA, per le persone. Ora in lavorazione: Liminal Outliers.

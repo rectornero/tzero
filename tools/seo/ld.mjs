@@ -12,7 +12,7 @@ const CHANNEL = 'https://www.youtube.com/channel/UCbpaVOsE4ORCj_NWuNYx7mg';
 export const IDS = { site: SITE + '/#site', studio: SITE + '/#studio' };
 // The studio, the same node on every page (index.html adds the WebSite that points to it)
 export const STUDIO = {
-  '@type': 'Organization', '@id': IDS.studio, name: 'Artache Creative Studio', alternateName: 'Artache', url: SITE + '/studio',
+  '@type': 'Organization', '@id': IDS.studio, name: 'TZERØ', url: SITE + '/studio',
   logo: { '@type': 'ImageObject', url: SITE + '/apple-touch-icon.png', width: 180, height: 180 }, slogan: 'TZERØ: Off the Main Quest.',
   sameAs: [CHANNEL, 'https://ko-fi.com/neroatlas'],
 };

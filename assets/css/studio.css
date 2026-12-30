@@ -283,3 +283,10 @@ nav a[aria-current=page]{color:var(--red)}
 .wb-focus .wb-lead{grid-column:auto}
 .wb-words .wbc-in .go{background:none;padding:0;color:#8e2119}
 .method-people-first .m-quiet a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+/* 30 Dec 2026: paused games as cards in a row, not a bare list */
+.wb-paused{list-style:none;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px!important;margin:0;padding:0}
+.wb-paused li{position:relative;display:grid!important;gap:2px;padding:12px 14px 12px 30px!important;border-radius:14px;background:#fff;border:1px solid color-mix(in srgb,#13224b 14%,transparent);box-shadow:0 10px 22px -18px rgba(19,34,75,.6)}
+.wb-paused li::before{content:"";position:absolute;left:13px;top:18px;width:8px;height:8px;border-radius:50%;background:#e0a43a}
+.wb-paused li a{font:800 16px/1.2 var(--display);color:#13224b;text-decoration:none}
+.wb-paused li a:hover{text-decoration:underline}
+.wb-paused li span{font-size:13.5px;color:#47648c}

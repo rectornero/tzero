@@ -1,7 +1,7 @@
 ## 1
 Contact
 ## 2
-Pick who opens your letter. Nero, Mist, Rain, Ache or Claude: each one answers in their own voice. Whoever you pick, Artache Studio reads every message and takes it seriously.
+Pick who opens your letter. Nero, Mist, Rain, Ache or Claude: each one answers in their own voice. Whoever you pick, TZERØ reads every message and takes it seriously.
 ## 3
 <1>Start a letter</1><2>Other ways to reach us →</2>
 ## 4
@@ -21,13 +21,13 @@ Reply: calm, precise, sourced
 ## 11
 Reply: cheeky, still helpful
 ## 12
-“No character and no roleplay: a plain, careful reply, checked against what the site says. A person at Artache reads it before it goes out.”
+“No character and no roleplay: a plain, careful reply, checked against what the site says. A person at TZERØ reads it before it goes out.”
 ## 13
 Reply: plain and factual
 ## 14
 Mist, Rain and Ache are characters. Their replies are written by the studio, in their voice.
 ## 15
-Dear Artache,
+Dear TZERØ,
 ## 16
 What is it about?
 ## 17
@@ -43,13 +43,13 @@ Your message
 ## 22
 Your email, if you'd like a reply <1>(optional)</1>
 ## 23
-Send to Artache
+Send to TZERØ
 ## 24
 We keep your message and the email you leave, nothing else: no cookie, no address of your device. The email is used only to answer you.
 ## 25
 Taken seriously, whoever you pick
 ## 26
-The character is the voice of the reply, nothing more. Every letter lands in the same inbox and is read by Artache Studio, with the same care.
+The character is the voice of the reply, nothing more. Every letter lands in the same inbox and is read by TZERØ, with the same care.
 ## 27
 If your message is about something that matters more than a game (a problem with something we made, your data, a complaint, someone's safety), the character steps aside and the studio answers you plainly.
 ## 28
@@ -63,9 +63,9 @@ Other ways to reach us
 ## 32
 <1>Reader's choice boxes</1><2>Many articles end with a question. Your answer comes straight to us.</2>
 ## 33
-Write to Artache | TZERØ
+Write to us | TZERØ
 ## 34
-Contact Artache Creative Studio, the studio behind TZERØ. Pick who opens your letter: Nero, Mist, Rain, Ache or Claude. The voice of the reply changes; every message is read and taken seriously.
+Contact TZERØ. Pick who opens your letter: Nero, Mist, Rain, Ache or Claude. The voice of the reply changes; every message is read and taken seriously.
 ## 35
 <1>#</1> Who opens your letter? <2>the voice changes, the care doesn't</2>
 ## 36
@@ -75,9 +75,9 @@ Contact Artache Creative Studio, the studio behind TZERØ. Pick who opens your l
 ## 38
 # characters left
 ## 39
-Contact: write to Artache
+Contact: write to TZERØ
 ## 40
-Write to Artache
+Write to TZERØ
 ## 41
 Dear Nero,
 ## 42

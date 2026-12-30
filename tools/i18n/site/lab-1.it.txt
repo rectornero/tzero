@@ -1,5 +1,5 @@
 ## 1
-Artache, ad alta voce
+TZERØ, ad alta voce
 ## 3
 Piccole idee per i giochi che stiamo facendo. Ognuna arriva con un giocattolo che puoi provare in trenta secondi, senza installare niente. Metti il cuore a quelle che vuoi: un ❤ per idea, e la più amata diventa il prossimo devlog o prototipo.
 ## 4
@@ -119,7 +119,7 @@ Ogni idea segue la nostra unica regola: <1>giochi che rispettano il tuo tempo</1
 ## 61
 Idea Lab | TZERØ
 ## 62
-Piccole idee per i giochi di Artache, ognuna con un giocattolo che puoi provare in trenta secondi. Tocca il cuore su quelle che vuoi: l'idea più amata diventa il prossimo devlog o prototipo.
+Piccole idee per i giochi di TZERØ, ognuna con un giocattolo che puoi provare in trenta secondi. Tocca il cuore su quelle che vuoi: l'idea più amata diventa il prossimo devlog o prototipo.
 ## 63
 Miriam, # anni, vive in un palazzo bianco di nove piani in una cittadina di mare. Lì le cose sembrano surreali, inquietanti, leggermente fuori posto. Il giocattolo usa una stanza di prova, non la storia.
 ## 64
@@ -127,4 +127,4 @@ DeadenD <1>visual novel noir · la prima di Nero, #</1>
 ## 65
 <1>Dal gioco</1> Il logo del #, composto in DejaVu Sans. Le schermate con i nuovi personaggi del # arriveranno più avanti. Fatto con Ren'Py.
 ## 66
-<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Idea Lab</5> · <6>Dove vive Ache</6> · <7>Tutti gli articoli</7> · <8>Giochi</8> · <9>Next-gen</9> · <10>Lavora con noi</10> · <11>Cronologia</11> · <12>Archivio</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>TZERØ è una pubblicazione di Artache Creative Studio, #
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Idea Lab</5> · <6>Dove vive Ache</6> · <7>Tutti gli articoli</7> · <8>Giochi</8> · <9>Next-gen</9> · <10>Lavora con noi</10> · <11>Cronologia</11> · <12>Archivio</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>TZERØ, #

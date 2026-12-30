@@ -28,7 +28,7 @@
       front.className = 'wip-front';
       const fig = document.createElement('figure'); fig.className = 'gpt-filled wip-pic';
       const img = document.createElement('img'); img.src = '/assets/img/pages/cover-tzero.webp'; img.width = 1600; img.height = 900;
-      img.loading = 'lazy'; img.alt = 'The Artache logo';
+      img.loading = 'lazy'; img.alt = 'The TZERØ logo';
       fig.append(img);
       const turn = document.createElement('span'); turn.className = 'wip-turn'; turn.textContent = (h ? h.textContent + ' · ' : '') + 'tap to turn over ↻';
       front.append(fig, turn);

@@ -5,7 +5,7 @@ On the workbench <1>ranked by Nero</1>
 ## 3
 Art is the making. Heartache is what caring about it costs.
 ## 4
-Artache is the ache you feel for something you love and can't stop making. That's the energy this studio runs on.
+TZERØ is the ache you feel for something you love and can't stop making. That's the energy this studio runs on.
 ## 5
 AI opens paths, then we t(h)read the best. Hover or focus to pause.
 ## 6
@@ -31,7 +31,7 @@ Mist, drawn with a dark bob, blue eyes and a coral branch hair clip (portrait ma
 ## 16
 Family friend
 ## 17
-Rain's younger sister and a friend of the studio. She plays Artache's games and tells Rain exactly what she thinks.
+Rain's younger sister and a friend of the studio. She plays TZERØ's games and tells Rain exactly what she thinks.
 ## 18
 Rain, drawn as a calm young man with short dark hair, thin glasses and a raindrop pin (portrait made with AI)
 ## 19
@@ -53,7 +53,7 @@ An image model by OpenAI. It paints covers, banners and the portraits of Mist, R
 ## 27
 Mist, Rain and Ache's portraits were made with AI.
 ## 28
-Artache Creative Studio is an independent game studio: RPGs, visual novels and card games, made with AI, for people. Six games on the workbench, ranked.
+TZERØ is an independent game studio: RPGs, visual novels and card games, made with AI, for people. Six games on the workbench, ranked.
 ## 29
 <1>See the games</1><2>The story, from # →</2>
 ## 30

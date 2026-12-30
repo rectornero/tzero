@@ -6,7 +6,7 @@
   const form = document.getElementById('ct-form'); if (!form) return;
   const $ = id => document.getElementById(id);
   const VOICES = {
-    '':     { name: 'Artache', dear: 'Dear Artache,', ph: "Write what's on your mind.", send: 'Send to Artache', thanks: 'Sent. It is in the studio inbox now.' },
+    '':     { name: 'TZERØ', dear: 'Dear TZERØ,', ph: "Write what's on your mind.", send: 'Send to TZERØ', thanks: 'Sent. It is in the studio inbox now.' },
     nero:   { name: 'Nero', dear: 'Dear Nero,', ph: "Tell me anything: an idea, a question, what you'd like to read next.", send: 'Send to Nero', thanks: "Sent. It's on my desk now. Thank you for writing." },
     mist:   { name: 'Mist', dear: 'Dear Mist,', ph: 'Hi Mist! I wanted to tell you...', send: 'Send to Mist', thanks: "Sent! I'll read it properly, with a cup of tea... thank you!" },
     ache:   { name: 'Ache', dear: 'Dear Ache (the boss),', ph: 'Make it good. The boss is busy.', send: 'Send to the boss', thanks: "Got it. Filed under ‘important’, because I said so." },

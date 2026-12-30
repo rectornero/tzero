@@ -1,7 +1,7 @@
 // One page per Jam Jar game of our own (Nero, 12 Dec 2026: "We also need a page for Contrary Garden and Contrary
-// Quest: Our Place"). Brief: /mnt/project-files/jamjars-pages/BRIEF-2026-12-12.md (from the Artache studio project).
+// Quest: Our Place"). Brief: /mnt/project-files/jamjars-pages/BRIEF-2026-12-12.md (from the TZERØ studio project).
 // Each page is the site's shell (header, footer, scripts, copied from partners.html) around a body the game owns: its
-// own fonts, colours and art; Artache stays small. Re-run after editing:  node tools/build-own-game-pages.mjs
+// own fonts, colours and art; TZERØ stays small. Re-run after editing:  node tools/build-own-game-pages.mjs
 // Pictures: the studio's image pack (cg/, op/), served as WebP from assets/img/jj/<game>/ under the pack's own file
 // names (PROVENANCE.md matches them). A picture whose file isn't there yet is left out, so the page still builds.
 // Copy rules (brief): plain and specific; never a date, price or store link the game hasn't got; nothing public without
@@ -36,7 +36,7 @@ const VALUES = `<ul class="jj-values">
 <li>No timers and no streaks</li>
 <li>An "Unchain time" button next to every date</li>
 </ul>`;
-const HONEST = `<p class="jj-honest">Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <b>TZERØ: Off the Main Quest.</b> <a href="/studio">Artache Creative Studio</a></p>`;
+const HONEST = `<p class="jj-honest">Art made with GPT Images by our art desk from our own designs; code and words with Claude; directed by Nero. <b>TZERØ: Off the Main Quest.</b> <a href="/studio">TZERØ</a></p>`;
 
 const GAMES = [];
 
@@ -71,11 +71,11 @@ const GAMES = [];
     key: G, theme: 'jj-garden',
     fonts: 'family=Metal+Mania&family=New+Rocker&family=Inter:wght@400;600;800',
     title: 'Contrary Garden: My Grass Looks Darker', short: 'Contrary Garden',
-    desc: 'Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache\'s Jam Jars, paused for now.',
+    desc: 'Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from TZERØ\'s Jam Jars, paused for now.',
     share: P('cg-social-card-1200x630') || hero, shareAlt: 'Contrary Garden: My Grass Looks Darker',
     head: `<header class="jj-hero">${img(hero, 'A Skulled One gardener tends metal flowers under a blood moon', '100vw', { cls: 'jj-hero-bg', eager: true })}
 <div class="jj-hero-in">
-<p class="jj-kick">An Artache Jam Jar · paused</p>
+<p class="jj-kick">A TZERØ Jam Jar · paused</p>
 <h1>${logo ? img(logo, 'Contrary Garden: My Grass Looks Darker', '(max-width: 640px) 90vw, 560px', { cls: 'jj-logo', eager: true }) + img(tagline, '', '(max-width: 640px) 70vw, 400px', { cls: 'jj-tagline', eager: true }) : '<span class="jj-title">Contrary Garden</span><span class="jj-sub">My Grass Looks Darker</span>'}</h1>
 <p class="jj-hook">Metal plants that sing sugary J-pop, in a garden where gardening is taboo.</p>
 <p class="jj-hook2">The only enemy in this garden is the gardener.</p>
@@ -148,11 +148,11 @@ ${HONEST}
     key: G, theme: 'jj-place', gate: true,
     fonts: 'family=Cinzel:wght@600;700&family=Nunito:wght@400;700&family=Caveat:wght@600',
     title: 'Contrary Quest: Our Place', short: 'Our Place',
-    desc: 'Shore leave at Halcyon Springs, and you\'ve finally got the nerve to ask someone out. A romance game for adults (18+) from Artache, paused for now.',
+    desc: 'Shore leave at Halcyon Springs, and you\'ve finally got the nerve to ask someone out. A romance game for adults (18+) from TZERØ, paused for now.',
     share: P('op-social-card-1200x630') || hero, shareAlt: 'Contrary Quest: Our Place',
     head: `<header class="jj-hero">${img(hero, 'The Night Pier at Halcyon Springs at dusk, lanterns along a wooden pier and a lighthouse across the water', '100vw', { cls: 'jj-hero-bg', eager: true })}${img(lineup, 'Aria, Charlotte, Clem, Delia and Mara in their own outfits', '(max-width: 760px) 90vw, 560px', { cls: 'jj-lineup', eager: true })}
 <div class="jj-hero-in">
-<p class="jj-kick">An Artache Jam Jar · paused</p>
+<p class="jj-kick">A TZERØ Jam Jar · paused</p>
 <h1><span class="jj-sub">Contrary Quest</span><span class="jj-title">Our Place</span></h1>
 <p class="jj-rating"><b>18+</b> For adults (18+). Romance and intimacy, kept off screen.</p>
 <p class="jj-hook">Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out.</p>
@@ -226,11 +226,11 @@ html.jj-gated body>*:not(.jj-gate){visibility:hidden}
     key: G, theme: 'jj-quest',
     fonts: 'family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Inter:wght@400;600;800',
     title: 'Contrary Quest', short: 'Contrary Quest',
-    desc: 'Contrary Quest is the flagship of Artache Creative Studio: a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. Hard, with no auto-play. In development.',
+    desc: 'Contrary Quest is the flagship of TZERØ: a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. Hard, with no auto-play. In development.',
     share: null, shareAlt: 'Contrary Quest',
     head: `<header class="jj-hero">
 <div class="jj-hero-in">
-<p class="jj-kick">Artache's flagship · in development</p>
+<p class="jj-kick">TZERØ's flagship · in development</p>
 <h1><span class="jj-title"><span class="cq-c">C</span>ontrary Quest</span><span class="jj-sub">A traditional fantasy RPG</span></h1>
 <p class="jj-hook">Antiheroes who run away from the main quest to try to live a happy life.</p>
 <p class="jj-hook2">They're outliers, and they aren't very good at it.</p>
@@ -426,7 +426,7 @@ ${share ? `<meta property="og:image" content="https://tzero.live${share.full}">
 <meta property="og:image:alt" content="${esc(g.shareAlt)}">
 <meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
 <link rel="canonical" href="${url}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, description: g.desc, url, ...(share ? { image: 'https://tzero.live' + share.full } : {}), author: { '@type': 'Organization', name: 'Artache Creative Studio' }, ...(g.gate ? { contentRating: '18+' } : {}) })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, description: g.desc, url, ...(share ? { image: 'https://tzero.live' + share.full } : {}), author: { '@type': 'Organization', name: 'TZERØ' }, ...(g.gate ? { contentRating: '18+' } : {}) })}</script>
 </head><body class="jj-page ${g.theme}">
 <!-- Built by tools/build-own-game-pages.mjs from the studio brief: edit the data there, not this file. -->
 ${g.gate ? GATE_BODY + '\n' : ''}${top}<main id="main">

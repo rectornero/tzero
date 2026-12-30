@@ -1,7 +1,7 @@
 ## 1
 Sei in Starchasers. Apri l'atlante
 ## 2
-Un nuovo mondo Artache · in sviluppo
+Un nuovo mondo TZERØ · in sviluppo
 ## 4
 Un accogliente RPG gacha fantasy spaziale in cui la ciurma dell'astronave <1>Contrary</1> parte per rompere il gacha stesso, un boss alla volta.
 ## 5
@@ -135,11 +135,11 @@ In sviluppo.
 ## 72
 Inizio gratuito, poi ogni boss arriva come un capitolo della storia. Data di uscita da annunciare.
 ## 73
-<1>Segui il devlog <2>→</2></1> <3>Altro da Artache</3> <4>Dichiarazione di condotta</4>
+<1>Segui il devlog <2>→</2></1> <3>Altro da TZERØ</3> <4>Dichiarazione di condotta</4>
 ## 74
 Contrary Quest: Starchasers | TZERØ
 ## 75
-Un accogliente RPG gacha fantasy spaziale in cui la ciurma dell'astronave Contrary parte per rompere il gacha stesso, un boss alla volta. Pixel art, fatto con Godot, per Android e PC. In sviluppo da Artache.
+Un accogliente RPG gacha fantasy spaziale in cui la ciurma dell'astronave Contrary parte per rompere il gacha stesso, un boss alla volta. Pixel art, fatto con Godot, per Android e PC. In sviluppo da TZERØ.
 ## 76
 <1>Capitolo #</1><2>Atterraggio su Weary Reach</2><3>La ciurma entra a Dimwick, una città che ha dimenticato come accendere le sue lanterne.</3>
 ## 77
@@ -155,4 +155,4 @@ Prima tappa: Weary Reach <1>capitolo #</1>
 ## 82
 Vera pixel art nel mondo di gioco: tre delle mappe esplorabili del capitolo #.
 ## 83
-<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Starchasers</5> · <6>Dichiarazione di condotta</6> · <7>Tutti gli articoli</7> · <8>Giochi</8> · <9>Next-gen</9> · <10>Lavora con noi</10> · <11>Cronologia</11> · <12>Archivio</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>Arte di Starchasers: il team artistico di Starchasers. TZERØ è una pubblicazione di Artache Creative Studio, #
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Starchasers</5> · <6>Dichiarazione di condotta</6> · <7>Tutti gli articoli</7> · <8>Giochi</8> · <9>Next-gen</9> · <10>Lavora con noi</10> · <11>Cronologia</11> · <12>Archivio</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>Arte di Starchasers: il team artistico di Starchasers. TZERØ, #

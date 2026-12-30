@@ -396,6 +396,24 @@ body > .ticker{margin:0}
 .og-words .pc::after{display:none}
 .og-words .pc-in .go{background:none;padding:0;margin-top:4px;font:700 15px var(--display)}
 .og-paused a{text-decoration:underline;text-underline-offset:2px}
-/* TZERØ: Off the Main Quest. in place of the studio logo (Nero, 30 Dec 2026) */
-.badge-motto{font:800 clamp(48px,7vw,96px)/.95 var(--head,"Inter",system-ui,sans-serif);color:#faf8f3;letter-spacing:-.02em;text-shadow:0 6px 18px rgba(0,0,0,.35)}
-.badge-motto span{display:block;margin-top:10px;font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:0;color:#ffd9d4}
+/* 30 Dec 2026 (Nero: "no styling, no big floating TZERØ title"): the masthead is back, the badge shows the games we
+   write about (publisher key art, cross-faded into one scene), and the extras are the three article sections. */
+.badge-shelf .badge-bg{display:none}
+.badge-art{position:absolute;inset:0;z-index:-2;display:flex}
+.badge-art img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;filter:saturate(.92)}
+.badge-art img+img{margin-left:-9%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.badge-shelf::after{background:linear-gradient(90deg,rgba(19,34,75,.72) 0%,rgba(19,34,75,.45) 40%,rgba(19,34,75,.78) 66%,rgba(19,34,75,.8) 100%)}
+.badge-head{font:800 clamp(34px,4.4vw,60px)/1.02 var(--display);letter-spacing:-.03em;color:#fbf8f1;text-wrap:balance;text-shadow:0 6px 24px rgba(0,0,0,.4)}
+.badge-head em{display:block;font-style:normal;color:#ffb4a8}
+.badge-credit{position:absolute;right:16px;bottom:10px;margin:0;font:11px var(--mono);color:rgba(251,248,241,.78);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.extras-h small{margin-left:10px;font-weight:400;letter-spacing:.06em;text-transform:none;color:#47648c}
+.extras-sec .pc{min-height:210px}
+.pc-cr{position:absolute;right:10px;top:8px;z-index:2;font:10.5px var(--mono);color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+@media (max-width:640px){.badge-art img:nth-child(n+2){display:none}.badge-credit{position:static;margin-top:8px}}
+.og-paused{margin:18px 0 0;max-width:none}
+.og-p-h{margin:0 0 8px;font-size:15px;color:#47648c}.og-p-h b{color:#13224b}
+.og-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.og-chips a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,#13224b 18%,transparent);color:#13224b;font:600 14px var(--body);text-decoration:none;box-shadow:0 8px 18px -14px rgba(19,34,75,.6)}
+.og-chips a::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a43a}
+.og-chips a:hover,.og-chips a:focus-visible{border-color:#13224b}
+.og-p-arch{margin:10px 0 0;font-size:14.5px;color:#47648c}.og-p-arch a{color:#13224b;text-decoration:underline;text-underline-offset:2px}

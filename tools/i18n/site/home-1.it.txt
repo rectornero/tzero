@@ -1,5 +1,5 @@
 ## 2
-<1>Ultimi</1><2>Devlog</2><3>Studio</3><4>Giochi</4><5>Storia</5><6>Artache</6>
+<1>Ultimi</1><2>Devlog</2><3>Studio</3><4>Giochi</4><5>Storia</5><6>TZERØ</6>
 ## 3
 Cerca in tutto il sito
 ## 4
@@ -39,7 +39,7 @@ Gli aspetti si vedono nell'hub di TZERØ. I mondi di gioco portano il loro clima
 ## 21
 Ø: apri l'atlante dei mondi di gioco
 ## 22
-<1>With AI. For People.</1> Il diario di <2>Artache Creative Studio</2>: i giochi che facciamo, i giochi a cui giochiamo, e come nascono entrambi.
+<1>With AI. For People.</1> Il diario di <2>TZERØ</2>: i giochi che facciamo, i giochi a cui giochiamo, e come nascono entrambi.
 ## 23
 Cerca nel diario
 ## 24
@@ -193,7 +193,7 @@ In apertura a breve
 ## 102
 La prima lettera è in scrittura. Le iscrizioni aprono molto presto.
 ## 103
-<1><2>Pubblicato da Artache Creative Studio</2></1><3/>With AI. For People. L'IA apre le strade. Noi intrecciamo le migliori.
+<1><2>Pubblicato da TZERØ</2></1><3/>With AI. For People. L'IA apre le strade. Noi intrecciamo le migliori.
 ## 106
 Scappa (Esc)
 ## 107
@@ -205,9 +205,9 @@ Esci
 ## 110
 il primo salvataggio
 ## 111
-TZERØ: un diario di Artache Creative Studio
+TZERØ: un diario di TZERØ
 ## 112
-TZERØ è il diario di Artache Creative Studio: devlog, note dallo studio e saggi sui giochi che rispettano il tuo tempo. With AI. For People.
+TZERØ è il diario di TZERØ: devlog, note dallo studio e saggi sui giochi che rispettano il tuo tempo. With AI. For People.
 ## 113
 Atlante dei mondi di gioco
 ## 114
@@ -249,7 +249,7 @@ Cerca tra <1>#</1> articoli
 ## 144
 <1># · I giochi a cui giochiamo</1><2>A cosa stiamo giocando</2><3>Zenless Zone Zero, NTE, Our Notes, Colorful Stage e altri</3>
 ## 145
-<1># · Lo studio</1><2>Artache</2><3>Chi siamo e come lavoriamo</3>
+<1># · Lo studio</1><2>TZERØ</2><3>Chi siamo e come lavoriamo</3>
 ## 146
 # · I nostri giochi
 ## 147
@@ -299,7 +299,7 @@ Il logo di TZERO, #
 ## 179
 <1/><2>Inizia da qui</2><3>La storia finora</3><4>RectorNews nel #, un team di tiering chiamato TZERO, gli anni dei gacha, la via d'uscita, e uno studio. Undici punti di salvataggio.</4><5>Carica il primo salvataggio →</5>
 ## 180
-<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Dove vive Ache</5> · <6>Tutti gli articoli</6> · <7>Giochi</7> · <8>Next-gen</8> · <9>Lavora con noi</9> · <10>Cronologia</10> · <11>Archivio</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ è una pubblicazione di Artache Creative Studio, #
+<1>L'album di Ache</1><2/><3>La nostra storia</3> · <4>Conosci lo studio</4> · <5>Dove vive Ache</5> · <6>Tutti gli articoli</6> · <7>Giochi</7> · <8>Next-gen</8> · <9>Lavora con noi</9> · <10>Cronologia</10> · <11>Archivio</11><12/><13>YouTube</13> · <14>Ko-fi</14><15/>TZERØ, #
 ## 181
 <1>Atlante</1><2>Passaporto: # mondi timbrati su #</2>
 ## 183

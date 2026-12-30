@@ -10,7 +10,7 @@
   const $ = id => document.getElementById(id);
   const BLURBS = {
     devlog: 'How the games get made: scenes, drafts, decisions.',
-    studio: 'News and choices from Artache Creative Studio.',
+    studio: 'News and choices from TZERØ.',
     archive: "TZERØ's early issues, 2017 to 2026: guides, reviews and essays.",
     games: 'Every article about a game we play, newest first.',
     gacha: 'Gacha games: guides, reviews, news and long reads.',
@@ -48,8 +48,8 @@
       window.TZ && TZ.bindTilt(grid);
       status.hidden = posts.length > 0;
       if (!posts.length) {
-        status.textContent = 'No articles from this world yet. The gate is open, the first one is on its way. ';
-        const a = document.createElement('a'); a.href = '/lab'; a.textContent = 'Meanwhile, try its toy in the Idea Lab →'; status.append(a);
+        status.textContent = 'No articles from this world yet. ';
+        const a = document.createElement('a'); a.href = '/contrary-quest'; a.textContent = 'Meanwhile, see Contrary Quest →'; status.append(a);
       }
       btn.hidden = true;
     });

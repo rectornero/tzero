@@ -47,7 +47,7 @@ Fetching posts from the nightly build…
 ## 24
 All posts · TZERØ
 ## 25
-Every post in TZERØ, the journal of Artache Creative Studio: devlogs, studio notes and the archive.
+Every post in TZERØ: devlogs, studio notes and the archive.
 ## 26
 # dic # · by Claude
 ## 27

@@ -150,8 +150,8 @@
   let index = null, pal = null, palFrom = null;
   const PAGES = [
     ['The story so far', '/story', 'Eleven save points, 2017 to now'], 
-    ['Idea Lab', '/lab', 'One small toy per Artache game'], ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
-    ['Atlas of inspirations', '/atlas', 'The studios we learn from, and our Hourizon with each'], ['Artache Creative Studio', '/studio', 'The studio behind TZERØ'],
+    ['Scrapbook', '/scrapbook', "Ache's stickers and your save file"],
+    ['Atlas of inspirations', '/atlas', 'The studios we learn from, and our Hourizon with each'], ['Studio', '/studio', 'The people and the method'],
     ['Starchasers', '/starchasers', 'The space-fantasy RPG'], ['Where Ache lives', '/redache', "Ache's own page"], ['Articles', '/posts', 'Every article, newest first'], ['Channel', '/channel', 'Nero on YouTube: the games now, and then'],
   ];
   function load() {
@@ -278,7 +278,7 @@
   // Contact: a small mail icon beside search on every page (Nero, 17 Dec 2026), leading to /contact
   if (sb && !document.getElementById('mail-btn')) {
     const m = document.createElement('a'); m.className = 'hud-btn mail-btn'; m.id = 'mail-btn'; m.href = '/contact';
-    m.setAttribute('aria-label', 'Contact: write to Artache'); m.title = 'Write to Artache';
+    m.setAttribute('aria-label', 'Contact: write to TZERØ'); m.title = 'Write to TZERØ';
     if (/^\/contact(\.html)?\/?$/.test(location.pathname)) m.setAttribute('aria-current', 'page');
     m.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3.8 7.2l8.2 6.3 8.2-6.3"/></svg>';
     sb.after(m);

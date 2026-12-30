@@ -448,3 +448,28 @@ nav.ng-series a{color:var(--b3,#13224b);font-weight:600}
 .mist-sign{display:block;font-size:13px;color:#5f5a7d}
 .mist-sign a{color:#4b4590;font-weight:600}
 @media (max-width:640px){.mist-note{grid-template-columns:44px minmax(0,1fr);gap:12px}.mist-face{width:44px;height:44px}.mist-line{font-size:17px}}
+/* 30 Dec 2026 (Nero: AI pictures out, and the stand-in card "looked glued on"). Two hero treatments:
+   .pt-type = a TZERØ emblem made of type (a giant Ø ring, the red star, the motto), floating slowly;
+   .pt-art  = publisher key art of the games the page writes about, cross-faded into one scene, with credits. */
+.pt-type{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(60% 80% at 82% 45%,#24407e 0%,#13224b 62%)}
+.pt-ring{position:absolute;right:-4%;top:50%;transform:translateY(-52%);font:800 clamp(360px,46vw,640px)/1 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,90,95,.55);text-shadow:0 0 80px rgba(255,90,95,.18);animation:pt-float 14s ease-in-out infinite}
+.pt-star{position:absolute;right:21%;top:30%;width:clamp(70px,9vw,120px);height:auto;fill:#d7182a;filter:drop-shadow(0 8px 24px rgba(215,24,42,.45));animation:pt-float 9s ease-in-out infinite reverse}
+.pt-motto{position:absolute;right:6%;bottom:10%;font:800 clamp(22px,2.6vw,34px)/1 var(--display);letter-spacing:-.02em;color:#fbf8f1;opacity:.92}
+.ptitle.pt-split .pt-type .pt-motto{display:none}
+.ptitle.pt-split .pt-ring{-webkit-text-stroke-color:rgba(255,90,95,.35)}
+@keyframes pt-float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@media (prefers-reduced-motion:reduce){.pt-ring,.pt-star{animation:none}}
+:root[data-motion="2"] .pt-ring,:root[data-motion="2"] .pt-star{animation:none}
+.pt-art{position:absolute;inset:0;z-index:-2;display:flex}
+.pt-art img{flex:1 1 0;min-width:0;height:100%;object-fit:cover}
+.pt-art img+img{margin-left:-10%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.ptitle:has(.pt-art)::after{background:linear-gradient(90deg,rgba(13,22,52,.93) 0%,rgba(13,22,52,.8) 44%,rgba(13,22,52,.6) 100%)!important}
+.pt-credit{position:absolute;right:16px;bottom:10px;margin:0;font:11px var(--mono);color:rgba(255,255,255,.8);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.pt-th.pt-num{font:800 26px var(--display);letter-spacing:-.02em;color:#ffd27a;background:linear-gradient(135deg,#1d3270,#0d1634)}
+@media (max-width:760px){
+  .pt-type,.pt-art{height:min(56vw,270px);bottom:auto}
+  .pt-ring{font-size:min(70vw,330px);right:-8%}
+  .pt-motto{display:none}
+  .pt-art img:nth-child(n+2){display:none}
+  .pt-credit{top:min(56vw,270px);bottom:auto;margin-top:-22px}
+}

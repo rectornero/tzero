@@ -1,7 +1,7 @@
 ## 1
 A Skulled One gardener tends metal flowers under a blood moon
 ## 2
-An Artache Jam Jar · in development · coming to itch.io
+A TZERØ Jam Jar · in development · coming to itch.io
 ## 3
 Contrary Garden: My Grass Looks Darker
 ## 4
@@ -83,11 +83,11 @@ No timers and no streaks
 ## 42
 An "Unchain time" button next to every date
 ## 43
-Art made with GPT Images by the Artache art desk from our own designs; code and words with Claude; directed by Nero. <1>With AI. For People.</1> <2>Artache Creative Studio</2>
+Art made with GPT Images by our art desk from our own designs; code and words with Claude; directed by Nero. <1>With AI. For People.</1> <2>TZERØ</2>
 ## 44
 Contrary Garden: My Grass Looks Darker | TZERØ
 ## 45
-Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from Artache's Jam Jars, in development for Android.
+Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from TZERØ's Jam Jars, in development for Android.
 ## 46
 Test build #
 ## 47

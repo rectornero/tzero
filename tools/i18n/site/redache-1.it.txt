@@ -11,7 +11,7 @@ File
 ## 45
 <1>treats</1>: <2>"lana rossa premium. importata. dallo studio"</2>,
 ## 46
-<1>aboutArtache</1>: [<2>"Artache è lo studio migliore dell'universo."</2>, <3>"In Italia."</3>, <4>"È un buono studio."</4>],
+<1>aboutTZERØ</1>: [<2>"TZERØ è lo studio migliore dell'universo."</2>, <3>"In Italia."</3>, <4>"È un buono studio."</4>],
 ## 47
 <1>levels</1>: [<2>"Facile"</2>, <3>"Normale"</3>, <4>"Difficile"</4>, <5>"NieR"</5>],
 ## 50
@@ -23,7 +23,7 @@ File
 ## 69
 <1>&lt;p</1> <2>class</2>=<3>"src-note"</3><4>&gt;</4>Così Ache vede TZERØ: da dietro. Torna sul <5>&lt;a</5> <6>href</6>=<7>"/"</7><8>&gt;</8>lato davanti<9>&lt;/a</9><10>&gt;</10> e clicca la stella rossa sul filo per acchiapparlo.<11>&lt;/p</11><12>&gt;</12>
 ## 72
-<1>&lt;div</1><2>&gt;</2><3>&lt;strong</3><4>&gt;</4><5>&lt;a</5> <6>href</6>=<7>"/studio"</7><8>&gt;</8>Pubblicato da Artache Creative Studio<9>&lt;/a</9><10>&gt;</10><11>&lt;/strong</11><12>&gt;</12><13>&lt;br</13><14>&gt;</14>With AI. For People. L'IA apre le strade. Noi intrecciamo le migliori.<15>&lt;/div</15><16>&gt;</16>
+<1>&lt;div</1><2>&gt;</2><3>&lt;strong</3><4>&gt;</4><5>&lt;a</5> <6>href</6>=<7>"/studio"</7><8>&gt;</8>Pubblicato da TZERØ<9>&lt;/a</9><10>&gt;</10><11>&lt;/strong</11><12>&gt;</12><13>&lt;br</13><14>&gt;</14>With AI. For People. L'IA apre le strade. Noi intrecciamo le migliori.<15>&lt;/div</15><16>&gt;</16>
 ## 81
 Shell del sorgente di TZERØ. Ache ti ascolta. Scegli un comando qui sotto.
 ## 88
@@ -57,7 +57,7 @@ Ecco Redache, Ache per gli amici: la stella rossa a quattro punte su un filo che
 ## 110
 <1>#</1><2> <3>/* Sono disegnato su un canvas, non con lo stile. Queste sono comunque le mie misure. */</3></2>
 ## 112
-<1>--ache-red</1>: <2><3>#d#a</3></2>; <4>/* rosso Artache: l'unico rosso ammesso sul sito */</4>
+<1>--ache-red</1>: <2><3>#d#a</3></2>; <4>/* rosso TZERØ: l'unico rosso ammesso sul sito */</4>
 ## 113
 <1>--ache-eye</1>: <2><3>##b</3></2>; <4>/* blu notte, come il logo. coincidenza? no */</4>
 ## 114
@@ -109,7 +109,7 @@ Ecco Redache, Ache per gli amici: la stella rossa a quattro punte su un filo che
 ## 148
 <1>#</1><2> <3>"f#c#a# # ott aggiunto <4>Redache</4> contro il Mouse. quattro difficoltà. quella vera è NieR"</3>,</2>
 ## 149
-<1>#</1><2> <3>"#a#d#c # ott diventato TROPPO orgoglioso di Artache. corretto. un buono studio"</3>,</2>
+<1>#</1><2> <3>"#a#d#c # ott diventato TROPPO orgoglioso di TZERØ. corretto. un buono studio"</3>,</2>
 ## 150
 <1>#</1><2> <3>"#ee#b# # ott testa nuova: stella a quattro punte, un occhio. bellissimo"</3>,</2>
 ## 151
