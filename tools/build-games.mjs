@@ -364,6 +364,7 @@ for (const r of Object.values(out.rooms)) {
     if (r.key === 'anime') addSec(p.s, 'anime');
   }
 }
+gameOf.showcase = out.showcase; // the Travel menu lists these after Contrary Quest (Nero, 1 Jan 2027)
 fs.writeFileSync(path.join(ROOT, 'assets/game-of.json'), JSON.stringify(gameOf));
 const n = Object.values(out.rooms).reduce((a, r) => a + r.count, 0);
 console.log('games.json:', Object.keys(out.rooms).length, 'rooms,', n, 'posts' + (loose.length ? '; filed under Across games by default: ' + loose.join(', ') : ''));

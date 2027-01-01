@@ -296,3 +296,12 @@ nav a[aria-current=page]{color:var(--red)}
 .wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.35);font-size:clamp(110px,13vw,180px)}
 .wb-words .type-bg{top:auto;bottom:-.28em;transform:rotate(-6deg);-webkit-text-stroke-color:rgba(163,39,31,.17)}
 .wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.2)}
+
+/* The team (Nero, 1 Jan 2027): Nero across the whole row, then Mist, Ache and Claude sharing it in three equal slots */
+.grid.crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.crew>.member-lead{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px;height:auto;padding-right:150px}
+.member-lead .tag{display:block;margin-bottom:6px}
+.member-lead h3{margin:0}
+.member-lead .avatar{flex:none;margin:0}
+.member-lead p{margin:.3em 0 0}
+@media (max-width:760px){.grid.crew{grid-template-columns:minmax(0,1fr)}.grid.crew>.member-lead{flex-direction:column;align-items:flex-start;padding-right:24px}}

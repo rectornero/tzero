@@ -762,6 +762,8 @@
         // no 1, 2 ranking on our own games any more (Nero, 30 Dec 2026): two active games, side by side
         const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
       });
+      // one game of ours (Nero, 1 Jan 2027): its card spans the whole row of three
+      if (ours.length === 1) grid.classList.add('gm-one');
       s.append(h, grid);
       // the paused and archived ones (Nero, 30 Dec 2026) and the ConQuest side project (1 Jan 2027: one game on show), as one line of links under the card
       const rest = Object.values(G.rooms).filter(r => r.ours && !OO.includes(r.key));

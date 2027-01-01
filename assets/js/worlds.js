@@ -223,7 +223,9 @@ window.TZW = (() => {
     const keys = Object.keys(REG).filter(k => !REG[k].hidden && REG[k].atlas !== false)
       .sort((x, y) => (x === 'tzero' ? -1 : y === 'tzero' ? 1 : (REG[x].rank || 99) - (REG[y].rank || 99)));
     const head = el('div', 'atlas-head');
-    head.append(el('b', '', 'Atlas'), el('span', '', 'Our games, ranked by Nero'));
+    // Nero, 1 Jan 2027: the Travel menu follows the roster: home, our one game (Contrary Quest), then the games on /games.
+    // Paused and archived worlds carry "atlas": false in worlds.json; their pages stay reachable from All games.
+    head.append(el('b', '', 'Atlas'), el('span', '', 'Our game and the games we play'));
     const list = el('ol', 'atlas-list');
     const here = root.dataset.world || 'tzero';
     keys.forEach(k => {
@@ -236,6 +238,10 @@ window.TZW = (() => {
       else if (W.rank) code.textContent = W.rank;
       a.append(code, txt); li.append(a); list.append(li);
     });
+    const row = (href, code, name, genre) => { const li = el('li'), a = el('a', 'atlas-row'); a.href = href; const txt = el('span', 'atlas-txt'); txt.append(el('b', '', name), el('small', '', genre)); a.append(el('span', 'atlas-code', code), txt); li.append(a); list.append(li); return a };
+    row('/contrary-quest', 'CQ', 'Contrary Quest', 'Our flagship, in development');
+    const G = GOF || {};
+    (G.showcase || []).forEach((k, i) => { const g = (G.rooms || {})[k]; if (g) row('/games/' + k, String(i + 1), g.n, g.m || g.g || '') });
     atlas.append(head, list, el('p', 'atlas-note', 'Every article lives in a game world. Read one and the page travels there.'));
     document.body.appendChild(atlas);
     const r = c.getBoundingClientRect();

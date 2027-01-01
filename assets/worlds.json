@@ -10,7 +10,7 @@
     "fonts": ""
   },
   "starchasers": {
-    "name": "Contrary Quest",
+    "name": "Contrary Quest: Starchasers",
     "code": "SC1",
     "genre": "space-fantasy RPG",
     "tagline": "A starship called Contrary, a route of small planets, a crew that's being redrawn.",
@@ -18,7 +18,8 @@
     "dark": true,
     "home": "/starchasers",
     "fonts": "family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@500;700",
-    "rank": 1
+    "rank": 1,
+    "atlas": false
   },
   "liminal-outliers": {
     "name": "Liminal Outliers",
@@ -28,7 +29,8 @@
     "accent": "#8cc63f",
     "home": "/posts/worlds/liminal-outliers",
     "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,600&family=IBM+Plex+Mono:wght@400",
-    "rank": 2
+    "rank": 2,
+    "atlas": false
   },
   "deadend": {
     "name": "LimOut: Lost Memories",
@@ -50,7 +52,8 @@
     "dark": true,
     "home": "/posts/worlds/overgame",
     "fonts": "family=Bebas+Neue&family=JetBrains+Mono:wght@400;600",
-    "rank": 5
+    "rank": 5,
+    "atlas": false
   },
   "ai-ice": {
     "name": "Contrary Cards",
@@ -61,7 +64,8 @@
     "dark": true,
     "home": "/posts/worlds/ai-ice",
     "fonts": "family=Unbounded:wght@400;700&family=Outfit:wght@300;500",
-    "rank": 3
+    "rank": 3,
+    "atlas": false
   },
   "contrary-garden": {
     "name": "Contrary Garden",
@@ -70,7 +74,8 @@
     "accent": "#9a5bd0",
     "home": "/contrary-garden",
     "page": true,
-    "rank": 6
+    "rank": 6,
+    "atlas": false
   },
   "our-place": {
     "name": "Contrary Quest: Our Place",
@@ -108,6 +113,7 @@
     "accent": "#e0559b",
     "home": "/games/survivathon",
     "page": true,
-    "rank": 4
+    "rank": 4,
+    "atlas": false
   }
 }
