@@ -185,7 +185,7 @@
   // weeks (Compass input M4, tools/compass/build.py). Games you buy once keep their price (no character to wait for); a game
   // with nothing read yet shows a dash, never a made-up figure. null = not a free-to-play game: the old price path.
   function freePlay(r, cg) {
-    const p = cg && cg.price; if (!cg || r.ours || r.solo || cg.solo || (cg.kind !== 'gacha' && cg.kind !== 'free')) return null;
+    const p = cg && cg.price; if (!cg || r.ours || r.solo || cg.solo || (p && p.set) || (cg.kind !== 'gacha' && cg.kind !== 'free')) return null; // p.set: priced by the sets you buy (Beyblade X, Nero 1 Jan 2027)
     const unit = ((p && p.unit) || '').replace(/(\w)-(\w)/g, '$1\u2011$2');
     if (p && p.days) {
       // Nero's format (22 Dec 2026): "One character, on average: ~110 days free, ~80 days with the monthly pass"
@@ -243,7 +243,7 @@
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
     if (fp) { if (fp.v.length > 4) tag.classList.add('long'); tag.append(...fpFig(fp)); pr.append(tag, fpCap(fp)); pr.title = fp.tip }
-    else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
+    else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); if (cg.price.add) tag.append(el('small', 'fp-pass', cg.price.add)); /* a second line on the tag, like the pass line on Days (Nero, 1 Jan 2027: set prices) */ pr.append(tag); if (!cg.price.add) pr.append(el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
     else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
     row.append(fun, fr, pr);
     return row;
@@ -505,13 +505,13 @@
       const pr = el('section', 'cp-card cp-pricebox'); pr.append(el('h3', '', 'Price'));
       const tg = el('p', 'cp-tag big'); tg.append(el('i', 'cp-hole'), el('b', '', d.price.fig || d.price.big), el('small', '', d.price.unit || '')); pr.append(tg);
       pr.append(el('p', 'cp-pline', d.price.big + '. ' + d.price.small.charAt(0).toUpperCase() + d.price.small.slice(1) + '.'));
-      pr.append(el('p', 'cp-what', d.kind === 'gacha' ? 'The tag shows what a wanted character costs on average if you pay for it, not the entry price: these games are free to download, and the cost sits in the draws. We put the real figure first so the word "free" doesn\'t hide it.' : 'The tag shows what you pay for the whole game and what, if anything, costs extra.'));
+      pr.append(el('p', 'cp-what', d.kind === 'gacha' && !d.price.set ? 'The tag shows what a wanted character costs on average if you pay for it, not the entry price: these games are free to download, and the cost sits in the draws. We put the real figure first so the word "free" doesn\'t hide it.' : 'The tag shows what you pay for the whole game and what, if anything, costs extra.'));
       const pl = el('ul', 'cp-plist');
       const pi = (label, i) => { const x = d.ind[i]; if (!x || x.raw == null || x.score == null) return; const li = el('li'); li.append(el('span', '', label), el('b', '', x.raw)); if (x.range && x.range.length) li.append(el('small', '', 'range ' + x.range.join(' to '))); pl.append(li) };
-      if (d.kind === 'gacha') { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
+      if (d.kind === 'gacha' && !d.price.set) { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
       else { pi('Price of what you want', 'M2'); pi('Everything, all in', 'M3') }
       if (pl.childNodes.length) pr.append(pl);
-      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Days free" (on the cards) is how long the free income of a player who logs in takes to reach one wanted unit, on average; "with the monthly pass" adds the pass\'s daily currency, and is never counted as free.'));
+      if (d.kind === 'gacha' && !d.price.set) pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Days free" (on the cards) is how long the free income of a player who logs in takes to reach one wanted unit, on average; "with the monthly pass" adds the pass\'s daily currency, and is never counted as free.'));
       grid.append(fun, pr);
       box.append(grid);
       // Freedom
