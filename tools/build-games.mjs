@@ -265,14 +265,15 @@ for (const g of GAMES) {
 }
 
 // The Games page (Nero, 17 Dec 2026): the games he plays on show, the two newest tagged New; our games by how soon you can play them
-// Nero's lineup, 1 Jan 2027 (final at 14:15 UTC, three and three): Main on the front of the cards = worlds to explore, Side on
-// the back = games to pick up and play. Off both lists (rooms stay in All games): Genshin (archived, "too much of a time sink"),
-// Arknights: Endfield, NTE, Stella Sora, Pokémon, Beyblade X (a physical game) and Nexus Anima (not out yet; it may challenge
-// ZZZ or Petit Planet later; no room of its own yet, so no card until it is listed again).
-const SHOWCASE = ['honkai-star-rail', 'bang-dream-our-notes', 'zenless-zone-zero']; // Main, in Nero's order
+// Nero's lineup, 1 Jan 2027 (final at 14:15 UTC): Main = worlds to explore (Star Rail, Our Notes, ZZZ), then Side = games to
+// pick up and play (Petit Planet, Girls Band Party, Vanguard), all six in one grid with no flip (Nero, 14:18). Off the list
+// (rooms stay in All games): Genshin (archived, "too much of a time sink"), Arknights: Endfield, NTE, Stella Sora, Pokémon,
+// Beyblade X (a physical game) and Nexus Anima (not out yet; it may challenge ZZZ or Petit Planet later; no room of its own
+// yet, so no card until it is listed again).
+const SHOWCASE = ['honkai-star-rail', 'bang-dream-our-notes', 'zenless-zone-zero', 'petit-planet', 'bang-dream-girls-band-party', 'vanguard-dear-days'];
 const TRYING = null;
-// Side, in Nero's order: the back of the cards (a back card with no front partner gets its own slot; games.js shows it when flipped)
-const SOMETIMES = ['petit-planet', 'bang-dream-girls-band-party', 'vanguard-dear-days']; // Side, in Nero's order
+// the back of the cards (games he still plays sometimes): empty, so no flip; games.js still handles a back row if one comes back
+const SOMETIMES = [];
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
 // one card can stand for a series; Our Notes and Girls Band Party are two cards (Main and Side) whose rooms point at each other
 const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' } };
