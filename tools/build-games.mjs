@@ -265,19 +265,16 @@ for (const g of GAMES) {
 }
 
 // The Games page (Nero, 17 Dec 2026): the games he plays on show, the two newest tagged New; our games by how soon you can play them
-// Nero's lineup, 1 Jan 2027 (second pass, 14:02 UTC): Main on the front of the cards, Side on the back. Genshin is archived
-// ("too much of a time sink"); Arknights: Endfield, NTE and Stella Sora are off both lists while he decides. They stay in All games.
-const SHOWCASE = ['honkai-star-rail', 'zenless-zone-zero', 'bang-dream-our-notes', 'vanguard-dear-days']; // Main, in Nero's order
+// Nero's lineup, 1 Jan 2027 (settled 14:09 UTC, four and four, sorted by kind): Main on the front of the cards = worlds to
+// explore, Side on the back = games to pick up and play. Genshin is archived ("too much of a time sink"); Arknights: Endfield,
+// NTE, Stella Sora and Pokémon are off both lists. They stay in All games.
+const SHOWCASE = ['bang-dream-our-notes', 'honkai-star-rail', 'zenless-zone-zero', 'nexus-anima']; // Main, in Nero's order
 const TRYING = null;
 // Side, in Nero's order: the back of the cards (a back card with no front partner gets its own slot; games.js shows it when flipped)
-const SOMETIMES = ['petit-planet', 'pokemon-champions', 'beyblade-x', 'bang-dream-girls-band-party', 'nexus-anima'];
+const SOMETIMES = ['vanguard-dear-days', 'beyblade-x', 'bang-dream-girls-band-party', 'petit-planet'];
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
-// one card can stand for a series. Our Notes and Girls Band Party are two cards (Main and Side) whose rooms point at each other;
-// Pokémon is one card for the series (Nero, 1 Jan 2027: TCG Pocket, Champions, VGC), on Champions' room and numbers
-const SHOW_AS = {
-  'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' },
-  'pokemon-champions': { name: 'Pokémon', maker: 'Champions (VGC) + TCG Pocket', also: 'pokemon-tcg-pocket' },
-};
+// one card can stand for a series; Our Notes and Girls Band Party are two cards (Main and Side) whose rooms point at each other
+const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' } };
 // a game in Nero's two lists (or inside a series card there) is one he plays: a room still marked Left says Playing
 for (const k of [...SHOWCASE, ...SOMETIMES, ...Object.values(SHOW_AS).map(x => x.also)]) if (rooms[k] && rooms[k].status === 'left') rooms[k].status = 'playing';
 // Nero's ranking of our own games (voice, 17 Dec 2026 18:32); Our Place folds into Starchasers, LimOut into Liminal Outliers
