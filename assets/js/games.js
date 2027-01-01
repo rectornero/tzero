@@ -719,7 +719,9 @@
       h.append(t, sub);
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       // five on show (a game left the lists with no article of ours, 18 Dec 2026): 3 + 2 centred, no empty sixth slot
-      if (SHOW.length === 5) grid.classList.add('gm-five');
+      // four on show (1 Jan 2027): 2 + 2 centred. The layout follows how many slots face up, front or flipped
+      const fit = n => { grid.classList.toggle('gm-five', n === 5); grid.classList.toggle('gm-four', n === 4) };
+      fit(SHOW.length);
       const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
       const backs = [];
       SHOW.forEach((r, i) => {
@@ -740,7 +742,7 @@
         const btn = el('button', 'gm-flipbtn', '↻ Runner-ups'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => {
           const on = !grid.classList.contains('is-flipped'); grid.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
-          if (SHOW.length === 5) grid.classList.toggle('gm-five', !on || BACK.length === 5);
+          fit(on ? Math.max(SHOW.length, BACK.length) : SHOW.length);
           btn.textContent = on ? '↻ Leading spots' : '↻ Runner-ups';
           t.textContent = on ? 'Games we still play sometimes' : 'Games we play';
           backs.forEach(([f, b]) => { f.inert = on; b.inert = !on });

@@ -265,17 +265,21 @@ for (const g of GAMES) {
 }
 
 // The Games page (Nero, 17 Dec 2026): the games he plays on show, the two newest tagged New; our games by how soon you can play them
-// Nero's lineup, 1 Jan 2027 (the games on his PC launcher): Main on the front of the cards, Side on the back. Arknights:
-// Endfield has no spot in either list (his words: "Endfield doesn't get a spot, sadly"); it stays in All games.
-const SHOWCASE = ['honkai-star-rail', 'zenless-zone-zero', 'petit-planet', 'bang-dream-our-notes', 'nexus-anima']; // Main, in Nero's order
+// Nero's lineup, 1 Jan 2027 (second pass, 14:02 UTC): Main on the front of the cards, Side on the back. Genshin is archived
+// ("too much of a time sink"); Arknights: Endfield, NTE and Stella Sora are off both lists while he decides. They stay in All games.
+const SHOWCASE = ['honkai-star-rail', 'zenless-zone-zero', 'bang-dream-our-notes', 'vanguard-dear-days']; // Main, in Nero's order
 const TRYING = null;
-// Side, in Nero's order: the back of the cards (a sixth back card has no front partner; games.js shows it when flipped)
-const SOMETIMES = ['genshin-impact', 'bang-dream-girls-band-party', 'vanguard-dear-days', 'neverness-to-everness', 'stella-sora', 'beyblade-x'];
+// Side, in Nero's order: the back of the cards (a back card with no front partner gets its own slot; games.js shows it when flipped)
+const SOMETIMES = ['petit-planet', 'pokemon-champions', 'beyblade-x', 'bang-dream-girls-band-party', 'nexus-anima'];
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
-// Our Notes and Girls Band Party are two cards again (1 Jan 2027: Main and Side); their rooms still point at each other
-const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' } };
-// a game in Nero's two lists is one he plays: a room still marked Left says Playing
-for (const k of [...SHOWCASE, ...SOMETIMES]) if (rooms[k] && rooms[k].status === 'left') rooms[k].status = 'playing';
+// one card can stand for a series. Our Notes and Girls Band Party are two cards (Main and Side) whose rooms point at each other;
+// Pokémon is one card for the series (Nero, 1 Jan 2027: TCG Pocket, Champions, VGC), on Champions' room and numbers
+const SHOW_AS = {
+  'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' },
+  'pokemon-champions': { name: 'Pokémon', maker: 'Champions (VGC) + TCG Pocket', also: 'pokemon-tcg-pocket' },
+};
+// a game in Nero's two lists (or inside a series card there) is one he plays: a room still marked Left says Playing
+for (const k of [...SHOWCASE, ...SOMETIMES, ...Object.values(SHOW_AS).map(x => x.also)]) if (rooms[k] && rooms[k].status === 'left') rooms[k].status = 'playing';
 // Nero's ranking of our own games (voice, 17 Dec 2026 18:32); Our Place folds into Starchasers, LimOut into Liminal Outliers
 const OURS_ORDER = ['starchasers', 'liminal-outliers', 'ai-ice', 'survivathon', 'overgame', 'contrary-garden'];
 const OURS_WITH = { starchasers: 'our-place', 'liminal-outliers': 'limout-lost-memories' };

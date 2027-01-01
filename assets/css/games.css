@@ -785,6 +785,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .gm-show .gm-grid.gm-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .gm-show .gm-grid.gm-five > .gm-flip { grid-column: span 2; }
   .gm-show .gm-grid.gm-five > .gm-flip:nth-child(4) { grid-column: 2 / span 2; }
+  .gm-show .gm-grid.gm-four { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gm-show .gm-grid.gm-four > .gm-flip { grid-column: span 2; }
+  .gm-show .gm-grid.gm-four > .gm-flip:nth-child(odd) { grid-column: 2 / span 2; }
 }
 .gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
 .gm-back .gm-status { display: none; }
