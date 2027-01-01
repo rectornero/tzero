@@ -1,0 +1,214 @@
+## 1
+One flagship, one side project.
+## 2
+<1><2><3>Flagship · traditional fantasy RPG · in development</3><4><5>C</5>ontrary Quest</4><6>Antiheroes who run away from the main quest to try to live a happy life. They're outliers, and they aren't very good at it. Hard all the way, with no auto-play.</6><7>Visit the page →</7></2></1>
+## 3
+<1><2><3>Side project · roguelite</3><4>ConQuest</4><5>Our roguelite carries on beside the flagship, reskinned into Contrary Quest's fantasy world.</5><6>See its room →</6></2></1>
+## 4
+<1><2>Published by TZERØ</2></1><3/>Off the main quest.
+## 5
+Contrary Quest
+## 6
+Contrary Quest: Conquest
+## 7
+Our flagship and its side project.
+## 8
+Contrary Quest: il nostro gioco, Flagship · in development
+## 9
+<1>Picture slot</1><2>Screenshots from the build come later</2>
+## 10
+Contrary Quest: Conquest: il nostro gioco, Side project · in the works
+## 11
+On the workbench <1>one flagship, one side project</1>
+## 12
+<1><2><3>Flagship · traditional fantasy RPG · in development</3><4><5>C</5>ontrary Quest</4><6>Antiheroes who run away from the main quest to try to live a happy life. They're outliers, and they aren't very good at it. A hard game with no auto-play, where everything is a discovery. Creature collection and a life-sim come later, as Contrary Worlds.</6><7>Visit the page →</7></2></1>
+## 13
+Paused for now
+## 14
+Off the main quest. <1>the method</1>
+## 15
+Artists from the start.
+## 16
+The games are made by people: the ideas, the stories, the characters and the choices. TZERØ gives artists a place from the very start: characters and monsters come from a few artists we chose, from commissions, or from Nero's and the team's own hands. Maps are hand-drawn by the REFMAP group.
+## 17
+AI stays a quiet tool.
+## 18
+We use it mainly for code, for editors that help us create, and for small touches in the interface, animation and particles. <1>How we use AI</1>
+## 19
+How we use AI <1>in short</1>
+## 20
+<1>No AI art on characters or monsters.</1> They come from a few artists' asset packs, from commissions, or from Nero's and the team's own hands. Maps are hand-drawn by the REFMAP group.
+## 21
+<1>AI helps with the rest.</1> Mostly code, to cut repetitive work and to build editors that support our own creativity, plus small interface, animation and particle details. Claude also writes the articles signed "by Claude".
+## 22
+<1>AI and art stay apart.</1> We'll share how we keep them separate and use each one fairly, because human-made work is worth protecting.
+## 23
+<1>We show how things are made.</1> No lectures: we show our work, and criticism is welcome, including from people who disagree with this use of AI.
+## 24
+Some older pictures on this site, and the portraits of Mist, Rain and Ache, were made with AI. They say so where they appear.
+## 25
+An image model by OpenAI. It made the portraits of Mist, Rain and Ache and some older covers, from Nero's prompts and sketches. It doesn't make art for our games.
+## 26
+TZERØ is an independent game studio: RPGs, visual novels and card games, made by people, for people. Contrary Quest, a traditional fantasy RPG, is the flagship.
+## 27
+A TZERØ world · archived
+## 28
+The plan was a free start, then each boss as a story chapter. The game won't be released; the studio works on <1>Contrary Quest</1> now.
+## 29
+See Contrary Quest <1>→</1>
+## 30
+A TZERØ Jam Jar · paused
+## 31
+<1>Next:</1> Paused while the studio works on Contrary Quest
+## 32
+<1>See Contrary Quest</1> <2>Tutti i giochi</2>
+## 33
+Art made with GPT Images by our art desk from our own designs; code and words with Claude; directed by Nero. <1>Off the main quest.</1> <2>TZERØ</2>
+## 34
+Metal plants that sing sugary J-pop, in a garden where gardening is taboo. A merge garden and grid card battler from TZERØ's Jam Jars, paused for now.
+## 35
+TZERØ's flagship · in development
+## 36
+<1><2>C</2>ontrary Quest</1><3>A traditional fantasy RPG</3>
+## 37
+Antiheroes who run away from the main quest to try to live a happy life.
+## 38
+They're outliers, and they aren't very good at it.
+## 39
+Fantasy RPG
+## 40
+No auto-play
+## 41
+Somewhere in this world there's a main quest, and a hero who is supposed to take it. Our party walks away from it. They want something smaller and harder to find: <1>a happy life</1>. They're outliers, not chosen ones, and they keep getting it wrong.
+## 42
+This is Contrary Quest as it was first meant to be: a traditional fantasy RPG.
+## 43
+Hard, all the way
+## 44
+Everything is a discovery
+## 45
+Later: Contrary Worlds
+## 46
+Creature collection and a life-sim come later, under the name Contrary Worlds.
+## 47
+How it's made
+## 48
+Characters and monsters are drawn by people: bought as asset packs from a few artists we chose (Aekashics, for one), or drawn by hand by Nero and the team. We keep the list of artists short, so the game has one look. The maps are hand-drawn by the REFMAP group.
+## 49
+AI is used for the interface, animations and particle effects, never for characters or monsters. Most of all it helps with code: it cuts repetitive work and lets us build editors that support our own creativity. We show how the game is made as we go, and criticism is welcome. <1>How we use AI</1>
+## 50
+Screenshots from the build will appear here as the game grows.
+## 51
+On the side: ConQuest
+## 52
+ConQuest, our roguelite, carries on as a side project, tightly knit with Contrary Quest's art and world. It may stay a game of its own, or become an extra game or a mode inside Contrary Quest. <1>See its room</1>
+## 53
+<1>In sviluppo.</1> There's no date, price or store page yet. Devlogs will show up in the <2>Devlog section</2>.
+## 54
+Where it comes from
+## 55
+Contrary Quest is the flagship of TZERØ: a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. Hard, with no auto-play. In development.
+## 56
+Save points <1>twelve saves, oldest first</1>
+## 57
+Back to the quest <1>one flagship</1>
+## 58
+So TZERØ goes back to where it began: <1>Contrary Quest</1>, a traditional fantasy RPG about antiheroes who run away from the main quest to try to live a happy life. Characters and monsters come from artists, the maps from the REFMAP group, and AI stays a quiet tool. Starchasers is sunset and kept in the archive; every other project rests, except ConQuest. You are reading the newest save.
+## 59
+<1>Starchasers, archived</1>
+## 60
+<1>How we use AI</1>
+## 61
+Paused
+## 62
+Back as the studio's flagship, a traditional fantasy RPG. Its characters come from artists now. <1>See the page →</1>
+## 63
+Every TZERØ project has a slot. Contrary Quest is the one being written now; the others rest until it's further along.
+## 64
+Back to Contrary Quest
+## 65
+Starchasers is sunset and kept in the archive. Contrary Quest, a traditional fantasy RPG, becomes the flagship, the motto becomes “Off the main quest.”, and the other games rest for a while.
+## 66
+Our traditional fantasy RPG: antiheroes who run away from the main quest to try to live a happy life. Hard, with no auto-play.
+## 67
+<1>TZERØ</1><2>Flagship · in development</2><3>GdR a turni e tattici</3>
+## 68
+<1>TZERØ</1><2>Flagship · in development</2>
+## 69
+Contrary Cards: il nostro gioco, Paused
+## 70
+<1>TZERØ</1><2>Paused</2>
+## 71
+<1>TZERØ</1><2>Paused</2><3>Giochi di carte</3>
+## 72
+Contrary Garden: My Grass Looks Darker: il nostro gioco, Paused
+## 73
+LimOut: Overgame: il nostro gioco, Paused
+## 74
+Liminal Outliers: il nostro gioco, Paused
+## 75
+Our roguelite, carried on as a side project and being reskinned into Contrary Quest's fantasy world.
+## 76
+<1>TZERØ</1><2>Side project · in the works</2><3>GdR open world e d’azione</3>
+## 77
+Contrary Quest: Conquest | Giochi | TZERØ
+## 78
+Contrary Quest: Conquest su TZERØ: la sua stanza, uno dei nostri giochi. Recensioni, guide, storia delle patch e la lettura Compass.
+## 79
+<1>TZERØ</1><2>Paused</2><3>Competitivi e strategici</3>
+## 80
+<1>TZERØ</1><2>Paused</2><3>Giochi narrativi e visual novel</3>
+## 81
+LimOut: Lost Memories: il nostro gioco, Paused
+## 82
+<1>#</1> flagship game in the works
+## 83
+<1>Paused for now:</1> <2>Liminal Outliers</2>, <3>LimOut: Lost Memories</3>, <4>Contrary Cards</4>, <5>LimOut: Overgame</5>, <6>Contrary Garden</6> and <7>Our Place</7>. <8>Starchasers</8> was sunset on # dicembre # and stays in the archive.
+## 84
+<1><2/>#</1><3>TZERØ</3><4>Flagship · in development</4>
+## 85
+<1><2/>#</1><3>TZERØ</3><4>Side project · in the works</4>
+## 86
+<1>Paused or archived: </1><2>Contrary Quest: Starchasers</2> (archived · sunset # dec #), <3>Contrary Cards</3> (paused), <4>LimOut: Overgame</4> (paused), <5>Liminal Outliers</5> (paused), <6>LimOut: Lost Memories</6> (paused), <7>Contrary Garden: My Grass Looks Darker</7> (paused) and <8>Contrary Quest: Our Place</8> (paused).
+## 87
+<1>#</1><2>flagship game, one side project</2>
+## 88
+<1># + artists</1><2>one author, artists we chose, AI as a quiet tool</2>
+## 89
+<1>Contrary Quest: Starchasers</1>, our space-fantasy RPG, was sunset on # dicembre #. Its page and devlogs stay in the archive, as they were.
+## 90
+<1>Archived.</1> Starchasers was sunset on # dicembre #. The studio's flagship is now <2>Contrary Quest</2>, a traditional fantasy RPG. This page and its devlogs are kept as they were.
+## 91
+Sunset on # dicembre #.
+## 92
+A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to free the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. Archived: sunset on # dicembre #.
+## 93
+<1>Paused.</1> Contrary Garden is resting while the studio works on <2>Contrary Quest</2>. The last Android test build is #. When it comes back, it's still meant for itch.io as a one-time purchase.
+## 94
+<1>Paused</1>, with Windows and Android test builds at #. Our Place began as an "after the tour" side story of <2>Contrary Quest: Starchasers</2>, which was sunset on # dicembre #. The studio is working on <3>Contrary Quest</3> now. There's no store page, date or price.
+## 95
+Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (#+) from TZERØ, paused for now.
+## 96
+For a while the series went to space, as <1>Contrary Quest: Starchasers</1>. Starchasers was sunset on # dicembre #; its page and devlogs stay in the archive, as they were.
+## 97
+<1>SC#</1>Contrary Quest
+## 98
+# · the flagship again
+## 99
+<1>Starchasers, archived</1> <2>dicembre #</2>
+## 100
+Contrary Quest: Starchasers: il nostro gioco, Archived · sunset # dic #
+## 101
+<1>TZERØ</1><2>Archived · sunset # dic #</2>
+## 102
+Our space-fantasy RPG, sunset on # dicembre #. Its page and devlogs stay in the archive.
+## 103
+<1>TZERØ</1><2>Archived · sunset # dic #</2><3>GdR a turni e tattici</3>
+## 104
+Our space-fantasy RPG, sunset on # dicembre #. Its page and devlogs stay in the archive. Contrary Quest: Starchasers su TZERØ: # articoli, un gioco di…
+## 105
+Contrary Quest: Our Place: il nostro gioco, Paused, for adults, #+
+## 106
+<1>TZERØ</1><2>Paused</2><3>#+</3>
+## 107
+<1>TZERØ</1><2>Paused</2><3>#+</3><4>Giochi narrativi e visual novel</4>

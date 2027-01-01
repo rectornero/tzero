@@ -433,11 +433,11 @@ Generous free currency and frequent free or selectable Elite Dolls, pity that ca
 ## 217
 <1>TZERØ</1><2>/</2><3>Games</3><4>/</4><5>Contrary Quest: Starchasers</5>
 ## 218
-<1>★ Artache</1><2>In the works</2><3><4/>Turn-based and tactics RPGs</3>
+<1>★ TZERØ</1><2>In the works</2><3><4/>Turn-based and tactics RPGs</3>
 ## 219
 Enter the world →
 ## 220
-Art: Artache
+Art: TZERØ
 ## 221
 Starchasers is built by a studio of Claude threads working side by side. One busy night they spent far more than the work needed. What happened, why, and the three rules that…
 ## 222
@@ -531,7 +531,7 @@ Cardfight!! Vanguard Dear Days | Games | TZERØ
 ## 266
 <1>TZERØ</1><2>/</2><3>Games</3><4>/</4><5>AI-ICE</5>
 ## 267
-<1>★ Artache</1><2>In the works</2><3><4/>Card games</3>
+<1>★ TZERØ</1><2>In the works</2><3><4/>Card games</3>
 ## 268
 <1>No articles yet</1>
 ## 269
@@ -653,7 +653,7 @@ Beyblade X | Games | TZERØ
 ## 327
 <1>TZERØ</1><2>/</2><3>Games</3><4>/</4><5>Overgame</5>
 ## 328
-<1>★ Artache</1><2>In the works</2><3><4/>Competitive and strategy</3>
+<1>★ TZERØ</1><2>In the works</2><3><4/>Competitive and strategy</3>
 ## 329
 How Overgame treats your money, time and attention
 ## 330
@@ -687,7 +687,7 @@ Art: <1>© Nintendo · Nintendo eShop art</1>
 ## 344
 <1>TZERØ</1><2>/</2><3>Games</3><4>/</4><5>Liminal Outliers</5>
 ## 345
-<1>★ Artache</1><2>In the works</2><3><4/>Story games and visual novels</3>
+<1>★ TZERØ</1><2>In the works</2><3><4/>Story games and visual novels</3>
 ## 346
 How Liminal Outliers treats your money, time and attention
 ## 347

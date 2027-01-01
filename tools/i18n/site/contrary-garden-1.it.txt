@@ -1,7 +1,7 @@
 ## 1
 Un giardiniere Skulled One cura fiori di metallo sotto una luna di sangue
 ## 2
-Un Jam Jar di Artache · in sviluppo · in arrivo su itch.io
+Un Jam Jar di TZERØ · in sviluppo · in arrivo su itch.io
 ## 3
 =
 ## 4
@@ -75,7 +75,7 @@ Un pulsante "Sgancia il tempo" accanto a ogni data
 ## 44
 =
 ## 45
-Piante di metallo che cantano J-pop zuccheroso, in un giardino dove il giardinaggio è tabù. Un giardino merge e un card battler su griglia dai Jam Jars di Artache, in sviluppo per Android.
+Piante di metallo che cantano J-pop zuccheroso, in un giardino dove il giardinaggio è tabù. Un giardino merge e un card battler su griglia dai Jam Jars di TZERØ, in sviluppo per Android.
 ## 46
 Build di prova #
 ## 47
@@ -97,6 +97,6 @@ Gli Skulled Ones non sono malvagi, solo metal. Uno scontro duro è buona educazi
 ## 38
 <1>Ricevi una lettera quando esce</1> <2>Tutti i giochi</2>
 ## 43
-Arte creata con GPT Images dal reparto arte di Artache a partire dai nostri design; codice e testi con Claude; regia di Nero. <1>With AI. For People.</1> <2>Artache Creative Studio</2>
+Arte creata con GPT Images dal reparto arte di TZERØ a partire dai nostri design; codice e testi con Claude; regia di Nero. <1>With AI. For People.</1> <2>TZERØ</2>
 ## 51
 <1>In sviluppo.</1> L'attuale build di prova Android è la #. Contrary Garden arriverà su itch.io con acquisto unico, e su Google Play più avanti. Il link allo store andrà qui quando la pagina esisterà.

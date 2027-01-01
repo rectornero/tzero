@@ -1,7 +1,7 @@
 ## 1
-The studio behind TZERØ
+The studio
 ## 2
-Artache
+TZERØ
 ## 3
 Creative Studio. Stories you can play, simple to build and built to last. One person by the sea in Italy, many drafts, open tools.
 ## 4
@@ -23,13 +23,13 @@ The studio at a glance
 ## 12
 Why the name <1>it's a feeling</1>
 ## 13
-Art plus heartache equals Artache
+Art plus heartache equals TZERØ
 ## 14
 <1>Art</1><2>+</2><3>heart<4>ache</4></3><5>=</5><6>Art<7>ache</7></6>
 ## 15
 Italians say <1>mal d'amore</1> for the ache of love.
 ## 16
-Artache is <1>mal d'arte</1>: the ache you feel for something you love and can't stop making. That's the energy this place runs on.
+TZERØ is <1>mal d'arte</1>: the ache you feel for something you love and can't stop making. That's the energy this place runs on.
 ## 17
 What we make <1>stories you can play</1>
 ## 18
@@ -97,7 +97,7 @@ Our one rule <1>the reason behind the name TZERØ</1>
 ## 49
 Games that respect your time.
 ## 50
-A game should leave you with a story, not a debt. Some games are built to keep you coming back out of obligation, and TZERØ means leaving those behind. Everything Artache makes follows this rule.
+A game should leave you with a story, not a debt. Some games are built to keep you coming back out of obligation, and TZERØ means leaving those behind. Everything TZERØ makes follows this rule.
 ## 51
 <1>No chores</1><2>No daily logins, streaks or timers that make you play out of duty.</2>
 ## 52
@@ -143,7 +143,7 @@ Writing tool
 ## 72
 <1/><2>APP</2><3>Writing tool</3>
 ## 73
-<1>Artache Suite · coming</1><2>Artache Intent</2><3>A script editor for Ren’Py and RPG Maker MV writers: Draft, Play and Code versions of every script, linked sheets, Claude with your own key. Nero writes in it every day.</3>
+<1>TZERØ Suite · coming</1><2>Intent</2><3>A script editor for Ren’Py and RPG Maker MV writers: Draft, Play and Code versions of every script, linked sheets, Claude with your own key. Nero writes in it every day.</3>
 ## 74
 Contrary Quest: under construction
 ## 75
@@ -193,7 +193,7 @@ Results will come when they come. The making is the point.
 ## 97
 <1>Studio notes <2>→</2></1> <3>Idea Lab: try and ❤ our ideas</3> <4>YouTube</4> <5>Support on Ko-fi</5>
 ## 98
-Artache Creative Studio | TZERØ
+Studio | TZERØ
 ## 99
 <1>#</1><2>doors opened, # ottobre</2>
 ## 100
@@ -215,6 +215,6 @@ Liminal Outliers cover art: five characters in front of a concrete building mark
 ## 108
 Brings the ideas, the characters and the final say. Writes most of this journal, usually at # AM.
 ## 109
-<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Starchasers</5> · <6>Statement of Conduct</6> · <7>Where Ache lives</7> · <8>All posts</8> · <9>Games</9> · <10>Next-gen</10> · <11>Work with us</11> · <12>Timeline</12> · <13>Archive</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ is a publication of Artache Creative Studio, #
+<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Starchasers</5> · <6>Statement of Conduct</6> · <7>Where Ache lives</7> · <8>All posts</8> · <9>Games</9> · <10>Next-gen</10> · <11>Work with us</11> · <12>Timeline</12> · <13>Archive</13><14/><15>YouTube</15> · <16>Ko-fi</16><17/>TZERØ, #
 ## 110
-Artache is the small creative studio behind TZERØ: visual novels, card games and small #D worlds, made with AI, for people. Now in the works: Liminal Outliers.
+TZERØ is a small creative studio: visual novels, card games and small #D worlds, made with AI, for people. Now in the works: Liminal Outliers.

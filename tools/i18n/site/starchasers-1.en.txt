@@ -1,7 +1,7 @@
 ## 1
 You are in Starchasers. Open the atlas
 ## 2
-A new Artache world · in development
+A new TZERØ world · in development
 ## 3
 Contrary Quest:
 ## 4
@@ -143,11 +143,11 @@ In development.
 ## 72
 Free start, then each boss arrives as a story chapter. Release date to be announced.
 ## 73
-<1>Follow the devlog <2>→</2></1> <3>More from Artache</3> <4>Statement of Conduct</4>
+<1>Follow the devlog <2>→</2></1> <3>More from TZERØ</3> <4>Statement of Conduct</4>
 ## 74
 Contrary Quest: Starchasers | TZERØ
 ## 75
-A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to break the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. In development at Artache.
+A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to break the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. In development at TZERØ.
 ## 76
 <1>Chapter #</1><2>Landing on Weary Reach</2><3>The crew walks into Dimwick, a town that has forgotten how to light its lanterns.</3>
 ## 77
@@ -163,7 +163,7 @@ First stop: Weary Reach <1>chapter #</1>
 ## 82
 True pixel art in the world: three of chapter #'s explorable maps.
 ## 83
-<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Starchasers</5> · <6>Statement of Conduct</6> · <7>All posts</7> · <8>Games</8> · <9>Next-gen</9> · <10>Work with us</10> · <11>Timeline</11> · <12>Archive</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>Starchasers art: Starchasers art team. TZERØ is a publication of Artache Creative Studio, #
+<1>Ache's scrapbook</1><2/><3>Our story</3> · <4>Meet the studio</4> · <5>Starchasers</5> · <6>Statement of Conduct</6> · <7>All posts</7> · <8>Games</8> · <9>Next-gen</9> · <10>Work with us</10> · <11>Timeline</11> · <12>Archive</12><13/><14>YouTube</14> · <15>Ko-fi</15><16/>Starchasers art: Starchasers art team. TZERØ, #
 ## 84
 <1>The patch we didn't plan: Nero on the road to #</1><2>Devlog · # nov # · # min</2>
 ## 85

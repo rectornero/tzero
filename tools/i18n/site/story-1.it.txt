@@ -9,13 +9,13 @@ Nove anni, un diario. Come TZERØ è arrivato fin qui, raccontato dagli articoli
 ## 5
 <1>Dentro il giro</1><2>Gli anni dei gacha, tenuti apposta</2>
 ## 6
-<1>Slot di salvataggio</1><2>Tutti i progetti Artache</2>
+<1>Slot di salvataggio</1><2>Tutti i progetti TZERØ</2>
 ## 7
 TZERØ in breve
 ## 8
 Cosa c'è in un nome <1>gira la manopola</1>
 ## 9
-T-zero: il momento in cui le cose cominciano. Un diario di Artache Creative Studio.
+T-zero: il momento in cui le cose cominciano. Un diario di TZERØ.
 ## 10
 Scegli un anno
 ## 11
@@ -75,9 +75,9 @@ login in corso
 ## 38
 Una decisione radicale <1>il primo grande tentativo</1>
 ## 39
-Nero annuncia che smette con ogni gacha. Non reggerà ancora, ma pochi giorni dopo i vecchi video diventano privati e nel diario compare per la prima volta una parola nuova: Artache.
+Nero annuncia che smette con ogni gacha. Non reggerà ancora, ma pochi giorni dopo i vecchi video diventano privati e nel diario compare per la prima volta una parola nuova: TZERØ.
 ## 40
-Con Artache voglio mettere la creazione di giochi nelle mani di tutti.
+Con TZERØ voglio mettere la creazione di giochi nelle mani di tutti.
 ## 41
 da Our Voyage's Future
 ## 42
@@ -109,11 +109,11 @@ Il “perdersi qualcosa” andrebbe visto come una vittoria
 ## 56
 da From ZERØ
 ## 57
-Artache apre <1>lo studio</1>
+TZERØ apre <1>lo studio</1>
 ## 58
 Arte più mal di cuore. Un piccolo studio che fa storie da giocare, con l'IA e per le persone, e TZERØ diventa il suo diario. Stai leggendo il salvataggio più recente.
 ## 59
-da Artache: uno studio apre le sue porte
+da TZERØ: uno studio apre le sue porte
 ## 61
 Conosci lo studio →
 ## 62
@@ -187,7 +187,7 @@ Schermata della classifica di Overgame
 ## 98
 Tutti vedono la tua Zona. Nessuno vede i tuoi accordi. Un gioco di strategia sociale che dura settimane.
 ## 99
-Artache Intent, l'editor di copioni
+Intent, l'editor di copioni
 ## 101
 in arrivo
 ## 102
@@ -203,7 +203,7 @@ presto
 ## 107
 Questo è riservato. Ache ci fa la guardia.
 ## 108
-Ogni progetto Artache ora ha uno slot. Passano da Caricamento a Salvato man mano che escono.
+Ogni progetto TZERØ ora ha uno slot. Passano da Caricamento a Salvato man mano che escono.
 ## 109
 La storia finora · TZERØ
 ## 110
@@ -299,8 +299,8 @@ La prima visual novel di Nero, un noir scritto da solo nel #. Ora qualcuno se ne
 ## 184
 # · in ridisegno
 ## 185
-La prima visual novel di Artache: Miriam, # anni, e un palazzo bianco di nove piani sul mare.
+La prima visual novel di TZERØ: Miriam, # anni, e un palazzo bianco di nove piani sul mare.
 ## 186
 regole v#
 ## 187
-Come TZERØ è arrivato fin qui, da RectorNews nel # attraverso gli anni dei gacha fino ad Artache Creative Studio: punti di salvataggio, vecchie recensioni di anime e gli articoli che raccontano la storia.
+Come TZERØ è arrivato fin qui, da RectorNews nel # attraverso gli anni dei gacha fino ad TZERØ: punti di salvataggio, vecchie recensioni di anime e gli articoli che raccontano la storia.

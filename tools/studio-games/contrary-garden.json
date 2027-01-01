@@ -6,7 +6,7 @@
   "genre": "A merge garden with grid card battles",
   "fansOf": ["Merge Dragons!", "Super Auto Pets"],
   "play": null,
-  "next": "Coming to itch.io",
+  "next": "Paused while the studio works on Contrary Quest",
   "loop": { "clip": "cg-clip-plot-splatter", "alt": "Plants merging on the Quiet Plot, petals and sap flying" },
   "fairplay": [
     ["Price", "Bought once"],
@@ -20,7 +20,6 @@
   "crew": {
     "nero": "",
     "mist": "Metal plants singing sugary pop? I laughed, then merged for an hour. Coming back to a pile of Night Dew feels like the garden missed me.",
-    "rain": "One price, paid once. The Merch Stand prints its odds and takes only Mulch earned in play, so a pull costs time you already spent, never money.",
     "claude": "A merge garden that leaves you alone: no stamina, no timers, and a gacha you can't put money into."
   }
 }

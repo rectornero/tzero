@@ -378,3 +378,72 @@ body > .ticker{margin:0}
 .extras-h{margin-top:clamp(34px,4vw,52px)!important;padding-top:16px;border-top:2px solid #13224b;font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#13224b;margin-bottom:14px}
 .extras-h{border-top:0;padding-top:0}.extras-h::before{content:"";display:block;height:2px;background:#13224b;margin-bottom:16px}
 .extras-h{display:block}
+/* Our games band (Nero, 30 Dec 2026): Contrary Quest as the flagship, ConQuest beside it, the rest paused. Word cards on
+   parchment until real screenshots arrive (no AI art on our games, no code-drawn pictures). */
+.og-grid.og-focus{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:none}
+.og-words .pc{min-height:250px;display:flex;align-items:flex-end;background:#f4ecd9;color:#2a1d12;border:1px solid #d9c7a3;border-radius:var(--r,16px);text-decoration:none}
+.og-words .pc-in{position:static;background:none;padding:clamp(18px,3vw,30px);display:grid;gap:8px;text-shadow:none}
+.og-words .pc-in small{color:#6b4e1f!important}
+.og-words .pc-in b{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,52px);line-height:1;color:#2a1d12}
+.og-words .pc-in>span{display:block!important;color:#2a1d12;font-size:17px;line-height:1.5;max-width:52ch}
+.og-words .pc-in .go{color:#8e2119;font-weight:700}
+.og-cq .cq-c{color:#a3271f}
+.og-side .pc{background:#e6eedb;border-color:#b9c9a4}
+.og-side .pc-in b{font-size:clamp(28px,3.4vw,40px)}
+.og-words .pc:hover,.og-words .pc:focus-visible{border-color:#8e2119}
+.og-paused{margin:14px 0 0;font-size:16px;line-height:1.6;max-width:80ch}
+@media (max-width:640px){.og-grid.og-focus{grid-template-columns:minmax(0,1fr)}.og-words .pc{min-height:0}}
+.og-words .pc::after{display:none}
+.og-words .pc-in .go{background:none;padding:0;margin-top:4px;font:700 15px var(--display)}
+.og-paused a{text-decoration:underline;text-underline-offset:2px}
+/* 30 Dec 2026 (Nero: "no styling, no big floating TZERØ title"): the masthead is back, the badge shows the games we
+   write about (publisher key art, cross-faded into one scene), and the extras are the three article sections. */
+.badge-shelf .badge-bg{display:none}
+.badge-art{position:absolute;inset:0;z-index:-2;display:flex}
+.badge-art img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;filter:saturate(.92)}
+.badge-art img+img{margin-left:-9%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.badge-shelf::after{background:linear-gradient(90deg,rgba(19,34,75,.72) 0%,rgba(19,34,75,.45) 40%,rgba(19,34,75,.78) 66%,rgba(19,34,75,.8) 100%)}
+.badge-head{font:800 clamp(34px,4.4vw,60px)/1.02 var(--display);letter-spacing:-.03em;color:#fbf8f1;text-wrap:balance;text-shadow:0 6px 24px rgba(0,0,0,.4)}
+.badge-head em{display:block;font-style:normal;color:#ffb4a8}
+.badge-credit{position:absolute;right:16px;bottom:10px;margin:0;font:11px var(--mono);color:rgba(251,248,241,.78);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.extras-h small{margin-left:10px;font-weight:400;letter-spacing:.06em;text-transform:none;color:#47648c}
+.extras-sec .pc{min-height:210px}
+.pc-cr{position:absolute;right:10px;top:8px;z-index:2;font:10.5px var(--mono);color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+@media (max-width:640px){.badge-art img:nth-child(n+2){display:none}.badge-credit{position:static;margin-top:8px}}
+.og-paused{margin:18px 0 0;max-width:none}
+.og-p-h{margin:0 0 8px;font-size:15px;color:#47648c}.og-p-h b{color:#13224b}
+.og-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.og-chips a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,#13224b 18%,transparent);color:#13224b;font:600 14px var(--body);text-decoration:none;box-shadow:0 8px 18px -14px rgba(19,34,75,.6)}
+.og-chips a::before{content:"";width:8px;height:8px;border-radius:50%;background:#e0a43a}
+.og-chips a:hover,.og-chips a:focus-visible{border-color:#13224b}
+.og-p-arch{margin:10px 0 0;font-size:14.5px;color:#47648c}.og-p-arch a{color:#13224b;text-decoration:underline;text-underline-offset:2px}
+/* 30 Dec 2026 (Nero: "Why a P5 background for our studio's card? Why no background for our games?"): no third-party art on
+   our own cards. The badge carries the TZERØ type emblem; our game cards carry a big outlined word as their picture. */
+.badge-type{border-radius:inherit;background:radial-gradient(70% 90% at 30% 40%,#26427f 0%,#13224b 65%)}
+.badge-type .pt-ring{right:auto;left:-2%;-webkit-text-stroke-color:rgba(255,90,95,.4)}
+.badge-type .pt-star{right:auto;left:30%;top:16%}
+.badge-shelf::after{background:linear-gradient(90deg,rgba(19,34,75,.25) 0%,rgba(19,34,75,.35) 45%,rgba(19,34,75,.7) 70%,rgba(19,34,75,.75) 100%)!important}
+.og-words .pc{position:relative;overflow:hidden;isolation:isolate}
+.type-bg{position:absolute;right:-.06em;top:50%;z-index:-1;transform:translateY(-50%) rotate(-6deg);font:400 clamp(150px,19vw,260px)/1 "IM Fell English",Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(163,39,31,.32);pointer-events:none;white-space:nowrap}
+.og-cq .type-bg,.wb-cq .type-bg{background:linear-gradient(180deg,rgba(163,39,31,.10),rgba(163,39,31,.02));-webkit-background-clip:text;background-clip:text}
+.og-cq .pc::before,.wb-cq .wbc::before{content:"";position:absolute;inset:10px;z-index:-1;border:1px solid rgba(142,33,25,.28);border-radius:12px;pointer-events:none}
+.og-side .type-bg,.wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.35);font-size:clamp(120px,14vw,190px)}
+.type-bg{top:auto;bottom:-.28em;transform:rotate(-6deg);-webkit-text-stroke-color:rgba(163,39,31,.17)}
+.og-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.2)}
+.badge-type .pt-ring{-webkit-text-stroke-color:rgba(255,90,95,.26)}
+/* the header lives on the card (Nero, 30 Dec 2026) */
+.badge-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:0;padding:clamp(24px,3.4vw,42px)}
+.badge-mast{display:grid;gap:12px;align-content:center}
+.badge-hero .mark{color:#fbf8f1;font-size:clamp(64px,9vw,136px);text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.badge-hero .portal{color:#ff5a5f}
+.badge-motto2{margin:0;font:800 clamp(24px,2.8vw,38px)/1.05 var(--display);letter-spacing:-.02em;color:#ffb4a8}
+.badge-hero .badge-lede{max-width:44ch}
+.badge-hero .badge-facts{margin-bottom:14px}
+.badge-hero .open-search{margin:0 0 16px;max-width:420px}
+.badge-hero .pt-ring{-webkit-text-stroke-color:rgba(255,90,95,.22)}
+.badge-hero .pt-star{left:auto;right:6%;top:10%;width:clamp(44px,5vw,70px)}
+.band-slim{align-items:baseline}
+.band-slim h2{margin:0;font-size:clamp(26px,3vw,36px)}
+.band-slim h2 small{margin-left:10px;font:500 14px var(--body);letter-spacing:0;color:#47648c}
+@media (max-width:640px){.badge-hero{grid-template-columns:minmax(0,1fr)}.badge-hero .mark{font-size:clamp(56px,17vw,90px)}}
+.badge-hero .pt-star{right:auto;left:47%;top:12%}

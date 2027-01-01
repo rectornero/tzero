@@ -1,4 +1,4 @@
-/* Worlds: the journal travels from game to game. Each article can belong to one of Artache's game worlds
+/* Worlds: the journal travels from game to game. Each article can belong to one of TZERØ's game worlds
    ("world": "<key>" in its post data; the list is assets/worlds.json). Entering a world swaps the page's
    colours and type (assets/css/worlds.css) and the living scene behind it (scene.js draws the scene for
    <html data-world>). Crossing from one world to another plays the travel pass BEFORE the page changes

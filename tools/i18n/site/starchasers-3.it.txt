@@ -59,11 +59,11 @@ Dove il mare cade nelle stelle
 ## 30
 Immagini di Sonnet dal gioco stesso, dipinte per i suoi luoghi.
 ## 31
-Altro da Artache
+Altro da TZERØ
 ## 32
 =
 ## 33
-Un accogliente GdR gacha space-fantasy in cui l'equipaggio dell'astronave Contrary parte per liberare il gacha stesso, un boss alla volta. Pixel art, realizzato in Godot, per Android e PC. In sviluppo da Artache.
+Un accogliente GdR gacha space-fantasy in cui l'equipaggio dell'astronave Contrary parte per liberare il gacha stesso, un boss alla volta. Pixel art, realizzato in Godot, per Android e PC. In sviluppo da TZERØ.
 ## 34
 <1>Capitolo #</1><2>Benvenuti su Sonnet</2><3>Un pianeta musicale di canali, giardini e sale da concerto, dove ora comincia la storia dell'equipaggio.</3>
 ## 35

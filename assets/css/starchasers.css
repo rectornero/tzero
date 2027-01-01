@@ -167,3 +167,6 @@ section h2 small{font-weight:400}
 .sc-shore .sc-status .follow-small{color:#cfc4ef}
 .sc-shore .sc-status .follow-small a{color:#fff6cf}
 .sc-shore .sc-status .follow-small a:hover{color:#ffd27a}
+/* Archived (Nero, 30 Dec 2026): Starchasers sunset, notice on top of the page */
+.sc-archived{margin:0;padding:12px clamp(18px,4vw,40px);background:#fff6cf;color:#2a1d12;font-size:17px;line-height:1.5;text-align:center;border-bottom:2px solid #c9a24a}
+.sc-archived a{color:#8e2119;text-decoration:underline;text-underline-offset:2px}

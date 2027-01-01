@@ -877,3 +877,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 .cp-tag.cp-cal::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;margin:0;border:0;border-radius:0;background:var(--acc,#c8361f);width:auto}
 .cp-tag.cp-cal b{color:#13224b}
 .gm-card.hl .cp-tag.cp-cal{background:#fffdf7}
+/* paused and archived own games under the two cards (Nero, 30 Dec 2026) */
+.gm-paused{margin:14px 0 0;font-size:16px;line-height:1.6;max-width:90ch}
+.gm-paused a{text-decoration:underline;text-underline-offset:2px}
+/* paused / archived own games: why, on top (30 Dec 2026) */
+.gm-halt{margin:0 0 16px;padding:14px 18px;border:1px solid #d9c7a3;border-left:4px solid #a3271f;border-radius:12px;background:#fbf6ea;color:#2a1d12;font-size:16px;line-height:1.55;max-width:80ch}
+.gm-halt a{color:#8e2119;font-weight:600}

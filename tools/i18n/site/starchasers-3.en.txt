@@ -59,11 +59,11 @@ Where the sea falls into the stars
 ## 30
 Pictures of Sonnet from the game itself, painted for its places.
 ## 31
-More from Artache
+More from TZERØ
 ## 32
-Contrary Quest: Starchasers | Artache
+Contrary Quest: Starchasers | TZERØ
 ## 33
-A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to free the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. In development at Artache.
+A cosy space-fantasy gacha RPG where the crew of the starship Contrary sets out to free the gacha itself, one boss at a time. Pixel art, made in Godot, for Android and PC. In development at TZERØ.
 ## 34
 <1>Capitolo #</1><2>Welcome to Sonnet</2><3>A musical planet of canals, gardens and concert halls, where the crew's story now begins.</3>
 ## 35
@@ -77,4 +77,4 @@ The Starchase roguelite (# to # minute runs where your power-ups are broken gach
 ## 39
 First stop: Sonnet <1>chapter #</1>
 ## 40
-<1>L'album di Ache</1><2/><3>Conosci lo studio</3> <4>·</4> <5>Starchasers</5> <6>·</6> <7>Atlante</7> <8>·</8> <9>Giochi</9><10/><11>Starchasers art: Starchasers art team. Artache Creative Studio, #</11>
+<1>L'album di Ache</1><2/><3>Conosci lo studio</3> <4>·</4> <5>Starchasers</5> <6>·</6> <7>Atlante</7> <8>·</8> <9>Giochi</9><10/><11>Starchasers art: Starchasers art team. TZERØ, #</11>

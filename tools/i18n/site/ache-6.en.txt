@@ -361,7 +361,7 @@ Low battery? Don't worry. I'm the charger.
 ## 1431
 Sending power. You're welcome.
 ## 1432
-Wireless charging, courtesy of Artache. Best charger in the world. In Italy.
+Wireless charging, courtesy of TZERØ. Best charger in the world. In Italy.
 ## 1433
 Bzzt. There. Try not to waste it.
 ## 1434
