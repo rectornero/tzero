@@ -248,3 +248,51 @@ nav a[aria-current=page]{color:var(--red)}
 /* Claude and GPT Images side by side, half and half (Nero, 17 Dec 2026) */
 .grid.crew>.member-wide{grid-column:span 2;padding-right:24px;padding-top:44px}
 @media (max-width:900px){.grid.crew>.member-wide{grid-column:1/-1}}
+/* Workbench and method after Nero's 30 Dec 2026 brief: Contrary Quest is the flagship, ConQuest beside it, the rest
+   paused; word cards on parchment until real screenshots arrive. People lead the method, AI stays quiet. */
+.wb-grid.wb-focus{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-auto-rows:auto}
+.wb-focus .wb-lead{grid-row:auto}
+.wb-words .wbc{background:#f4ecd9;color:#2a1d12;border:1px solid #d9c7a3;box-shadow:none;min-height:240px}
+.wb-words .wbc-in small{color:#6b4e1f}
+.wb-words .wbc-in b{font-family:"IM Fell English",Georgia,serif;font-weight:400;letter-spacing:0;color:#2a1d12}
+.wb-words.wb-lead .wbc-in b{font-size:clamp(34px,4.4vw,54px)}
+.wb-words .wbc-in>span{color:#2a1d12;font-size:16px}
+.wb-words .wbc-in .go{color:#8e2119}
+.wb-cq .cq-c{color:#a3271f}
+.wb-side .wbc{background:#e6eedb;border-color:#b9c9a4}
+.wb-words .wbc:hover,.wb-words .wbc:focus-visible{border-color:#8e2119}
+.wb-paused-h{margin:26px 0 8px;font:700 18px var(--display);color:var(--ink)}
+.wb-paused{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 18px}
+.wb-paused li{font-size:16px;line-height:1.5;padding:6px 0;border-bottom:1px solid rgba(26,90,166,.15)}
+.wb-paused li span{color:var(--soft);font-size:14.5px}
+.wb-paused a,.wb-archived a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.wb-archived{margin:14px 0 0;font-size:15.5px;color:var(--soft);max-width:80ch}
+@media (max-width:760px){.wb-grid.wb-focus{grid-template-columns:minmax(0,1fr)}.wb-focus .wb-lead{grid-column:auto}}
+.method-people-first .m-people{min-height:0}
+.method-people-first .m-quiet{min-height:0;background:#eef2f8;color:var(--soft)}
+.method-people-first .m-quiet .tag{color:var(--soft)}
+.method .m-quiet h3{color:var(--ink);font-size:clamp(20px,2.4vw,26px)}
+@media (min-width:761px){.method-one.method-people-first{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.method-one.method-people-first .m-quiet{padding-top:clamp(22px,3.4vw,34px)}}
+@media (max-width:760px){.method-people-first .m-quiet{padding-top:22px}}
+.ai-note{background:#fff;border-radius:14px;padding:clamp(18px,3vw,28px);box-shadow:0 24px 50px -30px rgba(26,90,166,.5);max-width:820px}
+.ai-note ul{margin:0;padding-left:1.1em;display:grid;gap:10px;font-size:17px;line-height:1.55;color:var(--soft)}
+.ai-note b{color:var(--ink)}
+.ai-past{margin:14px 0 0;font-size:15px;color:var(--soft)}
+.wb-words .wbc::after{display:none}
+.wb-words .wbc::before{border-color:transparent}
+.wb-focus .wb-lead{grid-column:auto}
+.wb-words .wbc-in .go{background:none;padding:0;color:#8e2119}
+.method-people-first .m-quiet a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+/* 30 Dec 2026: paused games as cards in a row, not a bare list */
+.wb-paused{list-style:none;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px!important;margin:0;padding:0}
+.wb-paused li{position:relative;display:grid!important;gap:2px;padding:12px 14px 12px 30px!important;border-radius:14px;background:#fff;border:1px solid color-mix(in srgb,#13224b 14%,transparent);box-shadow:0 10px 22px -18px rgba(19,34,75,.6)}
+.wb-paused li::before{content:"";position:absolute;left:13px;top:18px;width:8px;height:8px;border-radius:50%;background:#e0a43a}
+.wb-paused li a{font:800 16px/1.2 var(--display);color:#13224b;text-decoration:none}
+.wb-paused li a:hover{text-decoration:underline}
+.wb-paused li span{font-size:13.5px;color:#47648c}
+.wb-words .wbc{position:relative;overflow:hidden;isolation:isolate}
+.wb-words .type-bg{position:absolute;right:-.06em;top:50%;z-index:-1;transform:translateY(-50%) rotate(-6deg);font:400 clamp(150px,19vw,250px)/1 "IM Fell English",Georgia,serif;color:transparent;-webkit-text-stroke:1.5px rgba(163,39,31,.32);pointer-events:none;white-space:nowrap}
+.wb-cq .wbc::before{content:"";position:absolute;inset:10px;z-index:-1;border:1px solid rgba(142,33,25,.28);border-radius:12px;pointer-events:none}
+.wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.35);font-size:clamp(110px,13vw,180px)}
+.wb-words .type-bg{top:auto;bottom:-.28em;transform:rotate(-6deg);-webkit-text-stroke-color:rgba(163,39,31,.17)}
+.wb-side .type-bg{-webkit-text-stroke-color:rgba(60,94,40,.2)}

@@ -115,7 +115,7 @@ No random drops and no duplicates: you always know what earns what.
 ## 58
 Every empty slot tells you how to earn it, and how far along you are.
 ## 59
-It's how Artache wants games to work: rewards from play, time that stays yours.
+It's how TZERØ wants games to work: rewards from play, time that stays yours.
 ## 60
 Your save file
 ## 61

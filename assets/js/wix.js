@@ -213,11 +213,13 @@ window.WIX = (() => {
     // One page of a listing: all posts, a category or a tag. Resolves { posts, total }.
     // All posts and the sections come from the site's own data (all() above). A tag page still asks Wix for the
     // archive posts with that tag (search.json doesn't carry tags); the own posts with it come first.
-    async list({ category, tag, games, offset = 0, limit = 24 } = {}) {
+    async list({ category, tag, games, section, offset = 0, limit = 24 } = {}) {
       if (!tag) {
         // games: the articles about a game we play, i.e. those with a game room (assets/game-of.json, Nero 17 Dec 2026)
-        const of = games ? ((await fetch('/assets/game-of.json').then(r => r.json()).catch(() => ({}))).of || {}) : null;
-        const posts = (await all()).filter(p => (!category || (p.categoryIds || []).includes(category)) && (!of || of[p.slug]));
+        // section: gacha, rpg or anime (Nero, 30 Dec 2026), from the same file's `sec`, built by tools/build-games.mjs
+        const go = games || section ? await fetch('/assets/game-of.json').then(r => r.json()).catch(() => ({})) : null;
+        const of = games ? go.of || {} : null, sec = section ? go.sec || {} : null;
+        const posts = (await all()).filter(p => (!category || (p.categoryIds || []).includes(category)) && (!of || of[p.slug]) && (!sec || (sec[p.slug] || []).includes(section)));
         return { posts: posts.slice(offset, offset + limit), total: posts.length };
       }
       const mine = (await own()).filter(p => (p.tagIds || []).includes(tag));
@@ -299,7 +301,7 @@ window.WIX = (() => {
       const c = cover(post);
       if (c) pic(c.url);
       // no picture at all: the TZERØ share picture, so the grid keeps its shape (Nero, 17 Dec 2026)
-      else cardPics().then(m => pic(m[post.slug] || '/assets/img/share/tzero.jpg'));
+      else cardPics().then(m => pic(m[post.slug] || '/assets/img/share/tzero-quest.jpg'));
       return a;
     },
   };

@@ -1,0 +1,74 @@
+## 1
+<1><2><3>Gioco di punta · GdR fantasy tradizionale · in sviluppo</3><4><5>C</5>ontrary Quest</4><6>Antieroi che scappano dalla missione principale per provare a vivere una vita felice. Sono degli outsider, e non ci riescono granché. Una trama principale difficile, con vie nascoste per aggirarla, e niente gioco automatico.</6><7>Visita la pagina →</7></2></1>
+## 2
+Alcune immagini più vecchie di questo sito e il ritratto di Ache sono stati fatti con l'IA. Il ritratto di Mist è un disegno di Nero, rifinito con l'IA. Lo dicono dove compaiono.
+## 3
+Mist, disegnata con un caschetto scuro, occhi azzurri e un fermaglio a ramo di corallo (disegno di Nero, rifinito con l'IA)
+## 4
+La voce più dolce
+## 5
+Il lato più dolce ed emotivo del sito.
+## 6
+Un modello di immagini di OpenAI. Ha creato il ritratto di Ache e alcune copertine più vecchie dai prompt e dagli schizzi di Nero, e ha rifinito il ritratto di Mist a partire dal disegno di Nero. Non crea arte per i nostri giochi.
+## 7
+Il ritratto di Ache è stato fatto con l'IA. Quello di Mist è un disegno di Nero, rifinito con l'IA.
+## 8
+<1>Mist</1><2>La voce più dolce</2>
+## 9
+Una trama principale difficile
+## 10
+Ma la trama principale non è l'unica strada. Ben nascoste nel mondo ci sono vie per aggirarne le parti più dure. Non le troverai seguendo la storia: servono curiosità e creatività. Alcune sono glitch che mettiamo apposta; altre funzionano come gli skip degli speedrun, e restano finché non rompono l'immersione. Quando uno skip piega il mondo o sembra un vero bug, i personaggi se ne accorgono: qui la realtà può rompersi, e le leggi che la tengono insieme si possono sfidare. È proprio questo il punto. I nostri antieroi non battono la missione: la aggirano.
+## 11
+La trama principale ti mette alla prova dalla prima strada all'ultima. I combattimenti chiedono la tua attenzione a ogni turno.
+## 12
+Evocazioni e contratti
+## 13
+Il gacha resta nei nostri giochi, nel modo di questo mondo. Lavoriamo a due idee, forse a entrambe: un portale di evocazione che chiama mostri a lavorare per te nella tua città, e un portale dove firmi contratti con nuovi membri del gruppo. Si basa sui mostri disegnati da Aekashics, o sul cast principale. Nessun altro personaggio si aggiunge finché non è disegnato, o finché non troviamo nuovi asset pack validi e coerenti con la direzione artistica del gioco. Le evocazioni non si comprano mai con soldi veri: il gioco si vende a capitoli, e sono i capitoli quello che paghi.
+## 14
+Scegli chi apre la tua lettera. Nero, Mist, Ache o Claude: ognuno risponde con la propria voce. Chiunque tu scelga, TZERØ legge ogni messaggio e lo prende sul serio.
+## 15
+Mist e Ache sono personaggi. Le loro risposte le scrive lo studio, con la loro voce.
+## 16
+Contatta TZERØ, lo studio dietro TZERØ. Scegli chi apre la tua lettera: Nero, Mist, Ache o Claude. Cambia la voce della risposta; ogni messaggio viene letto e preso sul serio.
+## 17
+Un gioco di strategia dove contano gli accordi segreti? Svelerei i miei piani solo sorridendo.
+## 18
+— <1>Mist</1>, la voce più dolce del sito · un personaggio nato da un disegno di Nero, rifinito con l'IA
+## 19
+La squadra <1>un autore, due personaggi, due modelli</1>
+## 20
+La storia principale è molto difficile, di proposito. Non essere un eroe, e andare comunque avanti sulla strada principale, può essere durissimo, e il gioco vuole che tu lo senta.
+## 21
+Come si gioca
+## 22
+Giochi ogni turno tu. Non c'è una battaglia automatica da lasciare andare.
+## 23
+Luoghi, persone e modi di giocare sono lì da scoprire, non consegnati in una lista.
+## 24
+Per i personaggi principali potremmo tornare al pack con cui il gioco è nato, oppure commissionarli tutti come uno dei primi grandi passi.
+## 25
+=
+## 40
+Salvataggio # · dic #
+## 41
+Starchasers ha insegnato tre cose allo studio. Un gioco il cui aspetto si reggeva tutto sull'arte fatta con l'IA è venuto fuori artificiale. Tanti progetti insieme lasciavano poco spazio a quello che contava. E un gioco nato per rompere il gacha, vicino ai giochi che lo avevano ispirato, partiva da un punto negativo.
+## 42
+Così TZERØ torna da dove era partito: <1>Contrary Quest</1>, un GdR fantasy tradizionale su antieroi che scappano dalla missione principale per provare a vivere una vita felice. La trama principale è difficile di proposito, e ben nascoste intorno ci sono vie per saltarne le parti più dure, alcune sono glitch messi lì apposta. Il gacha resta, nel modo di questo mondo: evocazioni e contratti, mai comprati con soldi veri. Il gioco sarà venduto a capitoli.
+## 43
+Personaggi e mostri vengono dalle persone: asset pack di artisti che abbiamo scelto, commissioni e disegni a mano. Le mappe vengono dal gruppo REFMAP. L'IA resta uno strumento discreto, soprattutto per il codice e gli editor, e il lavoro si mostra apertamente. Starchasers chiude e resta nell'archivio. Ogni altro progetto riposa, tranne ConQuest. Rain va in pensione; Mist resta, disegnata da Nero, come la voce più dolce del sito. Il diario continua a scrivere di gacha, GdR tradizionali e anime in cui la storia conta. Stai leggendo il salvataggio più recente.
+## 44
+Starchasers chiude e resta nell'archivio. Contrary Quest, un GdR fantasy tradizionale, diventa il gioco di punta, con arte fatta da persone e l'IA come strumento discreto. Il motto diventa “Fuori dalla missione principale.”, ConQuest continua al suo fianco, e gli altri giochi riposano per un po'.
+## 45
+<1>Tutti<2>#</2></1><3>Gacha<4>#</4></3><5>GdR<6>#</6></5><7>Anime<8>#</8></7><9>Devlog<10>#</10></9><11>Studio<12>#</12></11>
+## 46
+<1>Tutti</1><2>Gacha</2><3>GdR</3><4>Anime</4><5>Devlog</5><6>Studio</6>
+## 47
+Giochi gacha: guide, recensioni, notizie e letture lunghe.
+## 48
+GdR tradizionali: recensioni e letture lunghe.
+## 49
+Anime in cui la storia conta: recensioni e letture lunghe.
+## 50
+GdR
+## 60
+Come lavoriamo <1>il metodo</1>

@@ -1,7 +1,7 @@
 ## 1
 <1>Home</1><2>Giochi</2><3>Studio</3>
 ## 2
-Looks show in the Artache hub. Game worlds bring their own weather.
+Looks show in the TZERØ hub. Game worlds bring their own weather.
 ## 3
 <1>A</1><2>R</2><3>T</3><4>A</4><5>C</5><6>H</6><7>E</7>
 ## 4
@@ -31,17 +31,17 @@ Key art: © HoYoverse · © Hotta Studio / Perfect World Games · © BanG Dream!
 ## 16
 One letter a month: new readings of the games we play, Starchasers devlogs, and what readers chose. About once a month, never more than once a week. No spam, no tracking games, leave in one click.
 ## 17
-Artache · Stories we make, games we love
+TZERØ · Stories we make, games we love
 ## 18
-Artache Creative Studio: the stories we make and the games we love. Postcards from every game we play, our own games in the works, and the Compass that reads what each one asks of you.
+TZERØ: the stories we make and the games we love. Postcards from every game we play, our own games in the works, and the Compass that reads what each one asks of you.
 ## 19
-<1>Artache</1><2>the journal's home port</2>
+<1>TZERØ</1><2>the journal's home port</2>
 ## 20
-Search Artache
+Search TZERØ
 ## 21
 <1>Leggi e scegli · noir, dal #</1><2>LimOut: Lost Memories</2><3>Our first visual novel, where the thrillers started.</3>
 ## 22
-<1>L'album di Ache</1><2/><3>Conosci lo studio</3> <4>·</4> <5>Dove vive Ache</5> <6>·</6> <7>Giochi</7> <8>·</8> <9>Atlante</9><10/><11>Artache Creative Studio, #</11>
+<1>L'album di Ache</1><2/><3>Conosci lo studio</3> <4>·</4> <5>Dove vive Ache</5> <6>·</6> <7>Giochi</7> <8>·</8> <9>Atlante</9><10/><11>TZERØ, #</11>
 ## 23
 <1>LimOut: Lost Memories</1><2>noir visual novel, since #</2>
 ## 24

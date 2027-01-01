@@ -104,9 +104,12 @@ burned almost a whole month.
   re-freeze every post for it); `node tools/seo/sitemap.mjs` rebuilds sitemap.xml without redirected addresses. Run
   `node tools/tests/structured-data.test.mjs` after touching pages, rooms, `_redirects` or the sitemap.
 - No code-drawn pictures (Nero, 2026-11-29): no SVG, canvas or CSS illustrations as art (icons, the logo, Ache and
-  abstract motion effects are fine). Pictures come from GPT Images. When none is available, leave a picture slot: in an
+  abstract motion effects are fine). NEVER use ChatGPT or GPT Images for anything (Nero, 30 Dec 2026), and no AI art
+  of characters or monsters. Pictures are Nero's build screenshots and process shots, art by people (licensed packs,
+  commissions, hand drawing), and publisher key art only on pages about those games, never on our own cards or games.
+  Until a picture exists, use a type-led TZERØ design (`.pt-type` emblem, `.type-bg` word) or a picture slot: in an
   article an IMAGE whose url is `slot:<id>` with the brief as its alt text (`ricos.js` draws a marked box), on a page a
-  `figure.gpt-slot`. Open slots are listed in `/mnt/project-files/worldbuild/gpt-slots-2026-11-29.md`.
+  `figure.gpt-slot` (old class name). Older pictures made with AI stay only as records on paused or archived pages.
 - Scene code (interactive HTML in articles) only ever runs in the scene box: `/embed` in an iframe with
   `sandbox="allow-scripts"` and nothing else (never add `allow-same-origin`), under the no-network policy in
   `netlify.toml`. When handing Nero scene code, also give its fingerprint (`node tools/editor-api.mjs fingerprint f.html`).

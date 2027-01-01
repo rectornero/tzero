@@ -1,17 +1,17 @@
 ## 1
-Lo studio dietro Artache
+Lo studio dietro TZERØ
 ## 2
-Qui su Artache vedrai come nascono le cose, decisione dopo decisione: le prime versioni brutte e perché sono cambiate.
+Qui su TZERØ vedrai come nascono le cose, decisione dopo decisione: le prime versioni brutte e perché sono cambiate.
 ## 3
-Il nostro orizzonte <1>Artache: il momento in cui inizia un'avventura</1>
+Il nostro orizzonte <1>TZERØ: il momento in cui inizia un'avventura</1>
 ## 4
 <1>Capcom</1><2>Cacciare insieme: mostri grandi, armi più grandi, amici a portata di chiamata.</2>
 ## 5
 <1/><2>DATE</2><3>Dating sim</3>
 ## 6
-<1>Artache Suite · in arrivo</1><2>Artache Intent</2><3>Un editor di script per chi scrive con Ren’Py e RPG Maker MV: versioni Bozza, Gioco e Codice di ogni script, schede collegate, Claude con la tua chiave. Ci scriviamo ogni giorno.</3>
+<1>TZERØ Suite · in arrivo</1><2>Intent</2><3>Un editor di script per chi scrive con Ren’Py e RPG Maker MV: versioni Bozza, Gioco e Codice di ogni script, schede collegate, Claude con la tua chiave. Ci scriviamo ogni giorno.</3>
 ## 7
-Sempre dallo studio: Novaula, una piattaforma per le lezioni usata ogni giorno, e un libro sul modo di lavorare dello studio, in corso. Giochi per chi gioca e strumenti per chi crea giochi con l'IA: è previsto un corso gratuito su questo, qui su Artache.
+Sempre dallo studio: Novaula, una piattaforma per le lezioni usata ogni giorno, e un libro sul modo di lavorare dello studio, in corso. Giochi per chi gioca e strumenti per chi crea giochi con l'IA: è previsto un corso gratuito su questo, qui su TZERØ.
 ## 8
 Guida · narratrice
 ## 9
@@ -19,9 +19,9 @@ Mist <1>lei</1>
 ## 10
 Guida lo studio: porta le idee, le storie e l'ultima parola. Scrive le fiabe e il lore da cui nascono i nostri giochi.
 ## 11
-Aiuta a gestire Artache e lavora a Liminal Outliers. I post che scrive dicono "di Claude", così lo sai sempre.
+Aiuta a gestire TZERØ e lavora a Liminal Outliers. I post che scrive dicono "di Claude", così lo sai sempre.
 ## 12
-Artache Creative Studio | Artache
+Studio | TZERØ
 ## 13
 <1>“Dire cosa ci ispira in ogni azienda, e fare il passo successivo insieme a tutti.”</1><2>La missione dello studio, dicembre #.</2>
 ## 14
@@ -29,4 +29,4 @@ Artache Creative Studio | Artache
 ## 15
 <1>Visual novel noir · dal #</1><2>LimOut: Lost Memories</2><3>La nostra prima visual novel, scritta nel #, dove sono nati i thriller. Ce ne stiamo prendendo cura di nuovo.</3>
 ## 17
-Artache è il piccolo studio creativo dietro Artache: visual novel, giochi di carte e piccoli mondi in #D, fatti con l'IA, per le persone. Ora in lavorazione: Liminal Outliers.
+TZERØ è il piccolo studio creativo dietro TZERØ: visual novel, giochi di carte e piccoli mondi in #D, fatti con l'IA, per le persone. Ora in lavorazione: Liminal Outliers.

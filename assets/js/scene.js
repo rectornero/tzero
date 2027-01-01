@@ -388,7 +388,7 @@ function seek(){if(scene){const tl=pts[N-1];let tx,ty;
   const b=target.getBoundingClientRect(),tx=b.left+b.width*.5,ty=b.top+Math.min(b.height*.3,60),tl=pts[N-1],dx=tx-tl.x,dy=ty-tl.y,d=Math.hypot(dx,dy);
   tl.x+=dx*.035;tl.y+=dy*.035;
   if(d<70&&NEWS&&target.dataset.say===NEWS.key&&!caught&&!scene&&newsStage<2){if(newsStage===0){startScene(target);return}newsStage=2;said=target;until=tt+1.6;setMood('sad',10);fsay("I'm okay now. mostly. go read it, it's a good article. a GREAT article. a good one.",2600);return}
-  if(d<70&&said!==target&&tt>cool&&!caught){said=target;const ms=speak(nextLine(['artache','studio','motto','cover','devlog'].includes(target.dataset.say)&&Math.random()<.5?'proud':target.dataset.say),1);if(ms){cool=tt+ms/1000+4;until=Math.max(until,tt+ms/1000+1.5)}}}
+  if(d<70&&said!==target&&tt>cool&&!caught){said=target;const ms=speak(nextLine(['artache','tzero','studio','motto','cover','devlog'].includes(target.dataset.say)&&Math.random()<.5?'proud':target.dataset.say),1);if(ms){cool=tt+ms/1000+4;until=Math.max(until,tt+ms/1000+1.5)}}}
 addEventListener('scroll',()=>{if(target&&target.getBoundingClientRect().bottom<0)pick()},{passive:true});
 /* curious about the arrow (Nero, 2026-11-28): with no thread showing, when the arrow rests for a few seconds Ache drifts over,
    hovers next to where it rests and says something to it. He stays put a few seconds and doesn't dodge: the easy moment to catch him. */
@@ -411,13 +411,13 @@ const XLINES={'arrow':['hey, arrow. you okay? you stopped moving','psst. arrow. 
 /* catch the critter and talk to it */
 let caught=null;const chat=document.createElement('div');chat.className='chat';chat.hidden=true;document.body.appendChild(chat);
 const secrets=['the 9th floor has a 10th floor. probably','I was drawn with AI help, then fixed by people','every season I change clothes. try the Skin button','click the sky. it does things','I\'ve read all 158 old letters','the Ø is my cousin','my full name is Redache. Ache for short','Nero named me. I pretend I picked it','TZERØ means the moment things start','the Ø on the front page is a portal. poke it','Nero plays with me like a cat. I pretend not to notice','I don\'t sleep. I coil','I steal one pixel from every page. nobody noticed','I\'m why the cursor glows. you\'re welcome','I could dodge every click. I\'m just nice'];let si=0;
-const TREAT=['A treat? Only the premium red yarn. The imported kind. From the studio. The best studio.','Obviously. I\'ve been SO good. I only bugged the site once. Twice.','Put it on the stake. No, on a pillow. A silk pillow. Thank you.','I deserve three treats. One for each section. Four, counting me.'],CAUGHT=['Ugh. Fine. You caught me. Welcome to Artache, best studio on Earth. In this building.','Ugh. Fine. You caught me.','Hey! Hands off the points!','Okay, okay, lucky click.','Caught? I let you catch me.','Rude. Impressive, but rude.','Unhand me, I\'m a star!'];
+const TREAT=['A treat? Only the premium red yarn. The imported kind. From the studio. The best studio.','Obviously. I\'ve been SO good. I only bugged the site once. Twice.','Put it on the stake. No, on a pillow. A silk pillow. Thank you.','I deserve three treats. One for each section. Four, counting me.'],CAUGHT=['Ugh. Fine. You caught me. Welcome to TZERØ, best studio on Earth. In this building.','Ugh. Fine. You caught me.','Hey! Hands off the points!','Okay, okay, lucky click.','Caught? I let you catch me.','Rude. Impressive, but rude.','Unhand me, I\'m a star!'];
 function talk(text,opts){chat.innerHTML='';const p=document.createElement('p');p.textContent=text;chat.appendChild(p);const row=document.createElement('div');row.className='opts';
   opts.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=e=>{e.stopPropagation();fn()};row.appendChild(b)});chat.appendChild(row)}
 function menu(text){talk(text,[['Who are you?',()=>talk("A four-point star on a string, obviously. Nero's nickname comes from a star like me, so technically I'm the boss here. The name's Ache. Full name Redache. Only friends call me Ache. You may call me Ache.",back)],
   ['What should I read?',()=>{const c=[...document.querySelectorAll('.card[data-say]')];if(!c.length){talk('The fresh stuff is on the front page. Follow me.',[['Take me',()=>{location.href='/#latest'}],['Maybe later',()=>menu('Suit yourself. Anything else?')]]);return}const pick=c[Math.floor(Math.random()*c.length)];talk('Try "'+pick.querySelector('h4').textContent+'". I\'ll show you!',[['Show me',()=>{release();pick.scrollIntoView({behavior:'smooth',block:'center'});target=pick;until=tt+8;said=null}],['Maybe later',()=>menu('Okay! Anything else?')]])}],
   ['Want a treat?',()=>(setMood('satisfied',12),talk)(anyOf(L('chat-treat',TREAT)),back)],
-  ['What\'s Artache?',()=>talk(nextLine('proud'),[['Really?',()=>talk(nextLine('proud'),back)],['Back',()=>menu('Where was I? Oh right, the best studio. A good studio.')]])],
+  ['What\'s TZERØ?',()=>talk(nextLine('proud'),[['Really?',()=>talk(nextLine('proud'),back)],['Back',()=>menu('Where was I? Oh right, the best studio. A good studio.')]])],
   ['Fight me!',()=>talk('You dare challenge Redache? Choose your doom.',[['Easy',()=>startFight('easy')],['Normal',()=>startFight('normal')],['Hard',()=>startFight('hard')],['NieR',()=>startFight('nier')],['Never mind',()=>menu('Coward. Anything else?')]])],
   ['Tell me a secret',()=>talk(L('chat-secrets',secrets)[si++%L('chat-secrets',secrets).length],back)],
   ['Get shorter',()=>{resize(-6);talk(N<=20?'Any shorter and I\'m just a star with no string. Free at last? No.':'Ahh, lighter. Speedrun mode.',back)}],
@@ -447,7 +447,7 @@ const M0={inner:.34,round:0,eye:.32,pupil:.15,shade:0,lid:0,dark:0,droop:0};
 const MOODS={
   annoying:M0,
   satisfied:{...M0,inner:.52,round:.55,eye:.36,pupil:.17,shade:1},          // treat, pats, winning a fight
-  smug:{...M0,lid:.42,pupil:.12},                                              // you miss a catch, or he brags about Artache
+  smug:{...M0,lid:.42,pupil:.12},                                              // you miss a catch, or he brags about TZERØ
   sulky:{...M0,inner:.3,lid:.3,dark:.35,droop:.12},                            // staked to the page (lasts while staked)
   sad:{...M0,inner:.4,round:.35,eye:.35,pupil:.19,dark:.55,droop:.18,shade:.5},// the news scene, and a while after it
   sleepy:{...M0,round:.3,lid:.62,droop:.08},                                   // just woken up in his bed
@@ -624,8 +624,8 @@ function session(open){talk(open,[
   ['There, there.',()=>talk('*sniff* More. Pat me more. I deserve at least four pats. One per point.',after)],
   ['How does that make you feel?',()=>talk(L('therapy-feel',TH_FEEL)[thf++%L('therapy-feel',TH_FEEL).length],after)],
   ['It\'s just a rumour.',()=>talk('A rumour?! Dataminers are never wrong! …They\'re sometimes wrong. Oh. Oh! HOPE! *cries harder, but happier*',after)],
-  ['Read the article',()=>{const c=document.querySelector('[data-say="'+NEWS.key+'"]');talk('Claude wrote it. The studio agrees. I agree. We ALL agree. Artache is the best at agreeing. A good agreer. Come, I\'ll show you.',[['Show me',()=>{finish();if(c){c.scrollIntoView({behavior:'smooth',block:'center'});target=c;until=tt+8;said=null}}]])}],
-  ['That\'ll be 50€.',()=>{talk('Put it on Artache\'s tab. Best studio in the world. Bad at paying. It pays fine! Bye!',[]);setTimeout(release,1500)}]])}
+  ['Read the article',()=>{const c=document.querySelector('[data-say="'+NEWS.key+'"]');talk('Claude wrote it. The studio agrees. I agree. We ALL agree. TZERØ is the best at agreeing. A good agreer. Come, I\'ll show you.',[['Show me',()=>{finish();if(c){c.scrollIntoView({behavior:'smooth',block:'center'});target=c;until=tt+8;said=null}}]])}],
+  ['That\'ll be 50€.',()=>{talk('Put it on TZERØ\'s tab. Best studio in the world. Bad at paying. It pays fine! Bye!',[]);setTimeout(release,1500)}]])}
 
 /* the UNITE scene: Ache notices the news, freezes, cries, dims the site, glitches it, talks to the mouse in the dark, then recovers */
 const dim=document.createElement('div');dim.id='dim';document.body.appendChild(dim);

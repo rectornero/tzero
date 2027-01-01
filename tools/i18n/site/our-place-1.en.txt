@@ -5,7 +5,7 @@ The Night Pier at Halcyon Springs at dusk, lanterns along a wooden pier and a li
 ## 3
 Aria, Charlotte, Clem, Delia and Mara in their own outfits
 ## 4
-An Artache Jam Jar · in development
+A TZERØ Jam Jar · in development
 ## 5
 <1>Contrary Quest</1><2>Our Place</2>
 ## 6
@@ -95,4 +95,4 @@ Test builds #
 ## 48
 <1>In development</1>, with Windows and Android test builds at #. Our Place is an "after the tour" side story of <2>Contrary Quest: Starchasers</2>, in its own continuity, so it comes out after Starchasers. There's no store page, date or price yet.
 ## 49
-Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (#+) from Artache, in development for Windows and Android.
+Shore leave at Halcyon Springs, and you've finally got the nerve to ask someone out. A romance game for adults (#+) from TZERØ, in development for Windows and Android.

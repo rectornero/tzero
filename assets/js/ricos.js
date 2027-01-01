@@ -1,7 +1,7 @@
 /* Turns a Wix post's rich content (Ricos JSON) into DOM nodes in the TZERØ style.
    Built with createElement/textContent only, so post text is never parsed as HTML. */
 window.RICOS = (() => {
-  // Wix colors from the Artache house style map to the site's tokens, so they follow the skin
+  // Wix colors from the TZERØ house style map to the site's tokens, so they follow the skin
   const COLORS = { '#0a1f44': 'var(--ink)', '#13224b': 'var(--ink)', '#d0021b': 'var(--red)', '#d7182a': 'var(--red)', '#6b7280': 'var(--soft)' };
   // Other text colours are kept, darkened just enough to read on the white paper (WCAG AA, 4.5:1)
   function readable(c) {
@@ -176,7 +176,7 @@ window.RICOS = (() => {
           fig.classList.add('gpt-slot'); fig.dataset.slot = url.slice(5);
           if (img.width && img.height) fig.style.setProperty('--slot-ratio', img.width + '/' + img.height);
           const box = el('div', 'slot-box'), tag = el('span', 'slot-tag'), what = el('span', 'slot-what'), id = el('small', 'slot-id');
-          tag.textContent = 'Picture slot · GPT Images pass pending'; what.textContent = d.altText || ''; id.textContent = url.slice(5);
+          tag.textContent = 'Picture slot · picture to come'; what.textContent = d.altText || ''; id.textContent = url.slice(5);
           box.append(tag, what, id); fig.appendChild(box);
           const c = caption(n); if (c) fig.appendChild(c);
           return fig;

@@ -46,7 +46,7 @@ for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
   const excerpt = intro.length > 260 ? intro.slice(0, intro.lastIndexOf(' ', 255)) + '…' : intro;
   const post = {
     id: 'ng-state-' + key, slug, title, excerpt, firstPublishedDate: DATE, lastPublishedDate: DATE,
-    categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)), media: { wixMedia: { image: PIC(key) ? { url: PIC(key), width: 800, height: 450 } : { url: '/assets/img/share/tzero.jpg', width: 1200, height: 630 } }, displayed: true, custom: true },
+    categoryIds: [STUDIO], tagIds: [TZ], memberId: CLAUDE, minutesToRead: Math.max(1, Math.round(words / 230)), media: { wixMedia: { image: PIC(key) ? { url: PIC(key), width: 800, height: 450 } : { url: '/assets/img/share/tzero-quest.jpg', width: 1200, height: 630 } }, displayed: true, custom: true },
     seoData: { tags: [{ type: 'title', children: `The state of ${name} in 2026 | TZERØ`, custom: true }, { type: 'meta', props: { name: 'description', content: excerpt }, custom: true }] },
     richContent: sized(toRicos(md)),
   };

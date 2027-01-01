@@ -58,7 +58,8 @@
       else if (big && r.art.from) { const c = el('figcaption', '', 'From our article '); c.append(a('/post/' + r.art.from, '', r.art.fromTitle || 'on this game')); f.append(c) }
     } else {
       f.classList.add('gpt-slot'); f.dataset.slot = 'keyart-' + r.key;
-      const b = el('div', 'slot-box'); b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', 'Picture coming with the next GPT Images pass'));
+      const b = el('div', 'slot-box'); // our own games show no AI art (Nero, 30 Dec 2026): their slot waits for real screenshots from the build
+      b.append(el('span', 'slot-tag', 'Picture slot'), el('span', 'slot-what', r.ours ? 'Screenshots from the build come later' : 'Picture coming later'));
       f.append(b);
     }
     return f;
@@ -304,7 +305,12 @@
     if (cg && cg.price) bits.push((cg.price.fig || cg.price.big) + (cg.price.unit ? ' ' + cg.price.unit : ''));
     return r.name + (bits.length ? ': ' + bits.join(', ') : '');
   }
-  // slim: no Compass row (the Made by Artache row, where every value would be a blank until launch)
+  // slim: no Compass row (the Made by TZERØ row, where every value would be a blank until launch)
+  const HALT = {
+    paused: 'In December 2026 the studio chose to put its time into one game, Contrary Quest, with ConQuest beside it, so this one rests for now.',
+    ended: 'This game was sunset on 30 December 2026, when the studio went back to Contrary Quest. Its page stays as a record.',
+    art: 'Its pictures were made with AI, which is no longer how we show characters. How its characters will be made if it comes back (artists\' packs, commissions or drawings by hand) is on hold.',
+  };
   // Play (Nero, 17 Dec 2026): a power button to the game's official page or store, for the games we play (never ours yet)
   const playHref = r => !r.ours && r.status !== 'upcoming' && (r.play || (r.art && r.art.href)) && !/bluestacks\.com/.test(r.play || r.art.href) ? (r.play || r.art.href) : '';
   function playBtn(r) {
@@ -333,7 +339,7 @@
     fig.append(cap); c.append(fig);
     const body = el('div', 'gm-body');
     const top = el('div', 'gm-top');
-    if (r.ours) top.append(el('span', 'gm-ours', 'Artache'));
+    if (r.ours) top.append(el('span', 'gm-ours', 'TZERØ'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
@@ -414,32 +420,15 @@
     const f = el('p', 'gm-strip-foot'); f.append(a('/compass', '', 'How we measure')); box.append(f);
     return box;
   }
-  // Takes (Nero, 17 Dec 2026): one line each from Nero (his own note), Rain (only the Compass numbers), Mist and Claude
+  // Takes (Nero, 17 Dec 2026): one line each from Nero (his own note), Mist and Claude (Rain retired 30 Dec 2026)
   let TAKES = null;
   const takesReady = fetch('/assets/takes.json').then(x => x.ok ? x.json() : {}).catch(() => ({})).then(j => { TAKES = j });
-  const DIMW = { money: 'money', clarity: 'clear odds', time: 'your time', permanence: 'what you keep', protection: 'player protection' };
-  function rainLine(cg, r) {
-    if (!cg || !(cg.price || cg.index != null) || (r && r.ours)) return '';
-    const out = [], pr = cg.price;
-    if (pr && pr.fig === '€?') out.push('No fixed price yet: ' + (pr.unit || 'not announced') + '.');
-    else if (cg.audience && cg.audience.hours && pr && pr.fig) out.push(pr.fig + ' once, about ' + cg.audience.hours + ' hours of play.');
-    // days, not euros (Nero, 22 Dec 2026), wherever the free-play reading exists
-    else if (pr && pr.days && cg.kind === 'gacha') out.push('On average, ' + (/^per /.test(pr.unit || '') ? pr.unit : 'per ' + (pr.unit || 'wanted unit')) + ': about ' + pr.days + ' days free' + (pr.daysPass ? ', about ' + pr.daysPass + ' days with the monthly pass.' : '.'))
-    else if (pr && pr.fig) { const wk = /about (\d+(?:\.\d+)?) weeks? of free play/.exec(pr.small || ''); out.push(pr.fig + ' ' + (pr.unit || '') + ' on average' + (wk ? ', or about ' + wk[1] + ' weeks of free play.' : '.')) }
-    if (cg.index != null && cg.dims) {
-      const d = Object.entries(cg.dims).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
-      const hi = d[0], lo = d[d.length - 1];
-      out.push('Freedom ' + cg.index + ' of 100' + (hi && lo && hi !== lo ? ': generous with ' + DIMW[hi[0]] + ' (' + hi[1] + '), tight on ' + DIMW[lo[0]] + ' (' + lo[1] + ').' : '.'));
-    }
-    return out.join(' ');
-  }
   function takes(r, cg, ng) {
     const t = (TAKES && TAKES[r.key]) || {}, rows = [];
     const first = s => (String(s || '').split(/\n\n+/)[0].match(/^.+?[.!?](?=\s|$)/) || [''])[0];
     const nero = first(ng && ng.note);
     if (nero) rows.push(['Nero', 'Creative director', '/assets/img/wix/t/38ba49_8b6ebd93c854474b92054a9707eaf39a.webp', nero]);
-    const rl = rainLine(cg, r); if (rl) rows.push(['Rain', 'Mechanics analyst', '/assets/img/people/rain-160.webp', rl]);
-    if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Family friend', '/assets/img/people/mist-2-160.webp', t.mist]);
+    if (t.mist && !/18\+/.test(r.take || '')) rows.push(['Mist', 'Softer voice', '/assets/img/people/mist-2-160.webp', t.mist]);
     if (t.claude) rows.push(['Claude', 'AI collaborator', '/assets/img/claude.png', t.claude]);
     if (!rows.length) return null;
     const s = el('section', 'gm-takes'); s.setAttribute('aria-label', 'Takes on ' + r.name);
@@ -674,7 +663,7 @@
     head.querySelectorAll('.gm-jump').forEach(x => x.remove());
     const jump = el('div', 'gm-jump'); jump.setAttribute('role', 'navigation'); jump.setAttribute('aria-label', 'Genres');
     // three stops (Nero, 17 Dec 2026): what we play, what we make, everything else
-    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', 'Made by Artache'), a('#all', 'gm-more', 'All games'));
+    jump.append(a('#playing', 'gm-more', 'Games we play'), a('#artache', 'gm-more', 'Made by TZERØ'), a('#all', 'gm-more', 'All games'));
     head.append(jump);
     // How to read a card (Nero, 3 Dec 2026: "creative way of measuring: make it apparent somewhere, it took me minutes"):
     // a key that shows the three objects themselves, each with one plain line. Closed, one line, so the games start at the
@@ -706,7 +695,7 @@
       // an unknown room is not a page of its own: keep it out of search (7 Dec 2026 review, soft 404s)
       if (!document.querySelector('meta[name="robots"]')) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m) }
     }
-    // Made by Artache (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
+    // Made by TZERØ (7 Dec 2026 review): the studio's own games pinned in one short row at the top, Starchasers first
     // Six on show (Nero, 17 Dec 2026): the games he plays now, the newest first; everything else in "All games" below
     // a ranked game with no page yet still has its card (Nero, 22 Dec 2026: full sheets), from G.cardOnly
     const ranked0 = k => k && (G.rooms[k] || (G.cardOnly || {})[k]);
@@ -759,22 +748,29 @@
       }
       parts.push(s);
     }
-    // Made by Artache, Nero's ranking 1-6 (17 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
+    // Made by TZERØ (was Nero's ranking 1-6, 17 Dec 2026; unranked since 30 Dec 2026): a series counts once (Our Place rides with Starchasers, LimOut with
     // Liminal Outliers); same grid as the six above, a swipe row on phones
     const OO = G.oursOrder || [], WITH = G.oursWith || {};
     const ours = OO.map(k => G.rooms[k]).filter(Boolean);
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made gm-show'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by Artache'), el('p', '', 'Our own games, ranked by Nero.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by TZERØ'), el('p', '', 'Our flagship, in development.'));
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       ours.forEach((r, i) => {
         const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
         const b = el('div', 'gm-cardbox'); b.append(card(rr, NG[r.key] || {}, G.genres.find(x => x.key === r.genre), true));
-        const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1));
-        const top = b.querySelector('.gm-top'); (top || b).prepend(n);
+        // no 1, 2 ranking on our own games any more (Nero, 30 Dec 2026): two active games, side by side
         const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
       });
-      s.append(h, grid); parts.push(s);
+      s.append(h, grid);
+      // the paused and archived ones (Nero, 30 Dec 2026) and the ConQuest side project (1 Jan 2027: one game on show), as one line of links under the card
+      const rest = Object.values(G.rooms).filter(r => r.ours && !OO.includes(r.key));
+      if (rest.length) {
+        const p = el('p', 'gm-paused'); p.append(el('b', '', 'Our other games: '));
+        rest.forEach((r, i) => { if (i) p.append(i === rest.length - 1 ? ' and ' : ', '); const l = a(r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key, '', r.name); p.append(l); { const lb = r.label || STATUS[r.status] || r.status; p.append(' (' + lb.charAt(0).toLowerCase() + lb.slice(1) + ')') } });
+        p.append('.'); s.append(p);
+      }
+      parts.push(s);
     }
     const allOwners = new Set(), arch = [];
     [...G.genres, SOLO].forEach(g => {
@@ -935,7 +931,7 @@
     const head = el('div', 'gm-roomhead');
     const info = el('div', 'gm-info');
     const top = el('div', 'gm-top');
-    if (r.ours) top.append(el('span', 'gm-ours', 'Artache'));
+    if (r.ours) top.append(el('span', 'gm-ours', 'TZERØ'));
     if (r.status) top.append(el('span', 'gm-status s-' + r.status, r.label || STATUS[r.status] || r.status));
     // own games with an age rating carry an 18+ mark (Jam Jars brief, 12 Dec 2026)
     if (r.adult) { const ad = el('span', 'gm-adult', '18+'); ad.title = 'For adults (18+)'; top.append(ad) }
@@ -953,7 +949,15 @@
       head.append(box) }
     else if (r.take) info.append(el('p', 'gm-take big', r.take));
     head.append(info);
-    wrap.append(crumbs, head);
+    wrap.append(crumbs);
+    // paused and archived games of ours say why on top, and that their character art is on hold (Nero, 30 Dec 2026)
+    if (r.ours && (r.status === 'paused' || r.status === 'ended')) {
+      const h = el('aside', 'gm-halt'); h.setAttribute('role', 'note');
+      h.append(el('b', '', r.status === 'ended' ? 'Archived. ' : 'Paused. '), r.status === 'ended' ? HALT.ended : HALT.paused, ' ', r.art && r.art.src ? HALT.art + ' ' : '');
+      h.append(a('/contrary-quest', '', 'See Contrary Quest'));
+      wrap.append(h);
+    }
+    wrap.append(head);
     let NOTE = null;
     if (!G.shelves.includes(r.key)) {
       const side = el('div', 'gm-panels');
