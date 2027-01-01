@@ -265,13 +265,14 @@ for (const g of GAMES) {
 }
 
 // The Games page (Nero, 17 Dec 2026): the games he plays on show, the two newest tagged New; our games by how soon you can play them
-// Nero's lineup, 1 Jan 2027 (settled 14:09, order 14:10 UTC, four and four, sorted by kind): Main on the front of the cards = worlds to
-// explore, Side on the back = games to pick up and play. Genshin is archived ("too much of a time sink"); Arknights: Endfield,
-// NTE, Stella Sora and Pokémon are off both lists. They stay in All games.
-const SHOWCASE = ['honkai-star-rail', 'bang-dream-our-notes', 'zenless-zone-zero', 'nexus-anima']; // Main, in Nero's order
+// Nero's lineup, 1 Jan 2027 (final at 14:15 UTC, three and three): Main on the front of the cards = worlds to explore, Side on
+// the back = games to pick up and play. Off both lists (rooms stay in All games): Genshin (archived, "too much of a time sink"),
+// Arknights: Endfield, NTE, Stella Sora, Pokémon, Beyblade X (a physical game) and Nexus Anima (not out yet; it may challenge
+// ZZZ or Petit Planet later; no room of its own yet, so no card until it is listed again).
+const SHOWCASE = ['honkai-star-rail', 'bang-dream-our-notes', 'zenless-zone-zero']; // Main, in Nero's order
 const TRYING = null;
 // Side, in Nero's order: the back of the cards (a back card with no front partner gets its own slot; games.js shows it when flipped)
-const SOMETIMES = ['petit-planet', 'vanguard-dear-days', 'bang-dream-girls-band-party', 'beyblade-x']; // Beyblade X last: neither HoYoverse nor Bushiroad (Nero, 14:10)
+const SOMETIMES = ['petit-planet', 'bang-dream-girls-band-party', 'vanguard-dear-days']; // Side, in Nero's order
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
 // one card can stand for a series; Our Notes and Girls Band Party are two cards (Main and Side) whose rooms point at each other
 const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' } };
