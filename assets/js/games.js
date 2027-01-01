@@ -728,11 +728,19 @@
         if (BACK[i]) { const back = el('div', 'gm-face gm-back'); back.append(ranked(BACK[i], i)); back.inert = true; backs.push([front, back]); inner.append(back) }
         slot.append(inner); grid.append(slot);
       });
+      // more on the back than on the front (Nero, 1 Jan 2027: five Main, six Side): the extra back cards get a slot of their
+      // own, hidden until the cards flip
+      BACK.slice(SHOW.length).forEach((r, j) => {
+        const slot = el('div', 'gm-flip gm-backonly'), inner = el('div', 'gm-flip-in');
+        const front = el('div', 'gm-face gm-front'), back = el('div', 'gm-face gm-back'); back.append(ranked(r, SHOW.length + j)); back.inert = true;
+        backs.push([front, back]); inner.append(front, back); slot.append(inner); grid.append(slot);
+      });
       s.append(h);
       if (backs.length) {
         const btn = el('button', 'gm-flipbtn', '↻ Runner-ups'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => {
           const on = !grid.classList.contains('is-flipped'); grid.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
+          if (SHOW.length === 5) grid.classList.toggle('gm-five', !on || BACK.length === 5);
           btn.textContent = on ? '↻ Leading spots' : '↻ Runner-ups';
           t.textContent = on ? 'Games we still play sometimes' : 'Games we play';
           backs.forEach(([f, b]) => { f.inert = on; b.inert = !on });

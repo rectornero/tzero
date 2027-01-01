@@ -788,6 +788,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 }
 .gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
 .gm-back .gm-status { display: none; }
+/* a back card with no front partner (five Main, six Side, 1 Jan 2027): only there while the cards are flipped */
+.gm-flipgrid:not(.is-flipped) > .gm-backonly { display: none; }
+.gm-backonly .gm-front { visibility: hidden; }
 
 /* phones: the six as a swipe row, the second six as another below; no flip (Nero, 17 Dec 2026) */
 .gm-swipe-hint, .gm-sometimes-h, .gm-sometimes-row { display: none; }

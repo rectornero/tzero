@@ -264,15 +264,18 @@ for (const g of GAMES) {
     .map(({ r, n }) => ({ s: r.s, t: r.t.replace(/\s*\|\s*[^|]+$/, '').trim() || r.t, d: r.d, n }));
 }
 
-// The Games page (Nero, 17 Dec 2026): six games on show, the two newest tagged New; our games by how soon you can play them
-// six showcase games, Nero's ranking from the voice call (17 Dec 2026, 18:03 UTC); no 'Now trying' slot
-const SHOWCASE = ['zenless-zone-zero', 'neverness-to-everness', 'bang-dream-our-notes', 'petit-planet', 'nexus-anima', 'arknights-endfield']; // Nero's ranking 1-6 (18:09), tags say New/Upcoming
+// The Games page (Nero, 17 Dec 2026): the games he plays on show, the two newest tagged New; our games by how soon you can play them
+// Nero's lineup, 1 Jan 2027 (the games on his PC launcher): Main on the front of the cards, Side on the back. Arknights:
+// Endfield has no spot in either list (his words: "Endfield doesn't get a spot, sadly"); it stays in All games.
+const SHOWCASE = ['honkai-star-rail', 'zenless-zone-zero', 'petit-planet', 'bang-dream-our-notes', 'nexus-anima']; // Main, in Nero's order
 const TRYING = null;
-// the six on the back of the showcase: games Nero still plays sometimes, his ranking (voice, 17 Dec 2026 18:08)
-const SOMETIMES = ['honkai-star-rail', 'pokemon-tcg-pocket', 'stella-sora', 'chaos-zero-nightmare', 'snowbreak', 'girls-frontline-2'];
+// Side, in Nero's order: the back of the cards (a sixth back card has no front partner; games.js shows it when flipped)
+const SOMETIMES = ['genshin-impact', 'bang-dream-girls-band-party', 'vanguard-dear-days', 'neverness-to-everness', 'stella-sora', 'beyblade-x'];
 const FRESH = ['bang-dream-our-notes', 'petit-planet'];
-// one showcase card can stand for a series (Nero, 18:09): #3 is "BanG Dream!", Our Notes and Girls Band Party together
-const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream!', maker: 'Our Notes + Girls Band Party!', also: 'bang-dream-girls-band-party' } };
+// Our Notes and Girls Band Party are two cards again (1 Jan 2027: Main and Side); their rooms still point at each other
+const SHOW_AS = { 'bang-dream-our-notes': { name: 'BanG Dream! Our Notes', maker: 'Bushiroad', also: 'bang-dream-girls-band-party' } };
+// a game in Nero's two lists is one he plays: a room still marked Left says Playing
+for (const k of [...SHOWCASE, ...SOMETIMES]) if (rooms[k] && rooms[k].status === 'left') rooms[k].status = 'playing';
 // Nero's ranking of our own games (voice, 17 Dec 2026 18:32); Our Place folds into Starchasers, LimOut into Liminal Outliers
 const OURS_ORDER = ['starchasers', 'liminal-outliers', 'ai-ice', 'survivathon', 'overgame', 'contrary-garden'];
 const OURS_WITH = { starchasers: 'our-place', 'liminal-outliers': 'limout-lost-memories' };
