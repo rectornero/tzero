@@ -516,12 +516,14 @@
    },
    "ranges": {},
    "price": {
-    "big": "Toys + app prizes",
-    "small": "an app bey: no fixed price, worst case open-ended"
+    "big": "¥4,800 for a 3-bey deck",
+    "small": "official Japanese list prices, tax included: a booster (one bey) ¥1,400 to ¥1,700, a starter with launcher ¥1,400 to ¥4,950; random boosters (¥1,400 to ¥1,600) hold one of several combos with no odds published, and app or event beys are not sold in shops, so shop prices can run higher when stock is short (Takara Tomy lineup, 1 Jan 2027)",
+    "set": true,
+    "add": "per 3-bey deck"
    },
    "tag": {
-    "fig": "€?",
-    "unit": "no fixed price"
+    "fig": "¥4,800",
+    "unit": "3-bey deck, list price"
    },
    "fun": {
     "stars": 3.75,
@@ -1061,8 +1063,9 @@
     ]
    },
    "price": {
-    "big": "€65",
-    "small": "+ about €25 per new card set, never random"
+    "big": "€67.99 to buy",
+    "small": "each new booster set is a €19.42 unlock (its packs then cost only in-game money), or €26.21 with the €6.79 Complete Playset, four copies of every C, R, RR and RRR card at once. Every card set on sale so far, all at once: €372.80 (Steam, Italy, 1 Jan 2027)",
+    "add": "+ €26 per set"
    },
    "reception": {
     "asOf": "2026-12",
@@ -1078,8 +1081,8 @@
     ]
    },
    "tag": {
-    "fig": "€65",
-    "unit": "+ card sets"
+    "fig": "€68",
+    "unit": "+ €26 per full set"
    },
    "fun": {
     "stars": 3.75,

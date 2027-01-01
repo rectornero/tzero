@@ -785,9 +785,15 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
   .gm-show .gm-grid.gm-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .gm-show .gm-grid.gm-five > .gm-flip { grid-column: span 2; }
   .gm-show .gm-grid.gm-five > .gm-flip:nth-child(4) { grid-column: 2 / span 2; }
+  .gm-show .gm-grid.gm-four { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gm-show .gm-grid.gm-four > .gm-flip { grid-column: span 2; }
+  .gm-show .gm-grid.gm-four > .gm-flip:nth-child(odd) { grid-column: 2 / span 2; }
 }
 .gm-rank { flex: none; min-width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: #13224b; color: #fff; font: 800 .95rem/1 inherit; }
 .gm-back .gm-status { display: none; }
+/* a back card with no front partner (five Main, six Side, 1 Jan 2027): only there while the cards are flipped */
+.gm-flipgrid:not(.is-flipped) > .gm-backonly { display: none; }
+.gm-backonly .gm-front { visibility: hidden; }
 
 /* phones: the six as a swipe row, the second six as another below; no flip (Nero, 17 Dec 2026) */
 .gm-swipe-hint, .gm-sometimes-h, .gm-sometimes-row { display: none; }
@@ -883,3 +889,9 @@ a.gm-gh:hover .gm-go{text-decoration:underline;text-underline-offset:3px}
 /* paused / archived own games: why, on top (30 Dec 2026) */
 .gm-halt{margin:0 0 16px;padding:14px 18px;border:1px solid #d9c7a3;border-left:4px solid #a3271f;border-radius:12px;background:#fbf6ea;color:#2a1d12;font-size:16px;line-height:1.55;max-width:80ch}
 .gm-halt a{color:#8e2119;font-weight:600}
+
+/* Made by TZERØ with one game (Nero, 1 Jan 2027): the card spans the three columns, a wide banner instead of a 16:9 picture */
+.gm-show .gm-grid.gm-one > .gm-flip { grid-column: 1 / -1; }
+.gm-grid.gm-one .gm-card figure { aspect-ratio: 32 / 9; }
+.gm-grid.gm-one .gm-art.gpt-slot .slot-box { --slot-ratio: 32 / 9; height: 100%; justify-content: flex-start; padding-top: 28px; }
+@media (max-width:640px) { .gm-show .gm-grid.gm-one > .gm-flip { flex-basis: 100%; } .gm-grid.gm-one .gm-card figure { aspect-ratio: 16 / 9; } .gm-grid.gm-one .gm-art.gpt-slot .slot-box { --slot-ratio: 16 / 9; } }

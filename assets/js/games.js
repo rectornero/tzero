@@ -185,7 +185,7 @@
   // weeks (Compass input M4, tools/compass/build.py). Games you buy once keep their price (no character to wait for); a game
   // with nothing read yet shows a dash, never a made-up figure. null = not a free-to-play game: the old price path.
   function freePlay(r, cg) {
-    const p = cg && cg.price; if (!cg || r.ours || r.solo || cg.solo || (cg.kind !== 'gacha' && cg.kind !== 'free')) return null;
+    const p = cg && cg.price; if (!cg || r.ours || r.solo || cg.solo || (p && p.set) || (cg.kind !== 'gacha' && cg.kind !== 'free')) return null; // p.set: priced by the sets you buy (Beyblade X, Nero 1 Jan 2027)
     const unit = ((p && p.unit) || '').replace(/(\w)-(\w)/g, '$1\u2011$2');
     if (p && p.days) {
       // Nero's format (22 Dec 2026): "One character, on average: ~110 days free, ~80 days with the monthly pass"
@@ -243,7 +243,7 @@
     // round 5 (Nero: "price tag too big because of the subtext"): the tag carries only the figure; what it buys is the caption
     // under it, like the captions under Fun and Freedom
     if (fp) { if (fp.v.length > 4) tag.classList.add('long'); tag.append(...fpFig(fp)); pr.append(tag, fpCap(fp)); pr.title = fp.tip }
-    else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); pr.append(tag, el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
+    else if (cg && cg.price) { const fg = cg.price.fig || cg.price.big; if (fg.length > 4) tag.classList.add('long'); tag.append(el('b', '', fg)); if (cg.price.add) tag.append(el('small', 'fp-pass', cg.price.add)); /* a second line on the tag, like the pass line on Days (Nero, 1 Jan 2027: set prices) */ pr.append(tag); if (!cg.price.add) pr.append(el('small', '', (cg.price.unit || '').replace(/(\w)-(\w)/g, '$1\u2011$2'))); pr.title = cg.price.big + ' · ' + cg.price.small }
     else { tag.append(el('b', '', '–')); pr.append(tag, el('small', '', r.ours ? 'when it ships' : 'checking')) }
     row.append(fun, fr, pr);
     return row;
@@ -505,13 +505,13 @@
       const pr = el('section', 'cp-card cp-pricebox'); pr.append(el('h3', '', 'Price'));
       const tg = el('p', 'cp-tag big'); tg.append(el('i', 'cp-hole'), el('b', '', d.price.fig || d.price.big), el('small', '', d.price.unit || '')); pr.append(tg);
       pr.append(el('p', 'cp-pline', d.price.big + '. ' + d.price.small.charAt(0).toUpperCase() + d.price.small.slice(1) + '.'));
-      pr.append(el('p', 'cp-what', d.kind === 'gacha' ? 'The tag shows what a wanted character costs on average if you pay for it, not the entry price: these games are free to download, and the cost sits in the draws. We put the real figure first so the word "free" doesn\'t hide it.' : 'The tag shows what you pay for the whole game and what, if anything, costs extra.'));
+      pr.append(el('p', 'cp-what', d.kind === 'gacha' && !d.price.set ? 'The tag shows what a wanted character costs on average if you pay for it, not the entry price: these games are free to download, and the cost sits in the draws. We put the real figure first so the word "free" doesn\'t hide it.' : 'The tag shows what you pay for the whole game and what, if anything, costs extra.'));
       const pl = el('ul', 'cp-plist');
       const pi = (label, i) => { const x = d.ind[i]; if (!x || x.raw == null || x.score == null) return; const li = el('li'); li.append(el('span', '', label), el('b', '', x.raw)); if (x.range && x.range.length) li.append(el('small', '', 'range ' + x.range.join(' to '))); pl.append(li) };
-      if (d.kind === 'gacha') { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
+      if (d.kind === 'gacha' && !d.price.set) { pi('Average price of a wanted unit', 'M2'); pi('Average price of a complete unit', 'M3'); pi('Free route', 'M4') }
       else { pi('Price of what you want', 'M2'); pi('Everything, all in', 'M3') }
       if (pl.childNodes.length) pr.append(pl);
-      if (d.kind === 'gacha') pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Days free" (on the cards) is how long the free income of a player who logs in takes to reach one wanted unit, on average; "with the monthly pass" adds the pass\'s daily currency, and is never counted as free.'));
+      if (d.kind === 'gacha' && !d.price.set) pr.append(el('p', 'cp-what', 'Euro prices at the best regular pack, no first-purchase bonus, worked out exactly from the published odds and pity. "Days free" (on the cards) is how long the free income of a player who logs in takes to reach one wanted unit, on average; "with the monthly pass" adds the pass\'s daily currency, and is never counted as free.'));
       grid.append(fun, pr);
       box.append(grid);
       // Freedom
@@ -708,8 +708,10 @@
       h.append(t, sub);
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       // five on show (a game left the lists with no article of ours, 18 Dec 2026): 3 + 2 centred, no empty sixth slot
-      if (SHOW.length === 5) grid.classList.add('gm-five');
-      const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
+      // four on show (1 Jan 2027): 2 + 2 centred. The layout follows how many slots face up, front or flipped
+      const fit = n => { grid.classList.toggle('gm-five', n === 5); grid.classList.toggle('gm-four', n === 4) };
+      fit(SHOW.length);
+      const ranked = (r, i) => { const as = (G.showAs || {})[r.key]; if (as) r = { ...r, name: as.name, maker: as.maker, ...(as.art ? { art: as.art } : {}) }; let b = cardBox(r, NG[r.key] || {}, G.genres.find(x => x.key === r.genre)); if (!b.classList.contains('gm-cardbox')) { const w = el('div', 'gm-cardbox'); w.append(b); b = w } const n = el('span', 'gm-rank rk'); n.dataset.rk = i + 1; n.innerHTML = '<i aria-hidden="true"></i>' + (i + 1); n.setAttribute('aria-label', 'Number ' + (i + 1)); const top = b.querySelector('.gm-top'); (top || b).prepend(n); return b };
       const backs = [];
       SHOW.forEach((r, i) => {
         const slot = el('div', 'gm-flip'), inner = el('div', 'gm-flip-in');
@@ -717,11 +719,19 @@
         if (BACK[i]) { const back = el('div', 'gm-face gm-back'); back.append(ranked(BACK[i], i)); back.inert = true; backs.push([front, back]); inner.append(back) }
         slot.append(inner); grid.append(slot);
       });
+      // more on the back than on the front (Nero, 1 Jan 2027: five Main, six Side): the extra back cards get a slot of their
+      // own, hidden until the cards flip
+      BACK.slice(SHOW.length).forEach((r, j) => {
+        const slot = el('div', 'gm-flip gm-backonly'), inner = el('div', 'gm-flip-in');
+        const front = el('div', 'gm-face gm-front'), back = el('div', 'gm-face gm-back'); back.append(ranked(r, SHOW.length + j)); back.inert = true;
+        backs.push([front, back]); inner.append(front, back); slot.append(inner); grid.append(slot);
+      });
       s.append(h);
       if (backs.length) {
         const btn = el('button', 'gm-flipbtn', '↻ Runner-ups'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => {
           const on = !grid.classList.contains('is-flipped'); grid.classList.toggle('is-flipped', on); btn.setAttribute('aria-pressed', String(on));
+          fit(on ? Math.max(SHOW.length, BACK.length) : SHOW.length);
           btn.textContent = on ? '↻ Leading spots' : '↻ Runner-ups';
           t.textContent = on ? 'Games we still play sometimes' : 'Games we play';
           backs.forEach(([f, b]) => { f.inert = on; b.inert = !on });
@@ -744,7 +754,7 @@
     const ours = OO.map(k => G.rooms[k]).filter(Boolean);
     if (ours.length) {
       const s = el('section', 'gm-genre gm-made gm-show'); s.id = 'artache';
-      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by TZERØ'), el('p', '', 'Our flagship and its side project.'));
+      const h = el('div', 'gm-made-h'); h.append(el('h2', '', 'Made by TZERØ'), el('p', '', 'Our flagship, in development.'));
       const grid = el('div', 'gm-grid gm-flipgrid'); grid.style.setProperty('--cols', 3);
       ours.forEach((r, i) => {
         const w = WITH[r.key] && G.rooms[WITH[r.key]], rr = w ? { ...r, maker: 'With ' + w.name.replace(/^Contrary Quest: /, '') } : r;
@@ -752,12 +762,14 @@
         // no 1, 2 ranking on our own games any more (Nero, 30 Dec 2026): two active games, side by side
         const slot = el('div', 'gm-flip'); slot.append(b); grid.append(slot);
       });
+      // one game of ours (Nero, 1 Jan 2027): its card spans the whole row of three
+      if (ours.length === 1) grid.classList.add('gm-one');
       s.append(h, grid);
-      // the paused and archived ones (Nero, 30 Dec 2026), as one line of links under the two cards
+      // the paused and archived ones (Nero, 30 Dec 2026) and the ConQuest side project (1 Jan 2027: one game on show), as one line of links under the card
       const rest = Object.values(G.rooms).filter(r => r.ours && !OO.includes(r.key));
       if (rest.length) {
-        const p = el('p', 'gm-paused'); p.append(el('b', '', 'Paused or archived: '));
-        rest.forEach((r, i) => { if (i) p.append(i === rest.length - 1 ? ' and ' : ', '); const l = a(r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key, '', r.name); p.append(l); p.append(' (' + (r.label || STATUS[r.status] || r.status).toLowerCase() + ')') });
+        const p = el('p', 'gm-paused'); p.append(el('b', '', 'Our other games: '));
+        rest.forEach((r, i) => { if (i) p.append(i === rest.length - 1 ? ' and ' : ', '); const l = a(r.home && !r.home.startsWith('/posts/worlds/') ? r.home : '/games/' + r.key, '', r.name); p.append(l); { const lb = r.label || STATUS[r.status] || r.status; p.append(' (' + lb.charAt(0).toLowerCase() + lb.slice(1) + ')') } });
         p.append('.'); s.append(p);
       }
       parts.push(s);
